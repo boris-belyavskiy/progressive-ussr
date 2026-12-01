@@ -145,8 +145,8 @@ def instruction_files(design):
         files += [P.role(r) for r in ('architecture', 'map', 'errors', 'questions')]
         files += glob.glob(os.path.join(design, '.claude', 'skills', '*', 'SKILL.md'))
         files += glob.glob(os.path.join(design, '.claude', 'agents', '*.md'))
-    files += [os.path.join(P.MOD, 'README.md'), os.path.join(P.DEV, 'README.md'),
-              os.path.join(P.DEV, 'tests', 'README.md')]
+    # the README in the root of the mod is for the players (example paths), it is not checked
+    files += [os.path.join(P.DEV, 'README.md'), os.path.join(P.DEV, 'tests', 'README.md')]
     return [f for f in files if f and os.path.isfile(f)]
 
 
@@ -181,8 +181,8 @@ def broken_links(design):
             names.update(files)
             names.update(dirnames)
     user = P.user_dir()
-    bases = [b for b in (design, P.MOD, P.DEV, P.game_dir(), user, os.path.join(user, 'mod') if user else None,
-                         os.path.expanduser('~')) if b]
+    bases = [b for b in (design, P.MOD, P.DEV, P.game_dir(), os.path.join(P.game_dir(), 'documentation'), user,
+                         os.path.join(user, 'mod') if user else None, os.path.expanduser('~')) if b]
     out = []
     for path in instruction_files(design):
         fenced = False
@@ -227,8 +227,9 @@ def main():
         lines += a
         journal = P.role('journal')
         if journal:
-            entries = sorted(f for f in os.listdir(journal) if f.lower().endswith('.md') and not f.startswith('_'))
-            lines.append(f"Журнал: {os.path.basename(journal)} — последняя запись: {entries[-1] if entries else 'нет'}")
+            entries = [f for f in os.listdir(journal) if f.lower().endswith('.md') and not f.startswith('_')]
+            last = max(entries, key=lambda f: os.path.getmtime(os.path.join(journal, f))) if entries else 'нет'
+            lines.append(f"Журнал: {os.path.basename(journal)} — последняя запись: {last}")
     else:
         warn.append('папка замысла не найдена: указать её в _dev/local.json (см. local.example.json)')
     warn += leftovers()
