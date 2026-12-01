@@ -1,0 +1,44 @@
+# TEMPORARY integration test: Stalin's focus missions after our root
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST D start"
+				complete_national_focus = PUSSR_critical_theory
+				if = {
+					limit = { has_country_flag = SOV_stalinist_focuses_started }
+					log = "PUSSRTEST D flag stalinist focuses started"
+				}
+				if = {
+					limit = { SOV_soviet_civil_war_not_started = yes }
+					log = "PUSSRTEST D civil war not started trigger true"
+				}
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_stalin_constitution_mission }
+				log = "PUSSRTEST D mission constitution active"
+			}
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_zinovyevite_terrorist_center_mission }
+				log = "PUSSRTEST D mission zinovyevite active"
+			}
+			if = {
+				limit = { has_country_flag = SOV_the_stalin_constitution_completed_flag }
+				log = "PUSSRTEST D constitution flag"
+			}
+			# day 80: take focus 2 while the constitution mission runs -> it must be removed and the next one start
+			if = {
+				limit = {
+					date > 1936.3.20
+					NOT = { has_completed_focus = PUSSR_lead_ideological_apparatus }
+				}
+				log = "PUSSRTEST D completing focus 2"
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+			}
+		}
+	}
+}

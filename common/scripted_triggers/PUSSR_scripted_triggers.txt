@@ -1,0 +1,195 @@
+###############################################################################
+# Progressive USSR - scripted triggers
+# Zone and macro-region state lists are generated: PUSSR_generated_triggers.txt
+###############################################################################
+
+# Any scope. The player follows our branch and Stalin is still in power:
+# the opposition mechanics (support, recruitment, terror, purges) are running.
+PUSSR_is_collective_opposition = {
+	SOV = {
+		has_completed_focus = PUSSR_critical_theory
+		NOT = { has_country_flag = PUSSR_coup_started_flag }
+	}
+}
+
+# COUNTRY scope. The Politburo elections have not happened yet.
+PUSSR_coup_not_started = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_coup_not_started_tt
+		NOT = { has_country_flag = PUSSR_coup_started_flag }
+	}
+}
+
+# COUNTRY scope. The headquarters of the opposition works (Moscow or Leningrad).
+PUSSR_has_hq = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_has_hq_tt
+		has_variable = PUSSR_hq_state
+	}
+}
+
+# COUNTRY scope. The hero is hired as a political advisor.
+# (Not has_idea: the advisor idea stops existing once he becomes the head of state.)
+PUSSR_hero_is_advisor = {
+	any_character = {
+		is_character = SOV_PUSSR_traveller
+		is_hired_as_advisor = yes
+	}
+}
+
+# COUNTRY scope. The look of the hero the player has chosen (male unless another one is picked).
+PUSSR_has_look_1 = {
+	NOT = { has_country_flag = PUSSR_look_2 }
+	NOT = { has_country_flag = PUSSR_look_3 }
+}
+
+PUSSR_has_look_2 = {
+	has_country_flag = PUSSR_look_2
+}
+
+PUSSR_has_look_3 = {
+	has_country_flag = PUSSR_look_3
+}
+
+# COUNTRY scope. The keyboard of the alias window shows the Latin layout (otherwise the Cyrillic one).
+PUSSR_kb_is_latin = {
+	NOT = { check_variable = { PUSSR_kb_lang = 2 } }
+}
+
+# COUNTRY scope. The acting head of the NKVD is recruited by the opposition.
+# Beriya cannot be recruited.
+PUSSR_has_recruited_nkvd_head = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_has_recruited_nkvd_head_tt
+		OR = {
+			AND = {
+				has_idea = SOV_genrikh_yagoda
+				SOV_genrikh_yagoda = { has_character_flag = PUSSR_nkvd_recruited_flag }
+			}
+			AND = {
+				has_idea = SOV_nikolay_yezhov
+				SOV_nikolay_yezhov = { has_character_flag = PUSSR_nkvd_recruited_flag }
+			}
+		}
+	}
+}
+
+# CHARACTER scope. One of the three heads of the NKVD.
+PUSSR_is_nkvd_head = {
+	OR = {
+		is_character = SOV_genrikh_yagoda
+		is_character = SOV_nikolay_yezhov
+		is_character = SOV_lavrenty_beriya
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Exile groups (CHARACTER scope). They follow Stalin's trials: whoever is tried
+# together is exiled together.
+# ---------------------------------------------------------------------------
+
+# Defendants of Stalin's focus "The Zinovyevite Terrorist Centre"
+PUSSR_is_zinovyevite_group = {
+	OR = {
+		is_character = SOV_grigory_zinovyev
+		is_character = SOV_lev_kamenev
+		is_character = SOV_ivan_smirnov
+		is_character = SOV_grigory_sokolnikov
+		is_character = SOV_aleksandr_shlyapnikov
+	}
+}
+
+# Defendants of Stalin's focus "The Anti-Soviet Trotskyist Centre"
+PUSSR_is_left_group = {
+	OR = {
+		is_character = SOV_karl_radek
+		is_character = SOV_ivar_smilga
+		is_character = SOV_yevgeny_preobrazhensky
+		is_character = SOV_martemyan_ryutin
+		is_character = SOV_nikolay_ustryalov
+	}
+}
+
+# Defendants of Stalin's focus "The Bloc of Rights and Trotskyites"
+PUSSR_is_right_group = {
+	OR = {
+		is_character = SOV_nikolay_bukharin
+		is_character = SOV_aleksey_rykov
+		is_character = SOV_mikhail_tomsky
+		is_character = SOV_maksim_litvinov
+	}
+}
+
+# Still alive and not yet in exile
+PUSSR_can_be_exiled = {
+	NOT = { has_character_flag = SOV_character_purged_flag }
+	NOT = { has_character_flag = SOV_exiled_flag }
+}
+
+# CHARACTER scope. The named political advisors of Stalin's Centre
+# (focus "Local and regional elections" brings them over in a civil war).
+PUSSR_is_centre_advisor = {
+	OR = {
+		is_character = SOV_mikhail_kalinin
+		is_character = SOV_nikita_khrushchyov
+		is_character = SOV_vsevolod_merkulov
+		is_character = SOV_nikolay_voznesensky
+		is_character = SOV_lazar_kaganovich
+		is_character = SOV_vyacheslav_molotov
+		is_character = SOV_maksim_litvinov
+	}
+}
+
+# ---------------------------------------------------------------------------
+# States
+# ---------------------------------------------------------------------------
+
+# STATE scope. In a civil war the state goes to the Stalinists.
+PUSSR_is_stalinist_side_state = {
+	is_owned_by = SOV
+	is_fully_controlled_by = SOV
+	NOT = { has_state_flag = PUSSR_opposition_state }
+}
+
+# STATE scope. The opposition has not touched the state and Stalin's terror has not hit it.
+PUSSR_is_free_state = {
+	PUSSR_is_zone_state = yes
+	is_owned_and_controlled_by = SOV
+	NOT = { has_state_flag = PUSSR_opposition_state }
+	NOT = { has_state_flag = PUSSR_recruiting_state }
+	NOT = { has_state_flag = PUSSR_terror_state }
+}
+
+# STATE scope. A free state that borders the headquarters or the opposition territory:
+# it can be recruited by a decision or join through a focus.
+PUSSR_can_join_opposition = {
+	PUSSR_is_free_state = yes
+	any_neighbor_state = { has_state_flag = PUSSR_opposition_state }
+}
+
+# STATE scope. The recruitment icon is shown here: recruitment is possible now or is running.
+# Recruited states and states hit by the terror carry no icon.
+PUSSR_show_recruitment_in_state = {
+	OR = {
+		has_state_flag = PUSSR_recruiting_state
+		PUSSR_can_join_opposition = yes
+	}
+}
+
+# STATE scope. Same as PUSSR_can_join_opposition with readable tooltips (decision requirements).
+PUSSR_recruit_available = {
+	is_owned_and_controlled_by = SOV
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_state_no_opposition_yet_tt
+		NOT = { has_state_flag = PUSSR_opposition_state }
+		NOT = { has_state_flag = PUSSR_recruiting_state }
+	}
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_state_no_terror_tt
+		NOT = { has_state_flag = PUSSR_terror_state }
+	}
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_state_borders_opposition_tt
+		any_neighbor_state = { has_state_flag = PUSSR_opposition_state }
+	}
+}

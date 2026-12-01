@@ -1,0 +1,308 @@
+	##############################################################################
+	### PROGRESSIVE USSR (PUSSR) - political branch up to the removal of Stalin
+	### Source: the author's focus tree deck (slides "Ветка политических фокусов")
+	###         and the design document on the political focuses and decisions.
+	### Injected into soviet.txt by _dev/build.py - edit HERE, then rebuild.
+	###
+	### The branch takes the place of the vanilla exile branch ("Beaten but not
+	### defeated"), which build.py hides. Cost: 1 = 7 days, so cost 5 = 35 days.
+	### Effect tooltips stay short, as in vanilla: the details show in the decisions.
+	###
+	### Layout (x, y relative to the root):
+	###                    1 (0,0)
+	###          2 (-2,1)            5 (3,1)
+	###     3 (-4,2)    4 (0,2)
+	###                       6 (2,3)     <- needs 4 and 5
+	###                       7 (2,4)
+	###          9 (-2,5)     8 (2,5)     <- 9 needs 3 and 7
+	###                       10 (2,6)
+	##############################################################################
+
+	# 1. Development of Critical Theory (35 days)
+	focus = {
+		id = PUSSR_critical_theory
+		icon = { # wreath and shield of the vanilla opposition icons with the hero, in the look the player has chosen
+			GFX_focus_PUSSR_critical_theory_female = { has_country_flag = PUSSR_look_2 }
+			GFX_focus_PUSSR_critical_theory_robot = { has_country_flag = PUSSR_look_3 }
+			GFX_focus_PUSSR_critical_theory_male = yes
+		}
+		x = 61 # the very place of the vanilla SOV_beaten_but_not_defeated
+		y = 0
+		relative_position_id = SOV_the_path_of_marxism_leninism
+		offset = { # once taken, every communist branch hides and ours slides next to the military branches
+			x = 0 # PUSSR_ROOT_OFFSET
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = PUSSR_critical_theory
+			}
+		}
+		mutually_exclusive = { focus = SOV_the_path_of_marxism_leninism }
+		cost = 5
+
+		ai_will_do = { factor = 0 } # the AI Soviet Union stays on the vanilla paths
+
+		available = {
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 200
+			custom_effect_tooltip = PUSSR_hero_advisor_available_tt
+			hidden_effect = {
+				PUSSR_init_opposition_effect = yes
+				# Stalin goes through his own focuses as on the vanilla opposition / exile paths:
+				# our dispatcher event (copy of the vanilla one) activates the mission of his next focus
+				set_country_flag = SOV_stalinist_focuses_started
+				country_event = {
+					id = pussr.5
+					days = 70
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+
+	# 2. Take Charge of the Party's Ideological Apparatus (35 days)
+	focus = {
+		id = PUSSR_lead_ideological_apparatus
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = PUSSR_critical_theory }
+		relative_position_id = PUSSR_critical_theory
+		x = -2
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = PUSSR_hq_unlocked_tt
+			PUSSR_skip_stalin_constitution_effect = yes
+		}
+	}
+
+	# 3. Infiltrate the NKVD (35 days)
+	focus = {
+		id = PUSSR_infiltrate_the_nkvd
+		icon = GFX_SOV_infiltrate_the_nkvd_ccp_2d_sov_compatibility
+		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
+		relative_position_id = PUSSR_lead_ideological_apparatus
+		x = -2
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			SOV_paranoia_low_decrease_effect = yes # -10
+			custom_effect_tooltip = PUSSR_nkvd_recruitment_unlocked_tt
+			custom_effect_tooltip = PUSSR_expand_nkvd_unlocked_tt
+			custom_effect_tooltip = PUSSR_nkvd_heads_civil_war_tt
+		}
+	}
+
+	# 4. Standard Party Exam (35 days)
+	focus = {
+		id = PUSSR_standard_party_exam
+		icon = GFX_focus_generic_soviet_politics
+		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
+		relative_position_id = PUSSR_lead_ideological_apparatus
+		x = 2
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+			PUSSR_has_hq = yes # there is nowhere to recruit from without a headquarters
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = PUSSR_recruitment_unlocked_tt
+		}
+	}
+
+	# 5. Campaign of Political Purges (35 days)
+	focus = {
+		id = PUSSR_political_purge_campaign
+		icon = GFX_focus_SOV_the_last_purge
+		prerequisite = { focus = PUSSR_critical_theory }
+		relative_position_id = PUSSR_critical_theory
+		x = 3
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			PUSSR_paranoia_minus_25_effect = yes
+			custom_effect_tooltip = PUSSR_inspections_unlocked_tt
+		}
+	}
+
+	# 6. Civic Rating (35 days)
+	focus = {
+		id = PUSSR_civic_rating
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = PUSSR_standard_party_exam }
+		prerequisite = { focus = PUSSR_political_purge_campaign }
+		relative_position_id = PUSSR_critical_theory
+		x = 2
+		y = 3
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			add_political_power = 50
+			PUSSR_add_ten_random_regions_effect = yes
+			SOV_paranoia_low_increase_effect = yes # +10
+		}
+	}
+
+	# 7. New Draft of the Constitution (35 days)
+	focus = {
+		id = PUSSR_new_constitution_draft
+		icon = GFX_focus_ROM_pass_a_new_constitution
+		prerequisite = { focus = PUSSR_civic_rating }
+		relative_position_id = PUSSR_civic_rating
+		x = 0
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			add_political_power = 100
+			PUSSR_add_ten_random_regions_effect = yes
+			PUSSR_paranoia_plus_15_effect = yes
+		}
+	}
+
+	# 8. Local and Regional Elections (35 days)
+	focus = {
+		id = PUSSR_local_and_regional_elections
+		icon = GFX_focus_generic_vote
+		prerequisite = { focus = PUSSR_new_constitution_draft }
+		relative_position_id = PUSSR_new_constitution_draft
+		x = 0
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			add_political_power = 75
+			PUSSR_add_ten_random_regions_effect = yes
+			SOV_paranoia_low_increase_effect = yes # +10
+			custom_effect_tooltip = PUSSR_centre_advisors_civil_war_tt
+		}
+	}
+
+	# 9. Conspiracy against Stalin (35 days)
+	focus = {
+		id = PUSSR_conspiracy_against_stalin
+		icon = GFX_focus_generic_conspiracy
+		prerequisite = { focus = PUSSR_infiltrate_the_nkvd }
+		prerequisite = { focus = PUSSR_new_constitution_draft }
+		relative_position_id = PUSSR_critical_theory
+		x = -2
+		y = 5
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+			has_character = SOV_iosif_stalin
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+
+		completion_reward = {
+			add_political_power = 75
+			SOV_paranoia_low_increase_effect = yes # +10
+			custom_effect_tooltip = PUSSR_assassination_unlocked_tt
+		}
+	}
+
+	# 10. Elections to the Supreme Soviet (35 days)
+	focus = {
+		id = PUSSR_supreme_soviet_elections
+		icon = GFX_focus_generic_election
+		prerequisite = { focus = PUSSR_local_and_regional_elections }
+		relative_position_id = PUSSR_local_and_regional_elections
+		x = 0
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_coup_not_started = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = PUSSR_politburo_elections_unlocked_tt
+			hidden_effect = {
+				PUSSR_recalculate_support_effect = yes
+				activate_mission = PUSSR_politburo_elections_mission
+			}
+		}
+	}

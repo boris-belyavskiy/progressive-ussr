@@ -1,0 +1,64 @@
+# TEMPORARY scenario for a look at the screen (never ships with the mod): the opposition at work.
+# Run paused as SOV: bash _dev/tests/run_test.sh W SOV 5 1200
+# The hero is hired, the headquarters works in Moscow, a few regions are recruited, two regions were hit
+# by Stalin's terror, the recruitment is open: look at the map icons, the highlight of the opposition
+# territory, the advisor card, the focus icon and the decisions.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST W start"
+				PUSSR_close_look_window_effect = yes
+				# the alias "Иван Smith", typed with the keyboard effects and written into the character
+				set_temp_variable = { pussr_key = 40 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 33 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 31 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 45 }
+				PUSSR_kb_type_effect = yes
+				PUSSR_kb_select_last_effect = yes
+				set_temp_variable = { pussr_key = 19 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 13 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 9 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 20 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 8 }
+				PUSSR_kb_type_effect = yes
+				PUSSR_close_name_window_effect = yes
+				SOV_PUSSR_traveller = {
+					log = "PUSSRTEST W character name: '[THIS.GetName]'"
+				}
+				PUSSR_set_look_3_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				activate_advisor = SOV_PUSSR_traveller
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 219 }
+				219 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_political_purge_campaign
+				SOV_initiate_paranoia_effect = yes
+				PUSSR_add_ten_random_regions_effect = yes
+				random_owned_state = {
+					limit = { PUSSR_can_join_opposition = yes }
+					set_state_flag = PUSSR_terror_state
+				}
+				random_owned_state = {
+					limit = { PUSSR_can_join_opposition = yes }
+					set_state_flag = PUSSR_terror_state
+				}
+				PUSSR_recalculate_support_effect = yes
+				add_political_power = 500
+				log = "PUSSRTEST W ready: support=[?PUSSR_popular_support|1] name='[SOV.PUSSR_GetHeroName]'"
+			}
+		}
+	}
+}

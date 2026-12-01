@@ -1,0 +1,12 @@
+# TEMPORARY scenario for a look at the screen (never ships with the mod): a plain new game as SOV.
+# Run paused: bash _dev/tests/run_test.sh V SOV 5 1200 - the look window, then the alias window, must be
+# on the screen before the game is unpaused.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST V start: look=[?PUSSR_look] name='[SOV.PUSSR_GetHeroName]'"
+			}
+		}
+	}
+}

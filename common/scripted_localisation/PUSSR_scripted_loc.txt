@@ -1,0 +1,120 @@
+###############################################################################
+# Progressive USSR - scripted localisation
+# Generated parts: PUSSR_generated_scripted_loc.txt (macro-region of a state),
+#                  PUSSR_generated_name_loc.txt (the letters of the hero's alias)
+###############################################################################
+
+# ---------------------------------------------------------------------------
+# The hero. COUNTRY scope, always called with the tag: [SOV.PUSSR_GetHeroName].
+# Russian texts must use the name in the nominative case only (it cannot be declined).
+# ---------------------------------------------------------------------------
+
+# First name + surname; "Traveller" until the player types an alias
+defined_text = {
+	name = PUSSR_GetHeroName
+	text = {
+		trigger = {
+			check_variable = { PUSSR_first^num > 0 }
+			check_variable = { PUSSR_last^num > 0 }
+		}
+		localization_key = PUSSR_hero_full_fmt
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^num > 0 } }
+		localization_key = PUSSR_hero_last_fmt
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^num > 0 } }
+		localization_key = PUSSR_hero_first_fmt
+	}
+	text = {
+		localization_key = PUSSR_hero_default
+	}
+}
+
+# Surname only (the first name if there is no surname)
+defined_text = {
+	name = PUSSR_GetHeroSurname
+	text = {
+		trigger = { check_variable = { PUSSR_last^num > 0 } }
+		localization_key = PUSSR_hero_last_fmt
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^num > 0 } }
+		localization_key = PUSSR_hero_first_fmt
+	}
+	text = {
+		localization_key = PUSSR_hero_default
+	}
+}
+
+# The alias window: the two fields (a cursor in the one being typed into) and the case of the next letter
+defined_text = {
+	name = PUSSR_KbFirst
+	text = {
+		trigger = { check_variable = { PUSSR_kb_field = 1 } }
+		localization_key = PUSSR_kb_first_typing
+	}
+	text = {
+		localization_key = PUSSR_hero_first_fmt
+	}
+}
+
+defined_text = {
+	name = PUSSR_KbLast
+	text = {
+		trigger = { check_variable = { PUSSR_kb_field = 2 } }
+		localization_key = PUSSR_kb_last_typing
+	}
+	text = {
+		localization_key = PUSSR_hero_last_fmt
+	}
+}
+
+defined_text = {
+	name = PUSSR_KbCaps
+	text = {
+		trigger = { check_variable = { PUSSR_kb_caps = 1 } }
+		localization_key = PUSSR_kb_caps_on
+	}
+	text = {
+		localization_key = PUSSR_kb_caps_off
+	}
+}
+
+# ---------------------------------------------------------------------------
+# COUNTRY scope. Descriptions of Stalin's missions for his three trials: the vanilla
+# text, plus a note once the defendants are in exile.
+# ---------------------------------------------------------------------------
+defined_text = {
+	name = GetPUSSRZinovyeviteTrialDesc
+	text = {
+		trigger = { has_country_flag = PUSSR_zinovyevites_exiled_flag }
+		localization_key = PUSSR_zinovyevite_trial_desc_exiled
+	}
+	text = {
+		localization_key = SOV_the_zinovyevite_terrorist_center_mission_desc
+	}
+}
+
+defined_text = {
+	name = GetPUSSRLeftTrialDesc
+	text = {
+		trigger = { has_country_flag = PUSSR_left_exiled_flag }
+		localization_key = PUSSR_left_trial_desc_exiled
+	}
+	text = {
+		localization_key = SOV_the_anti_soviet_trotskyist_center_mission_desc
+	}
+}
+
+defined_text = {
+	name = GetPUSSRRightTrialDesc
+	text = {
+		trigger = { has_country_flag = PUSSR_right_exiled_flag }
+		localization_key = PUSSR_right_trial_desc_exiled
+	}
+	text = {
+		localization_key = SOV_the_bloc_of_rights_and_trotskyites_mission_desc
+	}
+}

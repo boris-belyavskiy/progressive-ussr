@@ -1,0 +1,85 @@
+###############################################################################
+# Progressive USSR - map mode "Opposition"
+# Open it from the "all map modes" button of the map mode bar.
+# Fill:    headquarters = gold, opposition = bright red, Stalin's terror = dark grey,
+#          everything else by zone: red zone = pink, yellow, green, blue.
+# Outline: red border around every state of the opposition.
+###############################################################################
+scripted_map_modes = {
+	pussr_opposition_map_mode = {
+
+		top = {
+			type = state
+			thickness = yes
+			color = {
+				SOV = { NOT = { has_country_flag = PUSSR_hero_in_power_flag } } # nothing to show after the change of power
+				FROM = { has_state_flag = PUSSR_opposition_state }
+				set_temp_variable = { red = 1.0 }
+				set_temp_variable = { green = 0.15 }
+				set_temp_variable = { blue = 0.1 }
+				set_temp_variable = { alpha = 1.0 }
+				set_temp_variable = { thickness = 2.0 }
+			}
+		}
+
+		bottom = {
+			type = state
+			color = {
+				SOV = { NOT = { has_country_flag = PUSSR_hero_in_power_flag } }
+				FROM = { PUSSR_is_zone_state = yes }
+				if = {
+					limit = { FROM = { has_state_flag = PUSSR_hq_state } }
+					set_temp_variable = { red = 1.0 }
+					set_temp_variable = { green = 0.78 }
+					set_temp_variable = { blue = 0.15 }
+					set_temp_variable = { alpha = 0.7 }
+				}
+				else_if = {
+					limit = { FROM = { has_state_flag = PUSSR_opposition_state } }
+					set_temp_variable = { red = 0.85 }
+					set_temp_variable = { green = 0.08 }
+					set_temp_variable = { blue = 0.08 }
+					set_temp_variable = { alpha = 0.7 }
+				}
+				else_if = {
+					limit = { FROM = { has_state_flag = PUSSR_terror_state } }
+					set_temp_variable = { red = 0.15 }
+					set_temp_variable = { green = 0.15 }
+					set_temp_variable = { blue = 0.18 }
+					set_temp_variable = { alpha = 0.8 }
+				}
+				else_if = {
+					limit = { FROM = { PUSSR_is_red_zone_state = yes } }
+					set_temp_variable = { red = 1.0 }
+					set_temp_variable = { green = 0.45 }
+					set_temp_variable = { blue = 0.6 }
+					set_temp_variable = { alpha = 0.45 }
+				}
+				else_if = {
+					limit = { FROM = { PUSSR_is_yellow_zone_state = yes } }
+					set_temp_variable = { red = 0.95 }
+					set_temp_variable = { green = 0.8 }
+					set_temp_variable = { blue = 0.25 }
+					set_temp_variable = { alpha = 0.4 }
+				}
+				else_if = {
+					limit = { FROM = { PUSSR_is_green_zone_state = yes } }
+					set_temp_variable = { red = 0.35 }
+					set_temp_variable = { green = 0.75 }
+					set_temp_variable = { blue = 0.3 }
+					set_temp_variable = { alpha = 0.4 }
+				}
+				else = {
+					set_temp_variable = { red = 0.25 }
+					set_temp_variable = { green = 0.6 }
+					set_temp_variable = { blue = 0.95 }
+					set_temp_variable = { alpha = 0.4 }
+				}
+			}
+		}
+
+		far_text = country
+		near_text = state
+		update_daily = yes
+	}
+}

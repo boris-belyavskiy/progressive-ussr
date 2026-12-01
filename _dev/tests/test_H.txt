@@ -1,0 +1,120 @@
+# TEMPORARY integration test (never ships with the mod): the hero's identity - default name, typing an
+# alias with the keyboard effects, the look, the leader trait after the change of power, the timer of the
+# military academies decisions. Run as SOV.
+# Letter codes: _dev/src/PUSSR_identity.py (Latin 1..26, Cyrillic 31..63, 90 space, 91 hyphen, 92 apostrophe).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST H start: look=[?PUSSR_look] first=[?PUSSR_first^num] last=[?PUSSR_last^num] field=[?PUSSR_kb_field] caps=[?PUSSR_kb_caps]"
+				log = "PUSSRTEST H default name: '[SOV.PUSSR_GetHeroName]' surname: '[SOV.PUSSR_GetHeroSurname]' leader text: '[SOV.GetLeader]'"
+				if = {
+					limit = { has_country_flag = PUSSR_look_window_open }
+					log = "PUSSRTEST H look window is open at start"
+				}
+				else = {
+					log = "PUSSRTEST ERROR look window is not open at start"
+				}
+				PUSSR_close_look_window_effect = yes
+				if = {
+					limit = {
+						has_country_flag = PUSSR_name_window_open
+						NOT = { has_country_flag = PUSSR_look_window_open }
+					}
+					log = "PUSSRTEST H alias window opened after the look"
+				}
+				else = {
+					log = "PUSSRTEST ERROR alias window did not open after the look"
+				}
+
+				# first name: a leading space is ignored, then "Иван"
+				set_temp_variable = { pussr_key = 90 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 40 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 33 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 31 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 45 }
+				PUSSR_kb_type_effect = yes
+				log = "PUSSRTEST H first name only: '[SOV.PUSSR_GetHeroName]' surname: '[SOV.PUSSR_GetHeroSurname]' (expect 'Иван' / 'Иван')"
+
+				# surname: "O'Neil-Стх", then one backspace -> "O'Neil-Ст"
+				PUSSR_kb_select_last_effect = yes
+				set_temp_variable = { pussr_key = 15 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 92 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 92 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 14 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 5 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 9 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 12 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 91 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 49 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 50 }
+				PUSSR_kb_type_effect = yes
+				set_temp_variable = { pussr_key = 53 }
+				PUSSR_kb_type_effect = yes
+				PUSSR_kb_backspace_effect = yes
+				log = "PUSSRTEST H full name: '[SOV.PUSSR_GetHeroName]' surname: '[SOV.PUSSR_GetHeroSurname]' (expect 'Иван O'Neil-Ст' / 'O'Neil-Ст') last=[?PUSSR_last^num]"
+				log = "PUSSRTEST H typing texts: '[SOV.PUSSR_KbFirst]' '[SOV.PUSSR_KbLast]' next letter: [SOV.PUSSR_KbCaps]"
+				PUSSR_close_name_window_effect = yes # writes the alias into the character as a plain name
+				SOV_PUSSR_traveller = {
+					log = "PUSSRTEST H character name: '[THIS.GetName]'"
+				}
+
+				# the look
+				PUSSR_set_look_2_effect = yes
+				if = {
+					limit = { PUSSR_has_look_2 = yes NOT = { PUSSR_has_look_1 = yes } }
+					log = "PUSSRTEST H look 2 set: look=[?PUSSR_look]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR look 2 not set"
+				}
+
+				# the change of power: the leader keeps the post with a smaller bonus
+				complete_national_focus = PUSSR_critical_theory
+				activate_advisor = SOV_PUSSR_traveller
+				log = "PUSSRTEST H advisor: pp factor=[?modifier@political_power_factor]"
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_hero_takes_power_effect = yes
+				retire_character = SOV_iosif_stalin
+				log = "PUSSRTEST H leader='[SOV.GetLeader]' pp factor=[?modifier@political_power_factor]"
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader }
+					log = "PUSSRTEST H leader has the secretary trait"
+				}
+				else = {
+					log = "PUSSRTEST ERROR leader has no secretary trait"
+				}
+				add_ideas = SOV_anti_soviet_military_thinking_banned_army
+				add_ideas = SOV_anti_soviet_military_thinking_banned_navy
+				add_ideas = SOV_anti_soviet_military_thinking_banned_airforce
+				army_experience = 30
+				navy_experience = 10
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = { flag = PUSSR_paranoia_ended_flag days > 90 } }
+				log = "PUSSRTEST H weekly: 90 days since the paranoia ended - academies decisions available (army xp=[?army_experience])"
+			}
+			else = {
+				log = "PUSSRTEST H weekly: academies decisions still locked; leader='[SOV.GetLeader]'"
+			}
+		}
+	}
+}

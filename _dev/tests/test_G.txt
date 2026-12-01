@@ -1,0 +1,71 @@
+# TEMPORARY integration test: Stalin's trials when the defendants are already in exile (events pussr.21-23).
+# Run as another country (-start_tag=LUX) so that no event waits for a click.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST G start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 219 }
+				219 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				PUSSR_recalculate_support_effect = yes
+				SOV_initiate_paranoia_effect = yes
+				every_character = {
+					limit = {
+						PUSSR_is_zinovyevite_group = yes
+						PUSSR_can_be_exiled = yes
+					}
+					PUSSR_exile_character_effect = yes
+					log = "PUSSRTEST G exiled [THIS.GetName]"
+				}
+				set_country_flag = PUSSR_zinovyevites_exiled_flag
+				# the Left and the Right are in exile too: their trials must also go the "in absentia" way
+				every_character = {
+					limit = {
+						OR = {
+							PUSSR_is_left_group = yes
+							PUSSR_is_right_group = yes
+						}
+						PUSSR_can_be_exiled = yes
+					}
+					PUSSR_exile_character_effect = yes
+				}
+				set_country_flag = PUSSR_left_exiled_flag
+				set_country_flag = PUSSR_right_exiled_flag
+				country_event = { id = pussr.5 days = 1 }
+				log = "PUSSRTEST G setup: weight=[?PUSSR_weight_opposition] great_purges=[?SOV_great_purge_counter] total_purges=[?SOV_total_purge_counter]"
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			PUSSR_recalculate_support_effect = yes
+			log = "PUSSRTEST G weekly: weight=[?PUSSR_weight_opposition] great_purges=[?SOV_great_purge_counter] total_purges=[?SOV_total_purge_counter] par=[?SOV_paranoia|0]"
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_zinovyevite_terrorist_center_mission }
+				log = "PUSSRTEST G zinovyevite mission active"
+			}
+			if = {
+				limit = { has_country_flag = SOV_the_zinovyevite_terrorist_center_completed_flag }
+				log = "PUSSRTEST G zinovyevite focus completed"
+			}
+			if = {
+				limit = { has_country_flag = SOV_the_anti_soviet_trotskyist_center_completed_flag }
+				log = "PUSSRTEST G anti-soviet trotskyist centre focus completed; trial index=[?SOV_moscow_trial_index]"
+			}
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_anti_soviet_trotskyist_center_mission }
+				log = "PUSSRTEST G anti-soviet trotskyist centre mission active"
+			}
+			if = {
+				limit = { has_character = SOV_grigory_zinovyev }
+				log = "PUSSRTEST G Zinovyev is alive"
+			}
+		}
+	}
+}

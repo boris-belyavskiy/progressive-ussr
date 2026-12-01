@@ -1,0 +1,26 @@
+###############################################################################
+# Progressive USSR - traits
+###############################################################################
+leader_traits = {
+
+	# Advisor trait of the hero (focus "Development of Critical Theory")
+	PUSSR_secretary_for_political_work = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.25 # political power gain +25%
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# The same post once the hero is the head of state: the bonus is smaller
+	PUSSR_secretary_for_political_work_leader = {
+		random = no
+		political_power_factor = 0.15 # political power gain +15%
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

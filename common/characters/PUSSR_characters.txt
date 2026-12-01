@@ -1,0 +1,50 @@
+###############################################################################
+# Progressive USSR - characters
+# The hero (the Traveller, a time traveller) is recruited to SOV at game start
+# (generated history file). The player picks the look and types the alias at game
+# start and may change both at any time (decisions of PUSSR_traveller_category):
+#   - the name is scripted localisation built from the letters the player typed
+#     (_dev/src/PUSSR_identity.py);
+#   - the portraits below are the default look; PUSSR_set_look_<n>_effect swaps them.
+# The hero is in the list of political advisors from the start; the focus
+# "Development of Critical Theory" makes the hero available for hire; after the
+# Politburo elections the advisor role is replaced by the country leader role
+# (PUSSR_hero_takes_power_effect).
+# Portrait sources: master folder "1. Portraits and images/Dark_leader_*.png"
+# (converted by _dev/make_portraits.py).
+###############################################################################
+characters = {
+
+	SOV_PUSSR_traveller = {
+		name = SOV_PUSSR_traveller
+		portraits = {
+			civilian = {
+				large = GFX_portrait_PUSSR_hero_male
+				small = GFX_idea_PUSSR_hero_male
+			}
+			army = {
+				small = GFX_idea_PUSSR_hero_male
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = SOV_PUSSR_traveller
+			allowed = {
+				original_tag = SOV
+			}
+			visible = { # in the list from the very start, hireable after the focus
+				NOT = { has_country_flag = PUSSR_hero_in_power_flag }
+			}
+			available = {
+				has_completed_focus = PUSSR_critical_theory
+			}
+			traits = {
+				PUSSR_secretary_for_political_work
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+}

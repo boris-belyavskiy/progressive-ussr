@@ -1,0 +1,407 @@
+###############################################################################
+# Progressive USSR - events
+###############################################################################
+add_namespace = pussr
+
+# ---------------------------------------------------------------------------
+# 1. The hero is accused "of excessive activity".
+#    May fire while the hero is a political advisor and the paranoia is above 50.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.1
+	title = pussr.1.t
+	desc = pussr.1.d
+	picture = GFX_report_event_soviet_purge_trial
+
+	trigger = {
+		tag = SOV
+		PUSSR_is_collective_opposition = yes
+		has_country_flag = SOV_paranoia_system_active_flag
+		check_variable = { SOV_paranoia > 50 }
+		PUSSR_hero_is_advisor = yes
+		NOT = { has_country_flag = PUSSR_hero_accused_cooldown_flag }
+	}
+
+	mean_time_to_happen = {
+		days = 90
+		modifier = {
+			factor = 0.5
+			check_variable = { SOV_paranoia > 75 }
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = { flag = PUSSR_hero_accused_cooldown_flag days = 120 value = 1 }
+			# the game picks another advisor who could take the blame:
+			# not in exile, not purged yet (the heads of the NKVD are out of reach)
+			random_character = {
+				limit = {
+					is_advisor = yes
+					SOV_character_can_be_purged = yes
+					is_country_leader = no
+					NOT = { is_character = SOV_PUSSR_traveller }
+					NOT = { PUSSR_is_nkvd_head = yes }
+				}
+				set_character_flag = PUSSR_scapegoat_flag
+			}
+		}
+	}
+
+	# The purge: the game is over
+	option = {
+		name = pussr.1.a
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			every_character = {
+				limit = { has_character_flag = PUSSR_scapegoat_flag }
+				clr_character_flag = PUSSR_scapegoat_flag
+			}
+		}
+		PUSSR_game_over_effect = yes
+	}
+
+	# It is all slander (as when an accused advisor is not purged in vanilla)
+	option = {
+		name = pussr.1.b
+		ai_chance = { base = 10 }
+		trigger = {
+			has_political_power > 0
+		}
+		add_political_power = -50
+		PUSSR_paranoia_plus_10_effect = yes
+		hidden_effect = {
+			every_character = {
+				limit = { has_character_flag = PUSSR_scapegoat_flag }
+				clr_character_flag = PUSSR_scapegoat_flag
+			}
+		}
+	}
+
+	# Another advisor is purged instead
+	option = {
+		name = pussr.1.c
+		ai_chance = { base = 5 }
+		trigger = {
+			any_character = { has_character_flag = PUSSR_scapegoat_flag }
+		}
+
+		custom_effect_tooltip = SOV_characters_will_be_purged_tt
+		character_list_tooltip = {
+			limit = {
+				has_character_flag = PUSSR_scapegoat_flag
+			}
+		}
+
+		# what the opposition gains depends on who the advisor is
+		if = { # the navy
+			limit = {
+				any_character = {
+					has_character_flag = PUSSR_scapegoat_flag
+					OR = {
+						has_advisor_role = navy_chief
+						is_navy_leader = yes
+					}
+				}
+			}
+			SOV_paranoia_medium_decrease_effect = yes
+			PUSSR_increase_navy_support_small_effect = yes
+		}
+		else_if = { # the army and the air force
+			limit = {
+				any_character = {
+					has_character_flag = PUSSR_scapegoat_flag
+					OR = {
+						has_advisor_role = army_chief
+						has_advisor_role = air_chief
+						has_advisor_role = high_command
+						has_advisor_role = theorist
+					}
+				}
+			}
+			SOV_paranoia_medium_decrease_effect = yes
+			PUSSR_increase_army_support_small_effect = yes
+		}
+		else = { # a political advisor: as the vanilla "advisor accused" purge
+			SOV_paranoia_high_decrease_effect = yes
+		}
+
+		hidden_effect = {
+			every_character = {
+				limit = { has_character_flag = PUSSR_scapegoat_flag }
+				clr_character_flag = PUSSR_scapegoat_flag
+				SOV_purge_character_effect = yes
+			}
+			SOV_paranoia_update_portraits_ui = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 3. Game over (hidden): the Stalinist USSR created by PUSSR_game_over_effect
+#    absorbs the player's country. ROOT = the new Stalinist USSR.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.3
+	title = pussr.3.t
+	desc = pussr.3.d
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		annex_country = {
+			target = SOV
+			transfer_troops = yes
+		}
+		if = {
+			limit = { 219 = { is_owned_and_controlled_by = ROOT } }
+			set_capital = {
+				state = 219
+				remember_old_capital = no
+			}
+		}
+		load_focus_tree = { tree = soviet_focus keep_completed = yes }
+		uncomplete_national_focus = {
+			focus = PUSSR_critical_theory
+			uncomplete_children = yes
+		}
+		complete_national_focus = SOV_the_path_of_marxism_leninism
+		complete_national_focus = SOV_the_centre
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 5. Dispatcher of Stalin's focuses (hidden): copy of the vanilla
+#    NSB_soviet_civil_war_common.005 that activates our copies of his focus missions
+#    (PUSSR_generated_decisions.txt). The flags are the vanilla ones.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.5
+	title = pussr.5.t
+	desc = pussr.5.d
+	is_triggered_only = yes
+	hidden = yes
+
+	trigger = {
+		PUSSR_is_collective_opposition = yes
+	}
+
+	option = {
+		name = pussr.5.a
+		if = {
+			limit = { NOT = { has_country_flag = SOV_the_stalin_constitution_completed_flag } }
+			activate_mission = PUSSR_stalin_the_stalin_constitution_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_the_zinovyevite_terrorist_center_completed_flag } }
+			activate_mission = PUSSR_stalin_the_zinovyevite_terrorist_center_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_the_anti_soviet_trotskyist_center_completed_flag } }
+			activate_mission = PUSSR_stalin_the_anti_soviet_trotskyist_center_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_the_workers_dictatorship_completed_flag } }
+			activate_mission = PUSSR_stalin_the_workers_dictatorship_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_the_military_conspiracy_completed_flag } }
+			activate_mission = PUSSR_stalin_the_military_conspiracy_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_socialism_in_one_country_completed_flag } }
+			activate_mission = PUSSR_stalin_socialism_in_one_country_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_secure_the_administration_completed_flag } }
+			activate_mission = PUSSR_stalin_secure_the_administration_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_the_bloc_of_rights_and_trotskyites_completed_flag } }
+			activate_mission = PUSSR_stalin_the_bloc_of_rights_and_trotskyites_mission
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = SOV_behead_the_snake_completed_flag } }
+			activate_mission = PUSSR_stalin_behead_the_snake_mission
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 10. The Politburo elections (5 days after the elections to the Supreme Soviet)
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.10
+	title = pussr.10.t
+	desc = {
+		text = pussr.10.d_stalin_dead
+		trigger = { NOT = { has_character = SOV_iosif_stalin } }
+	}
+	desc = {
+		text = pussr.10.d
+		trigger = { has_character = SOV_iosif_stalin }
+	}
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_recalculate_support_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.10.a
+		if = {
+			limit = { has_character = SOV_iosif_stalin }
+			custom_effect_tooltip = PUSSR_elections_chance_tt
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_elections_stalin_dead_tt
+		}
+		hidden_effect = {
+			set_country_flag = PUSSR_coup_started_flag
+			set_temp_variable_to_random = {
+				var = pussr_roll
+				min = 0
+				max = 100
+			}
+			if = { # Stalin is dead: nobody stands in the way
+				limit = { NOT = { has_character = SOV_iosif_stalin } }
+				country_event = { id = pussr.11 hours = 12 }
+			}
+			else_if = { # bloodless change of power: the chance equals the popular support
+				limit = { check_variable = { pussr_roll < PUSSR_popular_support } }
+				country_event = { id = pussr.11 hours = 12 }
+			}
+			else_if = { # nobody is left to rebel
+				limit = {
+					NOT = {
+						any_owned_state = {
+							is_fully_controlled_by = ROOT
+							NOT = { has_state_flag = PUSSR_opposition_state }
+						}
+					}
+				}
+				country_event = { id = pussr.11 hours = 12 }
+			}
+			else = {
+				country_event = { id = pussr.12 hours = 12 }
+			}
+		}
+	}
+}
+
+# 11. Bloodless change of power
+country_event = {
+	id = pussr.11
+	title = pussr.11.t
+	desc = {
+		text = pussr.11.d_stalin_dead
+		trigger = { NOT = { has_character = SOV_iosif_stalin } }
+	}
+	desc = {
+		text = pussr.11.d
+		trigger = { has_character = SOV_iosif_stalin }
+	}
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.11.a
+		PUSSR_hero_takes_power_effect = yes
+		if = {
+			limit = { has_character = SOV_iosif_stalin }
+			retire_character = SOV_iosif_stalin
+		}
+	}
+}
+
+# 12. Civil war: Stalin refuses to step down
+country_event = {
+	id = pussr.12
+	title = pussr.12.t
+	desc = pussr.12.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.12.a
+		custom_effect_tooltip = PUSSR_civil_war_tt
+		PUSSR_start_civil_war_effect = yes
+		PUSSR_hero_takes_power_effect = yes
+	}
+}
+
+# 13. Victory in the civil war (on_civil_war_end)
+country_event = {
+	id = pussr.13
+	title = pussr.13.t
+	desc = pussr.13.d
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.13.a
+		add_stability = 0.10
+		add_war_support = 0.05
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 21-23. Stalin's trial whose defendants we have sent into exile. Stalin still finishes
+#     his focus (the mission gives paranoia +30 as in vanilla), but the ringleaders are
+#     abroad: rank-and-file party members are purged instead. One option: paranoia -50
+#     (as the vanilla trial event) and five more regions join the opposition.
+#     Fired by our copies of Stalin's missions (_dev/build.py, TRIALS).
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.21
+	title = pussr.21.t
+	desc = pussr.21.d
+	picture = GFX_report_event_SOV_purge_administration
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.21.a
+		SOV_paranoia_very_high_decrease_effect = yes
+		PUSSR_add_five_random_regions_effect = yes
+		hidden_effect = { # keeps the vanilla numbering of the trials ("Second Moscow Trial" comes next)
+			add_to_variable = { SOV_moscow_trial_index = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.22
+	title = pussr.22.t
+	desc = pussr.22.d
+	picture = GFX_report_event_SOV_purge_administration
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.22.a
+		SOV_paranoia_very_high_decrease_effect = yes
+		PUSSR_add_five_random_regions_effect = yes
+		hidden_effect = {
+			add_to_variable = { SOV_moscow_trial_index = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.23
+	title = pussr.23.t
+	desc = pussr.23.d
+	picture = GFX_report_event_SOV_purge_administration
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.23.a
+		SOV_paranoia_very_high_decrease_effect = yes
+		PUSSR_add_five_random_regions_effect = yes
+		hidden_effect = {
+			add_to_variable = { SOV_moscow_trial_index = 1 }
+		}
+	}
+}

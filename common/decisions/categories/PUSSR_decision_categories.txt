@@ -1,0 +1,46 @@
+###############################################################################
+# Progressive USSR - decision categories
+###############################################################################
+
+# The opposition: headquarters (focus 2), NKVD and exile (focus 3), recruitment and
+# Stalin's terror (focus 4), assassination (focus 9), Politburo elections (focus 10).
+# The inspections of focus 5 live in the vanilla category SOV_paranoia_system.
+PUSSR_opposition_category = {
+	icon = GFX_decision_category_SOV_civil_war
+	picture = GFX_decision_cat_picture_soviet_civil_war
+	priority = 106
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		has_completed_focus = PUSSR_critical_theory
+		NOT = { has_country_flag = PUSSR_hero_in_power_flag }
+		NOT = { has_global_flag = PUSSR_hero_purged_flag }
+	}
+
+	highlight_states = { # the whole opposition territory as one outline
+		highlight_states_trigger = {
+			has_state_flag = PUSSR_opposition_state
+		}
+		highlight_color_while_active = 3
+	}
+
+	visible_when_empty = yes
+}
+
+# The hero: change the alias and the look at any time, from the first day of the game
+PUSSR_traveller_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 107
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		is_ai = no
+		NOT = { has_global_flag = PUSSR_hero_purged_flag }
+	}
+}

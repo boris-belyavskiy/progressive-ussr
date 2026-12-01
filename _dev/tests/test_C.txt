@@ -1,0 +1,34 @@
+# TEMPORARY integration test (never ships with the mod): peaceful change of power, then game over path
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST C start"
+				complete_national_focus = PUSSR_critical_theory
+				activate_advisor = SOV_PUSSR_traveller
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_hero_takes_power_effect = yes
+				retire_character = SOV_iosif_stalin
+				log = "PUSSRTEST peaceful: leader=[SOV.GetLeader] ideology=[SOV.GetRulingIdeology]"
+				if = {
+					limit = { PUSSR_hero_is_advisor = yes }
+					log = "PUSSRTEST ERROR the hero is still an advisor"
+				}
+				if = {
+					limit = { has_country_flag = SOV_paranoia_system_active_flag }
+					log = "PUSSRTEST ERROR paranoia still active"
+				}
+				country_event = { id = pussr.13 days = 2 }
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST weekly country [THIS.GetTag] [THIS.GetName] leader=[THIS.GetLeader]"
+			}
+		}
+	}
+}

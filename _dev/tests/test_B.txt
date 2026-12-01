@@ -1,0 +1,75 @@
+# TEMPORARY integration test (never ships with the mod): the civil war outcome
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST B start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				log = "PUSSRTEST before war: support=[?PUSSR_popular_support] army=[?PUSSR_army_support] navy=[?PUSSR_navy_support] leader=[SOV.GetLeader]"
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				PUSSR_hero_takes_power_effect = yes
+				log = "PUSSRTEST after war start: leader=[SOV.GetLeader] capital=[SOV.Capital.GetName]"
+				log = "PUSSRTEST stalin capital var=[?PUSSR_stalinist_capital] name=[?PUSSR_stalinist_capital.GetName]"
+				if = {
+					limit = { PUSSR_hero_is_advisor = yes }
+					log = "PUSSRTEST ERROR the hero is still an advisor"
+				}
+				if = {
+					limit = { has_war_with = SOS }
+					log = "PUSSRTEST at war with SOS"
+				}
+				if = {
+					limit = { has_character = SOV_genrikh_yagoda }
+					log = "PUSSRTEST Yagoda is with the opposition"
+				}
+				if = {
+					limit = { has_character = SOV_mikhail_kalinin }
+					log = "PUSSRTEST Kalinin is with the opposition"
+				}
+				if = {
+					limit = { has_character = SOV_iosif_stalin }
+					log = "PUSSRTEST ERROR Stalin is still in SOV"
+				}
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
+				log = "PUSSRTEST SOV states=[?t_n] divisions=[?num_divisions]"
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					NOT = { tag = SOV }
+				}
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
+				log = "PUSSRTEST other side: [THIS.GetTag] [THIS.GetName] leader=[THIS.GetLeader] capital=[THIS.Capital.GetName] states=[?t_n] divisions=[?num_divisions]"
+				if = {
+					limit = { has_completed_focus = SOV_the_centre }
+					log = "PUSSRTEST other side has The Centre completed"
+				}
+				if = {
+					limit = { has_completed_focus = PUSSR_critical_theory }
+					log = "PUSSRTEST ERROR other side still has our root"
+				}
+			}
+		}
+	}
+}

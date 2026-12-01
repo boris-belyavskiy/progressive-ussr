@@ -1,0 +1,25 @@
+# TEMPORARY integration test: the hero is purged -> game over
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST E start"
+				complete_national_focus = PUSSR_critical_theory
+				activate_advisor = SOV_PUSSR_traveller
+				PUSSR_game_over_effect = yes
+				log = "PUSSRTEST E game over effect done"
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
+				log = "PUSSRTEST E country [THIS.GetTag] leader=[THIS.GetLeader] capital=[THIS.Capital.GetName] states=[?t_n]"
+			}
+		}
+	}
+}

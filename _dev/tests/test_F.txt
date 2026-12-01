@@ -1,0 +1,118 @@
+# TEMPORARY integration test (never ships with the mod): the AI plays the USSR on our path.
+# Run as another country (-start_tag=LUX): the focuses are completed by this script on fixed dates,
+# the decisions (HQ, recruitment, NKVD, exile, inspections) are taken by the AI itself.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST F start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_political_purge_campaign
+				SOV_initiate_paranoia_effect = yes
+				add_political_power = 600
+				log = "PUSSRTEST F setup done pp=[?political_power]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					has_variable = PUSSR_hq_state
+					NOT = { has_completed_focus = PUSSR_standard_party_exam }
+				}
+				log = "PUSSRTEST F HQ exists -> focus 4"
+				complete_national_focus = PUSSR_standard_party_exam
+			}
+			if = {
+				limit = {
+					date > 1936.6.1
+					has_completed_focus = PUSSR_standard_party_exam
+					NOT = { has_completed_focus = PUSSR_civic_rating }
+				}
+				set_temp_variable = { t_before = PUSSR_weight_opposition }
+				complete_national_focus = PUSSR_civic_rating
+				log = "PUSSRTEST F focus 6 done: weight [?t_before] -> [?PUSSR_weight_opposition] paranoia=[?SOV_paranoia]"
+			}
+			if = {
+				limit = {
+					date > 1936.9.1
+					has_completed_focus = PUSSR_civic_rating
+					NOT = { has_completed_focus = PUSSR_new_constitution_draft }
+				}
+				complete_national_focus = PUSSR_new_constitution_draft
+				log = "PUSSRTEST F focus 7 done: weight=[?PUSSR_weight_opposition] paranoia=[?SOV_paranoia]"
+			}
+			if = {
+				limit = {
+					date > 1936.12.1
+					has_completed_focus = PUSSR_new_constitution_draft
+					NOT = { has_completed_focus = PUSSR_local_and_regional_elections }
+				}
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_conspiracy_against_stalin
+				log = "PUSSRTEST F focuses 8 and 9 done: weight=[?PUSSR_weight_opposition] paranoia=[?SOV_paranoia]"
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			set_temp_variable = { t_terror = 0 }
+			set_temp_variable = { t_opp = 0 }
+			every_owned_state = {
+				limit = { has_state_flag = PUSSR_terror_state }
+				add_to_temp_variable = { t_terror = 1 }
+			}
+			every_owned_state = {
+				limit = { has_state_flag = PUSSR_opposition_state }
+				add_to_temp_variable = { t_opp = 1 }
+			}
+			set_temp_variable = { t_exiled = 0 }
+			every_character = {
+				limit = { has_character_flag = PUSSR_exiled_flag }
+				add_to_temp_variable = { t_exiled = 1 }
+			}
+			log = "PUSSRTEST W pp=[?political_power|0] par=[?SOV_paranoia|0] hq=[?PUSSR_hq_state] opp=[?t_opp] terror=[?t_terror] pop=[?PUSSR_popular_support|2] army=[?PUSSR_army_support|3] navy=[?PUSSR_navy_support|3] air=[?PUSSR_air_support|3] popbonus=[?PUSSR_popular_support_bonus] nkvd=[?PUSSR_nkvd_divisions] exiled=[?t_exiled]"
+			if = {
+				limit = { PUSSR_has_recruited_nkvd_head = yes }
+				log = "PUSSRTEST W nkvd head recruited"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_zinovyevites_exiled_flag }
+				log = "PUSSRTEST W zinovyevites exiled"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_left_exiled_flag }
+				log = "PUSSRTEST W left exiled"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_right_exiled_flag }
+				log = "PUSSRTEST W right exiled"
+			}
+			if = {
+				limit = { has_country_flag = SOV_the_zinovyevite_terrorist_center_completed_flag }
+				log = "PUSSRTEST W stalin zinovyevite focus completed"
+			}
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_zinovyevite_terrorist_center_mission }
+				log = "PUSSRTEST W stalin zinovyevite mission active"
+			}
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_anti_soviet_trotskyist_center_mission }
+				log = "PUSSRTEST W stalin trotskyist mission active"
+			}
+			if = {
+				limit = { PUSSR_has_terror_mission = yes }
+				log = "PUSSRTEST W terror mission active"
+			}
+			if = {
+				limit = { has_country_flag = SOV_assassinated_stalin_flag }
+				log = "PUSSRTEST W stalin assassinated"
+			}
+		}
+	}
+}

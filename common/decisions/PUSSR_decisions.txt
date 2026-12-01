@@ -1,0 +1,1000 @@
+###############################################################################
+# Progressive USSR - decisions
+# Recruitment of regions, Stalin's terror, map markers and Stalin's focus missions
+# are generated: PUSSR_generated_decisions.txt (by _dev/build.py)
+#
+# Conditions under "visible" are wrapped in hidden_trigger wherever the decision has
+# cancel_if_not_visible: otherwise the game lists them raw under "will be cancelled if".
+###############################################################################
+
+PUSSR_opposition_category = {
+
+	###########################################################################
+	### Focus 2: the headquarters - Moscow or Leningrad (only one).
+	### 25 political power, 7 days, paranoia +15 if it is already active.
+	### Same pattern as the vanilla opposition HQ: a targeted decision on the map.
+	### Once it works, the marker PUSSR_hq_marker (generated file) stays on the map.
+	###########################################################################
+	PUSSR_create_hq_moscow = {
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		targets = { state = 219 }
+		target_trigger = {
+			FROM = { state = 219 }
+		}
+		on_map_mode = map_and_decisions_view
+
+		# HQ building + the hero, following the look the player has chosen for the hero
+		icon = {
+			key = GFX_decision_PUSSR_place_hq_female
+			trigger = { ROOT = { has_country_flag = PUSSR_look_2 } }
+		}
+		icon = {
+			key = GFX_decision_PUSSR_place_hq_robot
+			trigger = { ROOT = { has_country_flag = PUSSR_look_3 } }
+		}
+		icon = {
+			key = GFX_decision_PUSSR_place_hq_male
+			trigger = {
+				ROOT = {
+					NOT = { has_country_flag = PUSSR_look_2 }
+					NOT = { has_country_flag = PUSSR_look_3 }
+				}
+			}
+		}
+
+		visible = {
+			has_completed_focus = PUSSR_lead_ideological_apparatus
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+			NOT = { has_variable = PUSSR_hq_state } # gone once the HQ works
+			219 = { is_owned_by = ROOT }
+			OR = { # while the HQ is being set up only the chosen city stays
+				NOT = { has_country_flag = PUSSR_hq_selected_flag }
+				219 = { has_state_flag = PUSSR_hq_selected_state }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_hq_not_chosen_tt
+				NOT = { has_country_flag = PUSSR_hq_selected_flag }
+			}
+			219 = { is_controlled_by = ROOT }
+		}
+
+		cost = 25
+		days_remove = 7
+		fire_only_once = no
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			set_country_flag = PUSSR_hq_selected_flag
+			219 = {
+				set_state_flag = PUSSR_hq_selected_state
+				set_state_flag = PUSSR_recruiting_state
+				PUSSR_unlock_terror_in_macro_region_effect = yes
+			}
+			PUSSR_paranoia_plus_15_effect = yes
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_create_hq_tt
+			set_variable = { PUSSR_hq_state = 219 }
+			219 = {
+				set_state_flag = PUSSR_hq_state
+				PUSSR_join_opposition_effect = yes
+			}
+			hidden_effect = { PUSSR_recalculate_support_effect = yes }
+		}
+
+		cancel_trigger = {
+			hidden_trigger = { 219 = { NOT = { is_controlled_by = ROOT } } }
+		}
+		cancel_effect = {
+			clr_country_flag = PUSSR_hq_selected_flag
+			219 = {
+				clr_state_flag = PUSSR_hq_selected_state
+				clr_state_flag = PUSSR_recruiting_state
+			}
+		}
+	}
+
+	PUSSR_create_hq_leningrad = {
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		targets = { state = 195 }
+		target_trigger = {
+			FROM = { state = 195 }
+		}
+		on_map_mode = map_and_decisions_view
+
+		# HQ building + the hero, following the look the player has chosen for the hero
+		icon = {
+			key = GFX_decision_PUSSR_place_hq_female
+			trigger = { ROOT = { has_country_flag = PUSSR_look_2 } }
+		}
+		icon = {
+			key = GFX_decision_PUSSR_place_hq_robot
+			trigger = { ROOT = { has_country_flag = PUSSR_look_3 } }
+		}
+		icon = {
+			key = GFX_decision_PUSSR_place_hq_male
+			trigger = {
+				ROOT = {
+					NOT = { has_country_flag = PUSSR_look_2 }
+					NOT = { has_country_flag = PUSSR_look_3 }
+				}
+			}
+		}
+
+		visible = {
+			has_completed_focus = PUSSR_lead_ideological_apparatus
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+			NOT = { has_variable = PUSSR_hq_state } # gone once the HQ works
+			195 = { is_owned_by = ROOT }
+			OR = { # while the HQ is being set up only the chosen city stays
+				NOT = { has_country_flag = PUSSR_hq_selected_flag }
+				195 = { has_state_flag = PUSSR_hq_selected_state }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_hq_not_chosen_tt
+				NOT = { has_country_flag = PUSSR_hq_selected_flag }
+			}
+			195 = { is_controlled_by = ROOT }
+		}
+
+		cost = 25
+		days_remove = 7
+		fire_only_once = no
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			set_country_flag = PUSSR_hq_selected_flag
+			195 = {
+				set_state_flag = PUSSR_hq_selected_state
+				set_state_flag = PUSSR_recruiting_state
+				PUSSR_unlock_terror_in_macro_region_effect = yes
+			}
+			PUSSR_paranoia_plus_15_effect = yes
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_create_hq_tt
+			set_variable = { PUSSR_hq_state = 195 }
+			195 = {
+				set_state_flag = PUSSR_hq_state
+				PUSSR_join_opposition_effect = yes
+			}
+			hidden_effect = { PUSSR_recalculate_support_effect = yes }
+		}
+
+		cancel_trigger = {
+			hidden_trigger = { 195 = { NOT = { is_controlled_by = ROOT } } }
+		}
+		cancel_effect = {
+			clr_country_flag = PUSSR_hq_selected_flag
+			195 = {
+				clr_state_flag = PUSSR_hq_selected_state
+				clr_state_flag = PUSSR_recruiting_state
+			}
+		}
+	}
+
+	###########################################################################
+	### Focus 3: recruit the head of the NKVD - as the vanilla
+	### SOV_the_head_of_the_nkvd_yagoda / _yezhov (50 political power, paranoia may grow),
+	### but faster: Yagoda 30 days (vanilla 60), Yezhov 60 days (vanilla 90) - otherwise
+	### there is no time to send the Zinovyevites into exile before their trial.
+	### Beriya cannot be recruited. If the recruited head is purged, his successor can be
+	### recruited again.
+	###########################################################################
+	PUSSR_recruit_nkvd_yagoda = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		available = {
+			always = yes
+		}
+
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = { base = 100 }
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_infiltrate_the_nkvd
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+				has_idea = SOV_genrikh_yagoda
+				SOV_genrikh_yagoda = {
+					NOT = { has_character_flag = PUSSR_nkvd_recruited_flag }
+				}
+			}
+		}
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			random_list = {
+				50 = { SOV_paranoia_very_low_increase_effect = yes }
+				30 = { SOV_paranoia_low_increase_effect = yes }
+				20 = { SOV_paranoia_medium_increase_effect = yes }
+			}
+		}
+
+		remove_effect = {
+			SOV_genrikh_yagoda = {
+				set_character_flag = PUSSR_nkvd_recruited_flag
+			}
+			custom_effect_tooltip = PUSSR_recruit_nkvd_head_tt
+		}
+	}
+
+	PUSSR_recruit_nkvd_yezhov = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		available = {
+			always = yes
+		}
+
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		ai_will_do = { base = 100 }
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_infiltrate_the_nkvd
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+				has_idea = SOV_nikolay_yezhov
+				SOV_nikolay_yezhov = {
+					NOT = { has_character_flag = PUSSR_nkvd_recruited_flag }
+				}
+			}
+		}
+		cancel_if_not_visible = yes
+
+		complete_effect = {
+			random_list = {
+				30 = { SOV_paranoia_very_low_increase_effect = yes }
+				50 = { SOV_paranoia_low_increase_effect = yes }
+				20 = { SOV_paranoia_medium_increase_effect = yes }
+			}
+		}
+
+		remove_effect = {
+			SOV_nikolay_yezhov = {
+				set_character_flag = PUSSR_nkvd_recruited_flag
+			}
+			custom_effect_tooltip = PUSSR_recruit_nkvd_head_tt
+		}
+	}
+
+	###########################################################################
+	### Focus 3: expand the military units of the NKVD - copy of the vanilla
+	### SOV_expand_nkvd_opposition (40 political power, 60 days, 120 days cooldown,
+	### paranoia may grow): five NKVD divisions that stay with us in a civil war.
+	###########################################################################
+	PUSSR_expand_nkvd = {
+		icon = GFX_decision_generic_police_action
+		allowed = { original_tag = SOV }
+
+		available = {
+			always = yes
+		}
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_infiltrate_the_nkvd
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+			}
+		}
+		cancel_if_not_visible = yes
+
+		cost = 40
+		days_remove = 60
+		days_re_enable = 120
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			random_list = {
+				20 = { }
+				60 = { SOV_paranoia_very_low_increase_effect = yes }
+				20 = { SOV_paranoia_low_increase_effect = yes }
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_expand_nkvd_tt
+			add_to_variable = { PUSSR_nkvd_divisions = 5 }
+			hidden_effect = {
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"NKVD Pogranichnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 5
+					}
+				}
+			}
+		}
+	}
+
+	###########################################################################
+	### Focus 3: secret exile of Stalin's opponents - 25 political power, 30 days,
+	### the paranoia may grow (a random amount, as with the recruitment of the head of the
+	### NKVD: 50% +5, 30% +10, 20% +20); five random regions join the opposition when it is done.
+	### Blocked until the acting head of the NKVD is recruited; one group at a time;
+	### those already purged cannot be saved (a group nobody is left of disappears).
+	### The groups follow Stalin's trials (group lists: PUSSR_scripted_triggers.txt).
+	###########################################################################
+
+	# The Zinovyevites: the defendants of the "Zinovyevite Terrorist Centre" focus
+	PUSSR_exile_zinovyevites = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_infiltrate_the_nkvd
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+				NOT = { has_country_flag = PUSSR_zinovyevites_exiled_flag }
+				any_character = {
+					PUSSR_is_zinovyevite_group = yes
+					PUSSR_can_be_exiled = yes
+				}
+			}
+		}
+		cancel_if_not_visible = yes
+
+		available = {
+			PUSSR_has_recruited_nkvd_head = yes
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_one_exile_at_a_time_tt
+				NOT = { has_country_flag = PUSSR_exile_in_progress_flag }
+			}
+		}
+
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			set_country_flag = { flag = PUSSR_exile_in_progress_flag days = 30 value = 1 }
+			random_list = {
+				50 = { SOV_paranoia_very_low_increase_effect = yes }
+				30 = { SOV_paranoia_low_increase_effect = yes }
+				20 = { SOV_paranoia_medium_increase_effect = yes }
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_exile_zinovyevites_tt
+			hidden_effect = {
+				every_character = {
+					limit = {
+						PUSSR_is_zinovyevite_group = yes
+						PUSSR_can_be_exiled = yes
+					}
+					PUSSR_exile_character_effect = yes
+				}
+				set_country_flag = PUSSR_zinovyevites_exiled_flag
+				clr_country_flag = PUSSR_exile_in_progress_flag
+			}
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	# The Left: the defendants of the "Anti-Soviet Trotskyist Centre" focus
+	PUSSR_exile_left = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_infiltrate_the_nkvd
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+				NOT = { has_country_flag = PUSSR_left_exiled_flag }
+				any_character = {
+					PUSSR_is_left_group = yes
+					PUSSR_can_be_exiled = yes
+				}
+			}
+		}
+		cancel_if_not_visible = yes
+
+		available = {
+			PUSSR_has_recruited_nkvd_head = yes
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_one_exile_at_a_time_tt
+				NOT = { has_country_flag = PUSSR_exile_in_progress_flag }
+			}
+		}
+
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			set_country_flag = { flag = PUSSR_exile_in_progress_flag days = 30 value = 1 }
+			random_list = {
+				50 = { SOV_paranoia_very_low_increase_effect = yes }
+				30 = { SOV_paranoia_low_increase_effect = yes }
+				20 = { SOV_paranoia_medium_increase_effect = yes }
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_exile_left_tt
+			hidden_effect = {
+				every_character = {
+					limit = {
+						PUSSR_is_left_group = yes
+						PUSSR_can_be_exiled = yes
+					}
+					PUSSR_exile_character_effect = yes
+				}
+				set_country_flag = PUSSR_left_exiled_flag
+				clr_country_flag = PUSSR_exile_in_progress_flag
+			}
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	# The Right: the defendants of the "Bloc of Rights and Trotskyites" focus
+	PUSSR_exile_right = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_infiltrate_the_nkvd
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+				NOT = { has_country_flag = PUSSR_right_exiled_flag }
+				any_character = {
+					PUSSR_is_right_group = yes
+					PUSSR_can_be_exiled = yes
+				}
+			}
+		}
+		cancel_if_not_visible = yes
+
+		available = {
+			PUSSR_has_recruited_nkvd_head = yes
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_one_exile_at_a_time_tt
+				NOT = { has_country_flag = PUSSR_exile_in_progress_flag }
+			}
+		}
+
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			set_country_flag = { flag = PUSSR_exile_in_progress_flag days = 30 value = 1 }
+			random_list = {
+				50 = { SOV_paranoia_very_low_increase_effect = yes }
+				30 = { SOV_paranoia_low_increase_effect = yes }
+				20 = { SOV_paranoia_medium_increase_effect = yes }
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_exile_right_tt
+			hidden_effect = {
+				every_character = {
+					limit = {
+						PUSSR_is_right_group = yes
+						PUSSR_can_be_exiled = yes
+					}
+					PUSSR_exile_character_effect = yes
+				}
+				set_country_flag = PUSSR_right_exiled_flag
+				clr_country_flag = PUSSR_exile_in_progress_flag
+			}
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	###########################################################################
+	### Focus 9: assassinate Stalin - terms of the vanilla SOV_assassinate_stalin
+	### (50 political power, 14 days, 30 days before the next attempt), but the chance
+	### equals the popular support at the moment the decision is taken.
+	### Only possible while the recruited head of the NKVD is in office.
+	###########################################################################
+	PUSSR_assassinate_stalin = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		visible = {
+			hidden_trigger = {
+				has_completed_focus = PUSSR_conspiracy_against_stalin
+				NOT = { has_country_flag = PUSSR_coup_started_flag }
+				has_character = SOV_iosif_stalin
+			}
+		}
+		cancel_if_not_visible = yes
+
+		available = {
+			PUSSR_has_recruited_nkvd_head = yes
+		}
+
+		cost = 50
+		days_remove = 14
+		days_re_enable = 30
+
+		fixed_random_seed = no
+
+		ai_will_do = { base = 100 }
+
+		complete_effect = {
+			custom_effect_tooltip = PUSSR_assassinate_stalin_chance_tt
+			hidden_effect = {
+				PUSSR_recalculate_support_effect = yes
+				set_variable = { PUSSR_assassination_chance = PUSSR_popular_support }
+			}
+		}
+
+		cancel_trigger = { # the plot falls apart if the recruited head of the NKVD is gone
+			hidden_trigger = {
+				NOT = { PUSSR_has_recruited_nkvd_head = yes }
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_assassinate_stalin_outcome_tt
+			hidden_effect = {
+				set_temp_variable_to_random = {
+					var = pussr_roll
+					min = 0
+					max = 100
+				}
+				if = {
+					limit = { check_variable = { pussr_roll < PUSSR_assassination_chance } }
+					# success: what the vanilla decision does
+					retire_character = SOV_iosif_stalin
+					SOV_promote_to_country_leader_beriya = yes
+					news_event = {
+						id = NSB_soviet_communist_civil_war.009
+					}
+					subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 2 }
+					SOV_paranoia_modifier_update_gui_tooltip = yes
+					# SOV_assassinated_stalin_flag is not set on purpose: in vanilla it only unlocks the
+					# vanilla "Loosen prohibitions in military academies" (our path has its own three
+					# decisions, PUSSR_loosen_prohibitions_*) and the two officer rank decisions
+					set_country_flag = PUSSR_assassinated_stalin_flag
+				}
+				else = {
+					SOV_paranoia_very_high_increase_effect = yes
+					news_event = {
+						id = NSB_soviet_communist_civil_war.008
+					}
+				}
+			}
+		}
+	}
+
+	###########################################################################
+	### Focus 10: the Politburo elections - a 5-day timer started by the focus
+	###########################################################################
+	PUSSR_politburo_elections_mission = {
+		icon = GFX_decision_generic_political_discourse
+		priority = 20
+		allowed = { original_tag = SOV }
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		is_good = yes
+
+		days_mission_timeout = 5
+		fire_only_once = yes
+
+		activation = {
+			always = no # activated by the focus
+		}
+
+		visible = {
+			hidden_trigger = { NOT = { has_country_flag = PUSSR_coup_started_flag } }
+		}
+
+		timeout_effect = {
+			custom_effect_tooltip = PUSSR_politburo_elections_tt
+			hidden_effect = {
+				country_event = { id = pussr.10 }
+			}
+		}
+	}
+}
+
+###############################################################################
+### Focus 5: inspections "like Stalin's" - copies of the vanilla
+### SOV_inspection_in_the_administration / _army / _navy / _airforce, which the
+### vanilla shows to the Centre path only. Same cost and duration (variables from
+### the vanilla history file), same purge and paranoia effects, but:
+###   - the cooldown is 90 days (vanilla 180);
+###   - Stalin purges, the opposition gains: popular support (administration) or
+###     army / navy / air force support +2%;
+###   - five random regions join the opposition.
+###############################################################################
+SOV_paranoia_system = {
+
+	PUSSR_inspection_in_the_administration = {
+		priority = 305
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 100 }
+
+		available = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			custom_trigger_tooltip = {
+				tooltip = SOV_paranoia_administration_purgeable_tt
+				OR = {
+					any_character = {
+						is_character_slot = political_advisor
+						SOV_character_can_be_purged = yes
+					}
+					NOT = { has_idea = SOV_understaffed_bureaucracy }
+					NOT = { has_idea = SOV_lavrenty_beriya }
+				}
+			}
+			NOT = { has_country_flag = SOV_paranoia_conducting_inspection_flag }
+		}
+
+		visible = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			has_completed_focus = PUSSR_political_purge_campaign
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+			NOT = { SOV_is_stalinist = yes }
+		}
+
+		cost = SOV_paranoia_inspection_decision_cost
+		days_remove = SOV_paranoia_inspection_remove_days
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = SOV_paranoia_conducting_inspection_flag # no random purges while this is active
+		}
+
+		remove_effect = {
+			clr_country_flag = SOV_paranoia_conducting_inspection_flag
+			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
+
+			SOV_pick_regular_purge_administration_type_effect = yes
+			SOV_paranoia_low_decrease_effect = yes
+			PUSSR_inspection_popular_support_effect = yes
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	PUSSR_inspection_in_the_army = {
+		priority = 304
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 100 }
+
+		available = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			custom_trigger_tooltip = {
+				tooltip = SOV_paranoia_army_purgeable_tt
+				OR = {
+					any_army_leader = {
+						SOV_character_can_be_purged = yes
+					}
+					NOT = { has_idea = SOV_anti_soviet_military_thinking_banned_army }
+					NOT = { has_idea = SOV_training_activities_curtailed }
+				}
+			}
+			NOT = { has_country_flag = SOV_paranoia_conducting_inspection_flag }
+		}
+
+		visible = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			has_completed_focus = PUSSR_political_purge_campaign
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+			NOT = { SOV_is_stalinist = yes }
+		}
+
+		cost = SOV_paranoia_inspection_decision_cost
+		days_remove = SOV_paranoia_inspection_remove_days
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = SOV_paranoia_conducting_inspection_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = SOV_paranoia_conducting_inspection_flag
+			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
+
+			SOV_pick_regular_purge_army_type_effect = yes
+			SOV_paranoia_medium_decrease_effect = yes
+			PUSSR_inspection_army_support_effect = yes
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	PUSSR_inspection_in_the_navy = {
+		priority = 303
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 100 }
+
+		available = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			custom_trigger_tooltip = {
+				tooltip = SOV_paranoia_navy_purgeable_tt
+				OR = {
+					any_navy_leader = {
+						SOV_character_can_be_purged = yes
+					}
+					NOT = { has_idea = SOV_anti_soviet_military_thinking_banned_navy }
+					NOT = { has_idea = SOV_shipyard_staff_purged }
+				}
+			}
+			NOT = { has_country_flag = SOV_paranoia_conducting_inspection_flag }
+		}
+
+		visible = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			has_completed_focus = PUSSR_political_purge_campaign
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+			NOT = { SOV_is_stalinist = yes }
+		}
+
+		cost = SOV_paranoia_inspection_decision_cost
+		days_remove = SOV_paranoia_inspection_remove_days
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = SOV_paranoia_conducting_inspection_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = SOV_paranoia_conducting_inspection_flag
+			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
+
+			SOV_pick_regular_purge_navy_type_effect = yes
+			SOV_paranoia_low_decrease_effect = yes
+			PUSSR_inspection_navy_support_effect = yes
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	PUSSR_inspection_in_the_airforce = {
+		priority = 302
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 100 }
+
+		available = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			custom_trigger_tooltip = {
+				tooltip = SOV_paranoia_airforce_purgeable_tt
+				OR = {
+					NOT = { has_idea = SOV_anti_soviet_military_thinking_banned_airforce }
+					NOT = { has_idea = SOV_ground_based_training }
+				}
+			}
+			NOT = { has_country_flag = SOV_paranoia_conducting_inspection_flag }
+		}
+
+		visible = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			has_completed_focus = PUSSR_political_purge_campaign
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+			NOT = { SOV_is_stalinist = yes }
+		}
+
+		cost = SOV_paranoia_inspection_decision_cost
+		days_remove = SOV_paranoia_inspection_remove_days
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = SOV_paranoia_conducting_inspection_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = SOV_paranoia_conducting_inspection_flag
+			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
+
+			SOV_pick_regular_purge_airforce_type_effect = yes
+			SOV_paranoia_low_decrease_effect = yes
+			PUSSR_inspection_air_support_effect = yes
+			PUSSR_add_five_random_regions_effect = yes
+		}
+	}
+
+	###########################################################################
+	### After the change of power: loosen the prohibitions in the military academies.
+	### Vanilla has one decision for all three (50 political power, 30 days, -20% command
+	### power and political power gain while it runs) and shows it to Stalin and the
+	### vanilla oppositions only. Ours: one decision per branch, available 90 days after
+	### the paranoia has ended, each costs 25 experience of its own branch.
+	###########################################################################
+	PUSSR_loosen_prohibitions_army = {
+		priority = 300
+		icon = generic_brainwash
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_country_flag = PUSSR_hero_in_power_flag
+			has_idea = SOV_anti_soviet_military_thinking_banned_army
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_paranoia_ended_90_days_tt
+				has_country_flag = { flag = PUSSR_paranoia_ended_flag days > 90 }
+			}
+		}
+
+		custom_cost_trigger = {
+			has_army_experience > 24.99
+		}
+		custom_cost_text = PUSSR_cost_army_xp_25
+
+		days_remove = 30
+
+		modifier = {
+			command_power_gain = -0.2
+			political_power_gain = -0.2
+		}
+
+		complete_effect = {
+			army_experience = -25
+		}
+
+		remove_effect = {
+			remove_ideas = SOV_anti_soviet_military_thinking_banned_army
+		}
+	}
+
+	PUSSR_loosen_prohibitions_navy = {
+		priority = 299
+		icon = generic_brainwash
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_country_flag = PUSSR_hero_in_power_flag
+			has_idea = SOV_anti_soviet_military_thinking_banned_navy
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_paranoia_ended_90_days_tt
+				has_country_flag = { flag = PUSSR_paranoia_ended_flag days > 90 }
+			}
+		}
+
+		custom_cost_trigger = {
+			has_navy_experience > 24.99
+		}
+		custom_cost_text = PUSSR_cost_navy_xp_25
+
+		days_remove = 30
+
+		modifier = {
+			command_power_gain = -0.2
+			political_power_gain = -0.2
+		}
+
+		complete_effect = {
+			navy_experience = -25
+		}
+
+		remove_effect = {
+			remove_ideas = SOV_anti_soviet_military_thinking_banned_navy
+		}
+	}
+
+	PUSSR_loosen_prohibitions_airforce = {
+		priority = 298
+		icon = generic_brainwash
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_country_flag = PUSSR_hero_in_power_flag
+			has_idea = SOV_anti_soviet_military_thinking_banned_airforce
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_paranoia_ended_90_days_tt
+				has_country_flag = { flag = PUSSR_paranoia_ended_flag days > 90 }
+			}
+		}
+
+		custom_cost_trigger = {
+			has_air_experience > 24.99
+		}
+		custom_cost_text = PUSSR_cost_air_xp_25
+
+		days_remove = 30
+
+		modifier = {
+			command_power_gain = -0.2
+			political_power_gain = -0.2
+		}
+
+		complete_effect = {
+			air_experience = -25
+		}
+
+		remove_effect = {
+			remove_ideas = SOV_anti_soviet_military_thinking_banned_airforce
+		}
+	}
+}
+
+###############################################################################
+### The hero (the Traveller): the alias and the look can be changed at any time,
+### for free. Each decision opens a window (interface/PUSSR_identity.gui).
+###############################################################################
+PUSSR_traveller_category = {
+
+	PUSSR_change_alias = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		visible = {
+			is_ai = no
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		ai_will_do = { base = 0 }
+
+		complete_effect = {
+			custom_effect_tooltip = PUSSR_change_alias_tt
+			hidden_effect = { PUSSR_open_name_window_effect = yes }
+		}
+	}
+
+	PUSSR_change_look = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		visible = {
+			is_ai = no
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		ai_will_do = { base = 0 }
+
+		complete_effect = {
+			custom_effect_tooltip = PUSSR_change_look_tt
+			hidden_effect = { PUSSR_open_look_window_effect = yes }
+		}
+	}
+}

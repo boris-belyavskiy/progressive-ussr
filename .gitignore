@@ -1,0 +1,6 @@
+# Local and temporary files: never in the repository
+_dev/local.json
+_dev/tests/logs/
+_dev/vanilla/
+__pycache__/
+*.pyc

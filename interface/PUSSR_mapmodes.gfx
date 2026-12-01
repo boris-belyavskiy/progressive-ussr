@@ -1,0 +1,11 @@
+spriteTypes = {
+	# Icons of the "Collective Opposition" map mode (star frame cut from the vanilla icon strip by _dev/make_icons.py)
+	spriteType = {
+		name = "GFX_mapmode_buttons_deselected_small_pussr_opposition_map_mode"
+		texturefile = "gfx/interface/mapmode/PUSSR_mapmode_deselected_small.dds"
+	}
+	spriteType = {
+		name = "GFX_mapmode_buttons_selected_small_pussr_opposition_map_mode"
+		texturefile = "gfx/interface/mapmode/PUSSR_mapmode_selected_small.dds"
+	}
+}

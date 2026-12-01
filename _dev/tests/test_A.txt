@@ -1,0 +1,128 @@
+# TEMPORARY integration test (never ships with the mod): pre-coup mechanics
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST A start pp=[?political_power]"
+				complete_national_focus = PUSSR_critical_theory
+				log = "PUSSRTEST root done: pp=[?political_power] support=[?PUSSR_popular_support] vanilla_support=[?SOV_opposition_popular_support]"
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				if = {
+					limit = { has_country_flag = SOV_the_stalin_constitution_completed_flag }
+					log = "PUSSRTEST constitution skipped flag set"
+				}
+				# the headquarters, as the decision's effects do it
+				219 = {
+					set_state_flag = PUSSR_recruiting_state
+					PUSSR_unlock_terror_in_macro_region_effect = yes
+				}
+				set_variable = { PUSSR_hq_state = 219 }
+				219 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				PUSSR_recalculate_support_effect = yes
+				log = "PUSSRTEST HQ: support=[?PUSSR_popular_support] army=[?PUSSR_army_support] navy=[?PUSSR_navy_support] wtotal=[?PUSSR_weight_total] wopp=[?PUSSR_weight_opposition] coastal_total=[?PUSSR_coastal_weight_total]"
+				if = {
+					limit = { has_country_flag = PUSSR_terror_unlocked_great_russia }
+					log = "PUSSRTEST terror unlocked in great_russia"
+				}
+				if = {
+					limit = { PUSSR_has_hq = yes }
+					log = "PUSSRTEST has hq trigger ok"
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				log = "PUSSRTEST focus 6: support=[?PUSSR_popular_support] wopp=[?PUSSR_weight_opposition]"
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				log = "PUSSRTEST focus 8: support=[?PUSSR_popular_support] wopp=[?PUSSR_weight_opposition] navy=[?PUSSR_navy_support]"
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					log = "PUSSRTEST opposition state [THIS.GetName]"
+				}
+				complete_national_focus = PUSSR_conspiracy_against_stalin
+				SOV_initiate_paranoia_effect = yes
+				set_variable = { SOV_paranoia = 60 }
+				PUSSR_paranoia_plus_15_effect = yes
+				PUSSR_paranoia_plus_1_effect = yes
+				PUSSR_paranoia_minus_25_effect = yes
+				log = "PUSSRTEST paranoia 60+15+1-25=[?SOV_paranoia]"
+				activate_advisor = SOV_PUSSR_traveller
+				if = {
+					limit = { PUSSR_hero_is_advisor = yes }
+					log = "PUSSRTEST the hero is hired as advisor"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { has_character_flag = SOV_safe_from_purge_flag } }
+					log = "PUSSRTEST the hero is safe from vanilla purges"
+				}
+				# purge hooks
+				SOV_increase_opposition_army_support_small = yes
+				SOV_increase_opposition_army_support_small = yes
+				SOV_increase_opposition_army_support_small = yes
+				SOV_increase_opposition_army_support_small = yes
+				SOV_increase_opposition_navy_support_small = yes
+				SOV_increase_opposition_navy_support_small = yes
+				SOV_increase_opposition_navy_support_small = yes
+				SOV_increase_opposition_navy_support_small = yes
+				log = "PUSSRTEST after 4 purge hooks: army=[?PUSSR_army_support] bonus=[?PUSSR_army_support_bonus] navy=[?PUSSR_navy_support] navybonus=[?PUSSR_navy_support_bonus]"
+				SOV_decrease_all_opposition_army = yes
+				log = "PUSSRTEST after decrease: bonus=[?PUSSR_army_support_bonus]"
+				# vanilla popular support decrease is picked up as a penalty
+				SOV_opposition_support_low_decrease_effect = yes
+				PUSSR_recalculate_support_effect = yes
+				log = "PUSSRTEST penalty=[?PUSSR_popular_support_penalty] support=[?PUSSR_popular_support]"
+				# NKVD head recruited -> trigger
+				SOV_genrikh_yagoda = { set_character_flag = PUSSR_nkvd_recruited_flag }
+				if = {
+					limit = { PUSSR_has_recruited_nkvd_head = yes }
+					log = "PUSSRTEST recruited NKVD head trigger ok"
+				}
+				# exile
+				every_character = {
+					limit = {
+						OR = {
+							is_character = SOV_grigory_zinovyev
+							is_character = SOV_lev_kamenev
+							is_character = SOV_martemyan_ryutin
+						}
+					}
+					PUSSR_exile_character_effect = yes
+					log = "PUSSRTEST exiled [THIS.GetName]"
+				}
+				country_event = { id = pussr.1 days = 95 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			set_temp_variable = { t_terror = 0 }
+			set_temp_variable = { t_opp = 0 }
+			every_owned_state = {
+				limit = { has_state_flag = PUSSR_terror_state }
+				add_to_temp_variable = { t_terror = 1 }
+			}
+			every_owned_state = {
+				limit = { has_state_flag = PUSSR_opposition_state }
+				add_to_temp_variable = { t_opp = 1 }
+			}
+			log = "PUSSRTEST weekly: opp_states=[?t_opp] terror_states=[?t_terror] support=[?PUSSR_popular_support] paranoia=[?SOV_paranoia]"
+			if = {
+				limit = { PUSSR_has_terror_mission = yes }
+				log = "PUSSRTEST weekly: a terror mission is active"
+			}
+			if = {
+				limit = { has_active_mission = SOV_the_zinovyevite_terrorist_center_mission }
+				log = "PUSSRTEST weekly: Stalin mission zinovyevite active"
+			}
+			if = {
+				limit = { has_active_mission = SOV_the_stalin_constitution_mission }
+				log = "PUSSRTEST weekly: Stalin mission constitution active (should be skipped)"
+			}
+		}
+	}
+}

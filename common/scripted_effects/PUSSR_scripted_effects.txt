@@ -1,0 +1,916 @@
+###############################################################################
+# Progressive USSR - scripted effects
+# COUNTRY scope (SOV) unless stated otherwise.
+# Zone weights, terror unlock and "one random region" are generated:
+# PUSSR_generated_effects.txt
+###############################################################################
+
+# ---------------------------------------------------------------------------
+# Support of the opposition
+#   PUSSR_popular_support  0..100  share of the zone weight held by the opposition
+#                                  (all regions = 100%), minus what Stalin's focuses and
+#                                  terror took away (vanilla "popular support -1")
+#   PUSSR_army_support     0..1    the same share + what the army purges added
+#   PUSSR_air_support              = army support (the air force follows the army)
+#   PUSSR_navy_support     0..1    share of the COASTAL zone weight + navy purges
+# Zone weights: red 5, yellow 3, green 2, blue 1 (_dev/src/PUSSR_zones.py).
+# ---------------------------------------------------------------------------
+
+# Root focus: start values
+PUSSR_init_opposition_effect = {
+	set_variable = { PUSSR_popular_support = 0 }
+	set_variable = { PUSSR_popular_support_penalty = 0 }
+	set_variable = { PUSSR_army_support = 0 }
+	set_variable = { PUSSR_army_support_bonus = 0 }
+	set_variable = { PUSSR_navy_support = 0 }
+	set_variable = { PUSSR_navy_support_bonus = 0 }
+	set_variable = { PUSSR_air_support = 0 }
+	set_variable = { PUSSR_air_support_bonus = 0 }
+	set_variable = { PUSSR_popular_support_bonus = 0 }
+	set_variable = { PUSSR_nkvd_divisions = 0 }
+	# Vanilla effects of Stalin's focus missions lower SOV_opposition_popular_support.
+	# We keep it at 30 and move every change into our own penalty (see the recalculation).
+	set_variable = { SOV_opposition_popular_support = 30 }
+}
+
+# Recalculates everything from the map. Call it after any change; it also runs weekly.
+PUSSR_recalculate_support_effect = {
+	SOV = {
+		# what the vanilla effects changed since the last call
+		set_temp_variable = { pussr_delta = 30 }
+		subtract_from_temp_variable = { pussr_delta = SOV_opposition_popular_support }
+		add_to_variable = { PUSSR_popular_support_penalty = pussr_delta }
+		clamp_variable = { var = PUSSR_popular_support_penalty min = 0 max = 100 }
+		set_variable = { SOV_opposition_popular_support = 30 }
+
+		set_variable = { PUSSR_weight_total = 0 }
+		set_variable = { PUSSR_weight_opposition = 0 }
+		set_variable = { PUSSR_coastal_weight_total = 0 }
+		set_variable = { PUSSR_coastal_weight_opposition = 0 }
+		every_owned_state = {
+			limit = { PUSSR_is_zone_state = yes }
+			PUSSR_get_state_weight_effect = yes # -> temp variable pussr_w
+			add_to_variable = { SOV.PUSSR_weight_total = pussr_w }
+			if = {
+				limit = { has_state_flag = PUSSR_opposition_state }
+				add_to_variable = { SOV.PUSSR_weight_opposition = pussr_w }
+			}
+			if = {
+				limit = { is_coastal = yes }
+				add_to_variable = { SOV.PUSSR_coastal_weight_total = pussr_w }
+				if = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_variable = { SOV.PUSSR_coastal_weight_opposition = pussr_w }
+				}
+			}
+		}
+
+		# share of the regions
+		set_variable = { PUSSR_region_share = 0 }
+		if = {
+			limit = { check_variable = { PUSSR_weight_total > 0 } }
+			set_variable = { PUSSR_region_share = PUSSR_weight_opposition }
+			divide_variable = { PUSSR_region_share = PUSSR_weight_total }
+		}
+		set_variable = { PUSSR_coastal_share = 0 }
+		if = {
+			limit = { check_variable = { PUSSR_coastal_weight_total > 0 } }
+			set_variable = { PUSSR_coastal_share = PUSSR_coastal_weight_opposition }
+			divide_variable = { PUSSR_coastal_share = PUSSR_coastal_weight_total }
+		}
+
+		set_variable = { PUSSR_popular_support = PUSSR_region_share }
+		multiply_variable = { PUSSR_popular_support = 100 }
+		subtract_from_variable = { PUSSR_popular_support = PUSSR_popular_support_penalty }
+		add_to_variable = { PUSSR_popular_support = PUSSR_popular_support_bonus }
+		clamp_variable = { var = PUSSR_popular_support min = 0 max = 100 }
+
+		set_variable = { PUSSR_army_support = PUSSR_region_share }
+		add_to_variable = { PUSSR_army_support = PUSSR_army_support_bonus }
+		clamp_variable = { var = PUSSR_army_support min = 0 max = 1 }
+
+		set_variable = { PUSSR_air_support = PUSSR_region_share }
+		add_to_variable = { PUSSR_air_support = PUSSR_air_support_bonus }
+		clamp_variable = { var = PUSSR_air_support min = 0 max = 1 }
+
+		set_variable = { PUSSR_navy_support = PUSSR_coastal_share }
+		add_to_variable = { PUSSR_navy_support = PUSSR_navy_support_bonus }
+		clamp_variable = { var = PUSSR_navy_support min = 0 max = 1 }
+	}
+}
+
+# STATE scope. The state becomes opposition territory (headquarters, recruitment, focus).
+# The caller runs PUSSR_recalculate_support_effect afterwards.
+PUSSR_join_opposition_effect = {
+	set_state_flag = PUSSR_opposition_state
+	clr_state_flag = PUSSR_recruiting_state
+	PUSSR_unlock_terror_in_macro_region_effect = yes
+}
+
+# Random regions that border the opposition territory and have not seen the terror join the
+# opposition, one after another (each new region widens the border); regions of the highest
+# zone available go first.
+#   five - exile decisions, inspections, Stalin's trial of the exiled Zinovyevites
+#   ten  - focuses 6, 7, 8
+PUSSR_add_five_random_regions_effect = {
+	custom_effect_tooltip = PUSSR_add_five_random_regions_tt
+	hidden_effect = {
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_add_ten_random_regions_effect = {
+	custom_effect_tooltip = PUSSR_add_ten_random_regions_tt
+	hidden_effect = {
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_add_one_random_region_effect = yes
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Inspections of focus 5: Stalin purges, the opposition gains (like the vanilla
+# "Frame an army officer / an admiral" decisions of the opposition). +2% each.
+# ---------------------------------------------------------------------------
+PUSSR_inspection_popular_support_effect = {
+	custom_effect_tooltip = PUSSR_inspection_popular_support_tt
+	hidden_effect = {
+		add_to_variable = { PUSSR_popular_support_bonus = 2 }
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_inspection_army_support_effect = {
+	custom_effect_tooltip = PUSSR_inspection_army_support_tt
+	hidden_effect = {
+		add_to_variable = { PUSSR_army_support_bonus = 0.02 }
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_inspection_navy_support_effect = {
+	custom_effect_tooltip = PUSSR_inspection_navy_support_tt
+	hidden_effect = {
+		add_to_variable = { PUSSR_navy_support_bonus = 0.02 }
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_inspection_air_support_effect = {
+	custom_effect_tooltip = PUSSR_inspection_air_support_tt
+	hidden_effect = {
+		add_to_variable = { PUSSR_air_support_bonus = 0.02 }
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Hooks called from the vanilla purge effects (see _dev/build.py, EFFECT_HOOKS).
+# Any scope: the vanilla effects run in country and unit leader events alike.
+# Same numbers as vanilla: 25% nothing, 50% +2%, 25% +5%; decrease -2%.
+# ---------------------------------------------------------------------------
+PUSSR_increase_army_support_small_effect = {
+	custom_effect_tooltip = PUSSR_increase_army_support_small_tt
+	hidden_effect = {
+		random_list = {
+			25 = { }
+			50 = { SOV = { add_to_variable = { PUSSR_army_support_bonus = 0.02 } } }
+			25 = { SOV = { add_to_variable = { PUSSR_army_support_bonus = 0.05 } } }
+		}
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_increase_navy_support_small_effect = {
+	custom_effect_tooltip = PUSSR_increase_navy_support_small_tt
+	hidden_effect = {
+		random_list = {
+			25 = { }
+			50 = { SOV = { add_to_variable = { PUSSR_navy_support_bonus = 0.02 } } }
+			25 = { SOV = { add_to_variable = { PUSSR_navy_support_bonus = 0.05 } } }
+		}
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_decrease_army_support_effect = {
+	custom_effect_tooltip = PUSSR_decrease_army_support_tt
+	hidden_effect = {
+		SOV = { add_to_variable = { PUSSR_army_support_bonus = -0.02 } }
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+PUSSR_decrease_navy_support_effect = {
+	custom_effect_tooltip = PUSSR_decrease_navy_support_tt
+	hidden_effect = {
+		SOV = { add_to_variable = { PUSSR_navy_support_bonus = -0.02 } }
+		PUSSR_recalculate_support_effect = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Paranoia by fixed amounts. Like the vanilla effects they only work while Stalin's
+# paranoia system is active. +10 / +5 / -10 use the vanilla effects (low / very low).
+# ---------------------------------------------------------------------------
+PUSSR_paranoia_plus_15_effect = {
+	if = {
+		limit = { has_country_flag = SOV_paranoia_system_active_flag }
+		custom_effect_tooltip = PUSSR_paranoia_plus_15_tt
+		add_to_variable = { SOV_paranoia = 15 }
+		SOV_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+PUSSR_paranoia_plus_10_effect = {
+	SOV_paranoia_low_increase_effect = yes
+}
+
+PUSSR_paranoia_plus_5_effect = {
+	SOV_paranoia_very_low_increase_effect = yes
+}
+
+PUSSR_paranoia_plus_1_effect = {
+	if = {
+		limit = { has_country_flag = SOV_paranoia_system_active_flag }
+		custom_effect_tooltip = PUSSR_paranoia_plus_1_tt
+		add_to_variable = { SOV_paranoia = 1 }
+		SOV_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+PUSSR_paranoia_minus_25_effect = {
+	if = {
+		limit = { has_country_flag = SOV_paranoia_system_active_flag }
+		custom_effect_tooltip = PUSSR_paranoia_minus_25_tt
+		add_to_variable = { SOV_paranoia = -25 }
+		SOV_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Focus 2: Stalin skips "The Stalin Constitution" (his first focus mission)
+# ---------------------------------------------------------------------------
+PUSSR_skip_stalin_constitution_effect = {
+	custom_effect_tooltip = PUSSR_skip_stalin_constitution_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_country_flag = SOV_the_stalin_constitution_completed_flag } }
+			set_country_flag = SOV_the_stalin_constitution_completed_flag
+			set_country_flag = PUSSR_stalin_constitution_skipped_flag
+			if = {
+				limit = { has_active_mission = PUSSR_stalin_the_stalin_constitution_mission }
+				remove_mission = PUSSR_stalin_the_stalin_constitution_mission
+				country_event = { # the mission's own timeout would have called the dispatcher
+					id = pussr.5
+					hours = 1
+					random_hours = 8
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Exile (focus 3 decisions). CHARACTER scope: the vanilla SOV_exiled_flag keeps the
+# character out of every purge (SOV_character_can_be_purged) and out of the advisor list.
+# ---------------------------------------------------------------------------
+PUSSR_exile_character_effect = {
+	set_character_flag = SOV_exiled_flag
+	set_character_flag = PUSSR_exiled_flag
+}
+
+# ---------------------------------------------------------------------------
+# The change of power
+# ---------------------------------------------------------------------------
+
+# Stalin's regime stops acting: his focus missions and the terror are over
+PUSSR_stop_stalin_missions_effect = {
+	set_country_flag = PUSSR_coup_started_flag
+	# the dispatcher (pussr.5) does nothing once every flag is set
+	set_country_flag = SOV_the_stalin_constitution_completed_flag
+	set_country_flag = SOV_the_zinovyevite_terrorist_center_completed_flag
+	set_country_flag = SOV_the_anti_soviet_trotskyist_center_completed_flag
+	set_country_flag = SOV_the_workers_dictatorship_completed_flag
+	set_country_flag = SOV_the_military_conspiracy_completed_flag
+	set_country_flag = SOV_socialism_in_one_country_completed_flag
+	set_country_flag = SOV_secure_the_administration_completed_flag
+	set_country_flag = SOV_the_bloc_of_rights_and_trotskyites_completed_flag
+	set_country_flag = SOV_behead_the_snake_completed_flag
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_the_stalin_constitution_mission }
+		remove_mission = PUSSR_stalin_the_stalin_constitution_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_the_zinovyevite_terrorist_center_mission }
+		remove_mission = PUSSR_stalin_the_zinovyevite_terrorist_center_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_the_anti_soviet_trotskyist_center_mission }
+		remove_mission = PUSSR_stalin_the_anti_soviet_trotskyist_center_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_the_workers_dictatorship_mission }
+		remove_mission = PUSSR_stalin_the_workers_dictatorship_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_the_military_conspiracy_mission }
+		remove_mission = PUSSR_stalin_the_military_conspiracy_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_socialism_in_one_country_mission }
+		remove_mission = PUSSR_stalin_socialism_in_one_country_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_secure_the_administration_mission }
+		remove_mission = PUSSR_stalin_secure_the_administration_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_the_bloc_of_rights_and_trotskyites_mission }
+		remove_mission = PUSSR_stalin_the_bloc_of_rights_and_trotskyites_mission
+	}
+	if = {
+		limit = { has_active_mission = PUSSR_stalin_behead_the_snake_mission }
+		remove_mission = PUSSR_stalin_behead_the_snake_mission
+	}
+}
+
+# The hero becomes the head of state (both outcomes of the Politburo elections)
+PUSSR_hero_takes_power_effect = {
+	hidden_effect = {
+		PUSSR_stop_stalin_missions_effect = yes
+		set_country_flag = PUSSR_stalin_removed_flag
+		set_country_flag = PUSSR_hero_in_power_flag
+	}
+	# the advisor role ends...
+	remove_advisor_role = {
+		character = "SOV_PUSSR_traveller"
+		slot = political_advisor
+	}
+	# ...and the hero leads the country, keeping the post of Secretary for Political Work
+	# (the same trait with a smaller bonus: political power gain +15%)
+	add_country_leader_role = {
+		character = "SOV_PUSSR_traveller"
+		country_leader = {
+			ideology = marxism
+			traits = { PUSSR_secretary_for_political_work_leader }
+			expire = "1999.1.1.1"
+		}
+		promote_leader = yes
+	}
+
+	# Stalin's paranoia ends with his rule (vanilla effect)
+	SOV_remove_paranoia_effect = yes
+	hidden_effect = { # the day the paranoia ended: the military academies decisions count 90 days from it
+		set_country_flag = PUSSR_paranoia_ended_flag
+	}
+
+	hidden_effect = {
+		# exiles are free to come back (their advisor roles belong to the next stage of the mod)
+		every_character = {
+			limit = { has_character_flag = PUSSR_exiled_flag }
+			clr_character_flag = SOV_exiled_flag
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+			}
+			mark_focus_tree_layout_dirty = yes # Stalin's branch hides
+		}
+	}
+}
+
+# Civil war (Stalin refuses to step down). Modelled on the vanilla SOV_start_civil_war:
+# every fully controlled state outside the opposition territory goes to the Stalinists
+# (cosmetic tag stalinist_soviet_union = vanilla alias SOS), the armed forces split by support.
+PUSSR_start_civil_war_effect = {
+	set_global_flag = PUSSR_civil_war_flag
+	hidden_effect = {
+		PUSSR_recalculate_support_effect = yes
+		set_variable = { PUSSR_communist_support_before_civil_war = party_popularity_100@communism }
+		set_variable = { PUSSR_democratic_support_before_civil_war = party_popularity_100@democratic }
+		set_variable = { PUSSR_fascist_support_before_civil_war = party_popularity_100@fascism }
+		set_variable = { PUSSR_neutrality_support_before_civil_war = party_popularity_100@neutrality }
+
+		# our government sits in opposition territory
+		if = {
+			limit = { capital_scope = { NOT = { has_state_flag = PUSSR_opposition_state } } }
+			set_capital = {
+				state = var:PUSSR_hq_state
+				remember_old_capital = no
+			}
+		}
+		# Stalin's capital: the first big city that is his (Moscow, Leningrad, Gorky, Stalingrad,
+		# Sverdlovsk, Kiev), otherwise any of his states
+		random_owned_controlled_state = {
+			limit = {
+				NOT = { has_state_flag = PUSSR_opposition_state }
+				is_fully_controlled_by = SOV
+			}
+			SOV = { set_variable = { PUSSR_stalinist_capital = PREV } }
+		}
+		if = {
+			limit = { 219 = { PUSSR_is_stalinist_side_state = yes } }
+			set_variable = { PUSSR_stalinist_capital = 219 }
+		}
+		else_if = {
+			limit = { 195 = { PUSSR_is_stalinist_side_state = yes } }
+			set_variable = { PUSSR_stalinist_capital = 195 }
+		}
+		else_if = {
+			limit = { 252 = { PUSSR_is_stalinist_side_state = yes } }
+			set_variable = { PUSSR_stalinist_capital = 252 }
+		}
+		else_if = {
+			limit = { 217 = { PUSSR_is_stalinist_side_state = yes } }
+			set_variable = { PUSSR_stalinist_capital = 217 }
+		}
+		else_if = {
+			limit = { 653 = { PUSSR_is_stalinist_side_state = yes } }
+			set_variable = { PUSSR_stalinist_capital = 653 }
+		}
+		else_if = {
+			limit = { 202 = { PUSSR_is_stalinist_side_state = yes } }
+			set_variable = { PUSSR_stalinist_capital = 202 }
+		}
+
+		# the share of the armed forces that stays with Stalin (the air force follows the army)
+		set_temp_variable = { pussr_stalin_army = 1 }
+		subtract_from_temp_variable = { pussr_stalin_army = PUSSR_army_support }
+		clamp_temp_variable = { var = pussr_stalin_army min = 0.05 max = 0.95 }
+		set_temp_variable = { pussr_stalin_navy = 1 }
+		subtract_from_temp_variable = { pussr_stalin_navy = PUSSR_navy_support }
+		clamp_temp_variable = { var = pussr_stalin_navy min = 0.05 max = 0.95 }
+		set_temp_variable = { pussr_stalin_air = 1 }
+		subtract_from_temp_variable = { pussr_stalin_air = PUSSR_air_support }
+		clamp_temp_variable = { var = pussr_stalin_air min = 0.05 max = 0.95 }
+
+		# as vanilla (SOV_initiate_civil_war): the NKVD divisions are disbanded before the split
+		# and raised again afterwards - ours stay with us, Stalin gets his own
+		delete_units = {
+			division_template = "NKVD Pogranichnaya Diviziya"
+			disband = no
+		}
+
+		# as vanilla: the Comintern does not survive the split
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+	}
+
+	start_civil_war = {
+		ideology = communism
+		ruling_party = communism
+		capital = var:SOV.PUSSR_stalinist_capital
+		states = all
+		states_filter = {
+			NOT = { has_state_flag = PUSSR_opposition_state }
+			is_fully_controlled_by = SOV
+		}
+		size = 0.75
+		army_ratio = var:pussr_stalin_army
+		navy_ratio = var:pussr_stalin_navy
+		air_ratio = var:pussr_stalin_air
+		keep_political_leader = yes
+
+		# --- runs on the Stalinist side ---
+		set_cosmetic_tag = stalinist_soviet_union
+		save_event_target_as = PUSSR_stalinist_ussr
+		set_capital = { # the engine does not always honour "capital" above
+			state = var:SOV.PUSSR_stalinist_capital
+			remember_old_capital = no
+		}
+		set_popularities = {
+			communism = SOV.PUSSR_communist_support_before_civil_war
+			democratic = SOV.PUSSR_democratic_support_before_civil_war
+			fascism = SOV.PUSSR_fascist_support_before_civil_war
+			neutrality = SOV.PUSSR_neutrality_support_before_civil_war
+		}
+		# the Stalinists go on with Stalin's own branch of the tree
+		load_focus_tree = { tree = soviet_focus keep_completed = yes }
+		uncomplete_national_focus = {
+			focus = PUSSR_critical_theory
+			uncomplete_children = yes
+		}
+		clr_country_flag = PUSSR_stalin_removed_flag
+		clr_country_flag = PUSSR_hero_in_power_flag
+		complete_national_focus = SOV_the_path_of_marxism_leninism
+		complete_national_focus = SOV_the_centre
+	}
+
+	hidden_effect = {
+		# Stalin leads the other side (Beriya if Stalin is dead)
+		if = {
+			limit = { has_character = SOV_iosif_stalin }
+			SOV_iosif_stalin = { set_nationality = SOS }
+			event_target:PUSSR_stalinist_ussr = {
+				promote_character = { character = SOV_iosif_stalin ideology = stalinism }
+			}
+		}
+		else_if = {
+			limit = { has_character = SOV_lavrenty_beriya }
+			SOV_lavrenty_beriya = { set_nationality = SOS }
+			event_target:PUSSR_stalinist_ussr = {
+				promote_character = { character = SOV_lavrenty_beriya ideology = stalinism }
+			}
+		}
+
+		# as vanilla: commanders with the "Stalinist" trait never side with the opposition
+		every_unit_leader = {
+			limit = { has_trait = trait_SOV_stalinist }
+			set_nationality = SOS
+		}
+
+		# Focus 3: the heads of the NKVD side with the opposition (by default they follow Stalin)
+		if = {
+			limit = { has_completed_focus = PUSSR_infiltrate_the_nkvd }
+			event_target:PUSSR_stalinist_ussr = {
+				every_character = {
+					limit = {
+						PUSSR_is_nkvd_head = yes
+						is_country_leader = no
+					}
+					set_nationality = SOV
+				}
+			}
+		}
+		# Focus 8: the political advisors of the Centre side with the opposition
+		if = {
+			limit = { has_completed_focus = PUSSR_local_and_regional_elections }
+			event_target:PUSSR_stalinist_ussr = {
+				every_character = {
+					limit = {
+						PUSSR_is_centre_advisor = yes
+						is_country_leader = no
+					}
+					set_nationality = SOV
+				}
+			}
+		}
+
+		# NKVD divisions. Ours: the ones raised by "Expand the military units of the NKVD" (focus 3).
+		# Stalin's: as vanilla - the full NKVD (SOV_set_up_nkvd) unless the opposition infiltrated it,
+		# then only four divisions.
+		if = {
+			limit = { check_variable = { PUSSR_nkvd_divisions > 0 } }
+			random_owned_controlled_state = {
+				limit = { is_capital = yes }
+				for_loop_effect = {
+					end = var:SOV.PUSSR_nkvd_divisions
+					create_unit = {
+						division = "division_template = \"NKVD Pogranichnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = SOV
+					}
+				}
+			}
+		}
+		event_target:PUSSR_stalinist_ussr = {
+			if = {
+				limit = { SOV = { NOT = { has_completed_focus = PUSSR_infiltrate_the_nkvd } } }
+				SOV_set_up_nkvd = yes
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_capital = yes }
+					create_unit = {
+						division = "division_template = \"NKVD Pogranichnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = PREV
+						count = 4
+					}
+				}
+			}
+		}
+
+		# as vanilla: states outside the opposition territory that the filter left behind go to Stalin
+		every_owned_state = {
+			limit = {
+				NOT = { has_state_flag = PUSSR_opposition_state }
+				is_fully_controlled_by = SOV
+			}
+			event_target:PUSSR_stalinist_ussr = { transfer_state = PREV }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Game over: the hero is purged. The script cannot end the game directly,
+# so Stalin's USSR takes the whole country over and the player's country ceases to
+# exist - the game then shows its own defeat screen.
+# ---------------------------------------------------------------------------
+PUSSR_game_over_effect = {
+	custom_effect_tooltip = PUSSR_game_over_tt
+	hidden_effect = {
+		set_country_flag = PUSSR_coup_started_flag # stops every opposition mechanic
+		set_global_flag = PUSSR_hero_purged_flag
+		if = {
+			limit = { has_character = SOV_PUSSR_traveller }
+			retire_character = SOV_PUSSR_traveller
+		}
+		start_civil_war = {
+			ideology = communism
+			ruling_party = communism
+			capital = 195
+			states = all
+			states_filter = { NOT = { is_capital = yes } }
+			size = 0.95
+
+			# --- runs on the new Stalinist USSR: it absorbs the rest two hours later ---
+			country_event = { id = pussr.3 hours = 2 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The hero's identity: the look and the alias (see _dev/src/PUSSR_identity.py).
+#   PUSSR_look             1 male, 2 female, 3 robot (country flags PUSSR_look_<n>)
+#   PUSSR_first, PUSSR_last   arrays of letter codes: first name and surname
+#   PUSSR_kb_field         the field being typed into: 1 first name, 2 surname
+#   PUSSR_kb_lang          the layout of the keyboard: 1 Latin (QWERTY), 2 Cyrillic
+#   PUSSR_kb_caps          1 = the next letter is a capital
+#   PUSSR_kb_boundary      1 = the field is empty or ends with a space / hyphen / apostrophe
+# All effects: COUNTRY scope (SOV).
+# ---------------------------------------------------------------------------
+
+# on_startup
+PUSSR_init_identity_effect = {
+	set_variable = { PUSSR_look = 1 }
+	set_country_flag = PUSSR_look_1
+	# the arrays exist and are empty: the hero is called "Traveller" until the player types an alias
+	add_to_array = { PUSSR_first = 0 }
+	clear_array = PUSSR_first
+	add_to_array = { PUSSR_last = 0 }
+	clear_array = PUSSR_last
+	set_variable = { PUSSR_kb_field = 1 }
+	set_variable = { PUSSR_kb_lang = 1 }
+	set_variable = { PUSSR_kb_caps = 1 }
+	set_variable = { PUSSR_kb_boundary = 1 }
+	# the player is asked for the look first, then for the alias
+	set_country_flag = PUSSR_identity_startup_flag
+	set_country_flag = PUSSR_look_window_open
+}
+
+# The look: the leader portrait, the advisor card and (through the flag) the focus icon and the map icons
+PUSSR_set_look_1_effect = {
+	clr_country_flag = PUSSR_look_2
+	clr_country_flag = PUSSR_look_3
+	set_country_flag = PUSSR_look_1
+	set_variable = { PUSSR_look = 1 }
+	if = {
+		limit = { has_character = SOV_PUSSR_traveller }
+		set_portraits = {
+			character = SOV_PUSSR_traveller
+			civilian = {
+				large = GFX_portrait_PUSSR_hero_male
+				small = GFX_idea_PUSSR_hero_male
+			}
+			army = {
+				small = GFX_idea_PUSSR_hero_male
+			}
+		}
+	}
+	mark_focus_tree_layout_dirty = yes
+}
+
+PUSSR_set_look_2_effect = {
+	clr_country_flag = PUSSR_look_1
+	clr_country_flag = PUSSR_look_3
+	set_country_flag = PUSSR_look_2
+	set_variable = { PUSSR_look = 2 }
+	if = {
+		limit = { has_character = SOV_PUSSR_traveller }
+		set_portraits = {
+			character = SOV_PUSSR_traveller
+			civilian = {
+				large = GFX_portrait_PUSSR_hero_female
+				small = GFX_idea_PUSSR_hero_female
+			}
+			army = {
+				small = GFX_idea_PUSSR_hero_female
+			}
+		}
+	}
+	mark_focus_tree_layout_dirty = yes
+}
+
+PUSSR_set_look_3_effect = {
+	clr_country_flag = PUSSR_look_1
+	clr_country_flag = PUSSR_look_2
+	set_country_flag = PUSSR_look_3
+	set_variable = { PUSSR_look = 3 }
+	if = {
+		limit = { has_character = SOV_PUSSR_traveller }
+		set_portraits = {
+			character = SOV_PUSSR_traveller
+			civilian = {
+				large = GFX_portrait_PUSSR_hero_robot
+				small = GFX_idea_PUSSR_hero_robot
+			}
+			army = {
+				small = GFX_idea_PUSSR_hero_robot
+			}
+		}
+	}
+	mark_focus_tree_layout_dirty = yes
+}
+
+# The two windows
+PUSSR_open_look_window_effect = {
+	set_country_flag = PUSSR_look_window_open
+}
+
+PUSSR_close_look_window_effect = {
+	clr_country_flag = PUSSR_look_window_open
+	if = { # game start: the alias comes right after the look
+		limit = { has_country_flag = PUSSR_identity_startup_flag }
+		clr_country_flag = PUSSR_identity_startup_flag
+		PUSSR_open_name_window_effect = yes
+	}
+}
+
+PUSSR_open_name_window_effect = {
+	set_variable = { PUSSR_kb_field = 1 }
+	PUSSR_kb_update_caps_effect = yes
+	set_country_flag = PUSSR_name_window_open
+}
+
+PUSSR_close_name_window_effect = {
+	clr_country_flag = PUSSR_name_window_open
+	PUSSR_apply_hero_name_effect = yes
+}
+
+# The game shows the name of a character as plain text in its own windows (the advisor list, the leader
+# of the country): scripted localisation is not resolved there. So the typed alias is written into the
+# character as a plain name: meta_effect builds "set_character_name" from the text the scripted
+# localisation gives. With no alias the character keeps its localised name ("Traveller").
+PUSSR_apply_hero_name_effect = {
+	if = {
+		limit = { has_character = SOV_PUSSR_traveller }
+		if = {
+			limit = {
+				check_variable = { PUSSR_first^num = 0 }
+				check_variable = { PUSSR_last^num = 0 }
+			}
+			set_character_name = {
+				character = SOV_PUSSR_traveller
+				name = SOV_PUSSR_traveller
+			}
+		}
+		else = {
+			meta_effect = {
+				text = {
+					set_character_name = {
+						character = SOV_PUSSR_traveller
+						name = "[NAME]"
+					}
+				}
+				NAME = "[SOV.PUSSR_GetHeroName]"
+			}
+		}
+	}
+}
+
+PUSSR_kb_latin_effect = {
+	set_variable = { PUSSR_kb_lang = 1 }
+}
+
+PUSSR_kb_cyrillic_effect = {
+	set_variable = { PUSSR_kb_lang = 2 }
+}
+
+# The keyboard. The buttons set the temp variable pussr_key (letter 1..63, or 90 space, 91 hyphen,
+# 92 apostrophe) and call this effect.
+PUSSR_kb_type_effect = {
+	if = { # a letter
+		limit = { check_variable = { pussr_key < 90 } }
+		if = {
+			limit = { check_variable = { PUSSR_kb_caps = 1 } }
+			add_to_temp_variable = { pussr_key = 100 }
+		}
+		PUSSR_kb_append_effect = yes
+	}
+	else_if = { # space, hyphen, apostrophe: never first and never two in a row
+		limit = { check_variable = { PUSSR_kb_boundary = 0 } }
+		PUSSR_kb_append_effect = yes
+	}
+	PUSSR_kb_update_caps_effect = yes
+}
+
+PUSSR_kb_append_effect = {
+	if = {
+		limit = {
+			check_variable = { PUSSR_kb_field = 1 }
+			check_variable = { PUSSR_first^num < 12 }
+		}
+		add_to_array = {
+			array = PUSSR_first
+			value = pussr_key
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { PUSSR_kb_field = 2 }
+			check_variable = { PUSSR_last^num < 14 }
+		}
+		add_to_array = {
+			array = PUSSR_last
+			value = pussr_key
+		}
+	}
+}
+
+# A new word starts with a capital letter; the player may flip the case with the "Aa" key
+PUSSR_kb_update_caps_effect = {
+	set_temp_variable = { pussr_last_code = 90 } # an empty field counts as a word boundary
+	if = {
+		limit = { check_variable = { PUSSR_kb_field = 1 } }
+		for_each_loop = {
+			array = PUSSR_first
+			value = pussr_v
+			set_temp_variable = { pussr_last_code = pussr_v }
+		}
+	}
+	else = {
+		for_each_loop = {
+			array = PUSSR_last
+			value = pussr_v
+			set_temp_variable = { pussr_last_code = pussr_v }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { pussr_last_code > 89 }
+			check_variable = { pussr_last_code < 100 }
+		}
+		set_variable = { PUSSR_kb_boundary = 1 }
+	}
+	else = {
+		set_variable = { PUSSR_kb_boundary = 0 }
+	}
+	set_variable = { PUSSR_kb_caps = PUSSR_kb_boundary }
+}
+
+PUSSR_kb_toggle_caps_effect = {
+	if = {
+		limit = { check_variable = { PUSSR_kb_caps = 1 } }
+		set_variable = { PUSSR_kb_caps = 0 }
+	}
+	else = {
+		set_variable = { PUSSR_kb_caps = 1 }
+	}
+}
+
+PUSSR_kb_backspace_effect = {
+	if = {
+		limit = {
+			check_variable = { PUSSR_kb_field = 1 }
+			check_variable = { PUSSR_first^num > 0 }
+		}
+		remove_from_array = { array = PUSSR_first } # no value, no index: the last element
+	}
+	else_if = {
+		limit = {
+			check_variable = { PUSSR_kb_field = 2 }
+			check_variable = { PUSSR_last^num > 0 }
+		}
+		remove_from_array = { array = PUSSR_last }
+	}
+	PUSSR_kb_update_caps_effect = yes
+}
+
+PUSSR_kb_clear_effect = {
+	if = {
+		limit = { check_variable = { PUSSR_kb_field = 1 } }
+		clear_array = PUSSR_first
+	}
+	else = {
+		clear_array = PUSSR_last
+	}
+	PUSSR_kb_update_caps_effect = yes
+}
+
+PUSSR_kb_select_first_effect = {
+	set_variable = { PUSSR_kb_field = 1 }
+	PUSSR_kb_update_caps_effect = yes
+}
+
+PUSSR_kb_select_last_effect = {
+	set_variable = { PUSSR_kb_field = 2 }
+	PUSSR_kb_update_caps_effect = yes
+}

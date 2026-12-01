@@ -1,0 +1,246 @@
+"""One screen about the project - run it first in every session.
+
+    python -I -X utf8 _dev/tools/status.py
+
+Prints: versions (the mod, the installed game, the game version the overridden files were built from),
+the state of the code (git), what is new in the design (see spec.py), the register of questions and
+assumptions, leftovers of test runs and of publishing, and references in the instruction files that
+point to nothing (the author renames his files; the instructions must follow).
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import project as P  # noqa: E402
+import spec as S  # noqa: E402
+
+PATH_EXT = ('.md', '.docx', '.pptx', '.py', '.sh', '.txt', '.png', '.jpg', '.json', '.yml', '.gui', '.gfx',
+            '.mod', '.dds')
+STATUSES = (('открыто', 'открыт'), ('принято молча', 'принято молча'), ('решено', 'решено'), ('снято', 'снято'))
+
+
+def read(path):
+    with open(path, encoding='utf-8-sig', errors='replace') as fh:
+        return fh.read()
+
+
+def git(*args):
+    try:
+        res = subprocess.run(['git', '-C', P.MOD, *args], capture_output=True, text=True,
+                             encoding='utf-8', errors='replace')
+        return res.returncode, res.stdout.strip()
+    except OSError:
+        return 1, ''
+
+
+# ---------------------------------------------------------------- sections
+def versions():
+    out, warn = [], []
+    m = re.search(r'version\s*=\s*"([^"]+)"', read(os.path.join(P.MOD, 'descriptor.mod')))
+    mod_ver = m.group(1) if m else '?'
+    try:
+        with open(os.path.join(P.game_dir(), 'launcher-settings.json'), encoding='utf-8') as fh:
+            game_ver = json.load(fh)['rawVersion'].lstrip('v')
+    except (OSError, ValueError, KeyError):
+        game_ver = None
+    try:
+        head = read(os.path.join(P.MOD, 'common', 'national_focus', 'soviet.txt'))[:600]
+        built = re.search(r'from vanilla HOI4 ([\d.]+\d)', head)
+        built = built.group(1) if built else None
+    except OSError:
+        built = None
+    out.append(f"Мод {mod_ver} · игра установлена: {game_ver or 'не найдена'} · перекрытые файлы собраны под: {built or '?'}")
+    if game_ver and built and game_ver != built:
+        warn.append('игра обновилась: пересобрать (build.py, затем validate.py) и сделать короткий прогон')
+    user = P.user_dir()
+    launcher = os.path.join(user, 'mod', 'progressive_ussr.mod') if user else None
+    if launcher and os.path.isfile(launcher):
+        text = read(launcher)
+        lv = re.search(r'version\s*=\s*"([^"]+)"', text)
+        path = re.search(r'path\s*=\s*"([^"]+)"', text)
+        if lv and lv.group(1) != mod_ver:
+            warn.append(f'версия в дескрипторе лаунчера ({lv.group(1)}) не совпадает с версией мода ({mod_ver})')
+        if path and not path.group(1).isascii():
+            warn.append('в path= дескриптора лаунчера есть кириллица: игра покажет мод включённым, но файлы не прочитает')
+    elif user:
+        warn.append('дескриптор лаунчера mod/progressive_ussr.mod не найден: игра мод не увидит')
+    return out, warn
+
+
+def code():
+    rc, branch = git('rev-parse', '--abbrev-ref', 'HEAD')
+    if rc:
+        return ['Код: история Git не подключена к этой папке'], []
+    _rc, dirty = git('status', '--porcelain')
+    _rc, last = git('log', '-1', '--format=%cs «%s»')
+    n = len([x for x in dirty.splitlines() if x.strip()])
+    line = f"Код: ветка {branch}, " + ('всё сохранено' if not n else f'несохранённых правок: {n} файл(ов)')
+    line += f'; последняя запись {last}' if last else '; записей ещё нет'
+    warn = []
+    if n:
+        warn.append('есть правки без записи в истории: посмотреть git status / git diff и довести до конца или записать')
+    rc, ahead = git('rev-list', '--count', '@{u}..HEAD')
+    if not rc and ahead.isdigit() and int(ahead):
+        warn.append(f'не отправлено на GitHub записей: {ahead} (bash _dev/tools/push.sh)')
+    return [line], warn
+
+
+def register():
+    path = P.role('questions')
+    if not path:
+        return ['Вопросы и допущения: файл реестра не найден'], []
+    counts = {name: 0 for name, _ in STATUSES}
+    col = None
+    for line in read(path).splitlines():
+        if not line.lstrip().startswith('|'):
+            col = None if not line.strip() else col
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if any(c.lower() == 'статус' for c in cells):
+            col = [c.lower() for c in cells].index('статус')
+            continue
+        if col is None or col >= len(cells) or set(cells[col]) <= set('-: '):
+            continue
+        for name, stem in STATUSES:
+            if cells[col].lower().startswith(stem):
+                counts[name] += 1
+                break
+    text = ', '.join(f'{name} — {n}' for name, n in counts.items())
+    return [f'Вопросы и допущения: {text}  ({os.path.basename(path)})'], []
+
+
+def leftovers():
+    warn = []
+    if os.path.isfile(os.path.join(P.MOD, 'common', 'on_actions', 'zz_PUSSR_test.txt')):
+        warn.append('в моде остался тестовый файл common/on_actions/zz_PUSSR_test.txt: удалить (прогон оборвался)')
+    user = P.user_dir()
+    spots = {os.path.dirname(P.MOD)}
+    if user and os.path.isfile(os.path.join(user, 'mod', 'progressive_ussr.mod')):
+        m = re.search(r'path\s*=\s*"([^"]+)"', read(os.path.join(user, 'mod', 'progressive_ussr.mod')))
+        if m:
+            spots.add(os.path.dirname(os.path.normpath(m.group(1))))
+    if any(os.path.isfile(os.path.join(s, 'progressive_ussr.zip')) for s in spots):
+        warn.append('рядом с папкой мода лежит progressive_ussr.zip: следующая публикация упадёт (publish.sh finish)')
+    if user and os.path.isdir(os.path.join(user, 'mod', '_progressive_ussr_dev_tmp')):
+        warn.append('публикация не завершена: _dev вынесена из папки мода (publish.sh finish)')
+    try:
+        tasks = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq hoi4.exe', '/NH'], capture_output=True,
+                               text=True, errors='replace').stdout
+        if 'hoi4.exe' in tasks.lower():
+            warn.append('игра сейчас запущена: тестовый прогон её закроет — сначала спросить автора')
+    except OSError:
+        pass
+    return warn
+
+
+def instruction_files(design):
+    files = []
+    if design:
+        files += [os.path.join(design, 'AGENTS.md')]
+        files += [P.role(r) for r in ('architecture', 'map', 'errors', 'questions')]
+        files += glob.glob(os.path.join(design, '.claude', 'skills', '*', 'SKILL.md'))
+        files += glob.glob(os.path.join(design, '.claude', 'agents', '*.md'))
+    files += [os.path.join(P.MOD, 'README.md'), os.path.join(P.DEV, 'README.md'),
+              os.path.join(P.DEV, 'tests', 'README.md')]
+    return [f for f in files if f and os.path.isfile(f)]
+
+
+def looks_like_path(s):
+    """Is this `code span` a reference to a file or folder of the project that must exist?"""
+    if not s or len(s) > 200 or any(c in s for c in '*<>|…{}$=[]') or '...' in s or '://' in s:
+        return False  # patterns, placeholders, script, shortened paths, links
+    if s.startswith(('-', '/mod-', 'http', 'python ', 'bash ', 'git ', 'gh ')):
+        return False  # commands
+    is_dir = s.endswith(('\\', '/'))
+    has_sep = '\\' in s or '/' in s
+    last = re.split(r'[\\/]', s.rstrip('\\/'))[-1]
+    ext = os.path.splitext(last)[1].lower()
+    if ' ' in ext:
+        ext = ''  # "2. Журнал сессий": the dot is not an extension
+    if ' ' in s and not (ext in PATH_EXT or is_dir or (has_sep and os.path.isabs(s))):
+        return False  # a phrase
+    if ext and ext not in PATH_EXT and not is_dir:
+        return False  # .log, .zip, .hoi4, .exe: files of the game and of other programs
+    if not has_sep and ext == '.txt' and not last.startswith(('PUSSR_', 'test_')):
+        return False  # log names of other programs
+    return ext in PATH_EXT or is_dir or has_sep
+
+
+def broken_links(design):
+    names = set()  # every file and folder name of the mod and of the design folder
+    skip = {os.path.join(P.DEV, 'tests', 'logs'), os.path.join(P.DEV, 'vanilla')}
+    roots = [P.MOD] + ([design] if design else [])
+    for top in roots:
+        for root, dirnames, files in os.walk(top):
+            dirnames[:] = [d for d in dirnames if os.path.join(root, d) not in skip and d != '__pycache__']
+            names.update(files)
+            names.update(dirnames)
+    user = P.user_dir()
+    bases = [b for b in (design, P.MOD, P.DEV, P.game_dir(), user, os.path.join(user, 'mod') if user else None,
+                         os.path.expanduser('~')) if b]
+    out = []
+    for path in instruction_files(design):
+        fenced = False
+        for n, line in enumerate(read(path).splitlines(), 1):
+            if line.lstrip().startswith('```'):
+                fenced = not fenced
+                continue
+            if fenced:
+                continue
+            for span in re.findall(r'`([^`]+)`', line):
+                span = span.strip()
+                if not looks_like_path(span):
+                    continue
+                target = os.path.expandvars(span).rstrip('\\/').replace('/', os.sep)
+                if os.path.isabs(target):
+                    found = os.path.exists(target)
+                elif os.sep in target:
+                    found = any(os.path.exists(os.path.join(b, target)) for b in bases)
+                else:
+                    found = target in names or any(os.path.exists(os.path.join(b, target)) for b in bases)
+                if not found:
+                    out.append(f'{os.path.basename(path)}:{n}: `{span}`')
+    return out
+
+
+def main():
+    if '_progressive_ussr_dev_tmp' in HERE:
+        raise SystemExit('_dev вынесена из папки мода на время публикации: сначала publish.sh finish')
+    design = P.design_dir(required=False)
+    lines, warn = ['Progressive USSR — обстановка'], []
+    for section in (versions, code):
+        a, b = section()
+        lines += a
+        warn += b
+    if design:
+        man = S.load_manifest()
+        lines.append(f"Замысел относительно принятого снимка ({man.get('accepted') or 'снимка нет'}):")
+        lines += S.status_lines()
+        if S.has_changes():
+            lines.append('  подробно: python -I -X utf8 _dev/tools/spec.py diff')
+        a, b = register()
+        lines += a
+        journal = P.role('journal')
+        if journal:
+            entries = sorted(f for f in os.listdir(journal) if f.lower().endswith('.md') and not f.startswith('_'))
+            lines.append(f"Журнал: {os.path.basename(journal)} — последняя запись: {entries[-1] if entries else 'нет'}")
+    else:
+        warn.append('папка замысла не найдена: указать её в _dev/local.json (см. local.example.json)')
+    warn += leftovers()
+    links = broken_links(design)
+    lines.append('Ссылки в инструкциях: все на месте' if not links else
+                 'Ссылки в инструкциях, которые никуда не ведут (файл переименован? поправить инструкцию):')
+    lines += ['  ' + x for x in links[:25]]
+    if warn:
+        lines.append('ВНИМАНИЕ:')
+        lines += ['  - ' + w for w in warn]
+    print('\n'.join(lines))
+
+
+if __name__ == '__main__':
+    main()

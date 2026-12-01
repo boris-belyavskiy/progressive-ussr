@@ -1,0 +1,42 @@
+###############################################################################
+# Progressive USSR - on_actions (merged with the vanilla ones, nothing replaced)
+###############################################################################
+on_actions = {
+
+	# New game: the hero has the default look and no alias yet; a human player of the USSR
+	# is asked for both before unpausing (the windows are scripted GUIs of the player)
+	on_startup = {
+		effect = {
+			SOV = { PUSSR_init_identity_effect = yes }
+		}
+	}
+
+	# Support follows the map (lost / regained states) and the vanilla effects of
+	# Stalin's focus missions
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { PUSSR_is_collective_opposition = yes }
+				PUSSR_recalculate_support_effect = yes
+			}
+		}
+	}
+
+	# ROOT is the winner, FROM is annexed
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = PUSSR_civil_war_flag
+					original_tag = SOV
+				}
+				clr_global_flag = PUSSR_civil_war_flag
+				set_global_flag = PUSSR_civil_war_over_flag
+				if = {
+					limit = { has_country_flag = PUSSR_hero_in_power_flag }
+					country_event = { id = pussr.13 days = 1 }
+				}
+			}
+		}
+	}
+}
