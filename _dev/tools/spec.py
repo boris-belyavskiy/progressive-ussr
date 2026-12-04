@@ -12,7 +12,8 @@ Each document is turned into plain text lines:
   .docx  through pandoc: one line per paragraph / list item, nesting shown by indentation
   .pptx  through python-pptx: per slide the blocks (focuses), the arrows between them (the author glues the
          connectors to the blocks, so "what requires what" is data, not a picture), other text, pictures
-The lines are compared with the snapshot kept in "<design folder>/<service folder>/Снимок замысла".
+The lines are compared with the snapshot: the folder "Снимок замысла" next to the architecture files in the
+design folder (it is found by its manifest.json, so the author may move or rename it).
 Lines are matched without list markers and slide numbers, so a new list item or a new slide does not show its
 neighbours as changed. Pictures (the pictures folder) are compared by content.
 
@@ -34,7 +35,6 @@ sys.path.insert(0, HERE)
 import project as P  # noqa: E402
 
 SNAP_NAME = 'Снимок замысла'
-SERVICE_DEFAULT = '9. Служебное (для агентов)'
 PIC_EXT = ('.png', '.jpg', '.jpeg', '.psd', '.tga', '.dds', '.gif', '.bmp', '.webp', '.svg')
 LIST_MARKER = re.compile(r'^(\(?\d+[.)]|\(?[a-zа-яё]{1,4}[.)]|[-*•–])\s+', re.I)  # 1)  a.  iv.  -
 SLIDE_HEAD = re.compile(r'^## Слайд \d+: ?')
@@ -52,8 +52,9 @@ def sha(path):
 
 
 def snap_dir(create=False):
-    service = P.role('service') or os.path.join(P.design_dir(), SERVICE_DEFAULT)
-    path = os.path.join(service, SNAP_NAME)
+    """Where the accepted state of the design is kept. An existing snapshot is found by its manifest.json
+    wherever the author has moved it; a new one is created next to the architecture files."""
+    path = P.snapshot_dir() or os.path.join(P.bridge_dir(), SNAP_NAME)
     if create:
         os.makedirs(path, exist_ok=True)
     return path

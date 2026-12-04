@@ -6,10 +6,15 @@ repository. Its location is machine-specific and is read from, in this order:
     1. the environment variable PUSSR_DESIGN
     2. _dev/local.json  ->  {"design": "<path>"}      (not in git; copy _dev/local.example.json)
 
-The author renames and renumbers the files in that folder freely ("3. Журнал сессий" became "2. Журнал сессий",
-"20261129 Focus Tree.pptx" became "20261130 Focus Tree.pptx"). So nothing here relies on an exact name:
-files are found by a pattern (ROLES), and a design document is identified by its name without the leading
-numbers and dates (key()).
+The author renames, renumbers and moves the files in that folder freely ("3. Журнал сессий" became
+"2. Журнал сессий" and then "Журнал сессий" inside another folder; "20261129 Focus Tree.pptx" became
+"20261130 Focus Tree.pptx"). So nothing here relies on an exact name or place:
+  - the working files of the agents are found by a pattern anywhere in the design folder (ROLES, role());
+  - the snapshot of the design is found by its manifest.json (snapshot_dir());
+  - a design document is identified by its name without the leading numbers and dates (key()).
+The layout the author keeps (2026-12-03): the design documents and the current deck in the root, one folder
+for architecture, programming and the work of the agents, one folder for portraits and design, and an archive
+with the older versions of the deck.
 """
 import fnmatch
 import json
@@ -22,10 +27,9 @@ MOD = os.path.dirname(DEV)
 LOCAL = os.path.join(DEV, 'local.json')
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
 
-# role -> (patterns, is a directory); matched case-insensitively against the names in the design folder
+# role -> (patterns, is a directory); matched case-insensitively against names anywhere in the design folder
 ROLES = {
     'journal': (('*журнал*',), True),
-    'service': (('*служебн*',), True),
     'images': (('*portraits*', '*портрет*', '*картин*', '*images*'), True),
     'archive': (('*archive*', '*архив*'), True),
     'errors': (('*разбор ошибок*.md',), False),
@@ -33,6 +37,7 @@ ROLES = {
     'architecture': (('*архитектур*.md',), False),
     'map': (('*карта*.md',), False),
 }
+DEPTH = 3  # how deep in the design folder the working files of the agents are looked for
 
 
 def _local():
@@ -92,17 +97,76 @@ def find(patterns, base=None, dirs=False):
             continue
         if os.path.isdir(os.path.join(base, name)) != dirs:
             continue
-        if any(fnmatch.fnmatch(name.lower(), p.lower()) for p in patterns):
+        if _match(name, patterns):
             out.append(os.path.join(base, name))
     return out
 
 
-def role(name, base=None):
-    """Path of the file / folder that plays this role in the design folder, or None.
-    Several matches: the most recently changed one."""
+def _match(name, patterns):
+    return any(fnmatch.fnmatch(name.lower(), p.lower()) for p in patterns)
+
+
+def _entries():
+    """(depth, path, is a directory) for everything in the design folder down to DEPTH levels.
+    The archive, hidden folders and the snapshot of the design are listed but not entered."""
+    out = []
+
+    def visit(folder, depth):
+        try:
+            names = sorted(os.listdir(folder))
+        except OSError:
+            return
+        for name in names:
+            if name.startswith(('~$', '.')):
+                continue
+            path = os.path.join(folder, name)
+            is_dir = os.path.isdir(path)
+            out.append((depth, path, is_dir))
+            if is_dir and depth < DEPTH and not _match(name, ROLES['archive'][0]) \
+                    and not os.path.isfile(os.path.join(path, 'manifest.json')):
+                visit(path, depth + 1)
+
+    base = design_dir(required=False)
+    if base:
+        visit(base, 1)
+    return out
+
+
+def role(name):
+    """Path of the file / folder that plays this role, wherever in the design folder the author keeps it, or
+    None. Several matches: the one closest to the root, then the most recently changed."""
     patterns, dirs = ROLES[name]
-    hits = find(patterns, base, dirs)
-    return max(hits, key=os.path.getmtime) if hits else None
+    hits = [(depth, path) for depth, path, is_dir in _entries()
+            if is_dir == dirs and _match(os.path.basename(path), patterns)]
+    if not hits:
+        return None
+    top = min(depth for depth, _path in hits)
+    return max((path for depth, path in hits if depth == top), key=os.path.getmtime)
+
+
+def bridge_dir():
+    """The folder with the working files of the agents (architecture, map, register, error guide): the one
+    that holds the architecture file; the root of the design folder if there is no such file yet."""
+    arch = role('architecture')
+    return os.path.dirname(arch) if arch else design_dir()
+
+
+def snapshot_dir():
+    """The folder with the accepted state of the design (see spec.py), found by its manifest.json wherever
+    the author has moved or renamed it; None if there is no snapshot yet."""
+    hits = []
+    for _depth, path, is_dir in _entries():
+        manifest = os.path.join(path, 'manifest.json')
+        if not is_dir or not os.path.isfile(manifest):
+            continue
+        try:
+            with open(manifest, encoding='utf-8') as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and 'sources' in data:
+            hits.append(path)
+    return max(hits, key=lambda p: os.path.getmtime(os.path.join(p, 'manifest.json'))) if hits else None
 
 
 def find_file(filename):

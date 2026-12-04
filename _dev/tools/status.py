@@ -90,10 +90,46 @@ def code():
     return [line], warn
 
 
-def register():
-    path = P.role('questions')
-    if not path:
-        return ['Вопросы и допущения: файл реестра не найден'], []
+def bridge(design):
+    """Where the working files of the agents are right now: the author moves and renumbers them, so the
+    instructions name them by meaning and this section gives the current addresses."""
+    folder = P.bridge_dir()
+    lines, warn = [], []
+
+    def rel(path):  # the name alone inside the folder of the bridge files, else the path from the design folder
+        return os.path.basename(path) if os.path.dirname(path) == folder else os.path.relpath(path, design)
+
+    where = 'в корне папки замысла' if os.path.normcase(folder) == os.path.normcase(design) \
+        else 'в папке «' + os.path.relpath(folder, design) + '»'
+    lines.append(f'Рабочие файлы агентов — {where}:')
+    for name, title in (('architecture', 'Архитектура проекта'), ('map', 'Карта и состояние мода'),
+                        ('questions', 'Вопросы и допущения'), ('errors', 'Разбор ошибок')):
+        path = P.role(name)
+        if not path:
+            lines.append(f'  {title}: не найден')
+            warn.append(f'файл «{title}» не найден в папке замысла: удалён или переименован до неузнаваемости')
+        else:
+            lines.append(f'  {title}: {rel(path)}' + (' — ' + register_counts(path) if name == 'questions' else ''))
+    journal = P.role('journal')
+    if journal:
+        entries = [f for f in os.listdir(journal) if f.lower().endswith('.md') and not f.startswith('_')]
+        last = max(entries, key=lambda f: os.path.getmtime(os.path.join(journal, f))) if entries else 'записей нет'
+        lines.append(f'  Журнал: {rel(journal)} — последняя запись: {last}')
+        if not any(f.startswith('_') for f in os.listdir(journal)):
+            warn.append('в папке журнала нет образца записи (файл, имя которого начинается с подчёркивания)')
+    else:
+        lines.append('  Журнал: папка не найдена')
+        warn.append('папка журнала не найдена в папке замысла')
+    snap = P.snapshot_dir()
+    lines.append('  Снимок замысла: ' + (rel(snap) if snap else 'нет'))
+    if not snap:
+        warn.append('снимка замысла нет, поэтому все документы показаны как новые. Если замысел уже вносили в мод — '
+                    'папку снимка удалили: найти её (внутри лежит manifest.json) и вернуть. Команду accept ради '
+                    '«починки» не выполнять: она пометит невнесённое как внесённое')
+    return lines, warn
+
+
+def register_counts(path):
     counts = {name: 0 for name, _ in STATUSES}
     col = None
     for line in read(path).splitlines():
@@ -110,8 +146,7 @@ def register():
             if cells[col].lower().startswith(stem):
                 counts[name] += 1
                 break
-    text = ', '.join(f'{name} — {n}' for name, n in counts.items())
-    return [f'Вопросы и допущения: {text}  ({os.path.basename(path)})'], []
+    return ', '.join(f'{name} {n}' for name, n in counts.items())
 
 
 def leftovers():
@@ -181,7 +216,8 @@ def broken_links(design):
             names.update(files)
             names.update(dirnames)
     user = P.user_dir()
-    bases = [b for b in (design, P.MOD, P.DEV, P.game_dir(), os.path.join(P.game_dir(), 'documentation'), user,
+    bases = [b for b in (design, P.bridge_dir() if design else None, P.MOD, P.DEV, P.game_dir(),
+                         os.path.join(P.game_dir(), 'documentation'), user,
                          os.path.join(user, 'mod') if user else None, os.path.expanduser('~')) if b]
     out = []
     for path in instruction_files(design):
@@ -223,13 +259,9 @@ def main():
         lines += S.status_lines()
         if S.has_changes():
             lines.append('  подробно: python -I -X utf8 _dev/tools/spec.py diff')
-        a, b = register()
+        a, b = bridge(design)
         lines += a
-        journal = P.role('journal')
-        if journal:
-            entries = [f for f in os.listdir(journal) if f.lower().endswith('.md') and not f.startswith('_')]
-            last = max(entries, key=lambda f: os.path.getmtime(os.path.join(journal, f))) if entries else 'нет'
-            lines.append(f"Журнал: {os.path.basename(journal)} — последняя запись: {last}")
+        warn += b
     else:
         warn.append('папка замысла не найдена: указать её в _dev/local.json (см. local.example.json)')
     warn += leftovers()
