@@ -998,3 +998,35 @@ PUSSR_traveller_category = {
 		}
 	}
 }
+
+###############################################################################
+### The Politburo elections every 4 years (focus 10). Started when the hero takes
+### power, then by every election (pussr.14). 1460 days: the game has no leap years.
+###############################################################################
+PUSSR_elections_category = {
+
+	PUSSR_next_politburo_elections_mission = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		is_good = yes
+
+		days_mission_timeout = 1460
+		fire_only_once = no
+
+		activation = {
+			always = no # activated by script
+		}
+
+		timeout_effect = {
+			custom_effect_tooltip = PUSSR_next_politburo_elections_tt
+			hidden_effect = { # not at once: the event starts this very mission again
+				country_event = { id = pussr.15 hours = 6 }
+			}
+		}
+	}
+}

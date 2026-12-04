@@ -293,6 +293,116 @@ PUSSR_exile_character_effect = {
 	set_character_flag = PUSSR_exiled_flag
 }
 
+# Focus 12: whoever of Stalin's opponents is alive comes back. An explicit list: is_character in
+# every_character logs an error for every character who is no longer in the country.
+PUSSR_exiles_return_effect = {
+	if = {
+		limit = { has_character = SOV_grigory_zinovyev }
+		SOV_grigory_zinovyev = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_lev_kamenev }
+		SOV_lev_kamenev = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_ivan_smirnov }
+		SOV_ivan_smirnov = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_grigory_sokolnikov }
+		SOV_grigory_sokolnikov = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_aleksandr_shlyapnikov }
+		SOV_aleksandr_shlyapnikov = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_karl_radek }
+		SOV_karl_radek = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_ivar_smilga }
+		SOV_ivar_smilga = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_yevgeny_preobrazhensky }
+		SOV_yevgeny_preobrazhensky = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_martemyan_ryutin }
+		SOV_martemyan_ryutin = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_nikolay_ustryalov }
+		SOV_nikolay_ustryalov = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_nikolay_bukharin }
+		SOV_nikolay_bukharin = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_aleksey_rykov }
+		SOV_aleksey_rykov = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_mikhail_tomsky }
+		SOV_mikhail_tomsky = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_maksim_litvinov }
+		SOV_maksim_litvinov = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+	if = {
+		limit = { has_character = SOV_lev_trotsky }
+		SOV_lev_trotsky = {
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The change of power
 # ---------------------------------------------------------------------------
@@ -348,17 +458,20 @@ PUSSR_stop_stalin_missions_effect = {
 	}
 }
 
-# The hero becomes the head of state (both outcomes of the Politburo elections)
-PUSSR_hero_takes_power_effect = {
-	hidden_effect = {
-		PUSSR_stop_stalin_missions_effect = yes
-		set_country_flag = PUSSR_stalin_removed_flag
-		set_country_flag = PUSSR_hero_in_power_flag
-	}
+# ---------------------------------------------------------------------------
+# Who leads the country. The order matters: first the new leader is promoted, then
+# the former one loses the leader role (PUSSR_leader_role_flag marks whoever has it).
+# ---------------------------------------------------------------------------
+
+# The hero: from advisor to head of state
+PUSSR_hero_becomes_leader_effect = {
 	# the advisor role ends...
-	remove_advisor_role = {
-		character = "SOV_PUSSR_traveller"
-		slot = political_advisor
+	if = {
+		limit = { SOV_PUSSR_traveller = { has_advisor_role = political_advisor } }
+		remove_advisor_role = {
+			character = "SOV_PUSSR_traveller"
+			slot = political_advisor
+		}
 	}
 	# ...and the hero leads the country, keeping the post of Secretary for Political Work
 	# (the same trait with a smaller bonus: political power gain +15%)
@@ -371,6 +484,137 @@ PUSSR_hero_takes_power_effect = {
 		}
 		promote_leader = yes
 	}
+	hidden_effect = {
+		SOV_PUSSR_traveller = { set_character_flag = PUSSR_leader_role_flag }
+	}
+}
+
+# Repeated Politburo elections (pussr.14)
+PUSSR_elect_hero_effect = {
+	PUSSR_hero_becomes_leader_effect = yes
+	hidden_effect = { PUSSR_demote_former_leaders_effect = yes }
+}
+
+PUSSR_elect_bukharin_effect = {
+	if = {
+		limit = { SOV_nikolay_bukharin = { is_hired_as_advisor = yes } }
+		deactivate_advisor = SOV_nikolay_bukharin
+	}
+	add_country_leader_role = {
+		character = "SOV_nikolay_bukharin"
+		country_leader = {
+			ideology = marxism
+			traits = { hero_of_the_peasantry }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_nikolay_bukharin = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_trotsky_effect = {
+	if = {
+		limit = { SOV_lev_trotsky = { is_hired_as_advisor = yes } }
+		deactivate_advisor = SOV_lev_trotsky
+	}
+	add_country_leader_role = {
+		character = "SOV_lev_trotsky"
+		country_leader = {
+			ideology = marxism
+			traits = { triumphant_revolutionary }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_lev_trotsky = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+		}
+		# as vanilla when he is hired as an advisor (common/characters/SOV.txt): he leaves his refuge
+		if = {
+			limit = {
+				has_global_flag = AAT_trotsky_in_mexico
+				NOT = { has_global_flag = flag_trotsky_returning_to_ussr_from_mexico }
+			}
+			set_global_flag = flag_trotsky_returning_to_ussr_from_mexico
+			MEX = { country_event = { id = mexico.22 } }
+		}
+		else_if = {
+			limit = { has_global_flag = NOR_trotsky_in_norway }
+			set_global_flag = flag_trotsky_returning_to_ussr_from_norway
+			set_global_flag = NOR_trotsky_in_soviet
+			clr_global_flag = NOR_trotsky_in_norway
+			NOR = { country_event = { id = mexico.22 } }
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_demote_former_leaders_effect = {
+	if = {
+		limit = {
+			has_character = SOV_nikolay_bukharin
+			SOV_nikolay_bukharin = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_nikolay_bukharin ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_nikolay_bukharin"
+			ideology = marxism
+		}
+		SOV_nikolay_bukharin = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_lev_trotsky
+			SOV_lev_trotsky = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_lev_trotsky"
+			ideology = marxism
+		}
+		SOV_lev_trotsky = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_PUSSR_traveller
+			SOV_PUSSR_traveller = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_PUSSR_traveller"
+			ideology = marxism
+		}
+		SOV_PUSSR_traveller = { clr_character_flag = PUSSR_leader_role_flag }
+		# the hero is a political advisor again, with the same trait as in the character file
+		add_advisor_role = {
+			character = "SOV_PUSSR_traveller"
+			advisor = { # the engine allows no conditions here (allowed, visible, available, ai_will_do)
+				slot = political_advisor
+				idea_token = SOV_PUSSR_traveller
+				traits = {
+					PUSSR_secretary_for_political_work
+				}
+			}
+		}
+	}
+}
+
+# The hero becomes the head of state (both outcomes of the Politburo elections)
+PUSSR_hero_takes_power_effect = {
+	hidden_effect = {
+		PUSSR_stop_stalin_missions_effect = yes
+		set_country_flag = PUSSR_stalin_removed_flag
+		set_country_flag = PUSSR_hero_in_power_flag
+	}
+	PUSSR_hero_becomes_leader_effect = yes
 
 	# Stalin's paranoia ends with his rule (vanilla effect)
 	SOV_remove_paranoia_effect = yes
@@ -393,6 +637,7 @@ PUSSR_hero_takes_power_effect = {
 			}
 			mark_focus_tree_layout_dirty = yes # Stalin's branch hides
 		}
+		activate_mission = PUSSR_next_politburo_elections_mission # every 4 years
 	}
 }
 
@@ -511,6 +756,27 @@ PUSSR_start_civil_war_effect = {
 		}
 		clr_country_flag = PUSSR_stalin_removed_flag
 		clr_country_flag = PUSSR_hero_in_power_flag
+		# the Stalinists have the vanilla Home of the Revolution, without what our focuses added
+		if = {
+			limit = { has_idea = PUSSR_home_of_revolution_1 }
+			remove_ideas = PUSSR_home_of_revolution_1
+		}
+		if = {
+			limit = { has_idea = PUSSR_home_of_revolution_2 }
+			remove_ideas = PUSSR_home_of_revolution_2
+		}
+		if = {
+			limit = { has_idea = PUSSR_home_of_revolution_3 }
+			remove_ideas = PUSSR_home_of_revolution_3
+		}
+		if = {
+			limit = { has_idea = PUSSR_home_of_revolution_4 }
+			remove_ideas = PUSSR_home_of_revolution_4
+		}
+		if = {
+			limit = { NOT = { has_idea = home_of_revolution } }
+			add_ideas = home_of_revolution
+		}
 		complete_national_focus = SOV_the_path_of_marxism_leninism
 		complete_national_focus = SOV_the_centre
 	}
@@ -550,6 +816,12 @@ PUSSR_start_civil_war_effect = {
 					set_nationality = SOV
 				}
 			}
+		}
+		# Stalin's opponents never side with him (focus 12 needs them). By their vanilla conditions all of
+		# them stay with us except Sokolnikov. No every_character here: see "Гражданская война" in README.
+		if = {
+			limit = { event_target:PUSSR_stalinist_ussr = { has_character = SOV_grigory_sokolnikov } }
+			SOV_grigory_sokolnikov = { set_nationality = SOV }
 		}
 		# Focus 8: the political advisors of the Centre side with the opposition
 		if = {

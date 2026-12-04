@@ -20,6 +20,34 @@ PUSSR_coup_not_started = {
 	}
 }
 
+# COUNTRY scope. Stalin is out and the country is not split (focuses 11-13).
+# PUSSR_hero_in_power_flag / PUSSR_stalin_removed_flag mean "the regime has changed" and stay for good;
+# whether the hero leads the country right now: PUSSR_hero_is_leader.
+PUSSR_new_power_established = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_new_power_established_tt
+		has_country_flag = PUSSR_stalin_removed_flag
+		has_civil_war = no
+	}
+}
+
+PUSSR_hero_is_leader = {
+	has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes }
+}
+
+# COUNTRY scope. Rivals at the repeated Politburo elections: alive and not purged
+# (the vanilla purge retires the character).
+PUSSR_bukharin_can_stand = {
+	has_character = SOV_nikolay_bukharin
+	SOV_nikolay_bukharin = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_trotsky_can_stand = {
+	has_character = SOV_lev_trotsky
+	NOT = { has_global_flag = flag_trotsky_dead }
+	SOV_lev_trotsky = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
 # COUNTRY scope. The headquarters of the opposition works (Moscow or Leningrad).
 PUSSR_has_hq = {
 	custom_trigger_tooltip = {

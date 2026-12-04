@@ -49,6 +49,55 @@ on_actions = {
 					limit = { has_character = SOV_iosif_stalin }
 					log = "PUSSRTEST ERROR Stalin is still in SOV"
 				}
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_2 }
+					log = "PUSSRTEST B ok: we keep Home of the Revolution step 2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR we lost Home of the Revolution"
+				}
+				if = {
+					limit = { has_active_mission = PUSSR_next_politburo_elections_mission }
+					log = "PUSSRTEST B ok: the 4-year term has started"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no 4-year term"
+				}
+				if = {
+					limit = { has_character = SOV_nikolay_bukharin }
+					log = "PUSSRTEST B ok: SOV_nikolay_bukharin is with us"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_nikolay_bukharin is not with us"
+				}
+				if = {
+					limit = { has_character = SOV_lev_trotsky }
+					log = "PUSSRTEST B ok: SOV_lev_trotsky is with us"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_lev_trotsky is not with us"
+				}
+				if = {
+					limit = { has_character = SOV_grigory_zinovyev }
+					log = "PUSSRTEST B ok: SOV_grigory_zinovyev is with us"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_grigory_zinovyev is not with us"
+				}
+				if = {
+					limit = { has_character = SOV_grigory_sokolnikov }
+					log = "PUSSRTEST B ok: SOV_grigory_sokolnikov is with us"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_grigory_sokolnikov is not with us"
+				}
+				if = {
+					limit = { has_character = SOV_karl_radek }
+					log = "PUSSRTEST B ok: SOV_karl_radek is with us"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_karl_radek is not with us"
+				}
 				set_temp_variable = { t_n = 0 }
 				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
 				log = "PUSSRTEST SOV states=[?t_n] divisions=[?num_divisions]"
@@ -61,6 +110,13 @@ on_actions = {
 				set_temp_variable = { t_n = 0 }
 				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
 				log = "PUSSRTEST other side: [THIS.GetTag] [THIS.GetName] leader=[THIS.GetLeader] capital=[THIS.Capital.GetName] states=[?t_n] divisions=[?num_divisions]"
+				if = {
+					limit = { has_idea = home_of_revolution NOT = { has_idea = PUSSR_home_of_revolution_1 } NOT = { has_idea = PUSSR_home_of_revolution_2 } }
+					log = "PUSSRTEST B ok: the Stalinists have the vanilla Home of the Revolution"
+				}
+				else = {
+					log = "PUSSRTEST ERROR wrong Home of the Revolution on the other side"
+				}
 				if = {
 					limit = { has_completed_focus = SOV_the_centre }
 					log = "PUSSRTEST other side has The Centre completed"

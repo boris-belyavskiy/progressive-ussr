@@ -1,5 +1,5 @@
 	##############################################################################
-	### PROGRESSIVE USSR (PUSSR) - political branch up to the removal of Stalin
+	### PROGRESSIVE USSR (PUSSR) - political branch: the removal of Stalin and the new constitution
 	### Source: the author's focus tree deck (slides "Ветка политических фокусов")
 	###         and the design document on the political focuses and decisions.
 	### Injected into soviet.txt by _dev/build.py - edit HERE, then rebuild.
@@ -16,6 +16,8 @@
 	###                       7 (2,4)
 	###          9 (-2,5)     8 (2,5)     <- 9 needs 3 and 7
 	###                       10 (2,6)
+	###                    11 (1,7)    12 (5,7)
+	###                          13 (3,8)     <- needs 11 and 12
 	##############################################################################
 
 	# 1. Development of Critical Theory (35 days)
@@ -221,6 +223,16 @@
 
 		completion_reward = {
 			add_political_power = 100
+			if = {
+				limit = { has_idea = home_of_revolution }
+				swap_ideas = {
+					remove_idea = home_of_revolution
+					add_idea = PUSSR_home_of_revolution_1
+				}
+			}
+			else = {
+				add_ideas = PUSSR_home_of_revolution_1
+			}
 			PUSSR_add_ten_random_regions_effect = yes
 			PUSSR_paranoia_plus_15_effect = yes
 		}
@@ -249,6 +261,16 @@
 			PUSSR_add_ten_random_regions_effect = yes
 			SOV_paranoia_low_increase_effect = yes # +10
 			custom_effect_tooltip = PUSSR_centre_advisors_civil_war_tt
+			if = {
+				limit = { has_idea = PUSSR_home_of_revolution_1 }
+				swap_ideas = {
+					remove_idea = PUSSR_home_of_revolution_1
+					add_idea = PUSSR_home_of_revolution_2
+				}
+			}
+			else = {
+				add_ideas = PUSSR_home_of_revolution_2
+			}
 		}
 	}
 
@@ -299,10 +321,121 @@
 
 		completion_reward = {
 			add_political_power = 75
+			if = {
+				limit = { has_idea = PUSSR_home_of_revolution_2 }
+				swap_ideas = {
+					remove_idea = PUSSR_home_of_revolution_2
+					add_idea = PUSSR_home_of_revolution_3
+				}
+			}
+			else = {
+				add_ideas = PUSSR_home_of_revolution_3
+			}
 			custom_effect_tooltip = PUSSR_politburo_elections_unlocked_tt
+			custom_effect_tooltip = PUSSR_elections_every_4_years_tt
 			hidden_effect = {
 				PUSSR_recalculate_support_effect = yes
 				activate_mission = PUSSR_politburo_elections_mission
+			}
+		}
+	}
+
+	# 11. Denounce the Cult of Personality (35 days)
+	focus = {
+		id = PUSSR_denounce_personality_cult
+		icon = GFX_focus_SOV_stalins_cult_of_personality
+		prerequisite = { focus = PUSSR_supreme_soviet_elections }
+		relative_position_id = PUSSR_supreme_soviet_elections
+		x = -1
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_new_power_established = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.10
+			custom_effect_tooltip = PUSSR_destalinization_tt
+			hidden_effect = {
+				country_event = { # as the vanilla Right Opposition (SOV_coup_detat)
+					id = pussr.30
+					days = 14
+					random_days = 7
+				}
+			}
+		}
+	}
+
+	# 12. Civilian Control of the NKVD (35 days)
+	focus = {
+		id = PUSSR_civilian_control_of_nkvd
+		icon = GFX_SOV_nkvd_primacy_ccp_2d_sov_compatibility
+		prerequisite = { focus = PUSSR_supreme_soviet_elections }
+		relative_position_id = PUSSR_supreme_soviet_elections
+		x = 3
+		y = 1
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_new_power_established = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { has_idea = trotskyite_plot_nsb }
+				remove_ideas = trotskyite_plot_nsb
+			}
+			if = {
+				limit = { has_idea = trotskyite_plot_purged }
+				remove_ideas = trotskyite_plot_purged
+			}
+			# the advisors look at this very focus: build.py, patch_characters
+			custom_effect_tooltip = SOV_exiled_advisors_available_tt
+			hidden_effect = { PUSSR_exiles_return_effect = yes }
+		}
+	}
+
+	# 13. Adopt the New Constitution of the Union (35 days)
+	focus = {
+		id = PUSSR_adopt_new_constitution
+		icon = GFX_focus_SOV_the_supreme_soviet
+		prerequisite = { focus = PUSSR_denounce_personality_cult }
+		prerequisite = { focus = PUSSR_civilian_control_of_nkvd }
+		relative_position_id = PUSSR_supreme_soviet_elections
+		x = 1
+		y = 2
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			PUSSR_new_power_established = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { has_idea = PUSSR_home_of_revolution_3 }
+				swap_ideas = {
+					remove_idea = PUSSR_home_of_revolution_3
+					add_idea = PUSSR_home_of_revolution_4
+				}
+			}
+			else = {
+				add_ideas = PUSSR_home_of_revolution_4
 			}
 		}
 	}

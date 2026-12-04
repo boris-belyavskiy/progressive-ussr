@@ -270,6 +270,13 @@ def main():
             if k == 'has_completed_focus' and isinstance(v, str) and v not in focuses:
                 err(f'unknown focus {v} ({rel(p)}:{l})')
 
+    for p, tree in own.items():  # the engine rejects conditions in an advisor role created by script
+        for k, o, v, l in walk(tree):
+            if k == 'add_advisor_role' and isinstance(v, list):
+                for key in ('allowed', 'visible', 'available', 'ai_will_do', 'on_add', 'on_remove'):
+                    if first(first(v, 'advisor', []), key) is not None:
+                        err(f'add_advisor_role cannot contain {key} ({rel(p)}:{l})')
+
     # characters used in script must exist
     chars = set()
     for p in glob.glob(os.path.join(game, 'common', 'characters', '*.txt')) + mod_files('common/characters/*.txt'):

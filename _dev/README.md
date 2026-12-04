@@ -39,6 +39,7 @@
 | `common/decisions/PUSSR_decisions.txt` | штаб, НКВД, изгнание, убийство Сталина, выборы, инспекции, академии, решения героя |
 | `common/scripted_effects/PUSSR_scripted_effects.txt`, `common/scripted_triggers/PUSSR_scripted_triggers.txt` | механики, в том числе клавиатура и образ героя |
 | `events/PUSSR_events.txt`, `common/on_actions/PUSSR_on_actions.txt`, `common/scripted_localisation/PUSSR_scripted_loc.txt` | события, обработчики, динамические тексты |
+| `common/ideas/PUSSR_ideas.txt` | ступени «Родины революции» |
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
 | `_dev/build.py` | генераторы; читать по функциям (`patch_…`, `gen_…`), не целиком |
 
@@ -47,7 +48,8 @@
 - Перекрытые ванильные файлы (игра умеет перекрывать только файл целиком): `common/national_focus/soviet.txt`
   (ваниль, скрыта ветка «Сокрушены, но не побеждены», на её месте наша), `common/scripted_effects/SOV_scripted_effects.txt`
   (по одной строке-«крючку» в четырёх эффектах чисток), `history/countries/SOV - Soviet union.txt` (герой нанят
-  с начала игры и защищён от случайных чисток), `interface/nationalfocusview.gui` (описание фокуса выше и с прокруткой).
+  с начала игры и защищён от случайных чисток), `common/characters/SOV.txt` (фокус 12 снимает ванильные условия найма
+  у 15 противников Сталина), `interface/nationalfocusview.gui` (описание фокуса выше и с прокруткой).
 - Из `PUSSR_zones.py`: `common/scripted_triggers/PUSSR_generated_triggers.txt`,
   `common/scripted_effects/PUSSR_generated_effects.txt`, `common/scripted_localisation/PUSSR_generated_scripted_loc.txt`,
   `common/decisions/PUSSR_generated_decisions.txt` — вербовка по зонам, террор по макрорегионам, метки на карте,
@@ -121,6 +123,13 @@
 - Политического советника ваниль может вычистить случайным событием: герой защищён флагом
   `SOV_safe_from_purge_flag` с начала игры.
 - Имя персонажа с динамической вставкой окна игры показывают сырым кодом: имя писать строкой (30.11.2026).
+- `PUSSR_hero_in_power_flag` и `PUSSR_stalin_removed_flag` значат «режим сменился» и не снимаются; «герой сейчас
+  лидер» — это `PUSSR_hero_is_leader` (03.12.2026).
+- Смена лидера: сначала назначить нового, потом снять роль у прежнего (`PUSSR_demote_former_leaders_effect`) (03.12.2026).
+- В `add_advisor_role` нельзя писать условия (`allowed`, `available`, `ai_will_do`): игра отвергает весь блок.
+  Проверяет `validate.py` (03.12.2026).
+- `is_character` внутри `every_character` пишет ошибку на каждого, кого в стране нет, и может зацепить
+  безымянного: перебирать явным списком через `has_character` (03.12.2026).
 
 Тексты и окна
 - Локализация — UTF-8 с BOM. Файлы `.gfx` и `.gui` в `interface` — без BOM.

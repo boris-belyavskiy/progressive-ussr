@@ -227,6 +227,45 @@ SECTIONS = [
          'The third, all-Union stage of the elections. The first thing the new Supreme Soviet does is elect '
          'the Politburo - and decide who leads the country. Stalin will either submit to the Soviet or '
          'raise against it those who are still loyal to him.'),
+        ('PUSSR_denounce_personality_cult', 'Осудить культ личности', 'Denounce the Cult of Personality'),
+        ('PUSSR_denounce_personality_cult_desc',
+         'Портреты сняты, но привычка ждать указаний от одного человека осталась. Доклад о культе личности '
+         'прочтут на открытом заседании и напечатают в газетах: страна должна узнать, что делалось от её '
+         'имени, и больше не называть города в честь живых вождей.',
+         'The portraits are down, but the habit of waiting for orders from one man remains. The report on the '
+         'cult of personality will be read at an open session and printed in the newspapers: the country must '
+         'learn what was done in its name and stop naming cities after living leaders.'),
+        ('PUSSR_civilian_control_of_nkvd', 'Гражданский контроль НКВД', 'Civilian Control of the NKVD'),
+        ('PUSSR_civilian_control_of_nkvd_desc',
+         'Органы безопасности отчитываются перед комиссией Верховного Совета, а дела о «троцкистском '
+         'заговоре» пересматриваются и закрываются. Те, кого выслали или вынудили молчать, могут вернуться '
+         'к работе.',
+         'The security organs now report to a commission of the Supreme Soviet, and the cases of the '
+         '"Trotskyite plot" are reviewed and closed. Those who were exiled or forced into silence may return '
+         'to work.'),
+        ('PUSSR_adopt_new_constitution', 'Принять новую Конституцию Союза', 'Adopt the New Constitution of the Union'),
+        ('PUSSR_adopt_new_constitution_desc',
+         'Верховный Совет утвердил весь пакет политических реформ. Право избираться определяется по '
+         'гражданскому рейтингу. Политбюро и его Председатель избирается на первом заседании Верховного '
+         'Совета и возглавляет Совет Министров. Верховный Совет обладает правом импичмента Политбюро. '
+         'Председатель Политбюро становится главой Партии. За Партией закрепляется роль определения '
+         'идеологического курса, политического просвещения, определения системы гражданского рейтинга.',
+         'The Supreme Soviet has approved the whole package of political reforms. The right to stand for '
+         'election is determined by the civic rating. The Politburo and its Chairman are elected at the first '
+         'session of the Supreme Soviet and head the Council of Ministers. The Supreme Soviet has the right to '
+         'impeach the Politburo. The Chairman of the Politburo becomes the head of the Party. The Party keeps '
+         'the role of setting the ideological course, political education and the system of the civic rating.'),
+    ]),
+
+    ('National spirits: steps of the vanilla Home of the Revolution', [
+        ('PUSSR_home_of_revolution_1', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_1_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_2', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_2_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_3', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_3_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_4', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_4_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
     ]),
 
     ('Focus tooltips (short, as in vanilla)', [
@@ -273,6 +312,16 @@ SECTIONS = [
         ('PUSSR_politburo_elections_unlocked_tt',
          'Через §Y5§! дней пройдут §Yвыборы в Политбюро§!.',
          'In §Y5§! days the §YPolitburo elections§! take place.'),
+        ('PUSSR_elections_every_4_years_tt',
+         'Затем выборы в Политбюро проходят каждые §Y4§! года.',
+         'After that the Politburo elections take place every §Y4§! years.'),
+        ('PUSSR_destalinization_tt',
+         'Запускает событие §Y$NSB_soviet_civil_war_common.010.t$§!.',
+         'Starts the event §Y$NSB_soviet_civil_war_common.010.t$§!.'),
+        ('PUSSR_new_power_established_tt',
+         'Сталин отстранён от власти, в стране нет гражданской войны',
+         'Stalin is removed from power and there is no civil war in the country'),
+        ('PUSSR_leader_stays_tt', 'Глава государства не меняется.', 'The head of state stays the same.'),
     ]),
 
     ('Effect tooltips', [
@@ -521,6 +570,20 @@ SECTIONS = [
          'popular support (now §Y[?PUSSR_popular_support|1]%§!), otherwise a §Rcivil war§! begins.'),
     ]),
 
+    ('Decisions: elections every 4 years', [
+        ('PUSSR_elections_category', 'Верховный Совет', 'The Supreme Soviet'),
+        ('PUSSR_elections_category_desc',
+         'Политбюро и главу государства избирает Верховный Совет раз в четыре года.',
+         'The Supreme Soviet elects the Politburo and the head of state every four years.'),
+        ('PUSSR_next_politburo_elections_mission', 'Выборы в Политбюро', 'The Politburo Elections'),
+        ('PUSSR_next_politburo_elections_mission_desc',
+         'Срок полномочий Политбюро — четыре года. Затем Верховный Совет голосует снова.',
+         'The term of the Politburo is four years. Then the Supreme Soviet votes again.'),
+        ('PUSSR_next_politburo_elections_tt',
+         'Верховный Совет избирает Политбюро и главу государства.',
+         'The Supreme Soviet elects the Politburo and the head of state.'),
+    ]),
+
     ('Decisions: inspections (vanilla category Political Paranoia)', [
         ('PUSSR_inspection_in_the_administration', 'Инспекция в администрации', 'Inspection in the Administration'),
         ('PUSSR_inspection_in_the_administration_desc',
@@ -617,6 +680,16 @@ SECTIONS = [
          'other, and none of them dares to stand against the hall. The deputies who came through exams and '
          'ratings nominate [SOV.PUSSR_GetHeroName].'),
         ('pussr.10.a', 'Голосование начинается.', 'The vote begins.'),
+        ('pussr.14.d',
+         'Срок полномочий Политбюро истёк, и Верховный Совет собрался, чтобы избрать новое. Кандидаты '
+         'выступили с программами, депутаты задали вопросы, и теперь слово за голосованием. Кто возглавит '
+         'Политбюро и страну на следующие четыре года?',
+         'The term of the Politburo is over, and the Supreme Soviet has gathered to elect a new one. The '
+         'candidates have presented their programmes, the deputies have asked their questions, and now it is '
+         'up to the vote. Who will head the Politburo and the country for the next four years?'),
+        ('pussr.14.a', HERO, HERO),
+        ('pussr.14.b', 'Николай Бухарин', 'Nikolai Bukharin'),
+        ('pussr.14.c', 'Лев Троцкий', 'Leon Trotsky'),
         ('pussr.11.t', 'Бескровная смена власти', 'A Bloodless Change of Power'),
         ('pussr.11.d',
          'Верховный Совет большинством обеих палат избрал новое Политбюро. Его возглавит '

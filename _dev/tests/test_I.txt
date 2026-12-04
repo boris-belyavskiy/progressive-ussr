@@ -1,0 +1,266 @@
+# TEMPORARY integration test (never ships with the mod): Home of the Revolution, focuses 11-13, advisors from
+# exile, De-Stalinization, the change of leaders and the 4-year term (shortened to 10 days). Run as LUX: the AI
+# of the USSR answers the events (it always re-elects the hero).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST I start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_supreme_soviet_elections
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_3 NOT = { has_idea = home_of_revolution } }
+					log = "PUSSRTEST I ok: Home of the Revolution step 3 after focus 10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Home of the Revolution is not at step 3"
+				}
+				if = {
+					limit = { has_active_mission = PUSSR_politburo_elections_mission }
+					remove_mission = PUSSR_politburo_elections_mission
+				}
+				activate_advisor = SOV_PUSSR_traveller
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_hero_takes_power_effect = yes
+				retire_character = SOV_iosif_stalin
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } NOT = { PUSSR_hero_is_advisor = yes } }
+					log = "PUSSRTEST I ok: the hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the hero does not lead after the first elections"
+				}
+				if = {
+					limit = { has_active_mission = PUSSR_next_politburo_elections_mission }
+					log = "PUSSRTEST I ok: the 4-year term has started"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no 4-year term"
+				}
+				if = {
+					limit = { PUSSR_new_power_established = yes }
+					log = "PUSSRTEST I ok: focuses 11-13 are open"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 11-13 are locked"
+				}
+				log = "PUSSRTEST I stability before focus 11: [?stability]"
+				complete_national_focus = PUSSR_denounce_personality_cult
+				complete_national_focus = PUSSR_civilian_control_of_nkvd
+				complete_national_focus = PUSSR_adopt_new_constitution
+				log = "PUSSRTEST I stability after focus 11-13: [?stability]"
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_4 NOT = { has_idea = PUSSR_home_of_revolution_3 } }
+					log = "PUSSRTEST I ok: step 4 after focus 13"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Home of the Revolution is not at step 4"
+				}
+				if = {
+					limit = { NOT = { has_idea = trotskyite_plot_nsb } NOT = { has_idea = trotskyite_plot_purged } }
+					log = "PUSSRTEST I ok: no Trotskyite Plot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Trotskyite Plot is still there"
+				}
+				if = {
+					limit = { SOV_lev_trotsky = { NOT = { has_character_flag = SOV_exiled_flag } } }
+					log = "PUSSRTEST I ok: Trotsky is back from exile"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Trotsky is still flagged as exiled"
+				}
+				if = {
+					limit = { PUSSR_bukharin_can_stand = yes PUSSR_trotsky_can_stand = yes }
+					log = "PUSSRTEST I ok: both rivals can stand"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a rival cannot stand"
+				}
+				activate_advisor = SOV_nikolay_bukharin
+				PUSSR_elect_bukharin_effect = yes
+				log = "PUSSRTEST I elected bukharin: leader=[SOV.GetLeader] pp factor=[?modifier@political_power_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_nikolay_bukharin ruling_only = yes } }
+					log = "PUSSRTEST I ok: Bukharin leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Bukharin does not lead"
+				}
+				if = {
+					limit = { SOV_nikolay_bukharin = { is_hired_as_advisor = no } }
+					log = "PUSSRTEST I ok: Bukharin is not an advisor"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Bukharin leads and is still a hired advisor"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_PUSSR_traveller has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_PUSSR_traveller kept the leader role"
+				}
+				if = {
+					limit = { SOV_lev_trotsky = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_lev_trotsky has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_lev_trotsky kept the leader role"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { has_advisor_role = political_advisor } }
+					log = "PUSSRTEST I ok: advisor role of the hero is right"
+				}
+				else = {
+					log = "PUSSRTEST ERROR advisor role of the hero is wrong"
+				}
+				activate_advisor = SOV_PUSSR_traveller
+				if = {
+					limit = { PUSSR_hero_is_advisor = yes }
+					log = "PUSSRTEST I ok: the hero is hired again"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the hero cannot be hired again"
+				}
+				PUSSR_elect_trotsky_effect = yes
+				log = "PUSSRTEST I elected trotsky: leader=[SOV.GetLeader] pp factor=[?modifier@political_power_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } }
+					log = "PUSSRTEST I ok: Trotsky leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Trotsky does not lead"
+				}
+				if = {
+					limit = { SOV_lev_trotsky = { is_hired_as_advisor = no } }
+					log = "PUSSRTEST I ok: Trotsky is not an advisor"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Trotsky leads and is still a hired advisor"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_PUSSR_traveller has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_PUSSR_traveller kept the leader role"
+				}
+				if = {
+					limit = { SOV_nikolay_bukharin = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_nikolay_bukharin has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_nikolay_bukharin kept the leader role"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { has_advisor_role = political_advisor } }
+					log = "PUSSRTEST I ok: advisor role of the hero is right"
+				}
+				else = {
+					log = "PUSSRTEST ERROR advisor role of the hero is wrong"
+				}
+				PUSSR_elect_hero_effect = yes
+				log = "PUSSRTEST I elected hero: leader=[SOV.GetLeader] pp factor=[?modifier@political_power_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+					log = "PUSSRTEST I ok: the hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the hero does not lead"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { is_hired_as_advisor = no } }
+					log = "PUSSRTEST I ok: the hero is not an advisor"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the hero leads and is still a hired advisor"
+				}
+				if = {
+					limit = { SOV_nikolay_bukharin = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_nikolay_bukharin has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_nikolay_bukharin kept the leader role"
+				}
+				if = {
+					limit = { SOV_lev_trotsky = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_lev_trotsky has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_lev_trotsky kept the leader role"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { NOT = { has_advisor_role = political_advisor } } }
+					log = "PUSSRTEST I ok: advisor role of the hero is right"
+				}
+				else = {
+					log = "PUSSRTEST ERROR advisor role of the hero is wrong"
+				}
+				PUSSR_elect_trotsky_effect = yes
+				log = "PUSSRTEST I elected trotsky: leader=[SOV.GetLeader] pp factor=[?modifier@political_power_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } }
+					log = "PUSSRTEST I ok: Trotsky again leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Trotsky again does not lead"
+				}
+				if = {
+					limit = { SOV_lev_trotsky = { is_hired_as_advisor = no } }
+					log = "PUSSRTEST I ok: Trotsky again is not an advisor"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Trotsky again leads and is still a hired advisor"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_PUSSR_traveller has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_PUSSR_traveller kept the leader role"
+				}
+				if = {
+					limit = { SOV_nikolay_bukharin = { is_country_leader = no NOT = { has_character_flag = PUSSR_leader_role_flag } } }
+					log = "PUSSRTEST I ok: SOV_nikolay_bukharin has no leader role"
+				}
+				else = {
+					log = "PUSSRTEST ERROR SOV_nikolay_bukharin kept the leader role"
+				}
+				if = {
+					limit = { SOV_PUSSR_traveller = { has_advisor_role = political_advisor } }
+					log = "PUSSRTEST I ok: advisor role of the hero is right"
+				}
+				else = {
+					log = "PUSSRTEST ERROR advisor role of the hero is wrong"
+				}
+				# the term: 10 days instead of 1460; then the AI elects the hero in pussr.14
+				add_days_mission_timeout = {
+					mission = PUSSR_next_politburo_elections_mission
+					days = -1450
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			log = "PUSSRTEST I weekly [GetDateText] leader=[SOV.GetLeader] Stalingrad=[217.GetName] pp factor=[?modifier@political_power_factor] manpower=[?modifier@weekly_manpower] resistance decay=[?modifier@resistance_decay] compliance=[?modifier@compliance_growth]"
+			if = {
+				limit = { has_active_mission = PUSSR_next_politburo_elections_mission }
+				log = "PUSSRTEST I weekly: the term is running"
+			}
+			if = {
+				limit = { PUSSR_hero_is_leader = yes }
+				log = "PUSSRTEST I weekly: the hero was re-elected by the event"
+			}
+		}
+	}
+}

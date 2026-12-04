@@ -405,3 +405,175 @@ country_event = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# 14. The Politburo elections every 4 years: the player picks the winner
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.14
+	title = pussr.10.t
+	desc = pussr.14.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { # the next term
+			if = {
+				limit = { NOT = { has_active_mission = PUSSR_next_politburo_elections_mission } }
+				activate_mission = PUSSR_next_politburo_elections_mission
+			}
+		}
+	}
+
+	option = {
+		name = pussr.14.a
+		ai_chance = { base = 100 }
+		trigger = { has_character = SOV_PUSSR_traveller }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } } }
+			PUSSR_elect_hero_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.14.b
+		ai_chance = { base = 0 }
+		trigger = { PUSSR_bukharin_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_nikolay_bukharin ruling_only = yes } } }
+			PUSSR_elect_bukharin_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.14.c
+		ai_chance = { base = 0 }
+		trigger = { PUSSR_trotsky_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } } }
+			PUSSR_elect_trotsky_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+}
+
+# 15. The term is over (hidden): elections, or a delay while the country is split or has capitulated
+country_event = {
+	id = pussr.15
+	title = pussr.10.t
+	desc = pussr.14.d
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_civil_war = yes
+					has_capitulated = yes
+				}
+			}
+			country_event = { id = pussr.15 days = 30 }
+		}
+		else = {
+			country_event = { id = pussr.14 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 30. De-Stalinization (focus 11): copy of the vanilla NSB_soviet_civil_war_common.010
+#     with the options and texts of the Right Opposition
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.30
+	title = NSB_soviet_civil_war_common.010.t
+	desc = NSB_soviet_civil_war_common.010_right_opposition
+	picture = GFX_report_event_stalin_01
+	is_triggered_only = yes
+
+	option = {
+		name = NSB_soviet_civil_war_common.010.a
+		ai_chance = { base = 10 }
+		set_province_name = {
+			id = 3529
+			name = SOV_Volgograd
+		}
+		hidden_effect = { 217 = { set_state_name = SOV_Volgograd } }
+		set_province_name = {
+			id = 6474
+			name = SOV_Donetsk
+		}
+		hidden_effect = { 227 = { set_state_name = SOV_Donetsk } }
+		set_province_name = {
+			id = 1384
+			name = SOV_Dushanbe
+		}
+		hidden_effect = { 742 = { set_state_name = SOV_Dushanbe set_state_flag = dushanbe_flag } }
+		if = {
+			limit = { NOT = { has_character = SOV_mikhail_kalinin } }
+			set_province_name = {
+				id = 6245
+				name = SOV_Tver
+			}
+			hidden_effect = { 247 = { set_state_name = SOV_Tver } }
+		}
+		set_province_name = {
+			id = 6124
+			name = SOV_Vyatka
+		}
+		hidden_effect = { 400 = { set_state_name = SOV_Vyatka } }
+		set_province_name = {
+			id = 11375
+			name = SOV_Nizhny_Novgorod
+		}
+		hidden_effect = { 252 = { set_state_name = SOV_Nizhny_Novgorod } }
+	}
+
+	option = {
+		name = NSB_soviet_civil_war_common.010.d
+		ai_chance = { base = 10 }
+		trigger = { NOT = { has_character = SOV_nikolay_bukharin } } # as vanilla: in his memory
+		set_province_name = {
+			id = 3529
+			name = SOV_Bukharino
+		}
+		hidden_effect = { 217 = { set_state_name = SOV_Bukharino } }
+		set_province_name = {
+			id = 6474
+			name = SOV_Donetsk
+		}
+		hidden_effect = { 227 = { set_state_name = SOV_Donetsk } }
+		set_province_name = {
+			id = 1384
+			name = SOV_Dushanbe
+		}
+		hidden_effect = { 742 = { set_state_name = SOV_Dushanbe set_state_flag = dushanbe_flag } }
+		if = {
+			limit = { NOT = { has_character = SOV_mikhail_kalinin } }
+			set_province_name = {
+				id = 6245
+				name = SOV_Rykovgrad
+			}
+			hidden_effect = { 247 = { set_state_name = SOV_Rykovgrad } }
+		}
+		set_province_name = {
+			id = 6124
+			name = SOV_Vyatka
+		}
+		hidden_effect = { 400 = { set_state_name = SOV_Vyatka } }
+		set_province_name = {
+			id = 11375
+			name = SOV_Nizhny_Novgorod
+		}
+		hidden_effect = { 252 = { set_state_name = SOV_Nizhny_Novgorod } }
+	}
+}

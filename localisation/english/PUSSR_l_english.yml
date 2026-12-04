@@ -283,6 +283,22 @@
  PUSSR_conspiracy_against_stalin_desc:0 "Not everyone in our circle believes that Stalin will yield power to a congress or a Soviet. Our people in the NKVD are ready for the extreme measure. The wider our support in the country, the better the odds that the hand will not tremble - and that nobody will give them away."
  PUSSR_supreme_soviet_elections:0 "Elections to the Supreme Soviet"
  PUSSR_supreme_soviet_elections_desc:0 "The third, all-Union stage of the elections. The first thing the new Supreme Soviet does is elect the Politburo - and decide who leads the country. Stalin will either submit to the Soviet or raise against it those who are still loyal to him."
+ PUSSR_denounce_personality_cult:0 "Denounce the Cult of Personality"
+ PUSSR_denounce_personality_cult_desc:0 "The portraits are down, but the habit of waiting for orders from one man remains. The report on the cult of personality will be read at an open session and printed in the newspapers: the country must learn what was done in its name and stop naming cities after living leaders."
+ PUSSR_civilian_control_of_nkvd:0 "Civilian Control of the NKVD"
+ PUSSR_civilian_control_of_nkvd_desc:0 "The security organs now report to a commission of the Supreme Soviet, and the cases of the \"Trotskyite plot\" are reviewed and closed. Those who were exiled or forced into silence may return to work."
+ PUSSR_adopt_new_constitution:0 "Adopt the New Constitution of the Union"
+ PUSSR_adopt_new_constitution_desc:0 "The Supreme Soviet has approved the whole package of political reforms. The right to stand for election is determined by the civic rating. The Politburo and its Chairman are elected at the first session of the Supreme Soviet and head the Council of Ministers. The Supreme Soviet has the right to impeach the Politburo. The Chairman of the Politburo becomes the head of the Party. The Party keeps the role of setting the ideological course, political education and the system of the civic rating."
+
+ # National spirits: steps of the vanilla Home of the Revolution
+ PUSSR_home_of_revolution_1:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_1_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_2:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_2_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_3:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_3_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_4:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_4_desc:0 "$home_of_revolution_desc$"
 
  # Focus tooltips (short, as in vanilla)
  PUSSR_hero_advisor_available_tt:0 "The political advisor §Y[SOV.PUSSR_GetHeroName]§! is now available for hire."
@@ -298,6 +314,10 @@
  PUSSR_centre_advisors_civil_war_tt:0 "The political advisors of the Centre side with the opposition in case of a civil war."
  PUSSR_assassination_unlocked_tt:0 "Unlocks the decision §YAssassinate Stalin§!."
  PUSSR_politburo_elections_unlocked_tt:0 "In §Y5§! days the §YPolitburo elections§! take place."
+ PUSSR_elections_every_4_years_tt:0 "After that the Politburo elections take place every §Y4§! years."
+ PUSSR_destalinization_tt:0 "Starts the event §Y$NSB_soviet_civil_war_common.010.t$§!."
+ PUSSR_new_power_established_tt:0 "Stalin is removed from power and there is no civil war in the country"
+ PUSSR_leader_stays_tt:0 "The head of state stays the same."
 
  # Effect tooltips
  PUSSR_paranoia_plus_15_tt:0 "Political Paranoia: §R+15§!"
@@ -453,6 +473,13 @@
  PUSSR_politburo_elections_mission_desc:0 "The new Supreme Soviet convenes to elect the Politburo and the head of state."
  PUSSR_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes the head of state. If Stalin is alive, the chance of a bloodless change of power equals the popular support (now §Y[?PUSSR_popular_support|1]%§!), otherwise a §Rcivil war§! begins."
 
+ # Decisions: elections every 4 years
+ PUSSR_elections_category:0 "The Supreme Soviet"
+ PUSSR_elections_category_desc:0 "The Supreme Soviet elects the Politburo and the head of state every four years."
+ PUSSR_next_politburo_elections_mission:0 "The Politburo Elections"
+ PUSSR_next_politburo_elections_mission_desc:0 "The term of the Politburo is four years. Then the Supreme Soviet votes again."
+ PUSSR_next_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo and the head of state."
+
  # Decisions: inspections (vanilla category Political Paranoia)
  PUSSR_inspection_in_the_administration:0 "Inspection in the Administration"
  PUSSR_inspection_in_the_administration_desc:0 "The Secretariat for political work will inspect the local and central administration. Stalin purges - people draw their conclusions."
@@ -496,6 +523,10 @@
  pussr.10.d:0 "The Supreme Soviet, elected under the new system, has gathered for its first session. There is one item on the agenda: the Politburo. For the first time in many years the hall does not know the outcome in advance. The deputies who came through exams and ratings nominate [SOV.PUSSR_GetHeroName]. Stalin sits in the presidium and keeps silent. Whether he submits to the decision of the Soviet will be clear in a few hours."
  pussr.10.d_stalin_dead:0 "The Supreme Soviet, elected under the new system, has gathered for its first session. There is one item on the agenda: the Politburo. After Stalin's death his successors are busy with each other, and none of them dares to stand against the hall. The deputies who came through exams and ratings nominate [SOV.PUSSR_GetHeroName]."
  pussr.10.a:0 "The vote begins."
+ pussr.14.d:0 "The term of the Politburo is over, and the Supreme Soviet has gathered to elect a new one. The candidates have presented their programmes, the deputies have asked their questions, and now it is up to the vote. Who will head the Politburo and the country for the next four years?"
+ pussr.14.a:0 "[SOV.PUSSR_GetHeroName]"
+ pussr.14.b:0 "Nikolai Bukharin"
+ pussr.14.c:0 "Leon Trotsky"
  pussr.11.t:0 "A Bloodless Change of Power"
  pussr.11.d:0 "By a majority of both chambers the Supreme Soviet has elected a new Politburo headed by [SOV.PUSSR_GetHeroName]. Stalin submitted to the decision of the Soviet and resigned. For the first time the party has changed its leader by a vote - without executions and without a war."
  pussr.11.d_stalin_dead:0 "By a majority of both chambers the Supreme Soviet has elected a new Politburo headed by [SOV.PUSSR_GetHeroName]. Stalin's successors found neither the strength nor the supporters to object. For the first time the party has changed its leader by a vote."

@@ -3,7 +3,7 @@
     python -I -X utf8 _dev/build.py            (then: python -I -X utf8 _dev/validate.py)
     Optional: --game "<path to Hearts of Iron IV>"
 
-HOI4 can only override whole files, so four vanilla files are regenerated from the installed game
+HOI4 can only override whole files, so five vanilla files are regenerated from the installed game
 (vanilla itself is never touched; pristine copies are kept in _dev/vanilla/<game version>/):
 
   common/national_focus/soviet.txt
@@ -17,6 +17,8 @@ HOI4 can only override whole files, so four vanilla files are regenerated from t
                 change the army / navy support of our opposition "as in vanilla"
   history/countries/SOV - Soviet union.txt
       vanilla + the hero (the Traveller) is recruited at game start (advisor role: the character file)
+  common/characters/SOV.txt
+      vanilla + our focus 12 makes Stalin's opponents (the exile groups and Trotsky) available as advisors
   interface/nationalfocusview.gui
       vanilla + a scroll bar on the description of a focus (long descriptions were cut off)
 
@@ -354,6 +356,36 @@ def patch_history(text, ver):
             '# PUSSR: the vanilla random purges must never pick him (he has his own event, pussr.1)\n'
             'SOV_PUSSR_traveller = { set_character_flag = SOV_safe_from_purge_flag }\n')
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
+
+
+# ---------------------------------------------------------------- advisors from exile
+EXILE_FOCUS = 'PUSSR_civilian_control_of_nkvd'
+EXILE_ADVISORS = [  # the groups of PUSSR_scripted_triggers.txt and Trotsky
+    'SOV_grigory_zinovyev', 'SOV_lev_kamenev', 'SOV_ivan_smirnov', 'SOV_grigory_sokolnikov',
+    'SOV_aleksandr_shlyapnikov', 'SOV_karl_radek', 'SOV_ivar_smilga', 'SOV_yevgeny_preobrazhensky',
+    'SOV_martemyan_ryutin', 'SOV_nikolay_ustryalov', 'SOV_nikolay_bukharin', 'SOV_aleksey_rykov',
+    'SOV_mikhail_tomsky', 'SOV_maksim_litvinov', 'SOV_lev_trotsky',
+]
+
+
+def patch_characters(text, ver):
+    """Vanilla ties these advisors to focuses of the vanilla oppositions. After our focus 12 those conditions
+    no longer apply; before it, and on every other path, the vanilla ones stay."""
+    nodes = scan_blocks(text)
+    edits = []
+    for who in EXILE_ADVISORS:
+        char = [n for n in nodes if n[0] == who and n[4] == 1]
+        found = []
+        for c in char:
+            for adv in (n for n in nodes if n[0] == 'advisor' and n[4] == 2 and c[2] < n[1] < c[3]):
+                if re.search(r'slot\s*=\s*political_advisor', text[adv[2]:adv[3]]):
+                    found += [n for n in nodes if n[0] == 'available' and n[4] == 3 and adv[2] < n[1] < adv[3]]
+        if len(found) != 1:
+            raise SystemExit(f'characters/SOV.txt: {who}: {len(found)} political advisor conditions, expected 1 - vanilla changed?')
+        o, c = found[0][2] + 1, found[0][3]
+        edits.append((o, o, f'\n\t\t\t\tif = {{ # PUSSR\n\t\t\t\t\tlimit = {{ NOT = {{ has_completed_focus = {EXILE_FOCUS} }} }}'))
+        edits.append((c, c, '\t}\n\t\t\t\tis_country_leader = no # PUSSR\n\t\t\t'))
+    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 
 # ---------------------------------------------------------------- focus view
@@ -866,7 +898,8 @@ def main():
     n_states = check_zones(a.game)
 
     files = ['common/national_focus/soviet.txt', 'common/scripted_effects/SOV_scripted_effects.txt',
-             'history/countries/SOV - Soviet union.txt', 'interface/nationalfocusview.gui']
+             'history/countries/SOV - Soviet union.txt', 'interface/nationalfocusview.gui',
+             'common/characters/SOV.txt']
     for rel in files:  # keep pristine vanilla copies for this game version
         dst = os.path.join(HERE, 'vanilla', ver, rel)
         if not os.path.exists(dst):
@@ -877,7 +910,8 @@ def main():
     patchers = [lambda t: patch_soviet_focus(t, focus_src, ver),
                 lambda t: patch_scripted_effects(t, ver),
                 lambda t: patch_history(t, ver),
-                lambda t: patch_focus_gui(t, ver)]
+                lambda t: patch_focus_gui(t, ver),
+                lambda t: patch_characters(t, ver)]
     hidden = set()
     for rel, patch in zip(files, patchers):
         src = os.path.join(a.game, rel)
