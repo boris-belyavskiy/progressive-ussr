@@ -937,7 +937,9 @@ PUSSR_opposition_category = {
 
 	### Map markers (targeted decisions that can never be taken: they only put an icon on the map)
 
-	# The working headquarters: desaturated HQ icon; hovering shows the opposition territory
+	# The working headquarters: one icon on the map, nothing in the decision list. Its highlight holds the region of
+	# the headquarters only: with several regions the game puts the icon on a random one of them (tested on
+	# 3 December). The whole territory is outlined by hovering the lines of the category (PUSSR_decisions.txt).
 	PUSSR_hq_marker = {
 		icon = {
 			key = GFX_decision_PUSSR_hq_marker_female
@@ -958,25 +960,11 @@ PUSSR_opposition_category = {
 		}
 		allowed = { original_tag = SOV }
 
-		state_target = yes
-		targets = { state = 219 state = 195 }
 		on_map_mode = map_only
 
-		target_root_trigger = {
+		visible = {
 			has_variable = PUSSR_hq_state
 			NOT = { has_country_flag = PUSSR_coup_started_flag }
-		}
-		target_trigger = {
-			FROM = {
-				OR = {
-					state = 219
-					state = 195
-				}
-			}
-		}
-
-		visible = {
-			FROM = { has_state_flag = PUSSR_hq_state }
 		}
 
 		available = {
@@ -986,55 +974,8 @@ PUSSR_opposition_category = {
 			}
 		}
 
-		highlight_states = { # the whole opposition territory, in the red of the terror highlight
-			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
-			highlight_color_while_active = 1
-			highlight_color_before_active = 1
-		}
-
-		cost = 0
-		fire_only_once = no
-		ai_will_do = { base = 0 }
-	}
-
-	# The opposition territory as a line of the decision list. The game highlights regions only for
-	# ordinary (not targeted) decisions - for a map icon it just outlines the region of the icon - so
-	# this line is what shows the whole territory: hover it and every region of the opposition is
-	# outlined in the red of the terror highlight.
-	PUSSR_opposition_territory = {
-		icon = {
-			key = GFX_decision_PUSSR_hq_marker_female
-			trigger = { ROOT = { has_country_flag = PUSSR_look_2 } }
-		}
-		icon = {
-			key = GFX_decision_PUSSR_hq_marker_robot
-			trigger = { ROOT = { has_country_flag = PUSSR_look_3 } }
-		}
-		icon = {
-			key = GFX_decision_PUSSR_hq_marker_male
-			trigger = {
-				ROOT = {
-					NOT = { has_country_flag = PUSSR_look_2 }
-					NOT = { has_country_flag = PUSSR_look_3 }
-				}
-			}
-		}
-		allowed = { original_tag = SOV }
-
-		visible = {
-			has_variable = PUSSR_hq_state
-			NOT = { has_country_flag = PUSSR_coup_started_flag }
-		}
-
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = PUSSR_opposition_territory_tt
-				always = no
-			}
-		}
-
 		highlight_states = {
-			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_state_targets = { state = var:PUSSR_hq_state }
 			highlight_color_while_active = 1
 			highlight_color_before_active = 1
 		}

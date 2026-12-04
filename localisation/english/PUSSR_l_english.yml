@@ -292,13 +292,13 @@
 
  # National spirits: steps of the vanilla Home of the Revolution
  PUSSR_home_of_revolution_1:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_1_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_1_desc:0 "Comrades, we have overcome the counter-revolutionaries and turned to peaceful life. We must remember that the main goal of the Revolution was and remains freedom and the power of the people! It is time to stop searching for enemies within and to strengthen Soviet democracy! We will build an exemplary socialist society in the Soviet Union and strengthen our ties with communist parties all over the world."
  PUSSR_home_of_revolution_2:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_2_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_2_desc:0 "$PUSSR_home_of_revolution_1_desc$"
  PUSSR_home_of_revolution_3:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_3_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_3_desc:0 "$PUSSR_home_of_revolution_1_desc$"
  PUSSR_home_of_revolution_4:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_4_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_4_desc:0 "$PUSSR_home_of_revolution_1_desc$"
 
  # Focus tooltips (short, as in vanilla)
  PUSSR_hero_advisor_available_tt:0 "The political advisor §Y[SOV.PUSSR_GetHeroName]§! is now available for hire."
@@ -360,11 +360,8 @@
  PUSSR_create_hq_leningrad:0 "Create the opposition headquarters in Leningrad"
  PUSSR_create_hq_leningrad_desc:0 "The cradle of the revolution and the second party organisation of the country - further from the Kremlin and closer to the navy."
  PUSSR_create_hq_tt:0 "The §Yopposition headquarters§! starts working in §Y[FROM.GetName]§!."
- PUSSR_hq_marker:0 "§WOpposition headquarters:§! [FROM.GetName]"
+ PUSSR_hq_marker:0 "§WOpposition headquarters:§! [?PUSSR_hq_state.GetName]"
  PUSSR_hq_marker_desc:0 "The opposition runs its work from here."
- PUSSR_opposition_territory:0 "The Opposition Territory"
- PUSSR_opposition_territory_desc:0 "Hover this line to see every region under the control of the opposition on the map."
- PUSSR_opposition_territory_tt:0 "This is a reference line, not a decision"
 
  # Decisions: recruitment (one decision per zone, same texts)
  PUSSR_recruit_state_red:0 "§WRecruit§! [FROM.GetName] §W([FROM.GetPUSSRMacroRegion])§!"
@@ -472,13 +469,6 @@
  PUSSR_politburo_elections_mission:0 "The Politburo Elections"
  PUSSR_politburo_elections_mission_desc:0 "The new Supreme Soviet convenes to elect the Politburo and the head of state."
  PUSSR_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes the head of state. If Stalin is alive, the chance of a bloodless change of power equals the popular support (now §Y[?PUSSR_popular_support|1]%§!), otherwise a §Rcivil war§! begins."
-
- # Decisions: elections every 4 years
- PUSSR_elections_category:0 "The Supreme Soviet"
- PUSSR_elections_category_desc:0 "The Supreme Soviet elects the Politburo and the head of state every four years."
- PUSSR_next_politburo_elections_mission:0 "The Politburo Elections"
- PUSSR_next_politburo_elections_mission_desc:0 "The term of the Politburo is four years. Then the Supreme Soviet votes again."
- PUSSR_next_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo and the head of state."
 
  # Decisions: inspections (vanilla category Political Paranoia)
  PUSSR_inspection_in_the_administration:0 "Inspection in the Administration"

@@ -244,8 +244,17 @@ country_event = {
 	picture = GFX_report_event_election_vote
 	is_triggered_only = yes
 
+	trigger = {
+		NOT = { has_country_flag = PUSSR_coup_started_flag }
+		NOT = { has_global_flag = PUSSR_hero_purged_flag }
+	}
+
 	immediate = {
 		hidden_effect = {
+			if = {
+				limit = { has_active_mission = PUSSR_politburo_elections_mission }
+				remove_mission = PUSSR_politburo_elections_mission
+			}
 			PUSSR_recalculate_support_effect = yes
 		}
 	}
@@ -416,15 +425,6 @@ country_event = {
 	picture = GFX_report_event_election_vote
 	is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = { # the next term
-			if = {
-				limit = { NOT = { has_active_mission = PUSSR_next_politburo_elections_mission } }
-				activate_mission = PUSSR_next_politburo_elections_mission
-			}
-		}
-	}
-
 	option = {
 		name = pussr.14.a
 		ai_chance = { base = 100 }
@@ -465,7 +465,7 @@ country_event = {
 	}
 }
 
-# 15. The term is over (hidden): elections, or a delay while the country is split or has capitulated
+# 15. The term is over (hidden, called by on_new_term_election): elections, or a delay while the country is split or has capitulated
 country_event = {
 	id = pussr.15
 	title = pussr.10.t
@@ -474,6 +474,10 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		if = { # the election of the game may hand power to the most popular party: the mod has no such path yet
+			limit = { NOT = { has_government = communism } }
+			PUSSR_set_soviet_politics_effect = yes
+		}
 		if = {
 			limit = {
 				OR = {

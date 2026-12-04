@@ -19232,16 +19232,17 @@ ai_will_do = {
 	### defeated"), which build.py hides. Cost: 1 = 7 days, so cost 5 = 35 days.
 	### Effect tooltips stay short, as in vanilla: the details show in the decisions.
 	###
-	### Layout (x, y relative to the root):
+	### Layout (x, y relative to the root). The rules of the author: children stand symmetrically
+	### under their parent, the line with the longest future goes straight down the middle.
 	###                    1 (0,0)
-	###          2 (-2,1)            5 (3,1)
-	###     3 (-4,2)    4 (0,2)
-	###                       6 (2,3)     <- needs 4 and 5
-	###                       7 (2,4)
-	###          9 (-2,5)     8 (2,5)     <- 9 needs 3 and 7
-	###                       10 (2,6)
-	###                    11 (1,7)    12 (5,7)
-	###                          13 (3,8)     <- needs 11 and 12
+	###          2 (-2,1)            5 (2,1)
+	###     3 (-3,2)  4 (-1,2)
+	###                    6 (0,3)      <- needs 4 and 5
+	###                    7 (0,4)
+	###     9 (-3,5)       8 (0,5)      <- 9 needs 3 and 7
+	###                   10 (0,6)
+	###             11 (-1,7)  12 (1,7)
+	###                   13 (0,8)      <- needs 11 and 12
 	##############################################################################
 
 	# 1. Development of Critical Theory (35 days)
@@ -19256,7 +19257,7 @@ ai_will_do = {
 		y = 0
 		relative_position_id = SOV_the_path_of_marxism_leninism
 		offset = { # once taken, every communist branch hides and ours slides next to the military branches
-			x = -57 # computed by build.py: 2 free columns after the military branches
+			x = -58 # computed by build.py: 2 free columns after the military branches
 			y = 0
 			trigger = {
 				has_game_rule = {
@@ -19331,9 +19332,9 @@ ai_will_do = {
 		id = PUSSR_infiltrate_the_nkvd
 		icon = GFX_SOV_infiltrate_the_nkvd_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
-		relative_position_id = PUSSR_lead_ideological_apparatus
-		x = -2
-		y = 1
+		relative_position_id = PUSSR_critical_theory
+		x = -3
+		y = 2
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19357,9 +19358,9 @@ ai_will_do = {
 		id = PUSSR_standard_party_exam
 		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
-		relative_position_id = PUSSR_lead_ideological_apparatus
-		x = 2
-		y = 1
+		relative_position_id = PUSSR_critical_theory
+		x = -1
+		y = 2
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19383,7 +19384,7 @@ ai_will_do = {
 		icon = GFX_focus_SOV_the_last_purge
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
-		x = 3
+		x = 2
 		y = 1
 		cost = 5
 
@@ -19408,7 +19409,7 @@ ai_will_do = {
 		prerequisite = { focus = PUSSR_standard_party_exam }
 		prerequisite = { focus = PUSSR_political_purge_campaign }
 		relative_position_id = PUSSR_critical_theory
-		x = 2
+		x = 0
 		y = 3
 		cost = 5
 
@@ -19432,9 +19433,9 @@ ai_will_do = {
 		id = PUSSR_new_constitution_draft
 		icon = GFX_focus_ROM_pass_a_new_constitution
 		prerequisite = { focus = PUSSR_civic_rating }
-		relative_position_id = PUSSR_civic_rating
+		relative_position_id = PUSSR_critical_theory
 		x = 0
-		y = 1
+		y = 4
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19467,9 +19468,9 @@ ai_will_do = {
 		id = PUSSR_local_and_regional_elections
 		icon = GFX_focus_generic_vote
 		prerequisite = { focus = PUSSR_new_constitution_draft }
-		relative_position_id = PUSSR_new_constitution_draft
+		relative_position_id = PUSSR_critical_theory
 		x = 0
-		y = 1
+		y = 5
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19505,7 +19506,7 @@ ai_will_do = {
 		prerequisite = { focus = PUSSR_infiltrate_the_nkvd }
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
-		x = -2
+		x = -3
 		y = 5
 		cost = 5
 
@@ -19530,9 +19531,9 @@ ai_will_do = {
 		id = PUSSR_supreme_soviet_elections
 		icon = GFX_focus_generic_election
 		prerequisite = { focus = PUSSR_local_and_regional_elections }
-		relative_position_id = PUSSR_local_and_regional_elections
+		relative_position_id = PUSSR_critical_theory
 		x = 0
-		y = 1
+		y = 6
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19560,6 +19561,10 @@ ai_will_do = {
 			hidden_effect = {
 				PUSSR_recalculate_support_effect = yes
 				activate_mission = PUSSR_politburo_elections_mission
+				country_event = { # removes the mission just before it runs out
+					id = pussr.10
+					hours = 108
+				}
 			}
 		}
 	}
@@ -19567,11 +19572,11 @@ ai_will_do = {
 	# 11. Denounce the Cult of Personality (35 days)
 	focus = {
 		id = PUSSR_denounce_personality_cult
-		icon = GFX_focus_SOV_stalins_cult_of_personality
+		icon = GFX_focus_PUSSR_denounce_personality_cult
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
-		relative_position_id = PUSSR_supreme_soviet_elections
+		relative_position_id = PUSSR_critical_theory
 		x = -1
-		y = 1
+		y = 7
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19601,9 +19606,9 @@ ai_will_do = {
 		id = PUSSR_civilian_control_of_nkvd
 		icon = GFX_SOV_nkvd_primacy_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
-		relative_position_id = PUSSR_supreme_soviet_elections
-		x = 3
-		y = 1
+		relative_position_id = PUSSR_critical_theory
+		x = 1
+		y = 7
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -19636,15 +19641,14 @@ ai_will_do = {
 		icon = GFX_focus_SOV_the_supreme_soviet
 		prerequisite = { focus = PUSSR_denounce_personality_cult }
 		prerequisite = { focus = PUSSR_civilian_control_of_nkvd }
-		relative_position_id = PUSSR_supreme_soviet_elections
-		x = 1
-		y = 2
+		relative_position_id = PUSSR_critical_theory
+		x = 0
+		y = 8
 		cost = 5
 
 		ai_will_do = { factor = 0 }
 
-		available = {
-			PUSSR_new_power_established = yes
+		available = { # focuses 11 and 12 already require the new power
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL }

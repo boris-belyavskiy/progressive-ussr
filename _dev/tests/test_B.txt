@@ -1,5 +1,13 @@
 # TEMPORARY integration test (never ships with the mod): the civil war outcome
 on_actions = {
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST B ok: election [GetDateText] in [THIS.GetTag] leader=[THIS.GetLeader]"
+			}
+		}
+	}
 	on_startup = {
 		effect = {
 			SOV = {
@@ -57,11 +65,11 @@ on_actions = {
 					log = "PUSSRTEST ERROR we lost Home of the Revolution"
 				}
 				if = {
-					limit = { has_active_mission = PUSSR_next_politburo_elections_mission }
-					log = "PUSSRTEST B ok: the 4-year term has started"
+					limit = { has_elections = yes }
+					log = "PUSSRTEST B ok: elections are allowed"
 				}
 				else = {
-					log = "PUSSRTEST ERROR no 4-year term"
+					log = "PUSSRTEST ERROR no elections"
 				}
 				if = {
 					limit = { has_character = SOV_nikolay_bukharin }

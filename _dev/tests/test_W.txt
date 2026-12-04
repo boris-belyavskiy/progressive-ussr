@@ -55,6 +55,9 @@ on_actions = {
 					limit = { PUSSR_can_join_opposition = yes }
 					set_state_flag = PUSSR_terror_state
 				}
+				# far away regions: the icon of the headquarters must stay in Moscow
+				408 = { PUSSR_join_opposition_effect = yes }
+				195 = { PUSSR_join_opposition_effect = yes }
 				PUSSR_recalculate_support_effect = yes
 				add_political_power = 500
 				log = "PUSSRTEST W ready: support=[?PUSSR_popular_support|1] name='[SOV.PUSSR_GetHeroName]'"

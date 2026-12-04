@@ -1,0 +1,54 @@
+# TEMPORARY scenario for a look at the screen (never ships with the mod): the change of power.
+# Run paused as SOV: bash _dev/tests/run_test.sh X SOV 5 1500
+# Focuses 1-10 are done, Stalin is dead. Unpause: in 4.5 days the Politburo elections come, then the hero leads.
+# Look at: the date of the next elections in the politics window, no category "Opposition" in the decisions,
+# focuses 11-13 and their icons, Home of the Revolution, the advisors after focus 12 (completed 10 days later).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST X start"
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				activate_advisor = SOV_PUSSR_traveller
+				retire_character = SOV_iosif_stalin
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_supreme_soviet_elections
+				add_political_power = 900
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			if = { # a week later: "Подробнее" of its popup shows a long description
+				limit = {
+					has_completed_focus = PUSSR_civilian_control_of_nkvd
+					NOT = { has_completed_focus = PUSSR_adopt_new_constitution }
+				}
+				complete_national_focus = PUSSR_adopt_new_constitution
+			}
+			if = {
+				limit = {
+					has_country_flag = PUSSR_stalin_removed_flag
+					NOT = { has_completed_focus = PUSSR_civilian_control_of_nkvd }
+				}
+				complete_national_focus = PUSSR_denounce_personality_cult
+				complete_national_focus = PUSSR_civilian_control_of_nkvd
+				log = "PUSSRTEST X focuses 11 and 12 done"
+			}
+		}
+	}
+}

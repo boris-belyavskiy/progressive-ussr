@@ -1,5 +1,5 @@
 # TEMPORARY integration test (never ships with the mod): Home of the Revolution, focuses 11-13, advisors from
-# exile, De-Stalinization, the change of leaders and the 4-year term (shortened to 10 days). Run as LUX: the AI
+# exile, De-Stalinization, the change of leaders and the 4-year term (shortened to 2 months). Run as LUX: the AI
 # of the USSR answers the events (it always re-elects the hero).
 on_actions = {
 	on_startup = {
@@ -22,10 +22,6 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR Home of the Revolution is not at step 3"
 				}
-				if = {
-					limit = { has_active_mission = PUSSR_politburo_elections_mission }
-					remove_mission = PUSSR_politburo_elections_mission
-				}
 				activate_advisor = SOV_PUSSR_traveller
 				set_country_flag = PUSSR_coup_started_flag
 				PUSSR_hero_takes_power_effect = yes
@@ -38,11 +34,11 @@ on_actions = {
 					log = "PUSSRTEST ERROR the hero does not lead after the first elections"
 				}
 				if = {
-					limit = { has_active_mission = PUSSR_next_politburo_elections_mission }
-					log = "PUSSRTEST I ok: the 4-year term has started"
+					limit = { has_elections = yes }
+					log = "PUSSRTEST I ok: elections are allowed"
 				}
 				else = {
-					log = "PUSSRTEST ERROR no 4-year term"
+					log = "PUSSRTEST ERROR no elections"
 				}
 				if = {
 					limit = { PUSSR_new_power_established = yes }
@@ -241,22 +237,34 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR advisor role of the hero is wrong"
 				}
-				# the term: 10 days instead of 1460; then the AI elects the hero in pussr.14
-				add_days_mission_timeout = {
-					mission = PUSSR_next_politburo_elections_mission
-					days = -1450
-				}
+			}
+		}
+	}
+
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = { tag = SOV }
+				log = "PUSSRTEST I on_new_term_election [GetDateText] leader=[SOV.GetLeader] ruling=[SOV.GetRulingIdeology]"
 			}
 		}
 	}
 
 	on_weekly_SOV = {
 		effect = {
-			log = "PUSSRTEST I weekly [GetDateText] leader=[SOV.GetLeader] Stalingrad=[217.GetName] pp factor=[?modifier@political_power_factor] manpower=[?modifier@weekly_manpower] resistance decay=[?modifier@resistance_decay] compliance=[?modifier@compliance_growth]"
+			# the silent election of 2 January has started the count; now the term is 2 months instead of 48:
+			# expect the next election on 2 March, the AI then elects the hero in pussr.14
 			if = {
-				limit = { has_active_mission = PUSSR_next_politburo_elections_mission }
-				log = "PUSSRTEST I weekly: the term is running"
+				limit = { NOT = { has_country_flag = PUSSR_election_date_reset_flag } NOT = { has_country_flag = PUSSRTEST_term } }
+				set_country_flag = PUSSRTEST_term
+				log = "PUSSRTEST I ok: the count of the term has started"
+				set_politics = {
+					ruling_party = communism
+					election_frequency = 2
+					elections_allowed = yes
+				}
 			}
+			log = "PUSSRTEST I weekly [GetDateText] leader=[SOV.GetLeader] Stalingrad=[217.GetName] pp factor=[?modifier@political_power_factor] manpower=[?modifier@weekly_manpower] resistance decay=[?modifier@resistance_decay] compliance=[?modifier@compliance_growth]"
 			if = {
 				limit = { PUSSR_hero_is_leader = yes }
 				log = "PUSSRTEST I weekly: the hero was re-elected by the event"

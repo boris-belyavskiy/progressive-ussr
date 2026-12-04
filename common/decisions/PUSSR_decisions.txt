@@ -199,6 +199,13 @@ PUSSR_opposition_category = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
 
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		available = {
 			always = yes
 		}
@@ -240,6 +247,13 @@ PUSSR_opposition_category = {
 	PUSSR_recruit_nkvd_yezhov = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
+
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		available = {
 			always = yes
@@ -287,6 +301,13 @@ PUSSR_opposition_category = {
 	PUSSR_expand_nkvd = {
 		icon = GFX_decision_generic_police_action
 		allowed = { original_tag = SOV }
+
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		available = {
 			always = yes
@@ -342,6 +363,13 @@ PUSSR_opposition_category = {
 	PUSSR_exile_zinovyevites = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
+
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		visible = {
 			hidden_trigger = {
@@ -401,6 +429,13 @@ PUSSR_opposition_category = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
 
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		visible = {
 			hidden_trigger = {
 				has_completed_focus = PUSSR_infiltrate_the_nkvd
@@ -458,6 +493,13 @@ PUSSR_opposition_category = {
 	PUSSR_exile_right = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
+
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		visible = {
 			hidden_trigger = {
@@ -521,6 +563,13 @@ PUSSR_opposition_category = {
 	PUSSR_assassinate_stalin = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
+
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		visible = {
 			hidden_trigger = {
@@ -598,6 +647,13 @@ PUSSR_opposition_category = {
 		priority = 20
 		allowed = { original_tag = SOV }
 
+		on_map_mode = decision_view_only
+		highlight_states = { # hovering the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		available = {
 			hidden_trigger = { always = no }
 		}
@@ -616,10 +672,9 @@ PUSSR_opposition_category = {
 		}
 
 		timeout_effect = {
+			# The event comes from the focus half a day earlier and removes the mission: a mission that has
+			# run out stays in the list as "completed" and keeps the whole category on the screen
 			custom_effect_tooltip = PUSSR_politburo_elections_tt
-			hidden_effect = {
-				country_event = { id = pussr.10 }
-			}
 		}
 	}
 }
@@ -995,38 +1050,6 @@ PUSSR_traveller_category = {
 		complete_effect = {
 			custom_effect_tooltip = PUSSR_change_look_tt
 			hidden_effect = { PUSSR_open_look_window_effect = yes }
-		}
-	}
-}
-
-###############################################################################
-### The Politburo elections every 4 years (focus 10). Started when the hero takes
-### power, then by every election (pussr.14). 1460 days: the game has no leap years.
-###############################################################################
-PUSSR_elections_category = {
-
-	PUSSR_next_politburo_elections_mission = {
-		icon = GFX_decision_generic_political_discourse
-		allowed = { original_tag = SOV }
-
-		available = {
-			hidden_trigger = { always = no }
-		}
-
-		is_good = yes
-
-		days_mission_timeout = 1460
-		fire_only_once = no
-
-		activation = {
-			always = no # activated by script
-		}
-
-		timeout_effect = {
-			custom_effect_tooltip = PUSSR_next_politburo_elections_tt
-			hidden_effect = { # not at once: the event starts this very mission again
-				country_event = { id = pussr.15 hours = 6 }
-			}
 		}
 	}
 }

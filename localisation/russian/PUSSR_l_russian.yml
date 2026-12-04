@@ -292,13 +292,13 @@
 
  # National spirits: steps of the vanilla Home of the Revolution
  PUSSR_home_of_revolution_1:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_1_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_1_desc:0 "Товарищи, мы одолели контрреволюционеров и перешли к мирной жизни. Нам нужно помнить, что главной целью Революции была и является свобода и власть народа! Пора прекратить поиск внутренних врагов и заняться укреплением советской демократии! Мы построим образцовое социалистическое общество в Советском Союзе и будем укреплять связи с коммунистическими партиями всего мира."
  PUSSR_home_of_revolution_2:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_2_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_2_desc:0 "$PUSSR_home_of_revolution_1_desc$"
  PUSSR_home_of_revolution_3:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_3_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_3_desc:0 "$PUSSR_home_of_revolution_1_desc$"
  PUSSR_home_of_revolution_4:0 "$home_of_revolution$"
- PUSSR_home_of_revolution_4_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_4_desc:0 "$PUSSR_home_of_revolution_1_desc$"
 
  # Focus tooltips (short, as in vanilla)
  PUSSR_hero_advisor_available_tt:0 "Политический советник §Y[SOV.PUSSR_GetHeroName]§! теперь доступен для назначения."
@@ -360,11 +360,8 @@
  PUSSR_create_hq_leningrad:0 "Создать штаб оппозиции в Ленинграде"
  PUSSR_create_hq_leningrad_desc:0 "Колыбель революции и вторая парторганизация страны — подальше от Кремля и ближе к флоту."
  PUSSR_create_hq_tt:0 "В регионе §Y[FROM.GetName]§! начинает работу §Yштаб оппозиции§!."
- PUSSR_hq_marker:0 "§WШтаб оппозиции:§! [FROM.GetName]"
+ PUSSR_hq_marker:0 "§WШтаб оппозиции:§! [?PUSSR_hq_state.GetName]"
  PUSSR_hq_marker_desc:0 "Отсюда оппозиция ведёт свою работу."
- PUSSR_opposition_territory:0 "Территория оппозиции"
- PUSSR_opposition_territory_desc:0 "Наведите курсор на эту строку, чтобы увидеть на карте все регионы под контролем оппозиции."
- PUSSR_opposition_territory_tt:0 "Это справка, а не решение"
 
  # Decisions: recruitment (one decision per zone, same texts)
  PUSSR_recruit_state_red:0 "§WЗавербовать регион§! [FROM.GetName] §W([FROM.GetPUSSRMacroRegion])§!"
@@ -472,13 +469,6 @@
  PUSSR_politburo_elections_mission:0 "Выборы в Политбюро"
  PUSSR_politburo_elections_mission_desc:0 "Новый Верховный Совет собирается, чтобы избрать Политбюро и главу государства."
  PUSSR_politburo_elections_tt:0 "Верховный Совет избирает Политбюро. Если Сталин убит, глава государства — §Y[SOV.PUSSR_GetHeroName]§!. Если Сталин жив, шанс бескровной смены власти равен народной поддержке (сейчас §Y[?PUSSR_popular_support|1]%§!), иначе начнётся §Rгражданская война§!."
-
- # Decisions: elections every 4 years
- PUSSR_elections_category:0 "Верховный Совет"
- PUSSR_elections_category_desc:0 "Политбюро и главу государства избирает Верховный Совет раз в четыре года."
- PUSSR_next_politburo_elections_mission:0 "Выборы в Политбюро"
- PUSSR_next_politburo_elections_mission_desc:0 "Срок полномочий Политбюро — четыре года. Затем Верховный Совет голосует снова."
- PUSSR_next_politburo_elections_tt:0 "Верховный Совет избирает Политбюро и главу государства."
 
  # Decisions: inspections (vanilla category Political Paranoia)
  PUSSR_inspection_in_the_administration:0 "Инспекция в администрации"

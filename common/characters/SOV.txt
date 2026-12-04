@@ -2629,11 +2629,7 @@ characters = {
 				}
 			}
 			available = {
-				if = { # PUSSR
-					limit = { NOT = { has_completed_focus = PUSSR_civilian_control_of_nkvd } }
 				has_completed_focus = SOV_policy_of_collective_security 
-				}
-				is_country_leader = no # PUSSR
 			}
 			traits = {
 				pc_for_foreign_affairs_litvinov 

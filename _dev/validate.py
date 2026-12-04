@@ -302,6 +302,10 @@ def main():
                 continue
             for dec, o2, b2, l2 in body:
                 need |= {dec, dec + '_desc'}
+    for p, tree in ours('common/ideas').items():
+        for cat, o, body, l in first(tree, 'ideas', []):
+            for idea, o2, b2, l2 in body:
+                need |= {idea, idea + '_desc'}
     for p, tree in ours('common/country_leader').items():
         need |= {k for k, o, v, l in first(tree, 'leader_traits', [])}
     for p, tree in ours('common/characters').items():
@@ -377,7 +381,7 @@ def main():
                 if m.group(2).count('§') % 2 and '§!' in m.group(2):
                     warn(f'loc {rel(p)}:{n}: odd number of colour marks in {m.group(1)}')
                 for var in re.findall(r'\[\?([A-Za-z0-9_.]+)', m.group(2)):
-                    if not var.split('.')[-1].startswith(('PUSSR_', 'SOV_')):
+                    if not any(part.startswith(('PUSSR_', 'SOV_')) for part in var.split('.')):
                         warn(f'loc {rel(p)}:{n}: variable {var} in {m.group(1)}')
                 for call in re.findall(r'\[(?:[A-Za-z]+\.)?((?:PUSSR_|GetPUSSR)[A-Za-z0-9_]+)\]', m.group(2)):
                     if call not in scripted_loc:

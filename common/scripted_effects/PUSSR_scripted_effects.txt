@@ -302,6 +302,12 @@ PUSSR_exiles_return_effect = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
 		}
+		set_portraits = { # without the prison bars
+			character = SOV_grigory_zinovyev
+			army = {
+				small = "GFX_idea_SOV_grigory_zinovyev"
+			}
+		}
 	}
 	if = {
 		limit = { has_character = SOV_lev_kamenev }
@@ -309,12 +315,24 @@ PUSSR_exiles_return_effect = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
 		}
+		set_portraits = { # without the prison bars
+			character = SOV_lev_kamenev
+			army = {
+				small = "GFX_idea_SOV_lev_kamenev"
+			}
+		}
 	}
 	if = {
 		limit = { has_character = SOV_ivan_smirnov }
 		SOV_ivan_smirnov = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
+		}
+		set_portraits = { # without the prison bars
+			character = SOV_ivan_smirnov
+			army = {
+				small = "GFX_idea_SOV_ivan_smirnov"
+			}
 		}
 	}
 	if = {
@@ -330,6 +348,12 @@ PUSSR_exiles_return_effect = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
 		}
+		set_portraits = { # without the prison bars
+			character = SOV_aleksandr_shlyapnikov
+			army = {
+				small = "GFX_idea_SOV_aleksandr_shlyapnikov"
+			}
+		}
 	}
 	if = {
 		limit = { has_character = SOV_karl_radek }
@@ -344,6 +368,12 @@ PUSSR_exiles_return_effect = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
 		}
+		set_portraits = { # without the prison bars
+			character = SOV_ivar_smilga
+			army = {
+				small = "GFX_idea_SOV_ivar_smilga"
+			}
+		}
 	}
 	if = {
 		limit = { has_character = SOV_yevgeny_preobrazhensky }
@@ -357,6 +387,12 @@ PUSSR_exiles_return_effect = {
 		SOV_martemyan_ryutin = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
+		}
+		set_portraits = { # without the prison bars
+			character = SOV_martemyan_ryutin
+			army = {
+				small = "GFX_idea_SOV_martemyan_ryutin"
+			}
 		}
 	}
 	if = {
@@ -383,13 +419,6 @@ PUSSR_exiles_return_effect = {
 	if = {
 		limit = { has_character = SOV_mikhail_tomsky }
 		SOV_mikhail_tomsky = {
-			clr_character_flag = SOV_exiled_flag
-			clr_character_flag = SOV_imprisoned_flag
-		}
-	}
-	if = {
-		limit = { has_character = SOV_maksim_litvinov }
-		SOV_maksim_litvinov = {
 			clr_character_flag = SOV_exiled_flag
 			clr_character_flag = SOV_imprisoned_flag
 		}
@@ -607,6 +636,14 @@ PUSSR_demote_former_leaders_effect = {
 	}
 }
 
+PUSSR_set_soviet_politics_effect = {
+	set_politics = {
+		ruling_party = communism
+		election_frequency = 48
+		elections_allowed = yes
+	}
+}
+
 # The hero becomes the head of state (both outcomes of the Politburo elections)
 PUSSR_hero_takes_power_effect = {
 	hidden_effect = {
@@ -637,7 +674,16 @@ PUSSR_hero_takes_power_effect = {
 			}
 			mark_focus_tree_layout_dirty = yes # Stalin's branch hides
 		}
-		activate_mission = PUSSR_next_politburo_elections_mission # every 4 years
+		# Elections every 4 years, kept by the game itself (the politics window shows the date). The game counts
+		# the term from the last election (1933 in the history file), and hold_election does not move that date.
+		# So the term is one month for a moment: the game holds the overdue election the next day, and
+		# on_new_term_election silently sets 48 months, counted from that day.
+		set_country_flag = PUSSR_election_date_reset_flag
+		set_politics = {
+			ruling_party = communism
+			election_frequency = 1
+			elections_allowed = yes
+		}
 	}
 }
 

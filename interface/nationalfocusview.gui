@@ -852,12 +852,12 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "desc"
-			position = { x = 34 y = 250 }
+			position = { x = 50 y = 250 } # PUSSR
 			textureFile = ""
 			font = "hoi_18mbs"
-			borderSize = {x = 5 y = 0}
+			borderSize = {x = 0 y = 0} # PUSSR
 			text = "Description"
-			maxWidth = 485
+			maxWidth = 469 # PUSSR
 			maxHeight = 108 # PUSSR: vanilla 70
 			scrollbarType = standardtext_slider # PUSSR: long descriptions scroll
 			format = center

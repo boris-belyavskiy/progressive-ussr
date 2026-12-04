@@ -22,6 +22,26 @@ on_actions = {
 		}
 	}
 
+	# The term of the Politburo is over (ROOT = the country that votes)
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = {
+					tag = SOV
+					has_country_flag = PUSSR_stalin_removed_flag
+				}
+				if = { # the day after the change of power: only starts the count (PUSSR_hero_takes_power_effect)
+					limit = { has_country_flag = PUSSR_election_date_reset_flag }
+					clr_country_flag = PUSSR_election_date_reset_flag
+					PUSSR_set_soviet_politics_effect = yes
+				}
+				else = {
+					country_event = { id = pussr.15 hours = 6 }
+				}
+			}
+		}
+	}
+
 	# ROOT is the winner, FROM is annexed
 	on_civil_war_end = {
 		effect = {

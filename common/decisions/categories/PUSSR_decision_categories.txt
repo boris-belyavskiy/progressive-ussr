@@ -20,13 +20,6 @@ PUSSR_opposition_category = {
 		NOT = { has_global_flag = PUSSR_hero_purged_flag }
 	}
 
-	highlight_states = { # the whole opposition territory as one outline
-		highlight_states_trigger = {
-			has_state_flag = PUSSR_opposition_state
-		}
-		highlight_color_while_active = 3
-	}
-
 	visible_when_empty = yes
 }
 
@@ -42,20 +35,5 @@ PUSSR_traveller_category = {
 	visible = {
 		is_ai = no
 		NOT = { has_global_flag = PUSSR_hero_purged_flag }
-	}
-}
-
-# After the change of power: the term of the Politburo. Must stay visible for good:
-# a mission in a hidden category is dropped the next day.
-PUSSR_elections_category = {
-	icon = GFX_decision_category_generic_political_actions
-	priority = 105
-
-	allowed = {
-		original_tag = SOV
-	}
-
-	visible = {
-		has_country_flag = PUSSR_stalin_removed_flag
 	}
 }

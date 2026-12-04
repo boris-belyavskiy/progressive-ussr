@@ -259,13 +259,21 @@ SECTIONS = [
 
     ('National spirits: steps of the vanilla Home of the Revolution', [
         ('PUSSR_home_of_revolution_1', '$home_of_revolution$', '$home_of_revolution$'),
-        ('PUSSR_home_of_revolution_1_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_1_desc',
+         'Товарищи, мы одолели контрреволюционеров и перешли к мирной жизни. Нам нужно помнить, что главной '
+         'целью Революции была и является свобода и власть народа! Пора прекратить поиск внутренних врагов и '
+         'заняться укреплением советской демократии! Мы построим образцовое социалистическое общество в '
+         'Советском Союзе и будем укреплять связи с коммунистическими партиями всего мира.',
+         'Comrades, we have overcome the counter-revolutionaries and turned to peaceful life. We must remember '
+         'that the main goal of the Revolution was and remains freedom and the power of the people! It is time '
+         'to stop searching for enemies within and to strengthen Soviet democracy! We will build an exemplary '
+         'socialist society in the Soviet Union and strengthen our ties with communist parties all over the world.'),
         ('PUSSR_home_of_revolution_2', '$home_of_revolution$', '$home_of_revolution$'),
-        ('PUSSR_home_of_revolution_2_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_2_desc', '$PUSSR_home_of_revolution_1_desc$', '$PUSSR_home_of_revolution_1_desc$'),
         ('PUSSR_home_of_revolution_3', '$home_of_revolution$', '$home_of_revolution$'),
-        ('PUSSR_home_of_revolution_3_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_3_desc', '$PUSSR_home_of_revolution_1_desc$', '$PUSSR_home_of_revolution_1_desc$'),
         ('PUSSR_home_of_revolution_4', '$home_of_revolution$', '$home_of_revolution$'),
-        ('PUSSR_home_of_revolution_4_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_4_desc', '$PUSSR_home_of_revolution_1_desc$', '$PUSSR_home_of_revolution_1_desc$'),
     ]),
 
     ('Focus tooltips (short, as in vanilla)', [
@@ -419,15 +427,11 @@ SECTIONS = [
         ('PUSSR_create_hq_tt',
          'В регионе §Y[FROM.GetName]§! начинает работу §Yштаб оппозиции§!.',
          'The §Yopposition headquarters§! starts working in §Y[FROM.GetName]§!.'),
-        ('PUSSR_hq_marker', '§WШтаб оппозиции:§! [FROM.GetName]', '§WOpposition headquarters:§! [FROM.GetName]'),
+        ('PUSSR_hq_marker', '§WШтаб оппозиции:§! [?PUSSR_hq_state.GetName]',
+         '§WOpposition headquarters:§! [?PUSSR_hq_state.GetName]'),
         ('PUSSR_hq_marker_desc',
          'Отсюда оппозиция ведёт свою работу.',
          'The opposition runs its work from here.'),
-        ('PUSSR_opposition_territory', 'Территория оппозиции', 'The Opposition Territory'),
-        ('PUSSR_opposition_territory_desc',
-         'Наведите курсор на эту строку, чтобы увидеть на карте все регионы под контролем оппозиции.',
-         'Hover this line to see every region under the control of the opposition on the map.'),
-        ('PUSSR_opposition_territory_tt', 'Это справка, а не решение', 'This is a reference line, not a decision'),
     ]),
 
     ('Decisions: recruitment (one decision per zone, same texts)', [
@@ -568,20 +572,6 @@ SECTIONS = [
          'The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes '
          'the head of state. If Stalin is alive, the chance of a bloodless change of power equals the '
          'popular support (now §Y[?PUSSR_popular_support|1]%§!), otherwise a §Rcivil war§! begins.'),
-    ]),
-
-    ('Decisions: elections every 4 years', [
-        ('PUSSR_elections_category', 'Верховный Совет', 'The Supreme Soviet'),
-        ('PUSSR_elections_category_desc',
-         'Политбюро и главу государства избирает Верховный Совет раз в четыре года.',
-         'The Supreme Soviet elects the Politburo and the head of state every four years.'),
-        ('PUSSR_next_politburo_elections_mission', 'Выборы в Политбюро', 'The Politburo Elections'),
-        ('PUSSR_next_politburo_elections_mission_desc',
-         'Срок полномочий Политбюро — четыре года. Затем Верховный Совет голосует снова.',
-         'The term of the Politburo is four years. Then the Supreme Soviet votes again.'),
-        ('PUSSR_next_politburo_elections_tt',
-         'Верховный Совет избирает Политбюро и главу государства.',
-         'The Supreme Soviet elects the Politburo and the head of state.'),
     ]),
 
     ('Decisions: inspections (vanilla category Political Paranoia)', [
