@@ -74,6 +74,63 @@ SECTIONS = [
          'must then either sell at the declared price or raise it. Small household plots and businesses are left out '
          'of the auction: so we protect ordinary citizens and tax the capitalists fairly.'),
     ]),
+    ('Economy focuses, slides 2 and 3', [
+        # as in vanilla: the vanilla names and descriptions
+        ('PUSSR_modernise_railways', '$SOV_improve_railway_network$', '$SOV_improve_railway_network$'),
+        ('PUSSR_modernise_railways_desc', '$SOV_improve_railway_network_desc$', '$SOV_improve_railway_network_desc$'),
+        ('PUSSR_steel_casting', '$SOV_steel_casting_industry$', '$SOV_steel_casting_industry$'),
+        ('PUSSR_steel_casting_desc', '$SOV_steel_casting_industry_desc$', '$SOV_steel_casting_industry_desc$'),
+        ('PUSSR_synthetic_rubber', '$SOV_synthetic_rubber$', '$SOV_synthetic_rubber$'),
+        ('PUSSR_synthetic_rubber_desc', '$SOV_synthetic_rubber_desc$', '$SOV_synthetic_rubber_desc$'),
+        ('PUSSR_oil_production', '$SOV_oil_production$', '$SOV_oil_production$'),
+        ('PUSSR_oil_production_desc', '$SOV_oil_production_desc$', '$SOV_oil_production_desc$'),
+        ('PUSSR_state_reserves', '$SOV_increase_state_reserves$', '$SOV_increase_state_reserves$'),
+        ('PUSSR_state_reserves_desc', '$SOV_increase_state_reserves_desc$', '$SOV_increase_state_reserves_desc$'),
+        # new focuses: names from the slides, descriptions written by the agent
+        ('PUSSR_central_development', 'Центральное развитие', 'Central Development'),
+        ('PUSSR_central_development_desc',
+         'Великороссия остается сердцем нашей промышленности. Новые дороги, площадки и коммуникации позволят '
+         'предприятиям центра и северо-запада расти без тесноты и перебоев.',
+         'Great Russia remains the heart of our industry. New roads, sites and utilities will let the enterprises of '
+         'the centre and the north-west grow without crowding or disruption.'),
+        ('PUSSR_southern_development', 'Южное развитие', 'Southern Development'),
+        ('PUSSR_southern_development_desc',
+         'Украина и Кавказ дают стране хлеб, уголь, металл и нефть. Мы свяжем южные регионы надежными дорогами и '
+         'подготовим в них места для новых производств.',
+         'Ukraine and the Caucasus give the country bread, coal, metal and oil. We will tie the southern regions '
+         'together with reliable roads and prepare sites there for new industry.'),
+        ('PUSSR_ural_development', 'Развитие Урала', 'Development of the Urals'),
+        ('PUSSR_ural_development_desc',
+         'Урал - опорный край державы. Вложения в его дороги и строительные площадки сделают нашу промышленность '
+         'менее уязвимой и приблизят заводы к сырью.',
+         'The Urals are the mainstay of the country. Investment in their roads and building sites will make our '
+         'industry less exposed and bring the plants closer to the raw materials.'),
+        ('PUSSR_far_east_development', 'Развитие Дальнего Востока', 'Development of the Far East'),
+        ('PUSSR_far_east_development_desc',
+         'Дальний Восток не должен оставаться окраиной. Дороги и новые стройки привлекут туда людей и капитал и '
+         'укрепят наши позиции на Тихом океане.',
+         'The Far East must not remain a backwater. Roads and new building sites will draw people and capital there '
+         'and strengthen our position on the Pacific.'),
+        ('PUSSR_heavy_industry_investment', 'Инвестиции в тяжелую промышленность', 'Investment in Heavy Industry'),
+        ('PUSSR_heavy_industry_investment_desc',
+         'Подготовленные регионы получат государственные инвестиции: там, где уже проложены дороги и расчищены '
+         'площадки, встанут новые заводы.',
+         'The regions we have prepared will receive state investment: where the roads are laid and the sites are '
+         'cleared, new plants will rise.'),
+        ('PUSSR_performance_wages', 'Зарплаты госслужащих пропорционально результату',
+         'Performance Pay for Civil Servants'),
+        ('PUSSR_performance_wages_desc',
+         'Жалованье руководителей и служащих будет зависеть от результатов их работы, подтвержденных аудитом '
+         'Верховного Совета. Тот, кто бережет ресурсы и добивается целей, получит больше.',
+         'The pay of managers and officials will depend on the results of their work, as confirmed by the audit of '
+         'the Supreme Soviet. Those who save resources and reach their goals will earn more.'),
+        ('PUSSR_privatise_large_industry', 'Приватизация крупной промышленности', 'Privatise Large Industry'),
+        ('PUSSR_privatise_large_industry_desc',
+         'Крупные предприятия могут переходить в частные руки на тех же условиях, что и средние: с фабричными '
+         'комитетами, а также с обязательным долевым участием государства и правом вето по ключевым вопросам.',
+         'Large enterprises may pass into private hands on the same terms as medium ones: with factory committees, '
+         'and also with a compulsory state share and a veto on key questions.'),
+    ]),
     ('Socialist economy and its plan', [
         ('PUSSR_socialist_economy', 'Социалистическая экономика', 'Socialist Economy'),
         ('PUSSR_socialist_economy_desc',
@@ -105,5 +162,28 @@ SECTIONS = [
          'Объем заводского производства: §G+10,00%§!\nПроизводительность верфи: §G+10,00%§!',
          '$PUSSR_plan_intro$\n£prod_eff_cap Production Efficiency Cap: §G+10.00%§!\n'
          'Factory Output: §G+10.00%§!\nDockyard Output: §G+10.00%§!'),
+        ('PUSSR_plan_wages_tt',
+         '$PUSSR_plan_intro$\n£prod_eff Рост эффективности производства: §G+5,00%§!',
+         '$PUSSR_plan_intro$\n£prod_eff Production Efficiency Growth: §G+5.00%§!'),
+        ('PUSSR_plan_large_privatisation_tt',
+         '$PUSSR_plan_intro$\nФабрики, производящие товары народного потребления: §G-5,0%§!\n'
+         'Ресурсы на продажу: §G-20%§!',
+         '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5.0%§!\nResources to Market: §G-20%§!'),
+        # regional development
+        ('PUSSR_develop_central_tt',
+         'В §Y2§! случайных регионах Великороссии: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In §Y2§! random states of Great Russia: §G+1§! Infrastructure and §G+1§! Building Slot'),
+        ('PUSSR_develop_southern_tt',
+         'В §Y4§! случайных регионах Украины и Кавказа: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In §Y4§! random states of Ukraine and the Caucasus: §G+1§! Infrastructure and §G+1§! Building Slot'),
+        ('PUSSR_develop_ural_tt',
+         'В §Y2§! случайных регионах Урала: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In §Y2§! random states of the Urals: §G+1§! Infrastructure and §G+1§! Building Slot'),
+        ('PUSSR_develop_far_east_tt',
+         'В §Y2§! случайных регионах Дальнего Востока: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In §Y2§! random states of the Far East: §G+1§! Infrastructure and §G+1§! Building Slot'),
+        ('PUSSR_heavy_investment_tt',
+         'В каждом регионе, получившем развитие: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!',
+         'In every developed state: §G+1§! Building Slot and §G+1§! Civilian Factory'),
     ]),
 ]

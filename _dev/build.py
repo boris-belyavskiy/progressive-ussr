@@ -31,7 +31,8 @@ HOI4 can only override whole files, so ten vanilla files are regenerated from th
       vanilla + the texts of the locked slots of the propaganda window name our focuses on our path, and
                 the tooltips of the five year plan name our plan once it is in force
   common/ideas/SOV.txt
-      vanilla + our focus "Reorganise Gosplan" opens the industrial concern Gosproyektstroy
+      vanilla + our focuses "Reorganise Gosplan" and the railways open the concerns Gosproyektstroy and the
+                Soviet Railways
 
 Our own focus tree, generated from _dev/src/PUSSR_focuses*.txt:
 
@@ -485,6 +486,7 @@ FIVE_YEAR_PLAN_FINISHED = ('SOV_finish_the_five_year_plan', 'PUSSR_socialist_dev
 KAGANOVICH = 'SOV_lazar_kaganovich'  # vanilla hires him after "Finish the Five Year Plan"
 NATIONAL_ACADEMIES = ('SOV_national_academies_of_sciences', 'PUSSR_national_academies')
 FOREIGN_EXPERTS = ('SOV_foreign_experts', 'PUSSR_reorganise_gosplan')
+RAILWAYS = ('SOV_improve_railway_network', 'PUSSR_modernise_railways')
 
 # ---------------------------------------------------------------- advisors from exile
 EXILE_FOCUS = 'PUSSR_civilian_control_of_nkvd'
@@ -577,8 +579,10 @@ def patch_sov_decision_categories(text, ver):
 
 # ---------------------------------------------------------------- industrial concerns (economy direction)
 def patch_ideas_sov(text, ver):
-    """Our focus "Reorganise Gosplan" opens the vanilla concern of "Foreign Experts" (Gosproyektstroy)."""
+    """Our focus "Reorganise Gosplan" opens the vanilla concern of "Foreign Experts" (Gosproyektstroy), our
+    railway focus the concerns of the vanilla one (the Soviet Railways)."""
     text = our_focus_or(text, FOREIGN_EXPERTS, 1, 'ideas/SOV.txt')
+    text = our_focus_or(text, RAILWAYS, 2, 'ideas/SOV.txt')
     try:
         parse(text)
     except SyntaxError:  # vanilla 1.20: the last brace, closing "ideas = {", is missing; the game reads it anyway

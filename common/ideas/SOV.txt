@@ -9734,7 +9734,7 @@ ideas = {
 			}
 
 			available = {
-				has_completed_focus = SOV_improve_railway_network
+				OR = { has_completed_focus = PUSSR_modernise_railways has_completed_focus = SOV_improve_railway_network } # PUSSR 
 			}
 
 			cost = 75
@@ -9765,7 +9765,7 @@ ideas = {
 			}
 
 			available = {
-				has_completed_focus = SOV_improve_railway_network
+				OR = { has_completed_focus = PUSSR_modernise_railways has_completed_focus = SOV_improve_railway_network } # PUSSR 
 			}
 
 			cost = 75

@@ -1,0 +1,31 @@
+###############################################################################
+# Progressive USSR - economy direction: triggers.
+###############################################################################
+
+# STATE scope: a state of the part of the country that a development focus works
+# on; t_region (temporary variable) names it. The lists of states are the
+# macro-regions of PUSSR_zones.py.
+#   1 Great Russia   2 Ukraine and the Caucasus   3 the Urals   4 the Far East
+PUSSR_is_chosen_development_state = {
+	OR = {
+		AND = {
+			check_variable = { t_region = 1 }
+			PUSSR_is_macro_great_russia_state = yes
+		}
+		AND = {
+			check_variable = { t_region = 2 }
+			OR = {
+				PUSSR_is_macro_ukraine_state = yes
+				PUSSR_is_macro_caucasus_state = yes
+			}
+		}
+		AND = {
+			check_variable = { t_region = 3 }
+			PUSSR_is_macro_urals_state = yes
+		}
+		AND = {
+			check_variable = { t_region = 4 }
+			PUSSR_is_macro_far_east_state = yes
+		}
+	}
+}

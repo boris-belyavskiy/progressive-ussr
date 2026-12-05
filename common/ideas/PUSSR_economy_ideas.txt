@@ -5,8 +5,9 @@
 # the only law from then on; the other laws stay visible, locked. It can only be
 # left when the country is near capitulation or no longer communist.
 # At the start it works like Partial Mobilisation. "-5% of the value in force"
-# (five points, the author, 4 December) of focuses 24 and 27: three copies of
-# one law, the focus swaps them (an idea cannot read variables).
+# (five points, the author, 4 December) of focuses 24 and 27 and the lower energy
+# use of "Performance Pay for Civil Servants": four copies of one law, the focus
+# swaps them (an idea cannot read variables).
 ###############################################################################
 ideas = {
 
@@ -88,6 +89,34 @@ ideas = {
 				conversion_cost_civ_to_mil_factor = -0.1
 				conversion_cost_mil_to_civ_factor = -0.1
 				fuel_gain_factor = -0.1
+			}
+
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		PUSSR_socialist_economy_4 = { # after the focus "Performance Pay for Civil Servants"
+			name = PUSSR_socialist_economy
+			picture = new_economic_policy
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				OR = {
+					surrender_progress > 0.75
+					NOT = { has_government = communism }
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				production_speed_arms_factory_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = -0.1
+				fuel_gain_factor = -0.1
+				factory_energy_consumption = -0.15
 			}
 
 			cancel_if_invalid = no

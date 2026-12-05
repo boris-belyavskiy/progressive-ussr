@@ -4,7 +4,7 @@
 # force and reads the same variables SOV_fyp_*, so every bonus already gathered
 # stays (the vanilla plan focuses and "Gender Equality" write there).
 # It must read every SOV_fyp_* variable the vanilla plans read: validate.py
-# checks that. Two lines of its own, set by focus 26: PUSSR_sdp_*.
+# checks that. Lines of its own, set by the privatisation focuses: PUSSR_sdp_*.
 ###############################################################################
 PUSSR_development_plan = {
 	enable = { always = yes }
@@ -28,4 +28,5 @@ PUSSR_development_plan = {
 
 	production_speed_buildings_factor = PUSSR_sdp_build_speed
 	global_building_slots_factor = PUSSR_sdp_slots
+	min_export = PUSSR_sdp_min_export
 }

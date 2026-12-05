@@ -1,16 +1,20 @@
 	##############################################################################
 	### PROGRESSIVE USSR (PUSSR) - economy direction
-	### Source: the focus tree slide "Ветка экономических фокусов - 1" (author's
-	### numbers 15 and 24-30) and the design document on the economy focuses.
-	### The technology park (31) is the science stage - not here yet.
+	### Source: the focus tree slides "Ветка экономических фокусов - 1" to "- 3"
+	### and the design document on the economy focuses.
+	### The technology park is the science stage - not here yet.
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout (x, y relative to the root of the tree), right of the social direction:
-	###                  15 (4,9)
-	###        24 (2,10)           25 (6,10)
-	###             27 (3,11)  28 (4,11)       29 (8,11)
-	###   26 (0,12)                  [31 (4,12) - the technology park]
-	###      30 (1,13)          <- needs 26 and 27
+	### Layout (x, y relative to the root of the tree), right of the social
+	### direction. Neighbours on a row stand at least two columns apart.
+	###   row  9:  15 (8)
+	###   row 10:  24 (3), 25 (13)
+	###   row 11:  27 (5), 28 Gosplan (11), 29 academies (15)
+	###   row 12:  26 (1), railways (8), [technology park (11)], steel (15)
+	###   row 13:  30 (3); central (5), southern (7), Urals (9), Far East (11);
+	###            rubber (13), oil (15), reserves (17)
+	###   row 14:  performance pay (3), investment in heavy industry (8)
+	###   row 15:  privatisation of large industry (5)
 	### 26 also needs "The Law on Factory Committees" of the social direction (-1,11).
 	##############################################################################
 
@@ -20,7 +24,7 @@ focus = {
 	icon = GFX_SOV_paced_industrialization_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 4
+	x = 8
 	y = 9
 	cost = 10
 
@@ -44,7 +48,7 @@ focus = {
 	icon = GFX_SOV_planned_economy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 2
+	x = 3
 	y = 10
 	cost = 10
 
@@ -81,7 +85,7 @@ focus = {
 	icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 6
+	x = 13
 	y = 10
 	cost = 10
 
@@ -147,7 +151,7 @@ focus = {
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	prerequisite = { focus = PUSSR_factory_committees_law }
 	relative_position_id = PUSSR_critical_theory
-	x = 0
+	x = 1
 	y = 12
 	cost = 10
 
@@ -174,7 +178,7 @@ focus = {
 	icon = GFX_focus_generic_modernizing_agriculture
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
+	x = 5
 	y = 11
 	cost = 10
 
@@ -209,7 +213,7 @@ focus = {
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 4
+	x = 11
 	y = 11
 	cost = 5
 
@@ -240,7 +244,7 @@ focus = {
 	icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = 15
 	y = 11
 	cost = 5
 
@@ -273,7 +277,7 @@ focus = {
 	prerequisite = { focus = PUSSR_privatise_medium_property }
 	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
+	x = 3
 	y = 13
 	cost = 10
 
@@ -290,6 +294,646 @@ focus = {
 			add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.10 }
 			add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.10 }
 			add_to_variable = { SOV_fyp_industrial_capacity_dockyard = 0.10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+##############################################################################
+### Slides "Ветка экономических фокусов - 2" and "- 3"
+##############################################################################
+
+# Improve the Railway Network (35 days, the slide) - the vanilla focus SOV_improve_railway_network, without the war condition; skipped if that one is done
+focus = {
+	id = PUSSR_modernise_railways
+	icon = GFX_goal_generic_construct_infrastructure
+	prerequisite = { focus = PUSSR_reorganise_gosplan }
+	relative_position_id = PUSSR_critical_theory
+	x = 8
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	bypass = {
+		has_completed_focus = SOV_improve_railway_network
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_improve_railway_network } }
+			# Moscow - Rostov on Don
+			build_railway = {
+				path = { 9330 3356 6279 6230 6398 6341 413 3527 11475 11412 6591 3540 3519 11459 11450 11434 9417 }
+			}
+			# Stalingrad-Rostov on Don
+			build_railway = {
+				path = { 3529 9504 533 9516 509 500 11459 } #(Stalingrad - Conjunction near Millerovo)
+			}
+			# Stalingrad-Mikhaylovka
+			build_railway = {
+				path = { 9504 3582 9436 11485 3539 9564 11408 } #(Conjunction right next to Stalingrad - Conjunction in West Saratov)
+			}
+			# Stalingrad - Astrakhan
+			build_railway = {
+				path = { 3529 11474 520 6516 6486 9455 11429 6620 9753 }
+			}
+			# Tbilisi - Yerevan
+			build_railway = {
+				path = { 1599 9702 12441 3564 12320 }
+			}
+
+			#Supply Hub in Yerevan
+			230 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 12320
+					instant_build = yes
+				}
+			}
+			#Supply Hub in Kandalaksha
+			213 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 6181
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = SOV_soviet_railways
+		}
+	}
+}
+
+# Steel Casting Industry (35 days) - the vanilla focus SOV_steel_casting_industry, without the war condition; skipped if that one is done
+focus = {
+	id = PUSSR_steel_casting
+	icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_reorganise_gosplan }
+	relative_position_id = PUSSR_critical_theory
+	x = 15
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		any_owned_state = {
+			has_resources_amount = { resource = steel amount > 0 }
+			free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+		}
+	}
+
+	bypass = {
+		has_completed_focus = SOV_steel_casting_industry
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_steel_casting_industry } }
+			add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.05 }
+			add_to_variable = { SOV_fyp_industrial_capacity_dockyard = 0.05 }
+
+			custom_effect_tooltip = SOV_steel_casting_industry_ns_tt
+
+			random_owned_controlled_state = {
+				limit = {
+					has_resources_amount = {
+						resource = steel
+						amount > 0
+					}
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 5
+				}
+				set_state_flag = SOV_steel_casting_industry_flag
+			}
+			if = {
+				limit = {
+					any_owned_state = {
+						has_resources_amount = {
+							resource = steel
+							amount > 0
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						has_resources_amount = {
+							resource = steel
+							amount > 0
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_resource = {
+						type = steel
+						amount = 5
+					}
+					set_state_flag = SOV_steel_casting_industry_flag
+				}
+			}
+		}
+	}
+}
+
+# Synthetic Rubber (35 days) - the vanilla focus SOV_synthetic_rubber, without the war condition; skipped if that one is done
+focus = {
+	id = PUSSR_synthetic_rubber
+	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_steel_casting }
+	relative_position_id = PUSSR_critical_theory
+	x = 13
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_tech = rubber_processing
+		has_full_control_of_state = 219 # Moscow
+		OR = {
+			has_full_control_of_state = 260 # Voronezh
+			has_full_control_of_state = 223 # Tula
+		}
+	}
+
+	bypass = {
+		has_completed_focus = SOV_synthetic_rubber
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_synthetic_rubber } }
+			# ADD SYNTHETICS IN HISTORICAL STATES (VORONEZH AND TULA)
+			if = {
+				limit = {
+					has_full_control_of_state = 260 #VORONEZH
+				}
+				260 = { #VORONEZH
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 254 #RYAZAN
+						has_full_control_of_state = 258 #LIPETSK
+					}
+					# Moscow - Voronezh
+					build_railway = {
+						path = { 6380 6414 9348 9282 11268 9330 3356 6279 6230 6398 6341 413 3527 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_full_control_of_state = 223 #TULA
+				}
+				223 = { #TULA
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+				# Moscow - Tula
+				build_railway = {
+					path = { 6380 6414 9348 6290 6396 6262 }
+				}
+			}
+			add_tech_bonus = {
+				name = SOV_synthetic_rubber
+				bonus = 0.75
+				uses = 2
+				category = cat_synth_rubber
+			}
+		}
+	}
+}
+
+# Oil Production (35 days) - the vanilla focus SOV_oil_production, without the war condition; skipped if that one is done
+focus = {
+	id = PUSSR_oil_production
+	icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_steel_casting }
+	relative_position_id = PUSSR_critical_theory
+	x = 15
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	bypass = {
+		has_completed_focus = SOV_oil_production
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_oil_production } }
+			set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.05 }
+			set_variable = { SOV_fyp_production_oil_factor = 0.05 }
+			custom_effect_tooltip = SOV_oil_production_ns_tt
+
+			set_temp_variable = { SOV_silos_from_focus = 0 }
+			every_owned_state = {
+				limit ={
+					is_fully_controlled_by = ROOT
+					has_resources_amount = {
+						resource = oil
+						amount > 0
+					}
+					infrastructure < 3
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							check_variable = { SOV_silos_from_focus = 2 compare = less_than_or_equals }
+						}
+						add_building_construction = {
+							type = fuel_silo
+							level = 1
+							instant_build = yes
+						}
+						add_to_temp_variable = { SOV_silos_from_focus = 1 }
+					}
+				}
+				custom_effect_tooltip = SOV_oil_production_silo_tt
+			}
+			#Build Railways in Caucasus
+			if = {
+				limit = {
+					has_full_control_of_state = 229 #BAKU
+					has_full_control_of_state = 230 #ARMENIA
+					has_full_control_of_state = 231 #GEORGIA
+				}
+				# Baku - Tbilisi
+				build_railway = {
+					path = { 7661 1536 4614 4477 11645 11674 1539 11708 1599 }
+				}
+			}
+			if = {
+				limit = {
+					has_full_control_of_state = 232 #DAGESTAN
+					has_full_control_of_state = 821 #CHECHNYA-INGUSHETIA
+				}
+				# Makhachkala (Hub province) - Grozny
+				build_railway = {
+					path = { 3668 3682 3672 }
+				}
+			}
+		}
+	}
+}
+
+# Increase State Reserves (35 days) - the vanilla focus SOV_increase_state_reserves, without the war condition; skipped if that one is done
+focus = {
+	id = PUSSR_state_reserves
+	icon = GFX_SOV_increase_state_reserves_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_steel_casting }
+	relative_position_id = PUSSR_critical_theory
+	x = 17
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	bypass = {
+		has_completed_focus = SOV_increase_state_reserves
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_increase_state_reserves } }
+			#Modify Third Year Plan NS
+			set_variable = { SOV_fyp_local_resources_factor = 0.1 }
+			custom_effect_tooltip = SOV_increase_state_reserves_ns_tt
+
+			custom_effect_tooltip = SOV_increase_state_reserves_silo_tt
+			set_temp_variable = { temp_targets_index = 0 }
+
+			while_loop_effect = {
+				limit = {
+					check_variable = { temp_targets_index = 3 compare = less_than }
+					any_owned_state = {
+						infrastructure < 3
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+						NOT = { has_state_flag = SOV_increase_state_reserves_flag }
+					}
+				}
+				if = { #If possible, prio low-infrastructure states for silos
+					limit = {
+						any_owned_state = {
+							infrastructure < 3
+							free_building_slots = {
+								building = fuel_silo
+								size > 0
+								include_locked = yes
+							}
+							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							infrastructure < 3
+							free_building_slots = {
+								building = fuel_silo
+								size > 0
+								include_locked = yes
+							}
+							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
+						}
+						set_state_flag = SOV_increase_state_reserves_flag
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = fuel_silo
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				else = {
+					random_owned_controlled_state = {
+						limit = {
+							free_building_slots = {
+								building = fuel_silo
+								size > 0
+								include_locked = yes
+							}
+							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
+						}
+						set_state_flag = SOV_increase_state_reserves_flag
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = fuel_silo
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				add_to_temp_variable = { temp_targets_index = 1 }
+			}
+			every_owned_state = { #Tooltip purposes (lets you know which states have been selected once the focus is completed)
+				limit = {
+					has_state_flag = SOV_increase_state_reserves_flag
+				}
+			}
+		}
+	}
+}
+
+# Central Development (35 days): 2 random states get infrastructure and a building slot
+focus = {
+	id = PUSSR_central_development
+	icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernise_railways }
+	relative_position_id = PUSSR_critical_theory
+	x = 5
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_develop_central_tt
+		hidden_effect = {
+			set_temp_variable = { t_region = 1 }
+			set_temp_variable = { t_count = 2 }
+			PUSSR_develop_region_effect = yes
+		}
+	}
+}
+
+# Southern Development (35 days): 4 random states get infrastructure and a building slot
+focus = {
+	id = PUSSR_southern_development
+	icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernise_railways }
+	relative_position_id = PUSSR_critical_theory
+	x = 7
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_develop_southern_tt
+		hidden_effect = {
+			set_temp_variable = { t_region = 2 }
+			set_temp_variable = { t_count = 4 }
+			PUSSR_develop_region_effect = yes
+		}
+	}
+}
+
+# Development of the Urals (35 days): 2 random states get infrastructure and a building slot
+focus = {
+	id = PUSSR_ural_development
+	icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernise_railways }
+	relative_position_id = PUSSR_critical_theory
+	x = 9
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_develop_ural_tt
+		hidden_effect = {
+			set_temp_variable = { t_region = 3 }
+			set_temp_variable = { t_count = 2 }
+			PUSSR_develop_region_effect = yes
+		}
+	}
+}
+
+# Development of the Far East (35 days): 2 random states get infrastructure and a building slot
+focus = {
+	id = PUSSR_far_east_development
+	icon = GFX_SOV_eastern_development_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernise_railways }
+	relative_position_id = PUSSR_critical_theory
+	x = 11
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_develop_far_east_tt
+		hidden_effect = {
+			set_temp_variable = { t_region = 4 }
+			set_temp_variable = { t_count = 2 }
+			PUSSR_develop_region_effect = yes
+		}
+	}
+}
+
+# Investment in Heavy Industry (35 days): a slot and a civilian factory in every developed state
+# one prerequisite block: any of the four development focuses is enough
+focus = {
+	id = PUSSR_heavy_industry_investment
+	icon = GFX_SOV_heavy_industry_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_central_development focus = PUSSR_southern_development focus = PUSSR_ural_development focus = PUSSR_far_east_development }
+	relative_position_id = PUSSR_critical_theory
+	x = 8
+	y = 14
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_heavy_investment_tt
+		hidden_effect = { PUSSR_invest_heavy_industry_effect = yes }
+	}
+}
+
+# Performance Pay for Civil Servants (70 days)
+focus = {
+	id = PUSSR_performance_wages
+	icon = GFX_focus_GER_stakhanovite_movement
+	prerequisite = { focus = PUSSR_auction_ownership }
+	relative_position_id = PUSSR_critical_theory
+	x = 3
+	y = 14
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		if = {
+			limit = { has_idea = PUSSR_socialist_economy_3 }
+			swap_ideas = {
+				remove_idea = PUSSR_socialist_economy_3
+				add_idea = PUSSR_socialist_economy_4
+			}
+		}
+		custom_effect_tooltip = PUSSR_plan_wages_tt
+		hidden_effect = {
+			add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Privatisation of Large Industry (70 days)
+focus = {
+	id = PUSSR_privatise_large_industry
+	icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
+	prerequisite = { focus = PUSSR_performance_wages }
+	prerequisite = { focus = PUSSR_heavy_industry_investment }
+	relative_position_id = PUSSR_critical_theory
+	x = 5
+	y = 15
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_plan_large_privatisation_tt
+		hidden_effect = {
+			add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 }
+			add_to_variable = { PUSSR_sdp_min_export = -0.2 }
 			force_update_dynamic_modifier = yes
 		}
 	}

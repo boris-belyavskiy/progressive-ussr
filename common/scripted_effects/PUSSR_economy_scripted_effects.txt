@@ -70,6 +70,7 @@ PUSSR_replace_five_year_plan_effect = {
 
 	set_variable = { PUSSR_sdp_build_speed = 0 }
 	set_variable = { PUSSR_sdp_slots = 0 }
+	set_variable = { PUSSR_sdp_min_export = 0 }
 	add_dynamic_modifier = { modifier = PUSSR_development_plan }
 	force_update_dynamic_modifier = yes
 }
@@ -140,6 +141,70 @@ PUSSR_plan_new_factory_effect = {
 					}
 				}
 			}
+		}
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = industrial_complex
+			level = 1
+			instant_build = yes
+		}
+	}
+}
+
+# Development of a part of the country (slides "Ветка экономических фокусов - 2"):
+# t_count random states of region t_region (temporary variables) get one level of
+# infrastructure and a building slot; states where infrastructure can still grow
+# come first, otherwise only the slot. The states are marked for "Investment in
+# Heavy Industry"; none is taken twice. Fewer states left - as many as there are.
+PUSSR_develop_region_effect = {
+	set_temp_variable = { t_done = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { t_done < t_count } }
+		if = {
+			limit = {
+				any_owned_state = {
+					PUSSR_is_chosen_development_state = yes
+					is_controlled_by = SOV
+					NOT = { has_state_flag = PUSSR_development_flag }
+					infrastructure < 5
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					PUSSR_is_chosen_development_state = yes
+					NOT = { has_state_flag = PUSSR_development_flag }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+				set_state_flag = PUSSR_development_flag
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				limit = {
+					PUSSR_is_chosen_development_state = yes
+					NOT = { has_state_flag = PUSSR_development_flag }
+				}
+				add_extra_state_shared_building_slots = 1
+				set_state_flag = PUSSR_development_flag
+			}
+		}
+		add_to_temp_variable = { t_done = 1 }
+	}
+}
+
+# "Investment in Heavy Industry": a building slot and a civilian factory in every
+# state developed so far that we still hold
+PUSSR_invest_heavy_industry_effect = {
+	every_owned_state = {
+		limit = {
+			has_state_flag = PUSSR_development_flag
+			is_controlled_by = SOV
 		}
 		add_extra_state_shared_building_slots = 1
 		add_building_construction = {

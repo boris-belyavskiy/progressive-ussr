@@ -26,6 +26,7 @@ OUR_TREE = 'PUSSR_focus_tree'
 # the window of continuous focuses in our tree and one cell of the focus grid, pixels (as in build.py)
 CONT_SIZE = (770, 380)
 CELL = (96, 130)
+FOCUS_GAP = 2  # columns: the plate of a focus (165 px) is wider than a cell, vanilla never stands closer on a row
 errors, warnings = [], []
 
 
@@ -266,6 +267,14 @@ def main():
     if leftovers:
         err(f'our tree: {len(leftovers)} vanilla focuses are still visible, e.g. {leftovers[:5]}')
     if shown:
+        rows = {}
+        for fid, (x, y) in shown.items():
+            rows.setdefault(y, []).append((x, fid))
+        for y, row in sorted(rows.items()):
+            row.sort()
+            for (x1, a), (x2, b) in zip(row, row[1:]):
+                if 0 < x2 - x1 < FOCUS_GAP and (a.startswith('PUSSR_') or b.startswith('PUSSR_')):
+                    err(f'our tree: {a} and {b} (row {y}) stand closer than {FOCUS_GAP} columns: their plates overlap')
         xs, ys = [x for x, y in shown.values()], [y for x, y in shown.values()]
         win = first(our_tree, 'continuous_focus_position', [])
         wx, wy = int(first(win, 'x', 0)), int(first(win, 'y', 0))

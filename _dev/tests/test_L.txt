@@ -1,6 +1,7 @@
-# TEMPORARY integration test (never ships with the mod): the economy branch (focuses 15, 24-30): the law
-# Socialist Economy, the plan that replaces the five year plan, the academy, Gosplan, privatisation,
-# kolkhozes, auction. One step a week: sums of modifiers are not recalculated at once.
+# TEMPORARY integration test (never ships with the mod): the economy branch: the law Socialist Economy, the
+# plan that replaces the five year plan, the academy, Gosplan, privatisation, kolkhozes, auction, the
+# railways, steel, rubber, oil, reserves, regional development, investment, performance pay, large
+# privatisation. One step a week: sums of modifiers are not recalculated at once.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -336,6 +337,274 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focus 27: the law asks ten points less: NOT true"
+				}
+				set_temp_variable = { t_r0 = 0 }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 0 } } set_temp_variable = { t_r0 = 1 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 1 } } set_temp_variable = { t_r0 = 2 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 2 } } set_temp_variable = { t_r0 = 3 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 3 } } set_temp_variable = { t_r0 = 4 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 4 } } set_temp_variable = { t_r0 = 5 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 5 } } set_temp_variable = { t_r0 = 6 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 6 } } set_temp_variable = { t_r0 = 7 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 7 } } set_temp_variable = { t_r0 = 8 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 8 } } set_temp_variable = { t_r0 = 9 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 9 } } set_temp_variable = { t_r0 = 10 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 10 } } set_temp_variable = { t_r0 = 11 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 11 } } set_temp_variable = { t_r0 = 12 } }
+				complete_national_focus = PUSSR_modernise_railways
+				set_temp_variable = { t_r1 = 0 }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 0 } } set_temp_variable = { t_r1 = 1 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 1 } } set_temp_variable = { t_r1 = 2 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 2 } } set_temp_variable = { t_r1 = 3 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 3 } } set_temp_variable = { t_r1 = 4 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 4 } } set_temp_variable = { t_r1 = 5 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 5 } } set_temp_variable = { t_r1 = 6 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 6 } } set_temp_variable = { t_r1 = 7 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 7 } } set_temp_variable = { t_r1 = 8 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 8 } } set_temp_variable = { t_r1 = 9 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 9 } } set_temp_variable = { t_r1 = 10 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 10 } } set_temp_variable = { t_r1 = 11 } }
+				if = { limit = { has_available_idea_with_traits = { idea = railway_company limit = 11 } } set_temp_variable = { t_r1 = 12 } }
+				if = {
+					limit = { check_variable = { t_r1 > t_r0 } }
+					log = "PUSSRTEST L ok: the railway focus opens the Soviet Railways concern"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the railway focus opens the Soviet Railways concern: NOT true"
+				}
+				set_variable = { PUSSR_t_capf = SOV_fyp_industrial_capacity_factory }
+				complete_national_focus = PUSSR_steel_casting
+				set_temp_variable = { t_d = SOV_fyp_industrial_capacity_factory }
+				subtract_from_temp_variable = { t_d = PUSSR_t_capf }
+				log = "PUSSRTEST L steel casting adds factory output to the plan: before [?PUSSR_t_capf] now [?SOV_fyp_industrial_capacity_factory]"
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST L ok: steel casting adds factory output to the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR steel casting adds factory output to the plan: NOT true"
+				}
+				complete_national_focus = PUSSR_oil_production
+				if = {
+					limit = { check_variable = { SOV_fyp_fuel_gain_factor_from_states > 0.0485 } check_variable = { SOV_fyp_fuel_gain_factor_from_states < 0.0515 } check_variable = { SOV_fyp_production_oil_factor > 0.0485 } check_variable = { SOV_fyp_production_oil_factor < 0.0515 } }
+					log = "PUSSRTEST L ok: oil production writes both oil lines of the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR oil production writes both oil lines of the plan: NOT true"
+				}
+				complete_national_focus = SOV_increase_state_reserves
+				set_variable = { SOV_fyp_local_resources_factor = 0.07 }
+				complete_national_focus = PUSSR_state_reserves
+				if = {
+					limit = { check_variable = { SOV_fyp_local_resources_factor > 0.0685 } check_variable = { SOV_fyp_local_resources_factor < 0.0715 } }
+					log = "PUSSRTEST L ok: state reserves give nothing when the vanilla focus is done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR state reserves give nothing when the vanilla focus is done: NOT true"
+				}
+				complete_national_focus = PUSSR_synthetic_rubber
+				if = {
+					limit = { has_tech_bonus = { category = cat_synth_rubber } }
+					log = "PUSSRTEST L ok: synthetic rubber gives its research bonus"
+				}
+				else = {
+					log = "PUSSRTEST ERROR synthetic rubber gives its research bonus: NOT true"
+				}
+				set_temp_variable = { t_f0 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
+				set_temp_variable = { t_i0 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				complete_national_focus = PUSSR_central_development
+				set_temp_variable = { t_f1 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
+				set_temp_variable = { t_i1 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i1 = building_level@infrastructure } }
+				set_temp_variable = { t_d = t_f1 }
+				subtract_from_temp_variable = { t_d = t_f0 }
+				log = "PUSSRTEST L central_development develops 2 states: before [?t_f0] now [?t_f1]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } }
+					log = "PUSSRTEST L ok: central_development develops 2 states"
+				}
+				else = {
+					log = "PUSSRTEST ERROR central_development develops 2 states: NOT true"
+				}
+				set_temp_variable = { t_d = t_i1 }
+				subtract_from_temp_variable = { t_d = t_i0 }
+				log = "PUSSRTEST L central_development builds 2 levels of infrastructure: before [?t_i0] now [?t_i1]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } }
+					log = "PUSSRTEST L ok: central_development builds 2 levels of infrastructure"
+				}
+				else = {
+					log = "PUSSRTEST ERROR central_development builds 2 levels of infrastructure: NOT true"
+				}
+				set_temp_variable = { t_f0 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
+				set_temp_variable = { t_i0 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				complete_national_focus = PUSSR_southern_development
+				set_temp_variable = { t_f1 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
+				set_temp_variable = { t_i1 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i1 = building_level@infrastructure } }
+				set_temp_variable = { t_d = t_f1 }
+				subtract_from_temp_variable = { t_d = t_f0 }
+				log = "PUSSRTEST L southern_development develops 4 states: before [?t_f0] now [?t_f1]"
+				if = {
+					limit = { check_variable = { t_d > 3.9985 } check_variable = { t_d < 4.0015 } }
+					log = "PUSSRTEST L ok: southern_development develops 4 states"
+				}
+				else = {
+					log = "PUSSRTEST ERROR southern_development develops 4 states: NOT true"
+				}
+				set_temp_variable = { t_d = t_i1 }
+				subtract_from_temp_variable = { t_d = t_i0 }
+				log = "PUSSRTEST L southern_development builds 4 levels of infrastructure: before [?t_i0] now [?t_i1]"
+				if = {
+					limit = { check_variable = { t_d > 3.9985 } check_variable = { t_d < 4.0015 } }
+					log = "PUSSRTEST L ok: southern_development builds 4 levels of infrastructure"
+				}
+				else = {
+					log = "PUSSRTEST ERROR southern_development builds 4 levels of infrastructure: NOT true"
+				}
+				set_temp_variable = { t_f0 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
+				set_temp_variable = { t_i0 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				complete_national_focus = PUSSR_ural_development
+				set_temp_variable = { t_f1 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
+				set_temp_variable = { t_i1 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i1 = building_level@infrastructure } }
+				set_temp_variable = { t_d = t_f1 }
+				subtract_from_temp_variable = { t_d = t_f0 }
+				log = "PUSSRTEST L ural_development develops 2 states: before [?t_f0] now [?t_f1]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } }
+					log = "PUSSRTEST L ok: ural_development develops 2 states"
+				}
+				else = {
+					log = "PUSSRTEST ERROR ural_development develops 2 states: NOT true"
+				}
+				set_temp_variable = { t_d = t_i1 }
+				subtract_from_temp_variable = { t_d = t_i0 }
+				log = "PUSSRTEST L ural_development builds 2 levels of infrastructure: before [?t_i0] now [?t_i1]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } }
+					log = "PUSSRTEST L ok: ural_development builds 2 levels of infrastructure"
+				}
+				else = {
+					log = "PUSSRTEST ERROR ural_development builds 2 levels of infrastructure: NOT true"
+				}
+				set_temp_variable = { t_f0 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
+				set_temp_variable = { t_i0 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				complete_national_focus = PUSSR_far_east_development
+				set_temp_variable = { t_f1 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
+				set_temp_variable = { t_i1 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_i1 = building_level@infrastructure } }
+				set_temp_variable = { t_d = t_f1 }
+				subtract_from_temp_variable = { t_d = t_f0 }
+				log = "PUSSRTEST L far_east_development develops 2 states: before [?t_f0] now [?t_f1]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } }
+					log = "PUSSRTEST L ok: far_east_development develops 2 states"
+				}
+				else = {
+					log = "PUSSRTEST ERROR far_east_development develops 2 states: NOT true"
+				}
+				set_temp_variable = { t_d = t_i1 }
+				subtract_from_temp_variable = { t_d = t_i0 }
+				log = "PUSSRTEST L far_east_development builds 2 levels of infrastructure: before [?t_i0] now [?t_i1]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } }
+					log = "PUSSRTEST L ok: far_east_development builds 2 levels of infrastructure"
+				}
+				else = {
+					log = "PUSSRTEST ERROR far_east_development builds 2 levels of infrastructure: NOT true"
+				}
+				set_temp_variable = { t_f0 = 0 }
+				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
+				set_temp_variable = { t_c0 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_c0 = building_level@industrial_complex } }
+				complete_national_focus = PUSSR_heavy_industry_investment
+				set_temp_variable = { t_c1 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_c1 = building_level@industrial_complex } }
+				set_temp_variable = { t_d = t_c1 }
+				subtract_from_temp_variable = { t_d = t_c0 }
+				log = "PUSSRTEST L heavy industry investment builds a factory in each of the ten developed states: before [?t_c0] now [?t_c1]"
+				if = {
+					limit = { check_variable = { t_d > 9.9985 } check_variable = { t_d < 10.0015 } }
+					log = "PUSSRTEST L ok: heavy industry investment builds a factory in each of the ten developed states"
+				}
+				else = {
+					log = "PUSSRTEST ERROR heavy industry investment builds a factory in each of the ten developed states: NOT true"
+				}
+				set_variable = { PUSSR_t_energy = modifier@factory_energy_consumption }
+				set_variable = { PUSSR_t_export = modifier@min_export }
+				set_variable = { PUSSR_t_gain2 = SOV_fyp_production_factory_efficiency_gain_factor }
+				set_variable = { PUSSR_t_cg2 = SOV_fyp_consumer_goods_factor }
+				complete_national_focus = PUSSR_performance_wages
+				complete_national_focus = PUSSR_privatise_large_industry
+				if = {
+					limit = { has_idea = PUSSR_socialist_economy_4 }
+					log = "PUSSRTEST L ok: performance pay: the law is the fourth copy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR performance pay: the law is the fourth copy: NOT true"
+				}
+				set_temp_variable = { t_d = SOV_fyp_production_factory_efficiency_gain_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_gain2 }
+				log = "PUSSRTEST L performance pay: efficiency gain of the plan +0.05: before [?PUSSR_t_gain2] now [?SOV_fyp_production_factory_efficiency_gain_factor]"
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST L ok: performance pay: efficiency gain of the plan +0.05"
+				}
+				else = {
+					log = "PUSSRTEST ERROR performance pay: efficiency gain of the plan +0.05: NOT true"
+				}
+				set_temp_variable = { t_d = SOV_fyp_consumer_goods_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cg2 }
+				log = "PUSSRTEST L large privatisation: five points off the consumer goods of the plan: before [?PUSSR_t_cg2] now [?SOV_fyp_consumer_goods_factor]"
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST L ok: large privatisation: five points off the consumer goods of the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR large privatisation: five points off the consumer goods of the plan: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sdp_min_export > -0.2015 } check_variable = { PUSSR_sdp_min_export < -0.1985 } }
+					log = "PUSSRTEST L ok: large privatisation writes -0.2 resources to market into the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR large privatisation writes -0.2 resources to market into the plan: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 7 } }
+				set_temp_variable = { t_d = modifier@factory_energy_consumption }
+				subtract_from_temp_variable = { t_d = PUSSR_t_energy }
+				log = "PUSSRTEST L performance pay: factory energy use -0.15: before [?PUSSR_t_energy] now [?modifier@factory_energy_consumption]"
+				if = {
+					limit = { check_variable = { t_d > -0.1515 } check_variable = { t_d < -0.1485 } }
+					log = "PUSSRTEST L ok: performance pay: factory energy use -0.15"
+				}
+				else = {
+					log = "PUSSRTEST ERROR performance pay: factory energy use -0.15: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@min_export }
+				subtract_from_temp_variable = { t_d = PUSSR_t_export }
+				log = "PUSSRTEST L large privatisation: resources to market -0.2: before [?PUSSR_t_export] now [?modifier@min_export]"
+				if = {
+					limit = { check_variable = { t_d > -0.2015 } check_variable = { t_d < -0.1985 } }
+					log = "PUSSRTEST L ok: large privatisation: resources to market -0.2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR large privatisation: resources to market -0.2: NOT true"
 				}
 				PUSSR_remove_five_year_plans_effect = yes
 				remove_dynamic_modifier = { modifier = PUSSR_development_plan }
