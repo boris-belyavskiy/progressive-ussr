@@ -49,6 +49,8 @@ rm -f "$D/save games/autosave_temp.hoi4" "$D/save games/autosave.hoi4"
 for f in autosave_temp.hoi4 autosave.hoi4; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f" "$D/save games/"; done
 for f in continue_game.json continue_game.temp; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f" "$D/"; done
 
+echo "=== whole game.log: PUSSRTEST lines $(grep -c PUSSRTEST "$OUT/game.log"), of them ERROR $(grep -c 'PUSSRTEST ERROR' "$OUT/game.log") (below only the first 200 lines are printed)"
+grep "PUSSRTEST ERROR" "$OUT/game.log" | head -20
 echo "=== test output (game.log)"
 grep "PUSSRTEST" "$OUT/game.log" | sed -E 's/^(\[[0-9:]+\]\[[0-9.]+\]: )*\[[0-9:]+\]\[([0-9.]+)\]: /\2 /' | head -200
 echo "=== errors that are not known noise (error.log)"
