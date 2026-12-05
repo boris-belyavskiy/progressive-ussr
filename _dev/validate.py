@@ -77,6 +77,17 @@ def check_science(game, own, ours, sprites):
     techs = {k for p, t in ours('common/technologies').items() for k, o, v, l in first(t, 'technologies', [])}
     traits = {k for p, t in ours('common/scientist_traits').items() for k, o, v, l in t if k}
     categories = {k for p, t in ours('common/state_category').items() for k, o, v, l in first(t, 'state_categories', [])}
+    constants = {}
+    for p in glob.glob(os.path.join(game, 'common', 'script_constants', '*.txt')) + mod_files('common/script_constants/*.txt'):
+        for category, o, body, l in parse(read(p)):
+            if isinstance(body, list):
+                constants.setdefault(category, set()).update(k for k, o2, v, l2 in body if k != 'schema')
+    for p in mod_files('common/technologies/*.txt'):
+        for tech, o, body, l in first(parse(read(p)), 'technologies', []):
+            if isinstance(body, list):
+                for areas in get(body, 'special_project_specialization'):
+                    if len(areas) > 2:
+                        err(f'technology {tech} gives more than two areas of special projects ({rel(p)}:{l})')
     all_buildings = set(buildings) | db_names(game, 'buildings', r'\t')
     all_specs = set(specs) | db_names(game, os.path.join('special_projects', 'specialization'), '')
     all_projects = set(projects) | db_names(game, os.path.join('special_projects', 'projects'), '')
@@ -143,8 +154,13 @@ def check_science(game, own, ours, sprites):
         need |= {name, name + '_desc'}
         where = f'project {name}'
         known(first(body, 'specialization'), all_specs, 'specialization', where)
-        if int(first(body, 'prototype_time', 0)) < 1 or int(first(body, 'complexity', 1)) < 1:
-            err(f'{where}: prototype_time and complexity must be positive')
+        if int(first(body, 'prototype_time', 0)) < 1:
+            err(f'{where}: prototype_time must be positive')
+        complexity = first(body, 'complexity')
+        if complexity is not None:  # the game rejects a number here (04.12.2026)
+            category, _, key = str(complexity).partition('.')
+            if key not in constants.get(category, set()):
+                err(f'{where}: complexity must be a script constant "category.name", got {complexity}')
         for parent, o, v, l in first(body, 'special_project_parent', []):
             known(parent, all_projects, 'special project', where)
         for reward, o, v, l in first(body, 'generic_prototype_rewards', []):

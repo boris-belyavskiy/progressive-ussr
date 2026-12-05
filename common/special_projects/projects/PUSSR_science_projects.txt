@@ -6,7 +6,8 @@
 # "Research tempo N days" of the design is the length of the whole project
 # (the author, 4 December). A project has the establishing phase, the initial
 # research and the prototype iterations; prototype_time is the length of one of
-# these steps, complexity = 34 means three iterations: five steps, N/5 days.
+# these steps, our complexity (common/script_constants) means three iterations:
+# five steps, N/5 days.
 #
 # The outputs are country effects (not facility effects), as the buildings of
 # the area are built by the player. Rewards of the iterations: as the vanilla
@@ -27,7 +28,7 @@ PUSSR_sp_supercritical_steam = {
 	}
 
 	prototype_time = 50
-	complexity = 34
+	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
 		country_effects = {
@@ -67,7 +68,7 @@ PUSSR_sp_ntk_park = {
 	}
 
 	prototype_time = 35
-	complexity = 34
+	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
 		country_effects = {
@@ -117,7 +118,7 @@ PUSSR_sp_scientific_programming = {
 	}
 
 	prototype_time = 50
-	complexity = 34
+	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
 		country_effects = {
@@ -160,7 +161,7 @@ PUSSR_sp_computing_centre = {
 	}
 
 	prototype_time = 55
-	complexity = 34
+	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
 		country_effects = {
@@ -208,7 +209,7 @@ PUSSR_sp_urban_complex = {
 	}
 
 	prototype_time = 73
-	complexity = 34
+	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
 		country_effects = {
@@ -256,7 +257,7 @@ PUSSR_sp_health_cluster = {
 	}
 
 	prototype_time = 73
-	complexity = 34
+	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
 		country_effects = {

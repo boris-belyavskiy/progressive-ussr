@@ -32,14 +32,28 @@ PUSSR_has_three_national_academies = {
 	}
 }
 
-# COUNTRY scope (SOV): Sergey Lebedev leads a project in a facility or is simply in one (the author,
-# 4 December: the trait "cybernetician")
-PUSSR_lebedev_in_a_facility = {
-	has_character = SOV_PUSSR_sergey_lebedev
+# STATE scope: an experimental facility stands here (they share one place in a state)
+PUSSR_state_has_facility = {
 	OR = {
-		SOV_PUSSR_sergey_lebedev = { is_active_scientist = yes }
-		any_controlled_state = {
-			SOV_PUSSR_sergey_lebedev = { is_in_state = PREV }
+		nuclear_facility > 0
+		air_facility > 0
+		land_facility > 0
+		naval_facility > 0
+		PUSSR_socioeconomic_facility > 0
+	}
+}
+
+# any scope: Sergey Lebedev leads a project in a facility or is simply in one (the author, 4 December: the trait
+# "cybernetician"). The game enters a character only from a country: from the character over the states, and in
+# a state back to the character (PREV) to ask where he is (04.12.2026)
+PUSSR_lebedev_in_a_facility = {
+	SOV = {
+		has_character = SOV_PUSSR_sergey_lebedev
+		SOV_PUSSR_sergey_lebedev = {
+			any_state = {
+				PUSSR_state_has_facility = yes
+				PREV = { is_in_state = PREV }
+			}
 		}
 	}
 }

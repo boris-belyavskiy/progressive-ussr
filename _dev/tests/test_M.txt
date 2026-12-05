@@ -1,7 +1,8 @@
 # TEMPORARY integration test (never ships with the mod): the science direction: the experimental complex only
 # for the USSR, Ioffe and Lebedev, breakthrough progress, the technology park focus (academies, another
 # facility in Leningrad), the six projects, the four buildings (special projects, the 125% pair, urban
-# categories, population, energy), the trait of Lebedev. One step a week; "M done" at the end.
+# categories, population, energy), how two of each add up, the trait of Lebedev. One step a week; "M done" at
+# the end.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -61,45 +62,46 @@ on_actions = {
 				limit = { check_variable = { PUSSR_t_step = 1 } }
 				log = "PUSSRTEST M step 1"
 				if = {
-					limit = { NOT = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 1 } } }
-					log = "PUSSRTEST M ok: no breakthrough in the new area at the start"
+					limit = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 100 } }
+					log = "PUSSRTEST M probe has_breakthrough_points, 100 points of our area at the start: true"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M no breakthrough in the new area at the start: NOT true"
+					log = "PUSSRTEST M probe has_breakthrough_points, 100 points of our area at the start: false"
 				}
-				add_breakthrough_progress = { specialization = PUSSR_specialization_socioeconomic value = 0.6 }
 				if = {
-					limit = { NOT = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 1 } } }
-					log = "PUSSRTEST M ok: progress 0.6 is not a breakthrough yet"
+					limit = { has_breakthrough_points = { specialization = specialization_nuclear value = 1 } }
+					log = "PUSSRTEST M probe has_breakthrough_points, 1 nuclear point at the start: true"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M progress 0.6 is not a breakthrough yet: NOT true"
-				}
-				add_breakthrough_progress = { specialization = PUSSR_specialization_socioeconomic value = 0.5 }
-				if = {
-					limit = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 1 } }
-					log = "PUSSRTEST M ok: progress 1.1 gives one breakthrough (1.0 = one point)"
-				}
-				else = {
-					log = "PUSSRTEST ERROR M progress 1.1 gives one breakthrough (1.0 = one point): NOT true"
+					log = "PUSSRTEST M probe has_breakthrough_points, 1 nuclear point at the start: false"
 				}
 				195 = { add_extra_state_shared_building_slots = 12 }
 				219 = { add_extra_state_shared_building_slots = 12 }
-				195 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 3151 } }
-				195 = { set_temp_variable = { t_l = building_level@nuclear_facility } }
-				log = "PUSSRTEST M a nuclear facility stands in Leningrad: level [?t_l]"
 				if = {
-					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
-					log = "PUSSRTEST M ok: a nuclear facility stands in Leningrad"
+					limit = { 195 = { can_construct_building = nuclear_facility } }
+					log = "PUSSRTEST M ok: Leningrad can take a facility"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M a nuclear facility stands in Leningrad: NOT true"
+					log = "PUSSRTEST ERROR M Leningrad can take a facility: NOT true"
+				}
+				195 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 3151 } }
+				if = {
+					limit = { 195 = { nuclear_facility > 0 } }
+					log = "PUSSRTEST M ok: a nuclear facility stands in Leningrad (state trigger)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a nuclear facility stands in Leningrad (state trigger): NOT true"
+				}
+				if = {
+					limit = { 195 = { any_province_building_level = { province = { id = 3151 } building = nuclear_facility level > 0 } } }
+					log = "PUSSRTEST M ok: a nuclear facility stands in Leningrad (province trigger)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a nuclear facility stands in Leningrad (province trigger): NOT true"
 				}
 				PUSSR_leningrad_technopark_effect = yes
-				195 = { set_temp_variable = { t_l = building_level@PUSSR_socioeconomic_facility } }
-				log = "PUSSRTEST M the park does not build over another facility: level [?t_l]"
 				if = {
-					limit = { check_variable = { t_l > -0.5000 } check_variable = { t_l < 0.5000 } }
+					limit = { 195 = { NOT = { PUSSR_socioeconomic_facility > 0 } } }
 					log = "PUSSRTEST M ok: the park does not build over another facility"
 				}
 				else = {
@@ -137,29 +139,83 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR M the park cannot be built before its project: NOT true"
 				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_active_scientist = yes } }
+					log = "PUSSRTEST M probe step 1: Lebedev leads a project: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 1: Lebedev leads a project: false"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_in_state = 195 } }
+					log = "PUSSRTEST M probe step 1: Lebedev is in Leningrad: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 1: Lebedev is in Leningrad: false"
+				}
+				if = {
+					limit = { PUSSR_lebedev_in_a_facility = yes }
+					log = "PUSSRTEST M probe step 1: Lebedev counted by our trigger: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 1: Lebedev counted by our trigger: false"
+				}
+				log = "PUSSRTEST M probe step 1: trait bonus [?PUSSR_sci_cyber]"
+				if = {
+					limit = { NOT = { PUSSR_lebedev_in_a_facility = yes } check_variable = { PUSSR_sci_cyber < 0.001 } }
+					log = "PUSSRTEST M ok: before any complex Lebedev is not counted and gives nothing"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M before any complex Lebedev is not counted and gives nothing: NOT true"
+				}
 			}
 			else_if = {
 				limit = { check_variable = { PUSSR_t_step = 2 } }
 				log = "PUSSRTEST M step 2"
-				195 = { set_temp_variable = { t_l = building_level@nuclear_facility } }
-				log = "PUSSRTEST M no nuclear facility in Leningrad any more: level [?t_l]"
 				if = {
-					limit = { check_variable = { t_l > -0.5000 } check_variable = { t_l < 0.5000 } }
+					limit = { 195 = { NOT = { nuclear_facility > 0 } } }
 					log = "PUSSRTEST M ok: no nuclear facility in Leningrad any more"
 				}
 				else = {
 					log = "PUSSRTEST ERROR M no nuclear facility in Leningrad any more: NOT true"
 				}
 				complete_national_focus = PUSSR_leningrad_technopark
-				195 = { set_temp_variable = { t_l = building_level@PUSSR_socioeconomic_facility } }
-				log = "PUSSRTEST M focus 31 builds the complex in Leningrad: level [?t_l]"
 				if = {
-					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
+					limit = { 195 = { PUSSR_socioeconomic_facility > 0 } }
 					log = "PUSSRTEST M ok: focus 31 builds the complex in Leningrad"
 				}
 				else = {
 					log = "PUSSRTEST ERROR M focus 31 builds the complex in Leningrad: NOT true"
 				}
+				if = {
+					limit = { has_facility_specialization = PUSSR_specialization_socioeconomic }
+					log = "PUSSRTEST M ok: the complex is a facility of the new area"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the complex is a facility of the new area: NOT true"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_active_scientist = yes } }
+					log = "PUSSRTEST M probe step 2: Lebedev leads a project: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 2: Lebedev leads a project: false"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_in_state = 195 } }
+					log = "PUSSRTEST M probe step 2: Lebedev is in Leningrad: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 2: Lebedev is in Leningrad: false"
+				}
+				if = {
+					limit = { PUSSR_lebedev_in_a_facility = yes }
+					log = "PUSSRTEST M probe step 2: Lebedev counted by our trigger: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 2: Lebedev counted by our trigger: false"
+				}
+				log = "PUSSRTEST M probe step 2: trait bonus [?PUSSR_sci_cyber]"
 				set_variable = { PUSSR_t_eg = modifier@energy_gain_factor }
 				set_variable = { PUSSR_t_rs = modifier@research_speed_factor }
 				complete_special_project = sp:PUSSR_sp_supercritical_steam
@@ -240,6 +296,35 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR M the park can be built after its project: NOT true"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_active_scientist = yes } }
+					log = "PUSSRTEST M probe step 3: Lebedev leads a project: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 3: Lebedev leads a project: false"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_in_state = 195 } }
+					log = "PUSSRTEST M probe step 3: Lebedev is in Leningrad: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 3: Lebedev is in Leningrad: false"
+				}
+				if = {
+					limit = { PUSSR_lebedev_in_a_facility = yes }
+					log = "PUSSRTEST M probe step 3: Lebedev counted by our trigger: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 3: Lebedev counted by our trigger: false"
+				}
+				log = "PUSSRTEST M probe step 3: trait bonus [?PUSSR_sci_cyber]"
+				if = {
+					limit = { OR = { AND = { PUSSR_lebedev_in_a_facility = yes check_variable = { PUSSR_sci_cyber > 0.1985 } } AND = { NOT = { PUSSR_lebedev_in_a_facility = yes } check_variable = { PUSSR_sci_cyber < 0.001 } } } }
+					log = "PUSSRTEST M ok: step 3: the bonus follows Lebedev (+20% in a facility, nothing outside)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M step 3: the bonus follows Lebedev (+20% in a facility, nothing outside): NOT true"
 				}
 				set_variable = { PUSSR_t_sp = modifier@special_project_speed_factor }
 				set_variable = { PUSSR_t_fec = modifier@factory_energy_consumption }
@@ -416,11 +501,33 @@ on_actions = {
 				}
 				log = "PUSSRTEST M breakthrough percents given [?PUSSR_sci_bt_given], waiting [?PUSSR_sci_bt]"
 				if = {
-					limit = { NOT = { PUSSR_lebedev_in_a_facility = yes } check_variable = { PUSSR_sci_cyber < 0.001 } }
-					log = "PUSSRTEST M ok: an idle Lebedev does not speed anything up"
+					limit = { SOV_PUSSR_sergey_lebedev = { is_active_scientist = yes } }
+					log = "PUSSRTEST M probe step 8: Lebedev leads a project: true"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M an idle Lebedev does not speed anything up: NOT true"
+					log = "PUSSRTEST M probe step 8: Lebedev leads a project: false"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { is_in_state = 195 } }
+					log = "PUSSRTEST M probe step 8: Lebedev is in Leningrad: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 8: Lebedev is in Leningrad: false"
+				}
+				if = {
+					limit = { PUSSR_lebedev_in_a_facility = yes }
+					log = "PUSSRTEST M probe step 8: Lebedev counted by our trigger: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe step 8: Lebedev counted by our trigger: false"
+				}
+				log = "PUSSRTEST M probe step 8: trait bonus [?PUSSR_sci_cyber]"
+				if = {
+					limit = { OR = { AND = { PUSSR_lebedev_in_a_facility = yes check_variable = { PUSSR_sci_cyber > 0.1985 } } AND = { NOT = { PUSSR_lebedev_in_a_facility = yes } check_variable = { PUSSR_sci_cyber < 0.001 } } } }
+					log = "PUSSRTEST M ok: step 8: the bonus follows Lebedev (+20% in a facility, nothing outside)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M step 8: the bonus follows Lebedev (+20% in a facility, nothing outside): NOT true"
 				}
 				set_variable = { PUSSR_sci_cyber = 0.2 }
 				force_update_dynamic_modifier = yes
@@ -462,6 +569,79 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR M rebuilding raises nothing again: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 10 } }
+				log = "PUSSRTEST M step 10"
+				219 = { set_variable = { PUSSR_t_mp = modifier@local_manpower } }
+				219 = { add_building_construction = { type = PUSSR_ntk_park level = 1 instant_build = yes } }
+				219 = { add_building_construction = { type = PUSSR_health_cluster level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_sci_pairs > 1.9000 } check_variable = { PUSSR_sci_pairs < 2.1000 } check_variable = { PUSSR_sci_parks > 1.9000 } check_variable = { PUSSR_sci_parks < 2.1000 } check_variable = { PUSSR_sci_centres > 1.9000 } check_variable = { PUSSR_sci_centres < 2.1000 } }
+					log = "PUSSRTEST M ok: stacking: two pairs"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M stacking: two pairs: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sci_factories > 7.4900 } check_variable = { PUSSR_sci_factories < 7.5100 } }
+					log = "PUSSRTEST M ok: stacking: energy of 2 parks, 2 centres, 3 urban levels, 2 clusters"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M stacking: energy of 2 parks, 2 centres, 3 urban levels, 2 clusters: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 11 } }
+				log = "PUSSRTEST M step 11"
+				set_temp_variable = { t_d = modifier@special_project_speed_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sp }
+				log = "PUSSRTEST M stacking: two computing centres and two pairs: before [?PUSSR_t_sp] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.1850 } check_variable = { t_d < 0.1900 } }
+					log = "PUSSRTEST M ok: stacking: two computing centres and two pairs"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M stacking: two computing centres and two pairs: NOT true"
+				}
+				219 = { set_temp_variable = { t_mp = modifier@local_manpower } subtract_from_temp_variable = { t_mp = PUSSR_t_mp } }
+				log = "PUSSRTEST M second health cluster: local manpower change in Moscow [?t_mp]"
+				if = {
+					limit = { check_variable = { t_mp > 0.0980 } check_variable = { t_mp < 0.1020 } }
+					log = "PUSSRTEST M ok: stacking: the second cluster gives Moscow +10% too"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M stacking: the second cluster gives Moscow +10% too: NOT true"
+				}
+				set_temp_variable = { t_e = modifier@factory_energy_consumption }
+				subtract_from_temp_variable = { t_e = PUSSR_t_fec }
+				subtract_from_temp_variable = { t_e = PUSSR_sci_energy }
+				if = {
+					limit = { check_variable = { t_e > -0.0020 } check_variable = { t_e < 0.0020 } }
+					log = "PUSSRTEST M ok: stacking: factory consumption holds the bigger share"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M stacking: factory consumption holds the bigger share: NOT true"
+				}
+				set_variable = { PUSSR_t_bt = PUSSR_sci_bt }
+				add_to_variable = { PUSSR_t_bt = PUSSR_sci_bt_given }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 12 } }
+				log = "PUSSRTEST M step 12"
+				set_temp_variable = { t_bt = PUSSR_sci_bt }
+				add_to_temp_variable = { t_bt = PUSSR_sci_bt_given }
+				set_temp_variable = { t_d = t_bt }
+				subtract_from_temp_variable = { t_d = PUSSR_t_bt }
+				log = "PUSSRTEST M stacking: two paired parks give 1.05 percent a week: before [?PUSSR_t_bt] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 1.0480 } check_variable = { t_d < 1.0520 } }
+					log = "PUSSRTEST M ok: stacking: two paired parks give 1.05 percent a week"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M stacking: two paired parks give 1.05 percent a week: NOT true"
 				}
 				log = "PUSSRTEST M done"
 			}

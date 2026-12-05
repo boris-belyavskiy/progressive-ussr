@@ -498,21 +498,23 @@ SOCIO_FACILITY_TECH = 'PUSSR_socioeconomic_facility_tech'  # only the USSR gets 
 LEBEDEV = 'SOV_PUSSR_sergey_lebedev'  # common/characters/PUSSR_science_characters.txt
 IOFFE = 'SOV_abram_ioffe'  # vanilla scientist; in our area level 2 and "Genius" (design, 4 December)
 IOFFE_LEVEL, IOFFE_TRAIT = 2, 'scientist_trait_genius'
-# vanilla file -> (research tab, its technologies in vanilla, of them with a list of areas already); a game
-# update that changes these numbers stops the build
+# vanilla file -> (research tab, its technologies in vanilla, of them with a list of areas already, of those with
+# two areas); a game update that changes these numbers stops the build
 SOCIO_TECHS = {
-    'industry.txt': ('industry_folder', 43, 0),
-    'electronic_mechanical_engineering.txt': ('electronics_folder', 33, 19),
+    'industry.txt': ('industry_folder', 43, 0, 0),
+    'electronic_mechanical_engineering.txt': ('electronics_folder', 33, 19, 5),
 }
 
 
 def patch_technologies(text, ver, name):
     """Research in the tabs "Industry" and "Electronics" gives breakthrough progress to our area too (design:
-    general principles of 4 December, p. 4), in the vanilla way: special_project_specialization."""
-    folder, expected, listed = SOCIO_TECHS[name]
+    general principles of 4 December, p. 4), in the vanilla way: special_project_specialization. A technology
+    takes two areas at most ("Technology has more than two specializations", scenario M): those that give two
+    vanilla ones stay as they are."""
+    folder, expected, listed, full = SOCIO_TECHS[name]
     nodes = scan_blocks(text)
     edits = []
-    found = with_list = 0
+    found = with_list = with_two = 0
     for tech in (n for n in nodes if n[4] == 1):
         inside = [n for n in nodes if n[4] == 2 and tech[2] < n[2] < tech[3]]
         if not any(n[0] == 'folder' and re.search(r'(?m)^[^#\n]*\bname\s*=\s*%s\b' % folder, text[n[2]:n[3]])
@@ -524,12 +526,17 @@ def patch_technologies(text, ver, name):
             raise SystemExit(f'technologies/{name}: {tech[0]}: two lists of areas - vanilla changed?')
         if spec:
             with_list += 1
-            edits.append((spec[0][3], spec[0][3], f' {SOCIO_SPEC} '))
+            areas = re.sub(r'#[^\n]*', '', text[spec[0][2] + 1:spec[0][3]]).split()
+            if len(areas) >= 2:
+                with_two += 1
+            else:
+                edits.append((spec[0][3], spec[0][3], f' {SOCIO_SPEC} '))
         else:
             edits.append((tech[3], tech[3], f'\tspecial_project_specialization = {{ {SOCIO_SPEC} }} # PUSSR\n\t'))
-    if (found, with_list) != (expected, listed):
-        raise SystemExit(f'technologies/{name}: {found} technologies of {folder}, {with_list} with a list of areas; '
-                         f'expected {expected} and {listed} - vanilla changed, review build.py')
+    if (found, with_list, with_two) != (expected, listed, full):
+        raise SystemExit(f'technologies/{name}: {found} technologies of {folder}, {with_list} with a list of areas, '
+                         f'{with_two} with two; expected {expected}, {listed}, {full} - vanilla changed, review '
+                         f'build.py')
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 
