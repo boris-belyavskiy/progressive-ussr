@@ -1,0 +1,123 @@
+###############################################################################
+# Progressive USSR - science direction: the experimental complex of Socio-
+# Economic Development and the four buildings of its projects (design document
+# on the economy focuses, 4 December). None of them can be built until the
+# project is complete: the hidden technologies of
+# common/technologies/PUSSR_science_technologies.txt unlock them.
+# icon_frame 32-36 are our own pictures: the building strip of the game with
+# five more frames (_dev/make_icons.py; interface/countrystateview.gfx is the
+# vanilla file with the new strip, written by _dev/build.py).
+# What the game cannot give through a building (energy, breakthrough progress,
+# the 125% of a park and a centre in one state) is added by script every week:
+# PUSSR_science_weekly_effect.
+###############################################################################
+buildings = {
+
+	# The experimental complex: costs and rules of the vanilla nuclear facility
+	PUSSR_socioeconomic_facility = {
+		hide_if_missing_tech = yes
+		show_on_map = 1
+		base_cost = 15000
+		per_controlled_building_extra_cost = 5000
+		damage_factor = 0 # as the other facilities: no strategic bombing
+		icon_frame = 32
+		value = 1
+		spawn_point = special_project_facility_spawn
+		specialization = { PUSSR_specialization_socioeconomic }
+		need_supply = yes
+		need_detection = yes
+		tags = { facility }
+		disabled_in_dmz = yes
+		only_display_if_exists = yes
+		special_icon = GFX_PUSSR_specialization_socioeconomic
+		infrastructure_construction_effect = yes
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+	}
+
+	# Park of scientific and technical cooperation: a common slot, one in a state.
+	# Breakthrough progress and energy: by script, every week
+	PUSSR_ntk_park = {
+		hide_if_missing_tech = yes
+		missing_tech_loc = {
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = PUSSR_sp_ntk_park
+		}
+		show_on_map = 0
+		base_cost = 15000
+		icon_frame = 33
+		value = 5
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+		}
+	}
+
+	# Computing centre: a common slot, one in a state, +7.5% speed of every special project
+	PUSSR_computing_centre = {
+		hide_if_missing_tech = yes
+		missing_tech_loc = {
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = PUSSR_sp_computing_centre
+		}
+		show_on_map = 0
+		base_cost = 15000
+		icon_frame = 34
+		value = 5
+		infrastructure_construction_effect = yes
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				special_project_speed_factor = 0.075
+			}
+		}
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+		}
+	}
+
+	# Urban infrastructure complex: its own two slots; each level raises the state category by one
+	# (PUSSR_upgrade_state_category_effect, once a week)
+	PUSSR_urban_complex = {
+		hide_if_missing_tech = yes
+		missing_tech_loc = {
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = PUSSR_sp_urban_complex
+		}
+		show_on_map = 0
+		base_cost = 20000
+		icon_frame = 35
+		value = 5
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 2
+		}
+	}
+
+	# Health cluster: a common slot, one in a state, +10% population of the state
+	PUSSR_health_cluster = {
+		hide_if_missing_tech = yes
+		missing_tech_loc = {
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = PUSSR_sp_health_cluster
+		}
+		show_on_map = 0
+		base_cost = 15000
+		icon_frame = 36
+		value = 5
+		infrastructure_construction_effect = yes
+		show_modifier = yes
+		state_modifiers = {
+			local_manpower = 0.1
+		}
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+		}
+	}
+}

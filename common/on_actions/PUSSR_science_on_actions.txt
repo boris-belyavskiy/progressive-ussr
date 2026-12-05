@@ -1,0 +1,13 @@
+###############################################################################
+# Progressive USSR - science direction: on_actions (merged with the others).
+###############################################################################
+on_actions = {
+
+	# the buildings of the area "Socio-Economic Development": energy, breakthrough progress of the parks,
+	# the 125% of a park and a computing centre, the categories of the states, the trait of Lebedev
+	on_weekly_SOV = {
+		effect = {
+			PUSSR_science_weekly_effect = yes
+		}
+	}
+}

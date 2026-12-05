@@ -1,0 +1,287 @@
+###############################################################################
+# Progressive USSR - science direction: the six projects of the area
+# "Socio-Economic Development" (design document on the economy focuses,
+# 4 December, p. 1). Only the USSR has them.
+#
+# "Research tempo N days" of the design is the length of the whole project
+# (the author, 4 December). A project has the establishing phase, the initial
+# research and the prototype iterations; prototype_time is the length of one of
+# these steps, complexity = 34 means three iterations: five steps, N/5 days.
+#
+# The outputs are country effects (not facility effects), as the buildings of
+# the area are built by the player. Rewards of the iterations: as the vanilla
+# nuclear projects; the experience of the scientist is our copy for our area.
+###############################################################################
+
+# a. Supercritical Steam Power Generation: 250 days, 2 breakthroughs, energy per coal +60%
+PUSSR_sp_supercritical_steam = {
+	specialization = PUSSR_specialization_socioeconomic
+	icon = GFX_PUSSR_sp_supercritical_steam
+
+	allowed = { original_tag = SOV }
+
+	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
+
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 chromium = 5 }
+	}
+
+	prototype_time = 50
+	complexity = 34
+
+	project_output = {
+		country_effects = {
+			custom_effect_tooltip = PUSSR_sp_supercritical_steam_tt
+			hidden_effect = {
+				set_technology = {
+					PUSSR_supercritical_steam_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	empty_reward_weight = {
+		base = 0.5
+	}
+
+	generic_prototype_rewards = {
+		PUSSR_sp_socio_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_industry_tech_reward
+		sp_nuclear_generic_electronics_tech_reward
+	}
+}
+
+# b. Park of Scientific and Technical Cooperation: 175 days, 1 breakthrough
+PUSSR_sp_ntk_park = {
+	specialization = PUSSR_specialization_socioeconomic
+	icon = GFX_PUSSR_sp_ntk_park
+
+	allowed = { original_tag = SOV }
+
+	breakthrough_cost = { PUSSR_specialization_socioeconomic = 1 }
+
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 chromium = 5 }
+	}
+
+	prototype_time = 35
+	complexity = 34
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = SP_UNLOCK_BUILDING_ICON_DESC
+					BUILDING = PUSSR_ntk_park
+					BUILDING_DESCRIPTION = PUSSR_ntk_park_desc
+					ICON_FRAME = 33
+				}
+				set_technology = {
+					PUSSR_ntk_park_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	empty_reward_weight = {
+		base = 0.5
+	}
+
+	generic_prototype_rewards = {
+		PUSSR_sp_socio_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_industry_tech_reward
+		sp_nuclear_generic_electronics_tech_reward
+	}
+}
+
+# c. Scientific Programming: 250 days, 1 breakthrough, needs the computing machine of 1938; research speed +2%,
+# opens the computing centre
+PUSSR_sp_scientific_programming = {
+	specialization = PUSSR_specialization_socioeconomic
+	icon = GFX_PUSSR_sp_scientific_programming
+
+	allowed = { original_tag = SOV }
+
+	available = {
+		FROM = { has_tech = computing_machine }
+	}
+
+	breakthrough_cost = { PUSSR_specialization_socioeconomic = 1 }
+
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 chromium = 5 }
+	}
+
+	prototype_time = 50
+	complexity = 34
+
+	project_output = {
+		country_effects = {
+			custom_effect_tooltip = PUSSR_sp_scientific_programming_tt
+			hidden_effect = {
+				set_technology = {
+					PUSSR_scientific_programming_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	empty_reward_weight = {
+		base = 0.5
+	}
+
+	generic_prototype_rewards = {
+		PUSSR_sp_socio_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_electronics_tech_reward
+	}
+}
+
+# d. Computing Centre: 275 days, 1 breakthrough, after Scientific Programming
+PUSSR_sp_computing_centre = {
+	specialization = PUSSR_specialization_socioeconomic
+	icon = GFX_PUSSR_sp_computing_centre
+
+	allowed = { original_tag = SOV }
+
+	special_project_parent = {
+		PUSSR_sp_scientific_programming
+	}
+
+	breakthrough_cost = { PUSSR_specialization_socioeconomic = 1 }
+
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 chromium = 5 }
+	}
+
+	prototype_time = 55
+	complexity = 34
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = SP_UNLOCK_BUILDING_ICON_DESC
+					BUILDING = PUSSR_computing_centre
+					BUILDING_DESCRIPTION = PUSSR_computing_centre_desc
+					ICON_FRAME = 34
+				}
+				set_technology = {
+					PUSSR_computing_centre_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	empty_reward_weight = {
+		base = 0.5
+	}
+
+	generic_prototype_rewards = {
+		PUSSR_sp_socio_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_electronics_tech_reward
+	}
+}
+
+# e. Urban Infrastructure Complex: 365 days, 2 breakthroughs, needs construction 4
+PUSSR_sp_urban_complex = {
+	specialization = PUSSR_specialization_socioeconomic
+	icon = GFX_PUSSR_sp_urban_complex
+
+	allowed = { original_tag = SOV }
+
+	available = {
+		FROM = { has_tech = construction4 }
+	}
+
+	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
+
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 chromium = 5 }
+	}
+
+	prototype_time = 73
+	complexity = 34
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = SP_UNLOCK_BUILDING_ICON_DESC
+					BUILDING = PUSSR_urban_complex
+					BUILDING_DESCRIPTION = PUSSR_urban_complex_desc
+					ICON_FRAME = 35
+				}
+				set_technology = {
+					PUSSR_urban_complex_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	empty_reward_weight = {
+		base = 0.5
+	}
+
+	generic_prototype_rewards = {
+		PUSSR_sp_socio_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_industry_tech_reward
+	}
+}
+
+# f. Health Cluster: 365 days, 2 breakthroughs, needs hospitals 2
+PUSSR_sp_health_cluster = {
+	specialization = PUSSR_specialization_socioeconomic
+	icon = GFX_PUSSR_sp_health_cluster
+
+	allowed = { original_tag = SOV }
+
+	available = {
+		FROM = { has_tech = tech_field_hospital2 }
+	}
+
+	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
+
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 chromium = 5 }
+	}
+
+	prototype_time = 73
+	complexity = 34
+
+	project_output = {
+		country_effects = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = SP_UNLOCK_BUILDING_ICON_DESC
+					BUILDING = PUSSR_health_cluster
+					BUILDING_DESCRIPTION = PUSSR_health_cluster_desc
+					ICON_FRAME = 36
+				}
+				set_technology = {
+					PUSSR_health_cluster_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	empty_reward_weight = {
+		base = 0.5
+	}
+
+	generic_prototype_rewards = {
+		PUSSR_sp_socio_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_industry_tech_reward
+	}
+}

@@ -1,0 +1,14 @@
+###############################################################################
+# Progressive USSR - science direction: what the buildings of the area give or
+# take and the game cannot give through the building itself. The variables are
+# counted once a week (PUSSR_science_update_effect).
+###############################################################################
+PUSSR_science_infrastructure = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_research_bonus
+
+	factory_energy_consumption = PUSSR_sci_energy
+	special_project_speed_factor = PUSSR_sci_sp_speed
+	production_speed_PUSSR_computing_centre_factor = PUSSR_sci_cyber
+}

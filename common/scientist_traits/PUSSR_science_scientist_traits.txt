@@ -1,0 +1,14 @@
+###############################################################################
+# Progressive USSR - science direction: the trait of Sergey Lebedev. Scientist
+# traits only work on projects, so the effect of the design (computing centres
+# built 20% faster while Lebedev leads a project in any facility or is simply
+# in one, the author, 4 December) is added to the country by the weekly script:
+# PUSSR_science_update_effect, the modifier PUSSR_science_infrastructure.
+###############################################################################
+PUSSR_scientist_trait_cybernetician = {
+	icon = GFX_scientist_trait_electronics_specialist
+	specialization = { PUSSR_specialization_socioeconomic }
+	modifier = {
+		custom_modifier_tooltip = PUSSR_scientist_trait_cybernetician_tt
+	}
+}

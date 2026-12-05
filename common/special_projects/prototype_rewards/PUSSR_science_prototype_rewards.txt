@@ -1,0 +1,30 @@
+###############################################################################
+# Progressive USSR - science direction: the experience of the scientist for a
+# prototype iteration, a copy of sp_nuclear_scientist_xp_generic_reward for the
+# area "Socio-Economic Development".
+###############################################################################
+PUSSR_sp_socio_scientist_xp_generic_reward = {
+	fire_only_once = no
+
+	threshold = {
+		min = 0
+		max = 100
+	}
+
+	weight = {
+		factor = 1.0
+	}
+
+	option = {
+		token = PUSSR_sp_socio_scientist_xp_generic_reward_option
+
+		iteration_output = {
+			scientist_effects = {
+				add_scientist_xp = {
+					experience = constant:sp_scientist_xp_gain.low
+					specialization = PUSSR_specialization_socioeconomic
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,45 @@
+###############################################################################
+# Progressive USSR - science direction: triggers.
+###############################################################################
+
+# COUNTRY scope (SOV): the condition of the focus "Technology Park Leningrad": three national academies of
+# sciences built (the vanilla decisions set one flag per republic, SOV_scripted_effects.txt)
+PUSSR_has_three_national_academies = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_three_national_academies_tt
+		count_triggers = {
+			amount = 3
+			has_country_flag = SOV_national_academy_of_sciences_built_BLR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_UKR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_GEO_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_ARM_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_AZR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_UZB_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_TMS_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_KYR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_TAN_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_DON_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_KUB_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_EST_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_LAT_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_LIT_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_POL_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_FIN_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_MON_flag
+		}
+	}
+}
+
+# COUNTRY scope (SOV): Sergey Lebedev leads a project in a facility or is simply in one (the author,
+# 4 December: the trait "cybernetician")
+PUSSR_lebedev_in_a_facility = {
+	has_character = SOV_PUSSR_sergey_lebedev
+	OR = {
+		SOV_PUSSR_sergey_lebedev = { is_active_scientist = yes }
+		any_controlled_state = {
+			SOV_PUSSR_sergey_lebedev = { is_in_state = PREV }
+		}
+	}
+}

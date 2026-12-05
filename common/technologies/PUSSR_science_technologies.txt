@@ -1,0 +1,85 @@
+###############################################################################
+# Progressive USSR - science direction: hidden technologies, as the vanilla ones
+# of the special projects (special_projects_tech.txt). The USSR gets the first
+# one at game start (history, written by _dev/build.py); the others are set by
+# the projects when they are complete.
+###############################################################################
+technologies = {
+
+	PUSSR_socioeconomic_facility_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		enable_building = {
+			building = PUSSR_socioeconomic_facility
+			level = 1
+		}
+	}
+
+	# Project "Supercritical Steam Power Generation": energy per unit of coal +60%
+	PUSSR_supercritical_steam_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		energy_gain_factor = 0.6
+	}
+
+	# Project "Park of scientific and technical cooperation"
+	PUSSR_ntk_park_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		enable_building = {
+			building = PUSSR_ntk_park
+			level = 1
+		}
+	}
+
+	# Project "Scientific programming": research speed +2%
+	PUSSR_scientific_programming_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		research_speed_factor = 0.02
+	}
+
+	# Project "Computing centre"
+	PUSSR_computing_centre_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		enable_building = {
+			building = PUSSR_computing_centre
+			level = 1
+		}
+	}
+
+	# Project "Urban infrastructure complex": two levels in a state
+	PUSSR_urban_complex_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		enable_building = {
+			building = PUSSR_urban_complex
+			level = 2
+		}
+	}
+
+	# Project "Health cluster"
+	PUSSR_health_cluster_tech = {
+		allow = {
+			always = no
+		}
+		start_year = 1936
+		enable_building = {
+			building = PUSSR_health_cluster
+			level = 1
+		}
+	}
+}

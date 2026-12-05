@@ -1,0 +1,41 @@
+spriteTypes = {
+	# Science direction, "Socio-Economic Development" (pictures: _dev/make_icons.py). The game looks the icons of
+	# the area up by the id of the specialization, the pictures of the projects by the id of the project.
+	spriteType = {
+		name = "GFX_PUSSR_specialization_socioeconomic"
+		texturefile = "gfx/interface/special_project/PUSSR_specialization_socioeconomic.dds"
+	}
+	spriteType = {
+		name = "GFX_mapicon_facility_PUSSR_specialization_socioeconomic"
+		texturefile = "gfx/interface/special_project/PUSSR_mapicon_facility_socioeconomic.dds"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_technology_PUSSR_specialization_socioeconomic"
+		texturefile = "gfx/interface/special_project/PUSSR_technology_socioeconomic.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_sp_supercritical_steam"
+		texturefile = "gfx/interface/special_project/project_icons/PUSSR_sp_supercritical_steam.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_sp_ntk_park"
+		texturefile = "gfx/interface/special_project/project_icons/PUSSR_sp_ntk_park.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_sp_scientific_programming"
+		texturefile = "gfx/interface/special_project/project_icons/PUSSR_sp_scientific_programming.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_sp_computing_centre"
+		texturefile = "gfx/interface/special_project/project_icons/PUSSR_sp_computing_centre.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_sp_urban_complex"
+		texturefile = "gfx/interface/special_project/project_icons/PUSSR_sp_urban_complex.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_sp_health_cluster"
+		texturefile = "gfx/interface/special_project/project_icons/PUSSR_sp_health_cluster.dds"
+	}
+}

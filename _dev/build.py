@@ -476,7 +476,11 @@ def patch_history(text, ver):
         raise SystemExit('history anchor "recruit_character = SOV_supreme_soviet" not found - vanilla changed?')
     line = ('recruit_character = SOV_PUSSR_traveller # PUSSR\n'
             '# PUSSR: the vanilla random purges must never pick him (he has his own event, pussr.1)\n'
-            'SOV_PUSSR_traveller = { set_character_flag = SOV_safe_from_purge_flag }\n')
+            'SOV_PUSSR_traveller = { set_character_flag = SOV_safe_from_purge_flag }\n'
+            '# PUSSR: science direction: only the USSR may build the experimental complex of Socio-Economic\n'
+            '# Development; the new scientist of the area\n'
+            f'set_technology = {{ {SOCIO_FACILITY_TECH} = 1 }}\n'
+            f'recruit_character = {LEBEDEV} # PUSSR\n')
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
 
 
@@ -487,6 +491,77 @@ KAGANOVICH = 'SOV_lazar_kaganovich'  # vanilla hires him after "Finish the Five 
 NATIONAL_ACADEMIES = ('SOV_national_academies_of_sciences', 'PUSSR_national_academies')
 FOREIGN_EXPERTS = ('SOV_foreign_experts', 'PUSSR_reorganise_gosplan')
 RAILWAYS = ('SOV_improve_railway_network', 'PUSSR_modernise_railways')
+
+# ---------------------------------------------------------------- science direction
+SOCIO_SPEC = 'PUSSR_specialization_socioeconomic'  # common/special_projects/specialization
+SOCIO_FACILITY_TECH = 'PUSSR_socioeconomic_facility_tech'  # only the USSR gets it: the experimental complex
+LEBEDEV = 'SOV_PUSSR_sergey_lebedev'  # common/characters/PUSSR_science_characters.txt
+IOFFE = 'SOV_abram_ioffe'  # vanilla scientist; in our area level 2 and "Genius" (design, 4 December)
+IOFFE_LEVEL, IOFFE_TRAIT = 2, 'scientist_trait_genius'
+# vanilla file -> (research tab, its technologies in vanilla, of them with a list of areas already); a game
+# update that changes these numbers stops the build
+SOCIO_TECHS = {
+    'industry.txt': ('industry_folder', 43, 0),
+    'electronic_mechanical_engineering.txt': ('electronics_folder', 33, 19),
+}
+
+
+def patch_technologies(text, ver, name):
+    """Research in the tabs "Industry" and "Electronics" gives breakthrough progress to our area too (design:
+    general principles of 4 December, p. 4), in the vanilla way: special_project_specialization."""
+    folder, expected, listed = SOCIO_TECHS[name]
+    nodes = scan_blocks(text)
+    edits = []
+    found = with_list = 0
+    for tech in (n for n in nodes if n[4] == 1):
+        inside = [n for n in nodes if n[4] == 2 and tech[2] < n[2] < tech[3]]
+        if not any(n[0] == 'folder' and re.search(r'(?m)^[^#\n]*\bname\s*=\s*%s\b' % folder, text[n[2]:n[3]])
+                   for n in inside):
+            continue
+        found += 1
+        spec = [n for n in inside if n[0] == 'special_project_specialization']
+        if len(spec) > 1:
+            raise SystemExit(f'technologies/{name}: {tech[0]}: two lists of areas - vanilla changed?')
+        if spec:
+            with_list += 1
+            edits.append((spec[0][3], spec[0][3], f' {SOCIO_SPEC} '))
+        else:
+            edits.append((tech[3], tech[3], f'\tspecial_project_specialization = {{ {SOCIO_SPEC} }} # PUSSR\n\t'))
+    if (found, with_list) != (expected, listed):
+        raise SystemExit(f'technologies/{name}: {found} technologies of {folder}, {with_list} with a list of areas; '
+                         f'expected {expected} and {listed} - vanilla changed, review build.py')
+    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
+
+
+def patch_ioffe(text, nodes):
+    """Edits of Abram Ioffe: our area and the trait "Genius" next to the nuclear ones of vanilla."""
+    char = [n for n in nodes if n[0] == IOFFE and n[4] == 1]
+    role = [n for n in nodes if n[0] == 'scientist' and n[4] == 2 and char and char[0][2] < n[2] < char[0][3]]
+    traits = [n for n in nodes if n[0] == 'traits' and n[4] == 3 and role and role[0][2] < n[2] < role[0][3]]
+    skills = [n for n in nodes if n[0] == 'skills' and n[4] == 3 and role and role[0][2] < n[2] < role[0][3]]
+    if (len(char), len(role), len(traits), len(skills)) != (1, 1, 1, 1) or IOFFE_TRAIT in text[traits[0][2]:traits[0][3]]:
+        raise SystemExit(f'characters/SOV.txt: the scientist role of {IOFFE} not as expected - vanilla changed?')
+    return [(traits[0][3], traits[0][3], f'{IOFFE_TRAIT} '),
+            (skills[0][3], skills[0][3], f'\t{SOCIO_SPEC} = {IOFFE_LEVEL} # PUSSR\n\t\t\t')]
+
+
+def patch_state_view_gfx(text, ver):
+    """The strip of building icons: ours is the vanilla one with five more frames (32-36, our buildings of the
+    science direction; _dev/make_icons.py)."""
+    block = re.search(r'spriteType = \{\s*name = "GFX_buildings_strip".*?\}', text, re.S)
+    if not block:
+        raise SystemExit('countrystateview.gfx: GFX_buildings_strip not found - vanilla changed?')
+    new = block.group(0)
+    for old, repl in (('textureFile = "gfx/interface/buildings/building_icon_strip.dds"',
+                       'textureFile = "gfx/interface/buildings/PUSSR_building_icon_strip.dds" # PUSSR'),
+                      ('noOfFrames = 31', 'noOfFrames = 36 # PUSSR: vanilla 31')):
+        if new.count(old) != 1:
+            raise SystemExit(f'countrystateview.gfx: "{old}" of GFX_buildings_strip not found - vanilla changed: '
+                             f'check the frame numbers of PUSSR_science_buildings.txt and make_icons.py')
+        new = new.replace(old, repl)
+    return ('# GENERATED by progressive_ussr/_dev/build.py from vanilla HOI4 %s - do not edit by hand\n' % ver
+            + text[:block.start()] + new + text[block.end():])
+
 
 # ---------------------------------------------------------------- advisors from exile
 EXILE_FOCUS = 'PUSSR_civilian_control_of_nkvd'
@@ -520,6 +595,7 @@ def patch_characters(text, ver):
         raise SystemExit(f'characters/SOV.txt: {KAGANOVICH} found {len(char)} times - vanilla changed?')
     o, c = char[0][2], char[0][3]
     edits.append((o, c, our_focus_or(text[o:c], FIVE_YEAR_PLAN_FINISHED, 1, f'characters/SOV.txt: {KAGANOVICH}')))
+    edits += patch_ioffe(text, nodes)
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 
@@ -1120,6 +1196,10 @@ def main():
         ('common/decisions/categories/SOV_decision_categories.txt', lambda t: patch_sov_decision_categories(t, ver)),
         ('common/scripted_localisation/NSB_soviet_scripted_loc.txt', lambda t: patch_nsb_soviet_scripted_loc(t, ver)),
         ('common/ideas/SOV.txt', lambda t: patch_ideas_sov(t, ver)),
+        ('common/technologies/industry.txt', lambda t: patch_technologies(t, ver, 'industry.txt')),
+        ('common/technologies/electronic_mechanical_engineering.txt',
+         lambda t: patch_technologies(t, ver, 'electronic_mechanical_engineering.txt')),
+        ('interface/countrystateview.gfx', lambda t: patch_state_view_gfx(t, ver)),
     ]
     hidden = set()
     for rel, patch in patches:
@@ -1132,7 +1212,7 @@ def main():
         if isinstance(out, tuple):
             out, hidden = out
         write(os.path.join(MOD, rel), out, has_bom(src))
-        if not rel.endswith('.gui'):
+        if not rel.endswith(('.gui', '.gfx')):
             parse(read(os.path.join(MOD, rel)))
         if has_bom(os.path.join(MOD, rel)) != has_bom(src):
             raise SystemExit(f'BOM mismatch in {rel}')

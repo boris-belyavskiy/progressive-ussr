@@ -1,0 +1,26 @@
+###############################################################################
+# Progressive USSR - science direction: the scientists of the area
+# "Socio-Economic Development" (design document on the economy focuses,
+# 4 December, p. 2). Abram Ioffe is a vanilla character: _dev/build.py adds the
+# new area and the trait "Genius" to him. Sergey Lebedev is new and is hired at
+# game start (history, build.py). The portrait is a vanilla one of a young
+# scientist until the author sends his own.
+###############################################################################
+characters = {
+
+	SOV_PUSSR_sergey_lebedev = {
+		name = SOV_PUSSR_sergey_lebedev
+		portraits = {
+			army = {
+				large = GFX_portrait_generic_europe_male_03
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_bright PUSSR_scientist_trait_cybernetician }
+			skills = {
+				PUSSR_specialization_socioeconomic = 1
+			}
+		}
+	}
+}

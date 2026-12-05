@@ -1,0 +1,13 @@
+###############################################################################
+# Progressive USSR - science direction: the new area of experimental research
+# "Socio-Economic Development" (design: general principles of 4 December, p. 4).
+# Its facility is the building PUSSR_socioeconomic_facility (common/buildings);
+# only the USSR gets the hidden technology that unlocks it. The icons are
+# GFX_<this id>, GFX_mapicon_facility_<this id> and GFX_technology_<this id>
+# (interface/PUSSR_science.gfx, pictures: _dev/make_icons.py).
+###############################################################################
+PUSSR_specialization_socioeconomic = {
+	blueprint_image = GFX_generic_plane_blueprint_background
+	color = { 0 170 255 }
+	program_background = "GFX_sp_facility_card_bg"
+}

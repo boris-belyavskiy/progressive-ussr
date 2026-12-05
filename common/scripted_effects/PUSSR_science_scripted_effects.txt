@@ -1,0 +1,149 @@
+###############################################################################
+# Progressive USSR - science direction: effects.
+#
+# The game gives a building its modifiers but no energy use, no breakthrough
+# progress and no 125% of a park and a computing centre in one state. Once a
+# week the USSR counts the buildings of the area (PUSSR_science_weekly_effect)
+# and writes the sums into the dynamic modifier PUSSR_science_infrastructure.
+###############################################################################
+
+# COUNTRY scope (SOV): count the buildings, raise the state categories and refresh the modifier
+PUSSR_science_update_effect = {
+	set_temp_variable = { t_parks = 0 }
+	set_temp_variable = { t_centres = 0 }
+	set_temp_variable = { t_pairs = 0 }
+	set_temp_variable = { t_urban = 0 }
+	set_temp_variable = { t_health = 0 }
+	every_controlled_state = {
+		add_to_temp_variable = { t_parks = building_level@PUSSR_ntk_park }
+		add_to_temp_variable = { t_centres = building_level@PUSSR_computing_centre }
+		add_to_temp_variable = { t_urban = building_level@PUSSR_urban_complex }
+		add_to_temp_variable = { t_health = building_level@PUSSR_health_cluster }
+		if = {
+			limit = {
+				check_variable = { building_level@PUSSR_ntk_park > 0 }
+				check_variable = { building_level@PUSSR_computing_centre > 0 }
+			}
+			add_to_temp_variable = { t_pairs = 1 }
+		}
+		PUSSR_raise_urban_category_effect = yes
+	}
+	set_variable = { PUSSR_sci_parks = t_parks }
+	set_variable = { PUSSR_sci_centres = t_centres }
+	set_variable = { PUSSR_sci_pairs = t_pairs }
+
+	# energy: as if a park or a computing centre were 1.25 civilian factories more, a level of the urban
+	# complex or a health cluster half a factory (the author, 4 December: over the whole country)
+	set_temp_variable = { t_energy = t_parks }
+	add_to_temp_variable = { t_energy = t_centres }
+	multiply_temp_variable = { t_energy = 1.25 }
+	set_temp_variable = { t_half = t_urban }
+	add_to_temp_variable = { t_half = t_health }
+	multiply_temp_variable = { t_half = 0.5 }
+	add_to_temp_variable = { t_energy = t_half }
+	set_variable = { PUSSR_sci_factories = t_energy } # factories' worth of energy, for the tests
+	set_variable = { PUSSR_sci_energy = 0 }
+	if = {
+		limit = { check_variable = { num_of_controlled_factories > 0 } }
+		set_variable = { PUSSR_sci_energy = t_energy }
+		divide_variable = { PUSSR_sci_energy = num_of_controlled_factories }
+	}
+
+	# the 125% of a park and a computing centre in one state: the centre gives 7.5% from the building,
+	# a quarter of it (1.875%) is added here; the quarter of the park is added in the weekly effect
+	set_variable = { PUSSR_sci_sp_speed = t_pairs }
+	multiply_variable = { PUSSR_sci_sp_speed = 1.875 }
+	divide_variable = { PUSSR_sci_sp_speed = 100 }
+
+	set_variable = { PUSSR_sci_cyber = 0 }
+	if = {
+		limit = { PUSSR_lebedev_in_a_facility = yes }
+		set_variable = { PUSSR_sci_cyber = 0.2 }
+	}
+
+	if = {
+		limit = {
+			OR = {
+				check_variable = { PUSSR_sci_energy > 0 }
+				check_variable = { PUSSR_sci_sp_speed > 0 }
+				check_variable = { PUSSR_sci_cyber > 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_science_infrastructure } } }
+			add_dynamic_modifier = { modifier = PUSSR_science_infrastructure }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = PUSSR_science_infrastructure } }
+		remove_dynamic_modifier = { modifier = PUSSR_science_infrastructure }
+	}
+}
+
+# COUNTRY scope (SOV), once a week: the update and the breakthrough progress of the parks: +0.06% a day in
+# every area (0.42% a week), +0.105% more with a computing centre in the same state. The progress is added in
+# whole percents, the rest waits for the next week
+PUSSR_science_weekly_effect = {
+	PUSSR_science_update_effect = yes
+	set_temp_variable = { t_bt = PUSSR_sci_parks }
+	multiply_temp_variable = { t_bt = 0.42 }
+	set_temp_variable = { t_bt_pair = PUSSR_sci_pairs }
+	multiply_temp_variable = { t_bt_pair = 0.105 }
+	add_to_temp_variable = { t_bt = t_bt_pair }
+	add_to_variable = { PUSSR_sci_bt = t_bt } # percents of a breakthrough, not yet given
+	while_loop_effect = {
+		limit = { check_variable = { PUSSR_sci_bt > 0.999 } }
+		subtract_from_variable = { PUSSR_sci_bt = 1 }
+		add_to_variable = { PUSSR_sci_bt_given = 1 }
+		add_breakthrough_progress = { specialization = all value = 0.01 }
+	}
+}
+
+# STATE scope: one category up for every level of the urban complex that has not raised it yet. Losing a level
+# (bombs, capture) takes nothing back; rebuilding it raises nothing again.
+PUSSR_raise_urban_category_effect = {
+	while_loop_effect = {
+		limit = { check_variable = { building_level@PUSSR_urban_complex > PUSSR_urban_done } }
+		add_to_variable = { PUSSR_urban_done = 1 }
+		PUSSR_upgrade_state_category_effect = yes
+	}
+}
+
+# STATE scope: the next category; above the megalopolis our own one (14 slots). The author, 4 December:
+# any megalopolis, also one that became it with the first level
+PUSSR_upgrade_state_category_effect = {
+	if = {
+		limit = { has_state_category = PUSSR_postindustrial_megalopolis }
+	}
+	else_if = {
+		limit = { has_state_category = megalopolis }
+		set_state_category = PUSSR_postindustrial_megalopolis
+	}
+	else_if = {
+		limit = { has_state_category = tiny_island } # the vanilla effect would raise it by two
+		set_state_category = small_island
+	}
+	else = {
+		increase_state_category = yes
+	}
+}
+
+# COUNTRY scope: focus "Technology Park Leningrad": the experimental complex of the area in Leningrad (state
+# 195, city 3151), unless another facility stands there (they share one place in a state)
+PUSSR_leningrad_technopark_effect = {
+	195 = {
+		if = {
+			limit = {
+				is_controlled_by = SOV
+				can_construct_building = PUSSR_socioeconomic_facility
+			}
+			add_building_construction = {
+				type = PUSSR_socioeconomic_facility
+				level = 1
+				instant_build = yes
+				province = 3151
+			}
+		}
+	}
+}

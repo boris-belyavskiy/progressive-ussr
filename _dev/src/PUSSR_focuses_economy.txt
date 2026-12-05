@@ -2,7 +2,7 @@
 	### PROGRESSIVE USSR (PUSSR) - economy direction
 	### Source: the focus tree slides "Ветка экономических фокусов - 1" to "- 3"
 	### and the design document on the economy focuses.
-	### The technology park is the science stage - not here yet.
+	### The technology park opens the science stage (area "Socio-Economic Development").
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
 	### Layout (x, y relative to the root of the tree), right of the social
@@ -10,7 +10,7 @@
 	###   row  9:  15 (8)
 	###   row 10:  24 (3), 25 (13)
 	###   row 11:  27 (5), 28 Gosplan (11), 29 academies (15)
-	###   row 12:  26 (1), railways (8), [technology park (11)], steel (15)
+	###   row 12:  26 (1), railways (8), technology park (12), steel (15)
 	###   row 13:  30 (3); central (5), southern (7), Urals (9), Far East (11);
 	###            rubber (13), oil (15), reserves (17)
 	###   row 14:  performance pay (3), investment in heavy industry (8)
@@ -266,6 +266,33 @@ focus = {
 		}
 		else = {
 			custom_effect_tooltip = SOV_national_academies_of_sciences_alt_tt
+		}
+	}
+}
+
+# 31. Technology Park "Leningrad" (35 days): the first experimental complex of Socio-Economic Development.
+# The author: needs three academies of sciences built; builds the complex in Leningrad unless another stands there
+focus = {
+	id = PUSSR_leningrad_technopark
+	icon = GFX_SOV_leningrad_polytechnical_institute_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_reorganise_gosplan }
+	relative_position_id = PUSSR_critical_theory
+	x = 12
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		PUSSR_has_three_national_academies = yes
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_leningrad_technopark_tt
+		hidden_effect = {
+			PUSSR_leningrad_technopark_effect = yes
 		}
 	}
 }

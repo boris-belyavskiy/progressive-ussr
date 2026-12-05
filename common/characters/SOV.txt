@@ -4218,9 +4218,10 @@ characters = {
 		}
 
 		scientist = {
-			traits = { scientist_trait_nuclear_power_expert }
+			traits = { scientist_trait_nuclear_power_expert scientist_trait_genius }
 			skills = {
 				specialization_nuclear = 2
+				PUSSR_specialization_socioeconomic = 2 # PUSSR
 			}
 		}
 	}

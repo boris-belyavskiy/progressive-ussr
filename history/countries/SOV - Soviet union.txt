@@ -26,6 +26,10 @@ recruit_character = SOV_supreme_soviet #This is a fake character! Proper country
 recruit_character = SOV_PUSSR_traveller # PUSSR
 # PUSSR: the vanilla random purges must never pick him (he has his own event, pussr.1)
 SOV_PUSSR_traveller = { set_character_flag = SOV_safe_from_purge_flag }
+# PUSSR: science direction: only the USSR may build the experimental complex of Socio-Economic
+# Development; the new scientist of the area
+set_technology = { PUSSR_socioeconomic_facility_tech = 1 }
+recruit_character = SOV_PUSSR_sergey_lebedev # PUSSR
 if = {
 	limit = {
 		has_dlc = "No Step Back"
