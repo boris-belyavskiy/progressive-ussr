@@ -282,7 +282,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 	}
 
 	visible = {
-		has_completed_focus = SOV_national_academies_of_sciences
+		OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 		has_civil_war = no
 	}
 }

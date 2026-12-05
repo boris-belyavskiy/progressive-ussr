@@ -363,7 +363,9 @@ def main():
     for p, tree in ours('common/ideas').items():
         for cat, o, body, l in first(tree, 'ideas', []):
             for idea, o2, b2, l2 in body:
-                need |= {idea, idea + '_desc'}
+                if isinstance(b2, list):  # not "law = yes"; copies of one idea share its texts through "name"
+                    name = first(b2, 'name', idea)
+                    need |= {name, name + '_desc'}
     for p, tree in ours('common/country_leader').items():
         need |= {k for k, o, v, l in first(tree, 'leader_traits', [])}
     for sub in ('common/dynamic_modifiers', 'common/occupation_laws'):
@@ -386,6 +388,26 @@ def main():
             for k, o2, v, l2 in body:
                 if isinstance(v, str) and v.startswith('PUSSR_') and v not in set_vars:
                     err(f'{name}: variable {v} is never set ({rel(p)}:{l2})')
+    # our plan of socialist development takes the place of any vanilla five year plan: it must read every variable
+    # the vanilla plans read, and the replacing effect must remove every one of them (a game update may add some)
+    vanilla_modifiers = parse(read(os.path.join(game, 'common', 'dynamic_modifiers', '0_dynamic_modifiers.txt')))
+    plans = {name: body for name, o, body, l in vanilla_modifiers if name and 'five_year_plan' in name}
+
+    def plan_lines(body):
+        return {(k, v) for k, o, v, l in body if isinstance(v, str) and v.startswith('SOV_fyp_')}
+
+    new_plan = [body for p, tree in ours('common/dynamic_modifiers').items()
+                for name, o, body, l in tree if name == 'PUSSR_development_plan']
+    removed = {first(v, 'modifier') for p, tree in ours('common/scripted_effects').items()
+               for name, o, body, l in tree if name == 'PUSSR_remove_five_year_plans_effect'
+               for k, o2, v, l2 in walk(body) if k == 'remove_dynamic_modifier'}
+    if len(new_plan) != 1 or not plans:
+        err('the plan of socialist development or the vanilla five year plans were not found')
+    else:
+        for line in sorted({x for body in plans.values() for x in plan_lines(body)} - plan_lines(new_plan[0])):
+            err(f'PUSSR_development_plan does not read the vanilla plan line {line[0]} = {line[1]}')
+        for name in sorted(set(plans) - removed):
+            err(f'PUSSR_remove_five_year_plans_effect does not remove {name}')
     for p, tree in ours('common/characters').items():
         for k, o, v, l in first(tree, 'characters', []):
             need.add(first(v, 'name'))

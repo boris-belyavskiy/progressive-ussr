@@ -498,6 +498,302 @@ focus_tree = {
 		}
 	}
 	##############################################################################
+	### PROGRESSIVE USSR (PUSSR) - economy direction
+	### Source: the focus tree slide "Ветка экономических фокусов - 1" (author's
+	### numbers 15 and 24-30) and the design document on the economy focuses.
+	### The technology park (31) is the science stage - not here yet.
+	### _dev/build.py writes these focuses into our own tree - edit HERE.
+	###
+	### Layout (x, y relative to the root of the tree), right of the social direction:
+	###                  15 (4,9)
+	###        24 (2,10)           25 (6,10)
+	###             27 (3,11)  28 (4,11)       29 (8,11)
+	###   26 (0,12)                  [31 (4,12) - the technology park]
+	###      30 (1,13)          <- needs 26 and 27
+	### 26 also needs "The Law on Factory Committees" of the social direction (-1,11).
+	##############################################################################
+
+# 15. New Economic Theory (70 days)
+focus = {
+	id = PUSSR_new_economic_theory
+	icon = GFX_SOV_paced_industrialization_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	relative_position_id = PUSSR_critical_theory
+	x = 4
+	y = 9
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = { # the author, 4 December: in peace only
+		has_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		# the only economy law from now on, as the vanilla NEP (the others stay visible in the list)
+		add_ideas = PUSSR_socialist_economy
+	}
+}
+
+# 24. Plan of Socialist Development (70 days)
+focus = {
+	id = PUSSR_socialist_development_plan
+	icon = GFX_SOV_planned_economy_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_new_economic_theory }
+	relative_position_id = PUSSR_critical_theory
+	x = 2
+	y = 10
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		# the five year plan in force becomes the new plan: same variables, all bonuses kept
+		custom_effect_tooltip = PUSSR_plan_replaces_fyp_tt
+		hidden_effect = { PUSSR_replace_five_year_plan_effect = yes }
+		if = {
+			limit = { has_idea = PUSSR_socialist_economy }
+			swap_ideas = {
+				remove_idea = PUSSR_socialist_economy
+				add_idea = PUSSR_socialist_economy_2
+			}
+		}
+		custom_effect_tooltip = PUSSR_plan_new_factory_tt
+		hidden_effect = { PUSSR_plan_new_factory_effect = yes }
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = available_political_advisor
+		show_ideas_tooltip = SOV_lazar_kaganovich
+	}
+}
+
+# 25. The Academy of Sciences of the USSR (70 days) - the rewards of the vanilla focus
+# SOV_the_ussr_academy_of_sciences; if that one is already done, ours is skipped
+focus = {
+	id = PUSSR_ussr_academy_of_sciences
+	icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_new_economic_theory }
+	relative_position_id = PUSSR_critical_theory
+	x = 6
+	y = 10
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	bypass = {
+		has_completed_focus = SOV_the_ussr_academy_of_sciences
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_the_ussr_academy_of_sciences } }
+			add_research_slot = 1
+			if = {
+				limit = {
+					any_country = {
+						SOV_is_valid_academy_of_sciences_target = yes
+					}
+				}
+				if = { # as vanilla: another name outside communism
+					limit = { NOT = { has_government = communism } }
+					add_to_tech_sharing_group = SOV_imperial_academies_of_sciences_joint_program
+					every_country = {
+						limit = { SOV_is_valid_academy_of_sciences_target = yes }
+						add_to_tech_sharing_group = SOV_imperial_academies_of_sciences_joint_program
+					}
+				}
+				else = {
+					add_to_tech_sharing_group = SOV_soviet_academies_of_sciences_joint_program
+					every_country = {
+						limit = { SOV_is_valid_academy_of_sciences_target = yes }
+						add_to_tech_sharing_group = SOV_soviet_academies_of_sciences_joint_program
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = { NOT = { has_government = communism } }
+				hidden_effect = {
+					add_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier_alt }
+				}
+				effect_tooltip = { add_ideas = SOV_national_academy_of_sciences_alt_fake }
+			}
+			else = {
+				hidden_effect = {
+					add_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier }
+				}
+				effect_tooltip = { add_ideas = SOV_national_academy_of_sciences_fake }
+			}
+		}
+	}
+}
+
+# 26. Privatisation of Medium Property (70 days)
+focus = {
+	id = PUSSR_privatise_medium_property
+	icon = GFX_focus_mex_privatisation
+	prerequisite = { focus = PUSSR_socialist_development_plan }
+	prerequisite = { focus = PUSSR_factory_committees_law }
+	relative_position_id = PUSSR_critical_theory
+	x = 0
+	y = 12
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_plan_privatisation_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sdp_build_speed = 0.10 }
+			add_to_variable = { PUSSR_sdp_slots = 0.10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 27. Abolish the Kolkhozes (70 days)
+focus = {
+	id = PUSSR_abolish_kolkhozes
+	icon = GFX_focus_generic_modernizing_agriculture
+	prerequisite = { focus = PUSSR_socialist_development_plan }
+	relative_position_id = PUSSR_critical_theory
+	x = 3
+	y = 11
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		# "-5% of the value in force" - five points (the author, 4 December): in the plan and in the law
+		custom_effect_tooltip = PUSSR_plan_kolkhozes_tt
+		hidden_effect = {
+			add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 }
+			force_update_dynamic_modifier = yes
+		}
+		if = {
+			limit = { has_idea = PUSSR_socialist_economy_2 }
+			swap_ideas = {
+				remove_idea = PUSSR_socialist_economy_2
+				add_idea = PUSSR_socialist_economy_3
+			}
+		}
+	}
+}
+
+# 28. Reorganise Gosplan (35 days)
+focus = {
+	id = PUSSR_reorganise_gosplan
+	icon = GFX_SOV_reorganize_the_pc_of_heavy_industry_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_socialist_development_plan }
+	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
+	relative_position_id = PUSSR_critical_theory
+	x = 4
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		# the vanilla concern: build.py lets our focus count as "Foreign Experts" for it
+		custom_effect_tooltip = available_designer
+		show_ideas_tooltip = SOV_gosproyektstroy_1
+		add_tech_bonus = {
+			name = PUSSR_reorganise_gosplan
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+	}
+}
+
+# 29. National Academies of Sciences (35 days) - the vanilla focus SOV_national_academies_of_sciences:
+# build.py lets our focus open its decisions
+focus = {
+	id = PUSSR_national_academies
+	icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
+	relative_position_id = PUSSR_critical_theory
+	x = 8
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	bypass = {
+		has_completed_focus = SOV_national_academies_of_sciences
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { has_government = communism }
+			custom_effect_tooltip = SOV_national_academies_of_sciences_tt
+		}
+		else = {
+			custom_effect_tooltip = SOV_national_academies_of_sciences_alt_tt
+		}
+	}
+}
+
+# 30. Auction Ownership and Taxation (70 days)
+focus = {
+	id = PUSSR_auction_ownership
+	icon = GFX_focus_ROM_finalize_tax_reforms
+	prerequisite = { focus = PUSSR_privatise_medium_property }
+	prerequisite = { focus = PUSSR_abolish_kolkhozes }
+	relative_position_id = PUSSR_critical_theory
+	x = 1
+	y = 13
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_plan_auction_tt
+		hidden_effect = {
+			add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.10 }
+			add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.10 }
+			add_to_variable = { SOV_fyp_industrial_capacity_dockyard = 0.10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+	##############################################################################
 	### PROGRESSIVE USSR (PUSSR) - social direction
 	### Source: the focus tree slide "Ветка социальных фокусов" (author's numbers
 	### 14-23) and the design document on the social focuses.

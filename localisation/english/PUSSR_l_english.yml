@@ -548,6 +548,36 @@
  pussr_opposition_map_mode_tooltip:0 "Opposition"
  pussr_opposition_map_mode_tooltip_delayed:0 "Shows the opposition territory and the regions hit by Stalin's terror."
 
+ # Economy focuses
+ PUSSR_new_economic_theory:0 "New Economic Theory"
+ PUSSR_new_economic_theory_desc:0 "The first two five year plans have shown plainly that following the classics as dogma does not work. To build communism we must put economic development and the welfare of the people first. If that means bringing private property back, we will do it. To begin with, we will legalise small private ownership of the means of production and domestic trade, and every state enterprise will move to cost accounting."
+ PUSSR_socialist_development_plan:0 "Plan of Socialist Development"
+ PUSSR_socialist_development_plan_desc:0 "Our new plan for building socialism takes into account the relations between the state, private capital and foreign investors. Our new principles of economic development are: (1) results checked against statistics, (2) experiments with forms of enterprise at individual plants, (3) initiative encouraged by market means, (4) a rising standard of living for the ordinary citizen."
+ PUSSR_ussr_academy_of_sciences:0 "$SOV_the_ussr_academy_of_sciences$"
+ PUSSR_ussr_academy_of_sciences_desc:0 "$SOV_the_ussr_academy_of_sciences_desc$"
+ PUSSR_privatise_medium_property:0 "Privatise Medium Property"
+ PUSSR_privatise_medium_property_desc:0 "We will privatise medium enterprises and let private owners found new ones of that size. Every medium enterprise, state ones included, must have factory committees."
+ PUSSR_abolish_kolkhozes:0 "Abolish the Kolkhozes"
+ PUSSR_abolish_kolkhozes_desc:0 "We abolish the kolkhozes altogether: peasants may farm for themselves, set up firms and cooperatives, or work for the state sovkhozes. The sovkhozes run on market principles: their workers earn wages and are hired and dismissed like anyone else. Giant sovkhozes and Machine and Tractor Stations will raise the productivity of labour and help to defeat hunger for good."
+ PUSSR_reorganise_gosplan:0 "Reorganise Gosplan"
+ PUSSR_reorganise_gosplan_desc:0 "During the first two five year plans Gosplan set the plan of every enterprise in the economy. In the new socialist economy its task is to forecast what enterprises will achieve, to model the effects of reforms and of the plans of state bodies, to draw up plans of state investment and to set the taxes and subsidies needed to reach the economic and social goals set by the Politburo."
+ PUSSR_national_academies:0 "$SOV_national_academies_of_sciences$"
+ PUSSR_national_academies_desc:0 "$SOV_national_academies_of_sciences_desc$"
+ PUSSR_auction_ownership:0 "Auction Ownership and Taxation"
+ PUSSR_auction_ownership_desc:0 "Land cannot be bought, only leased. All commercial private property and every lease of land will be up for auction at all times. The owner (or the leaseholder) combines the property into a single lot and names its price. The state tax is reckoned from that price, and anyone may offer to buy the lot at it. The owner must then either sell at the declared price or raise it. Small household plots and businesses are left out of the auction: so we protect ordinary citizens and tax the capitalists fairly."
+
+ # Socialist economy and its plan
+ PUSSR_socialist_economy:0 "Socialist Economy"
+ PUSSR_socialist_economy_desc:0 "Small private ownership of the means of production and domestic trade are legal, and state enterprises run on cost accounting. This is the only economy law of our country."
+ PUSSR_development_plan:0 "$PUSSR_socialist_development_plan$"
+ PUSSR_development_plan_desc:0 "$PUSSR_socialist_development_plan_desc$"
+ PUSSR_plan_replaces_fyp_tt:0 "Replaces §Y$SOV_second_five_year_plan_dynamic_modifier$§! with §Y$PUSSR_development_plan$§!\nIndustrial Concern Cost: §G-15%§!"
+ PUSSR_plan_new_factory_tt:0 "In a random state: §G+1§! Building Slot and §G+1§! Civilian Factory"
+ PUSSR_plan_intro:0 "Modify §Y$PUSSR_development_plan$§! by:"
+ PUSSR_plan_privatisation_tt:0 "$PUSSR_plan_intro$\nConstruction Speed: §G+10.0%§!\nMax Factories in a State: §G+10.0%§!"
+ PUSSR_plan_kolkhozes_tt:0 "$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5.0%§!"
+ PUSSR_plan_auction_tt:0 "$PUSSR_plan_intro$\n£prod_eff_cap Production Efficiency Cap: §G+10.00%§!\nFactory Output: §G+10.00%§!\nDockyard Output: §G+10.00%§!"
+
  # Social focuses
  PUSSR_society_of_solidarity:0 "Society of Solidarity"
  PUSSR_society_of_solidarity_desc:0 "One of the main goals of communism is to overcome alienation: of one person from another, of the worker from the product of labour and from the consumer, and of the consumer from the producer. We will build a society in which people feel included, protected and free. To do that we must defeat discrimination, widen the freedoms within reach and develop a humanist, socialist education."

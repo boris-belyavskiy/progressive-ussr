@@ -1,0 +1,31 @@
+###############################################################################
+# Progressive USSR - economy direction: the national spirit "Plan of Socialist
+# Development" (focus 24). It takes the place of the vanilla five year plan in
+# force and reads the same variables SOV_fyp_*, so every bonus already gathered
+# stays (the vanilla plan focuses and "Gender Equality" write there).
+# It must read every SOV_fyp_* variable the vanilla plans read: validate.py
+# checks that. Two lines of its own, set by focus 26: PUSSR_sdp_*.
+###############################################################################
+PUSSR_development_plan = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_fourth_five_year_plan
+
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor
+	local_resources_factor = SOV_fyp_local_resources_factor
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor
+	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor
+	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard
+	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states
+	production_oil_factor = SOV_fyp_production_oil_factor
+	industry_repair_factor = SOV_fyp_industry_repair_factor
+
+	production_speed_buildings_factor = PUSSR_sdp_build_speed
+	global_building_slots_factor = PUSSR_sdp_slots
+}

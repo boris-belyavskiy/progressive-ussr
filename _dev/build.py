@@ -3,7 +3,7 @@
     python -I -X utf8 _dev/build.py            (then: python -I -X utf8 _dev/validate.py)
     Optional: --game "<path to Hearts of Iron IV>"
 
-HOI4 can only override whole files, so nine vanilla files are regenerated from the installed game
+HOI4 can only override whole files, so ten vanilla files are regenerated from the installed game
 (vanilla itself is never touched; pristine copies are kept in _dev/vanilla/<game version>/):
 
   common/national_focus/soviet.txt
@@ -18,15 +18,20 @@ HOI4 can only override whole files, so nine vanilla files are regenerated from t
   history/countries/SOV - Soviet union.txt
       vanilla + the hero (the Traveller) is recruited at game start (advisor role: the character file)
   common/characters/SOV.txt
-      vanilla + our focus 12 makes Stalin's opponents (the exile groups and Trotsky) available as advisors
+      vanilla + our focus 12 makes Stalin's opponents (the exile groups and Trotsky) available as advisors,
+                and our "Plan of Socialist Development" makes Kaganovich available
   interface/countryconstructionsview.gui
       vanilla + the headers of the building groups stand in the middle of their plates (two lines in Russian)
   interface/nationalfocusview.gui
       vanilla + a scroll bar on the description of a focus (long descriptions were cut off)
   common/decisions/SOV.txt, common/decisions/categories/SOV_decision_categories.txt
-      vanilla + our social focuses open the agitprop window, its campaigns and the Komsomol campaigns
+      vanilla + our social focuses open the agitprop window, its campaigns and the Komsomol campaigns;
+                our "National Academies of Sciences" opens the decisions of the national academies
   common/scripted_localisation/NSB_soviet_scripted_loc.txt
-      vanilla + the texts of the locked slots of the propaganda window name our focuses on our path
+      vanilla + the texts of the locked slots of the propaganda window name our focuses on our path, and
+                the tooltips of the five year plan name our plan once it is in force
+  common/ideas/SOV.txt
+      vanilla + our focus "Reorganise Gosplan" opens the industrial concern Gosproyektstroy
 
 Our own focus tree, generated from _dev/src/PUSSR_focuses*.txt:
 
@@ -474,6 +479,13 @@ def patch_history(text, ver):
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
 
 
+# ---------------------------------------------------------------- economy direction
+# vanilla focus -> our focus that counts as it (our tree hides the vanilla ones)
+FIVE_YEAR_PLAN_FINISHED = ('SOV_finish_the_five_year_plan', 'PUSSR_socialist_development_plan')
+KAGANOVICH = 'SOV_lazar_kaganovich'  # vanilla hires him after "Finish the Five Year Plan"
+NATIONAL_ACADEMIES = ('SOV_national_academies_of_sciences', 'PUSSR_national_academies')
+FOREIGN_EXPERTS = ('SOV_foreign_experts', 'PUSSR_reorganise_gosplan')
+
 # ---------------------------------------------------------------- advisors from exile
 EXILE_FOCUS = 'PUSSR_civilian_control_of_nkvd'
 EXILE_ADVISORS = [  # the groups of PUSSR_scripted_triggers.txt and Trotsky
@@ -501,6 +513,11 @@ def patch_characters(text, ver):
         o, c = found[0][2] + 1, found[0][3]
         edits.append((o, o, f'\n\t\t\t\tif = {{ # PUSSR\n\t\t\t\t\tlimit = {{ NOT = {{ has_completed_focus = {EXILE_FOCUS} }} }}'))
         edits.append((c, c, '\t}\n\t\t\t\tis_country_leader = no # PUSSR\n\t\t\t'))
+    char = [n for n in nodes if n[0] == KAGANOVICH and n[4] == 1]
+    if len(char) != 1:
+        raise SystemExit(f'characters/SOV.txt: {KAGANOVICH} found {len(char)} times - vanilla changed?')
+    o, c = char[0][2], char[0][3]
+    edits.append((o, c, our_focus_or(text[o:c], FIVE_YEAR_PLAN_FINISHED, 1, f'characters/SOV.txt: {KAGANOVICH}')))
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 
@@ -510,6 +527,8 @@ AGITPROP = ('SOV_expand_the_agitprop', 'PUSSR_society_of_solidarity')
 KOMSOMOL = ('SOV_the_komsomol', 'PUSSR_komsomol')
 # vanilla scripted text -> (condition, text) put before the vanilla ones
 SLOT_TEXTS = {
+    'GetAppropriateFYPName': [  # economy direction: the tooltips name the plan in force
+        ('has_completed_focus = PUSSR_socialist_development_plan', 'PUSSR_development_plan')],
     'GetCollectivistAndPossitiveFocuses': [  # the second slot
         ('has_completed_focus = PUSSR_gender_equality', 'SOV_paranoia_tooltip_null'),
         ('has_completed_focus = PUSSR_critical_theory', 'PUSSR_slot_locked_equality')],
@@ -533,14 +552,38 @@ def our_focus_counts(text, pair, expected, where):
     return new
 
 
+def our_focus_or(text, pair, expected, where):
+    """Every condition "has_completed_focus = <vanilla>" standing on its own line becomes "ours or vanilla"."""
+    vanilla, ours = pair
+    new, n = re.subn(r'(?m)^(\t+)has_completed_focus = %s\b[ \t]*(?=#|\r?$)' % vanilla,
+                     lambda m: (f'{m.group(1)}OR = {{ has_completed_focus = {ours} '
+                                f'has_completed_focus = {vanilla} }} # PUSSR '), text)
+    if n != expected:
+        raise SystemExit(f'{where}: {n} conditions with {vanilla}, expected {expected} - vanilla changed, review build.py')
+    return new
+
+
 def patch_decisions_sov(text, ver):
     text = our_focus_counts(text, AGITPROP, 9, 'decisions/SOV.txt')
     text = our_focus_counts(text, KOMSOMOL, 3, 'decisions/SOV.txt')
+    text = our_focus_or(text, NATIONAL_ACADEMIES, 20, 'decisions/SOV.txt')
     return VANILLA_HEADER.format(ver=ver) + text
 
 
 def patch_sov_decision_categories(text, ver):
-    return VANILLA_HEADER.format(ver=ver) + our_focus_counts(text, AGITPROP, 1, 'SOV_decision_categories.txt')
+    text = our_focus_counts(text, AGITPROP, 1, 'SOV_decision_categories.txt')
+    return VANILLA_HEADER.format(ver=ver) + our_focus_or(text, NATIONAL_ACADEMIES, 1, 'SOV_decision_categories.txt')
+
+
+# ---------------------------------------------------------------- industrial concerns (economy direction)
+def patch_ideas_sov(text, ver):
+    """Our focus "Reorganise Gosplan" opens the vanilla concern of "Foreign Experts" (Gosproyektstroy)."""
+    text = our_focus_or(text, FOREIGN_EXPERTS, 1, 'ideas/SOV.txt')
+    try:
+        parse(text)
+    except SyntaxError:  # vanilla 1.20: the last brace, closing "ideas = {", is missing; the game reads it anyway
+        text = text.rstrip() + '\n} # PUSSR: closes "ideas = {", missing in vanilla\n'
+    return VANILLA_HEADER.format(ver=ver) + text
 
 
 def patch_nsb_soviet_scripted_loc(text, ver):
@@ -1072,6 +1115,7 @@ def main():
         ('common/decisions/SOV.txt', lambda t: patch_decisions_sov(t, ver)),
         ('common/decisions/categories/SOV_decision_categories.txt', lambda t: patch_sov_decision_categories(t, ver)),
         ('common/scripted_localisation/NSB_soviet_scripted_loc.txt', lambda t: patch_nsb_soviet_scripted_loc(t, ver)),
+        ('common/ideas/SOV.txt', lambda t: patch_ideas_sov(t, ver)),
     ]
     hidden = set()
     for rel, patch in patches:

@@ -1,0 +1,97 @@
+###############################################################################
+# Progressive USSR - economy direction: the economy law "Socialist Economy"
+# (focus 15). Built like the vanilla New Economic Policy (_economic.txt): given
+# by a focus, never in the list to choose, and it cannot be dropped, so it is
+# the only law from then on; the other laws stay visible, locked. It can only be
+# left when the country is near capitulation or no longer communist.
+# At the start it works like Partial Mobilisation. "-5% of the value in force"
+# (five points, the author, 4 December) of focuses 24 and 27: three copies of
+# one law, the focus swaps them (an idea cannot read variables).
+###############################################################################
+ideas = {
+
+	economy = {
+		law = yes
+		use_list_view = yes
+
+		PUSSR_socialist_economy = {
+			picture = new_economic_policy
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				OR = {
+					surrender_progress > 0.75
+					NOT = { has_government = communism }
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.25
+				production_speed_arms_factory_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = -0.1
+				fuel_gain_factor = -0.1
+			}
+
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		PUSSR_socialist_economy_2 = { # after focus 24
+			name = PUSSR_socialist_economy
+			picture = new_economic_policy
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				OR = {
+					surrender_progress > 0.75
+					NOT = { has_government = communism }
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.20
+				production_speed_arms_factory_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = -0.1
+				fuel_gain_factor = -0.1
+			}
+
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+
+		PUSSR_socialist_economy_3 = { # after focus 27
+			name = PUSSR_socialist_economy
+			picture = new_economic_policy
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				OR = {
+					surrender_progress > 0.75
+					NOT = { has_government = communism }
+				}
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				production_speed_arms_factory_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = -0.1
+				fuel_gain_factor = -0.1
+			}
+
+			cancel_if_invalid = no
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

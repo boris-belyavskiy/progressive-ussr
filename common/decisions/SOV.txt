@@ -9811,7 +9811,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 
 		visible = {
 			is_debug = yes
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = {
 				has_country_flag = SOV_debug_fast_national_academy_of_sicences_flag
 			}
@@ -9841,7 +9841,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 
 		visible = {
 			is_debug = yes
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			has_country_flag = SOV_debug_fast_national_academy_of_sicences_flag
 		}
 
@@ -9878,7 +9878,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			country_exists = FROM
 			FROM = {
 				SOV_is_valid_academy_of_sciences_target = yes
@@ -9930,7 +9930,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_BLR_flag }
 			NOT = { country_exists = BLR }
 		}
@@ -9972,7 +9972,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_UKR_flag }
 			NOT = { country_exists = UKR }
 		}
@@ -10014,7 +10014,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag }
 			NOT = { country_exists = KAZ }
 		}
@@ -10056,7 +10056,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_GEO_flag }
 			NOT = { country_exists = GEO }
 		}
@@ -10098,7 +10098,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_ARM_flag }
 			NOT = { country_exists = ARM }
 		}
@@ -10140,7 +10140,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_AZR_flag }
 			NOT = { country_exists = AZR }
 		}
@@ -10182,7 +10182,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_UZB_flag }
 			NOT = { country_exists = UZB }
 		}
@@ -10224,7 +10224,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TMS_flag }
 			NOT = { country_exists = TMS }
 		}
@@ -10266,7 +10266,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_KYR_flag }
 			NOT = { country_exists = KYR }
 		}
@@ -10308,7 +10308,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag }
 			NOT = { country_exists = TAJ }
 		}
@@ -10435,7 +10435,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_EST_flag }
 			NOT = { country_exists = EST }
 		}
@@ -10477,7 +10477,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_LAT_flag }
 			NOT = { country_exists = LAT }
 		}
@@ -10519,7 +10519,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_LIT_flag }
 			NOT = { country_exists = LIT }
 		}
@@ -10561,7 +10561,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_POL_flag }
 			NOT = { country_exists = POL }
 		}
@@ -10603,7 +10603,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_FIN_flag }
 			NOT = { country_exists = FIN }
 		}
@@ -10645,7 +10645,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TAN_flag }
 			NOT = { country_exists = TAN }
 		}
@@ -10687,7 +10687,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			OR = { has_completed_focus = PUSSR_national_academies has_completed_focus = SOV_national_academies_of_sciences } # PUSSR 
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_MON_flag }
 			NOT = { country_exists = MON }
 		}

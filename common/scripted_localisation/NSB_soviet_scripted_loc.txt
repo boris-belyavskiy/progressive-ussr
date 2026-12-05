@@ -2044,6 +2044,10 @@ defined_text = {
 
 defined_text = {
 	name = GetAppropriateFYPName
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_socialist_development_plan }
+		localization_key = PUSSR_development_plan
+	}
 	text = {
 		trigger = {
 			NOT = { has_government = communism }
