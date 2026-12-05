@@ -579,6 +579,7 @@
  PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nФабрики, производящие товары народного потребления: §R+5,0%§!\nСкорость исследований: §G+4,0%§!\nЗатраты на политического советника: §G-50%§!"
  PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nФабрики, производящие товары народного потребления: §R+5,0%§!\nОбъем заводского производства: §G+5,00%§!\nПроизводительность верфи: §G+5,00%§!"
  PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nГражданские разведданные другим: §R+20,0%§!\nМинимальный лимит капитуляции: §G+10,00%§!"
+ PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!"
  PUSSR_equality_plan_tt:0 "$SOV_modify_fyp_ns_intro$\n£prod_eff Рост эффективности производства: §G+5,00%§!"
 
  # Trade unions

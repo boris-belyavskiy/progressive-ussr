@@ -145,6 +145,8 @@ SECTIONS = [
          '$PUSSR_solidarity_intro$\nГражданские разведданные другим: §R+20,0%§!\n'
          'Минимальный лимит капитуляции: §G+10,00%§!',
          '$PUSSR_solidarity_intro$\nCivilian Intel to Others: §R+20.0%§!\nSurrender Limit: §G+10.00%§!'),
+        ('PUSSR_solidarity_hegemony_tt', '$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!',
+         '$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!'),
         ('PUSSR_equality_plan_tt',
          '$SOV_modify_fyp_ns_intro$\n£prod_eff Рост эффективности производства: §G+5,00%§!',
          '$SOV_modify_fyp_ns_intro$\n£prod_eff Production Efficiency Growth: §G+5.00%§!'),

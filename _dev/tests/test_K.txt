@@ -152,6 +152,13 @@ on_actions = {
 				complete_national_focus = PUSSR_cultural_hegemony
 				log = "PUSSRTEST K research slots: [?t_slots] -> [?amount_research_slots]"
 				if = {
+					limit = { check_variable = { PUSSR_sol_operative > 0.999 } check_variable = { PUSSR_sol_operative < 1.001 } }
+					log = "PUSSRTEST K ok: focus 22 adds an operative slot to Solidarity"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 22: no operative slot"
+				}
+				if = {
 					limit = { check_variable = { amount_research_slots > t_slots } }
 					log = "PUSSRTEST K ok: focus 22 adds a research slot"
 				}

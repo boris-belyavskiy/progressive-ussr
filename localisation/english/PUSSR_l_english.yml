@@ -579,6 +579,7 @@
  PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nConsumer Goods Factories: §R+5.0%§!\nResearch Speed: §G+4.0%§!\nPolitical Advisor Cost: §G-50%§!"
  PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nConsumer Goods Factories: §R+5.0%§!\nFactory Output: §G+5.00%§!\nDockyard Output: §G+5.00%§!"
  PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nCivilian Intel to Others: §R+20.0%§!\nSurrender Limit: §G+10.00%§!"
+ PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!"
  PUSSR_equality_plan_tt:0 "$SOV_modify_fyp_ns_intro$\n£prod_eff Production Efficiency Growth: §G+5.00%§!"
 
  # Trade unions
