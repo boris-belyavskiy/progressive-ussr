@@ -7,6 +7,7 @@ design folder (found by _dev/tools/project.py), or the file given on the command
 The poster is kept whole (16:9, no cropping) and scaled down until the PNG is under 1 MB - the size
 the launcher accepts for an upload.
 """
+import fnmatch
 import os
 import sys
 
@@ -24,9 +25,9 @@ LIMIT = 1_000_000  # bytes
 def poster():
     if len(sys.argv) > 1:
         return sys.argv[1]
-    folder = project.role('images')
-    hits = project.find(('*миниатюр*', '*thumbnail*', '*poster*', '*постер*'), folder) if folder else []
-    hits = [h for h in hits if h.lower().endswith(('.png', '.jpg', '.jpeg'))]
+    names = ('*миниатюр*', '*thumbnail*', '*poster*', '*постер*')  # in any subfolder, archives not counted
+    hits = [path for path in project.pictures(('.png', '.jpg', '.jpeg')).values()
+            if any(fnmatch.fnmatch(os.path.basename(path).lower(), n) for n in names)]
     if not hits:
         raise SystemExit('No poster found in the pictures folder: pass the file as an argument.')
     return max(hits, key=os.path.getmtime)

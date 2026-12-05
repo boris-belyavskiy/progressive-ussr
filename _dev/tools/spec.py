@@ -1,11 +1,18 @@
 """What is new in the author's design since the state that was last accepted as implemented.
 
     python -I -X utf8 _dev/tools/spec.py status                  one line per design document
-    python -I -X utf8 _dev/tools/spec.py diff [filter]           only what was added, removed or changed
+    python -I -X utf8 _dev/tools/spec.py diff [filter] [--art]   only what was added, removed or changed
     python -I -X utf8 _dev/tools/spec.py show <filter> [--slide N] [--pictures DIR]
                                                                   the full current text of one document
     python -I -X utf8 _dev/tools/spec.py accept [filter] [--from FILE]
                                                                   remember the current state as implemented
+    python -I -X utf8 _dev/tools/spec.py accept --art            the same for the graphics alone
+
+Two kinds of design are accepted apart, because different sessions (and different programs) work on them:
+  mechanics  every document but the one with the tasks for the graphics: plain `accept`
+  graphics   the document with the tasks for the graphics ("Доработка дизайна", project.ART_DOC) and the pictures
+             folder: `accept --art`, run by the mod-design scenario once every new task has a row in the list of
+             graphics. Plain `accept` leaves them alone and says so.
 
 The design lives in Word documents (.docx) and a PowerPoint deck (.pptx) in the design folder (see project.py).
 Each document is turned into plain text lines:
@@ -35,6 +42,7 @@ sys.path.insert(0, HERE)
 import project as P  # noqa: E402
 
 SNAP_NAME = 'Снимок замысла'
+ART_NOTE = ' [графика: сценарий mod-design]'
 PIC_EXT = ('.png', '.jpg', '.jpeg', '.psd', '.tga', '.dds', '.gif', '.bmp', '.webp', '.svg')
 LIST_MARKER = re.compile(r'^(\(?\d+[.)]|\(?[a-zа-яё]{1,4}[.)]|[-*•–])\s+', re.I)  # 1)  a.  iv.  -
 SLIDE_HEAD = re.compile(r'^## Слайд \d+: ?')
@@ -85,16 +93,13 @@ def sources():
 
 
 def pictures_now():
-    folder = P.role('images')
+    """The pictures in use, keyed by the file name alone: the author regroups them into subfolders, and a
+    picture that was only moved is not new. Two files with one name: the later ones keep their path.
+    Archives inside the pictures folder and hidden folders are left out (project.pictures)."""
     out = {}
-    if not folder:
-        return out
-    for root, _dirs, files in os.walk(folder):
-        for name in files:
-            if name.lower().endswith(PIC_EXT) and not name.startswith('~$'):
-                path = os.path.join(root, name)
-                rel = os.path.relpath(path, folder).replace('\\', '/')
-                out[rel] = {'sha256': sha(path), 'size': os.path.getsize(path)}
+    for rel, path in sorted(P.pictures(PIC_EXT).items(), key=lambda kv: (kv[0].count('/'), kv[0])):
+        name = os.path.basename(rel)
+        out[rel if name in out else name] = {'sha256': sha(path), 'size': os.path.getsize(path)}
     return out
 
 
@@ -110,6 +115,8 @@ def pandoc():
 
 
 def docx_lines(path):
+    if not os.path.getsize(path):
+        return []  # a document the author has just created and not written yet (2026-12-05)
     res = subprocess.run([pandoc(), '-f', 'docx', '-t', 'markdown-smart', '--wrap=none', path],
                          capture_output=True)
     if res.returncode:
@@ -366,6 +373,8 @@ def status_lines():
         lines.append('  снимка замысла ещё нет: все документы считаются новыми')
     same = []
     for item in examine():
+        if P.is_art_doc(item['name']) and item['state'] in ('new', 'changed'):
+            item['name'] += ART_NOTE
         if item['twins']:
             how = 'одинаковые' if item['twins_identical'] else 'РАЗНЫЕ, взят самый свежий'
             lines.append(f"  ! файлы с одним именем ({how}): {item['name']} и {', '.join(item['twins'])}")
@@ -388,12 +397,15 @@ def status_lines():
     added, changed, removed = examine_pictures()
     for title, names in (('новые картинки', added), ('изменённые картинки', changed), ('убранные картинки', removed)):
         if names:
-            lines.append(f'  {title}: ' + '; '.join(names))
+            lines.append(f'  {title}{ART_NOTE}: ' + '; '.join(names))
     return lines
 
 
-def has_changes():
-    return any(i['state'] in ('new', 'changed', 'gone') for i in examine()) or any(examine_pictures())
+def has_changes(art=None):
+    """Is anything new? art=True: in the graphics alone; art=False: in everything else; None: anywhere."""
+    docs = any(i['state'] in ('new', 'changed', 'gone') for i in examine()
+               if art is None or P.is_art_doc(i['name']) == art)
+    return docs or (art is not False and any(examine_pictures()))
 
 
 # ---------------------------------------------------------------- commands
@@ -413,19 +425,23 @@ def cmd_diff(a):
     for item in examine():
         if not match(item, a.filter) or item['state'] in ('same', 'resaved', 'gone'):
             continue
+        art = P.is_art_doc(item['name'])
+        if a.art and not art:
+            continue
         printed = True
+        note = ART_NOTE if art else ''
         if item['state'] == 'new':
             new = render(item['path'], item['kind'])
-            print(f"=== {item['name']} — новый документ, {len(new)} строк")
+            print(f"=== {item['name']}{note} — новый документ, {len(new)} строк")
             print('\n'.join('+ ' + line for line in new))
         else:
-            print(f"=== {item['name']} — добавлено строк {item['added']}, убрано {item['removed']}")
+            print(f"=== {item['name']}{note} — добавлено строк {item['added']}, убрано {item['removed']}")
             print_diff(item['old'], item['new'], item['hunks'])
         print()
     added, changed, removed = examine_pictures()
     if not a.filter and (added or changed or removed):
         printed = True
-        print('=== Картинки (' + (P.role('images') or '') + ')')
+        print(f'=== Картинки{ART_NOTE} (' + (P.role('images') or '') + ')')
         for sign, names in (('+', added), ('~', changed), ('-', removed)):
             for name in names:
                 print(f'{sign} {name}')
@@ -456,8 +472,9 @@ def cmd_accept(a):
         ext = os.path.splitext(a.source)[1].lower()
         k = P.key(a.source) + ext
         todo = [(k, a.source, os.path.basename(a.source), ext.lstrip('.'))]
-    else:
-        todo = [(k, s['path'], s['name'], s['kind']) for k, s in sources().items() if match(s['name'], a.filter)]
+    else:  # without a filter: the mechanics or (--art) the graphics, never both at once
+        todo = [(k, s['path'], s['name'], s['kind']) for k, s in sources().items() if match(s['name'], a.filter)
+                and (a.filter or P.is_art_doc(s['name']) == a.art)]
     for k, path, name, kind in todo:
         lines = render(path, kind)
         with open(os.path.join(snap, k + '.txt'), 'w', encoding='utf-8', newline='\n') as fh:
@@ -472,8 +489,12 @@ def cmd_accept(a):
                 os.remove(os.path.join(snap, k + '.txt'))
             except OSError:
                 pass
+    if a.art:
         man['pictures'] = pictures_now()
         print(f"приняты картинки: {len(man['pictures'])}")
+    elif not a.filter and not a.source and has_changes(art=True):
+        print('Не приняты: документ с заданиями по графике и картинки. Их принимает сценарий mod-design, когда '
+              'каждое новое задание занесено в «Перечень графики»: spec.py accept --art')
     man['accepted'] = stamp
     with open(os.path.join(snap, 'manifest.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(man, fh, ensure_ascii=False, indent=1, sort_keys=True)
@@ -486,6 +507,7 @@ def main():
     sub.add_parser('status')
     d = sub.add_parser('diff')
     d.add_argument('filter', nargs='?')
+    d.add_argument('--art', action='store_true', help='only the graphics: its document and the pictures')
     s = sub.add_parser('show')
     s.add_argument('filter')
     s.add_argument('--slide', type=int)
@@ -493,6 +515,7 @@ def main():
     c = sub.add_parser('accept')
     c.add_argument('filter', nargs='?')
     c.add_argument('--from', dest='source', help='accept this file (an older copy) instead of the current document')
+    c.add_argument('--art', action='store_true', help='accept the graphics: its document and the pictures')
     a = ap.parse_args()
     {'status': cmd_status, 'diff': cmd_diff, 'show': cmd_show, 'accept': cmd_accept}[a.cmd](a)
 

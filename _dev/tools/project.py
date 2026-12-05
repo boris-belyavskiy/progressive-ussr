@@ -36,7 +36,11 @@ ROLES = {
     'questions': (('*допущени*.md',), False),
     'architecture': (('*архитектур*.md',), False),
     'map': (('*карта*.md',), False),
+    'art': (('*перечень график*.md',), False),
 }
+# a design document with the tasks for the graphics ("Доработка дизайна"): it and the pictures folder are the
+# business of the mod-design scenario and are accepted into the snapshot apart from the rest (spec.py accept --art)
+ART_DOC = ('*дизайн*', '*design*')
 DEPTH = 3  # how deep in the design folder the working files of the agents are looked for
 
 
@@ -106,6 +110,16 @@ def _match(name, patterns):
     return any(fnmatch.fnmatch(name.lower(), p.lower()) for p in patterns)
 
 
+def is_archive(name):
+    """Is a folder with this name an archive? The author keeps one in the root and one inside the pictures
+    folder ("0. Archived", 2026-12-05); what lies in an archive is neither design nor a source of graphics."""
+    return _match(name, ROLES['archive'][0])
+
+
+def is_art_doc(name):
+    return _match(os.path.splitext(os.path.basename(name))[0], ART_DOC)
+
+
 def _entries():
     """(depth, path, is a directory) for everything in the design folder down to DEPTH levels.
     The archive, hidden folders and the snapshot of the design are listed but not entered."""
@@ -170,15 +184,29 @@ def snapshot_dir():
 
 
 def find_file(filename):
-    """A picture or another file of the author by its exact name: the pictures folder first, then anywhere
-    in the design folder except the archive. Returns the path or raises SystemExit."""
+    """A picture or another file of the author by its exact name: the pictures folder and its subfolders
+    first (the author regroups them), then anywhere in the design folder. Archives and hidden folders (the
+    scratch folders of the agents) are never searched. Returns the path or raises SystemExit."""
     base = design_dir()
-    images = role('images')
-    if images and os.path.isfile(os.path.join(images, filename)):
-        return os.path.join(images, filename)
-    archive = role('archive')
-    for root, dirnames, files in os.walk(base):
-        dirnames[:] = [d for d in dirnames if os.path.join(root, d) != archive and not d.startswith('.')]
-        if filename in files:
-            return os.path.join(root, filename)
-    raise SystemExit(f'"{filename}" was not found in the design folder ({base}).')
+    for top in (role('images'), base):
+        for root, dirnames, files in os.walk(top or base):
+            dirnames[:] = sorted(d for d in dirnames if not is_archive(d) and not d.startswith('.'))
+            if filename in files:
+                return os.path.join(root, filename)
+    raise SystemExit(f'"{filename}" was not found in the design folder ({base}), archives not counted.')
+
+
+def pictures(exts):
+    """Every picture of the pictures folder that is in use: {path from that folder with '/': full path}.
+    Archives inside it and hidden folders are left out."""
+    folder = role('images')
+    out = {}
+    if not folder:
+        return out
+    for root, dirnames, files in os.walk(folder):
+        dirnames[:] = [d for d in dirnames if not is_archive(d) and not d.startswith('.')]
+        for name in files:
+            if name.lower().endswith(exts) and not name.startswith('~$'):
+                path = os.path.join(root, name)
+                out[os.path.relpath(path, folder).replace('\\', '/')] = path
+    return out

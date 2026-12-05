@@ -22,6 +22,10 @@ import spec as S  # noqa: E402
 PATH_EXT = ('.md', '.docx', '.pptx', '.py', '.sh', '.txt', '.png', '.jpg', '.json', '.yml', '.gui', '.gfx',
             '.mod', '.dds')
 STATUSES = (('открыто', 'открыт'), ('принято молча', 'принято молча'), ('решено', 'решено'), ('снято', 'снято'))
+# the list of graphics: a picture goes "не начато" -> "нарисовано" -> "одобрено" (by the author) -> "в моде"
+ART_STATUSES = (('не начато', 'не начат'), ('нарисовано', 'нарисован'), ('одобрено', 'одобрен'),
+                ('в моде', 'в моде'), ('отложено', 'отложен'))
+ART_NEEDS_FILE = ('нарисовано', 'одобрено', 'в моде')
 
 
 def read(path):
@@ -110,6 +114,19 @@ def bridge(design):
             warn.append(f'файл «{title}» не найден в папке замысла: удалён или переименован до неузнаваемости')
         else:
             lines.append(f'  {title}: {rel(path)}' + (' — ' + register_counts(path) if name == 'questions' else ''))
+    art = P.role('art')
+    if art:
+        rows = [r for r in table_rows(art, ART_STATUSES) if 'файл' in r[1]]  # not the legend of the statuses
+        lines.append(f'  Перечень графики: {rel(art)} — ' + counts_line(rows, ART_STATUSES))
+        have = {os.path.basename(k).lower() for k in P.pictures(S.PIC_EXT)}
+        for status, cells in rows:
+            name = cells.get('файл', '').strip('`* ')
+            if status in ART_NEEDS_FILE and name.lower() not in have:
+                warn.append(f'в перечне графики стоит «{status}», а файла «{name}» в папке картинок нет (архив не в счёт): '
+                            'переименован или убран — поправить строку перечня')
+    else:
+        lines.append('  Перечень графики: не найден')
+        warn.append('файл «Перечень графики» не найден в папке замысла: удалён или переименован до неузнаваемости')
     journal = P.role('journal')
     if journal:
         entries = [f for f in os.listdir(journal) if f.lower().endswith('.md') and not f.startswith('_')]
@@ -129,24 +146,32 @@ def bridge(design):
     return lines, warn
 
 
-def register_counts(path):
-    counts = {name: 0 for name, _ in STATUSES}
-    col = None
+def table_rows(path, statuses):
+    """Rows of every table of the file that has a column "Статус": [(status name or None, {heading: cell})]."""
+    out, head, col = [], None, None
     for line in read(path).splitlines():
         if not line.lstrip().startswith('|'):
-            col = None if not line.strip() else col
+            if not line.strip():
+                head = col = None
             continue
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if any(c.lower() == 'статус' for c in cells):
-            col = [c.lower() for c in cells].index('статус')
+            head = [c.lower() for c in cells]
+            col = head.index('статус')
             continue
         if col is None or col >= len(cells) or set(cells[col]) <= set('-: '):
             continue
-        for name, stem in STATUSES:
-            if cells[col].lower().startswith(stem):
-                counts[name] += 1
-                break
-    return ', '.join(f'{name} {n}' for name, n in counts.items())
+        status = next((name for name, stem in statuses if cells[col].lower().startswith(stem)), None)
+        out.append((status, dict(zip(head, cells))))
+    return out
+
+
+def counts_line(rows, statuses):
+    return ', '.join(f'{name} {sum(1 for status, _ in rows if status == name)}' for name, _ in statuses)
+
+
+def register_counts(path):
+    return counts_line(table_rows(path, STATUSES), STATUSES)
 
 
 def leftovers():
@@ -177,7 +202,7 @@ def instruction_files(design):
     files = []
     if design:
         files += [os.path.join(design, 'AGENTS.md')]
-        files += [P.role(r) for r in ('architecture', 'map', 'errors', 'questions')]
+        files += [P.role(r) for r in ('architecture', 'map', 'errors', 'questions', 'art')]
         files += glob.glob(os.path.join(design, '.claude', 'skills', '*', 'SKILL.md'))
         files += glob.glob(os.path.join(design, '.claude', 'agents', '*.md'))
     # the README in the root of the mod is for the players (example paths), it is not checked
