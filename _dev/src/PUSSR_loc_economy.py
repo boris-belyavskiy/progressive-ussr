@@ -145,13 +145,13 @@ SECTIONS = [
         ('PUSSR_privatise_large_industry_desc',
          'Наше народное хозяйство сильно окрепло, методы управления подтвердили свою эффективность. Пришло время '
          'приватизировать крупную промышленность. На каждом крупном предприятии действуют те же требования к '
-         'наличию фабричных комитетов и распределению части собственности среди работников. Также у государства по '
+         'наличию фабричных комитетов и распределению части прибыли среди работников. Также у государства по '
          'профильным министерствам сохраняется доля в каждом крупном предприятии, а также право голоса и вета в '
          'совете директоров. Разумеется, некоторые стратегически важные и секретные предприятия остаются под полным '
          'контролем государства.',
          'Our economy has grown much stronger, and our methods of management have proved their worth. The time has '
          'come to privatise large industry. Every large enterprise is bound by the same requirements: it must have '
-         'factory committees and share out part of the property among its workers. The state, through the ministry '
+         'factory committees and share out part of the profit among its workers. The state, through the ministry '
          'concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of directors. '
          'Naturally, some strategically important and secret enterprises remain wholly in the hands of the state.'),
     ]),
