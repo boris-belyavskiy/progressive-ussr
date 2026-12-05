@@ -43,6 +43,7 @@
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
 | `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
 | `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов |
+| `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects, prototype_rewards), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, on_actions; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов, учёные, еженедельный пересчёт |
 | `_dev/build.py` | генераторы; читать по функциям (`patch_…`, `gen_…`), не целиком |
 
 Генерируются — руками не править, в первой строке у них стоит GENERATED:
@@ -59,7 +60,11 @@
   его кампании и кампании комсомола, наши «Нацакадемии» — решения академий; подсказки закрытых ячеек называют наши
   фокусы, а подсказки пятилетки — наш план), `common/ideas/SOV.txt` («Реорганизовать Госплан» открывает
   Госпроектстрой, наш фокус о железных дорогах — «Советские железные дороги»), `interface/nationalfocusview.gui`
-  (описание фокуса выше и с прокруткой).
+  (описание фокуса выше и с прокруткой), `common/technologies/industry.txt` и
+  `electronic_mechanical_engineering.txt` (технологии вкладок «Промышленность» и «Электроника» дают прорыв нашей
+  области), `interface/countrystateview.gfx` (полоса значков зданий с пятью нашими кадрами 32–36). Наука меняет и
+  `history/countries/SOV - Soviet union.txt` (технология комплекса, найм Лебедева) и `common/characters/SOV.txt`
+  (Иоффе).
 - Из `PUSSR_focuses*.txt`: `common/national_focus/PUSSR_focus_tree.txt` — наше древо: корень (общий фокус обоих
   древ, при взятии грузит это древо), наши ветки и ванильные ветки, скрытые, чтобы взятые раньше остались
   выполненными; окно непрерывных фокусов слева вверху.
@@ -94,7 +99,9 @@
 
 - `python -I -X utf8 _dev/make_portraits.py --preview лист.png` — из трёх портретов автора делает для каждого образа
   портрет лидера, карточку советника, значок корневого фокуса и значки на карте.
-- `python -I -X utf8 _dev/make_icons.py` — значок режима карты, детали окон героя, значок фокуса 11 (оратор на трибуне).
+- `python -I -X utf8 _dev/make_icons.py` — значок режима карты, детали окон героя, значок фокуса 11 (оратор на
+  трибуне), значки науки: полоса значков зданий (ванильная плюс пять кадров), значки области и картинки проектов.
+  Перезапускать после обновления игры: полоса и подложки берутся из установленной версии.
 - `python -I -X utf8 _dev/make_thumbnail.py` — миниатюра мода из постера автора (16:9, меньше 1 МБ).
 - `_dev/make_emblem.py` — рисованный герб, прежняя миниатюра.
 
@@ -197,6 +204,15 @@
   `building_level@industrial_complex` по своим регионам, до и после в одном эффекте (04.12.2026).
 - `has_available_idea_with_traits` считает доступной и идею без блока `available`, скрытую только `visible`
   (варианты Госпроектстроя по флагам): такие перечислять в `ignore` (04.12.2026).
+
+Наука (особые проекты, 04.12.2026)
+- Комплекс только для СССР: скрытая технология с `enable_building`, у здания `hide_if_missing_tech`; СССР получает её
+  в истории. Условия «страна» у зданий нет.
+- Что здание дать не может (энергия, прогресс прорыва, связка в регионе, категория, прибавка за учёного), считает
+  `PUSSR_science_update_effect` раз в неделю в `PUSSR_science_infrastructure`. В проверке игры вызывать его после
+  постройки напрямую.
+- `validate.py` сверяет у зданий, проектов и учёных ссылки, тексты и значки, а у полосы значков — что первые 31 кадр
+  равны ванильным; `ICON_FRAME` в подсказке проекта обязан совпадать с `icon_frame` здания.
 
 ## История кода (Git)
 
