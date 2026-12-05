@@ -204,6 +204,11 @@ def pptx_lines(path, only_slide=None, pictures_dir=None):
         if blocks:
             blocks.sort(key=lambda s: (round(Emu(s.top).inches * 2), round(Emu(s.left).inches * 2)))
             names = {s.shape_id: _label(_paragraphs(s)[0][1]) for s in blocks}
+            seen = list(names.values())
+            for s in blocks:  # two blocks with one number: tell them apart by the title
+                if seen.count(names[s.shape_id]) > 1:
+                    title = re.sub(r'^\s*\d+\s*[.)]\s*', '', _paragraphs(s)[0][1]).split('(')[0]
+                    names[s.shape_id] += ' «' + ' '.join(title.split()[:3]) + '»'
             lines.append('Блоки:')
             for s in blocks:
                 paras = _paragraphs(s)

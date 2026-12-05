@@ -15,7 +15,7 @@
 | Обстановка: версии, новое в замысле, несохранённые правки, битые ссылки | `python -I -X utf8 _dev/tools/status.py` |
 | Что нового в замысле (только изменения) | `python -I -X utf8 _dev/tools/spec.py diff` |
 | Полный текст документа или слайда | `python -I -X utf8 _dev/tools/spec.py show <часть имени> --slide 8` |
-| Запомнить замысел как реализованный | `python -I -X utf8 _dev/tools/spec.py accept` |
+| Запомнить замысел как учтённый: внесён в мод или записан в «Отложено» | `python -I -X utf8 _dev/tools/spec.py accept` |
 | Тексты → файлы локализации | `python -I -X utf8 _dev/make_loc.py` |
 | Генерируемые файлы | `python -I -X utf8 _dev/build.py` |
 | Статическая проверка (0 ошибок — можно в игру) | `python -I -X utf8 _dev/validate.py` |
@@ -32,10 +32,10 @@
 
 | Файл | Что в нём |
 |---|---|
-| `_dev/src/PUSSR_focuses.txt` | фокусы ветки; затем `build.py` |
+| `_dev/src/PUSSR_focuses.txt`, `PUSSR_focuses_<направление>.txt` | фокусы: первая политическая ветка с корнем и по файлу на каждое новое направление; затем `build.py` |
 | `_dev/src/PUSSR_zones.py` | зоны поддержки и макрорегионы террора; затем `build.py` |
 | `_dev/src/PUSSR_identity.py` | герой: алфавит, раскладки клавиатуры, окна образа и псевдонима; затем `build.py` |
-| `_dev/src/PUSSR_loc.py` | все тексты, русский и английский рядом; затем `make_loc.py` |
+| `_dev/src/PUSSR_loc.py`, `PUSSR_loc_<направление>.py` | все тексты, русский и английский рядом; затем `make_loc.py` |
 | `common/decisions/PUSSR_decisions.txt` | штаб, НКВД, изгнание, убийство Сталина, выборы, инспекции, академии, решения героя |
 | `common/scripted_effects/PUSSR_scripted_effects.txt`, `common/scripted_triggers/PUSSR_scripted_triggers.txt` | механики, в том числе клавиатура и образ героя |
 | `events/PUSSR_events.txt`, `common/on_actions/PUSSR_on_actions.txt`, `common/scripted_localisation/PUSSR_scripted_loc.txt` | события, обработчики, динамические тексты |
@@ -58,7 +58,7 @@
 - Из `PUSSR_identity.py`: `interface/PUSSR_identity.gui`, `common/scripted_guis/PUSSR_identity_scripted_gui.txt`,
   `common/scripted_localisation/PUSSR_generated_name_loc.txt`, `interface/PUSSR_portraits.gfx`,
   `interface/PUSSR_goals.gfx`, `interface/PUSSR_decisions.gfx`, `interface/PUSSR_identity.gfx`.
-- Из `PUSSR_loc.py`: оба файла `PUSSR_l_russian.yml` и `PUSSR_l_english.yml` в `localisation`.
+- Из `PUSSR_loc*.py`: оба файла `PUSSR_l_russian.yml` и `PUSSR_l_english.yml` в `localisation`.
 
 Большие файлы целиком не читать: перекрытые ванильные (до 480 КБ), `PUSSR_generated_name_loc.txt` (330 КБ),
 журналы прогонов (десятки МБ). Искать в них поиском по слову и читать нужный кусок.
@@ -93,7 +93,8 @@
 
 Общее
 - Ванильные файлы в папке игры только читаем. Перекрываем копией, которую делает `build.py`.
-- Свои идентификаторы — с префиксом `PUSSR_`, события — `pussr.N`.
+- Свои идентификаторы — с префиксом `PUSSR_`, события — `pussr.N`: политика 1–99, социальное направление
+  100–199, экономика 200–299, наука 300–399 (04.12.2026).
 - Команды скриптов не выдумывать: каждую незнакомую сверить со справкой игры (папка `documentation` в папке игры:
   `effects_documentation.md`, `triggers_documentation.md`, `modifiers_documentation.md`) или найти в ванильных файлах.
 - Новую механику копировать с ванильного аналога — стоимости, сроки, эффекты, оформление, — если в замысле не
@@ -144,7 +145,7 @@
 - Поле с `scrollbarType`: строки переносятся по полной ширине, а видно меньше на два `borderSize`. Отступ должен
   быть нулевым, иначе концы строк обрезаны (03.12.2026).
 - Локализация — UTF-8 с BOM. Файлы `.gfx` и `.gui` в `interface` — без BOM.
-- Все тексты на двух языках, в `PUSSR_loc.py`.
+- Все тексты на двух языках: в `PUSSR_loc.py`, тексты направления — в `PUSSR_loc_<направление>.py`.
 - Имя героя не склоняется: в русских текстах только именительный падеж; слов, зависящих от пола героя, нет.
 - Подсказки эффектов короткие, как в ванили: что открывается, без цен, мест и формул.
 - Язык игры из скрипта узнать нельзя.

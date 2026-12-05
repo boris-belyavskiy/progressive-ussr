@@ -316,9 +316,10 @@ def main():
             if k in ('title', 'desc', 'name', 'text') and isinstance(v, str) and v.startswith('pussr.'):
                 need.add(v)
     # our focuses live inside the generated soviet.txt: check their tooltips from the source file
-    for k, o, v, l in walk(parse(read(os.path.join(HERE, 'src', 'PUSSR_focuses.txt')))):
-        if k == 'custom_effect_tooltip' and isinstance(v, str) and v.startswith('PUSSR_'):
-            need.add(v)
+    for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
+        for k, o, v, l in walk(parse(read(src))):
+            if k == 'custom_effect_tooltip' and isinstance(v, str) and v.startswith('PUSSR_'):
+                need.add(v)
     vanilla_loc = set()
     for p in glob.glob(os.path.join(game, 'localisation', 'english', '*.yml')):
         vanilla_loc.update(re.findall(r'(?m)^\s*([A-Za-z0-9_.\-]+):', read(p)))

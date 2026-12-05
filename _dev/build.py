@@ -320,7 +320,7 @@ def patch_soviet_focus(text, focus_src, ver):
 
     # 4. our focuses go right before the closing brace of focus_tree
     if focus_src.count(ROOT_OFFSET_MARK) != 1:
-        raise SystemExit(f'PUSSR_focuses.txt: the root must contain exactly one "{ROOT_OFFSET_MARK}"')
+        raise SystemExit(f'PUSSR_focuses*.txt: the root must contain exactly one "{ROOT_OFFSET_MARK}"')
     edits.append((tree[3], tree[3], '\n' + focus_src.rstrip() + '\n'))
     out = apply_edits(text, edits)
 
@@ -904,7 +904,8 @@ def main():
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copyfile(os.path.join(a.game, rel), dst)
 
-    focus_src = read(os.path.join(HERE, 'src', 'PUSSR_focuses.txt'))
+    # one focus source per direction: PUSSR_focuses.txt first (it holds the root), then PUSSR_focuses_<direction>.txt
+    focus_src = '\n'.join(read(p).rstrip() for p in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))))
     patchers = [lambda t: patch_soviet_focus(t, focus_src, ver),
                 lambda t: patch_scripted_effects(t, ver),
                 lambda t: patch_history(t, ver),
