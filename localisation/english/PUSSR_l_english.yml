@@ -513,6 +513,7 @@
  pussr.5.t:0 "Stalin Turns to His Next Focus"
  pussr.5.d:0 "Hidden event: starts the mission of Stalin's next focus."
  pussr.5.a:0 "Understood."
+ pussr.31.a:0 "Understood."
  pussr.10.t:0 "The Politburo Elections"
  pussr.10.d:0 "The Supreme Soviet, elected under the new system, has gathered for its first session. There is one item on the agenda: the Politburo. For the first time in many years the hall does not know the outcome in advance. The deputies who came through exams and ratings nominate [SOV.PUSSR_GetHeroName]. Stalin sits in the presidium and keeps silent. Whether he submits to the decision of the Soviet will be clear in a few hours."
  pussr.10.d_stalin_dead:0 "The Supreme Soviet, elected under the new system, has gathered for its first session. There is one item on the agenda: the Politburo. After Stalin's death his successors are busy with each other, and none of them dares to stand against the hall. The deputies who came through exams and ratings nominate [SOV.PUSSR_GetHeroName]."

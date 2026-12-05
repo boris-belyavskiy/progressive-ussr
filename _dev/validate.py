@@ -342,10 +342,10 @@ def main():
                 if isinstance(a, list) and not ev(a, completed, flags, tree_id):
                     hidden.add(fid)
         changed = True
-        while changed:  # a hidden focus hides everything that can only be reached through it
-            changed = False
+        while changed:  # a hidden focus hides what can only be reached through it - unless that focus has an
+            changed = False  # allow_branch of its own: then the game asks only that (found in the author's test)
             for fid, f in trees.items():
-                if fid in hidden:
+                if fid in hidden or get(f, 'allow_branch'):
                     continue
                 groups = [get(p_, 'focus') for p_ in get(f, 'prerequisite')]
                 if any(g and all(x in hidden for x in g) for g in groups):

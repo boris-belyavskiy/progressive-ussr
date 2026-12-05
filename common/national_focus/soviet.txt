@@ -13657,6 +13657,7 @@ ai_will_do = {
 		}
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			has_government = communism
 		}
 
@@ -13736,6 +13737,7 @@ ai_will_do = {
 		}
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			NOT = { has_government = communism }
 		}
 
@@ -13796,6 +13798,7 @@ ai_will_do = {
 		cost = 10
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			has_government = communism
 			has_dlc = "No Compromise, No Surrender"
 		}
@@ -14425,6 +14428,7 @@ ai_will_do = {
 		cost = 12
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			has_government = communism
 		}
 
@@ -14554,6 +14558,7 @@ ai_will_do = {
 		cost = 10
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			NOT = { has_government = communism }
 		}
 
@@ -19186,6 +19191,7 @@ ai_will_do = {
 		mutually_exclusive = { focus = SOV_swap_to_political_advisors }
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			NOT = {
 				has_government = fascism
 				has_government = neutrality
@@ -19237,6 +19243,7 @@ ai_will_do = {
 		mutually_exclusive = { focus = SOV_swap_to_political_advisors }
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			OR = {
 				has_government = fascism
 				has_government = neutrality
@@ -19350,6 +19357,7 @@ ai_will_do = {
 		cost = 10
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			NOT = {
 				has_government = fascism
 				has_government = neutrality
@@ -19398,6 +19406,7 @@ ai_will_do = {
 		cost = 10
 
 		allow_branch = {
+			NOT = { has_completed_focus = PUSSR_critical_theory } # PUSSR: not on our path
 			OR = {
 				has_government = fascism
 				has_government = neutrality

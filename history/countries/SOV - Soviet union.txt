@@ -469,6 +469,7 @@ set_variable = { SOV_paranoia_inspection_remove_days = 7 } #Inspection decisions
 set_variable = { SOV_paranoia_inspection_decision_cost = 50 } #Inspection decisions cost
 
 country_event = { id = NSB_soviet_paranoia_system_events.01 days = 90 random_days = 10 } # EVENT ACTIVATING THE PARANOIA SYSTEM
+country_event = { id = pussr.31 days = 70 } # PUSSR: on our path the paranoia starts on day 71
 
 # Civil war preparation 
 set_variable = { SOV_army_framejob_decision_cost = 25 } #Frame general decisions cost

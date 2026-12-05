@@ -143,7 +143,7 @@ focus = {
 # 18. Fight Ethnic Discrimination (35 days)
 focus = {
 	id = PUSSR_fight_ethnic_discrimination
-	icon = GFX_focus_BEL_expression_of_belgian_unity
+	icon = GFX_focus_SOV_international_union_of_soviet_republics
 	prerequisite = { focus = PUSSR_gender_equality }
 	relative_position_id = PUSSR_critical_theory
 	x = -5

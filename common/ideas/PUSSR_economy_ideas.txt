@@ -6,7 +6,8 @@
 # left when the country is near capitulation or no longer communist.
 # At the start it works like Partial Mobilisation. "-5% of the value in force"
 # (five points, the author, 4 December) of focuses 24 and 27 and the lower energy
-# use of "Performance Pay for Civil Servants": four copies of one law, the focus
+# use and the +25 points of fuel per unit of oil of "Performance Pay for Civil
+# Servants": four copies of one law, the focus
 # swaps them (an idea cannot read variables).
 ###############################################################################
 ideas = {
@@ -115,7 +116,7 @@ ideas = {
 				production_speed_arms_factory_factor = 0.1
 				conversion_cost_civ_to_mil_factor = -0.1
 				conversion_cost_mil_to_civ_factor = -0.1
-				fuel_gain_factor = -0.1
+				fuel_gain_factor = 0.15 # -10% in force + 25 points (the slide)
 				factory_energy_consumption = -0.15
 			}
 

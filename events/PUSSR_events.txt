@@ -581,3 +581,27 @@ country_event = {
 		hidden_effect = { 252 = { set_state_name = SOV_Nizhny_Novgorod } }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Day 71 of the game (set in the history file by build.py): on our path Stalin's paranoia starts exactly then
+# (the author, 4 December). Vanilla starts it on day 90-100; its intro event fires only once, so the vanilla
+# call that follows does nothing. A root taken later than day 71 leaves the vanilla day.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.31
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		original_tag = SOV
+		has_government = communism
+		has_completed_focus = PUSSR_critical_theory
+		NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+		NOT = { has_country_flag = PUSSR_stalin_removed_flag }
+	}
+
+	option = {
+		name = pussr.31.a
+		country_event = { id = NSB_soviet_paranoia_system_events.01 }
+	}
+}

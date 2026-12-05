@@ -403,8 +403,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_ukraine_tt
@@ -460,8 +464,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_belarus_tt
@@ -517,8 +525,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_great_russia_tt
@@ -574,8 +586,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_north_tt
@@ -631,8 +647,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_volga_tt
@@ -688,8 +708,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_caucasus_tt
@@ -745,8 +769,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_urals_tt
@@ -802,8 +830,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_siberia_tt
@@ -859,8 +891,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_steppe_tt
@@ -916,8 +952,12 @@ PUSSR_opposition_category = {
 		}
 		cancel_if_not_visible = yes
 
-		# no highlight_states here: the game would draw the icon of the mission on every highlighted
-		# region; the regions hit by the terror carry their own marker (PUSSR_terror_marker)
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
 
 		timeout_effect = {
 			custom_effect_tooltip = PUSSR_terror_far_east_tt
@@ -1049,6 +1089,13 @@ PUSSR_opposition_category = {
 			always = no #triggered by event
 		}
 
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		visible = {
 			hidden_trigger = { NOT = { has_country_flag = PUSSR_coup_started_flag } } # PUSSR
 			hidden_trigger = {
@@ -1094,6 +1141,13 @@ PUSSR_opposition_category = {
 
 		activation = {
 			always = no #triggered by event
+		}
+
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
 		}
 
 		visible = {
@@ -1244,6 +1298,13 @@ PUSSR_opposition_category = {
 			always = no #triggered by event
 		}
 
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		visible = {
 			hidden_trigger = { NOT = { has_country_flag = PUSSR_coup_started_flag } } # PUSSR
 			hidden_trigger = {
@@ -1378,6 +1439,13 @@ PUSSR_opposition_category = {
 			always = no #triggered by event
 		}
 
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		visible = {
 			hidden_trigger = { NOT = { has_country_flag = PUSSR_coup_started_flag } } # PUSSR
 			hidden_trigger = {
@@ -1419,6 +1487,13 @@ PUSSR_opposition_category = {
 
 		activation = {
 			always = no #triggered by event
+		}
+
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
 		}
 
 		visible = {
@@ -1535,6 +1610,13 @@ PUSSR_opposition_category = {
 			always = no #triggered by event
 		}
 
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		visible = {
 			hidden_trigger = { NOT = { has_country_flag = PUSSR_coup_started_flag } } # PUSSR
 			hidden_trigger = {
@@ -1577,6 +1659,13 @@ PUSSR_opposition_category = {
 			always = no #triggered by event
 		}
 
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+
 		visible = {
 			hidden_trigger = { NOT = { has_country_flag = PUSSR_coup_started_flag } } # PUSSR
 			hidden_trigger = {
@@ -1617,6 +1706,13 @@ PUSSR_opposition_category = {
 
 		activation = {
 			always = no #triggered by event
+		}
+
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
 		}
 
 		visible = {
@@ -1734,6 +1830,13 @@ PUSSR_opposition_category = {
 
 		activation = {
 			always = no #triggered by event
+		}
+
+		on_map_mode = decision_view_only # PUSSR: the line only, no mission icons on the map
+		highlight_states = { # pointing at the line outlines the opposition territory
+			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
 		}
 
 		visible = {

@@ -908,7 +908,7 @@ focus = {
 # Performance Pay for Civil Servants (70 days)
 focus = {
 	id = PUSSR_performance_wages
-	icon = GFX_focus_GER_stakhanovite_movement
+	icon = GFX_focus_generic_economic_recovery
 	prerequisite = { focus = PUSSR_auction_ownership }
 	relative_position_id = PUSSR_critical_theory
 	x = 3

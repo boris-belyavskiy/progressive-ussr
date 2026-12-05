@@ -653,6 +653,7 @@ SECTIONS = [
         ('pussr.5.d', 'Скрытое событие: запускает миссию очередного фокуса Сталина.',
          'Hidden event: starts the mission of Stalin\'s next focus.'),
         ('pussr.5.a', 'Понятно.', 'Understood.'),
+        ('pussr.31.a', 'Понятно.', 'Understood.'),
         ('pussr.10.t', 'Выборы в Политбюро', 'The Politburo Elections'),
         ('pussr.10.d',
          'Верховный Совет, избранный по новой системе, собрался на первую сессию. В повестке один вопрос: '
