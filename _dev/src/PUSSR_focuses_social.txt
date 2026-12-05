@@ -1,0 +1,300 @@
+	##############################################################################
+	### PROGRESSIVE USSR (PUSSR) - social direction
+	### Source: the focus tree slide "Ветка социальных фокусов" (author's numbers
+	### 14-23) and the design document on the social focuses.
+	### _dev/build.py writes these focuses into our own tree - edit HERE.
+	###
+	### Layout (x, y relative to the root of the tree), children symmetric under
+	### their parent; the economy direction will stand to the right.
+	###                        14 (-3,9)
+	###          15 (-5,10)    16 (-3,10)    17 (-1,10)
+	###          18 (-5,11)    19 (-3,11)    23 (-1,11)
+	###          20 (-5,12)    21 (-3,12)
+	###                 22 (-4,13)          <- needs 20 and 21
+	##############################################################################
+
+# 14. Society of Solidarity (70 days)
+focus = {
+	id = PUSSR_society_of_solidarity
+	icon = GFX_SOV_expand_the_agitprop_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 9
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_MANPOWER }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_solidarity_created_tt
+		hidden_effect = {
+			set_variable = { PUSSR_sol_conscription = 0.01 }
+			add_dynamic_modifier = { modifier = PUSSR_soviet_solidarity }
+		}
+		unlock_decision_category_tooltip = SOV_propaganda_campaigns
+		custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
+		hidden_effect = {
+			SOV_unlock_propaganda_campaign_slot_effect = yes
+		}
+	}
+}
+
+# 15. Gender Equality (35 days)
+focus = {
+	id = PUSSR_gender_equality
+	icon = GFX_focus_ARG_women_in_industry
+	prerequisite = { focus = PUSSR_society_of_solidarity }
+	relative_position_id = PUSSR_critical_theory
+	x = -5
+	y = 10
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		# the bonus belongs to whatever five year plan is in force: every vanilla variant reads these variables,
+		# and the plan of socialist development (economy direction) takes them over
+		custom_effect_tooltip = PUSSR_equality_plan_tt
+		hidden_effect = {
+			add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+		custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
+		hidden_effect = {
+			SOV_unlock_propaganda_campaign_slot_effect = yes
+		}
+	}
+}
+
+# 16. The Komsomol (35 days) - the rewards of the vanilla focus SOV_the_komsomol
+focus = {
+	id = PUSSR_komsomol
+	icon = GFX_SOV_the_komsomol_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_society_of_solidarity }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 10
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
+
+	completion_reward = {
+		add_political_power = 50
+		add_popularity = {
+			ideology = communism
+			popularity = 0.1
+		}
+
+		custom_effect_tooltip = unlock_propaganda_campaign_tt
+		unlock_decision_tooltip = SOV_propaganda_knowledge
+		unlock_decision_tooltip = SOV_propaganda_builders_of_communism
+		unlock_decision_tooltip = SOV_propaganda_sweep_scum_out
+		custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
+		SOV_unlock_propaganda_campaign_slot_effect = yes
+	}
+}
+
+# 17. Democratise the Trade Unions (35 days)
+focus = {
+	id = PUSSR_democratise_trade_unions
+	icon = GFX_SOV_the_trade_union_as_labor_organizer_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_society_of_solidarity }
+	relative_position_id = PUSSR_critical_theory
+	x = -1
+	y = 10
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = { # Tomsky as an advisor; without him Smirnov, without both Voznesensky
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_union_leader_tt
+			PUSSR_union_leader_hired = yes
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		PUSSR_make_union_organizer_effect = yes
+		custom_effect_tooltip = PUSSR_solidarity_unions_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sol_max_eff = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 18. Fight Ethnic Discrimination (35 days)
+focus = {
+	id = PUSSR_fight_ethnic_discrimination
+	icon = GFX_focus_BEL_expression_of_belgian_unity
+	prerequisite = { focus = PUSSR_gender_equality }
+	relative_position_id = PUSSR_critical_theory
+	x = -5
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_cultural_integration_unlocked_tt
+	}
+}
+
+# 19. Reform of Humanities Education (35 days)
+focus = {
+	id = PUSSR_humanities_education_reform
+	icon = GFX_focus_generic_education
+	prerequisite = { focus = PUSSR_komsomol }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_solidarity_education_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sol_cg = 0.05 }
+			add_to_variable = { PUSSR_sol_research = 0.04 }
+			add_to_variable = { PUSSR_sol_pol_adv = -0.5 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 23. The Law on Factory Committees (35 days)
+focus = {
+	id = PUSSR_factory_committees_law
+	icon = GFX_focus_generic_worker_administration
+	prerequisite = { focus = PUSSR_democratise_trade_unions }
+	relative_position_id = PUSSR_critical_theory
+	x = -1
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_solidarity_committees_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sol_cg = 0.05 }
+			add_to_variable = { PUSSR_sol_factory = 0.05 }
+			add_to_variable = { PUSSR_sol_dockyard = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 20. Freedom of Conscience (35 days)
+focus = {
+	id = PUSSR_freedom_of_conscience
+	icon = GFX_focus_ROM_appease_the_church
+	prerequisite = { focus = PUSSR_fight_ethnic_discrimination }
+	relative_position_id = PUSSR_critical_theory
+	x = -5
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_cultural_integration_upgraded_tt
+	}
+}
+
+# 21. Freedom of the Press (35 days)
+focus = {
+	id = PUSSR_freedom_of_the_press
+	icon = GFX_focus_generic_printing_press
+	prerequisite = { focus = PUSSR_humanities_education_reform }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_solidarity_press_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sol_intel = 20 }
+			add_to_variable = { PUSSR_sol_surrender = 0.10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 22. Struggle for Cultural Hegemony (70 days)
+focus = {
+	id = PUSSR_cultural_hegemony
+	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_freedom_of_conscience }
+	prerequisite = { focus = PUSSR_freedom_of_the_press }
+	relative_position_id = PUSSR_critical_theory
+	x = -4
+	y = 13
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		add_research_slot = 1
+		custom_effect_tooltip = PUSSR_hegemony_opinion_tt
+		hidden_effect = {
+			every_other_country = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = PUSSR_cultural_hegemony_opinion
+				}
+			}
+		}
+	}
+}

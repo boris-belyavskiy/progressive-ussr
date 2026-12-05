@@ -1,0 +1,24 @@
+###############################################################################
+# Progressive USSR - social direction: dynamic texts
+###############################################################################
+
+# Focus 17: whom the focus asks for (see PUSSR_union_leader_hired)
+defined_text = {
+	name = GetPUSSRUnionLeaderRequirement
+
+	text = {
+		trigger = { PUSSR_tomsky_alive = yes }
+		localization_key = PUSSR_union_tomsky_needed
+	}
+	text = {
+		trigger = { PUSSR_smirnov_alive = yes }
+		localization_key = PUSSR_union_smirnov_needed
+	}
+	text = {
+		trigger = { PUSSR_voznesensky_alive = yes }
+		localization_key = PUSSR_union_voznesensky_needed
+	}
+	text = {
+		localization_key = PUSSR_union_nobody_left
+	}
+}

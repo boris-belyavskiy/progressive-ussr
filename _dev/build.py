@@ -3,7 +3,7 @@
     python -I -X utf8 _dev/build.py            (then: python -I -X utf8 _dev/validate.py)
     Optional: --game "<path to Hearts of Iron IV>"
 
-HOI4 can only override whole files, so six vanilla files are regenerated from the installed game
+HOI4 can only override whole files, so nine vanilla files are regenerated from the installed game
 (vanilla itself is never touched; pristine copies are kept in _dev/vanilla/<game version>/):
 
   common/national_focus/soviet.txt
@@ -23,6 +23,10 @@ HOI4 can only override whole files, so six vanilla files are regenerated from th
       vanilla + the headers of the building groups stand in the middle of their plates (two lines in Russian)
   interface/nationalfocusview.gui
       vanilla + a scroll bar on the description of a focus (long descriptions were cut off)
+  common/decisions/SOV.txt, common/decisions/categories/SOV_decision_categories.txt
+      vanilla + our social focuses open the agitprop window, its campaigns and the Komsomol campaigns
+  common/scripted_localisation/NSB_soviet_scripted_loc.txt
+      vanilla + the texts of the locked slots of the propaganda window name our focuses on our path
 
 Our own focus tree, generated from _dev/src/PUSSR_focuses*.txt:
 
@@ -498,6 +502,57 @@ def patch_characters(text, ver):
         edits.append((o, o, f'\n\t\t\t\tif = {{ # PUSSR\n\t\t\t\t\tlimit = {{ NOT = {{ has_completed_focus = {EXILE_FOCUS} }} }}'))
         edits.append((c, c, '\t}\n\t\t\t\tis_country_leader = no # PUSSR\n\t\t\t'))
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
+
+
+# ---------------------------------------------------------------- agitprop (social direction)
+# vanilla focus -> our focus that counts as it
+AGITPROP = ('SOV_expand_the_agitprop', 'PUSSR_society_of_solidarity')
+KOMSOMOL = ('SOV_the_komsomol', 'PUSSR_komsomol')
+# vanilla scripted text -> (condition, text) put before the vanilla ones
+SLOT_TEXTS = {
+    'GetCollectivistAndPossitiveFocuses': [  # the second slot
+        ('has_completed_focus = PUSSR_gender_equality', 'SOV_paranoia_tooltip_null'),
+        ('has_completed_focus = PUSSR_critical_theory', 'PUSSR_slot_locked_equality')],
+    'GetKomsomolFocus': [  # the third slot
+        ('has_completed_focus = PUSSR_komsomol', 'SOV_paranoia_tooltip_null'),
+        ('has_completed_focus = PUSSR_critical_theory', 'PUSSR_slot_locked_komsomol')],
+    'GetPropagandaCampaignsRequirementTooltip': [
+        ('has_completed_focus = PUSSR_society_of_solidarity', 'propaganda_campaign_requirement_met_tt'),
+        ('has_completed_focus = PUSSR_critical_theory', 'PUSSR_propaganda_requirement_not_met_tt')],
+}
+
+
+def our_focus_counts(text, pair, expected, where):
+    """In every vanilla condition "OR = { has_completed_focus = <vanilla> ..." our focus counts too."""
+    vanilla, ours = pair
+    new, n = re.subn(r'(OR = \{[^\n]*\n(\t+))has_completed_focus = %s\b' % vanilla,
+                     lambda m: f'{m.group(1)}has_completed_focus = {ours} # PUSSR\n{m.group(2)}has_completed_focus = {vanilla}',
+                     text)
+    if n != expected:
+        raise SystemExit(f'{where}: {n} conditions with {vanilla}, expected {expected} - vanilla changed, review build.py')
+    return new
+
+
+def patch_decisions_sov(text, ver):
+    text = our_focus_counts(text, AGITPROP, 9, 'decisions/SOV.txt')
+    text = our_focus_counts(text, KOMSOMOL, 3, 'decisions/SOV.txt')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
+def patch_sov_decision_categories(text, ver):
+    return VANILLA_HEADER.format(ver=ver) + our_focus_counts(text, AGITPROP, 1, 'SOV_decision_categories.txt')
+
+
+def patch_nsb_soviet_scripted_loc(text, ver):
+    for name, rows in SLOT_TEXTS.items():
+        found = list(re.finditer(r'(?m)^\tname = %s\b[^\n]*\n' % name, text))
+        if len(found) != 1:
+            raise SystemExit(f'NSB_soviet_scripted_loc.txt: {name} found {len(found)} times - vanilla changed?')
+        add = ''.join(f'\ttext = {{ # PUSSR\n\t\ttrigger = {{ {cond} }}\n\t\tlocalization_key = {key}\n\t}}\n'
+                      for cond, key in rows)
+        at = found[0].end()
+        text = text[:at] + add + text[at:]
+    return VANILLA_HEADER.format(ver=ver) + text
 
 
 # ---------------------------------------------------------------- focus view
@@ -1005,26 +1060,26 @@ def main():
 
     n_states = check_zones(a.game)
 
-    files = ['common/national_focus/soviet.txt', 'common/scripted_effects/SOV_scripted_effects.txt',
-             'history/countries/SOV - Soviet union.txt', 'interface/nationalfocusview.gui',
-             'common/characters/SOV.txt', 'interface/countryconstructionsview.gui']
-    for rel in files:  # keep pristine vanilla copies for this game version
-        dst = os.path.join(HERE, 'vanilla', ver, rel)
-        if not os.path.exists(dst):
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(os.path.join(a.game, rel), dst)
-
     # one focus source per direction: PUSSR_focuses.txt first (it holds the root), then PUSSR_focuses_<direction>.txt
     focus_src = '\n'.join(read(p).rstrip() for p in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))))
-    patchers = [lambda t: patch_soviet_focus(t, ver),
-                lambda t: patch_scripted_effects(t, ver),
-                lambda t: patch_history(t, ver),
-                lambda t: patch_focus_gui(t, ver),
-                lambda t: patch_characters(t, ver),
-                lambda t: patch_construction_gui(t, ver)]
+    patches = [  # one vanilla file - one patch function
+        ('common/national_focus/soviet.txt', lambda t: patch_soviet_focus(t, ver)),
+        ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
+        ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
+        ('interface/nationalfocusview.gui', lambda t: patch_focus_gui(t, ver)),
+        ('common/characters/SOV.txt', lambda t: patch_characters(t, ver)),
+        ('interface/countryconstructionsview.gui', lambda t: patch_construction_gui(t, ver)),
+        ('common/decisions/SOV.txt', lambda t: patch_decisions_sov(t, ver)),
+        ('common/decisions/categories/SOV_decision_categories.txt', lambda t: patch_sov_decision_categories(t, ver)),
+        ('common/scripted_localisation/NSB_soviet_scripted_loc.txt', lambda t: patch_nsb_soviet_scripted_loc(t, ver)),
+    ]
     hidden = set()
-    for rel, patch in zip(files, patchers):
+    for rel, patch in patches:
         src = os.path.join(a.game, rel)
+        copy = os.path.join(HERE, 'vanilla', ver, rel)  # keep pristine vanilla copies for this game version
+        if not os.path.exists(copy):
+            os.makedirs(os.path.dirname(copy), exist_ok=True)
+            shutil.copyfile(src, copy)
         out = patch(read(src))
         if isinstance(out, tuple):
             out, hidden = out

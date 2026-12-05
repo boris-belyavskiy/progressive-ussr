@@ -1,0 +1,10 @@
+###############################################################################
+# Progressive USSR - social direction: opinions
+###############################################################################
+opinion_modifiers = {
+
+	# Focus 22 "Struggle for Cultural Hegemony": every country thinks better of us, for good
+	PUSSR_cultural_hegemony_opinion = {
+		value = 40
+	}
+}

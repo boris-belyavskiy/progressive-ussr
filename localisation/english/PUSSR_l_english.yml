@@ -547,3 +547,57 @@
  MAPMODE_PUSSR_OPPOSITION_MAP_MODE_DESCRIPTION:0 "Headquarters - gold, opposition regions - red with an outline, regions of the terror - dark grey; the rest are coloured by the weight of the region."
  pussr_opposition_map_mode_tooltip:0 "Opposition"
  pussr_opposition_map_mode_tooltip_delayed:0 "Shows the opposition territory and the regions hit by Stalin's terror."
+
+ # Social focuses
+ PUSSR_society_of_solidarity:0 "Society of Solidarity"
+ PUSSR_society_of_solidarity_desc:0 "One of the main goals of communism is to overcome alienation: of one person from another, of the worker from the product of labour and from the consumer, and of the consumer from the producer. We will build a society in which people feel included, protected and free. To do that we must defeat discrimination, widen the freedoms within reach and develop a humanist, socialist education."
+ PUSSR_gender_equality:0 "Gender Equality"
+ PUSSR_gender_equality_desc:0 "A law on the equality of men and women is not enough. We have to remove what makes women vulnerable: protection from domestic violence, a compulsory parental leave part of which the father must take (so that men and women are equal in the eyes of an employer), simpler divorce, legal abortion, no limits on the choice of profession, quotas for women in leading posts, and Party courses in housekeeping for men. The whole Soviet economy belongs to the people, and the people must feel that opportunities are equal."
+ PUSSR_komsomol:0 "$SOV_the_komsomol$"
+ PUSSR_komsomol_desc:0 "$SOV_the_komsomol_desc$"
+ PUSSR_democratise_trade_unions:0 "Democratise the Trade Unions"
+ PUSSR_democratise_trade_unions_desc:0 "The trade unions become non-governmental, non-profit organisations. Together with the bodies of the Academy of Sciences of the USSR they nominate candidates to the upper house of the Supreme Soviet, the House of Professionals. Membership is voluntary, the unions have the right to strike, and no employer may keep workers from joining them."
+ PUSSR_fight_ethnic_discrimination:0 "Fight Ethnic Discrimination"
+ PUSSR_fight_ethnic_discrimination_desc:0 "There are no \"junior\" and \"senior\", no \"developed\" and \"backward\" peoples. Anyone can master the achievements of science and technology given the training and the means. Differences of culture and tradition may hold hidden knowledge of how to run an economy and adapt to one's surroundings, and they make the life of a Soviet citizen brighter and conversation more interesting. This holds for differences of nation and of race alike. New laws will let people go to court against discrimination: at work, at home and in the press."
+ PUSSR_humanities_education_reform:0 "Reform of Humanities Education"
+ PUSSR_humanities_education_reform_desc:0 "Schools, colleges and universities will teach the social sciences. They will have psychologists for individual consultations and a practical course in social psychology. Let Soviet citizens learn critical social theory from the school bench, and with it how to make friends, settle conflicts and lead. A better system of education will need investment, but it is worth it."
+ PUSSR_freedom_of_conscience:0 "Freedom of Conscience"
+ PUSSR_freedom_of_conscience_desc:0 "The Party holds to scientific atheism, but forced conversion is not our method. Instead the Party will press the struggle for cultural hegemony through research in the social sciences, through the schools and through Party classes. Any faith other than scientific atheism remains grounds for expulsion from the Party and bars its holder from elected bodies and state office. But religious institutions will go on working, and every confession keeps the right to preach and express itself. A Council of Faith, elected from all the confessions of the USSR, will advise the Supreme Soviet."
+ PUSSR_freedom_of_the_press:0 "Freedom of the Press"
+ PUSSR_freedom_of_the_press_desc:0 "We will allow private mass media, including media funded from abroad. The Council of Ministers, headed by the Politburo, keeps its power to regulate subjects and tone, and foreign funding of the media is capped."
+ PUSSR_cultural_hegemony:0 "Struggle for Cultural Hegemony"
+ PUSSR_cultural_hegemony_desc:0 "We will build our ideological work on the theory of comrade Gramsci. We will widen the funding of research that helps to build a communist society, hold international scientific and industrial conferences and extend the broadcasting of the state media. We will bring the foremost achievements of science to the Soviet people and the whole world and teach better ways of organising life. Communism will win not by violence but by proving the advantages of our Soviet system."
+ PUSSR_factory_committees_law:0 "The Law on Factory Committees"
+ PUSSR_factory_committees_law_desc:0 "Every medium and large enterprise must share part of its profit among all its employees: medium ones at least 15%, large ones at least 7%. Factory committees are set up at all of them, made up of workers who hold no managerial post. Their representatives sit on the board of directors with a vote on organisational decisions and a veto on bankruptcy and restructuring. Members of a factory committee must be members of the Party."
+
+ # Soviet Solidarity
+ PUSSR_soviet_solidarity:0 "Soviet Solidarity"
+ PUSSR_soviet_solidarity_desc:0 "Communism is when people feel for one another and think of one another, whatever they do. We will turn the slogan into daily practice: by fighting discrimination, widening civil liberties and teaching critical social theory."
+ PUSSR_solidarity_created_tt:0 "Adds the national spirit §Y$PUSSR_soviet_solidarity$§!:\nRecruitable Population: §G+1.0%§!"
+ PUSSR_solidarity_intro:0 "Modify the national spirit §Y$PUSSR_soviet_solidarity$§! by:"
+ PUSSR_solidarity_unions_tt:0 "$PUSSR_solidarity_intro$\n£prod_eff_cap Production Efficiency Cap: §G+5.00%§!"
+ PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nConsumer Goods Factories: §R+5.0%§!\nResearch Speed: §G+4.0%§!\nPolitical Advisor Cost: §G-50%§!"
+ PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nConsumer Goods Factories: §R+5.0%§!\nFactory Output: §G+5.00%§!\nDockyard Output: §G+5.00%§!"
+ PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nCivilian Intel to Others: §R+20.0%§!\nSurrender Limit: §G+10.00%§!"
+ PUSSR_equality_plan_tt:0 "$SOV_modify_fyp_ns_intro$\n£prod_eff Production Efficiency Growth: §G+5.00%§!"
+
+ # Trade unions
+ PUSSR_union_organizer:0 "Union Organiser"
+ PUSSR_union_leader_tt:0 "[SOV.GetPUSSRUnionLeaderRequirement]"
+ PUSSR_union_tomsky_needed:0 "§Y$SOV_mikhail_tomsky$§! is hired as an advisor"
+ PUSSR_union_smirnov_needed:0 "Without Tomsky: §Y$SOV_ivan_smirnov$§! is hired as an advisor"
+ PUSSR_union_voznesensky_needed:0 "Without Tomsky and Smirnov: §Y$SOV_nikolay_voznesensky$§! is hired as an advisor"
+ PUSSR_union_nobody_left:0 "§RNeither Tomsky, Smirnov nor Voznesensky is left§!"
+
+ # Garrison and opinion
+ PUSSR_cultural_integration:0 "Soviet Cultural Integration"
+ PUSSR_cultural_integration_2:0 "$PUSSR_cultural_integration$"
+ PUSSR_cultural_integration_unlocked_tt:0 "Unlocks the occupation law §Y$PUSSR_cultural_integration$§!"
+ PUSSR_cultural_integration_upgraded_tt:0 "The occupation law §Y$PUSSR_cultural_integration$§! changes:\nResistance Target: §G-15%§!\nLocal Resources: §G+30%§!\nLocal Factories: §G+20%§!"
+ PUSSR_hegemony_opinion_tt:0 "Every country: opinion of us §G+40§!"
+ PUSSR_cultural_hegemony_opinion:0 "Soviet Cultural Hegemony"
+
+ # Agitprop slots
+ PUSSR_slot_locked_equality:0 "\n  $PUSSR_gender_equality$"
+ PUSSR_slot_locked_komsomol:0 "\n  $SOV_the_komsomol$"
+ PUSSR_propaganda_requirement_not_met_tt:0 "§RPropaganda campaigns require having completed focus§! '§Y$PUSSR_society_of_solidarity$§!'."

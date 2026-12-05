@@ -366,6 +366,26 @@ def main():
                 need |= {idea, idea + '_desc'}
     for p, tree in ours('common/country_leader').items():
         need |= {k for k, o, v, l in first(tree, 'leader_traits', [])}
+    for sub in ('common/dynamic_modifiers', 'common/occupation_laws'):
+        for p, tree in ours(sub).items():
+            need |= {k for k, o, v, l in tree if k}
+    for p, tree in ours('common/opinion_modifiers').items():
+        need |= {k for k, o, v, l in first(tree, 'opinion_modifiers', [])}
+    # a variable of our dynamic modifiers that nothing ever sets would silently stay zero
+    set_vars = set()
+    for p, tree in own.items():
+        for k, o, v, l in walk(tree):
+            if k in ('set_variable', 'add_to_variable') and isinstance(v, list):
+                set_vars.update(k2 for k2, o2, v2, l2 in v if k2)
+    for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
+        for k, o, v, l in walk(parse(read(src))):
+            if k in ('set_variable', 'add_to_variable') and isinstance(v, list):
+                set_vars.update(k2 for k2, o2, v2, l2 in v if k2)
+    for p, tree in ours('common/dynamic_modifiers').items():
+        for name, o, body, l in tree:
+            for k, o2, v, l2 in body:
+                if isinstance(v, str) and v.startswith('PUSSR_') and v not in set_vars:
+                    err(f'{name}: variable {v} is never set ({rel(p)}:{l2})')
     for p, tree in ours('common/characters').items():
         for k, o, v, l in first(tree, 'characters', []):
             need.add(first(v, 'name'))

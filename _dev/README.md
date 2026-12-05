@@ -41,6 +41,7 @@
 | `events/PUSSR_events.txt`, `common/on_actions/PUSSR_on_actions.txt`, `common/scripted_localisation/PUSSR_scripted_loc.txt` | события, обработчики, динамические тексты |
 | `common/ideas/PUSSR_ideas.txt` | ступени «Родины революции» |
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
+| `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
 | `_dev/build.py` | генераторы; читать по функциям (`patch_…`, `gen_…`), не целиком |
 
 Генерируются — руками не править, в первой строке у них стоит GENERATED:
@@ -51,7 +52,9 @@
   (по одной строке-«крючку» в четырёх эффектах чисток), `history/countries/SOV - Soviet union.txt` (герой нанят
   с начала игры и защищён от случайных чисток), `common/characters/SOV.txt` (фокус 12 снимает ванильные условия найма
   у 15 противников Сталина), `interface/countryconstructionsview.gui` (подписи групп зданий по центру
-  плашек), `interface/nationalfocusview.gui` (описание фокуса выше и с прокруткой).
+  плашек), `common/decisions/SOV.txt`, `common/decisions/categories/SOV_decision_categories.txt` и
+  `common/scripted_localisation/NSB_soviet_scripted_loc.txt` (наши социальные фокусы открывают окно агитпропа,
+  его кампании и кампании комсомола; подсказки закрытых ячеек называют наши фокусы), `interface/nationalfocusview.gui` (описание фокуса выше и с прокруткой).
 - Из `PUSSR_focuses*.txt`: `common/national_focus/PUSSR_focus_tree.txt` — наше древо: корень (общий фокус обоих
   древ, при взятии грузит это древо), наши ветки и ванильные ветки, скрытые, чтобы взятые раньше остались
   выполненными; окно непрерывных фокусов слева вверху.
@@ -132,6 +135,12 @@
   Проверяет `validate.py`; он же сверяет, что ванильное древо стоит как в игре (04.12.2026).
 - Наши фокусы лежат в своём древе; под окном непрерывных фокусов (770×380 точек, клетка 96×130) фокусов быть
   не должно (04.12.2026).
+
+Социальные механики
+- «Советская солидарность» — динамический модификатор на переменных `PUSSR_sol_*`, как ванильная пятилетка;
+  прибавки копятся, после правки переменных — `force_update_dynamic_modifier`. Проверяет `validate.py`
+  (переменная модификатора, которую никто не задаёт) (04.12.2026).
+- Бонус пятилетке добавляется в переменные `SOV_fyp_*`: их читают все ванильные варианты плана (04.12.2026).
 
 Гражданская война и персонажи
 - Параметры `capital` и `prioritize` у `start_civil_war` не сработали: столицу сталинистов ставим явным перебором

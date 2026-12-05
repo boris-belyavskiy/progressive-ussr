@@ -1,0 +1,38 @@
+###############################################################################
+# Progressive USSR - social direction: effects. All: COUNTRY scope (SOV).
+###############################################################################
+
+# Focus 17: the union leader becomes the "Union Organiser". Tomsky gives up his
+# vanilla trade union trait for it (as in the vanilla focus
+# SOV_the_trade_union_as_labor_organizer), the others gain it on top of theirs
+PUSSR_make_union_organizer_effect = {
+	if = {
+		limit = { PUSSR_tomsky_alive = yes }
+		remove_trait = {
+			character = SOV_mikhail_tomsky
+			slot = political_advisor
+			trait = right_trade_unionist
+		}
+		add_trait = {
+			character = SOV_mikhail_tomsky
+			slot = political_advisor
+			trait = PUSSR_union_organizer
+		}
+	}
+	else_if = {
+		limit = { PUSSR_smirnov_alive = yes }
+		add_trait = {
+			character = SOV_ivan_smirnov
+			slot = political_advisor
+			trait = PUSSR_union_organizer
+		}
+	}
+	else_if = {
+		limit = { PUSSR_voznesensky_alive = yes }
+		add_trait = {
+			character = SOV_nikolay_voznesensky
+			slot = political_advisor
+			trait = PUSSR_union_organizer
+		}
+	}
+}

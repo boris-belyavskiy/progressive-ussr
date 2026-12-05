@@ -1,0 +1,19 @@
+###############################################################################
+# Progressive USSR - social direction: traits
+###############################################################################
+leader_traits = {
+
+	# Focus 17 "Democratise the Trade Unions": the numbers of the vanilla
+	# "Chairman of the Unions" (chair_of_the_unions)
+	PUSSR_union_organizer = {
+		random = no
+		sprite = 13
+		industrial_capacity_factory = 0.1
+		production_factory_max_efficiency_factor = 0.15
+		line_change_production_efficiency_factor = 0.1
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

@@ -1,0 +1,55 @@
+###############################################################################
+# Progressive USSR - social direction: the garrison "Soviet Cultural Integration"
+# Focus 18 opens it, built like the vanilla "Local Autonomy"
+# (autonomous_occupation). Focus 20 replaces it by the second form: the smaller
+# garrison and the compliance stay (the author), the resistance target turns into
+# -15% and local resources and factories are added (the numbers of the vanilla
+# "Liberated Workers"). Regions move over by themselves (fallback_law).
+###############################################################################
+
+PUSSR_cultural_integration = {
+	icon = 2
+	sound_effect = "Martial_Law_Interface_Autonomous_Occupation_Unique_DEM"
+
+	visible = {
+		original_tag = SOV
+		has_completed_focus = PUSSR_fight_ethnic_discrimination
+		NOT = { has_completed_focus = PUSSR_freedom_of_conscience }
+	}
+
+	fallback_law = PUSSR_cultural_integration_2
+
+	state_modifier = {
+		resistance_target 				= 0.10
+		compliance_gain 				= 0.02
+		required_garrison_factor 		= -0.40
+		resistance_damage_to_garrison 	= -0.25
+	}
+
+	ai_will_do = {
+		base = 200
+	}
+}
+
+PUSSR_cultural_integration_2 = {
+	icon = 2
+	sound_effect = "Martial_Law_Interface_Autonomous_Occupation_Unique_DEM"
+
+	visible = {
+		original_tag = SOV
+		has_completed_focus = PUSSR_freedom_of_conscience
+	}
+
+	state_modifier = {
+		resistance_target 				= -0.15
+		compliance_gain 				= 0.02
+		required_garrison_factor 		= -0.40
+		resistance_damage_to_garrison 	= -0.25
+		local_resources 				= 0.3
+		local_factories 				= 0.2
+	}
+
+	ai_will_do = {
+		base = 200
+	}
+}

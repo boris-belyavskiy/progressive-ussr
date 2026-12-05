@@ -1,0 +1,184 @@
+# TEMPORARY integration test (never ships with the mod): the social branch (focuses 14-23): Soviet Solidarity,
+# the five year plan bonus, the agitprop slots, the union leader, the garrison, the research slot, opinions.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST K start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				complete_national_focus = PUSSR_society_of_solidarity
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_soviet_solidarity } }
+					log = "PUSSRTEST K ok: focus 14 adds Soviet Solidarity"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 14 adds Soviet Solidarity: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sol_conscription > 0.009000000000000001 } check_variable = { PUSSR_sol_conscription < 0.011 } }
+					log = "PUSSRTEST K ok: focus 14: conscription 0.01"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 14: conscription 0.01: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_poster_left_icon_frame = SOV_propaganda_empty_slot_index } }
+					log = "PUSSRTEST K ok: focus 14 opens the first agitprop slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 14 opens the first agitprop slot: NOT true"
+				}
+				set_temp_variable = { t_fyp = SOV_fyp_production_factory_efficiency_gain_factor }
+				complete_national_focus = PUSSR_gender_equality
+				set_temp_variable = { t_diff = SOV_fyp_production_factory_efficiency_gain_factor }
+				subtract_from_temp_variable = { t_diff = t_fyp }
+				log = "PUSSRTEST K five year plan efficiency gain: [?t_fyp] -> [?SOV_fyp_production_factory_efficiency_gain_factor]"
+				if = {
+					limit = { check_variable = { t_diff > 0.049 } check_variable = { t_diff < 0.051000000000000004 } }
+					log = "PUSSRTEST K ok: focus 15 adds 0.05 to the five year plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 15 adds 0.05 to the five year plan: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_poster_center_icon_frame = SOV_propaganda_empty_slot_index } }
+					log = "PUSSRTEST K ok: focus 15 opens the second agitprop slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 15 opens the second agitprop slot: NOT true"
+				}
+				complete_national_focus = PUSSR_komsomol
+				if = {
+					limit = { check_variable = { SOV_poster_right_icon_frame = SOV_propaganda_empty_slot_index } }
+					log = "PUSSRTEST K ok: the Komsomol opens the third agitprop slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Komsomol opens the third agitprop slot: NOT true"
+				}
+				if = {
+					limit = { NOT = { PUSSR_union_leader_hired = yes } }
+					log = "PUSSRTEST K ok: focus 17 is closed while Tomsky is not hired"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 17 is closed while Tomsky is not hired: NOT true"
+				}
+				activate_advisor = SOV_mikhail_tomsky
+				if = {
+					limit = { PUSSR_union_leader_hired = yes }
+					log = "PUSSRTEST K ok: focus 17 opens with Tomsky hired"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 17 opens with Tomsky hired: NOT true"
+				}
+				SOV_mikhail_tomsky = { set_character_flag = SOV_character_purged_flag }
+				if = {
+					limit = { NOT = { PUSSR_union_leader_hired = yes } }
+					log = "PUSSRTEST K ok: without Tomsky focus 17 asks for Smirnov"
+				}
+				else = {
+					log = "PUSSRTEST ERROR without Tomsky focus 17 asks for Smirnov: NOT true"
+				}
+				activate_advisor = SOV_ivan_smirnov
+				if = {
+					limit = { PUSSR_union_leader_hired = yes }
+					log = "PUSSRTEST K ok: focus 17 opens with Smirnov hired"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 17 opens with Smirnov hired: NOT true"
+				}
+				SOV_ivan_smirnov = { set_character_flag = SOV_character_purged_flag }
+				SOV_nikolay_voznesensky = { set_character_flag = SOV_character_purged_flag }
+				if = {
+					limit = { NOT = { PUSSR_union_leader_hired = yes } }
+					log = "PUSSRTEST K ok: with all three gone focus 17 stays closed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR with all three gone focus 17 stays closed: NOT true"
+				}
+				SOV_mikhail_tomsky = { clr_character_flag = SOV_character_purged_flag }
+				SOV_ivan_smirnov = { clr_character_flag = SOV_character_purged_flag }
+				SOV_nikolay_voznesensky = { clr_character_flag = SOV_character_purged_flag }
+				complete_national_focus = PUSSR_democratise_trade_unions
+				if = {
+					limit = { SOV_mikhail_tomsky = { has_trait = PUSSR_union_organizer NOT = { has_trait = right_trade_unionist } } }
+					log = "PUSSRTEST K ok: Tomsky is the Union Organiser instead of the trade unionist"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Tomsky is the Union Organiser instead of the trade unionist: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sol_max_eff > 0.049 } check_variable = { PUSSR_sol_max_eff < 0.051000000000000004 } }
+					log = "PUSSRTEST K ok: focus 17: efficiency cap 0.05"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 17: efficiency cap 0.05: NOT true"
+				}
+				complete_national_focus = PUSSR_fight_ethnic_discrimination
+				set_occupation_law = PUSSR_cultural_integration
+				if = {
+					limit = { occupation_law = PUSSR_cultural_integration }
+					log = "PUSSRTEST K ok: focus 18 opens the cultural integration garrison"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 18 opens the cultural integration garrison: NOT true"
+				}
+				complete_national_focus = PUSSR_humanities_education_reform
+				if = {
+					limit = { check_variable = { PUSSR_sol_research > 0.039 } check_variable = { PUSSR_sol_research < 0.041 } check_variable = { PUSSR_sol_pol_adv > -0.501 } check_variable = { PUSSR_sol_pol_adv < -0.499 } check_variable = { PUSSR_sol_cg > 0.049 } check_variable = { PUSSR_sol_cg < 0.051000000000000004 } }
+					log = "PUSSRTEST K ok: focus 19: research 0.04, advisor cost -0.5, consumer goods 0.05"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 19: research 0.04, advisor cost -0.5, consumer goods 0.05: NOT true"
+				}
+				complete_national_focus = PUSSR_factory_committees_law
+				if = {
+					limit = { check_variable = { PUSSR_sol_cg > 0.099 } check_variable = { PUSSR_sol_cg < 0.101 } check_variable = { PUSSR_sol_factory > 0.049 } check_variable = { PUSSR_sol_factory < 0.051000000000000004 } check_variable = { PUSSR_sol_dockyard > 0.049 } check_variable = { PUSSR_sol_dockyard < 0.051000000000000004 } }
+					log = "PUSSRTEST K ok: focus 23: consumer goods 0.10, factory 0.05, dockyard 0.05"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 23: consumer goods 0.10, factory 0.05, dockyard 0.05: NOT true"
+				}
+				complete_national_focus = PUSSR_freedom_of_conscience
+				complete_national_focus = PUSSR_freedom_of_the_press
+				if = {
+					limit = { check_variable = { PUSSR_sol_intel > 19.999 } check_variable = { PUSSR_sol_intel < 20.001 } check_variable = { PUSSR_sol_surrender > 0.099 } check_variable = { PUSSR_sol_surrender < 0.101 } }
+					log = "PUSSRTEST K ok: focus 21: intel 20, surrender 0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 21: intel 20, surrender 0.10: NOT true"
+				}
+				set_temp_variable = { t_slots = amount_research_slots }
+				complete_national_focus = PUSSR_cultural_hegemony
+				log = "PUSSRTEST K research slots: [?t_slots] -> [?amount_research_slots]"
+				if = {
+					limit = { check_variable = { amount_research_slots > t_slots } }
+					log = "PUSSRTEST K ok: focus 22 adds a research slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 22 adds a research slot: NOT true"
+				}
+				if = {
+					limit = { GER = { has_opinion_modifier = PUSSR_cultural_hegemony_opinion } }
+					log = "PUSSRTEST K ok: focus 22: Germany thinks better of us"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 22: Germany thinks better of us: NOT true"
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { occupation_law = PUSSR_cultural_integration_2 }
+				log = "PUSSRTEST K ok: the garrison moved to its second form [GetDateText]"
+			}
+			else = {
+				log = "PUSSRTEST K weekly: the garrison has not moved to its second form [GetDateText]"
+			}
+			log = "PUSSRTEST K weekly: has solidarity conscription=[?PUSSR_sol_conscription] manpower=[?manpower]"
+		}
+	}
+}

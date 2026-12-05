@@ -1,0 +1,39 @@
+###############################################################################
+# Progressive USSR - social direction: triggers. All: COUNTRY scope (SOV).
+###############################################################################
+
+# "Alive": the character is still ours and was not purged
+PUSSR_tomsky_alive = {
+	has_character = SOV_mikhail_tomsky
+	SOV_mikhail_tomsky = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_smirnov_alive = {
+	has_character = SOV_ivan_smirnov
+	SOV_ivan_smirnov = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_voznesensky_alive = {
+	has_character = SOV_nikolay_voznesensky
+	SOV_nikolay_voznesensky = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+# Focus 17: Tomsky must be a hired advisor; if he is gone - Smirnov; if both are
+# gone - Voznesensky; if all three are gone, the focus stays closed
+PUSSR_union_leader_hired = {
+	if = {
+		limit = { PUSSR_tomsky_alive = yes }
+		SOV_mikhail_tomsky = { is_hired_as_advisor = yes }
+	}
+	else_if = {
+		limit = { PUSSR_smirnov_alive = yes }
+		SOV_ivan_smirnov = { is_hired_as_advisor = yes }
+	}
+	else_if = {
+		limit = { PUSSR_voznesensky_alive = yes }
+		SOV_nikolay_voznesensky = { is_hired_as_advisor = yes }
+	}
+	else = {
+		always = no
+	}
+}
