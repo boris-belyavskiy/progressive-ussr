@@ -586,11 +586,11 @@
  PUSSR_far_east_development:0 "Development of the Far East"
  PUSSR_far_east_development_desc:0 "The Far East must not remain a backwater. Roads and new building sites will draw people and capital there and strengthen our position on the Pacific."
  PUSSR_heavy_industry_investment:0 "Investment in Heavy Industry"
- PUSSR_heavy_industry_investment_desc:0 "The regions we have prepared will receive state investment: where the roads are laid and the sites are cleared, new plants will rise."
+ PUSSR_heavy_industry_investment_desc:0 "The regions now have their infrastructure, and the technical schools and universities are turning out skilled people. Now we move on to building factories and plants. The Gosplan project covers whole chains of added value: from the processing of raw materials to the making of machine tools and consumer goods. To save time, the plan includes buying equipment abroad."
  PUSSR_performance_wages:0 "Performance Pay for Civil Servants"
- PUSSR_performance_wages_desc:0 "The pay of managers and officials will depend on the results of their work, as confirmed by the audit of the Supreme Soviet. Those who save resources and reach their goals will earn more."
+ PUSSR_performance_wages_desc:0 "The logic of dialectical materialism suggests that labour should be rewarded in proportion to its result. That includes the highest leaders and the elected representatives of the people. At the start of every new convocation and term of office Gosplan and the committees of the Supreme Soviet will model how the country would develop by inertia. Officials and work collectives will then draw up plans for their term that go beyond it. At the end of the term independent assessors will compare the result with the inertial scenario and reward those who did the work in proportion to what they achieved. The Supreme Soviet will assess the Politburo and the other way round, but only for 50% of the reward. The other 50% will be decided by popular vote, together with the election of the new convocation of deputies."
  PUSSR_privatise_large_industry:0 "Privatise Large Industry"
- PUSSR_privatise_large_industry_desc:0 "Large enterprises may pass into private hands on the same terms as medium ones: with factory committees, and also with a compulsory state share and a veto on key questions."
+ PUSSR_privatise_large_industry_desc:0 "Our economy has grown much stronger, and our methods of management have proved their worth. The time has come to privatise large industry. Every large enterprise is bound by the same requirements: it must have factory committees and share out part of the property among its workers. The state, through the ministry concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of directors. Naturally, some strategically important and secret enterprises remain wholly in the hands of the state."
 
  # Socialist economy and its plan
  PUSSR_socialist_economy:0 "Socialist Economy"

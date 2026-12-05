@@ -65,7 +65,7 @@ SECTIONS = [
          'будет постоянно находиться в состоянии аукциона. Собственник (и арендатор земли) комбинирует '
          'собственность в единый лот и назначает цену. По этой цене рассчитывается государственный налог, а любой '
          'желающий может подать заявку на выкуп лота по установленной цене. Собственник (и арендатор земли) будет '
-         'обязан либо продать лот по заявленной цене, либо увеличить собственность. Исключение для аукциона '
+         'обязан либо продать лот по заявленной цене, либо увеличить стоимость. Исключение для аукциона '
          'составят малые подсобные хозяйства и предприятия – так мы защитим простых граждан и обеспечим '
          'справедливое налогообложение капиталистов.',
          'Land cannot be bought, only leased. All commercial private property and every lease of land will be up '
@@ -86,7 +86,8 @@ SECTIONS = [
         ('PUSSR_oil_production_desc', '$SOV_oil_production_desc$', '$SOV_oil_production_desc$'),
         ('PUSSR_state_reserves', '$SOV_increase_state_reserves$', '$SOV_increase_state_reserves$'),
         ('PUSSR_state_reserves_desc', '$SOV_increase_state_reserves_desc$', '$SOV_increase_state_reserves_desc$'),
-        # new focuses: names from the slides, descriptions written by the agent
+        # new focuses: names from the slides; descriptions of the investment, the pay and the large privatisation
+        # are the author's own, the four development focuses are written by the agent
         ('PUSSR_central_development', 'Центральное развитие', 'Central Development'),
         ('PUSSR_central_development_desc',
          'Великороссия остается сердцем нашей промышленности. Новые дороги, площадки и коммуникации позволят '
@@ -113,23 +114,46 @@ SECTIONS = [
          'and strengthen our position on the Pacific.'),
         ('PUSSR_heavy_industry_investment', 'Инвестиции в тяжелую промышленность', 'Investment in Heavy Industry'),
         ('PUSSR_heavy_industry_investment_desc',
-         'Подготовленные регионы получат государственные инвестиции: там, где уже проложены дороги и расчищены '
-         'площадки, встанут новые заводы.',
-         'The regions we have prepared will receive state investment: where the roads are laid and the sites are '
-         'cleared, new plants will rise.'),
+         'В регионах уже подготовлена инфраструктура, а из училищ и ВУЗов выпускаются квалифицированные кадры. '
+         'Теперь мы перейдем к строительству фабрик и заводов. Проект Госплана включает стройки по целостным '
+         'цепочкам добавленной стоимости: от обработки ресурсов до изготовления станков и товаров народного '
+         'потребления. Для ускорения сроков план включает закупку иностранного оборудования.',
+         'The regions now have their infrastructure, and the technical schools and universities are turning out '
+         'skilled people. Now we move on to building factories and plants. The Gosplan project covers whole chains '
+         'of added value: from the processing of raw materials to the making of machine tools and consumer goods. '
+         'To save time, the plan includes buying equipment abroad.'),
         ('PUSSR_performance_wages', 'Зарплаты госслужащих пропорционально результату',
          'Performance Pay for Civil Servants'),
         ('PUSSR_performance_wages_desc',
-         'Жалованье руководителей и служащих будет зависеть от результатов их работы, подтвержденных аудитом '
-         'Верховного Совета. Тот, кто бережет ресурсы и добивается целей, получит больше.',
-         'The pay of managers and officials will depend on the results of their work, as confirmed by the audit of '
-         'the Supreme Soviet. Those who save resources and reach their goals will earn more.'),
+         'Логика диалектического материализма подсказывает, что труд должен вознаграждаться пропорционально '
+         'результату. Включая высших руководителей и народных избранников. Госплан и комитеты Верховного Совета '
+         'будут готовить модель инерционного развития страны в начале каждого нового созыва и срока службы. Затем '
+         'чиновники и коллективы будут готовить планы развития на срок своих полномочий сверх инерционного. В конце '
+         'срока независимые оценщики будут сравнивать результат с инерционным сценарием и награждать исполнителей '
+         'пропорционально результату. Верховный Совет будет оценивать деятельность Политбюро и наоборот, но лишь '
+         'на 50% от награды. Вторые 50% награды будут решаться на народном голосовании вместе с выбором нового '
+         'созыва депутатов.',
+         'The logic of dialectical materialism suggests that labour should be rewarded in proportion to its result. '
+         'That includes the highest leaders and the elected representatives of the people. At the start of every new '
+         'convocation and term of office Gosplan and the committees of the Supreme Soviet will model how the country '
+         'would develop by inertia. Officials and work collectives will then draw up plans for their term that go '
+         'beyond it. At the end of the term independent assessors will compare the result with the inertial scenario '
+         'and reward those who did the work in proportion to what they achieved. The Supreme Soviet will assess the '
+         'Politburo and the other way round, but only for 50% of the reward. The other 50% will be decided by popular '
+         'vote, together with the election of the new convocation of deputies.'),
         ('PUSSR_privatise_large_industry', 'Приватизация крупной промышленности', 'Privatise Large Industry'),
         ('PUSSR_privatise_large_industry_desc',
-         'Крупные предприятия могут переходить в частные руки на тех же условиях, что и средние: с фабричными '
-         'комитетами, а также с обязательным долевым участием государства и правом вето по ключевым вопросам.',
-         'Large enterprises may pass into private hands on the same terms as medium ones: with factory committees, '
-         'and also with a compulsory state share and a veto on key questions.'),
+         'Наше народное хозяйство сильно окрепло, методы управления подтвердили свою эффективность. Пришло время '
+         'приватизировать крупную промышленность. На каждом крупном предприятии действуют те же требования к '
+         'наличию фабричных комитетов и распределению части собственности среди работников. Также у государства по '
+         'профильным министерствам сохраняется доля в каждом крупном предприятии, а также право голоса и вета в '
+         'совете директоров. Разумеется, некоторые стратегически важные и секретные предприятия остаются под полным '
+         'контролем государства.',
+         'Our economy has grown much stronger, and our methods of management have proved their worth. The time has '
+         'come to privatise large industry. Every large enterprise is bound by the same requirements: it must have '
+         'factory committees and share out part of the property among its workers. The state, through the ministry '
+         'concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of directors. '
+         'Naturally, some strategically important and secret enterprises remain wholly in the hands of the state.'),
     ]),
     ('Socialist economy and its plan', [
         ('PUSSR_socialist_economy', 'Социалистическая экономика', 'Socialist Economy'),
