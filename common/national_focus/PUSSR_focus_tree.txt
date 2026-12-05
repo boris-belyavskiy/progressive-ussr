@@ -1353,7 +1353,7 @@ focus = {
 	}
 }
 
-# Investment in Heavy Industry (35 days): a slot and a civilian factory in every developed state
+# Investment in Heavy Industry (70 days): a slot and a civilian factory in every developed state
 # one prerequisite block: any of the four development focuses is enough
 focus = {
 	id = PUSSR_heavy_industry_investment
@@ -1362,7 +1362,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 8
 	y = 14
-	cost = 5
+	cost = 10
 
 	ai_will_do = { factor = 0 }
 
