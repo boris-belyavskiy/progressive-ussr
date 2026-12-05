@@ -2,7 +2,8 @@
 
     python -I -X utf8 _dev/validate.py [--game "<path to Hearts of Iron IV>"]
 
-Checks: script syntax, focus references and grid collisions (before and after our root is taken),
+Checks: script syntax, focus references and grid collisions (the vanilla tree and our own tree, the window of
+continuous focuses),
 sprites, events, scripted effects/triggers, missions and decisions referenced from script,
 localisation keys (russian + english), file encodings.
 The in-game check is still needed: launch with the mod and read
@@ -21,6 +22,10 @@ from pdx import parse, get, first, walk  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
 OUR_ROOT = 'PUSSR_critical_theory'
+OUR_TREE = 'PUSSR_focus_tree'
+# the window of continuous focuses in our tree and one cell of the focus grid, pixels (as in build.py)
+CONT_SIZE = (770, 380)
+CELL = (96, 130)
 errors, warnings = [], []
 
 
@@ -52,26 +57,28 @@ def from_vanilla(p):
 
 
 # ---------------------------------------------------------------- tiny trigger evaluator (focus layout)
-def ev(items, completed, flags):
+def ev(items, completed, flags, tree='soviet_focus'):
     """AND over the items. Unknown triggers count as true (the branch is assumed visible)."""
     for k, o, v, l in items:
-        if not ev_one(k, v, completed, flags):
+        if not ev_one(k, v, completed, flags, tree):
             return False
     return True
 
 
-def ev_one(k, v, completed, flags):
+def ev_one(k, v, completed, flags, tree):
     kl = (k or '').lower()
     if kl == 'not':
-        return not any(ev_one(k2, v2, completed, flags) for k2, o2, v2, l2 in v)
+        return not any(ev_one(k2, v2, completed, flags, tree) for k2, o2, v2, l2 in v)
     if kl == 'and':
-        return ev(v, completed, flags)
+        return ev(v, completed, flags, tree)
     if kl == 'or':
-        return any(ev_one(k2, v2, completed, flags) for k2, o2, v2, l2 in v)
+        return any(ev_one(k2, v2, completed, flags, tree) for k2, o2, v2, l2 in v)
     if kl in ('if', 'else_if'):
         lim = first(v, 'limit', [])
         rest = [x for x in v if x[0] != 'limit']
-        return ev(rest, completed, flags) if ev(lim, completed, flags) else True
+        return ev(rest, completed, flags, tree) if ev(lim, completed, flags, tree) else True
+    if kl == 'has_focus_tree':
+        return v == tree
     if kl == 'has_completed_focus':
         return v in completed
     if kl == 'has_country_flag':
@@ -128,52 +135,78 @@ def main():
                 if name.startswith('GFX_') and name not in sprites:
                     err(f'sprite missing: {name} ({rel(p)}:{l})')
 
-    # ---------------------------------------------------------- 3. focus tree
-    focus_path = os.path.join(MOD, 'common', 'national_focus', 'soviet.txt')
-    ft = first(parsed.get(focus_path, []), 'focus_tree', [])
-    focuses = {}
-    for f in get(ft, 'focus'):
-        fid = first(f, 'id')
-        if fid in focuses:
+    # ---------------------------------------------------------- 3. focus trees
+    # the vanilla tree (soviet.txt, regenerated) shows only our root, a shared focus; our branches live in our tree
+    vanilla_path = os.path.join(MOD, 'common', 'national_focus', 'soviet.txt')
+    our_path = os.path.join(MOD, 'common', 'national_focus', OUR_TREE + '.txt')
+    soviet_tree = first(parsed.get(vanilla_path, []), 'focus_tree', [])
+    our_file = parsed.get(our_path, [])
+    our_tree = first(our_file, 'focus_tree', [])
+    shared = {first(v, 'id'): v for k, o, v, l in our_file if k == 'shared_focus'}
+    soviet = {}
+    for f in get(soviet_tree, 'focus'):
+        soviet[first(f, 'id')] = f
+    # vanilla branches outside the political paths are shared focuses: both trees list their roots
+    vanilla_shared = {first(v, 'id'): v for k, o, v, l in parsed.get(vanilla_path, []) if k == 'shared_focus'}
+    for fid, f in vanilla_shared.items():
+        if fid in soviet:
             err(f'duplicate focus id {fid}')
-        focuses[fid] = f
-    ours_f = [fid for fid in focuses if fid.startswith('PUSSR_')]
-    if OUR_ROOT not in focuses:
-        err(f'root focus {OUR_ROOT} is missing from soviet.txt')
-    for fid in ours_f:
-        f = focuses[fid]
-        refs = [x for p in get(f, 'prerequisite') for x in get(p, 'focus')]
-        refs += [x for m in get(f, 'mutually_exclusive') for x in get(m, 'focus')]
+        soviet[fid] = f
+    for fid, f in vanilla_shared.items():
+        if not get(f, 'prerequisite'):
+            for tree, name in ((soviet_tree, 'soviet.txt'), (our_tree, OUR_TREE + '.txt')):
+                if fid not in get(tree, 'shared_focus'):
+                    err(f'{name}: the focus tree does not list the shared branch {fid}')
+    mine = dict(shared)
+    for f in get(our_tree, 'focus'):
+        fid = first(f, 'id')
+        if fid in mine or fid in soviet:
+            err(f'duplicate focus id {fid}')
+        mine[fid] = f
+    ours_f = list(mine)
+    focuses = dict(soviet, **mine)
+    if OUR_ROOT not in shared:
+        err(f'root focus {OUR_ROOT} is missing from {OUR_TREE}.txt (as a shared focus)')
+    if first(our_tree, 'id') != OUR_TREE:
+        err(f'{OUR_TREE}.txt has no focus tree {OUR_TREE}')
+    for tree, name in ((soviet_tree, 'soviet.txt'), (our_tree, OUR_TREE + '.txt')):
+        if OUR_ROOT not in get(tree, 'shared_focus'):
+            err(f'{name}: the focus tree does not show our root (shared_focus = {OUR_ROOT})')
+    for fid in soviet:
+        if fid.startswith('PUSSR_'):
+            err(f'focus {fid} sits in the vanilla tree: our focuses belong to {OUR_TREE}.txt')
+    for fid, f in mine.items():
+        refs = [x for p_ in get(f, 'prerequisite') for x in get(p_, 'focus')]
         refs += [first(f, 'relative_position_id')] if first(f, 'relative_position_id') else []
         for r in refs:
-            if r not in focuses:
-                err(f'focus {fid} references unknown focus {r}')
-        for k in ('x', 'y', 'cost', 'icon', 'completion_reward'):
-            if first(f, k) is None:
-                err(f'focus {fid} has no {k}')
-    # mutual exclusion must be declared on both sides
-    for fid, f in focuses.items():
+            if r not in mine:
+                err(f'focus {fid} references a focus outside our tree: {r}')
         for m in get(f, 'mutually_exclusive'):
             for other in get(m, 'focus'):
-                if other in focuses and fid.startswith('PUSSR_') != other.startswith('PUSSR_'):
+                if other not in focuses:
+                    err(f'focus {fid} references unknown focus {other}')
+                elif (other in soviet) != (fid in soviet):  # mutual exclusion must be declared on both sides
                     back = [x for m2 in get(focuses[other], 'mutually_exclusive') for x in get(m2, 'focus')]
                     if fid not in back:
                         err(f'mutually_exclusive {fid} -> {other} is not declared back')
+        for k in ('x', 'y', 'cost', 'icon', 'completion_reward'):
+            if first(f, k) is None:
+                err(f'focus {fid} has no {k}')
 
-    def layout(completed, flags, label):
-        """Positions and visibility of every focus in the given situation."""
+    def layout(trees, tree_id, completed, flags, label):
+        """Positions and visibility of every focus of one tree in the given situation."""
         hidden = set()
-        for fid, f in focuses.items():  # own allow_branch
+        for fid, f in trees.items():  # own allow_branch
             for a in get(f, 'allow_branch'):
-                if isinstance(a, list) and not ev(a, completed, flags):
+                if isinstance(a, list) and not ev(a, completed, flags, tree_id):
                     hidden.add(fid)
         changed = True
         while changed:  # a hidden focus hides everything that can only be reached through it
             changed = False
-            for fid, f in focuses.items():
+            for fid, f in trees.items():
                 if fid in hidden:
                     continue
-                groups = [get(p, 'focus') for p in get(f, 'prerequisite')]
+                groups = [get(p_, 'focus') for p_ in get(f, 'prerequisite')]
                 if any(g and all(x in hidden for x in g) for g in groups):
                     hidden.add(fid)
                     changed = True
@@ -182,43 +215,68 @@ def main():
         def pos(fid, depth=0):
             if fid in cache:
                 return cache[fid]
-            f = focuses[fid]
+            f = trees[fid]
             x, y = int(first(f, 'x', 0)), int(first(f, 'y', 0))
             for off in get(f, 'offset'):
-                if ev(first(off, 'trigger', []), completed, flags):
+                if ev(first(off, 'trigger', []), completed, flags, tree_id):
                     x += int(first(off, 'x', 0))
                     y += int(first(off, 'y', 0))
             r = first(f, 'relative_position_id')
-            if r and r in focuses and depth < 60:
+            if r and r in trees and depth < 60:
                 rx, ry = pos(r, depth + 1)
                 x, y = x + rx, y + ry
             cache[fid] = (x, y)
             return x, y
 
         at = {}
-        for fid in focuses:
+        for fid in trees:
             if fid not in hidden:
                 at.setdefault(pos(fid), []).append(fid)
         for p_, ids in at.items():
             if len(ids) > 1 and any(i.startswith('PUSSR_') for i in ids):
                 err(f'[{label}] focus grid collision at {p_}: {ids}')
-        vis_ours = [fid for fid in ours_f if fid not in hidden]
-        if len(vis_ours) != len(ours_f):
-            err(f'[{label}] hidden PUSSR focuses: {sorted(set(ours_f) - set(vis_ours))}')
-        if vis_ours:
-            xs = [pos(f)[0] for f in vis_ours]
-            ys = [pos(f)[1] for f in vis_ours]
-            near = sorted(fid for fid in focuses if fid not in hidden and not fid.startswith('PUSSR_')
-                          and min(xs) - 1 <= pos(fid)[0] <= max(xs) + 1 and min(ys) <= pos(fid)[1] <= max(ys))
-            print(f'  layout [{label}]: our branch x {min(xs)}..{max(xs)}, y {min(ys)}..{max(ys)}; '
-                  f'{len(focuses) - len(hidden)} focuses visible; vanilla focuses inside our box: {near or "none"}')
-            if near:
-                warn(f'[{label}] vanilla focuses inside the box of our branch: {near}')
-        return hidden
+        hid_ours = sorted(f for f in hidden if f.startswith('PUSSR_'))
+        if hid_ours:
+            err(f'[{label}] hidden PUSSR focuses: {hid_ours}')
+        return {fid: pos(fid) for fid in trees if fid not in hidden}
 
-    static_hidden = layout(set(), set(), 'game start')
-    layout({OUR_ROOT}, set(), 'root taken')
-    layout({OUR_ROOT}, {'PUSSR_stalin_removed_flag'}, 'Stalin removed')
+    in_vanilla = dict(soviet, **{OUR_ROOT: shared.get(OUR_ROOT, [])})
+    # the ordinary game must look exactly like vanilla: compare every vanilla focus with the installed file
+    pristine_tree = first(parse(read(os.path.join(game, 'common', 'national_focus', 'soviet.txt'))), 'focus_tree')
+    pristine = {first(f_, 'id'): f_ for f_ in get(pristine_tree, 'focus')}
+    for fid, f_ in soviet.items():
+        anchor = first(f_, 'relative_position_id')
+        if anchor and anchor in vanilla_shared and fid not in vanilla_shared:
+            err(f'{fid} stands relative to the shared focus {anchor}: the game rejects that')
+    for done, label in ((set(), 'game start'), ({'SOV_the_path_of_marxism_leninism'}, 'the Path taken')):
+        theirs = layout(pristine, 'soviet_focus', done, set(), 'installed game, ' + label)
+        ours_shown = layout(in_vanilla, 'soviet_focus', done, set(), 'vanilla tree, ' + label)
+        gone = {fid for fid in theirs if fid not in ours_shown}
+        moved_ = sorted(fid for fid in theirs if fid in ours_shown and ours_shown[fid] != theirs[fid])
+        exile = {fid for fid in gone if fid not in vanilla_shared}  # the branch our root replaces
+        if moved_ or len(gone - exile):
+            err(f'[{label}] the vanilla tree differs from the game: moved {moved_[:5]}, missing {sorted(gone - exile)[:5]}')
+        print(f'  vanilla tree [{label}]: {len(theirs) - len(gone)} focuses where the game puts them, '
+              f'{len(gone)} of the replaced exile branch hidden')
+    shown = layout(in_vanilla, 'soviet_focus', set(), set(), 'vanilla tree, game start')
+    static_hidden = [fid for fid in in_vanilla if fid not in shown]
+    print(f'  layout [vanilla tree, game start]: our root at {shown.get(OUR_ROOT)}; {len(shown)} focuses visible')
+    shown = layout(dict(mine, **vanilla_shared), OUR_TREE, {OUR_ROOT}, set(), 'our tree')
+    leftovers = sorted(fid for fid in shown if fid in vanilla_shared)
+    if leftovers:
+        err(f'our tree: {len(leftovers)} vanilla focuses are still visible, e.g. {leftovers[:5]}')
+    if shown:
+        xs, ys = [x for x, y in shown.values()], [y for x, y in shown.values()]
+        win = first(our_tree, 'continuous_focus_position', [])
+        wx, wy = int(first(win, 'x', 0)), int(first(win, 'y', 0))
+        print(f'  layout [our tree]: x {min(xs)}..{max(xs)}, y {min(ys)}..{max(ys)}, the window of continuous '
+              f'focuses at pixel ({wx}, {wy}); {len(shown)} focuses visible')
+        if min(xs) < 0 or min(ys) < 0:
+            err('our tree: a focus stands outside the grid (negative position)')
+        for fid, (x, y) in sorted(shown.items()):
+            left, top = x * CELL[0], y * CELL[1]
+            if left < wx + CONT_SIZE[0] and left + CELL[0] > wx and top < wy + CONT_SIZE[1] and top + CELL[1] > wy:
+                err(f'our tree: focus {fid} at {(x, y)} lies under the window of continuous focuses')
 
     # ---------------------------------------------------------- 4. events
     event_ids = set()

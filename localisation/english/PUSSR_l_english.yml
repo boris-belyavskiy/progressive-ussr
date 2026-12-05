@@ -291,6 +291,10 @@
  PUSSR_adopt_new_constitution_desc:0 "The Supreme Soviet has approved the whole package of political reforms. The right to stand for election is determined by the civic rating. The Politburo and its Chairman are elected at the first session of the Supreme Soviet and head the Council of Ministers. The Supreme Soviet has the right to impeach the Politburo. The Chairman of the Politburo becomes the head of the Party. The Party keeps the role of setting the ideological course, political education and the system of the civic rating."
 
  # National spirits: steps of the vanilla Home of the Revolution
+ PUSSR_home_of_revolution_exam:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_exam_desc:0 "$home_of_revolution_desc$"
+ PUSSR_home_of_revolution_rating:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_rating_desc:0 "$home_of_revolution_desc$"
  PUSSR_home_of_revolution_1:0 "$home_of_revolution$"
  PUSSR_home_of_revolution_1_desc:0 "Comrades, we have overcome the counter-revolutionaries and turned to peaceful life. We must remember that the main goal of the Revolution was and remains freedom and the power of the people! It is time to stop searching for enemies within and to strengthen Soviet democracy! We will build an exemplary socialist society in the Soviet Union and strengthen our ties with communist parties all over the world."
  PUSSR_home_of_revolution_2:0 "$home_of_revolution$"

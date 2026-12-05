@@ -2,14 +2,17 @@
 	### PROGRESSIVE USSR (PUSSR) - political branch: the removal of Stalin and the new constitution
 	### Source: the author's focus tree deck (slides "Ветка политических фокусов")
 	###         and the design document on the political focuses and decisions.
-	### Injected into soviet.txt by _dev/build.py - edit HERE, then rebuild.
+	### _dev/build.py writes these focuses into common/national_focus/PUSSR_focus_tree.txt
+	### (our own tree) - edit HERE, then rebuild.
 	###
-	### The branch takes the place of the vanilla exile branch ("Beaten but not
-	### defeated"), which build.py hides. Cost: 1 = 7 days, so cost 5 = 35 days.
+	### The root takes the place of the vanilla exile branch ("Beaten but not
+	### defeated") in the vanilla tree, which build.py hides; taking it loads our
+	### tree. Cost: 1 = 7 days, so cost 5 = 35 days.
 	### Effect tooltips stay short, as in vanilla: the details show in the decisions.
 	###
 	### Layout (x, y relative to the root). The rules of the author: children stand symmetrically
 	### under their parent, the line with the longest future goes straight down the middle.
+	### The window of continuous focuses stands to the left of the root.
 	###                    1 (0,0)
 	###          2 (-2,1)            5 (2,1)
 	###     3 (-3,2)  4 (-1,2)
@@ -21,7 +24,7 @@
 	###                   13 (0,8)      <- needs 11 and 12
 	##############################################################################
 
-	# 1. Development of Critical Theory (35 days)
+# 1. Development of Critical Theory (35 days)
 	focus = {
 		id = PUSSR_critical_theory
 		icon = { # wreath and shield of the vanilla opposition icons with the hero, in the look the player has chosen
@@ -29,20 +32,8 @@
 			GFX_focus_PUSSR_critical_theory_robot = { has_country_flag = PUSSR_look_3 }
 			GFX_focus_PUSSR_critical_theory_male = yes
 		}
-		x = 61 # the very place of the vanilla SOV_beaten_but_not_defeated
+		x = 0 # PUSSR_ROOT_X
 		y = 0
-		relative_position_id = SOV_the_path_of_marxism_leninism
-		offset = { # once taken, every communist branch hides and ours slides next to the military branches
-			x = 0 # PUSSR_ROOT_OFFSET
-			y = 0
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = PUSSR_critical_theory
-			}
-		}
 		mutually_exclusive = { focus = SOV_the_path_of_marxism_leninism }
 		cost = 5
 
@@ -66,12 +57,10 @@
 					days = 70
 				}
 			}
-			if = {
-				limit = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
+			hidden_effect = { # every vanilla branch goes, ours stays: what is already gained is kept
+				load_focus_tree = {
+					tree = PUSSR_focus_tree
+					keep_completed = yes
 				}
 				mark_focus_tree_layout_dirty = yes
 			}
@@ -150,6 +139,16 @@
 
 		completion_reward = {
 			add_political_power = 75
+			if = {
+				limit = { has_idea = home_of_revolution }
+				swap_ideas = {
+					remove_idea = home_of_revolution
+					add_idea = PUSSR_home_of_revolution_exam
+				}
+			}
+			else = {
+				add_ideas = PUSSR_home_of_revolution_exam
+			}
 			custom_effect_tooltip = PUSSR_recruitment_unlocked_tt
 		}
 	}
@@ -199,6 +198,23 @@
 
 		completion_reward = {
 			add_political_power = 50
+			if = {
+				limit = { has_idea = PUSSR_home_of_revolution_exam }
+				swap_ideas = {
+					remove_idea = PUSSR_home_of_revolution_exam
+					add_idea = PUSSR_home_of_revolution_rating
+				}
+			}
+			else_if = {
+				limit = { has_idea = home_of_revolution }
+				swap_ideas = {
+					remove_idea = home_of_revolution
+					add_idea = PUSSR_home_of_revolution_rating
+				}
+			}
+			else = {
+				add_ideas = PUSSR_home_of_revolution_rating
+			}
 			PUSSR_add_ten_random_regions_effect = yes
 			SOV_paranoia_low_increase_effect = yes # +10
 		}
@@ -225,6 +241,13 @@
 		completion_reward = {
 			add_political_power = 100
 			if = {
+				limit = { has_idea = PUSSR_home_of_revolution_rating }
+				swap_ideas = {
+					remove_idea = PUSSR_home_of_revolution_rating
+					add_idea = PUSSR_home_of_revolution_1
+				}
+			}
+			else_if = {
 				limit = { has_idea = home_of_revolution }
 				swap_ideas = {
 					remove_idea = home_of_revolution

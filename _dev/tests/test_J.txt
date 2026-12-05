@@ -1,0 +1,80 @@
+# TEMPORARY integration test (never ships with the mod): our own focus tree. A vanilla focus is taken first,
+# then our root: the tree must change, our focuses must go on, what the vanilla focus gave must stay.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST J start"
+				if = {
+					limit = { has_focus_tree = soviet_focus }
+					log = "PUSSRTEST J ok: the game starts with the vanilla tree"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the start tree is not soviet_focus"
+				}
+				log = "PUSSRTEST J before: civ factories=[?num_of_civilian_factories] research slots=[?amount_research_slots]"
+				complete_national_focus = SOV_finish_the_five_year_plan
+				complete_national_focus = SOV_the_ussr_academy_of_sciences
+				if = {
+					limit = { has_completed_focus = SOV_finish_the_five_year_plan has_completed_focus = SOV_the_ussr_academy_of_sciences }
+					log = "PUSSRTEST J ok: the vanilla focuses are taken"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the vanilla focuses were not completed"
+				}
+				log = "PUSSRTEST J after vanilla focuses: civ factories=[?num_of_civilian_factories] research slots=[?amount_research_slots]"
+				complete_national_focus = PUSSR_critical_theory
+				if = {
+					limit = { has_focus_tree = PUSSR_focus_tree }
+					log = "PUSSRTEST J ok: our tree is loaded"
+				}
+				else = {
+					log = "PUSSRTEST ERROR our tree is not loaded"
+				}
+				if = {
+					limit = { has_completed_focus = PUSSR_critical_theory }
+					log = "PUSSRTEST J ok: the root stays completed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the root is not completed in our tree"
+				}
+				log = "PUSSRTEST J after the root: civ factories=[?num_of_civilian_factories] research slots=[?amount_research_slots]"
+				# the vanilla focuses are shared focuses now: the game must still count them as completed
+				if = {
+					limit = { has_completed_focus = SOV_finish_the_five_year_plan }
+					log = "PUSSRTEST J ok: the five year plan still counts as completed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the five year plan is not counted as completed any more"
+				}
+				if = {
+					limit = { has_completed_focus = SOV_the_ussr_academy_of_sciences }
+					log = "PUSSRTEST J ok: the academy of sciences still counts as completed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the academy of sciences is not counted as completed any more"
+				}
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				if = {
+					limit = { has_completed_focus = PUSSR_lead_ideological_apparatus }
+					log = "PUSSRTEST J ok: our next focus can be completed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR our next focus was not completed"
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { has_focus_tree = PUSSR_focus_tree has_completed_focus = PUSSR_lead_ideological_apparatus }
+				log = "PUSSRTEST J weekly [GetDateText] ok: still our tree, research slots=[?amount_research_slots]"
+			}
+			else = {
+				log = "PUSSRTEST ERROR [GetDateText] the tree or the focuses were lost"
+			}
+		}
+	}
+}

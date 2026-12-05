@@ -1,11 +1,54 @@
 ###############################################################################
 # Progressive USSR - national spirits
-# "Home of the Revolution" grows with our focuses 7, 8, 10 and 13: each step is the
+# "Home of the Revolution" grows with our focuses 4, 6, 7, 8, 10 and 13: each step is the
 # vanilla idea (common/ideas/SOV.txt, same picture, the name by localisation, its own description) + one more modifier.
 # The focuses swap one step for the next one.
 ###############################################################################
 ideas = {
 	country = {
+
+		PUSSR_home_of_revolution_exam = {
+			picture = home_of_revolution
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by focuses
+			}
+
+			allowed_civil_war = {
+				tag = SOV
+			}
+
+			modifier = {
+				drift_defence_factor = 0.5
+				political_power_factor = 0.10 # focus 4
+			}
+			rule = {
+				can_create_factions = yes
+			}
+		}
+
+		PUSSR_home_of_revolution_rating = {
+			picture = home_of_revolution
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by focuses
+			}
+
+			allowed_civil_war = {
+				tag = SOV
+			}
+
+			modifier = {
+				drift_defence_factor = 0.5
+				political_power_factor = 0.10 # focus 4
+				communism_drift = 0.1 # focus 6
+			}
+			rule = {
+				can_create_factions = yes
+			}
+		}
 
 		PUSSR_home_of_revolution_1 = {
 			picture = home_of_revolution
@@ -21,6 +64,8 @@ ideas = {
 
 			modifier = {
 				drift_defence_factor = 0.5
+				political_power_factor = 0.10 # focus 4
+				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
 			}
 			rule = {
@@ -42,6 +87,8 @@ ideas = {
 
 			modifier = {
 				drift_defence_factor = 0.5
+				political_power_factor = 0.10 # focus 4
+				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
 				weekly_manpower = 1000 # focus 8
 			}
@@ -64,6 +111,8 @@ ideas = {
 
 			modifier = {
 				drift_defence_factor = 0.5
+				political_power_factor = 0.10 # focus 4
+				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
 				weekly_manpower = 1000 # focus 8
 				resistance_decay = 0.10 # focus 10
@@ -87,6 +136,8 @@ ideas = {
 
 			modifier = {
 				drift_defence_factor = 0.5
+				political_power_factor = 0.10 # focus 4
+				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
 				weekly_manpower = 1000 # focus 8
 				resistance_decay = 0.10 # focus 10

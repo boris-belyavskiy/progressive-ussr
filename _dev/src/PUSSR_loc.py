@@ -258,6 +258,10 @@ SECTIONS = [
     ]),
 
     ('National spirits: steps of the vanilla Home of the Revolution', [
+        ('PUSSR_home_of_revolution_exam', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_exam_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
+        ('PUSSR_home_of_revolution_rating', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_rating_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
         ('PUSSR_home_of_revolution_1', '$home_of_revolution$', '$home_of_revolution$'),
         ('PUSSR_home_of_revolution_1_desc',
          'Товарищи, мы одолели контрреволюционеров и перешли к мирной жизни. Нам нужно помнить, что главной '

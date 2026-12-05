@@ -804,6 +804,14 @@ PUSSR_start_civil_war_effect = {
 		clr_country_flag = PUSSR_hero_in_power_flag
 		# the Stalinists have the vanilla Home of the Revolution, without what our focuses added
 		if = {
+			limit = { has_idea = PUSSR_home_of_revolution_exam }
+			remove_ideas = PUSSR_home_of_revolution_exam
+		}
+		if = {
+			limit = { has_idea = PUSSR_home_of_revolution_rating }
+			remove_ideas = PUSSR_home_of_revolution_rating
+		}
+		if = {
 			limit = { has_idea = PUSSR_home_of_revolution_1 }
 			remove_ideas = PUSSR_home_of_revolution_1
 		}

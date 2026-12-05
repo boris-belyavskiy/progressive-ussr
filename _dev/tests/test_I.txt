@@ -10,13 +10,28 @@ on_actions = {
 				complete_national_focus = PUSSR_lead_ideological_apparatus
 				complete_national_focus = PUSSR_infiltrate_the_nkvd
 				complete_national_focus = PUSSR_standard_party_exam
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_exam NOT = { has_idea = home_of_revolution } }
+					log = "PUSSRTEST I ok: focus 4 gives its step of the Home of the Revolution"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no step of focus 4"
+				}
 				complete_national_focus = PUSSR_political_purge_campaign
 				complete_national_focus = PUSSR_civic_rating
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_rating NOT = { has_idea = PUSSR_home_of_revolution_exam } }
+					log = "PUSSRTEST I ok: focus 6 gives its step of the Home of the Revolution"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no step of focus 6"
+				}
+				log = "PUSSRTEST I after focus 6: pp factor=[?modifier@political_power_factor]"
 				complete_national_focus = PUSSR_new_constitution_draft
 				complete_national_focus = PUSSR_local_and_regional_elections
 				complete_national_focus = PUSSR_supreme_soviet_elections
 				if = {
-					limit = { has_idea = PUSSR_home_of_revolution_3 NOT = { has_idea = home_of_revolution } }
+					limit = { has_idea = PUSSR_home_of_revolution_3 NOT = { has_idea = home_of_revolution } NOT = { has_idea = PUSSR_home_of_revolution_rating } }
 					log = "PUSSRTEST I ok: Home of the Revolution step 3 after focus 10"
 				}
 				else = {
