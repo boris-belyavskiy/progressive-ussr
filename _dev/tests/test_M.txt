@@ -1,0 +1,470 @@
+# TEMPORARY integration test (never ships with the mod): the science direction: the experimental complex only
+# for the USSR, Ioffe and Lebedev, breakthrough progress, the technology park focus (academies, another
+# facility in Leningrad), the six projects, the four buildings (special projects, the 125% pair, urban
+# categories, population, energy), the trait of Lebedev. One step a week; "M done" at the end.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST M start"
+				if = {
+					limit = { has_tech = PUSSR_socioeconomic_facility_tech }
+					log = "PUSSRTEST M ok: only the USSR has the facility technology (USSR)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M only the USSR has the facility technology (USSR): NOT true"
+				}
+				if = {
+					limit = { GER = { NOT = { has_tech = PUSSR_socioeconomic_facility_tech } } }
+					log = "PUSSRTEST M ok: only the USSR has the facility technology (not Germany)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M only the USSR has the facility technology (not Germany): NOT true"
+				}
+				if = {
+					limit = { has_character = SOV_PUSSR_sergey_lebedev }
+					log = "PUSSRTEST M ok: Lebedev is hired"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Lebedev is hired: NOT true"
+				}
+				if = {
+					limit = { SOV_abram_ioffe = { has_scientist_level = { level > 1 specialization = PUSSR_specialization_socioeconomic } has_scientist_level = { level < 3 specialization = PUSSR_specialization_socioeconomic } } }
+					log = "PUSSRTEST M ok: Ioffe has level 2 in the new area"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Ioffe has level 2 in the new area: NOT true"
+				}
+				if = {
+					limit = { SOV_PUSSR_sergey_lebedev = { has_scientist_level = { level > 0 specialization = PUSSR_specialization_socioeconomic } has_scientist_level = { level < 2 specialization = PUSSR_specialization_socioeconomic } } }
+					log = "PUSSRTEST M ok: Lebedev has level 1 in the new area"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Lebedev has level 1 in the new area: NOT true"
+				}
+				if = {
+					limit = { SOV_abram_ioffe = { has_scientist_level = { level > 1 specialization = specialization_nuclear } } }
+					log = "PUSSRTEST M ok: Ioffe keeps the vanilla nuclear level"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Ioffe keeps the vanilla nuclear level: NOT true"
+				}
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				log = "PUSSRTEST M step 1"
+				if = {
+					limit = { NOT = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 1 } } }
+					log = "PUSSRTEST M ok: no breakthrough in the new area at the start"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M no breakthrough in the new area at the start: NOT true"
+				}
+				add_breakthrough_progress = { specialization = PUSSR_specialization_socioeconomic value = 0.6 }
+				if = {
+					limit = { NOT = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 1 } } }
+					log = "PUSSRTEST M ok: progress 0.6 is not a breakthrough yet"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M progress 0.6 is not a breakthrough yet: NOT true"
+				}
+				add_breakthrough_progress = { specialization = PUSSR_specialization_socioeconomic value = 0.5 }
+				if = {
+					limit = { has_breakthrough_points = { specialization = PUSSR_specialization_socioeconomic value = 1 } }
+					log = "PUSSRTEST M ok: progress 1.1 gives one breakthrough (1.0 = one point)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M progress 1.1 gives one breakthrough (1.0 = one point): NOT true"
+				}
+				195 = { add_extra_state_shared_building_slots = 12 }
+				219 = { add_extra_state_shared_building_slots = 12 }
+				195 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 3151 } }
+				195 = { set_temp_variable = { t_l = building_level@nuclear_facility } }
+				log = "PUSSRTEST M a nuclear facility stands in Leningrad: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
+					log = "PUSSRTEST M ok: a nuclear facility stands in Leningrad"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a nuclear facility stands in Leningrad: NOT true"
+				}
+				PUSSR_leningrad_technopark_effect = yes
+				195 = { set_temp_variable = { t_l = building_level@PUSSR_socioeconomic_facility } }
+				log = "PUSSRTEST M the park does not build over another facility: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > -0.5000 } check_variable = { t_l < 0.5000 } }
+					log = "PUSSRTEST M ok: the park does not build over another facility"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the park does not build over another facility: NOT true"
+				}
+				195 = { remove_building = { type = nuclear_facility level = 1 province = 3151 } }
+				if = {
+					limit = { NOT = { PUSSR_has_three_national_academies = yes } }
+					log = "PUSSRTEST M ok: no academy: the focus is closed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M no academy: the focus is closed: NOT true"
+				}
+				set_country_flag = SOV_national_academy_of_sciences_built_BLR_flag
+				set_country_flag = SOV_national_academy_of_sciences_built_UKR_flag
+				if = {
+					limit = { NOT = { PUSSR_has_three_national_academies = yes } }
+					log = "PUSSRTEST M ok: two academies: the focus is closed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M two academies: the focus is closed: NOT true"
+				}
+				set_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag
+				if = {
+					limit = { PUSSR_has_three_national_academies = yes }
+					log = "PUSSRTEST M ok: three academies: the focus is open"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M three academies: the focus is open: NOT true"
+				}
+				if = {
+					limit = { NOT = { 195 = { can_construct_building = PUSSR_ntk_park } } }
+					log = "PUSSRTEST M ok: the park cannot be built before its project"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the park cannot be built before its project: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				log = "PUSSRTEST M step 2"
+				195 = { set_temp_variable = { t_l = building_level@nuclear_facility } }
+				log = "PUSSRTEST M no nuclear facility in Leningrad any more: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > -0.5000 } check_variable = { t_l < 0.5000 } }
+					log = "PUSSRTEST M ok: no nuclear facility in Leningrad any more"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M no nuclear facility in Leningrad any more: NOT true"
+				}
+				complete_national_focus = PUSSR_leningrad_technopark
+				195 = { set_temp_variable = { t_l = building_level@PUSSR_socioeconomic_facility } }
+				log = "PUSSRTEST M focus 31 builds the complex in Leningrad: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
+					log = "PUSSRTEST M ok: focus 31 builds the complex in Leningrad"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M focus 31 builds the complex in Leningrad: NOT true"
+				}
+				set_variable = { PUSSR_t_eg = modifier@energy_gain_factor }
+				set_variable = { PUSSR_t_rs = modifier@research_speed_factor }
+				complete_special_project = sp:PUSSR_sp_supercritical_steam
+				complete_special_project = sp:PUSSR_sp_ntk_park
+				complete_special_project = sp:PUSSR_sp_scientific_programming
+				complete_special_project = sp:PUSSR_sp_computing_centre
+				complete_special_project = sp:PUSSR_sp_urban_complex
+				complete_special_project = sp:PUSSR_sp_health_cluster
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				log = "PUSSRTEST M step 3"
+				set_temp_variable = { t_d = modifier@energy_gain_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_eg }
+				log = "PUSSRTEST M supercritical steam: energy per coal +0.6: before [?PUSSR_t_eg] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.5985 } check_variable = { t_d < 0.6015 } }
+					log = "PUSSRTEST M ok: supercritical steam: energy per coal +0.6"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M supercritical steam: energy per coal +0.6: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@research_speed_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_rs }
+				log = "PUSSRTEST M scientific programming: research speed +0.02: before [?PUSSR_t_rs] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.0185 } check_variable = { t_d < 0.0215 } }
+					log = "PUSSRTEST M ok: scientific programming: research speed +0.02"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M scientific programming: research speed +0.02: NOT true"
+				}
+				if = {
+					limit = { has_tech = PUSSR_supercritical_steam_tech }
+					log = "PUSSRTEST M ok: technology PUSSR_supercritical_steam_tech"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M technology PUSSR_supercritical_steam_tech: NOT true"
+				}
+				if = {
+					limit = { has_tech = PUSSR_ntk_park_tech }
+					log = "PUSSRTEST M ok: technology PUSSR_ntk_park_tech"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M technology PUSSR_ntk_park_tech: NOT true"
+				}
+				if = {
+					limit = { has_tech = PUSSR_scientific_programming_tech }
+					log = "PUSSRTEST M ok: technology PUSSR_scientific_programming_tech"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M technology PUSSR_scientific_programming_tech: NOT true"
+				}
+				if = {
+					limit = { has_tech = PUSSR_computing_centre_tech }
+					log = "PUSSRTEST M ok: technology PUSSR_computing_centre_tech"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M technology PUSSR_computing_centre_tech: NOT true"
+				}
+				if = {
+					limit = { has_tech = PUSSR_urban_complex_tech }
+					log = "PUSSRTEST M ok: technology PUSSR_urban_complex_tech"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M technology PUSSR_urban_complex_tech: NOT true"
+				}
+				if = {
+					limit = { has_tech = PUSSR_health_cluster_tech }
+					log = "PUSSRTEST M ok: technology PUSSR_health_cluster_tech"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M technology PUSSR_health_cluster_tech: NOT true"
+				}
+				if = {
+					limit = { 195 = { can_construct_building = PUSSR_ntk_park } }
+					log = "PUSSRTEST M ok: the park can be built after its project"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the park can be built after its project: NOT true"
+				}
+				set_variable = { PUSSR_t_sp = modifier@special_project_speed_factor }
+				set_variable = { PUSSR_t_fec = modifier@factory_energy_consumption }
+				195 = { add_building_construction = { type = PUSSR_computing_centre level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+				195 = { set_temp_variable = { t_l = building_level@PUSSR_computing_centre } }
+				log = "PUSSRTEST M a computing centre in Leningrad: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
+					log = "PUSSRTEST M ok: a computing centre in Leningrad"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a computing centre in Leningrad: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				log = "PUSSRTEST M step 4"
+				set_temp_variable = { t_d = modifier@special_project_speed_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sp }
+				log = "PUSSRTEST M one computing centre: special projects +0.075: before [?PUSSR_t_sp] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.0735 } check_variable = { t_d < 0.0765 } }
+					log = "PUSSRTEST M ok: one computing centre: special projects +0.075"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M one computing centre: special projects +0.075: NOT true"
+				}
+				219 = { add_building_construction = { type = PUSSR_computing_centre level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 5 } }
+				log = "PUSSRTEST M step 5"
+				set_temp_variable = { t_d = modifier@special_project_speed_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sp }
+				log = "PUSSRTEST M two computing centres: special projects +0.15: before [?PUSSR_t_sp] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.1485 } check_variable = { t_d < 0.1515 } }
+					log = "PUSSRTEST M ok: two computing centres: special projects +0.15"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M two computing centres: special projects +0.15: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sci_bt_given < 0.5 } check_variable = { PUSSR_sci_bt < 0.001 } }
+					log = "PUSSRTEST M ok: no breakthrough progress without parks"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M no breakthrough progress without parks: NOT true"
+				}
+				195 = { add_building_construction = { type = PUSSR_ntk_park level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_sci_pairs > 0.9000 } check_variable = { PUSSR_sci_pairs < 1.1000 } }
+					log = "PUSSRTEST M ok: one park and one centre in a state count as a pair"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M one park and one centre in a state count as a pair: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 6 } }
+				log = "PUSSRTEST M step 6"
+				set_temp_variable = { t_d = modifier@special_project_speed_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sp }
+				log = "PUSSRTEST M the pair: a quarter of the centre more: before [?PUSSR_t_sp] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.1663 } check_variable = { t_d < 0.1713 } }
+					log = "PUSSRTEST M ok: the pair: a quarter of the centre more"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the pair: a quarter of the centre more: NOT true"
+				}
+				set_variable = { PUSSR_t_bt = PUSSR_sci_bt }
+				add_to_variable = { PUSSR_t_bt = PUSSR_sci_bt_given }
+				if = {
+					limit = { 195 = { has_state_category = metropolis } }
+					log = "PUSSRTEST M ok: Leningrad is a metropolis before the urban complex"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Leningrad is a metropolis before the urban complex: NOT true"
+				}
+				if = {
+					limit = { 219 = { has_state_category = megalopolis } }
+					log = "PUSSRTEST M ok: Moscow is a megalopolis before the urban complex"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Moscow is a megalopolis before the urban complex: NOT true"
+				}
+				195 = { add_building_construction = { type = PUSSR_urban_complex level = 1 instant_build = yes } }
+				219 = { add_building_construction = { type = PUSSR_urban_complex level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+				if = {
+					limit = { 195 = { has_state_category = megalopolis } }
+					log = "PUSSRTEST M ok: level 1: the metropolis becomes a megalopolis"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M level 1: the metropolis becomes a megalopolis: NOT true"
+				}
+				if = {
+					limit = { 219 = { has_state_category = PUSSR_postindustrial_megalopolis } }
+					log = "PUSSRTEST M ok: level 1: the megalopolis becomes post-industrial"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M level 1: the megalopolis becomes post-industrial: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 7 } }
+				log = "PUSSRTEST M step 7"
+				set_temp_variable = { t_bt = PUSSR_sci_bt }
+				add_to_temp_variable = { t_bt = PUSSR_sci_bt_given }
+				set_temp_variable = { t_d = t_bt }
+				subtract_from_temp_variable = { t_d = PUSSR_t_bt }
+				log = "PUSSRTEST M a paired park: 0.525 percent of a breakthrough a week: before [?PUSSR_t_bt] change [?t_d]"
+				if = {
+					limit = { check_variable = { t_d > 0.5230 } check_variable = { t_d < 0.5270 } }
+					log = "PUSSRTEST M ok: a paired park: 0.525 percent of a breakthrough a week"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a paired park: 0.525 percent of a breakthrough a week: NOT true"
+				}
+				195 = { add_building_construction = { type = PUSSR_urban_complex level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+				if = {
+					limit = { 195 = { has_state_category = PUSSR_postindustrial_megalopolis } }
+					log = "PUSSRTEST M ok: level 2: the former metropolis becomes post-industrial"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M level 2: the former metropolis becomes post-industrial: NOT true"
+				}
+				195 = { set_variable = { PUSSR_t_mp = modifier@local_manpower } }
+				195 = { add_building_construction = { type = PUSSR_health_cluster level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 8 } }
+				log = "PUSSRTEST M step 8"
+				195 = { set_temp_variable = { t_mp = modifier@local_manpower } subtract_from_temp_variable = { t_mp = PUSSR_t_mp } }
+				log = "PUSSRTEST M health cluster: local manpower change [?t_mp]"
+				if = {
+					limit = { check_variable = { t_mp > 0.0980 } check_variable = { t_mp < 0.1020 } }
+					log = "PUSSRTEST M ok: a health cluster: +10% population of the state"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a health cluster: +10% population of the state: NOT true"
+				}
+				log = "PUSSRTEST M factories worth of energy [?PUSSR_sci_factories], controlled factories [?num_of_controlled_factories], all [?num_of_factories], energy modifier [?PUSSR_sci_energy]"
+				if = {
+					limit = { check_variable = { PUSSR_sci_factories > 5.7400 } check_variable = { PUSSR_sci_factories < 5.7600 } }
+					log = "PUSSRTEST M ok: energy: 1 park and 2 centres at 1.25, 3 urban levels and a cluster at 0.5"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M energy: 1 park and 2 centres at 1.25, 3 urban levels and a cluster at 0.5: NOT true"
+				}
+				log = "PUSSRTEST M factory energy consumption: before the buildings [?PUSSR_t_fec] now [?modifier@factory_energy_consumption]"
+				set_temp_variable = { t_e = modifier@factory_energy_consumption }
+				subtract_from_temp_variable = { t_e = PUSSR_t_fec }
+				subtract_from_temp_variable = { t_e = PUSSR_sci_energy }
+				if = {
+					limit = { check_variable = { t_e > -0.0020 } check_variable = { t_e < 0.0020 } }
+					log = "PUSSRTEST M ok: energy: factory consumption rose by the counted share"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M energy: factory consumption rose by the counted share: NOT true"
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_science_infrastructure } }
+					log = "PUSSRTEST M ok: the national spirit of the buildings is on"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the national spirit of the buildings is on: NOT true"
+				}
+				log = "PUSSRTEST M breakthrough percents given [?PUSSR_sci_bt_given], waiting [?PUSSR_sci_bt]"
+				if = {
+					limit = { NOT = { PUSSR_lebedev_in_a_facility = yes } check_variable = { PUSSR_sci_cyber < 0.001 } }
+					log = "PUSSRTEST M ok: an idle Lebedev does not speed anything up"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M an idle Lebedev does not speed anything up: NOT true"
+				}
+				set_variable = { PUSSR_sci_cyber = 0.2 }
+				force_update_dynamic_modifier = yes
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 9 } }
+				log = "PUSSRTEST M step 9"
+				log = "PUSSRTEST M computing centre construction speed [?modifier@production_speed_PUSSR_computing_centre_factor]"
+				if = {
+					limit = { check_variable = { modifier@production_speed_PUSSR_computing_centre_factor > 0.1980 } check_variable = { modifier@production_speed_PUSSR_computing_centre_factor < 0.2020 } }
+					log = "PUSSRTEST M ok: the trait modifier works for our building"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the trait modifier works for our building: NOT true"
+				}
+				219 = { remove_building = { type = PUSSR_urban_complex level = 1 } }
+				PUSSR_science_update_effect = yes
+				219 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } }
+				log = "PUSSRTEST M an urban level lost in Moscow: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > -0.5000 } check_variable = { t_l < 0.5000 } }
+					log = "PUSSRTEST M ok: an urban level lost in Moscow"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M an urban level lost in Moscow: NOT true"
+				}
+				if = {
+					limit = { 219 = { has_state_category = PUSSR_postindustrial_megalopolis } }
+					log = "PUSSRTEST M ok: losing the level takes nothing back"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M losing the level takes nothing back: NOT true"
+				}
+				219 = { add_building_construction = { type = PUSSR_urban_complex level = 1 instant_build = yes } }
+				PUSSR_science_update_effect = yes
+				if = {
+					limit = { 219 = { has_state_category = PUSSR_postindustrial_megalopolis } }
+					log = "PUSSRTEST M ok: rebuilding raises nothing again"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M rebuilding raises nothing again: NOT true"
+				}
+				log = "PUSSRTEST M done"
+			}
+		}
+	}
+}
