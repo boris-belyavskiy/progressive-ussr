@@ -1,0 +1,539 @@
+# TEMPORARY integration test (never ships with the mod): the economy branch (focuses 15, 24-30): the law
+# Socialist Economy, the plan that replaces the five year plan, the academy, Gosplan, privatisation,
+# kolkhozes, auction. One step a week: sums of modifiers are not recalculated at once.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST L start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				add_ideas = partial_economic_mobilisation
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				set_variable = { PUSSR_t_pm = modifier@consumer_goods_expected_value }
+				log = "PUSSRTEST L consumer goods with partial mobilisation: [?PUSSR_t_pm]"
+				if = {
+					limit = { NOT = { has_available_idea_with_traits = { idea = iron_lazar limit = 0 characters = yes } } }
+					log = "PUSSRTEST L ok: Kaganovich is not available before the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Kaganovich is not available before the plan: NOT true"
+				}
+				set_variable = { PUSSR_t_cc0 = 0 }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 0 } } set_variable = { PUSSR_t_cc0 = 1 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 1 } } set_variable = { PUSSR_t_cc0 = 2 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 2 } } set_variable = { PUSSR_t_cc0 = 3 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 3 } } set_variable = { PUSSR_t_cc0 = 4 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 4 } } set_variable = { PUSSR_t_cc0 = 5 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 5 } } set_variable = { PUSSR_t_cc0 = 6 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 6 } } set_variable = { PUSSR_t_cc0 = 7 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 7 } } set_variable = { PUSSR_t_cc0 = 8 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 8 } } set_variable = { PUSSR_t_cc0 = 9 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 9 } } set_variable = { PUSSR_t_cc0 = 10 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 10 } } set_variable = { PUSSR_t_cc0 = 11 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 11 } } set_variable = { PUSSR_t_cc0 = 12 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 12 } } set_variable = { PUSSR_t_cc0 = 13 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 13 } } set_variable = { PUSSR_t_cc0 = 14 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 14 } } set_variable = { PUSSR_t_cc0 = 15 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 15 } } set_variable = { PUSSR_t_cc0 = 16 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 16 } } set_variable = { PUSSR_t_cc0 = 17 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 17 } } set_variable = { PUSSR_t_cc0 = 18 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 18 } } set_variable = { PUSSR_t_cc0 = 19 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 19 } } set_variable = { PUSSR_t_cc0 = 20 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 20 } } set_variable = { PUSSR_t_cc0 = 21 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 21 } } set_variable = { PUSSR_t_cc0 = 22 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 22 } } set_variable = { PUSSR_t_cc0 = 23 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 23 } } set_variable = { PUSSR_t_cc0 = 24 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 24 } } set_variable = { PUSSR_t_cc0 = 25 } }
+				complete_national_focus = PUSSR_new_economic_theory
+				if = {
+					limit = { has_idea = PUSSR_socialist_economy NOT = { has_idea = partial_economic_mobilisation } }
+					log = "PUSSRTEST L ok: focus 15 sets the Socialist Economy law"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 15 sets the Socialist Economy law: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				log = "PUSSRTEST L consumer goods with the new law: [?modifier@consumer_goods_expected_value]"
+				set_temp_variable = { t_d = modifier@consumer_goods_expected_value }
+				subtract_from_temp_variable = { t_d = PUSSR_t_pm }
+				log = "PUSSRTEST L the law starts as partial mobilisation: before [?PUSSR_t_pm] now [?modifier@consumer_goods_expected_value]"
+				if = {
+					limit = { check_variable = { t_d > -0.0015 } check_variable = { t_d < 0.0015 } }
+					log = "PUSSRTEST L ok: the law starts as partial mobilisation"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the law starts as partial mobilisation: NOT true"
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } }
+					log = "PUSSRTEST L ok: the plan of 1936 is in force"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the plan of 1936 is in force: NOT true"
+				}
+				set_variable = { PUSSR_t_gain = SOV_fyp_production_factory_efficiency_gain_factor }
+				set_variable = { PUSSR_t_cg = SOV_fyp_consumer_goods_factor }
+				set_variable = { PUSSR_t_max = SOV_fyp_production_factory_max_efficiency_factor }
+				set_temp_variable = { t_ic0 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_ic0 = building_level@industrial_complex } }
+				complete_national_focus = PUSSR_socialist_development_plan
+				set_temp_variable = { t_ic1 = 0 }
+				every_owned_state = { add_to_temp_variable = { t_ic1 = building_level@industrial_complex } }
+				set_temp_variable = { t_d = t_ic1 }
+				subtract_from_temp_variable = { t_d = t_ic0 }
+				log = "PUSSRTEST L focus 24 builds one civilian factory: before [?t_ic0] now [?t_ic1]"
+				if = {
+					limit = { check_variable = { t_d > 0.9985 } check_variable = { t_d < 1.0015 } }
+					log = "PUSSRTEST L ok: focus 24 builds one civilian factory"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24 builds one civilian factory: NOT true"
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt } } }
+					log = "PUSSRTEST L ok: focus 24: only our plan is left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24: only our plan is left: NOT true"
+				}
+				if = {
+					limit = { has_idea = PUSSR_socialist_economy_2 }
+					log = "PUSSRTEST L ok: focus 24: the law is the second copy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24: the law is the second copy: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_industrial_concern_cost_factor > -0.1515 } check_variable = { SOV_fyp_industrial_concern_cost_factor < -0.1485 } }
+					log = "PUSSRTEST L ok: focus 24: industrial concern -0.15"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24: industrial concern -0.15: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_speed_arms_factory_factor > -0.0015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor < 0.0015 } check_variable = { SOV_fyp_industry_repair_factor > -0.0015 } check_variable = { SOV_fyp_industry_repair_factor < 0.0015 } }
+					log = "PUSSRTEST L ok: focus 24: no free arms factory speed and repair"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24: no free arms factory speed and repair: NOT true"
+				}
+				set_temp_variable = { t_d = SOV_fyp_production_factory_efficiency_gain_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_gain }
+				log = "PUSSRTEST L focus 24 keeps the efficiency gain: before [?PUSSR_t_gain] now [?SOV_fyp_production_factory_efficiency_gain_factor]"
+				if = {
+					limit = { check_variable = { t_d > -0.0015 } check_variable = { t_d < 0.0015 } }
+					log = "PUSSRTEST L ok: focus 24 keeps the efficiency gain"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24 keeps the efficiency gain: NOT true"
+				}
+				set_temp_variable = { t_d = SOV_fyp_consumer_goods_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cg }
+				log = "PUSSRTEST L focus 24 keeps the consumer goods of the plan: before [?PUSSR_t_cg] now [?SOV_fyp_consumer_goods_factor]"
+				if = {
+					limit = { check_variable = { t_d > -0.0015 } check_variable = { t_d < 0.0015 } }
+					log = "PUSSRTEST L ok: focus 24 keeps the consumer goods of the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24 keeps the consumer goods of the plan: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				set_temp_variable = { t_d = modifier@consumer_goods_expected_value }
+				subtract_from_temp_variable = { t_d = PUSSR_t_pm }
+				log = "PUSSRTEST L focus 24: the law asks five points less: before [?PUSSR_t_pm] now [?modifier@consumer_goods_expected_value]"
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST L ok: focus 24: the law asks five points less"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24: the law asks five points less: NOT true"
+				}
+				if = {
+					limit = { has_available_idea_with_traits = { idea = iron_lazar limit = 0 characters = yes } }
+					log = "PUSSRTEST L ok: Kaganovich is available with the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Kaganovich is available with the plan: NOT true"
+				}
+				log = "PUSSRTEST L the name of the plan in tooltips: [SOV.GetAppropriateFYPName]"
+				complete_national_focus = PUSSR_gender_equality
+				set_temp_variable = { t_d = SOV_fyp_production_factory_efficiency_gain_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_gain }
+				log = "PUSSRTEST L gender equality after the plan adds to the plan: before [?PUSSR_t_gain] now [?SOV_fyp_production_factory_efficiency_gain_factor]"
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST L ok: gender equality after the plan adds to the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR gender equality after the plan adds to the plan: NOT true"
+				}
+				set_variable = { PUSSR_t_slots = amount_research_slots }
+				complete_national_focus = PUSSR_ussr_academy_of_sciences
+				set_temp_variable = { t_d = amount_research_slots }
+				subtract_from_temp_variable = { t_d = PUSSR_t_slots }
+				log = "PUSSRTEST L focus 25 adds a research slot: before [?PUSSR_t_slots] now [?amount_research_slots]"
+				if = {
+					limit = { check_variable = { t_d > 0.9985 } check_variable = { t_d < 1.0015 } }
+					log = "PUSSRTEST L ok: focus 25 adds a research slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 25 adds a research slot: NOT true"
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier } }
+					log = "PUSSRTEST L ok: focus 25 adds the Academy of Sciences spirit"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 25 adds the Academy of Sciences spirit: NOT true"
+				}
+				if = {
+					limit = { NOT = { has_tech_bonus = { category = industry } } }
+					log = "PUSSRTEST L ok: no industry research bonus before Gosplan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no industry research bonus before Gosplan: NOT true"
+				}
+				complete_national_focus = PUSSR_reorganise_gosplan
+				if = {
+					limit = { has_tech_bonus = { category = industry } }
+					log = "PUSSRTEST L ok: focus 28 gives an industry research bonus"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 28 gives an industry research bonus: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				set_variable = { PUSSR_t_cc1 = 0 }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 0 } } set_variable = { PUSSR_t_cc1 = 1 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 1 } } set_variable = { PUSSR_t_cc1 = 2 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 2 } } set_variable = { PUSSR_t_cc1 = 3 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 3 } } set_variable = { PUSSR_t_cc1 = 4 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 4 } } set_variable = { PUSSR_t_cc1 = 5 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 5 } } set_variable = { PUSSR_t_cc1 = 6 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 6 } } set_variable = { PUSSR_t_cc1 = 7 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 7 } } set_variable = { PUSSR_t_cc1 = 8 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 8 } } set_variable = { PUSSR_t_cc1 = 9 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 9 } } set_variable = { PUSSR_t_cc1 = 10 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 10 } } set_variable = { PUSSR_t_cc1 = 11 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 11 } } set_variable = { PUSSR_t_cc1 = 12 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 12 } } set_variable = { PUSSR_t_cc1 = 13 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 13 } } set_variable = { PUSSR_t_cc1 = 14 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 14 } } set_variable = { PUSSR_t_cc1 = 15 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 15 } } set_variable = { PUSSR_t_cc1 = 16 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 16 } } set_variable = { PUSSR_t_cc1 = 17 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 17 } } set_variable = { PUSSR_t_cc1 = 18 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 18 } } set_variable = { PUSSR_t_cc1 = 19 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 19 } } set_variable = { PUSSR_t_cc1 = 20 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 20 } } set_variable = { PUSSR_t_cc1 = 21 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 21 } } set_variable = { PUSSR_t_cc1 = 22 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 22 } } set_variable = { PUSSR_t_cc1 = 23 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 23 } } set_variable = { PUSSR_t_cc1 = 24 } }
+				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 24 } } set_variable = { PUSSR_t_cc1 = 25 } }
+				set_temp_variable = { t_d = PUSSR_t_cc1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cc0 }
+				log = "PUSSRTEST L focus 28 opens one more construction concern: before [?PUSSR_t_cc0] now [?PUSSR_t_cc1]"
+				if = {
+					limit = { check_variable = { t_d > 0.9985 } check_variable = { t_d < 1.0015 } }
+					log = "PUSSRTEST L ok: focus 28 opens one more construction concern"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 28 opens one more construction concern: NOT true"
+				}
+				set_variable = { PUSSR_t_bslots = modifier@global_building_slots_factor }
+				set_variable = { PUSSR_t_bspeed = modifier@production_speed_buildings_factor }
+				complete_national_focus = PUSSR_privatise_medium_property
+				if = {
+					limit = { check_variable = { PUSSR_sdp_build_speed > 0.0985 } check_variable = { PUSSR_sdp_build_speed < 0.1015 } check_variable = { PUSSR_sdp_slots > 0.0985 } check_variable = { PUSSR_sdp_slots < 0.1015 } }
+					log = "PUSSRTEST L ok: focus 26 writes 0.10 and 0.10 into the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 26 writes 0.10 and 0.10 into the plan: NOT true"
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 5 } }
+				set_temp_variable = { t_d = modifier@global_building_slots_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_bslots }
+				log = "PUSSRTEST L focus 26: max factories in a state +0.10: before [?PUSSR_t_bslots] now [?modifier@global_building_slots_factor]"
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST L ok: focus 26: max factories in a state +0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 26: max factories in a state +0.10: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@production_speed_buildings_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_bspeed }
+				log = "PUSSRTEST L focus 26: construction speed +0.10: before [?PUSSR_t_bspeed] now [?modifier@production_speed_buildings_factor]"
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST L ok: focus 26: construction speed +0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 26: construction speed +0.10: NOT true"
+				}
+				complete_national_focus = PUSSR_abolish_kolkhozes
+				if = {
+					limit = { has_idea = PUSSR_socialist_economy_3 }
+					log = "PUSSRTEST L ok: focus 27: the law is the third copy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 27: the law is the third copy: NOT true"
+				}
+				set_temp_variable = { t_d = SOV_fyp_consumer_goods_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cg }
+				log = "PUSSRTEST L focus 27: five points off the consumer goods of the plan: before [?PUSSR_t_cg] now [?SOV_fyp_consumer_goods_factor]"
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST L ok: focus 27: five points off the consumer goods of the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 27: five points off the consumer goods of the plan: NOT true"
+				}
+				complete_national_focus = PUSSR_auction_ownership
+				set_temp_variable = { t_d = SOV_fyp_production_factory_max_efficiency_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_max }
+				log = "PUSSRTEST L focus 30: efficiency cap +0.10: before [?PUSSR_t_max] now [?SOV_fyp_production_factory_max_efficiency_factor]"
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST L ok: focus 30: efficiency cap +0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 30: efficiency cap +0.10: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_industrial_capacity_factory > 0.0985 } check_variable = { SOV_fyp_industrial_capacity_factory < 0.1015 } check_variable = { SOV_fyp_industrial_capacity_dockyard > 0.0985 } check_variable = { SOV_fyp_industrial_capacity_dockyard < 0.1015 } }
+					log = "PUSSRTEST L ok: focus 30: factory and dockyard output 0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 30: factory and dockyard output 0.10: NOT true"
+				}
+				complete_national_focus = PUSSR_national_academies
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_t_step = 6 } }
+				set_temp_variable = { t_d = modifier@consumer_goods_expected_value }
+				subtract_from_temp_variable = { t_d = PUSSR_t_pm }
+				log = "PUSSRTEST L focus 27: the law asks ten points less: before [?PUSSR_t_pm] now [?modifier@consumer_goods_expected_value]"
+				if = {
+					limit = { check_variable = { t_d > -0.1015 } check_variable = { t_d < -0.0985 } }
+					log = "PUSSRTEST L ok: focus 27: the law asks ten points less"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 27: the law asks ten points less: NOT true"
+				}
+				PUSSR_remove_five_year_plans_effect = yes
+				remove_dynamic_modifier = { modifier = PUSSR_development_plan }
+				add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+				set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_consumer_goods_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_concern_cost_factor = 0.5 }
+				set_variable = { SOV_fyp_local_resources_factor = 0.5 }
+				set_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_factory = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.5 }
+				set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.5 }
+				set_variable = { SOV_fyp_production_oil_factor = 0.5 }
+				set_variable = { SOV_fyp_industry_repair_factor = 0.5 }
+				PUSSR_replace_five_year_plan_effect = yes
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt } } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_military: only our plan is left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_military: only our plan is left: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_line_change_production_efficiency_factor > -0.0015 } check_variable = { SOV_fyp_line_change_production_efficiency_factor < 0.0015 } check_variable = { SOV_fyp_industry_repair_factor > -0.0015 } check_variable = { SOV_fyp_industry_repair_factor < 0.0015 } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_military: lines the old plan lacked are zero"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_military: lines the old plan lacked are zero: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_factory_efficiency_gain_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_efficiency_gain_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_consumer_goods_factor > 0.4985 } check_variable = { SOV_fyp_consumer_goods_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor < 0.5015 } check_variable = { SOV_fyp_industrial_concern_cost_factor > 0.4985 } check_variable = { SOV_fyp_industrial_concern_cost_factor < 0.5015 } check_variable = { SOV_fyp_local_resources_factor > 0.4985 } check_variable = { SOV_fyp_local_resources_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_arms_factory_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_industrial_capacity_factory > 0.4985 } check_variable = { SOV_fyp_industrial_capacity_factory < 0.5015 } check_variable = { SOV_fyp_industrial_capacity_dockyard > 0.4985 } check_variable = { SOV_fyp_industrial_capacity_dockyard < 0.5015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states > 0.4985 } check_variable = { SOV_fyp_fuel_gain_factor_from_states < 0.5015 } check_variable = { SOV_fyp_production_oil_factor > 0.4985 } check_variable = { SOV_fyp_production_oil_factor < 0.5015 } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_military: its own lines stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_military: its own lines stay: NOT true"
+				}
+				PUSSR_remove_five_year_plans_effect = yes
+				remove_dynamic_modifier = { modifier = PUSSR_development_plan }
+				add_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+				set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_consumer_goods_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_concern_cost_factor = 0.5 }
+				set_variable = { SOV_fyp_local_resources_factor = 0.5 }
+				set_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_factory = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.5 }
+				set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.5 }
+				set_variable = { SOV_fyp_production_oil_factor = 0.5 }
+				set_variable = { SOV_fyp_industry_repair_factor = 0.5 }
+				PUSSR_replace_five_year_plan_effect = yes
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt } } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_civilian_alt: only our plan is left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_civilian_alt: only our plan is left: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_speed_arms_factory_factor > -0.0015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor < 0.0015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor > -0.0015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor < 0.0015 } check_variable = { SOV_fyp_industry_repair_factor > -0.0015 } check_variable = { SOV_fyp_industry_repair_factor < 0.0015 } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_civilian_alt: lines the old plan lacked are zero"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_civilian_alt: lines the old plan lacked are zero: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_factory_efficiency_gain_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_efficiency_gain_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_consumer_goods_factor > 0.4985 } check_variable = { SOV_fyp_consumer_goods_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor < 0.5015 } check_variable = { SOV_fyp_industrial_concern_cost_factor > 0.4985 } check_variable = { SOV_fyp_industrial_concern_cost_factor < 0.5015 } check_variable = { SOV_fyp_local_resources_factor > 0.4985 } check_variable = { SOV_fyp_local_resources_factor < 0.5015 } check_variable = { SOV_fyp_line_change_production_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_line_change_production_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_industrial_capacity_factory > 0.4985 } check_variable = { SOV_fyp_industrial_capacity_factory < 0.5015 } check_variable = { SOV_fyp_industrial_capacity_dockyard > 0.4985 } check_variable = { SOV_fyp_industrial_capacity_dockyard < 0.5015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states > 0.4985 } check_variable = { SOV_fyp_fuel_gain_factor_from_states < 0.5015 } check_variable = { SOV_fyp_production_oil_factor > 0.4985 } check_variable = { SOV_fyp_production_oil_factor < 0.5015 } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_civilian_alt: its own lines stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_civilian_alt: its own lines stay: NOT true"
+				}
+				PUSSR_remove_five_year_plans_effect = yes
+				remove_dynamic_modifier = { modifier = PUSSR_development_plan }
+				add_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+				set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_consumer_goods_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_concern_cost_factor = 0.5 }
+				set_variable = { SOV_fyp_local_resources_factor = 0.5 }
+				set_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_factory = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.5 }
+				set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.5 }
+				set_variable = { SOV_fyp_production_oil_factor = 0.5 }
+				set_variable = { SOV_fyp_industry_repair_factor = 0.5 }
+				PUSSR_replace_five_year_plan_effect = yes
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt } } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_alt: only our plan is left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_alt: only our plan is left: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_line_change_production_efficiency_factor > -0.0015 } check_variable = { SOV_fyp_line_change_production_efficiency_factor < 0.0015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor > -0.0015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor < 0.0015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor > -0.0015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor < 0.0015 } check_variable = { SOV_fyp_industrial_capacity_factory > -0.0015 } check_variable = { SOV_fyp_industrial_capacity_factory < 0.0015 } check_variable = { SOV_fyp_industrial_capacity_dockyard > -0.0015 } check_variable = { SOV_fyp_industrial_capacity_dockyard < 0.0015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states > -0.0015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states < 0.0015 } check_variable = { SOV_fyp_production_oil_factor > -0.0015 } check_variable = { SOV_fyp_production_oil_factor < 0.0015 } check_variable = { SOV_fyp_industry_repair_factor > -0.0015 } check_variable = { SOV_fyp_industry_repair_factor < 0.0015 } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_alt: lines the old plan lacked are zero"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_alt: lines the old plan lacked are zero: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_factory_efficiency_gain_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_efficiency_gain_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_consumer_goods_factor > 0.4985 } check_variable = { SOV_fyp_consumer_goods_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor < 0.5015 } check_variable = { SOV_fyp_industrial_concern_cost_factor > 0.4985 } check_variable = { SOV_fyp_industrial_concern_cost_factor < 0.5015 } check_variable = { SOV_fyp_local_resources_factor > 0.4985 } check_variable = { SOV_fyp_local_resources_factor < 0.5015 } }
+					log = "PUSSRTEST L ok: replace third_five_year_plan_alt: its own lines stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace third_five_year_plan_alt: its own lines stay: NOT true"
+				}
+				PUSSR_remove_five_year_plans_effect = yes
+				remove_dynamic_modifier = { modifier = PUSSR_development_plan }
+				add_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }
+				set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_consumer_goods_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_concern_cost_factor = 0.5 }
+				set_variable = { SOV_fyp_local_resources_factor = 0.5 }
+				set_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_factory = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.5 }
+				set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.5 }
+				set_variable = { SOV_fyp_production_oil_factor = 0.5 }
+				set_variable = { SOV_fyp_industry_repair_factor = 0.5 }
+				PUSSR_replace_five_year_plan_effect = yes
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt } } }
+					log = "PUSSRTEST L ok: replace fourth_five_year_plan: only our plan is left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace fourth_five_year_plan: only our plan is left: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_local_resources_factor > -0.0015 } check_variable = { SOV_fyp_local_resources_factor < 0.0015 } }
+					log = "PUSSRTEST L ok: replace fourth_five_year_plan: lines the old plan lacked are zero"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace fourth_five_year_plan: lines the old plan lacked are zero: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_factory_efficiency_gain_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_efficiency_gain_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_consumer_goods_factor > 0.4985 } check_variable = { SOV_fyp_consumer_goods_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor < 0.5015 } check_variable = { SOV_fyp_industrial_concern_cost_factor > 0.4985 } check_variable = { SOV_fyp_industrial_concern_cost_factor < 0.5015 } check_variable = { SOV_fyp_line_change_production_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_line_change_production_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_arms_factory_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_industrial_capacity_factory > 0.4985 } check_variable = { SOV_fyp_industrial_capacity_factory < 0.5015 } check_variable = { SOV_fyp_industrial_capacity_dockyard > 0.4985 } check_variable = { SOV_fyp_industrial_capacity_dockyard < 0.5015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states > 0.4985 } check_variable = { SOV_fyp_fuel_gain_factor_from_states < 0.5015 } check_variable = { SOV_fyp_production_oil_factor > 0.4985 } check_variable = { SOV_fyp_production_oil_factor < 0.5015 } check_variable = { SOV_fyp_industry_repair_factor > 0.4985 } check_variable = { SOV_fyp_industry_repair_factor < 0.5015 } }
+					log = "PUSSRTEST L ok: replace fourth_five_year_plan: its own lines stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace fourth_five_year_plan: its own lines stay: NOT true"
+				}
+				PUSSR_remove_five_year_plans_effect = yes
+				remove_dynamic_modifier = { modifier = PUSSR_development_plan }
+				add_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier }
+				set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_consumer_goods_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_concern_cost_factor = 0.5 }
+				set_variable = { SOV_fyp_local_resources_factor = 0.5 }
+				set_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.5 }
+				set_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_factory = 0.5 }
+				set_variable = { SOV_fyp_industrial_capacity_dockyard = 0.5 }
+				set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.5 }
+				set_variable = { SOV_fyp_production_oil_factor = 0.5 }
+				set_variable = { SOV_fyp_industry_repair_factor = 0.5 }
+				PUSSR_replace_five_year_plan_effect = yes
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt } } }
+					log = "PUSSRTEST L ok: replace second_five_year_plan: only our plan is left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace second_five_year_plan: only our plan is left: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_local_resources_factor > -0.0015 } check_variable = { SOV_fyp_local_resources_factor < 0.0015 } check_variable = { SOV_fyp_line_change_production_efficiency_factor > -0.0015 } check_variable = { SOV_fyp_line_change_production_efficiency_factor < 0.0015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor > -0.0015 } check_variable = { SOV_fyp_production_speed_arms_factory_factor < 0.0015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor > -0.0015 } check_variable = { SOV_fyp_production_factory_start_efficiency_factor < 0.0015 } check_variable = { SOV_fyp_industrial_capacity_factory > -0.0015 } check_variable = { SOV_fyp_industrial_capacity_factory < 0.0015 } check_variable = { SOV_fyp_industrial_capacity_dockyard > -0.0015 } check_variable = { SOV_fyp_industrial_capacity_dockyard < 0.0015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states > -0.0015 } check_variable = { SOV_fyp_fuel_gain_factor_from_states < 0.0015 } check_variable = { SOV_fyp_production_oil_factor > -0.0015 } check_variable = { SOV_fyp_production_oil_factor < 0.0015 } check_variable = { SOV_fyp_industry_repair_factor > -0.0015 } check_variable = { SOV_fyp_industry_repair_factor < 0.0015 } }
+					log = "PUSSRTEST L ok: replace second_five_year_plan: lines the old plan lacked are zero"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace second_five_year_plan: lines the old plan lacked are zero: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_fyp_production_factory_efficiency_gain_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_efficiency_gain_factor < 0.5015 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor > 0.4985 } check_variable = { SOV_fyp_production_factory_max_efficiency_factor < 0.5015 } check_variable = { SOV_fyp_consumer_goods_factor > 0.4985 } check_variable = { SOV_fyp_consumer_goods_factor < 0.5015 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor > 0.4985 } check_variable = { SOV_fyp_production_speed_industrial_complex_factor < 0.5015 } check_variable = { SOV_fyp_industrial_concern_cost_factor > 0.4985 } check_variable = { SOV_fyp_industrial_concern_cost_factor < 0.5015 } }
+					log = "PUSSRTEST L ok: replace second_five_year_plan: its own lines stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR replace second_five_year_plan: its own lines stay: NOT true"
+				}
+				log = "PUSSRTEST L done"
+			}
+		}
+	}
+}
