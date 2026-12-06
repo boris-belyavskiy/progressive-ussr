@@ -799,8 +799,9 @@ def patch_facility_roster_gui(text, ver):
         ('spriteType = "GFX_sp_top_bg"', 'spriteType = "GFX_PUSSR_sp_top_bg" # PUSSR')], where)
     text = in_gui_element(text, 'specialization_item_list', [
         ('size = {x=524 y=148}', 'size = {x=524 y=185} # PUSSR: five rows, no scrolling')], where)
-    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 380 y = 50'),
-                              ('open_history_roster', 'x = 240 y = 13', 'x = 240 y = 50'),
+    # the buttons reach the right edge of the band (the author, 05.12.2026: the bottom line is as wide as the window)
+    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 385 y = 50'),
+                              ('open_history_roster', 'x = 240 y = 13', 'x = 245 y = 50'),
                               ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 57'),
                               ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 57')):  # the number stood on the word in Russian
         text = in_gui_element(text, element, [(f'position = {{ {old} }}', f'position = {{ {new} }} # PUSSR')], where)

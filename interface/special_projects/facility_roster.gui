@@ -94,7 +94,7 @@ guiTypes = {
 			
 			buttonType = {
 				name = "open_scientist_roster"
-				position = { x = 380 y = 50 } # PUSSR
+				position = { x = 385 y = 50 } # PUSSR
 				quadTextureSprite = "GFX_diplo_filter_entry"
 				frame = 2
 				buttonFont = "hoi_18mbs"
@@ -104,7 +104,7 @@ guiTypes = {
 			
 			buttonType = {
 				name = "open_history_roster"
-				position = { x = 240 y = 50 } # PUSSR
+				position = { x = 245 y = 50 } # PUSSR
 				quadTextureSprite = "GFX_diplo_filter_entry"
 				frame = 2
 				buttonFont = "hoi_18mbs"

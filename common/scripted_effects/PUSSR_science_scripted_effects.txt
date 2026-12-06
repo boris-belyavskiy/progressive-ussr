@@ -107,6 +107,7 @@ PUSSR_parks_init_effect = {
 # experimental facilities shows PUSSR_sci_bt_day, the list PUSSR_park_states / PUSSR_park_bt and the speed step
 # PUSSR_sci_ribbon (0 none, 1 up to 3 parks, 2 about 4-9, 3 about 10-19, 4 twenty and more)
 PUSSR_parks_daily_effect = {
+	set_country_flag = PUSSR_parks_ready # the window shows live texts from the first day on (see PUSSR_science.gui)
 	clear_array = PUSSR_park_states
 	clear_array = PUSSR_park_bt
 	set_temp_variable = { t_day = 0 }
