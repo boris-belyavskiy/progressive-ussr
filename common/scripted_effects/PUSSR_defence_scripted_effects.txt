@@ -60,7 +60,8 @@ PUSSR_defence_land_facility_effect = {
 # The three logistics focuses (the design document "Оборонные фокусы и решения"). COUNTRY scope (SOV).
 # build_railway adds a level along the path (level 1 by default): a new line gets level 1, an existing one of
 # level 1 becomes level 2 (the vanilla paths Volkhov-Murmansk, Krasnoyarsk-Irkutsk and Chita-Birobidzhan, which the
-# vanilla focuses SOV_pacify_the_rim and the like use). fallback = yes: when a list of provinces is not a
+# vanilla focuses SOV_pacify_the_rim and the like use). The vanilla path Volkhov-Murmansk has a typo (9159 instead of
+# 9195 between 3189 and 94): the game rejects the whole path ("not neighbours"), ours is corrected (test N, 06.12.2026). fallback = yes: when a list of provinces is not a
 # connected path the game draws the shortest one between its ends. build_only_on_allied = yes (the author, 6
 # December): in Tuva and Mongolia only while the region is ours, allied or a puppet, otherwise the focus
 # is done without those lines.
@@ -85,7 +86,7 @@ PUSSR_northern_logistics_effect = {
 		fallback = yes
 	}
 	build_railway = {
-		path = { 3134 11117 9201 6181 3121 9162 3008 86 3189 9159 94 6021 11175 155 11092 3033 9118 11159 90 6057 11153 11059 70 }
+		path = { 3134 11117 9201 6181 3121 9162 3008 86 3189 9195 94 6021 11175 155 11092 3033 9118 11159 90 6057 11153 11059 70 }
 	}
 	213 = {
 		if = {
