@@ -9,7 +9,7 @@
 PUSSR_development_plan = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_fourth_five_year_plan
+	icon = GFX_idea_PUSSR_development_plan
 
 	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor
 	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor

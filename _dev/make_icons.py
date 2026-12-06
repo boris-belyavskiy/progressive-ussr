@@ -22,7 +22,8 @@
    -> gfx/interface/special_project/project_icons/PUSSR_sp_*.dds  pictures of the six projects, white
       drawings as the vanilla ones (161x98)
 
-Use --approved-only to export the approved scientist, focus icons, occupation law and project drawings.
+Use --approved-only to export the approved scientist, focus icons, occupation law, national spirit and project
+drawings.
 Every picture with the hero (portraits, advisor cards, focus icon, map icons) is made by make_portraits.py.
 Run again after a game update: the strip and the backgrounds come from the installed game.
 """
@@ -347,6 +348,8 @@ APPROVED_ART = (
      'gfx/interface/goals/focus_PUSSR_southern_development.dds', (100, 88)),
     ('Гарнизон — Советская культурная интеграция.png',
      'gfx/interface/occupation/PUSSR_cultural_integration.dds', (30, 30)),
+    ('Модификатор — План социалистического развития.png',
+     'gfx/interface/ideas/PUSSR_development_plan.dds', (60, 68)),
     ('Чертёж — Энергетика на сверхкритических параметрах пара.png',
      'gfx/interface/special_project/project_icons/PUSSR_sp_supercritical_steam.dds', (161, 98)),
     ('Чертёж — Парк научно-технической кооперации.png',
