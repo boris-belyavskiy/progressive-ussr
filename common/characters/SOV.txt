@@ -194,7 +194,7 @@ characters = {
 				original_tag = SOV
 			}
 			available = {
-				has_completed_focus = SOV_positive_heroism
+				OR = { has_completed_focus = PUSSR_new_army_doctrine has_completed_focus = SOV_positive_heroism } # PUSSR 
 				if = {
 					limit = {
 						has_character_flag = SOV_exiled_flag

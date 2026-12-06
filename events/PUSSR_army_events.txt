@@ -1,0 +1,56 @@
+###############################################################################
+# Progressive USSR - army direction: events (pussr.500-599)
+###############################################################################
+add_namespace = pussr
+
+# ---------------------------------------------------------------------------
+# 500. Focus 63 "Development of a New Army Doctrine": the choice of the main army doctrine, for free (the design
+#      document "Армейские фокусы и решения", 5). The vanilla doctrine of the Soviet Union is Mass Assault. The doctrine
+#      follows the methods studied: British or Japanese - Grand Battle Plan, German - Mobile Warfare, American -
+#      Superior Firepower; or the player keeps Mass Assault and gets one free choice of a doctrine below (the cost of
+#      the next land doctrine is -100%). Zhukov (the theorist) becomes an expert of the doctrine that is chosen.
+#      The effects of the options are in common/scripted_effects/PUSSR_army_scripted_effects.txt.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.500
+	title = pussr.500.t
+	desc = pussr.500.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.500.a
+		trigger = {
+			OR = {
+				has_completed_focus = PUSSR_study_british_experience
+				has_completed_focus = PUSSR_study_japanese_experience
+			}
+		}
+		ai_chance = { base = 10 }
+		PUSSR_doctrine_choice_grand_battleplan_effect = yes
+	}
+
+	option = {
+		name = pussr.500.b
+		trigger = {
+			has_completed_focus = PUSSR_study_german_experience
+		}
+		ai_chance = { base = 10 }
+		PUSSR_doctrine_choice_mobile_warfare_effect = yes
+	}
+
+	option = {
+		name = pussr.500.c
+		trigger = {
+			has_completed_focus = PUSSR_study_american_experience
+		}
+		ai_chance = { base = 10 }
+		PUSSR_doctrine_choice_superior_firepower_effect = yes
+	}
+
+	option = {
+		name = pussr.500.e
+		ai_chance = { base = 1 }
+		PUSSR_doctrine_choice_keep_effect = yes
+	}
+}

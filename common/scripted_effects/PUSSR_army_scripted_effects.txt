@@ -41,3 +41,85 @@ PUSSR_red_army_takeover_effect = {
 	}
 	force_update_dynamic_modifier = yes
 }
+
+###############################################################################
+# Focus 58: "Politicised Army" becomes our copy (an idea is replaced as a whole). Every vanilla variant is taken
+# away (the base one is in the history of the country; the others come from the vanilla focuses of the
+# commissars, which an earlier game may have taken). validate.py checks the list against common/ideas/SOV.txt.
+###############################################################################
+PUSSR_politicized_military_set_effect = {
+	if = { limit = { has_idea = SOV_politicized_military } remove_ideas = SOV_politicized_military }
+	if = { limit = { has_idea = SOV_politicized_military_humanism } remove_ideas = SOV_politicized_military_humanism }
+	if = { limit = { has_idea = SOV_politicized_military_keep } remove_ideas = SOV_politicized_military_keep }
+	if = { limit = { has_idea = SOV_politicized_military_keep_humanism } remove_ideas = SOV_politicized_military_keep_humanism }
+	if = { limit = { has_idea = SOV_politicized_military_swap } remove_ideas = SOV_politicized_military_swap }
+	if = { limit = { has_idea = SOV_politicized_military_swap_humanism } remove_ideas = SOV_politicized_military_swap_humanism }
+	if = { limit = { has_idea = SOV_politicized_military_battle_priests } remove_ideas = SOV_politicized_military_battle_priests }
+	add_ideas = PUSSR_politicized_military_2
+}
+
+###############################################################################
+# The spirit "Lessons of War": the first focus or decision that touches it puts it in place, all lines at zero.
+###############################################################################
+PUSSR_lessons_of_war_effect = {
+	if = {
+		limit = { NOT = { has_variable = PUSSR_low_planning } }
+		set_variable = { PUSSR_low_planning = 0 }
+		set_variable = { PUSSR_low_supply = 0 }
+		set_variable = { PUSSR_low_org = 0 }
+		set_variable = { PUSSR_low_recovery = 0 }
+		set_variable = { PUSSR_low_amphibious = 0 }
+		set_variable = { PUSSR_low_breakthrough = 0 }
+		set_variable = { PUSSR_low_reinforce = 0 }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier }
+	}
+}
+
+###############################################################################
+# Focus 63: the choice of the main army doctrine (the event pussr.500 calls these; the tests call them directly).
+# set_grand_doctrine changes the doctrine at once, without the experience it costs in the normal way. Zhukov (the
+# theorist) is an expert of Mass Assault in vanilla; he becomes an expert of the doctrine that is chosen.
+###############################################################################
+PUSSR_zhukov_expert_effect = {
+	if = {
+		limit = { has_character = SOV_georgy_zhukov }
+		remove_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = mass_assault_expert
+		}
+		add_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = $TRAIT$
+		}
+	}
+}
+
+PUSSR_doctrine_choice_grand_battleplan_effect = {
+	set_grand_doctrine = grand_battleplan
+	PUSSR_zhukov_expert_effect = { TRAIT = grand_battle_plan_expert }
+}
+
+PUSSR_doctrine_choice_mobile_warfare_effect = {
+	set_grand_doctrine = new_mobile_warfare
+	PUSSR_zhukov_expert_effect = { TRAIT = mobile_warfare_expert }
+}
+
+PUSSR_doctrine_choice_superior_firepower_effect = {
+	set_grand_doctrine = superior_firepower
+	PUSSR_zhukov_expert_effect = { TRAIT = superior_firepower_expert }
+}
+
+# Mass Assault stays; the next land doctrine (below the grand one) costs nothing
+PUSSR_doctrine_choice_keep_effect = {
+	add_doctrine_cost_reduction = {
+		name = PUSSR_new_army_doctrine
+		cost_reduction = 1
+		uses = 1
+		category = land_doctrine
+	}
+}

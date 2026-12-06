@@ -631,6 +631,16 @@ def main():
                     err(f'{copy} does not read the line {k} = {v} of {name}')
         for name in sorted(set(variants) - taken):
             err(f'{effect} does not remove {name}')
+    # focus 58 replaces the idea "Politicised Army": every vanilla variant (common/ideas/SOV.txt) has to be taken away
+    vanilla_politicized = set(re.findall(r'(?m)^\s+(SOV_politicized_military\w*)\s*=\s*\{',
+                                         read(os.path.join(game, 'common', 'ideas', 'SOV.txt'))))
+    removed_ideas = {v for p, tree in ours('common/scripted_effects').items()
+                     for name, o, body, l in tree if name == 'PUSSR_politicized_military_set_effect'
+                     for k, o2, v, l2 in walk(body) if k == 'remove_ideas'}
+    if not vanilla_politicized:
+        err('the vanilla ideas SOV_politicized_military* were not found')
+    for idea in sorted(vanilla_politicized - removed_ideas):
+        err(f'PUSSR_politicized_military_set_effect does not remove {idea}')
     for p, tree in ours('common/characters').items():
         for k, o, v, l in first(tree, 'characters', []):
             need.add(first(v, 'name'))

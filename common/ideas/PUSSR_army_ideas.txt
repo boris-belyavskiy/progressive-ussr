@@ -1,0 +1,86 @@
+###############################################################################
+# Progressive USSR - army direction: spirits.
+#   PUSSR_politicized_military_2  "Politicised Army" after focus 58 (a copy of the vanilla ones in common/ideas/SOV.txt;
+#                                 an idea is replaced as a whole, as the vanilla focuses do with swap_ideas)
+#   PUSSR_foreign_study_ns        the debt of studying a foreign experience (focuses 59-62): +5% consumer goods while
+#                                 the focus lasts, as the vanilla SOV_military_reorganization_ns
+#   PUSSR_exercise_american_ns    hidden: armour piercing +10% (the American exercises), shown as text in the
+#                                 spirit "Lessons of War" (PUSSR_GetLessonsEquipmentLines)
+###############################################################################
+ideas = {
+	country = {
+		# focus 58 (the author: command abilities cost -10%, doctrine cost -10%, command power gain +10%)
+		PUSSR_politicized_military_2 = {
+			picture = SOV_politicized_military_swap_ccp_sov_compatibility
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+				has_government = communism
+			}
+
+			modifier = {
+				command_abilities_cost_factor = -0.1
+				land_doctrine_cost_factor = -0.1
+				naval_doctrine_cost_factor = -0.1
+				air_doctrine_cost_factor = -0.1
+				command_power_gain_mult = 0.1
+			}
+		}
+
+		# focuses 59-62: from the start of the focus to its end
+		PUSSR_foreign_study_ns = {
+			picture = generic_army_problems
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+	}
+
+	hidden_ideas = {
+		PUSSR_exercise_american_ns = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the decision
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					ap_attack = 0.1
+					instant = yes
+				}
+				artillery_equipment = {
+					ap_attack = 0.1
+					instant = yes
+				}
+				anti_tank_equipment = {
+					ap_attack = 0.1
+					instant = yes
+				}
+				armor = {
+					ap_attack = 0.1
+					instant = yes
+				}
+			}
+		}
+	}
+}

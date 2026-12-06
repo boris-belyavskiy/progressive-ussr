@@ -516,6 +516,10 @@ def patch_history(text, ver):
 # vanilla focus -> our focus that counts as it (our tree hides the vanilla ones)
 FIVE_YEAR_PLAN_FINISHED = ('SOV_finish_the_five_year_plan', 'PUSSR_socialist_development_plan')
 KAGANOVICH = 'SOV_lazar_kaganovich'  # vanilla hires him after "Finish the Five Year Plan"
+# Zhukov (a theorist of the doctrine) is available after "Positive Heroism"; on our path, after focus 63 (the author,
+# 6 December: "opens Zhukov as an expert")
+ZHUKOV = 'SOV_georgy_zhukov'
+POSITIVE_HEROISM = ('SOV_positive_heroism', 'PUSSR_new_army_doctrine')
 NATIONAL_ACADEMIES = ('SOV_national_academies_of_sciences', 'PUSSR_national_academies')
 FOREIGN_EXPERTS = ('SOV_foreign_experts', 'PUSSR_reorganise_gosplan')
 RAILWAYS = ('SOV_improve_railway_network', 'PUSSR_modernise_railways')
@@ -630,6 +634,11 @@ def patch_characters(text, ver):
         raise SystemExit(f'characters/SOV.txt: {KAGANOVICH} found {len(char)} times - vanilla changed?')
     o, c = char[0][2], char[0][3]
     edits.append((o, c, our_focus_or(text[o:c], FIVE_YEAR_PLAN_FINISHED, 1, f'characters/SOV.txt: {KAGANOVICH}')))
+    char = [n for n in nodes if n[0] == ZHUKOV and n[4] == 1]
+    if len(char) != 1:
+        raise SystemExit(f'characters/SOV.txt: {ZHUKOV} found {len(char)} times - vanilla changed?')
+    o, c = char[0][2], char[0][3]
+    edits.append((o, c, our_focus_or(text[o:c], POSITIVE_HEROISM, 1, f'characters/SOV.txt: {ZHUKOV}')))
     edits += patch_ioffe(text, nodes)
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 

@@ -1,0 +1,24 @@
+###############################################################################
+# Progressive USSR - army direction: decision categories
+###############################################################################
+
+# The exercises after the foreign methods (design document "Армейские фокусы и решения", 1-4): the decision of a
+# method appears when its focus "Study the ... Experience" (59-62) is done
+PUSSR_army_exercises_category = {
+	icon = GFX_decision_category_army_reform
+	picture = GFX_decision_cat_picture_reforming_our_armed_forces
+	priority = 108
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = PUSSR_study_british_experience
+			has_completed_focus = PUSSR_study_american_experience
+			has_completed_focus = PUSSR_study_german_experience
+			has_completed_focus = PUSSR_study_japanese_experience
+		}
+	}
+}

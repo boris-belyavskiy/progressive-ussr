@@ -1,0 +1,164 @@
+###############################################################################
+# Progressive USSR - army direction: the exercises after the foreign methods (the design document "Армейские
+# фокусы и решения", 1-4). Each: 60 days, 50 political power, equipment from the stockpile at the start; at the
+# end a line of the spirit "Lessons of War" (the lines pile up) and the flag PUSSR_exercise_<country>_done, which
+# focus 63 counts. The equipment is taken by the archetype, as the vanilla decisions of Bulgaria do
+# (common/decisions/BUL.txt, "Repress IMRO").
+###############################################################################
+PUSSR_army_exercises_category = {
+
+	# British method: 5000 rifles, 500 support equipment; amphibious invasion speed +20%
+	PUSSR_exercise_british = {
+		priority = 40
+		icon = generic_army_support
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_completed_focus = PUSSR_study_british_experience
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 4999 }
+			has_equipment = { support_equipment > 499 }
+		}
+
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -5000
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = -500
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = PUSSR_exercise_british_done
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_amphibious = 0.2 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	# American method: 5000 rifles, 500 artillery pieces; armour piercing +10%
+	PUSSR_exercise_american = {
+		priority = 39
+		icon = generic_army_support
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_completed_focus = PUSSR_study_american_experience
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 4999 }
+			has_equipment = { artillery_equipment > 499 }
+		}
+
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -5000
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = -500
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = PUSSR_exercise_american_done
+			PUSSR_lessons_of_war_effect = yes
+			add_ideas = PUSSR_exercise_american_ns
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	# German method: 5000 rifles, 500 light tanks; breakthrough +10%
+	PUSSR_exercise_german = {
+		priority = 38
+		icon = generic_army_support
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_completed_focus = PUSSR_study_german_experience
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 4999 }
+			has_equipment = { light_tank_chassis > 499 }
+		}
+
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -5000
+			}
+			add_equipment_to_stockpile = {
+				type = light_tank_chassis
+				amount = -500
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = PUSSR_exercise_german_done
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_breakthrough = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	# Japanese method: 7500 rifles; reinforce rate +3%
+	PUSSR_exercise_japanese = {
+		priority = 37
+		icon = generic_army_support
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_completed_focus = PUSSR_study_japanese_experience
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 7499 }
+		}
+
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -7500
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = PUSSR_exercise_japanese_done
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_reinforce = 0.03 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}

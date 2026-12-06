@@ -22,9 +22,138 @@ SECTIONS = [
          '\nОрганизация дивизии: §G+5,0%§!\n',
          'Modify §Y$SOV_the_red_army_dynamic_modifier$§! by \nArmy Experience Gain: §G+5.0%§! '
          '\nDivision Organization: §G+5.0%§!\n'),
+        ('PUSSR_doctrine_review', 'Ревизия доктрины и мобилизации', 'Revision of the Doctrine and the Mobilisation'),
+        ('PUSSR_doctrine_review_desc',
+         'Мобилизационные планы и уставы писались для другой войны. Мы пересмотрим их по итогам учений и разведданным: '
+         'сколько людей мы можем призвать, как их обучить и чему учить командиров, чтобы армия в семьсот пятьдесят '
+         'тысяч штыков стала не толпой, а оружием.',
+         'The mobilisation plans and the regulations were written for another war. We will revise them in the light of '
+         'the exercises and the intelligence: how many men we can call up, how to train them and what to teach the '
+         'commanders, so that an army of seven hundred and fifty thousand bayonets becomes a weapon and not a crowd.'),
+        ('PUSSR_doctrine_review_tt',
+         '$SOV_modify_the_red_army_ns_intro$ \nПрирост опыта армии: §G+5,0%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§! '
+         '\nПрирост освоения наземной доктрины: §G+5,0%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10,0%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \nArmy Experience Gain: §G+5.0%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5.0%§! '
+         '\nLand Doctrine Mastery Gain: §G+5.0%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10.0%§!\n'),
+        ('PUSSR_unity_of_command', 'Установление единоначалия в армии', 'Establishing Unity of Command in the Army'),
+        ('PUSSR_unity_of_command_desc',
+         'Двоевластие командира и комиссара медленно разрушает армию: приказ нужно согласовывать, а ответственность '
+         'делить. Командир получит всю полноту власти, а политработники будут помогать ему, а не проверять.',
+         'The double authority of the commander and the commissar slowly wears the army down: an order has to be '
+         'agreed on and the responsibility shared. The commander will receive the whole of the authority, and the '
+         'political workers will help him instead of checking on him.'),
+        ('PUSSR_politicized_military_2', 'Политизированная армия', 'Politicised Army'),
+        ('PUSSR_politicized_military_2_desc',
+         'Командир получил всю полноту власти, политработники помогают ему, а не проверяют его. Армия учится '
+         'быстрее, а штаб реже теряет время на согласования.',
+         'The commander has the whole of the authority and the political workers help him instead of checking on him. '
+         'The army learns faster and the staff loses less time on approvals.'),
+        ('PUSSR_study_british_experience', 'Изучить британский опыт', 'Study the British Experience'),
+        ('PUSSR_study_british_experience_desc',
+         'У британцев есть опыт колониальных войн, десантных операций и тщательного планирования. Мы пошлём '
+         'наблюдателей, переведём их уставы и посмотрим, что из этого пригодится нам.',
+         'The British have the experience of colonial wars, landings and careful planning. We will send observers, '
+         'translate their regulations and see what of it will be useful to us.'),
+        ('PUSSR_study_british_experience_tt',
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10,0%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10.0%§!\n'),
+        ('PUSSR_study_american_experience', 'Изучить американский опыт', 'Study the American Experience'),
+        ('PUSSR_study_american_experience_desc',
+         'Американцы лучше всех умеют снабжать армию: склады, грузовики, дороги, организация производства. Нам '
+         'есть чему у них поучиться.',
+         'The Americans are best at supplying an army: depots, trucks, roads, the organisation of production. We have '
+         'something to learn from them.'),
+        ('PUSSR_study_american_experience_tt',
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10,0%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10.0%§!\n'),
+        ('PUSSR_study_german_experience', 'Изучить германский опыт', 'Study the German Experience'),
+        ('PUSSR_study_german_experience_desc',
+         'Германский генеральный штаб — школа, у которой учится вся Европа: взаимодействие танков, пехоты и '
+         'авиации, жёсткая дисциплина и инициатива младших командиров.',
+         'The German general staff is a school from which the whole of Europe learns: the co-operation of tanks, '
+         'infantry and aircraft, strict discipline and the initiative of junior commanders.'),
+        ('PUSSR_study_german_experience_tt',
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5.0%§!\n'),
+        ('PUSSR_study_japanese_experience', 'Изучить японский опыт', 'Study the Japanese Experience'),
+        ('PUSSR_study_japanese_experience_desc',
+         'Японская армия умеет быстро восстанавливаться и выдерживает тяготы, перед которыми отступают другие. Мы '
+         'изучим, как она готовит солдат и пополняет части.',
+         'The Japanese army recovers quickly and endures hardships before which others give way. We will study how it '
+         'trains its soldiers and brings its units up to strength.'),
+        ('PUSSR_study_japanese_experience_tt',
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10,0%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10.0%§!\n'),
+        ('PUSSR_foreign_study_ns', 'Изучение иностранного опыта', 'Study of Foreign Experience'),
+        ('PUSSR_foreign_study_ns_desc',
+         'Наши офицеры в командировках, переводчики за работой, а часть заводов выпускает учебные пособия и '
+         'наглядные модели вместо товаров для населения.',
+         'Our officers are on missions abroad, the translators are at work, and some of the factories make textbooks '
+         'and models instead of goods for the people.'),
+        ('PUSSR_new_army_doctrine', 'Разработка новой армейской доктрины', 'Development of a New Army Doctrine'),
+        ('PUSSR_new_army_doctrine_desc',
+         'Мы изучили чужой опыт и провели свои учения. Пришло время свести всё в единую доктрину и выбрать, как '
+         'будет воевать Красная Армия.',
+         'We have studied the experience of others and held our own exercises. It is time to bring it together into '
+         'a single doctrine and to choose how the Red Army will fight.'),
+        ('PUSSR_new_army_doctrine_tt',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25,0%§!\n'
+         'Выбор главной армейской доктрины, Георгий Жуков становится экспертом выбранной доктрины\n',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25.0%§!\n'
+         'A choice of the main army doctrine; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
     ]),
-    ('Army spirit', [
+    ('Army spirits', [
         ('PUSSR_red_army_dynamic_modifier', '$SOV_the_red_army_dynamic_modifier$',
          '$SOV_the_red_army_dynamic_modifier$'),
+        ('PUSSR_lessons_of_war_dynamic_modifier', 'Уроки войны', 'Lessons of War'),
+        ('PUSSR_lessons_equipment_tt', '[SOV.PUSSR_GetLessonsEquipmentLines]', '[SOV.PUSSR_GetLessonsEquipmentLines]'),
+        ('PUSSR_lessons_line_ap', 'Бронебойность: §G+10,0%§!\n', 'Armour Piercing: §G+10.0%§!\n'),
+        ('PUSSR_lessons_line_none', ' ', ' '),
+        ('PUSSR_exercise_american_ns', 'Бронебойность после американских учений',
+         'Armour piercing after the American exercises'),
+        ('PUSSR_exercise_american_ns_desc', 'Скрытый дух: бронебойность оружия +10%.',
+         'Hidden spirit: armour piercing of weapons +10%.'),
+    ]),
+    ('Army decisions and events', [
+        ('PUSSR_army_exercises_category', 'Учения по иностранным методикам', 'Exercises after Foreign Methods'),
+        ('PUSSR_army_exercises_category_desc',
+         'Изучив чужой опыт, мы можем проверить его на своих войсках. Каждые учения идут 60 дней и стоят политической '
+         'власти и оружия.',
+         'Having studied the experience of others, we can try it on our own troops. Each exercise lasts 60 days and '
+         'costs political power and weapons.'),
+        ('PUSSR_exercise_british', 'Провести учения по британской методике', 'Hold Exercises after the British Method'),
+        ('PUSSR_exercise_british_desc',
+         'Стоимость: 50 политической власти, 5000 винтовок, 500 дополнительного оснащения. По завершении «Уроки '
+         'войны»: скорость десантной высадки +20%.',
+         'Cost: 50 political power, 5000 rifles, 500 support equipment. On completion "Lessons of War": amphibious '
+         'invasion speed +20%.'),
+        ('PUSSR_exercise_american', 'Провести учения по американской методике', 'Hold Exercises after the American Method'),
+        ('PUSSR_exercise_american_desc',
+         'Стоимость: 50 политической власти, 5000 винтовок, 500 артиллерийских орудий. По завершении «Уроки '
+         'войны»: бронебойность +10%.',
+         'Cost: 50 political power, 5000 rifles, 500 artillery pieces. On completion "Lessons of War": armour '
+         'piercing +10%.'),
+        ('PUSSR_exercise_german', 'Провести учения по германской методике', 'Hold Exercises after the German Method'),
+        ('PUSSR_exercise_german_desc',
+         'Стоимость: 50 политической власти, 5000 винтовок, 500 лёгких танков. По завершении «Уроки войны»: прорыв '
+         '+10%.',
+         'Cost: 50 political power, 5000 rifles, 500 light tanks. On completion "Lessons of War": breakthrough +10%.'),
+        ('PUSSR_exercise_japanese', 'Провести учения по японской методике', 'Hold Exercises after the Japanese Method'),
+        ('PUSSR_exercise_japanese_desc',
+         'Стоимость: 50 политической власти, 7500 винтовок. По завершении «Уроки войны»: скорость пополнения +3,0%.',
+         'Cost: 50 political power, 7500 rifles. On completion "Lessons of War": reinforce rate +3.0%.'),
+        ('pussr.500.t', 'Новая армейская доктрина', 'A New Army Doctrine'),
+        ('pussr.500.d',
+         'Штаб закончил работу над новой доктриной. Чужой опыт и наши учения показали, как должна воевать армия '
+         'страны, где фронт растянут на тысячи километров. Остался выбор: какой доктрине следовать, и Георгий Жуков '
+         'возглавит её разработку.',
+         'The staff has finished work on the new doctrine. The experience of others and our own exercises have shown '
+         'how the army of a country whose front runs for thousands of kilometres must fight. One choice is left: which '
+         'doctrine to follow; Georgy Zhukov will head its development.'),
+        ('pussr.500.a', 'Большой план операций.', 'Grand Battle Plan.'),
+        ('pussr.500.b', 'Молниеносная война.', 'Mobile Warfare.'),
+        ('pussr.500.c', 'Превосходство огневой мощи.', 'Superior Firepower.'),
+        ('pussr.500.e', 'Оставить массированный штурм: следующая сухопутная доктрина бесплатно.',
+         'Keep Mass Assault: the next land doctrine is free.'),
     ]),
 ]

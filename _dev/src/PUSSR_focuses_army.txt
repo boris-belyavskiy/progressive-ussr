@@ -44,3 +44,269 @@ focus = {
 		}
 	}
 }
+
+# 57. Revision of the Doctrine and the Mobilisation (70 days) - 750 thousand soldiers; the Red Army: experience +5%,
+# organisation +5%, doctrine mastery +5%, the conscription factor +10%
+focus = {
+	id = PUSSR_doctrine_review
+	icon = GFX_SOV_strengthen_the_mobilization_plan_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_officer_amnesty }
+	relative_position_id = PUSSR_critical_theory
+	x = 27
+	y = 10
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_army_manpower = { size > 749999 }
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_doctrine_review_tt
+		hidden_effect = {
+			PUSSR_red_army_takeover_effect = yes
+			add_to_variable = { PUSSR_ra_xp = 0.05 }
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 }
+			add_to_variable = { SOV_the_red_army_conscription_factor = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" becomes our idea
+focus = {
+	id = PUSSR_unity_of_command
+	icon = GFX_SOV_swap_to_political_advisors_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_officer_amnesty }
+	relative_position_id = PUSSR_critical_theory
+	x = 32
+	y = 10
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = SOV_politicized_military
+				add_idea = PUSSR_politicized_military_2
+			}
+		}
+		hidden_effect = {
+			PUSSR_politicized_military_set_effect = yes
+		}
+	}
+}
+
+# 59-62. Study the British / American / German / Japanese Experience (35 days). The opinion of the country about us
+# at least +50; for the time of the focus 5% more consumer goods (as the vanilla "Military Reorganisation": a spirit
+# from the start of the focus to its end, the focus cannot be cancelled by hand); one line of "Lessons of War" and
+# the decision of the exercises. The focus goes on if the opinion falls on the way, so the spirit is never left behind.
+focus = {
+	id = PUSSR_study_british_experience
+	icon = GFX_focus_generic_military_mission
+	prerequisite = { focus = PUSSR_doctrine_review }
+	relative_position_id = PUSSR_critical_theory
+	x = 24
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		country_exists = ENG
+		ENG = { has_opinion = { target = SOV value > 49 } }
+	}
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_ideas = PUSSR_foreign_study_ns
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			add_ideas = PUSSR_foreign_study_ns
+		}
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		hidden_effect = {
+			remove_ideas = PUSSR_foreign_study_ns
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_planning = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+		custom_effect_tooltip = PUSSR_study_british_experience_tt
+		unlock_decision_tooltip = PUSSR_exercise_british
+	}
+}
+
+focus = {
+	id = PUSSR_study_american_experience
+	icon = GFX_focus_generic_advanced_military_studies
+	prerequisite = { focus = PUSSR_doctrine_review }
+	relative_position_id = PUSSR_critical_theory
+	x = 26
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		country_exists = USA
+		USA = { has_opinion = { target = SOV value > 49 } }
+	}
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_ideas = PUSSR_foreign_study_ns
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			add_ideas = PUSSR_foreign_study_ns
+		}
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		hidden_effect = {
+			remove_ideas = PUSSR_foreign_study_ns
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_supply = -0.1 }
+			force_update_dynamic_modifier = yes
+		}
+		custom_effect_tooltip = PUSSR_study_american_experience_tt
+		unlock_decision_tooltip = PUSSR_exercise_american
+	}
+}
+
+focus = {
+	id = PUSSR_study_german_experience
+	icon = GFX_focus_generic_tank_assault
+	prerequisite = { focus = PUSSR_doctrine_review }
+	relative_position_id = PUSSR_critical_theory
+	x = 28
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		country_exists = GER
+		GER = { has_opinion = { target = SOV value > 49 } }
+	}
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_ideas = PUSSR_foreign_study_ns
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			add_ideas = PUSSR_foreign_study_ns
+		}
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		hidden_effect = {
+			remove_ideas = PUSSR_foreign_study_ns
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_org = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+		custom_effect_tooltip = PUSSR_study_german_experience_tt
+		unlock_decision_tooltip = PUSSR_exercise_german
+	}
+}
+
+focus = {
+	id = PUSSR_study_japanese_experience
+	icon = GFX_focus_generic_soldier_salute
+	prerequisite = { focus = PUSSR_doctrine_review }
+	relative_position_id = PUSSR_critical_theory
+	x = 30
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		country_exists = JAP
+		JAP = { has_opinion = { target = SOV value > 49 } }
+	}
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_ideas = PUSSR_foreign_study_ns
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			add_ideas = PUSSR_foreign_study_ns
+		}
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		hidden_effect = {
+			remove_ideas = PUSSR_foreign_study_ns
+			PUSSR_lessons_of_war_effect = yes
+			add_to_variable = { PUSSR_low_recovery = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+		custom_effect_tooltip = PUSSR_study_japanese_experience_tt
+		unlock_decision_tooltip = PUSSR_exercise_japanese
+	}
+}
+
+# 63. Development of a New Army Doctrine (70 days) - two of the four studies and two of the four exercises; the Red
+# Army: experience losses -25%; the choice of the main army doctrine (the event pussr.500); Zhukov becomes an expert
+focus = {
+	id = PUSSR_new_army_doctrine
+	icon = GFX_focus_generic_army_doctrines_2
+	prerequisite = { focus = PUSSR_study_british_experience focus = PUSSR_study_american_experience focus = PUSSR_study_german_experience focus = PUSSR_study_japanese_experience }
+	relative_position_id = PUSSR_critical_theory
+	x = 27
+	y = 12
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		count_triggers = {
+			amount = 2
+			has_completed_focus = PUSSR_study_british_experience
+			has_completed_focus = PUSSR_study_american_experience
+			has_completed_focus = PUSSR_study_german_experience
+			has_completed_focus = PUSSR_study_japanese_experience
+		}
+		count_triggers = {
+			amount = 2
+			has_country_flag = PUSSR_exercise_british_done
+			has_country_flag = PUSSR_exercise_american_done
+			has_country_flag = PUSSR_exercise_german_done
+			has_country_flag = PUSSR_exercise_japanese_done
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_new_army_doctrine_tt
+		hidden_effect = {
+			PUSSR_red_army_takeover_effect = yes
+			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.25 }
+			force_update_dynamic_modifier = yes
+			country_event = { id = pussr.500 }
+		}
+	}
+}

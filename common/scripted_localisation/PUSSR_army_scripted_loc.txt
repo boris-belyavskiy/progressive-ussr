@@ -1,0 +1,17 @@
+###############################################################################
+# Progressive USSR - army direction: scripted localisation. COUNTRY scope, called with the tag:
+# [SOV.PUSSR_GetLessonsEquipmentLines]. The line of the spirit "Lessons of War" that is a bonus of equipment (the
+# hidden idea PUSSR_exercise_american_ns of common/ideas/PUSSR_army_ideas.txt: a dynamic modifier cannot hold it).
+# The texts are in _dev/src/PUSSR_loc_army.py.
+###############################################################################
+
+defined_text = {
+	name = PUSSR_GetLessonsEquipmentLines
+	text = {
+		trigger = { has_idea = PUSSR_exercise_american_ns }
+		localization_key = PUSSR_lessons_line_ap
+	}
+	text = {
+		localization_key = PUSSR_lessons_line_none
+	}
+}
