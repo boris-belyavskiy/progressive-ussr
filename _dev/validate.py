@@ -606,6 +606,29 @@ def main():
             err(f'PUSSR_development_plan does not read the vanilla plan line {line[0]} = {line[1]}')
         for name in sorted(set(plans) - removed):
             err(f'PUSSR_remove_five_year_plans_effect does not remove {name}')
+    # the same for our copies of the vanilla spirits "Defence Industry" and "The Red Army" (focuses 41 and 42): the copy
+    # reads every variable line the vanilla spirit reads (a game update may add one), and the effect that puts the
+    # copy in place takes every vanilla variant away
+    for prefix, copy, effect in (('SOV_defense_industry_dynamic_modifier', 'PUSSR_defence_industry_dynamic_modifier',
+                                  'PUSSR_defence_takeover_effect'),
+                                 ('SOV_the_red_army_dynamic_modifier', 'PUSSR_red_army_dynamic_modifier',
+                                  'PUSSR_red_army_takeover_effect')):
+        variants = {name: body for name, o, body, l in vanilla_modifiers if name and name.startswith(prefix)}
+        our_copy = [body for p, tree in ours('common/dynamic_modifiers').items()
+                    for name, o, body, l in tree if name == copy]
+        taken = {first(v, 'modifier') for p, tree in ours('common/scripted_effects').items()
+                 for name, o, body, l in tree if name == effect
+                 for k, o2, v, l2 in walk(body) if k == 'remove_dynamic_modifier'}
+        if len(our_copy) != 1 or not variants:
+            err(f'{copy} or the vanilla {prefix} were not found')
+            continue
+        ours_lines = {(k, v) for k, o, v, l in our_copy[0] if isinstance(v, str)}
+        for name, body in sorted(variants.items()):
+            for k, o, v, l in body:
+                if isinstance(v, str) and v.startswith('SOV_') and (k, v) not in ours_lines:
+                    err(f'{copy} does not read the line {k} = {v} of {name}')
+        for name in sorted(set(variants) - taken):
+            err(f'{effect} does not remove {name}')
     for p, tree in ours('common/characters').items():
         for k, o, v, l in first(tree, 'characters', []):
             need.add(first(v, 'name'))
