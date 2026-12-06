@@ -1,0 +1,39 @@
+###############################################################################
+# Progressive USSR - science direction: the ribbon of the technology parks in the window of the experimental
+# facilities (interface/PUSSR_science.gui). Only the USSR sees it. The ribbon runs at the speed PUSSR_sci_ribbon
+# (set every day by PUSSR_parks_daily_effect), the number on it is the progress of the parks a day, the tooltip lists
+# the parks. PUSSR_sci_gui is raised every day so that the window is refreshed.
+###############################################################################
+scripted_gui = {
+	PUSSR_parks_ribbon_gui = {
+		context_type = player_context
+		window_name = "PUSSR_parks_ribbon_window"
+		parent_window_name = "facilities_overview_bottom_window"
+
+		visible = {
+			original_tag = SOV
+		}
+
+		dirty = PUSSR_sci_gui
+
+		triggers = {
+			PUSSR_parks_ribbon_s0_visible = {
+				check_variable = { PUSSR_sci_ribbon = 0 }
+			}
+			PUSSR_parks_ribbon_s1_visible = {
+				check_variable = { PUSSR_sci_ribbon = 1 }
+			}
+			PUSSR_parks_ribbon_s2_visible = {
+				check_variable = { PUSSR_sci_ribbon = 2 }
+			}
+			PUSSR_parks_ribbon_s3_visible = {
+				check_variable = { PUSSR_sci_ribbon = 3 }
+			}
+			PUSSR_parks_ribbon_s4_visible = {
+				check_variable = { PUSSR_sci_ribbon = 4 }
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+}

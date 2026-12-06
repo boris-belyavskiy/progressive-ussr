@@ -82,22 +82,77 @@ PUSSR_science_update_effect = {
 	}
 }
 
-# COUNTRY scope (SOV), once a week: the update and the breakthrough progress of the parks: +0.06% a day in
-# every area (0.42% a week), +0.105% more with a computing centre in the same state. The progress is added in
-# whole percents, the rest waits for the next week
+# COUNTRY scope (SOV), once a week: the update of the buildings (the breakthrough progress of the parks is daily:
+# PUSSR_parks_daily_effect)
 PUSSR_science_weekly_effect = {
 	PUSSR_science_update_effect = yes
-	set_temp_variable = { t_bt = PUSSR_sci_parks }
-	multiply_temp_variable = { t_bt = 0.42 }
-	set_temp_variable = { t_bt_pair = PUSSR_sci_pairs }
-	multiply_temp_variable = { t_bt_pair = 0.105 }
-	add_to_temp_variable = { t_bt = t_bt_pair }
-	add_to_variable = { PUSSR_sci_bt = t_bt } # percents of a breakthrough, not yet given
+}
+
+# COUNTRY scope (SOV), at the start of the game: the variables the ribbon of the parks shows, so that its texts
+# never meet a variable that does not exist yet (the raw text of the key stood on the ribbon before the start,
+# trial of 05.12.2026)
+PUSSR_parks_init_effect = {
+	set_variable = { PUSSR_sci_bt_day = 0 }
+	set_variable = { PUSSR_sci_ribbon = 0 }
+	set_variable = { PUSSR_sci_bt_more = 0 }
+	set_variable = { PUSSR_sci_gui = 0 }
+	clear_array = PUSSR_park_states
+	clear_array = PUSSR_park_bt
+}
+
+# COUNTRY scope (SOV), every day: the breakthrough progress of the technology parks. A park gives +0.06% a day in
+# every area, with a computing centre in the same state +0.08% (the author, 05.12.2026; shown in percents, the
+# game takes the progress in steps of 0.1%: value 0.001). The ribbon of the parks in the window of the
+# experimental facilities shows PUSSR_sci_bt_day, the list PUSSR_park_states / PUSSR_park_bt and the speed step
+# PUSSR_sci_ribbon (0 none, 1 up to 3 parks, 2 about 4-9, 3 about 10-19, 4 twenty and more)
+PUSSR_parks_daily_effect = {
+	clear_array = PUSSR_park_states
+	clear_array = PUSSR_park_bt
+	set_temp_variable = { t_day = 0 }
+	every_controlled_state = {
+		limit = { PUSSR_ntk_park > 0 }
+		if = {
+			limit = { PUSSR_computing_centre > 0 }
+			set_temp_variable = { t_one = 0.08 }
+		}
+		else = {
+			set_temp_variable = { t_one = 0.06 }
+		}
+		add_to_temp_variable = { t_day = t_one }
+		add_to_array = { SOV.PUSSR_park_states = THIS }
+		add_to_array = { SOV.PUSSR_park_bt = t_one }
+	}
+	set_variable = { PUSSR_sci_bt_day = t_day }
+	set_variable = { PUSSR_sci_bt_more = 0 }
+	if = {
+		limit = { check_variable = { PUSSR_park_states^num > 20 } }
+		set_variable = { PUSSR_sci_bt_more = PUSSR_park_states^num }
+		subtract_from_variable = { PUSSR_sci_bt_more = 20 }
+	}
+	set_variable = { PUSSR_sci_ribbon = 0 }
+	if = {
+		limit = { check_variable = { t_day > 0.0 } }
+		set_variable = { PUSSR_sci_ribbon = 1 }
+	}
+	if = {
+		limit = { check_variable = { t_day > 0.2 } }
+		set_variable = { PUSSR_sci_ribbon = 2 }
+	}
+	if = {
+		limit = { check_variable = { t_day > 0.6 } }
+		set_variable = { PUSSR_sci_ribbon = 3 }
+	}
+	if = {
+		limit = { check_variable = { t_day > 1.19 } }
+		set_variable = { PUSSR_sci_ribbon = 4 }
+	}
+	add_to_variable = { PUSSR_sci_gui = 1 } # the scripted gui of the ribbon is refreshed when this changes
+	add_to_variable = { PUSSR_sci_bt = t_day } # percents of a breakthrough, not yet given
 	while_loop_effect = {
-		limit = { check_variable = { PUSSR_sci_bt > 0.999 } }
-		subtract_from_variable = { PUSSR_sci_bt = 1 }
-		add_to_variable = { PUSSR_sci_bt_given = 1 }
-		add_breakthrough_progress = { specialization = all value = 0.01 }
+		limit = { check_variable = { PUSSR_sci_bt > 0.0999 } }
+		subtract_from_variable = { PUSSR_sci_bt = 0.1 }
+		add_to_variable = { PUSSR_sci_bt_given = 0.1 }
+		add_breakthrough_progress = { specialization = all value = 0.001 }
 	}
 }
 

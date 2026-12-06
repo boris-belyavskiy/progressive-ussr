@@ -1,0 +1,93 @@
+guiTypes = {
+	# The row of the technology parks under the list of the areas of the experimental facilities (tab "Research"):
+	# one common ribbon, because a park gives the same progress in every area. A scripted gui
+	# (common/scripted_guis/PUSSR_science_scripted_gui.txt) puts it into the bottom window of the roster
+	# (facilities_overview_bottom_window, see patch_facility_roster_gui in _dev/build.py). The band behind it is a
+	# part of the background picture of the list (gfx/interface/special_project/PUSSR_sp_top_bg.dds).
+	#
+	# The speed of the ribbon is the rate of the animation of its sprite, so there is one icon for every speed and
+	# the scripted gui shows the one for PUSSR_sci_ribbon (the animation only runs with play_on_show = yes).
+	containerWindowType = {
+		name = "PUSSR_parks_ribbon_window"
+		position = { x = 0 y = 12 }
+		size = { width = 524 height = 37 }
+
+		instantTextboxType = {
+			name = "PUSSR_parks_ribbon_label"
+			position = { x = 70 y = 10 }
+			font = "hoi_16mbs"
+			text = "PUSSR_parks_ribbon_label"
+			maxWidth = 350
+			maxHeight = 30
+			format = left
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "PUSSR_parks_ribbon_belt"
+			position = { x = 430 y = 3 }
+			size = { width = 65 height = 30 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_mini_bg"
+			}
+
+			# no parks: the ribbon stands (the vanilla sprite does not run without play_on_show)
+			iconType = {
+				name = "PUSSR_parks_ribbon_s0"
+				spriteType = "GFX_ongoing_contruction_anim"
+				position = { x = 2 y = 5 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "PUSSR_parks_ribbon_s1"
+				spriteType = "GFX_PUSSR_ribbon_6"
+				position = { x = 2 y = 5 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "PUSSR_parks_ribbon_s2"
+				spriteType = "GFX_PUSSR_ribbon_12"
+				position = { x = 2 y = 5 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "PUSSR_parks_ribbon_s3"
+				spriteType = "GFX_PUSSR_ribbon_24"
+				position = { x = 2 y = 5 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "PUSSR_parks_ribbon_s4"
+				spriteType = "GFX_PUSSR_ribbon_36"
+				position = { x = 2 y = 5 }
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "PUSSR_parks_ribbon_num"
+				position = { x = 3 y = 7 }
+				font = "hoi_16mbs"
+				text = "PUSSR_parks_ribbon_num"
+				maxWidth = 59
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "PUSSR_parks_ribbon_hit"
+				position = { x = 0 y = 0 }
+				maxWidth = 65
+				maxHeight = 30
+				pdx_tooltip = "PUSSR_parks_ribbon_tt"
+			}
+		}
+	}
+}

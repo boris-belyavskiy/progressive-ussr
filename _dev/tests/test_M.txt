@@ -440,13 +440,21 @@ on_actions = {
 				add_to_temp_variable = { t_bt = PUSSR_sci_bt_given }
 				set_temp_variable = { t_d = t_bt }
 				subtract_from_temp_variable = { t_d = PUSSR_t_bt }
-				log = "PUSSRTEST M a paired park: 0.525 percent of a breakthrough a week: before [?PUSSR_t_bt] change [?t_d]"
+				log = "PUSSRTEST M a paired park: 0.08 percent of a breakthrough a day, a week 0.56: before [?PUSSR_t_bt] change [?t_d]"
+				# daily: 7 days between the steps give 0.56, the step may fall a day earlier or later (0.48-0.64)
 				if = {
-					limit = { check_variable = { t_d > 0.5230 } check_variable = { t_d < 0.5270 } }
-					log = "PUSSRTEST M ok: a paired park: 0.525 percent of a breakthrough a week"
+					limit = { check_variable = { t_d > 0.4700 } check_variable = { t_d < 0.6500 } }
+					log = "PUSSRTEST M ok: a paired park: 0.08 percent of a breakthrough a day"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M a paired park: 0.525 percent of a breakthrough a week: NOT true"
+					log = "PUSSRTEST ERROR M a paired park: 0.08 percent of a breakthrough a day: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sci_bt_day > 0.0799 } check_variable = { PUSSR_sci_bt_day < 0.0801 } check_variable = { PUSSR_park_states^num = 1 } check_variable = { PUSSR_sci_ribbon = 1 } }
+					log = "PUSSRTEST M ok: the ribbon of the parks: 0.08 a day, one park listed, speed step 1"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the ribbon of the parks: day [?PUSSR_sci_bt_day] parks [?PUSSR_park_states^num] step [?PUSSR_sci_ribbon]"
 				}
 				195 = { add_building_construction = { type = PUSSR_urban_complex level = 1 instant_build = yes } }
 				PUSSR_science_update_effect = yes
@@ -635,13 +643,20 @@ on_actions = {
 				add_to_temp_variable = { t_bt = PUSSR_sci_bt_given }
 				set_temp_variable = { t_d = t_bt }
 				subtract_from_temp_variable = { t_d = PUSSR_t_bt }
-				log = "PUSSRTEST M stacking: two paired parks give 1.05 percent a week: before [?PUSSR_t_bt] change [?t_d]"
+				log = "PUSSRTEST M stacking: two paired parks give 0.16 percent a day, 1.12 a week: before [?PUSSR_t_bt] change [?t_d]"
 				if = {
-					limit = { check_variable = { t_d > 1.0480 } check_variable = { t_d < 1.0520 } }
-					log = "PUSSRTEST M ok: stacking: two paired parks give 1.05 percent a week"
+					limit = { check_variable = { t_d > 0.9500 } check_variable = { t_d < 1.3000 } }
+					log = "PUSSRTEST M ok: stacking: two paired parks give 0.16 percent a day"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M stacking: two paired parks give 1.05 percent a week: NOT true"
+					log = "PUSSRTEST ERROR M stacking: two paired parks give 0.16 percent a day: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sci_bt_day > 0.1599 } check_variable = { PUSSR_sci_bt_day < 0.1601 } check_variable = { PUSSR_park_states^num = 2 } check_variable = { PUSSR_sci_ribbon = 1 } }
+					log = "PUSSRTEST M ok: the ribbon of the parks: 0.16 a day, two parks listed, speed step 1"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M the ribbon of the parks: day [?PUSSR_sci_bt_day] parks [?PUSSR_park_states^num] step [?PUSSR_sci_ribbon]"
 				}
 				log = "PUSSRTEST M done"
 			}

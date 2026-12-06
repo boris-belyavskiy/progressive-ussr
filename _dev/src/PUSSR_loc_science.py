@@ -4,6 +4,8 @@ PUSSR_loc.py. The names of the projects and the buildings are the author's own, 
 the author's own; the other descriptions and the English texts are written by the agent.
 """
 
+PARK_LINES = 20  # the parks listed in the tooltip of the ribbon, the rest is "and N more"
+
 SECTIONS = [
     ('Technology park (focus 31, source: PUSSR_focuses_economy.txt)', [
         ('PUSSR_leningrad_technopark', 'Открыть технопарк «Ленинград»', 'Open the "Leningrad" Technology Park'),
@@ -44,20 +46,39 @@ SECTIONS = [
          'Experimental facilities of socio-economic development allow you to start civilian research projects: from '
          'power generation and computing to cities and health care.'),
     ]),
+    ('The ribbon of the technology parks (window of the experimental facilities; the list lines are generated)', [
+        ('PUSSR_parks_ribbon_label', 'Парки Научно-Технической Кооперации', 'Science and Technology Cooperation Parks'),
+        ('PUSSR_parks_ribbon_num', '[SOV.PUSSR_GetParksDay]', '[SOV.PUSSR_GetParksDay]'),
+        ('PUSSR_parks_day_fmt', '+[?SOV.PUSSR_sci_bt_day|2]%', '+[?SOV.PUSSR_sci_bt_day|2]%'),
+        ('PUSSR_parks_day_none', '0%', '0%'),
+        ('PUSSR_parks_sum_have',
+         '\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! прогресса прорыва в день во всех направлениях',
+         '\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! breakthrough progress a day in every area'),
+        ('PUSSR_parks_sum_none', '\nПостроенных парков нет', '\nNo parks built'),
+        ('PUSSR_parks_more', '\nи ещё [?SOV.PUSSR_sci_bt_more|0]', '\nand [?SOV.PUSSR_sci_bt_more|0] more'),
+        ('PUSSR_empty', '', ''),
+        ('PUSSR_parks_ribbon_tt',
+         'Парки Научно-Технической Кооперации[SOV.PUSSR_GetParksSum]' + ''.join(
+             f'[SOV.PUSSR_GetParkLine{i}]' for i in range(PARK_LINES)) + '[SOV.PUSSR_GetParksMore]',
+         'Science and Technology Cooperation Parks[SOV.PUSSR_GetParksSum]' + ''.join(
+             f'[SOV.PUSSR_GetParkLine{i}]' for i in range(PARK_LINES)) + '[SOV.PUSSR_GetParksMore]'),
+    ] + [(f'PUSSR_park_line_{i}',
+          f'\n[?SOV.PUSSR_park_states^{i}.GetName]: §G+[?SOV.PUSSR_park_bt^{i}|2]%§!',
+          f'\n[?SOV.PUSSR_park_states^{i}.GetName]: §G+[?SOV.PUSSR_park_bt^{i}|2]%§!') for i in range(PARK_LINES)]),
     ('Buildings of the projects', [
         ('PUSSR_ntk_park', 'Парк научно-технической кооперации', 'Science and Technology Cooperation Park'),
         ('PUSSR_ntk_park_plural', 'Парки научно-технической кооперации', 'Science and Technology Cooperation Parks'),
         ('PUSSR_ntk_park_desc',
-         'Прогресс прорыва по каждому направлению: §G+0,06%§! в день. С вычислительным центром в том же регионе '
-         'на четверть больше.\nПотребляет энергию, как §Y1,25§! гражданской фабрики.',
-         'Breakthrough progress in every area: §G+0.06%§! a day, a quarter more with a computing centre in the same '
+         'Прогресс прорыва по каждому направлению: §G+0,06%§! в день, а с вычислительным центром в том же '
+         'регионе §G+0,08%§!.\nПотребляет энергию, как §Y1,25§! гражданской фабрики.',
+         'Breakthrough progress in every area: §G+0.06%§! a day, §G+0.08%§! with a computing centre in the same '
          'state.\nUses the energy of §Y1.25§! civilian factories.'),
         ('PUSSR_computing_centre', 'Вычислительный центр', 'Computing Centre'),
         ('PUSSR_computing_centre_plural', 'Вычислительные центры', 'Computing Centres'),
         ('PUSSR_computing_centre_desc',
-         'Ускоряет любые специальные проекты. С парком научно-технической кооперации в том же регионе оба строения '
-         'дают на четверть больше.\nПотребляет энергию, как §Y1,25§! гражданской фабрики.',
-         'Speeds up every special project. With a cooperation park in the same state both give a quarter more.\n'
+         'Ускоряет любые специальные проекты. С парком научно-технической кооперации в том же регионе на четверть '
+         'сильнее.\nПотребляет энергию, как §Y1,25§! гражданской фабрики.',
+         'Speeds up every special project. A quarter more with a cooperation park in the same state.\n'
          'Uses the energy of §Y1.25§! civilian factories.'),
         ('PUSSR_urban_complex', 'Комплекс городской инфраструктуры', 'Urban Infrastructure Complex'),
         ('PUSSR_urban_complex_plural', 'Комплексы городской инфраструктуры', 'Urban Infrastructure Complexes'),

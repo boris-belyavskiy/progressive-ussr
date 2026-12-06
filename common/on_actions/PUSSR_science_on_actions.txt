@@ -3,11 +3,27 @@
 ###############################################################################
 on_actions = {
 
-	# the buildings of the area "Socio-Economic Development": energy, breakthrough progress of the parks,
-	# the 125% of a park and a computing centre, the categories of the states, the trait of Lebedev
+	# the variables of the ribbon of the technology parks are set before the first day
+	on_startup = {
+		effect = {
+			SOV = {
+				PUSSR_parks_init_effect = yes
+			}
+		}
+	}
+
+	# the buildings of the area "Socio-Economic Development": energy, the 125% of a park and a computing centre,
+	# the categories of the states, the trait of Lebedev
 	on_weekly_SOV = {
 		effect = {
 			PUSSR_science_weekly_effect = yes
+		}
+	}
+
+	# the breakthrough progress of the technology parks and the ribbon in the window of the experimental facilities
+	on_daily_SOV = {
+		effect = {
+			PUSSR_parks_daily_effect = yes
 		}
 	}
 }

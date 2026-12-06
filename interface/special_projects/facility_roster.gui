@@ -13,7 +13,7 @@ guiTypes = {
 	
 		background = {
 			name = "Background"
-			spriteType = "GFX_sp_top_bg"
+			spriteType = "GFX_PUSSR_sp_top_bg" # PUSSR
 			position = { x=8 y=-1 }
 		}
 		
@@ -74,7 +74,7 @@ guiTypes = {
 				# contains specialization_item
 				name = "specialization_item_list"
 				position = { x = 0 y = 33 }
-				size = {x=524 y=148}
+				size = {x=524 y=185} # PUSSR: five rows, no scrolling
 				scrollbartype = "standardlistbox_slider"
 			}
 		}
@@ -94,7 +94,7 @@ guiTypes = {
 			
 			buttonType = {
 				name = "open_scientist_roster"
-				position = { x = 380 y = 13 }
+				position = { x = 380 y = 50 } # PUSSR
 				quadTextureSprite = "GFX_diplo_filter_entry"
 				frame = 2
 				buttonFont = "hoi_18mbs"
@@ -104,7 +104,7 @@ guiTypes = {
 			
 			buttonType = {
 				name = "open_history_roster"
-				position = { x = 240 y = 13 }
+				position = { x = 240 y = 50 } # PUSSR
 				quadTextureSprite = "GFX_diplo_filter_entry"
 				frame = 2
 				buttonFont = "hoi_18mbs"
@@ -114,7 +114,7 @@ guiTypes = {
 			
 			instantTextboxType = {
 				name = "owned_facilities"
-				position = { x = 30 y = 20 }
+				position = { x = 30 y = 57 } # PUSSR
 				font = "hoi_18mbs"
 				fixedsize = yes
 				maxWidth = 290
@@ -126,7 +126,7 @@ guiTypes = {
 			
 			instantTextboxType = {
 				name = "owned_facilities_amount"
-				position = { x = 150 y = 20 }
+				position = { x = 207 y = 57 } # PUSSR
 				font = "hoi_18mbs"
 				fixedsize = yes
 				maxWidth = 290

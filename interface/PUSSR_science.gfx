@@ -9,6 +9,63 @@ spriteTypes = {
 		name = "GFX_PUSSR_specialization_socioeconomic"
 		texturefile = "gfx/interface/special_project/PUSSR_specialization_socioeconomic.dds"
 	}
+	# The ribbon of the technology parks: the animated ribbon of the vanilla construction view at four speeds (frames
+	# a second). It runs only with play_on_show = yes (trial of 05.12.2026: the vanilla sprite and ours without
+	# it stood still).
+	frameAnimatedSpriteType = {
+		name = "GFX_PUSSR_ribbon_6"
+		texturefile = "gfx//interface//ongoing_contruction_anim.dds"
+		noOfFrames = 12
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 6
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_PUSSR_ribbon_12"
+		texturefile = "gfx//interface//ongoing_contruction_anim.dds"
+		noOfFrames = 12
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 12
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_PUSSR_ribbon_24"
+		texturefile = "gfx//interface//ongoing_contruction_anim.dds"
+		noOfFrames = 12
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 24
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_PUSSR_ribbon_36"
+		texturefile = "gfx//interface//ongoing_contruction_anim.dds"
+		noOfFrames = 12
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 36
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	# The background of the list of the areas of the experimental facilities: five bands and the row of the parks
+	# (the vanilla one has four bands that do not scroll; _dev/make_icons.py, patch_facility_roster_gui in build.py)
+	spriteType = {
+		name = "GFX_PUSSR_sp_top_bg"
+		texturefile = "gfx/interface/special_project/PUSSR_sp_top_bg.dds"
+	}
 	spriteType = {
 		name = "GFX_mapicon_facility_PUSSR_specialization_socioeconomic"
 		texturefile = "gfx/interface/special_project/PUSSR_mapicon_facility_socioeconomic.dds"

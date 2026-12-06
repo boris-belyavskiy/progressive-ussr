@@ -375,9 +375,59 @@ def approved_art():
         save_dds(picture, destination)
 
 
+BAND_TOP, BAND_PITCH, BAND_ROWS = 46, 36, 4  # the vanilla picture sp_top_bg: header, four coloured bands, the rest
+ROW = 37  # the height of a row of the list of the areas
+GAP = 8  # the bottom window of the roster stands 8 points under the list
+
+
+def _recolor(band, hue, sat_mul, val_mul=1.0):
+    """A band of another colour: the hue of the coloured pixels is turned, the grey frame stays."""
+    hsv = Image.fromarray(band[..., :3].astype('uint8'), 'RGB').convert('HSV')
+    h, s, v = (np.array(c).astype(float) for c in hsv.split())
+    coloured = s > 40
+    h = np.where(coloured, hue / 360 * 255, h)
+    s = np.where(coloured, np.clip(s * sat_mul, 0, 255), s)
+    v = np.where(coloured, np.clip(v * val_mul, 0, 255), v)
+    rgb = Image.merge('HSV', [Image.fromarray(x.round().astype('uint8')) for x in (h, s, v)]).convert('RGB')
+    return np.dstack([np.array(rgb), band[..., 3]])
+
+
+def roster_background(game):
+    """The background of the list of the areas of experimental facilities. The vanilla one is a single picture with
+    four coloured bands (physics yellow, naval blue, air red, land green) that does not scroll with the list; ours
+    has five areas, ours first, so the picture gets a light blue band on top (the colour of our area), every band
+    is as high as a row of the list (37, vanilla 36) and one more band, orange, is for the common row of the
+    technology parks under the list."""
+    src = np.array(Image.open(os.path.join(game, 'gfx', 'interface', 'special_project', 'sp_top_bg.dds'))
+                   .convert('RGBA')).astype(int)
+    if src.shape[:2] != (256, 525):
+        raise SystemExit(f'sp_top_bg.dds is {src.shape[1]}x{src.shape[0]}, expected 525x256 - vanilla changed?')
+    head = src[:BAND_TOP]
+    bands = [src[BAND_TOP + BAND_PITCH * k: BAND_TOP + BAND_PITCH * (k + 1)] for k in range(BAND_ROWS)]
+    tail = src[BAND_TOP + BAND_PITCH * BAND_ROWS:]
+
+    def tall(band):  # 36 -> 37 rows: the middle row twice
+        return np.concatenate([band[:BAND_PITCH // 2], band[BAND_PITCH // 2: BAND_PITCH // 2 + 1], band[BAND_PITCH // 2:]])
+
+    yellow, blue, red, green = (tall(b) for b in bands)
+    light_blue = _recolor(yellow, 197, 1.0, 1.2)
+    orange = _recolor(yellow, 28, 1.55)
+    # the row of the parks has no area icon column: the orange band runs the whole length, the dark slanted
+    # start of the vanilla band is covered by the coloured part of the same band
+    tile = orange[:, 260:320]
+    for x in range(25, 260):
+        orange[:, x] = tile[:, (x - 25) % tile.shape[1]]
+    filler = np.repeat(src[200:201], GAP, axis=0)  # a plain dark row of the lower part, frame included
+    out = np.concatenate([head, light_blue, yellow, blue, red, green, filler, orange, tail]).astype('uint8')
+    path = os.path.join(MOD, 'gfx', 'interface', 'special_project', 'PUSSR_sp_top_bg.dds')
+    save_dds(Image.fromarray(out, 'RGBA'), path)
+    return out.shape
+
+
 def science_icons(game):
     building_strip(game)
     specialization_icons(game)
+    roster_background(game)
 
 
 def main():

@@ -73,6 +73,7 @@ sys.path.insert(0, os.path.join(HERE, 'src'))
 from pdx import parse, get, first  # noqa: E402
 import PUSSR_zones as Z  # noqa: E402
 import PUSSR_identity as ID  # noqa: E402
+import PUSSR_loc_science as LS  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
 
@@ -786,10 +787,24 @@ def patch_scientist_roster_gui(text, ver):
 
 
 def patch_facility_roster_gui(text, ver):
-    """The card of the scientist of a project: the levels of several areas stand apart."""
-    return GUI_HEADER % ver + in_gui_element(text, 'skill_levels', [
+    """The card of the scientist of a project: the levels of several areas stand apart. The list of the areas of the
+    experimental facilities: five rows without scrolling (vanilla four, 37 points each), our background with five
+    coloured bands and the row of the technology parks, and the bottom window with its buttons one row lower:
+    our scripted window of the parks takes the place at its top (common/scripted_guis/PUSSR_probe_ribbon...)."""
+    where = 'facility_roster.gui'
+    text = in_gui_element(text, 'skill_levels', [
         ('slotsize = { width = 35 height = 40 }', 'slotsize = { width = 50 height = 40 } # PUSSR'),
-        ('max_slots_horizontal = 6', 'max_slots_horizontal = 4 # PUSSR')], 'facility_roster.gui')
+        ('max_slots_horizontal = 6', 'max_slots_horizontal = 4 # PUSSR')], where)
+    text = in_gui_element(text, 'facilities_view', [
+        ('spriteType = "GFX_sp_top_bg"', 'spriteType = "GFX_PUSSR_sp_top_bg" # PUSSR')], where)
+    text = in_gui_element(text, 'specialization_item_list', [
+        ('size = {x=524 y=148}', 'size = {x=524 y=185} # PUSSR: five rows, no scrolling')], where)
+    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 380 y = 50'),
+                              ('open_history_roster', 'x = 240 y = 13', 'x = 240 y = 50'),
+                              ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 57'),
+                              ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 57')):  # the number stood on the word in Russian
+        text = in_gui_element(text, element, [(f'position = {{ {old} }}', f'position = {{ {new} }} # PUSSR')], where)
+    return GUI_HEADER % ver + text
 
 
 # ---------------------------------------------------------------- sprites (one set per look of the hero)
@@ -944,6 +959,33 @@ def gen_scripted_loc():
         out.append(f'\ttext = {{\n\t\ttrigger = {{ PUSSR_is_macro_{m}_state = yes }}\n'
                    f'\t\tlocalization_key = PUSSR_macro_{m}\n\t}}')
     out.append('\ttext = {\n\t\tlocalization_key = PUSSR_macro_none\n\t}\n}\n')
+    return '\n'.join(out)
+
+
+def gen_science_scripted_loc():
+    """The texts of the ribbon of the technology parks (window of the experimental facilities): the progress a day,
+    the line of every park of the list (LS.PARK_LINES lines, their texts are in PUSSR_loc_science.py) and "and N more".
+    COUNTRY scope: [SOV.PUSSR_GetParkLine3]. The variables are set by PUSSR_parks_daily_effect."""
+    head = OWN_HEADER.replace('_dev/src/PUSSR_zones.py', '_dev/src/PUSSR_loc_science.py (PARK_LINES)')
+
+    def block(name, cases):
+        out = ['defined_text = {', f'\tname = {name}']
+        for trigger, key in cases:
+            out.append('\ttext = {' + (f'\n\t\ttrigger = {{ {trigger} }}' if trigger else '') +
+                       f'\n\t\tlocalization_key = {key}\n\t}}')
+        out.append('}\n')
+        return '\n'.join(out)
+
+    out = [head,
+           block('PUSSR_GetParksDay', [('check_variable = { PUSSR_sci_bt_day > 0 }', 'PUSSR_parks_day_fmt'),
+                                       ('', 'PUSSR_parks_day_none')]),
+           block('PUSSR_GetParksSum', [('check_variable = { PUSSR_sci_bt_day > 0 }', 'PUSSR_parks_sum_have'),
+                                       ('', 'PUSSR_parks_sum_none')]),
+           block('PUSSR_GetParksMore', [('check_variable = { PUSSR_sci_bt_more > 0 }', 'PUSSR_parks_more'),
+                                        ('', 'PUSSR_empty')])]
+    for i in range(LS.PARK_LINES):
+        out.append(block(f'PUSSR_GetParkLine{i}', [(f'check_variable = {{ PUSSR_park_states^num > {i} }}',
+                                                    f'PUSSR_park_line_{i}'), ('', 'PUSSR_empty')]))
     return '\n'.join(out)
 
 
@@ -1299,6 +1341,7 @@ def main():
     own = {'common/scripted_triggers/PUSSR_generated_triggers.txt': gen_triggers(),
            'common/scripted_effects/PUSSR_generated_effects.txt': gen_effects(),
            'common/scripted_localisation/PUSSR_generated_scripted_loc.txt': gen_scripted_loc(),
+           'common/scripted_localisation/PUSSR_science_generated_scripted_loc.txt': gen_science_scripted_loc(),
            'common/decisions/PUSSR_generated_decisions.txt': gen_decisions(
                read(os.path.join(a.game, 'common', 'decisions', 'SOV.txt')))}
     own[OUR_TREE_FILE], tree_x = gen_focus_tree(focus_src, read(os.path.join(a.game, 'common', 'national_focus', 'soviet.txt')))
