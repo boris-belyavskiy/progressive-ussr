@@ -88,10 +88,22 @@ SECTIONS = [
          'A place where institutes and enterprises work side by side, a single step from an idea to a pilot workshop.'),
         ('PUSSR_sp_scientific_programming', 'Научное программирование', 'Scientific Programming'),
         ('PUSSR_sp_scientific_programming_desc',
-         'Расчеты, на которые уходят годы труда целых бюро вычислителей, можно поручить машинам, если научиться их '
-         'программировать.',
-         'Calculations that take whole bureaus of human computers years can be handed to machines, once we learn how to '
-         'program them.'),
+         'Формула прогиба мостовой балки занимает в тетради инженера одну строку. Чтобы поручить этот расчёт '
+         'машине, программисту приходится расписать каждое действие и отвести ячейки памяти под промежуточные '
+         'результаты.\n\n'
+         'Мы разработаем FORTAN — язык, на котором инженер сможет записать формулу почти так же, как в тетради, и '
+         'указать, для каких нагрузок повторить расчёт. Оператор пробьёт строки программы на перфокартах, а '
+         'транслятор переведёт их в машинные команды. Когда из конструкторского бюро принесут чертёж балки с '
+         'другим сечением, достаточно будет заменить карты с исходными данными. Проверенная программа послужит '
+         'снова.',
+         'The formula for the deflection of a bridge beam takes up a single line in an engineer’s notebook. To '
+         'put that calculation on a computer, a programmer must spell out every operation and assign memory '
+         'locations for the intermediate results.\n\n'
+         'We will develop FORTAN, a language in which an engineer can write the formula much as it appears on '
+         'paper and specify the loads for which the calculation is to be repeated. An operator will punch the '
+         'program onto cards, and a compiler will translate it into machine instructions. When the design bureau '
+         'sends over a drawing with a different beam section, only the data cards will need replacing. The tested '
+         'program can run again.'),
         ('PUSSR_sp_scientific_programming_tt',
          'Темпы исследований: §G+2%§!\nОткрывает специальный проект «§Y$PUSSR_sp_computing_centre$§!»',
          'Research speed: §G+2%§!\nUnlocks the special project "§Y$PUSSR_sp_computing_centre$§!"'),

@@ -648,7 +648,7 @@
  PUSSR_sp_ntk_park:0 "$PUSSR_ntk_park$"
  PUSSR_sp_ntk_park_desc:0 "A place where institutes and enterprises work side by side, a single step from an idea to a pilot workshop."
  PUSSR_sp_scientific_programming:0 "Scientific Programming"
- PUSSR_sp_scientific_programming_desc:0 "Calculations that take whole bureaus of human computers years can be handed to machines, once we learn how to program them."
+ PUSSR_sp_scientific_programming_desc:0 "The formula for the deflection of a bridge beam takes up a single line in an engineer’s notebook. To put that calculation on a computer, a programmer must spell out every operation and assign memory locations for the intermediate results.\n\nWe will develop FORTAN, a language in which an engineer can write the formula much as it appears on paper and specify the loads for which the calculation is to be repeated. An operator will punch the program onto cards, and a compiler will translate it into machine instructions. When the design bureau sends over a drawing with a different beam section, only the data cards will need replacing. The tested program can run again."
  PUSSR_sp_scientific_programming_tt:0 "Research speed: §G+2%§!\nUnlocks the special project \"§Y$PUSSR_sp_computing_centre$§!\""
  PUSSR_sp_computing_centre:0 "$PUSSR_computing_centre$"
  PUSSR_sp_computing_centre_desc:0 "Large computing machines gathered in one place and open to institutes and design bureaus."
