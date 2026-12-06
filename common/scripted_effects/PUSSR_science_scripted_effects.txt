@@ -17,6 +17,7 @@ PUSSR_science_update_effect = {
 	set_temp_variable = { t_pairs = 0 }
 	set_temp_variable = { t_urban = 0 }
 	set_temp_variable = { t_health = 0 }
+	set_temp_variable = { t_facilities = 0 }
 
 	# the cells of the urban complex that nothing can raise any more are taken by a filler in every megalopolis
 	# of the map, not only in ours (the author, 5 December): the engine has no cap of levels for one state
@@ -37,6 +38,7 @@ PUSSR_science_update_effect = {
 		if = { limit = { PUSSR_ntk_park > 0 } add_to_temp_variable = { t_parks = 1 } }
 		if = { limit = { PUSSR_computing_centre > 0 } add_to_temp_variable = { t_centres = 1 } }
 		if = { limit = { PUSSR_health_cluster > 0 } add_to_temp_variable = { t_health = 1 } }
+		if = { limit = { PUSSR_state_has_facility = yes } add_to_temp_variable = { t_facilities = 1 } } # one facility in a state
 		if = {
 			limit = {
 				PUSSR_ntk_park > 0
@@ -51,6 +53,7 @@ PUSSR_science_update_effect = {
 	set_variable = { PUSSR_sci_parks = t_parks }
 	set_variable = { PUSSR_sci_centres = t_centres }
 	set_variable = { PUSSR_sci_pairs = t_pairs }
+	set_variable = { PUSSR_sci_facilities = t_facilities } # the experimental facilities of any area (focus "Closed Cities Network")
 
 	# energy: as if a park or a computing centre were 1.25 civilian factories more, a level of the urban
 	# complex or a health cluster half a factory (the author, 4 December: over the whole country)

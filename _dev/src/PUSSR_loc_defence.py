@@ -62,6 +62,55 @@ SECTIONS = [
         ('PUSSR_mortar_directorate_desc', '$SOV_pc_of_mortar_armament_desc$', '$SOV_pc_of_mortar_armament_desc$'),
         ('PUSSR_tankograd', '$SOV_development_of_tankograd$', '$SOV_development_of_tankograd$'),
         ('PUSSR_tankograd_desc', '$SOV_development_of_tankograd_desc$', '$SOV_development_of_tankograd_desc$'),
+        ('PUSSR_closed_cities_network', 'Сеть закрытых городов', 'Closed Cities Network'),
+        ('PUSSR_closed_cities_network_desc',
+         'Работа над самыми сложными задачами требует тишины, снабжения и людей, которым можно доверять. Мы '
+         'построим сеть закрытых городов: каждый со своими лабораториями, жильём и охраной, а все вместе они '
+         'позволят вести ещё одно исследование одновременно.',
+         'Work on the hardest problems calls for quiet, supplies and people who can be trusted. We will build a '
+         'network of closed cities, each with its own laboratories, housing and guard, and together they will let '
+         'us carry on one more research at a time.'),
+        ('PUSSR_atomic_bomb_project', '$SOV_soviet_atomic_bomb_project$', '$SOV_soviet_atomic_bomb_project$'),
+        ('PUSSR_atomic_bomb_project_desc', '$SOV_soviet_atomic_bomb_project_desc$',
+         '$SOV_soviet_atomic_bomb_project_desc$'),
+        ('PUSSR_northern_logistics', 'Логистика Севера', 'Logistics of the North'),
+        ('PUSSR_northern_logistics_desc',
+         'Порты, лес и никель Севера связаны с остальной страной единственной веткой Мурманской дороги. Мы '
+         'усилим её, проложим подъездные пути, создадим узел снабжения и прикроем Мурманск зенитной обороной.',
+         'The ports, timber and nickel of the North are tied to the rest of the country by a single branch of the '
+         'Murmansk railway. We will strengthen it, lay approach lines, set up a supply hub and cover Murmansk with '
+         'anti-air defences.'),
+        ('PUSSR_northern_logistics_tt',
+         'На Севере строятся узел снабжения, железные дороги и ПВО 2 уровня в Мурманске; железная дорога '
+         'Волхов — Мурманск получает 2 уровень\n',
+         'A supply hub, railways and level 2 anti-air in Murmansk are built in the North; the Volkhov - Murmansk '
+         'railway becomes level 2\n'),
+        ('PUSSR_far_east_logistics', 'Логистика Дальнего Востока', 'Logistics of the Far East'),
+        ('PUSSR_far_east_logistics_desc',
+         'Дальний Восток держится на двух ниточках: Транссибе и линии к Амуру. Мы усилим обе, проведём новые '
+         'ветки к побережью, построим морскую базу и узел снабжения, чтобы армия и флот не зависели от одной '
+         'дороги.',
+         'The Far East hangs on two threads: the Trans-Siberian and the line to the Amur. We will strengthen both, '
+         'lay new branches to the coast, build a naval base and a supply hub, so that the army and the fleet no '
+         'longer depend on a single road.'),
+        ('PUSSR_far_east_logistics_tt',
+         'На Дальнем Востоке строятся узел снабжения, железные дороги и морская база; железные дороги Красноярск — '
+         'Иркутск и Чита — Биробиджан получают 2 уровень\n',
+         'A supply hub, railways and a naval base are built in the Far East; the Krasnoyarsk - Irkutsk and '
+         'Chita - Birobidzhan railways become level 2\n'),
+        ('PUSSR_central_asia_logistics', 'Логистика Центральной Азии', 'Logistics of Central Asia'),
+        ('PUSSR_central_asia_logistics_desc',
+         'Хлопок, нефть и руда Центральной Азии должны идти на запад быстрее, а войска на южных рубежах — получать '
+         'всё необходимое. Мы построим узлы снабжения и проложим железные дороги в Туркмении, Киргизии и '
+         'Казахстане.',
+         'The cotton, oil and ore of Central Asia must travel west faster, and the troops on the southern borders '
+         'must receive everything they need. We will build supply hubs and lay railways in Turkmenia, Kirghizia and '
+         'Kazakhstan.'),
+        ('PUSSR_central_asia_logistics_tt',
+         'В Средней Азии и Казахстане строятся узлы снабжения и железные дороги\n',
+         'Supply hubs and railways are built in Central Asia and Kazakhstan\n'),
+        ('PUSSR_three_facilities_tt', 'Построено не менее §Y3§! экспериментальных комплексов',
+         'At least §Y3§! experimental facilities are built'),
         ('PUSSR_merge_plants', '$SOV_merge_tank_and_materiel_plants$', '$SOV_merge_tank_and_materiel_plants$'),
         ('PUSSR_merge_plants_desc', '$SOV_merge_tank_and_materiel_plants_desc$',
          '$SOV_merge_tank_and_materiel_plants_desc$'),

@@ -292,6 +292,126 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 51: ours is done: NOT true"
 				}
+				# stage 2: the facilities are counted every day; before the technopark and the atomic project there is one (Gorky)
+				log = "PUSSRTEST N facilities counted before: [?PUSSR_sci_facilities]"
+				if = {
+					limit = { check_variable = { PUSSR_sci_facilities > 0.5 } check_variable = { PUSSR_sci_facilities < 1.5 } }
+					log = "PUSSRTEST N ok: focus 52: one facility counted (Gorky)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 52: one facility counted (Gorky): NOT true"
+				}
+				if = {
+					limit = { PUSSR_has_three_facilities = yes }
+					log = "PUSSRTEST ERROR focus 52: three facilities with one: true"
+				}
+				else = {
+					log = "PUSSRTEST N ok: focus 52: not available with one facility"
+				}
+				set_variable = { PUSSR_t_slots0 = amount_research_slots }
+				complete_national_focus = PUSSR_leningrad_technopark
+				complete_national_focus = PUSSR_atomic_bomb_project
+			}
+
+			# ---- step 7: the daily count sees three facilities (Gorky, Leningrad, Kurchatov); focus 52, the logistics
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 7 } }
+				log = "PUSSRTEST N facilities counted: [?PUSSR_sci_facilities]"
+				if = {
+					limit = { check_variable = { PUSSR_sci_facilities > 2.5 } check_variable = { PUSSR_sci_facilities < 3.5 } }
+					log = "PUSSRTEST N ok: the daily count sees three facilities"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the daily count sees three facilities: NOT true"
+				}
+				if = {
+					limit = { PUSSR_has_three_facilities = yes }
+					log = "PUSSRTEST N ok: focus 52: available with three facilities"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 52: available with three facilities: NOT true"
+				}
+				if = {
+					limit = { 588 = { nuclear_facility > 0 } has_completed_focus = SOV_soviet_atomic_bomb_project }
+					log = "PUSSRTEST N ok: focus 55: the vanilla focus is done, the nuclear facility stands in 588"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 55: the vanilla focus is done, the nuclear facility stands in 588: NOT true"
+				}
+				set_variable = { PUSSR_t_slots1 = amount_research_slots }
+				complete_national_focus = PUSSR_closed_cities_network
+				set_variable = { PUSSR_t_nodes0 = num_of_supply_nodes }
+				if = { limit = { has_railway_level = { state = 213 level = 2 } } log = "PUSSRTEST N railway in 213 is level 2 before focus 53: yes" }
+				else = { log = "PUSSRTEST N railway in 213 is level 2 before focus 53: no" }
+				if = { limit = { has_railway_level = { state = 561 level = 2 } } log = "PUSSRTEST N railway in 561 is level 2 before focus 54: yes" }
+				else = { log = "PUSSRTEST N railway in 561 is level 2 before focus 54: no" }
+				if = { limit = { has_railway_level = { state = 584 level = 1 } } log = "PUSSRTEST N railway in 584 before focus 56: yes" }
+				else = { log = "PUSSRTEST N railway in 584 before focus 56: no" }
+				complete_national_focus = PUSSR_northern_logistics
+				complete_national_focus = PUSSR_far_east_logistics
+				complete_national_focus = PUSSR_central_asia_logistics
+			}
+
+			# ---- step 8: the logistics in force
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 8 } }
+				set_variable = { PUSSR_t_slots2 = amount_research_slots }
+				log = "PUSSRTEST N research slots: start [?PUSSR_t_slots0], after the technopark and the atomic project [?PUSSR_t_slots1], after focus 52 [?PUSSR_t_slots2]"
+				set_temp_variable = { t_d = PUSSR_t_slots2 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_slots1 }
+				if = {
+					limit = { check_variable = { t_d > 0.9985 } check_variable = { t_d < 1.0015 } }
+					log = "PUSSRTEST N ok: focus 52: one more research slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 52: one more research slot: NOT true"
+				}
+				set_variable = { PUSSR_t_nodes1 = num_of_supply_nodes }
+				set_temp_variable = { t_d = PUSSR_t_nodes1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_nodes0 }
+				log = "PUSSRTEST N supply hubs before the logistics [?PUSSR_t_nodes0] now [?PUSSR_t_nodes1]"
+				if = {
+					limit = { check_variable = { t_d > 4.9985 } check_variable = { t_d < 5.0015 } }
+					log = "PUSSRTEST N ok: focuses 53, 54, 56: five supply hubs (6175, 7851, 5003, 1591, 10610)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 53, 54, 56: five supply hubs (6175, 7851, 5003, 1591, 10610): NOT true"
+				}
+				if = {
+					limit = { has_railway_level = { state = 213 level = 2 } }
+					log = "PUSSRTEST N ok: focus 53: the railway in Murmansk is level 2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 53: the railway in Murmansk is level 2: NOT true"
+				}
+				if = {
+					limit = { 213 = { anti_air_building > 1 } }
+					log = "PUSSRTEST N ok: focus 53: anti-air level 2 in Murmansk"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 53: anti-air level 2 in Murmansk: NOT true"
+				}
+				if = {
+					limit = { has_railway_level = { state = 561 level = 2 } }
+					log = "PUSSRTEST N ok: focus 54: the railway Chita - Birobidzhan is level 2 (state 561)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 54: the railway Chita - Birobidzhan is level 2 (state 561): NOT true"
+				}
+				if = {
+					limit = { 409 = { naval_base > 0 } }
+					log = "PUSSRTEST N ok: focus 54: a naval base in Khabarovsk (409)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 54: a naval base in Khabarovsk (409): NOT true"
+				}
+				if = {
+					limit = { has_railway_level = { state = 584 level = 1 } has_railway_level = { state = 588 level = 1 } }
+					log = "PUSSRTEST N ok: focus 56: railways in Turkmenia and the mountains (584, 588)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 56: railways in Turkmenia and the mountains (584, 588): NOT true"
+				}
 				log = "PUSSRTEST N done"
 			}
 		}

@@ -57,3 +57,12 @@ PUSSR_lebedev_in_a_facility = {
 		}
 	}
 }
+
+# COUNTRY scope (SOV): the condition of the focus "Closed Cities Network": three experimental facilities of any area
+# (a state holds one; they are counted every day, PUSSR_science_update_effect: building_level@ does not see them)
+PUSSR_has_three_facilities = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_three_facilities_tt
+		check_variable = { PUSSR_sci_facilities > 2 }
+	}
+}
