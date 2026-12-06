@@ -5,10 +5,6 @@ guiTypes = {
 	# (facilities_overview_bottom_window, see patch_facility_roster_gui in _dev/build.py). The band behind it is a
 	# part of the background picture of the list (gfx/interface/special_project/PUSSR_sp_top_bg.dds).
 	#
-	# Until the first day of the game has passed the texts of the scripted localisation are not evaluated and the
-	# window shows their raw code (trial of 05.12.2026): so the two boxes with the numbers exist twice, a static one
-	# ("0" and "0%", a still ribbon) before the flag PUSSR_parks_ready, and the live one after it.
-	#
 	# The speed of the ribbon is the rate of the animation of its sprite, so there is one icon for every speed and
 	# the scripted gui shows the one for PUSSR_sci_ribbon (the animation only runs with play_on_show = yes).
 	containerWindowType = {
@@ -27,31 +23,7 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		# the number of the parks built, next to the ribbon on the left: before the first day
-		containerWindowType = {
-			name = "PUSSR_parks_count_box0"
-			position = { x = 364 y = 3 }
-			size = { width = 58 height = 30 }
-			clipping = no
-
-			background = {
-				name = "Background"
-				spriteType = "GFX_mini_bg"
-			}
-
-			instantTextboxType = {
-				name = "PUSSR_parks_count_num0"
-				position = { x = 3 y = 7 }
-				font = "hoi_16mbs"
-				text = "PUSSR_parks_count_zero"
-				maxWidth = 52
-				maxHeight = 20
-				format = center
-				alwaystransparent = yes
-			}
-		}
-
-		# the number of the parks built; its tooltip lists the parks by region
+		# the number of the parks built, next to the ribbon on the left; its tooltip lists the parks by region
 		containerWindowType = {
 			name = "PUSSR_parks_count_box"
 			position = { x = 364 y = 3 }
@@ -81,37 +53,6 @@ guiTypes = {
 				maxWidth = 58
 				maxHeight = 30
 				pdx_tooltip = "PUSSR_parks_count_tt"
-			}
-		}
-
-		# the ribbon before the first day: still, with a plain "0%"
-		containerWindowType = {
-			name = "PUSSR_parks_ribbon_belt0"
-			position = { x = 430 y = 3 }
-			size = { width = 65 height = 30 }
-			clipping = no
-
-			background = {
-				name = "Background"
-				spriteType = "GFX_mini_bg"
-			}
-
-			iconType = {
-				name = "PUSSR_parks_ribbon_still0"
-				spriteType = "GFX_ongoing_contruction_anim"
-				position = { x = 2 y = 5 }
-				alwaystransparent = yes
-			}
-
-			instantTextboxType = {
-				name = "PUSSR_parks_ribbon_num0"
-				position = { x = 3 y = 7 }
-				font = "hoi_16mbs"
-				text = "PUSSR_parks_day_none"
-				maxWidth = 59
-				maxHeight = 20
-				format = center
-				alwaystransparent = yes
 			}
 		}
 

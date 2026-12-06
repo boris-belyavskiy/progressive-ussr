@@ -54,7 +54,6 @@ SECTIONS = [
         ('PUSSR_parks_day_big', '+[?SOV.PUSSR_sci_bt_day|0]%', '+[?SOV.PUSSR_sci_bt_day|0]%'),
         ('PUSSR_parks_day_none', '0%', '0%'),
         ('PUSSR_parks_count_num', '[?SOV.PUSSR_sci_parks_n|0]', '[?SOV.PUSSR_sci_parks_n|0]'),
-        ('PUSSR_parks_count_zero', '0', '0'),
         ('PUSSR_parks_sum_have',
          '\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! прогресса прорыва в день во всех направлениях',
          '\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! breakthrough progress a day in every area'),

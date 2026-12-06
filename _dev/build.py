@@ -800,14 +800,14 @@ def patch_facility_roster_gui(text, ver):
     text = in_gui_element(text, 'specialization_item_list', [
         ('size = {x=524 y=148}', 'size = {x=524 y=185} # PUSSR: five rows, no scrolling')], where)
     # the buttons reach the right edge of the band (the author, 05.12.2026: the bottom line is as wide as the window)
-    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 385 y = 50'),
-                              ('open_history_roster', 'x = 240 y = 13', 'x = 245 y = 50'),
-                              ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 57'),
-                              ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 57')):  # the number stood on the word in Russian
+    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 385 y = 53'),
+                              ('open_history_roster', 'x = 240 y = 13', 'x = 245 y = 53'),
+                              ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 62'),
+                              ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 62')):  # the number stood on the word in Russian
         text = in_gui_element(text, element, [(f'position = {{ {old} }}', f'position = {{ {new} }} # PUSSR')], where)
     # the cards of the built complexes start below the whole block: one row for the fifth area, one for the parks
     text = in_gui_element(text, 'program_list_window', [
-        ('position = { x = 0 y=235 }', 'position = { x = 0 y=309 } # PUSSR: two rows lower')], where)
+        ('position = { x = 0 y=235 }', 'position = { x = 0 y=312 } # PUSSR: two rows lower')], where)
     return GUI_HEADER % ver + text
 
 
