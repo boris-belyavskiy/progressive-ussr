@@ -161,7 +161,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 99
+		num_of_owned_factories > 100
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -234,7 +234,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 99
+		num_of_owned_factories > 100
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -328,7 +328,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 119
+		num_of_owned_factories > 120
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -362,7 +362,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 109
+		num_of_owned_factories > 110
 	}
 
 	bypass = {
@@ -435,7 +435,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 129
+		num_of_owned_factories > 130
 		any_owned_state = {
 			has_resources_amount = { resource = steel amount > 0 }
 			free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
@@ -842,7 +842,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 139
+		num_of_owned_factories > 140
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -886,7 +886,7 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 149
+		num_of_owned_factories > 150
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
