@@ -4,22 +4,16 @@
 	### 14-23) and the design document on the social focuses.
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout (x, y relative to the root of the tree), children symmetric under
-	### their parent; the economy direction will stand to the right.
-	###                        14 (-3,9)
-	###          15 (-5,10)    16 (-3,10)    17 (-1,10)
-	###          18 (-5,11)    19 (-3,11)    23 (-1,11)
-	###          20 (-5,12)    21 (-3,12)
-	###                 22 (-4,13)          <- needs 20 and 21
+	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
 	##############################################################################
 
 # 14. Society of Solidarity (70 days)
 focus = {
 	id = PUSSR_society_of_solidarity
-	icon = GFX_SOV_expand_the_agitprop_ccp_2d_sov_compatibility
+	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 9
 	cost = 10
 
@@ -50,7 +44,7 @@ focus = {
 	icon = GFX_focus_ARG_women_in_industry
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -5
+	x = -10
 	y = 10
 	cost = 5
 
@@ -82,7 +76,7 @@ focus = {
 	icon = GFX_SOV_the_komsomol_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 10
 	cost = 5
 
@@ -112,10 +106,10 @@ focus = {
 # 17. Democratise the Trade Unions (35 days)
 focus = {
 	id = PUSSR_democratise_trade_unions
-	icon = GFX_SOV_the_trade_union_as_labor_organizer_ccp_2d_sov_compatibility
+	icon = GFX_goal_generic_intelligence_exchange
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
+	x = -6
 	y = 10
 	cost = 5
 
@@ -146,7 +140,7 @@ focus = {
 	icon = GFX_focus_SOV_international_union_of_soviet_republics
 	prerequisite = { focus = PUSSR_gender_equality }
 	relative_position_id = PUSSR_critical_theory
-	x = -5
+	x = -10
 	y = 11
 	cost = 5
 
@@ -165,10 +159,10 @@ focus = {
 # 19. Reform of Humanities Education (35 days)
 focus = {
 	id = PUSSR_humanities_education_reform
-	icon = GFX_focus_generic_education
+	icon = GFX_focus_spr_torchbearers_of_tomorrow
 	prerequisite = { focus = PUSSR_komsomol }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 11
 	cost = 5
 
@@ -196,7 +190,7 @@ focus = {
 	icon = GFX_focus_generic_worker_administration
 	prerequisite = { focus = PUSSR_democratise_trade_unions }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
+	x = -6
 	y = 11
 	cost = 5
 
@@ -221,10 +215,10 @@ focus = {
 # 20. Freedom of Conscience (35 days)
 focus = {
 	id = PUSSR_freedom_of_conscience
-	icon = GFX_focus_ROM_appease_the_church
+	icon = GFX_goal_generic_major_alliance
 	prerequisite = { focus = PUSSR_fight_ethnic_discrimination }
 	relative_position_id = PUSSR_critical_theory
-	x = -5
+	x = -10
 	y = 12
 	cost = 5
 
@@ -243,10 +237,10 @@ focus = {
 # 21. Freedom of the Press (35 days)
 focus = {
 	id = PUSSR_freedom_of_the_press
-	icon = GFX_focus_generic_printing_press
+	icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_humanities_education_reform }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 12
 	cost = 5
 
@@ -270,11 +264,11 @@ focus = {
 # 22. Struggle for Cultural Hegemony (70 days)
 focus = {
 	id = PUSSR_cultural_hegemony
-	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
+	icon = GFX_focus_ger_great_red_menace
 	prerequisite = { focus = PUSSR_freedom_of_conscience }
 	prerequisite = { focus = PUSSR_freedom_of_the_press }
 	relative_position_id = PUSSR_critical_theory
-	x = -4
+	x = -9
 	y = 13
 	cost = 10
 

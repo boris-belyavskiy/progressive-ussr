@@ -273,6 +273,11 @@ def main():
         for k, o, v, l in walk(tree):
             if k in ('icon', 'picture', 'large', 'small') and isinstance(v, str):
                 name = v.strip('"')
+                # Occupation laws can name a sprite and a one-based frame (occupation_laws.txt).
+                if k == 'icon' and rel(p).startswith('common/occupation_laws/'):
+                    frame = re.fullmatch(r'(GFX_[\w-]+):[1-9][0-9]*', name)
+                    if frame:
+                        name = frame[1]
                 if name.startswith('GFX_') and name not in sprites:
                     err(f'sprite missing: {name} ({rel(p)}:{l})')
 

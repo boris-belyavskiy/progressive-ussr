@@ -1,0 +1,7 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_PUSSR_cultural_integration"
+		texturefile = "gfx/interface/occupation/PUSSR_cultural_integration.dds"
+		noOfFrames = 1
+	}
+}

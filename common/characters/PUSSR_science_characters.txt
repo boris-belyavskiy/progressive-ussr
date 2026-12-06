@@ -3,8 +3,7 @@
 # "Socio-Economic Development" (design document on the economy focuses,
 # 4 December, p. 2). Abram Ioffe is a vanilla character: _dev/build.py adds the
 # new area and the trait "Genius" to him. Sergey Lebedev is new and is hired at
-# game start (history, build.py). The portrait is a vanilla one of a young
-# scientist until the author sends his own.
+# game start (history, build.py). His approved portrait is exported by make_icons.py.
 ###############################################################################
 characters = {
 
@@ -12,7 +11,7 @@ characters = {
 		name = SOV_PUSSR_sergey_lebedev
 		portraits = {
 			army = {
-				large = GFX_portrait_generic_europe_male_03
+				large = GFX_portrait_PUSSR_sergey_lebedev
 			}
 		}
 

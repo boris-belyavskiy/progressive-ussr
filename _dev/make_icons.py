@@ -1,4 +1,4 @@
-"""Make the interface pieces of the mod that do not show the hero, from vanilla art.
+"""Build interface textures from vanilla and approved project artwork.
 
     python -I -X utf8 _dev/make_icons.py [--game "<path to Hearts of Iron IV>"]
 
@@ -10,7 +10,7 @@
    -> gfx/interface/PUSSR_field.dds          the box a name is typed into
    -> gfx/interface/PUSSR_field_active.dds   the same box with a gold edge (the field being typed into)
    -> gfx/interface/PUSSR_look_frame.dds     gold frame around the chosen portrait
-3. Focus icon "Denounce the Cult of Personality" (speaker_icon)
+3. Legacy speaker focus icon (speaker_icon)
    -> gfx/interface/goals/focus_PUSSR_denounce_personality_cult.dds
 
 4. Science direction ("Socio-Economic Development"):
@@ -22,6 +22,7 @@
    -> gfx/interface/special_project/project_icons/PUSSR_sp_*.dds  pictures of the six projects, white
       drawings as the vanilla ones (161x98)
 
+Use --approved-only to export the approved scientist, focus icons, occupation law and project drawings.
 Every picture with the hero (portraits, advisor cards, focus icon, map icons) is made by make_portraits.py.
 Run again after a game update: the strip and the backgrounds come from the installed game.
 """
@@ -37,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from make_portraits import DEFAULT_GAME, save_dds  # noqa: E402
+from tools.project import find_file  # noqa: E402
 
 FRAME, W, H = 10, 20, 18
 KEY_W = 38
@@ -333,237 +335,57 @@ def specialization_icons(game):
              os.path.join(dst, 'PUSSR_technology_socioeconomic.dds'))
 
 
-# ---- pictures of the projects: white drawings of the size of the vanilla ones
-PICTURE = (161, 98)
+# Approved artwork is stored with the design documents; only the game-sized DDS files ship.
+APPROVED_ART = (
+    ('Портрет учёного — Сергей Лебедев.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_sergey_lebedev.dds', (156, 210)),
+    ('Фокус — Новый проект Конституции.png',
+     'gfx/interface/goals/focus_PUSSR_new_constitution_draft.dds', (100, 88)),
+    ('Фокус — Центральное развитие.png',
+     'gfx/interface/goals/focus_PUSSR_central_development.dds', (100, 88)),
+    ('Фокус — Южное развитие.png',
+     'gfx/interface/goals/focus_PUSSR_southern_development.dds', (100, 88)),
+    ('Гарнизон — Советская культурная интеграция.png',
+     'gfx/interface/occupation/PUSSR_cultural_integration.dds', (30, 30)),
+    ('Чертёж — Энергетика на сверхкритических параметрах пара.png',
+     'gfx/interface/special_project/project_icons/PUSSR_sp_supercritical_steam.dds', (161, 98)),
+    ('Чертёж — Парк научно-технической кооперации.png',
+     'gfx/interface/special_project/project_icons/PUSSR_sp_ntk_park.dds', (161, 98)),
+    ('Чертёж — Научное программирование.png',
+     'gfx/interface/special_project/project_icons/PUSSR_sp_scientific_programming.dds', (161, 98)),
+    ('Чертёж — Вычислительный центр.png',
+     'gfx/interface/special_project/project_icons/PUSSR_sp_computing_centre.dds', (161, 98)),
+    ('Чертёж — Комплекс городской инфраструктуры.png',
+     'gfx/interface/special_project/project_icons/PUSSR_sp_urban_complex.dds', (161, 98)),
+    ('Чертёж — Кластер здравоохранения.png',
+     'gfx/interface/special_project/project_icons/PUSSR_sp_health_cluster.dds', (161, 98)),
+)
 
 
-class Sheet:
-    def __init__(self):
-        self.img, self.d = _canvas(*PICTURE)
-
-    def _p(self, pts):
-        return [(x * SS, y * SS) for x, y in pts]
-
-    def line(self, *pts, w=1.0, fill=255):
-        self.d.line(self._p(pts), fill=fill, width=max(1, round(w * SS)), joint='curve')
-
-    def box(self, x0, y0, x1, y1, w=1.0, r=0):
-        self.d.rounded_rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], radius=r * SS, outline=255,
-                                 width=max(1, round(w * SS)))
-
-    def block(self, x0, y0, x1, y1, fill=255):
-        self.d.rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], fill=fill)
-
-    def circle(self, cx, cy, r, w=1.0, fill=None):
-        self.d.ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS],
-                       outline=None if fill is not None else 255, fill=fill, width=max(1, round(w * SS)))
-
-    def poly(self, *pts, w=1.0):
-        self.line(*(pts + (pts[0],)), w=w)
-
-    def grid(self, x0, y0, x1, y1, nx, ny, w=.6, gap=.35):
-        """nx x ny small windows inside a box."""
-        sx, sy = (x1 - x0) / nx, (y1 - y0) / ny
-        for i in range(nx):
-            for j in range(ny):
-                self.box(x0 + i * sx + sx * gap / 2, y0 + j * sy + sy * gap / 2,
-                         x0 + (i + 1) * sx - sx * gap / 2, y0 + (j + 1) * sy - sy * gap / 2, w=w)
-
-    def picture(self):
-        a = self.img.resize(PICTURE, Image.LANCZOS).point(lambda v: v * 232 // 255)
-        out = Image.new('RGBA', PICTURE, (232, 232, 232, 0))
-        out.putalpha(a)
-        return out
-
-
-def draw_steam(s):
-    """Supercritical steam: boiler with its tubes, steam line, turbine, generator."""
-    s.line((6, 90), (155, 90))
-    s.box(10, 18, 46, 86, r=3)
-    s.circle(28, 28, 8)
-    s.line((16, 44), (40, 44), (40, 50), (16, 50), (16, 56), (40, 56), (40, 62), (16, 62), (16, 68), (40, 68), w=.7)
-    for x in (15, 23, 31):
-        s.line((x, 84), (x + 3, 76), (x + 5, 80), (x + 8, 73), (x + 11, 84), w=.7)
-    s.box(17, 6, 24, 18)
-    s.line((28, 20), (28, 12), (58, 12), (58, 40), (66, 40), w=1.3)
-    s.poly((66, 38), (104, 24), (104, 76), (66, 62))
-    for k, x in enumerate(range(72, 103, 6)):
-        half = 14 + k * 4.2
-        s.line((x, 50 - half), (x, 50 + half), w=.7)
-    s.line((60, 50), (112, 50), w=1.3)
-    s.box(112, 34, 146, 66, r=5)
-    for x in range(117, 143, 5):
-        s.line((x, 37), (x, 63), w=.6)
-    s.line((146, 50), (153, 50), (153, 30), w=.9)
-    s.line((149, 30), (157, 30))
-    s.line((151, 26), (155, 26))
-    for x in (74, 96, 119, 139):
-        s.line((x, 72 if x < 110 else 66), (x, 90), w=.7)
-    s.line((46, 80), (58, 80), (58, 62), (66, 58), w=.7)
-
-
-def draw_ntk_park(s):
-    """The park of scientific and technical cooperation: a main building, a workshop, a laboratory, trees."""
-    s.line((4, 88), (157, 88))
-    s.poly((60, 36), (82, 22), (104, 36))
-    s.box(60, 36, 104, 41)
-    for x in range(63, 103, 8):
-        s.box(x, 41, x + 4, 82, w=.7)
-    s.box(58, 82, 106, 88)
-    s.circle(82, 31, 3, w=.7)
-    # workshop with a saw-tooth roof
-    s.line((20, 88), (20, 56), (30, 46), (30, 56), (40, 46), (40, 56), (50, 46), (50, 88))
-    s.grid(23, 62, 47, 78, 4, 2)
-    # laboratory with a dome
-    s.box(112, 54, 140, 88)
-    s.d.arc([115 * SS, 42 * SS, 137 * SS, 66 * SS], 180, 360, fill=255, width=SS)
-    s.line((126, 43), (133, 35), w=.8)
-    s.grid(115, 60, 137, 80, 3, 2)
-    for x, y, r in ((10, 70, 6), (149, 68, 7), (55, 76, 3.5), (108, 76, 3.5)):
-        s.circle(x, y, r, w=.8)
-        s.line((x, y + r), (x, 88), w=.8)
-    s.line((70, 94), (82, 89), (94, 94), w=.7)
-    s.line((20, 16), (34, 16), w=.5)
-    s.circle(41, 16, 6, w=.7)
-    s.circle(41, 16, 2, w=.7)
-    s.line((48, 16), (60, 16), (70, 24), w=.5)
-
-
-def draw_programming(s):
-    """Scientific programming: a punched card and a flow chart."""
-    s.poly((8, 30), (18, 20), (86, 20), (86, 78), (8, 78))
-    for i in range(14):
-        s.line((16 + i * 5, 24), (19 + i * 5, 24), w=.5)
-    holes = {(0, 1), (1, 4), (2, 0), (2, 5), (3, 2), (4, 3), (5, 1), (6, 6), (7, 0), (7, 4), (8, 2), (9, 5),
-             (10, 3), (11, 1), (11, 6), (12, 4), (13, 2)}
-    for i in range(14):
-        for j in range(7):
-            x, y = 13 + i * 5.1, 30 + j * 6.6
-            if (i, j) in holes:
-                s.block(x, y, x + 2.6, y + 4.2)
-            else:
-                s.line((x + 1.3, y + 1.4), (x + 1.3, y + 2.8), w=.5)
-    s.box(106, 8, 140, 22, r=6)
-    s.line((123, 22), (123, 30))
-    s.box(104, 30, 142, 42)
-    s.line((123, 42), (123, 50))
-    s.poly((123, 50), (141, 62), (123, 74), (105, 62))
-    s.line((123, 74), (123, 80))
-    s.box(106, 80, 140, 93, r=6)
-    s.line((141, 62), (152, 62), (152, 36), (142, 36))
-    s.line((145, 33), (142, 36), (145, 39), w=.8)
-    for y in (13, 17, 35, 38, 61, 85, 88):
-        s.line((115, y), (131, y), w=.5)
-    s.line((86, 49), (96, 49), (96, 15), (106, 15), w=.7)
-
-
-def draw_computing(s):
-    """The computing centre: cabinets with tape reels and the operator's console."""
-    s.line((4, 92), (157, 92))
-    for x in (10, 42, 106, 138):
-        s.box(x, 12, x + 24 if x < 130 else x + 17, 92, r=1.5)
-    for x in (22, 54):
-        for y in (26, 46):
-            s.circle(x, y, 8)
-            s.circle(x, y, 2.2, w=.8)
-            s.line((x, y - 7), (x, y - 3), w=.6)
-            s.line((x - 6, y + 4), (x - 3, y + 2), w=.6)
-            s.line((x + 6, y + 4), (x + 3, y + 2), w=.6)
-        s.grid(x - 9, 62, x + 9, 86, 3, 5)
-    s.grid(109, 18, 127, 56, 4, 7)
-    for y in range(64, 86, 5):
-        s.line((110, y), (126, y), w=.7)
-    for y in range(20, 84, 8):
-        s.circle(147, y, 1.7, w=.7)
-    # console
-    s.poly((70, 66), (102, 66), (104, 74), (68, 74))
-    s.line((72, 74), (72, 92))
-    s.line((100, 74), (100, 92))
-    s.box(76, 48, 96, 66, r=2)
-    s.d.line(s._p([(79, 57), (82, 53), (85, 61), (88, 55), (93, 57)]), fill=255, width=round(.7 * SS))
-    for x in range(74, 101, 5):
-        s.line((x, 70), (x + 2.5, 70), w=.8)
-    s.line((34, 12), (34, 5), (118, 5), (118, 12), w=.6)
-    s.line((86, 5), (86, 48), w=.6)
-
-
-def draw_urban(s):
-    """The urban infrastructure complex: high-rise blocks, a crane, a raised railway."""
-    s.line((4, 92), (157, 92))
-    for x0, y0, x1, nx, ny in ((12, 46, 34, 3, 5), (38, 24, 60, 3, 8), (92, 34, 112, 3, 7), (116, 52, 140, 3, 4)):
-        s.box(x0, y0, x1, 74)
-        s.grid(x0 + 2, y0 + 3, x1 - 2, 72, nx, ny)
-    s.box(66, 14, 86, 74)
-    s.grid(68, 24, 84, 72, 3, 8)
-    s.poly((68, 14), (76, 5), (84, 14))
-    s.line((76, 5), (76, 1), w=.7)
-    # raised railway with a train
-    s.line((4, 76), (157, 76), w=1.3)
-    for x in range(12, 156, 22):
-        s.line((x, 76), (x - 4, 92), w=.7)
-        s.line((x, 76), (x + 4, 92), w=.7)
-    for x in (20, 41, 62):
-        s.box(x, 79, x + 19, 87, r=2, w=.8)
-        s.grid(x + 2, 80, x + 17, 84.5, 4, 1)
-    # crane
-    s.line((148, 76), (148, 10))
-    s.line((153, 76), (153, 10), w=.8)
-    for y in range(14, 74, 7):
-        s.line((148, y), (153, y + 7), w=.5)
-    s.line((153, 10), (104, 10))
-    s.line((150, 3), (108, 10), w=.6)
-    s.line((150, 3), (150, 10), w=.6)
-    s.line((120, 10), (120, 26), w=.6)
-    s.box(115, 26, 125, 31, w=.7)
-
-
-def draw_health(s):
-    """The health cluster: a hospital with two wings and the line of a pulse."""
-    s.line((4, 72), (157, 72))
-    s.box(60, 14, 100, 72)
-    s.box(58, 9, 102, 14)
-    s.circle(80, 27, 9)
-    s.poly((78, 21), (82, 21), (82, 25), (86, 25), (86, 29), (82, 29), (82, 33), (78, 33), (78, 29), (74, 29),
-           (74, 25), (78, 25), w=.8)
-    s.grid(63, 40, 97, 58, 4, 2)
-    s.box(73, 60, 87, 72)
-    s.line((80, 60), (80, 72), w=.6)
-    for x0, x1 in ((18, 60), (100, 142)):
-        s.box(x0, 34, x1, 72)
-        s.box(x0 - 2, 30, x1 + 2, 34, w=.8)
-        s.grid(x0 + 3, 38, x1 - 3, 68, 5, 3)
-    for x in (8, 152):
-        s.circle(x, 58, 5.5, w=.8)
-        s.line((x, 63.5), (x, 72), w=.8)
-    s.line((4, 86), (46, 86), (52, 80), (58, 92), (66, 76), (73, 96), (79, 86), (100, 86), (105, 82), (110, 86),
-           (157, 86), w=1.1)
-
-
-PICTURES = {'supercritical_steam': draw_steam, 'ntk_park': draw_ntk_park, 'scientific_programming': draw_programming,
-            'computing_centre': draw_computing, 'urban_complex': draw_urban, 'health_cluster': draw_health}
-
-
-def project_pictures():
-    out = {}
-    for name, draw in PICTURES.items():
-        sheet = Sheet()
-        draw(sheet)
-        out[name] = sheet.picture()
-        save_dds(out[name], os.path.join(MOD, 'gfx', 'interface', 'special_project', 'project_icons',
-                                         f'PUSSR_sp_{name}.dds'))
-    return out
+def approved_art():
+    pictures = []
+    for filename, texture, size in APPROVED_ART:
+        with Image.open(find_file(filename)) as source:
+            picture = source.convert('RGBA').resize(size, Image.Resampling.LANCZOS)
+        pictures.append((picture, os.path.join(MOD, texture)))
+    for picture, destination in pictures:
+        save_dds(picture, destination)
 
 
 def science_icons(game):
     building_strip(game)
     specialization_icons(game)
-    project_pictures()
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', default=DEFAULT_GAME)
-    game = ap.parse_args().game
+    ap.add_argument('--approved-only', action='store_true', help='only export approved project artwork')
+    args = ap.parse_args()
+    approved_art()
+    if args.approved_only:
+        return
+    game = args.game
 
     speaker_icon(game)
     science_icons(game)

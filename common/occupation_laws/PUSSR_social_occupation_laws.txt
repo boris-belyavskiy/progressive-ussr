@@ -8,7 +8,7 @@
 ###############################################################################
 
 PUSSR_cultural_integration = {
-	icon = 2
+	icon = "GFX_PUSSR_cultural_integration:1"
 	sound_effect = "Martial_Law_Interface_Autonomous_Occupation_Unique_DEM"
 
 	visible = {
@@ -32,7 +32,7 @@ PUSSR_cultural_integration = {
 }
 
 PUSSR_cultural_integration_2 = {
-	icon = 2
+	icon = "GFX_PUSSR_cultural_integration:1"
 	sound_effect = "Martial_Law_Interface_Autonomous_Occupation_Unique_DEM"
 
 	visible = {

@@ -5,26 +5,16 @@
 	### The technology park opens the science stage (area "Socio-Economic Development").
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout (x, y relative to the root of the tree), right of the social
-	### direction. Neighbours on a row stand at least two columns apart.
-	###   row  9:  15 (8)
-	###   row 10:  24 (3), 25 (13)
-	###   row 11:  27 (5), 28 Gosplan (11), 29 academies (15)
-	###   row 12:  26 (1), railways (8), technology park (12), steel (15)
-	###   row 13:  30 (3); central (5), southern (7), Urals (9), Far East (11);
-	###            rubber (13), oil (15), reserves (17)
-	###   row 14:  performance pay (3), investment in heavy industry (8)
-	###   row 15:  privatisation of large industry (5)
-	### 26 also needs "The Law on Factory Committees" of the social direction (-1,11).
+	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
 	##############################################################################
 
 # 15. New Economic Theory (70 days)
 focus = {
 	id = PUSSR_new_economic_theory
-	icon = GFX_SOV_paced_industrialization_ccp_2d_sov_compatibility
+	icon = GFX_goal_generic_soviet_construction
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = 0
 	y = 9
 	cost = 10
 
@@ -48,7 +38,7 @@ focus = {
 	icon = GFX_SOV_planned_economy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
+	x = -2
 	y = 10
 	cost = 10
 
@@ -85,7 +75,7 @@ focus = {
 	icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 13
+	x = 5
 	y = 10
 	cost = 10
 
@@ -147,11 +137,11 @@ focus = {
 # 26. Privatisation of Medium Property (70 days)
 focus = {
 	id = PUSSR_privatise_medium_property
-	icon = GFX_focus_mex_privatisation
-	prerequisite = { focus = PUSSR_socialist_development_plan }
+	icon = GFX_focus_generic_communist_industry
+	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	prerequisite = { focus = PUSSR_factory_committees_law }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
+	x = -4
 	y = 12
 	cost = 10
 
@@ -175,10 +165,10 @@ focus = {
 # 27. Abolish the Kolkhozes (70 days)
 focus = {
 	id = PUSSR_abolish_kolkhozes
-	icon = GFX_focus_generic_modernizing_agriculture
+	icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
+	x = -2
 	y = 11
 	cost = 10
 
@@ -213,7 +203,7 @@ focus = {
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
+	x = 2
 	y = 11
 	cost = 5
 
@@ -244,7 +234,7 @@ focus = {
 	icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = 8
 	y = 11
 	cost = 5
 
@@ -274,10 +264,10 @@ focus = {
 # The author: needs three academies of sciences built; builds the complex in Leningrad unless another stands there
 focus = {
 	id = PUSSR_leningrad_technopark
-	icon = GFX_SOV_leningrad_polytechnical_institute_ccp_2d_sov_compatibility
+	icon = GFX_focus_generic_socialist_science
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 12
+	x = 8
 	y = 12
 	cost = 5
 
@@ -300,11 +290,10 @@ focus = {
 # 30. Auction Ownership and Taxation (70 days)
 focus = {
 	id = PUSSR_auction_ownership
-	icon = GFX_focus_ROM_finalize_tax_reforms
+	icon = GFX_focus_DEN_no_regulations
 	prerequisite = { focus = PUSSR_privatise_medium_property }
-	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
+	x = -4
 	y = 13
 	cost = 10
 
@@ -336,8 +325,8 @@ focus = {
 	icon = GFX_goal_generic_construct_infrastructure
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 12
+	x = 0
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -407,7 +396,7 @@ focus = {
 	icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = 5
 	y = 12
 	cost = 5
 
@@ -507,10 +496,11 @@ focus = {
 focus = {
 	id = PUSSR_synthetic_rubber
 	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
-	prerequisite = { focus = PUSSR_steel_casting }
+	prerequisite = { focus = PUSSR_oil_production }
+	prerequisite = { focus = PUSSR_state_reserves }
 	relative_position_id = PUSSR_critical_theory
-	x = 13
-	y = 13
+	x = 5
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -590,7 +580,7 @@ focus = {
 	icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = 3
 	y = 13
 	cost = 5
 
@@ -674,7 +664,7 @@ focus = {
 	icon = GFX_SOV_increase_state_reserves_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 17
+	x = 7
 	y = 13
 	cost = 5
 
@@ -776,11 +766,11 @@ focus = {
 # Central Development (35 days): 2 random states get infrastructure and a building slot
 focus = {
 	id = PUSSR_central_development
-	icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_central_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
-	y = 13
+	x = -1
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -803,11 +793,11 @@ focus = {
 # Southern Development (35 days): 4 random states get infrastructure and a building slot
 focus = {
 	id = PUSSR_southern_development
-	icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_southern_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 7
-	y = 13
+	x = -1
+	y = 15
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -833,8 +823,8 @@ focus = {
 	icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 9
-	y = 13
+	x = 1
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -860,8 +850,8 @@ focus = {
 	icon = GFX_SOV_eastern_development_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
-	y = 13
+	x = 1
+	y = 15
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -888,8 +878,8 @@ focus = {
 	icon = GFX_SOV_heavy_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_central_development focus = PUSSR_southern_development focus = PUSSR_ural_development focus = PUSSR_far_east_development }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 14
+	x = 0
+	y = 16
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -908,11 +898,11 @@ focus = {
 # Performance Pay for Civil Servants (70 days)
 focus = {
 	id = PUSSR_performance_wages
-	icon = GFX_focus_generic_economic_recovery
+	icon = GFX_focus_generic_self_management
 	prerequisite = { focus = PUSSR_auction_ownership }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
-	y = 14
+	x = -4
+	y = 16
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -941,12 +931,12 @@ focus = {
 # Privatisation of Large Industry (70 days)
 focus = {
 	id = PUSSR_privatise_large_industry
-	icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
+	icon = GFX_goal_generic_construct_civ_factory
 	prerequisite = { focus = PUSSR_performance_wages }
 	prerequisite = { focus = PUSSR_heavy_industry_investment }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
-	y = 15
+	x = -2
+	y = 17
 	cost = 10
 
 	ai_will_do = { factor = 0 }

@@ -1,4 +1,8 @@
 spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_PUSSR_sergey_lebedev"
+		texturefile = "gfx/leaders/SOV/Portrait_PUSSR_sergey_lebedev.dds"
+	}
 	# Science direction, "Socio-Economic Development" (pictures: _dev/make_icons.py). The game looks the icons of
 	# the area up by the id of the specialization, the pictures of the projects by the id of the project.
 	spriteType = {

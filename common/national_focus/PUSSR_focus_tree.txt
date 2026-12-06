@@ -10,9 +10,9 @@ shared_focus = {
 			GFX_focus_PUSSR_critical_theory_robot = { has_country_flag = PUSSR_look_3 }
 			GFX_focus_PUSSR_critical_theory_male = yes
 		}
-		x = 12 # computed by build.py: right of the window of continuous focuses
+		x = 11 # computed by build.py: right of the window of continuous focuses
 		offset = { # in the vanilla tree: the place of the vanilla exile branch
-			x = 104
+			x = 105
 			y = 0
 			trigger = { has_focus_tree = soviet_focus }
 		}
@@ -81,18 +81,7 @@ focus_tree = {
 	### tree. Cost: 1 = 7 days, so cost 5 = 35 days.
 	### Effect tooltips stay short, as in vanilla: the details show in the decisions.
 	###
-	### Layout (x, y relative to the root). The rules of the author: children stand symmetrically
-	### under their parent, the line with the longest future goes straight down the middle.
-	### The window of continuous focuses stands to the left of the root.
-	###                    1 (0,0)
-	###          2 (-2,1)            5 (2,1)
-	###     3 (-3,2)  4 (-1,2)
-	###                    6 (0,3)      <- needs 4 and 5
-	###                    7 (0,4)
-	###     9 (-3,5)       8 (0,5)      <- 9 needs 3 and 7
-	###                   10 (0,6)
-	###             11 (-1,7)  12 (1,7)
-	###                   13 (0,8)      <- needs 11 and 12
+	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
 	##############################################################################
 
 # 1. Development of Critical Theory (35 days)
@@ -101,7 +90,7 @@ focus_tree = {
 	# 2. Take Charge of the Party's Ideological Apparatus (35 days)
 	focus = {
 		id = PUSSR_lead_ideological_apparatus
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_SOV_collectivist_propaganda_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -129,8 +118,8 @@ focus_tree = {
 		icon = GFX_SOV_infiltrate_the_nkvd_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
-		x = -3
-		y = 2
+		x = -2
+		y = 3
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -155,7 +144,7 @@ focus_tree = {
 		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
-		x = -1
+		x = 0
 		y = 2
 		cost = 5
 
@@ -211,7 +200,7 @@ focus_tree = {
 	# 6. Civic Rating (35 days)
 	focus = {
 		id = PUSSR_civic_rating
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_generic_join_comintern
 		prerequisite = { focus = PUSSR_standard_party_exam }
 		prerequisite = { focus = PUSSR_political_purge_campaign }
 		relative_position_id = PUSSR_critical_theory
@@ -254,7 +243,7 @@ focus_tree = {
 	# 7. New Draft of the Constitution (35 days)
 	focus = {
 		id = PUSSR_new_constitution_draft
-		icon = GFX_focus_ROM_pass_a_new_constitution
+		icon = GFX_focus_PUSSR_new_constitution_draft
 		prerequisite = { focus = PUSSR_civic_rating }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -296,7 +285,7 @@ focus_tree = {
 	# 8. Local and Regional Elections (35 days)
 	focus = {
 		id = PUSSR_local_and_regional_elections
-		icon = GFX_focus_generic_vote
+		icon = GFX_focus_YUG_pan_slavic_congress
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -332,11 +321,11 @@ focus_tree = {
 	# 9. Conspiracy against Stalin (35 days)
 	focus = {
 		id = PUSSR_conspiracy_against_stalin
-		icon = GFX_focus_generic_conspiracy
+		icon = GFX_SOV_coup_detat_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_infiltrate_the_nkvd }
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
-		x = -3
+		x = -2
 		y = 5
 		cost = 5
 
@@ -359,7 +348,7 @@ focus_tree = {
 	# 10. Elections to the Supreme Soviet (35 days)
 	focus = {
 		id = PUSSR_supreme_soviet_elections
-		icon = GFX_focus_generic_election
+		icon = GFX_focus_por_workers_of_iberia
 		prerequisite = { focus = PUSSR_local_and_regional_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -402,10 +391,10 @@ focus_tree = {
 	# 11. Denounce the Cult of Personality (35 days)
 	focus = {
 		id = PUSSR_denounce_personality_cult
-		icon = GFX_focus_PUSSR_denounce_personality_cult
+		icon = GFX_focus_SOV_breadbasket_of_the_union
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
-		x = -1
+		x = -2
 		y = 7
 		cost = 5
 
@@ -437,7 +426,7 @@ focus_tree = {
 		icon = GFX_SOV_nkvd_primacy_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
-		x = 1
+		x = 2
 		y = 7
 		cost = 5
 
@@ -504,26 +493,16 @@ focus_tree = {
 	### The technology park opens the science stage (area "Socio-Economic Development").
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout (x, y relative to the root of the tree), right of the social
-	### direction. Neighbours on a row stand at least two columns apart.
-	###   row  9:  15 (8)
-	###   row 10:  24 (3), 25 (13)
-	###   row 11:  27 (5), 28 Gosplan (11), 29 academies (15)
-	###   row 12:  26 (1), railways (8), technology park (12), steel (15)
-	###   row 13:  30 (3); central (5), southern (7), Urals (9), Far East (11);
-	###            rubber (13), oil (15), reserves (17)
-	###   row 14:  performance pay (3), investment in heavy industry (8)
-	###   row 15:  privatisation of large industry (5)
-	### 26 also needs "The Law on Factory Committees" of the social direction (-1,11).
+	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
 	##############################################################################
 
 # 15. New Economic Theory (70 days)
 focus = {
 	id = PUSSR_new_economic_theory
-	icon = GFX_SOV_paced_industrialization_ccp_2d_sov_compatibility
+	icon = GFX_goal_generic_soviet_construction
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = 0
 	y = 9
 	cost = 10
 
@@ -547,7 +526,7 @@ focus = {
 	icon = GFX_SOV_planned_economy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
+	x = -2
 	y = 10
 	cost = 10
 
@@ -584,7 +563,7 @@ focus = {
 	icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 13
+	x = 5
 	y = 10
 	cost = 10
 
@@ -646,11 +625,11 @@ focus = {
 # 26. Privatisation of Medium Property (70 days)
 focus = {
 	id = PUSSR_privatise_medium_property
-	icon = GFX_focus_mex_privatisation
-	prerequisite = { focus = PUSSR_socialist_development_plan }
+	icon = GFX_focus_generic_communist_industry
+	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	prerequisite = { focus = PUSSR_factory_committees_law }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
+	x = -4
 	y = 12
 	cost = 10
 
@@ -674,10 +653,10 @@ focus = {
 # 27. Abolish the Kolkhozes (70 days)
 focus = {
 	id = PUSSR_abolish_kolkhozes
-	icon = GFX_focus_generic_modernizing_agriculture
+	icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
+	x = -2
 	y = 11
 	cost = 10
 
@@ -712,7 +691,7 @@ focus = {
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
+	x = 2
 	y = 11
 	cost = 5
 
@@ -743,7 +722,7 @@ focus = {
 	icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = 8
 	y = 11
 	cost = 5
 
@@ -773,10 +752,10 @@ focus = {
 # The author: needs three academies of sciences built; builds the complex in Leningrad unless another stands there
 focus = {
 	id = PUSSR_leningrad_technopark
-	icon = GFX_SOV_leningrad_polytechnical_institute_ccp_2d_sov_compatibility
+	icon = GFX_focus_generic_socialist_science
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 12
+	x = 8
 	y = 12
 	cost = 5
 
@@ -799,11 +778,10 @@ focus = {
 # 30. Auction Ownership and Taxation (70 days)
 focus = {
 	id = PUSSR_auction_ownership
-	icon = GFX_focus_ROM_finalize_tax_reforms
+	icon = GFX_focus_DEN_no_regulations
 	prerequisite = { focus = PUSSR_privatise_medium_property }
-	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
+	x = -4
 	y = 13
 	cost = 10
 
@@ -835,8 +813,8 @@ focus = {
 	icon = GFX_goal_generic_construct_infrastructure
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 12
+	x = 0
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -906,7 +884,7 @@ focus = {
 	icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = 5
 	y = 12
 	cost = 5
 
@@ -1006,10 +984,11 @@ focus = {
 focus = {
 	id = PUSSR_synthetic_rubber
 	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
-	prerequisite = { focus = PUSSR_steel_casting }
+	prerequisite = { focus = PUSSR_oil_production }
+	prerequisite = { focus = PUSSR_state_reserves }
 	relative_position_id = PUSSR_critical_theory
-	x = 13
-	y = 13
+	x = 5
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1089,7 +1068,7 @@ focus = {
 	icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = 3
 	y = 13
 	cost = 5
 
@@ -1173,7 +1152,7 @@ focus = {
 	icon = GFX_SOV_increase_state_reserves_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 17
+	x = 7
 	y = 13
 	cost = 5
 
@@ -1275,11 +1254,11 @@ focus = {
 # Central Development (35 days): 2 random states get infrastructure and a building slot
 focus = {
 	id = PUSSR_central_development
-	icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_central_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
-	y = 13
+	x = -1
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1302,11 +1281,11 @@ focus = {
 # Southern Development (35 days): 4 random states get infrastructure and a building slot
 focus = {
 	id = PUSSR_southern_development
-	icon = GFX_SOV_infrastructure_effort_nsb_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_southern_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 7
-	y = 13
+	x = -1
+	y = 15
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1332,8 +1311,8 @@ focus = {
 	icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 9
-	y = 13
+	x = 1
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1359,8 +1338,8 @@ focus = {
 	icon = GFX_SOV_eastern_development_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
-	y = 13
+	x = 1
+	y = 15
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1387,8 +1366,8 @@ focus = {
 	icon = GFX_SOV_heavy_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_central_development focus = PUSSR_southern_development focus = PUSSR_ural_development focus = PUSSR_far_east_development }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 14
+	x = 0
+	y = 16
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -1407,11 +1386,11 @@ focus = {
 # Performance Pay for Civil Servants (70 days)
 focus = {
 	id = PUSSR_performance_wages
-	icon = GFX_focus_generic_economic_recovery
+	icon = GFX_focus_generic_self_management
 	prerequisite = { focus = PUSSR_auction_ownership }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
-	y = 14
+	x = -4
+	y = 16
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -1440,12 +1419,12 @@ focus = {
 # Privatisation of Large Industry (70 days)
 focus = {
 	id = PUSSR_privatise_large_industry
-	icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
+	icon = GFX_goal_generic_construct_civ_factory
 	prerequisite = { focus = PUSSR_performance_wages }
 	prerequisite = { focus = PUSSR_heavy_industry_investment }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
-	y = 15
+	x = -2
+	y = 17
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -1470,22 +1449,16 @@ focus = {
 	### 14-23) and the design document on the social focuses.
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout (x, y relative to the root of the tree), children symmetric under
-	### their parent; the economy direction will stand to the right.
-	###                        14 (-3,9)
-	###          15 (-5,10)    16 (-3,10)    17 (-1,10)
-	###          18 (-5,11)    19 (-3,11)    23 (-1,11)
-	###          20 (-5,12)    21 (-3,12)
-	###                 22 (-4,13)          <- needs 20 and 21
+	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
 	##############################################################################
 
 # 14. Society of Solidarity (70 days)
 focus = {
 	id = PUSSR_society_of_solidarity
-	icon = GFX_SOV_expand_the_agitprop_ccp_2d_sov_compatibility
+	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 9
 	cost = 10
 
@@ -1516,7 +1489,7 @@ focus = {
 	icon = GFX_focus_ARG_women_in_industry
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -5
+	x = -10
 	y = 10
 	cost = 5
 
@@ -1548,7 +1521,7 @@ focus = {
 	icon = GFX_SOV_the_komsomol_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 10
 	cost = 5
 
@@ -1578,10 +1551,10 @@ focus = {
 # 17. Democratise the Trade Unions (35 days)
 focus = {
 	id = PUSSR_democratise_trade_unions
-	icon = GFX_SOV_the_trade_union_as_labor_organizer_ccp_2d_sov_compatibility
+	icon = GFX_goal_generic_intelligence_exchange
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
+	x = -6
 	y = 10
 	cost = 5
 
@@ -1612,7 +1585,7 @@ focus = {
 	icon = GFX_focus_SOV_international_union_of_soviet_republics
 	prerequisite = { focus = PUSSR_gender_equality }
 	relative_position_id = PUSSR_critical_theory
-	x = -5
+	x = -10
 	y = 11
 	cost = 5
 
@@ -1631,10 +1604,10 @@ focus = {
 # 19. Reform of Humanities Education (35 days)
 focus = {
 	id = PUSSR_humanities_education_reform
-	icon = GFX_focus_generic_education
+	icon = GFX_focus_spr_torchbearers_of_tomorrow
 	prerequisite = { focus = PUSSR_komsomol }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 11
 	cost = 5
 
@@ -1662,7 +1635,7 @@ focus = {
 	icon = GFX_focus_generic_worker_administration
 	prerequisite = { focus = PUSSR_democratise_trade_unions }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
+	x = -6
 	y = 11
 	cost = 5
 
@@ -1687,10 +1660,10 @@ focus = {
 # 20. Freedom of Conscience (35 days)
 focus = {
 	id = PUSSR_freedom_of_conscience
-	icon = GFX_focus_ROM_appease_the_church
+	icon = GFX_goal_generic_major_alliance
 	prerequisite = { focus = PUSSR_fight_ethnic_discrimination }
 	relative_position_id = PUSSR_critical_theory
-	x = -5
+	x = -10
 	y = 12
 	cost = 5
 
@@ -1709,10 +1682,10 @@ focus = {
 # 21. Freedom of the Press (35 days)
 focus = {
 	id = PUSSR_freedom_of_the_press
-	icon = GFX_focus_generic_printing_press
+	icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_humanities_education_reform }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
+	x = -8
 	y = 12
 	cost = 5
 
@@ -1736,11 +1709,11 @@ focus = {
 # 22. Struggle for Cultural Hegemony (70 days)
 focus = {
 	id = PUSSR_cultural_hegemony
-	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
+	icon = GFX_focus_ger_great_red_menace
 	prerequisite = { focus = PUSSR_freedom_of_conscience }
 	prerequisite = { focus = PUSSR_freedom_of_the_press }
 	relative_position_id = PUSSR_critical_theory
-	x = -4
+	x = -9
 	y = 13
 	cost = 10
 

@@ -10,18 +10,7 @@
 	### tree. Cost: 1 = 7 days, so cost 5 = 35 days.
 	### Effect tooltips stay short, as in vanilla: the details show in the decisions.
 	###
-	### Layout (x, y relative to the root). The rules of the author: children stand symmetrically
-	### under their parent, the line with the longest future goes straight down the middle.
-	### The window of continuous focuses stands to the left of the root.
-	###                    1 (0,0)
-	###          2 (-2,1)            5 (2,1)
-	###     3 (-3,2)  4 (-1,2)
-	###                    6 (0,3)      <- needs 4 and 5
-	###                    7 (0,4)
-	###     9 (-3,5)       8 (0,5)      <- 9 needs 3 and 7
-	###                   10 (0,6)
-	###             11 (-1,7)  12 (1,7)
-	###                   13 (0,8)      <- needs 11 and 12
+	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
 	##############################################################################
 
 # 1. Development of Critical Theory (35 days)
@@ -70,7 +59,7 @@
 	# 2. Take Charge of the Party's Ideological Apparatus (35 days)
 	focus = {
 		id = PUSSR_lead_ideological_apparatus
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_SOV_collectivist_propaganda_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -98,8 +87,8 @@
 		icon = GFX_SOV_infiltrate_the_nkvd_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
-		x = -3
-		y = 2
+		x = -2
+		y = 3
 		cost = 5
 
 		ai_will_do = { factor = 0 }
@@ -124,7 +113,7 @@
 		icon = GFX_focus_generic_soviet_politics
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
-		x = -1
+		x = 0
 		y = 2
 		cost = 5
 
@@ -180,7 +169,7 @@
 	# 6. Civic Rating (35 days)
 	focus = {
 		id = PUSSR_civic_rating
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_generic_join_comintern
 		prerequisite = { focus = PUSSR_standard_party_exam }
 		prerequisite = { focus = PUSSR_political_purge_campaign }
 		relative_position_id = PUSSR_critical_theory
@@ -223,7 +212,7 @@
 	# 7. New Draft of the Constitution (35 days)
 	focus = {
 		id = PUSSR_new_constitution_draft
-		icon = GFX_focus_ROM_pass_a_new_constitution
+		icon = GFX_focus_PUSSR_new_constitution_draft
 		prerequisite = { focus = PUSSR_civic_rating }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -265,7 +254,7 @@
 	# 8. Local and Regional Elections (35 days)
 	focus = {
 		id = PUSSR_local_and_regional_elections
-		icon = GFX_focus_generic_vote
+		icon = GFX_focus_YUG_pan_slavic_congress
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -301,11 +290,11 @@
 	# 9. Conspiracy against Stalin (35 days)
 	focus = {
 		id = PUSSR_conspiracy_against_stalin
-		icon = GFX_focus_generic_conspiracy
+		icon = GFX_SOV_coup_detat_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_infiltrate_the_nkvd }
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
-		x = -3
+		x = -2
 		y = 5
 		cost = 5
 
@@ -328,7 +317,7 @@
 	# 10. Elections to the Supreme Soviet (35 days)
 	focus = {
 		id = PUSSR_supreme_soviet_elections
-		icon = GFX_focus_generic_election
+		icon = GFX_focus_por_workers_of_iberia
 		prerequisite = { focus = PUSSR_local_and_regional_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -371,10 +360,10 @@
 	# 11. Denounce the Cult of Personality (35 days)
 	focus = {
 		id = PUSSR_denounce_personality_cult
-		icon = GFX_focus_PUSSR_denounce_personality_cult
+		icon = GFX_focus_SOV_breadbasket_of_the_union
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
-		x = -1
+		x = -2
 		y = 7
 		cost = 5
 
@@ -406,7 +395,7 @@
 		icon = GFX_SOV_nkvd_primacy_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
-		x = 1
+		x = 2
 		y = 7
 		cost = 5
 

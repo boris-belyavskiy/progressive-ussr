@@ -255,6 +255,24 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 28 opens one more construction concern: NOT true"
 				}
+				complete_national_focus = PUSSR_abolish_kolkhozes
+				if = {
+					limit = { has_idea = PUSSR_socialist_economy_3 }
+					log = "PUSSRTEST L ok: focus 27: the law is the third copy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 27: the law is the third copy: NOT true"
+				}
+				set_temp_variable = { t_d = SOV_fyp_consumer_goods_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cg }
+				log = "PUSSRTEST L focus 27: five points off the consumer goods of the plan: before [?PUSSR_t_cg] now [?SOV_fyp_consumer_goods_factor]"
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST L ok: focus 27: five points off the consumer goods of the plan"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 27: five points off the consumer goods of the plan: NOT true"
+				}
 				set_variable = { PUSSR_t_bslots = modifier@global_building_slots_factor }
 				set_variable = { PUSSR_t_bspeed = modifier@production_speed_buildings_factor }
 				complete_national_focus = PUSSR_privatise_medium_property
@@ -287,24 +305,6 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focus 26: construction speed +0.10: NOT true"
-				}
-				complete_national_focus = PUSSR_abolish_kolkhozes
-				if = {
-					limit = { has_idea = PUSSR_socialist_economy_3 }
-					log = "PUSSRTEST L ok: focus 27: the law is the third copy"
-				}
-				else = {
-					log = "PUSSRTEST ERROR focus 27: the law is the third copy: NOT true"
-				}
-				set_temp_variable = { t_d = SOV_fyp_consumer_goods_factor }
-				subtract_from_temp_variable = { t_d = PUSSR_t_cg }
-				log = "PUSSRTEST L focus 27: five points off the consumer goods of the plan: before [?PUSSR_t_cg] now [?SOV_fyp_consumer_goods_factor]"
-				if = {
-					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
-					log = "PUSSRTEST L ok: focus 27: five points off the consumer goods of the plan"
-				}
-				else = {
-					log = "PUSSRTEST ERROR focus 27: five points off the consumer goods of the plan: NOT true"
 				}
 				complete_national_focus = PUSSR_auction_ownership
 				set_temp_variable = { t_d = SOV_fyp_production_factory_max_efficiency_factor }

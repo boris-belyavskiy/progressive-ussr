@@ -119,9 +119,23 @@ def bridge(design):
         rows = [r for r in table_rows(art, ART_STATUSES) if 'файл' in r[1]]  # not the legend of the statuses
         lines.append(f'  Перечень графики: {rel(art)} — ' + counts_line(rows, ART_STATUSES))
         have = {os.path.basename(k).lower() for k in P.pictures(S.PIC_EXT)}
+        vanilla_refs = {cells['файл'].strip('`* ') for status, cells in rows if status in ART_NEEDS_FILE}
+        vanilla_refs = {name for name in vanilla_refs if name.startswith('GFX_')}
+        if vanilla_refs:
+            gfx_files = glob.glob(os.path.join(P.game_dir(), 'interface', '**', '*.gfx'), recursive=True)
+            if gfx_files:
+                sprite_names = re.compile(r'^\s*name\s*=\s*"?(GFX_[\w-]+)"?', re.MULTILINE)
+                for path in gfx_files:
+                    vanilla_refs.difference_update(sprite_names.findall(read(path)))
+                    if not vanilla_refs:
+                        break
+                for name in sorted(vanilla_refs):
+                    warn.append(f'в игре не найден ванильный значок из перечня графики: {name}')
+            else:
+                warn.append('не найдена папка интерфейса игры для проверки ванильных значков')
         for status, cells in rows:
             name = cells.get('файл', '').strip('`* ')
-            if status in ART_NEEDS_FILE and name.lower() not in have:
+            if status in ART_NEEDS_FILE and not name.startswith('GFX_') and name.lower() not in have:
                 warn.append(f'в перечне графики стоит «{status}», а файла «{name}» в папке картинок нет (архив не в счёт): '
                             'переименован или убран — поправить строку перечня')
     else:
