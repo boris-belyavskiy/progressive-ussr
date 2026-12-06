@@ -584,7 +584,9 @@ def main():
     for p, tree in ours('common/dynamic_modifiers').items():
         for name, o, body, l in tree:
             for k, o2, v, l2 in body:
-                if isinstance(v, str) and v.startswith('PUSSR_') and v not in set_vars:
+                if k == 'custom_modifier_tooltip' and isinstance(v, str):  # a line shown as text, not a variable
+                    need.add(v)
+                elif isinstance(v, str) and v.startswith('PUSSR_') and v not in set_vars:
                     err(f'{name}: variable {v} is never set ({rel(p)}:{l2})')
     # our plan of socialist development takes the place of any vanilla five year plan: it must read every variable
     # the vanilla plans read, and the replacing effect must remove every one of them (a game update may add some)

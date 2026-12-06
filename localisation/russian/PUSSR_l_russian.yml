@@ -561,9 +561,23 @@
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
  PUSSR_defence_commissariat_desc:0 "$SOV_found_the_pcdi_desc$"
  PUSSR_defence_commissariat_tt:0 "Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£prod_eff сохранение эффективности производства: §G+5,00%§!) \n\n"
+ PUSSR_signals_supply_directorate:0 "Главк Связи и Снабжения"
+ PUSSR_signals_supply_directorate_desc:0 "Лучшие танки и пушки бесполезны, если к ним не доходят снаряды, бензин и приказы. Мы создадим единое управление, которое возьмёт на себя связь и снабжение войск: радиостанции в каждом штабе, склады на каждой станции, колонны грузовиков по расписанию."
+ PUSSR_signals_supply_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5,0%§! \n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5,0%§! \n$PUSSR_defence_line_reliability$ \n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10,0%§!\n"
 
  # Defence industry spirit
  PUSSR_defence_industry_dynamic_modifier:0 "$SOV_defense_industry_dynamic_modifier$"
+ PUSSR_defence_equipment_tt:0 "[SOV.PUSSR_GetDefenceEquipmentLines]"
+ PUSSR_defence_line_reliability:0 "Надёжность бронетехники и автотранспорта: §G+5,0%§!"
+ PUSSR_defence_line_tank_cost:0 "Стоимость производства танков: §G-10,0%§!"
+ PUSSR_defence_lines_both:0 "$PUSSR_defence_line_reliability$\n$PUSSR_defence_line_tank_cost$\n"
+ PUSSR_defence_lines_reliability:0 "$PUSSR_defence_line_reliability$\n"
+ PUSSR_defence_lines_tank_cost:0 "$PUSSR_defence_line_tank_cost$\n"
+ PUSSR_defence_lines_none:0 " "
+ PUSSR_defence_reliability_ns:0 "Надёжность техники оборонпрома"
+ PUSSR_defence_reliability_ns_desc:0 "Скрытый дух: надёжность бронетехники и автотранспорта."
+ PUSSR_defence_tank_cost_ns:0 "Стоимость танков оборонпрома"
+ PUSSR_defence_tank_cost_ns_desc:0 "Скрытый дух: стоимость производства танков."
 
  # Economy focuses
  PUSSR_new_economic_theory:0 "Новая экономическая теория"

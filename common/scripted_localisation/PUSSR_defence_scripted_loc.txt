@@ -1,0 +1,28 @@
+###############################################################################
+# Progressive USSR - defence industry direction: scripted localisation. COUNTRY scope, called with the tag:
+# [SOV.PUSSR_GetDefenceEquipmentLines]. The lines of the spirit "Defence Industry" that are bonuses of equipment
+# (they live in the hidden ideas of common/ideas/PUSSR_defence_ideas.txt, a dynamic modifier cannot hold them).
+# The texts are in _dev/src/PUSSR_loc_defence.py.
+###############################################################################
+
+defined_text = {
+	name = PUSSR_GetDefenceEquipmentLines
+	text = {
+		trigger = {
+			has_idea = PUSSR_defence_reliability_ns
+			has_idea = PUSSR_defence_tank_cost_ns
+		}
+		localization_key = PUSSR_defence_lines_both
+	}
+	text = {
+		trigger = { has_idea = PUSSR_defence_reliability_ns }
+		localization_key = PUSSR_defence_lines_reliability
+	}
+	text = {
+		trigger = { has_idea = PUSSR_defence_tank_cost_ns }
+		localization_key = PUSSR_defence_lines_tank_cost
+	}
+	text = {
+		localization_key = PUSSR_defence_lines_none
+	}
+}

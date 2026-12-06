@@ -33,3 +33,29 @@ focus = {
 		}
 	}
 }
+
+# 42. Main Directorate of Signals and Supply (35 days) - three lines of the spirit and the reliability of tanks and trucks
+focus = {
+	id = PUSSR_signals_supply_directorate
+	icon = GFX_focus_generic_radio_communication
+	prerequisite = { focus = PUSSR_defence_commissariat }
+	relative_position_id = PUSSR_critical_theory
+	x = 10
+	y = 10
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_signals_supply_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_di_supply = -0.05 }
+			add_to_variable = { PUSSR_di_fuel = -0.05 }
+			add_to_variable = { PUSSR_di_oos = -0.1 }
+			add_ideas = PUSSR_defence_reliability_ns
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
