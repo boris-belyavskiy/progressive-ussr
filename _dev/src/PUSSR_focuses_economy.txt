@@ -525,7 +525,7 @@ focus = {
 	}
 }
 
-# Synthetic Rubber (35 days) - the vanilla focus SOV_synthetic_rubber, without the war condition; skipped if that one is done
+# Synthetic Rubber (35 days) - the vanilla focus SOV_synthetic_rubber without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_synthetic_rubber
 	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
@@ -608,13 +608,13 @@ focus = {
 	}
 }
 
-# Oil Production (35 days) - the vanilla focus SOV_oil_production, without the war condition; skipped if that one is done
+# Oil Production (35 days) - the vanilla focus SOV_oil_production without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_oil_production
 	icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 3
+	x = 4 # next to the state reserves, two columns apart (the author, 5 December)
 	y = 13
 	cost = 5
 
@@ -693,13 +693,13 @@ focus = {
 	}
 }
 
-# Increase State Reserves (35 days) - the vanilla focus SOV_increase_state_reserves, without the war condition; skipped if that one is done
+# Increase State Reserves (35 days) - the vanilla focus SOV_increase_state_reserves without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_state_reserves
 	icon = GFX_SOV_increase_state_reserves_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 7
+	x = 6
 	y = 13
 	cost = 5
 
