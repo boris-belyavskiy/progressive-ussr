@@ -1,0 +1,299 @@
+# TEMPORARY integration test (never ships with the mod): the defence industry branch, stage 1: the spirit
+# "Defence Industry" instead of the vanilla one, "Signals and Supply", the land warfare facility in Gorky, the
+# copies of the vanilla focuses (engineering university, war machines, means to wage war, camouflage, artillery,
+# mortar, tankograd, adaptation), "Merge Tank and Materiel Plants" (completes the vanilla focus).
+# One step a week: sums of modifiers are not recalculated at once.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST N start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			# ---- step 1: before the focus 41 the vanilla variables stand as in history; then focus 41 and the amnesty (44 needs it)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				log = "PUSSRTEST N before 41: retention [?SOV_defense_industry_line_change_production_efficiency_factor], conversion [?SOV_defense_industry_conversion_cost_civ_to_mil_factor], max efficiency [?SOV_defense_industry_production_factory_max_efficiency_factor], gain [?SOV_defense_industry_production_factory_efficiency_gain_factor]"
+				if = {
+					limit = {
+						check_variable = { SOV_defense_industry_line_change_production_efficiency_factor > -0.1015 }
+						check_variable = { SOV_defense_industry_line_change_production_efficiency_factor < -0.0985 }
+						NOT = { has_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier } }
+					}
+					log = "PUSSRTEST N ok: before focus 41 the vanilla variables stand as in history, no spirit yet"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before focus 41 the vanilla variables stand as in history, no spirit yet: NOT true"
+				}
+				set_variable = { PUSSR_t_ret0 = modifier@line_change_production_efficiency_factor }
+				set_variable = { PUSSR_t_sup0 = modifier@supply_consumption_factor }
+				set_variable = { PUSSR_t_fuel0 = modifier@army_fuel_consumption_factor }
+				set_variable = { PUSSR_t_oos0 = modifier@out_of_supply_factor }
+				complete_national_focus = PUSSR_defence_commissariat
+				complete_national_focus = PUSSR_officer_amnesty
+			}
+
+			# ---- step 2: the spirit of focus 41; focus 42 (signals and supply) and 43 (Gorky)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier } }
+					}
+					log = "PUSSRTEST N ok: focus 41: our spirit is there, the vanilla one is not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 41: our spirit is there, the vanilla one is not: NOT true"
+				}
+				log = "PUSSRTEST N after 41: retention [?SOV_defense_industry_line_change_production_efficiency_factor], conversion [?SOV_defense_industry_conversion_cost_civ_to_mil_factor], max efficiency [?SOV_defense_industry_production_factory_max_efficiency_factor], gain [?SOV_defense_industry_production_factory_efficiency_gain_factor]"
+				if = {
+					limit = {
+						check_variable = { SOV_defense_industry_line_change_production_efficiency_factor > 0.0485 }
+						check_variable = { SOV_defense_industry_line_change_production_efficiency_factor < 0.0515 }
+						check_variable = { SOV_defense_industry_conversion_cost_civ_to_mil_factor > -0.0015 }
+						check_variable = { SOV_defense_industry_conversion_cost_civ_to_mil_factor < 0.0015 }
+						check_variable = { SOV_defense_industry_production_factory_max_efficiency_factor > -0.0015 }
+						check_variable = { SOV_defense_industry_production_factory_max_efficiency_factor < 0.0015 }
+						check_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor > -0.0015 }
+						check_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor < 0.0015 }
+					}
+					log = "PUSSRTEST N ok: focus 41: the new spirit has one line, retention +5%, the vanilla penalties are gone"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 41: the new spirit has one line, retention +5%, the vanilla penalties are gone: NOT true"
+				}
+				set_variable = { PUSSR_t_ret1 = modifier@line_change_production_efficiency_factor }
+				set_temp_variable = { t_d = PUSSR_t_ret1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_ret0 }
+				log = "PUSSRTEST N retention in force: before [?PUSSR_t_ret0] now [?PUSSR_t_ret1]"
+				# the vanilla spirit is not there at the start, the penalties never counted: the change is the +5% less -10% of the old variable that was never in force
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST N ok: focus 41: the retention in force grew by 5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 41: the retention in force grew by 5%: NOT true"
+				}
+				if = {
+					limit = { has_variable = PUSSR_di_supply has_variable = PUSSR_di_fuel has_variable = PUSSR_di_oos }
+					log = "PUSSRTEST N ok: our lines have variables"
+				}
+				else = {
+					log = "PUSSRTEST ERROR our lines have variables: NOT true"
+				}
+				complete_national_focus = PUSSR_signals_supply_directorate
+				set_temp_variable = { t_fac0 = 0 }
+				252 = { if = { limit = { land_facility > 0 } add_to_temp_variable = { t_fac0 = 1 } } }
+				log = "PUSSRTEST N Gorky: land facility before focus 43: [?t_fac0]"
+				complete_national_focus = PUSSR_machine_building_directorate
+			}
+
+			# ---- step 3: focus 42 and 43 in force; the copies 44, 45, 46
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				set_variable = { PUSSR_t_sup1 = modifier@supply_consumption_factor }
+				set_variable = { PUSSR_t_fuel1 = modifier@army_fuel_consumption_factor }
+				set_variable = { PUSSR_t_oos1 = modifier@out_of_supply_factor }
+				set_temp_variable = { t_d = PUSSR_t_sup1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sup0 }
+				log = "PUSSRTEST N focus 42: supply consumption before [?PUSSR_t_sup0] now [?PUSSR_t_sup1]"
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST N ok: focus 42: supply consumption -5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: supply consumption -5%: NOT true"
+				}
+				set_temp_variable = { t_d = PUSSR_t_fuel1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_fuel0 }
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST N ok: focus 42: fuel consumption -5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: fuel consumption -5%: NOT true"
+				}
+				set_temp_variable = { t_d = PUSSR_t_oos1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_oos0 }
+				log = "PUSSRTEST N focus 42: non-combat out of supply before [?PUSSR_t_oos0] now [?PUSSR_t_oos1]"
+				if = {
+					limit = { check_variable = { t_d > -0.1015 } check_variable = { t_d < -0.0985 } }
+					log = "PUSSRTEST N ok: focus 42: non-combat out of supply penalties -10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: non-combat out of supply penalties -10%: NOT true"
+				}
+				if = {
+					limit = { has_idea = PUSSR_defence_reliability_ns }
+					log = "PUSSRTEST N ok: focus 42: the hidden idea of reliability is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: the hidden idea of reliability is there: NOT true"
+				}
+				if = {
+					limit = {
+						check_variable = { SOV_defense_industry_line_change_production_efficiency_factor > 0.0985 }
+						check_variable = { SOV_defense_industry_line_change_production_efficiency_factor < 0.1015 }
+					}
+					log = "PUSSRTEST N ok: focus 43: the retention piles up, +10% in all"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 43: the retention piles up, +10% in all: NOT true"
+				}
+				set_temp_variable = { t_fac1 = 0 }
+				252 = { if = { limit = { land_facility > 0 } add_to_temp_variable = { t_fac1 = 1 } } }
+				if = {
+					limit = { check_variable = { t_fac1 = 1 } }
+					log = "PUSSRTEST N ok: focus 43: the land warfare facility stands in Gorky"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 43: the land warfare facility stands in Gorky: NOT true"
+				}
+				complete_national_focus = PUSSR_military_engineering_university
+				complete_national_focus = PUSSR_superior_war_machines
+				complete_national_focus = PUSSR_means_to_wage_war
+			}
+
+			# ---- step 4: 44, 45, 46 in force; 47, 48, then the artillery and the plants (before and after in the same step)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				if = {
+					limit = { check_variable = { SOV_defense_industry_max_dig_in > 1.9985 } check_variable = { SOV_defense_industry_max_dig_in < 2.0015 } }
+					log = "PUSSRTEST N ok: focus 44: the spirit has max dig in +2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 44: the spirit has max dig in +2: NOT true"
+				}
+				if = {
+					limit = { has_idea = PUSSR_defence_tank_cost_ns }
+					log = "PUSSRTEST N ok: focus 45: the hidden idea of the tank cost is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 45: the hidden idea of the tank cost is there: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_defense_industry_tank_manufacturer_cost_factor > -0.2515 } check_variable = { SOV_defense_industry_tank_manufacturer_cost_factor < -0.2485 } }
+					log = "PUSSRTEST N ok: focus 45: tank designer cost -25% (vanilla)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 45: tank designer cost -25% (vanilla): NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_defense_industry_materiel_manufacturer_cost_factor > -0.2515 } check_variable = { SOV_defense_industry_materiel_manufacturer_cost_factor < -0.2485 } }
+					log = "PUSSRTEST N ok: focus 46: materiel designer cost -25% (vanilla)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 46: materiel designer cost -25% (vanilla): NOT true"
+				}
+				# the troops in the cold and hot regions: the conditions of focus 48 (printed, not judged: it depends on the start)
+				if = {
+					limit = { PUSSR_cold_regions_troops = yes }
+					log = "PUSSRTEST N the cold regions hold 100 battalions: yes"
+				}
+				else = {
+					log = "PUSSRTEST N the cold regions hold 100 battalions: no"
+				}
+				if = {
+					limit = { PUSSR_hot_regions_troops = yes }
+					log = "PUSSRTEST N the hot regions hold 100 battalions: yes"
+				}
+				else = {
+					log = "PUSSRTEST N the hot regions hold 100 battalions: no"
+				}
+				set_temp_variable = { t_arm0 = 0 }
+				572 = { add_to_temp_variable = { t_arm0 = building_level@arms_factory }  }
+				complete_national_focus = PUSSR_experts_in_camouflage
+				complete_national_focus = PUSSR_theatre_adaptation
+				complete_national_focus = PUSSR_soviet_artillery
+				set_temp_variable = { t_arm1 = 0 }
+				572 = { add_to_temp_variable = { t_arm1 = building_level@arms_factory }  }
+				log = "PUSSRTEST N focus 71: Chelyabinsk arms factories before [?t_arm0] now [?t_arm1]"
+				if = {
+					limit = { check_variable = { t_arm1 > t_arm0 } }
+					log = "PUSSRTEST N ok: focus 71: a military factory in Chelyabinsk"
+				}
+				else = {
+					log = "PUSSRTEST N focus 71: no military factory in Chelyabinsk (no free slot?)"
+				}
+				complete_national_focus = PUSSR_mortar_directorate
+				complete_national_focus = PUSSR_tankograd
+			}
+
+			# ---- step 5: 47, 48, 71, 49, 50 in force; focus 51 completes the vanilla focus
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 5 } }
+				if = {
+					limit = { check_variable = { SOV_the_red_army_max_dig_in > 4.9985 } check_variable = { SOV_the_red_army_max_dig_in < 5.0015 } }
+					log = "PUSSRTEST N ok: focus 47: the Red Army has max dig in +5"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 47: the Red Army has max dig in +5: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_the_red_army_heat_attrition_factor > -0.1015 } check_variable = { SOV_the_red_army_heat_attrition_factor < -0.0985 } }
+					log = "PUSSRTEST N ok: focus 48: the Red Army has heat attrition -10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 48: the Red Army has heat attrition -10%: NOT true"
+				}
+				if = {
+					limit = { has_idea = SOV_defense_industry_artillery_bonus }
+					log = "PUSSRTEST N ok: focus 71: the vanilla artillery bonus is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 71: the vanilla artillery bonus is there: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_defense_industry_breakthrough_factor > 0.0485 } check_variable = { SOV_defense_industry_breakthrough_factor < 0.0515 } }
+					log = "PUSSRTEST N ok: focus 49: the spirit has breakthrough +5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 49: the spirit has breakthrough +5%: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_defense_industry_land_equipment_upgrade_xp_cost > -0.1015 } check_variable = { SOV_defense_industry_land_equipment_upgrade_xp_cost < -0.0985 } }
+					log = "PUSSRTEST N ok: focus 50: the spirit has upgrade xp cost -10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 50: the spirit has upgrade xp cost -10%: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = SOV_merge_tank_and_materiel_plants }
+					log = "PUSSRTEST ERROR focus 51: the vanilla focus is done before ours: true"
+				}
+				complete_national_focus = PUSSR_merge_plants
+			}
+
+			# ---- step 6: the vanilla focus is done by ours
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 6 } }
+				if = {
+					limit = { has_completed_focus = SOV_merge_tank_and_materiel_plants }
+					log = "PUSSRTEST N ok: focus 51: the vanilla focus SOV_merge_tank_and_materiel_plants is done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 51: the vanilla focus SOV_merge_tank_and_materiel_plants is done: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = PUSSR_merge_plants }
+					log = "PUSSRTEST N ok: focus 51: ours is done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 51: ours is done: NOT true"
+				}
+				log = "PUSSRTEST N done"
+			}
+		}
+	}
+}

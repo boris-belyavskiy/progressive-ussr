@@ -1,0 +1,107 @@
+# TEMPORARY integration test (never ships with the mod): the army branch, stage 1: focus 42 "Amnesty of Repressed
+# Officers": our spirit "The Red Army" instead of the vanilla one (every vanilla line stays), +5% experience and
+# +5% organisation, the commanders lose "Cowed by Stalin".
+# One step a week: sums of modifiers are not recalculated at once.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST P start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			# ---- step 1: the vanilla spirit is there from the first day; two commanders get the trait; focus 42
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = PUSSR_red_army_dynamic_modifier } }
+					}
+					log = "PUSSRTEST P ok: before focus 42 the vanilla Red Army spirit is there, ours is not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before focus 42 the vanilla Red Army spirit is there, ours is not: NOT true"
+				}
+				log = "PUSSRTEST P before 42: organisation line [?SOV_the_red_army_army_org_factor], mastery line [?SOV_the_red_army_mastery_loss_factor], experience loss [?SOV_the_red_army_experience_loss_factor]"
+				set_variable = { PUSSR_t_org0 = modifier@army_org_factor }
+				set_variable = { PUSSR_t_xp0 = modifier@experience_gain_army_factor }
+				set_variable = { PUSSR_t_loss0 = modifier@experience_loss_factor }
+				set_variable = { PUSSR_t_orgline0 = SOV_the_red_army_army_org_factor }
+				random_army_leader = { add_unit_leader_trait = trait_SOV_cowed_by_stalin_army }
+				if = {
+					limit = { any_army_leader = { has_trait = trait_SOV_cowed_by_stalin_army } }
+					log = "PUSSRTEST P a commander got the trait Cowed by Stalin"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a commander got the trait Cowed by Stalin: NOT true"
+				}
+				complete_national_focus = PUSSR_officer_amnesty
+			}
+
+			# ---- step 2: focus 42 in force
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_red_army_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier_alt } }
+					}
+					log = "PUSSRTEST P ok: focus 42: our spirit is there, the vanilla one is not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: our spirit is there, the vanilla one is not: NOT true"
+				}
+				if = {
+					limit = { NOT = { any_army_leader = { has_trait = trait_SOV_cowed_by_stalin_army } } }
+					log = "PUSSRTEST P ok: focus 42: no commander is cowed by Stalin"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: no commander is cowed by Stalin: NOT true"
+				}
+				set_variable = { PUSSR_t_org1 = modifier@army_org_factor }
+				set_variable = { PUSSR_t_xp1 = modifier@experience_gain_army_factor }
+				set_variable = { PUSSR_t_loss1 = modifier@experience_loss_factor }
+				set_temp_variable = { t_d = PUSSR_t_xp1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_xp0 }
+				log = "PUSSRTEST P focus 42: experience gain before [?PUSSR_t_xp0] now [?PUSSR_t_xp1]"
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST P ok: focus 42: army experience gain +5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: army experience gain +5%: NOT true"
+				}
+				set_temp_variable = { t_d = PUSSR_t_org1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_org0 }
+				log = "PUSSRTEST P focus 42: division organisation before [?PUSSR_t_org0] now [?PUSSR_t_org1]"
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST P ok: focus 42: division organisation +5% (and the vanilla lines still count)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: division organisation +5% (and the vanilla lines still count): NOT true"
+				}
+				set_temp_variable = { t_d = PUSSR_t_loss1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_loss0 }
+				if = {
+					limit = { check_variable = { t_d > -0.0015 } check_variable = { t_d < 0.0015 } }
+					log = "PUSSRTEST P ok: focus 42: the vanilla line of experience loss is unchanged"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 42: the vanilla line of experience loss is unchanged: NOT true"
+				}
+				log = "PUSSRTEST P done"
+			}
+		}
+	}
+}
