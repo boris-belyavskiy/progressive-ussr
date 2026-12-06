@@ -800,14 +800,21 @@ def patch_facility_roster_gui(text, ver):
     text = in_gui_element(text, 'specialization_item_list', [
         ('size = {x=524 y=148}', 'size = {x=524 y=185} # PUSSR: five rows, no scrolling')], where)
     # the buttons reach the right edge of the band (the author, 05.12.2026: the bottom line is as wide as the window)
-    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 385 y = 53'),
-                              ('open_history_roster', 'x = 240 y = 13', 'x = 245 y = 53'),
-                              ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 62'),
-                              ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 62')):  # the number stood on the word in Russian
+    # The bottom line stands in the dark strip of the background picture between the orange row of the parks and
+    # the frame at the bottom (PUSSR_sp_top_bg.dds, make_icons.py: the bevel under the orange row ends at row 280,
+    # the frame begins at row 327): the button (34 points with the transparent edge, 30 visible) is 7 points lower
+    # than before, so that the gap above it, from the orange row, and the gap below it, to the frame, are equal
+    # (about 10 points); the text of the line stands 8 below the top of the button, as the glyphs of the button
+    # text do (vanilla: 7; measured on the screenshot of the author 05.12.2026, the digits stood 1 point low).
+    for element, old, new in (('open_scientist_roster', 'x = 380 y = 13', 'x = 385 y = 60'),
+                              ('open_history_roster', 'x = 240 y = 13', 'x = 245 y = 60'),
+                              ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 68'),
+                              ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 68')):  # the number stood on the word in Russian
         text = in_gui_element(text, element, [(f'position = {{ {old} }}', f'position = {{ {new} }} # PUSSR')], where)
-    # the cards of the built complexes start below the whole block: one row for the fifth area, one for the parks
+    # the cards of the built complexes start where they do in vanilla relative to the frame at the bottom of the
+    # picture (vanilla: window at 235, the frame ends at 249; ours: the frame ends at 334)
     text = in_gui_element(text, 'program_list_window', [
-        ('position = { x = 0 y=235 }', 'position = { x = 0 y=312 } # PUSSR: two rows lower')], where)
+        ('position = { x = 0 y=235 }', 'position = { x = 0 y=321 } # PUSSR: under the frame, as in vanilla')], where)
     return GUI_HEADER % ver + text
 
 
