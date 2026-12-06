@@ -570,6 +570,17 @@ def main():
         for k, o, v, l in walk(tree):
             if k in ('title', 'desc', 'name', 'text') and isinstance(v, str) and v.startswith('pussr.'):
                 need.add(v)
+    # the social and economy focuses are for peace only, and a war drops the one in progress (the author, 5 December)
+    for direction in ('social', 'economy'):
+        src = os.path.join(HERE, 'src', f'PUSSR_focuses_{direction}.txt')
+        for name, o, body, l in parse(read(src)):
+            if name != 'focus':
+                continue
+            focus_id = first(body, 'id')
+            if ('has_war', 'no') not in {(k, v) for k, o2, v, l2 in first(body, 'available', []) if isinstance(v, str)}:
+                err(f'{focus_id}: no has_war = no in available ({rel(src)}:{l})')
+            if first(body, 'cancel_if_invalid') == 'no' or first(body, 'continue_if_invalid') == 'yes':
+                err(f'{focus_id}: a war has to drop the focus in progress ({rel(src)}:{l})')
     # our focuses live inside the generated soviet.txt: check their tooltips from the source file
     for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
         for k, o, v, l in walk(parse(read(src))):

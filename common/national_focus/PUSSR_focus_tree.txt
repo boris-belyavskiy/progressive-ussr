@@ -533,6 +533,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -570,6 +571,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	bypass = {
@@ -636,6 +638,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 99
 	}
 
@@ -664,6 +667,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -699,6 +703,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 99
 	}
 
@@ -731,6 +736,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	bypass = {
@@ -764,6 +770,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		PUSSR_has_three_national_academies = yes
 	}
 
@@ -790,6 +797,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 119
 	}
 
@@ -823,6 +831,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 109
 	}
 
@@ -895,6 +904,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 129
 		any_owned_state = {
 			has_resources_amount = { resource = steel amount > 0 }
@@ -999,6 +1009,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		has_tech = rubber_processing
 		has_full_control_of_state = 219 # Moscow
 		OR = {
@@ -1080,6 +1091,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	bypass = {
@@ -1164,6 +1176,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	bypass = {
@@ -1269,6 +1282,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1296,6 +1310,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1323,6 +1338,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1350,6 +1366,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1378,6 +1395,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1401,6 +1419,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 139
 	}
 
@@ -1436,6 +1455,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 		num_of_factories > 149
 	}
 
@@ -1472,6 +1492,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_MANPOWER }
@@ -1503,6 +1524,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY }
@@ -1535,6 +1557,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
@@ -1568,6 +1591,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = { # Tomsky as an advisor; without him Smirnov, without both Voznesensky
+		has_war = no
 		custom_trigger_tooltip = {
 			tooltip = PUSSR_union_leader_tt
 			PUSSR_union_leader_hired = yes
@@ -1599,6 +1623,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -1621,6 +1646,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
@@ -1649,6 +1675,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
@@ -1677,6 +1704,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -1699,6 +1727,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -1727,6 +1756,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
+		has_war = no
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
