@@ -142,6 +142,34 @@ PUSSR_add_ten_random_regions_effect = {
 }
 
 # ---------------------------------------------------------------------------
+# Stalin's checks during the paranoia (administration, army, navy, air force): when one takes place, five more
+# regions go over to the opposition. Hooks in the vanilla SOV_scripted_effects.txt (build.py, EFFECT_HOOKS).
+#   - the two random purges (SOV_manage_a_regular_purge_effect, SOV_manage_a_great_purge_effect) only propose a
+#     purge: an event follows, and its first option carries it out, the second cancels it. They mark the country
+#     for 14 days, the time to answer the event.
+#   - every option that carries a purge out calls SOV_paranoia_update_portraits_ui or
+#     SOV_paranoia_decrease_based_on_unit_leader_level_effect (the option that executes the accuser: only the
+#     latter). The first call takes the mark off and brings the regions; a cancelled purge leaves the mark to run out.
+#   - the inspections of focus 5 start the vanilla purge themselves and count their five regions themselves: they
+#     take the mark off before they start it, so that the regions are not counted twice.
+# ---------------------------------------------------------------------------
+# COUNTRY scope.
+PUSSR_mark_stalin_purge_effect = {
+	# value = 1: has_country_flag does not see a flag with days and no value (probe 05.12.2026, scenario G)
+	set_country_flag = { flag = PUSSR_stalin_purge_pending_flag days = 14 value = 1 }
+}
+
+# COUNTRY scope. Nothing happens without the mark: the second effect of one option, a call after a cancelled purge
+# whose mark has run out, and a purge confirmed by an inspection bring no regions.
+PUSSR_stalin_purge_regions_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_stalin_purge_pending_flag }
+		clr_country_flag = PUSSR_stalin_purge_pending_flag
+		hidden_effect = { PUSSR_add_five_random_regions_effect = yes }
+	}
+}
+
+# ---------------------------------------------------------------------------
 # Inspections of focus 5: Stalin purges, the opposition gains (like the vanilla
 # "Frame an army officer / an admiral" decisions of the opposition). +2% each.
 # ---------------------------------------------------------------------------

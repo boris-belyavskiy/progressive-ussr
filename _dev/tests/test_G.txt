@@ -1,4 +1,7 @@
 # TEMPORARY integration test: Stalin's trials when the defendants are already in exile (events pussr.21-23).
+# Also Stalin's checks during the paranoia (5 December): five regions come only when a purge takes place (hooks of
+# the vanilla purge effects), once; at the start the effects are called directly, then a real random purge and one of
+# our inspections are followed week by week.
 # Run as another country (-start_tag=LUX) so that no event waits for a click.
 on_actions = {
 	on_startup = {
@@ -38,6 +41,196 @@ on_actions = {
 				set_country_flag = PUSSR_right_exiled_flag
 				country_event = { id = pussr.5 days = 1 }
 				log = "PUSSRTEST G setup: weight=[?PUSSR_weight_opposition] great_purges=[?SOV_great_purge_counter] total_purges=[?SOV_total_purge_counter]"
+
+				# ---- Stalin's checks during the paranoia (D-115, 5 December): five regions go over to the opposition
+				# only when a purge has taken place. The mark (14 days) is set by a random purge, spent by the event option
+				# that confirms the purge (the vanilla effects SOV_paranoia_update_portraits_ui and
+				# SOV_paranoia_decrease_based_on_unit_leader_level_effect carry our hook), runs out when it is cancelled.
+				complete_national_focus = PUSSR_political_purge_campaign
+				set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 100 } # no random purge but ours
+				set_variable = { SOV_unit_leader_level = 1 }
+
+				# a call with no mark (what the trials of Stalin's missions are): no regions
+				set_temp_variable = { t_p0 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_p0 = 1 }
+				}
+				SOV_paranoia_update_portraits_ui = yes
+				set_temp_variable = { t_p1 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_p1 = 1 }
+				}
+				if = {
+					limit = { check_variable = { t_p1 = t_p0 } }
+					log = "PUSSRTEST G ok: no mark - the purged portraits bring no regions ([?t_p0] regions)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no mark - the purged portraits bring no regions: [?t_p0] -> [?t_p1]"
+				}
+
+				# a mark, a confirming option (portraits): five regions, once
+				if = {
+					limit = { PUSSR_is_collective_opposition = yes }
+					log = "PUSSRTEST G ok: the hooks are open at the start"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the hooks are open at the start: PUSSR_is_collective_opposition is false"
+				}
+				# a flag with days is not visible in the tick it was set in (probe); the effect itself is checked below by a real purge
+				set_country_flag = { flag = PUSSR_test_probe_v days = 14 value = 1 }
+				if = {
+					limit = { has_country_flag = PUSSR_test_probe_v }
+					log = "PUSSRTEST G note: a flag with days and value 1 is visible in the same tick"
+				}
+				else = {
+					log = "PUSSRTEST G note: a flag with days and value 1 is NOT visible in the same tick"
+				}
+				set_country_flag = { flag = PUSSR_test_probe days = 14 }
+				if = {
+					limit = { has_country_flag = PUSSR_test_probe }
+					log = "PUSSRTEST G note: a flag with days is visible in the same tick"
+				}
+				else = {
+					log = "PUSSRTEST G note: a flag with days is NOT visible in the same tick"
+				}
+				set_country_flag = PUSSR_test_probe_set
+				PUSSR_mark_stalin_purge_effect = yes
+				if = {
+					limit = { has_country_flag = PUSSR_stalin_purge_pending_flag }
+					log = "PUSSRTEST G ok: the mark stands after PUSSR_mark_stalin_purge_effect"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the mark stands after PUSSR_mark_stalin_purge_effect: NOT true"
+				}
+				SOV_paranoia_update_portraits_ui = yes
+				if = {
+					limit = { has_country_flag = PUSSR_stalin_purge_pending_flag }
+					log = "PUSSRTEST G note: the mark still stands after the confirming call"
+				}
+				set_temp_variable = { t_p2 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_p2 = 1 }
+				}
+				set_temp_variable = { t_d = t_p2 }
+				subtract_from_temp_variable = { t_d = t_p1 }
+				if = {
+					limit = { check_variable = { t_d > 4.99 } check_variable = { t_d < 5.01 } NOT = { has_country_flag = PUSSR_stalin_purge_pending_flag } }
+					log = "PUSSRTEST G ok: a confirmed purge brings five regions and spends the mark ([?t_p1] -> [?t_p2])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a confirmed purge brings five regions and spends the mark: [?t_p1] -> [?t_p2]"
+				}
+				SOV_paranoia_update_portraits_ui = yes
+				set_temp_variable = { t_p3 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_p3 = 1 }
+				}
+				if = {
+					limit = { check_variable = { t_p3 = t_p2 } }
+					log = "PUSSRTEST G ok: the mark is spent once - a second call brings nothing"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the mark is spent once - a second call brings nothing: [?t_p2] -> [?t_p3]"
+				}
+
+				# the option that executes the accuser calls only the paranoia effect of the rank of the executed
+				PUSSR_mark_stalin_purge_effect = yes
+				set_variable = { SOV_unit_leader_level = 1 } # the vanilla effect clears it after use
+				SOV_paranoia_decrease_based_on_unit_leader_level_effect = yes
+				set_temp_variable = { t_p4 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_p4 = 1 }
+				}
+				set_temp_variable = { t_d = t_p4 }
+				subtract_from_temp_variable = { t_d = t_p3 }
+				if = {
+					limit = { check_variable = { t_d > 4.99 } check_variable = { t_d < 5.01 } NOT = { has_country_flag = PUSSR_stalin_purge_pending_flag } }
+					log = "PUSSRTEST G ok: the executed accuser brings five regions ([?t_p3] -> [?t_p4])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the executed accuser brings five regions: [?t_p3] -> [?t_p4]"
+				}
+
+				# both effects in one option: still five
+				PUSSR_mark_stalin_purge_effect = yes
+				SOV_paranoia_update_portraits_ui = yes
+				set_variable = { SOV_unit_leader_level = 1 }
+				SOV_paranoia_decrease_based_on_unit_leader_level_effect = yes
+				set_temp_variable = { t_p5 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_p5 = 1 }
+				}
+				set_temp_variable = { t_d = t_p5 }
+				subtract_from_temp_variable = { t_d = t_p4 }
+				if = {
+					limit = { check_variable = { t_d > 4.99 } check_variable = { t_d < 5.01 } }
+					log = "PUSSRTEST G ok: both effects of one option bring five regions, not ten ([?t_p4] -> [?t_p5])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR both effects of one option bring five regions, not ten: [?t_p4] -> [?t_p5]"
+				}
+
+				# the weekly handler below: the vanilla effect of a random purge in an ordinary tick, then week by week
+				set_variable = { PUSSR_test_prev_regions = t_p5 }
+				set_variable = { PUSSR_test_prev_counter = SOV_total_purge_counter }
+				set_variable = { PUSSR_test_week = 0 }
+				set_variable = { PUSSR_test_base = 0 }
+				set_variable = { PUSSR_test_base1 = 0 }
+			}
+		}
+	}
+
+	# a flag with days is not seen in the tick that sets it (probe at the start of the game and in week 1): the mark of a
+	# random purge is judged on the next day: it stands (the event is not answered yet or was cancelled) or it is spent
+	# (the event confirmed the purge: five regions); no mark and no regions is a purge that was never marked
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = PUSSR_test_manage_called }
+				clr_country_flag = PUSSR_test_manage_called
+				set_temp_variable = { t_dd = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_dd = 1 }
+				}
+				subtract_from_temp_variable = { t_dd = PUSSR_test_base1 }
+				if = {
+					limit = { has_country_flag = PUSSR_test_probe }
+					log = "PUSSRTEST G note: a flag with days (no value) is seen on the next day"
+				}
+				else = {
+					log = "PUSSRTEST G note: a flag with days (no value) is NOT seen on the next day"
+				}
+				if = {
+					limit = { has_country_flag = PUSSR_test_probe_v }
+					log = "PUSSRTEST G note: a flag with days and value 1 is seen on the next day"
+				}
+				else = {
+					log = "PUSSRTEST G note: a flag with days and value 1 is NOT seen on the next day"
+				}
+				if = {
+					limit = { has_country_flag = PUSSR_stalin_purge_pending_flag }
+					if = {
+						limit = { check_variable = { t_dd = 0 } }
+						log = "PUSSRTEST G ok: a random purge marks the country; no regions until it is confirmed"
+					}
+					else = {
+						log = "PUSSRTEST ERROR a random purge marks the country; no regions until it is confirmed: [?t_dd] regions"
+					}
+				}
+				else_if = {
+					limit = { check_variable = { t_dd > 4.99 } check_variable = { t_dd < 5.01 } }
+					log = "PUSSRTEST G ok: a random purge marks the country; the event confirmed it: five regions"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a random purge marks the country: no mark and [?t_dd] regions"
+				}
 			}
 		}
 	}
@@ -65,6 +258,104 @@ on_actions = {
 			if = {
 				limit = { has_character = SOV_grigory_zinovyev }
 				log = "PUSSRTEST G Zinovyev is alive"
+			}
+
+			# ---- Stalin's checks (D-115): a real random purge in an ordinary tick, regions only with purges, an inspection of ours
+			add_to_variable = { PUSSR_test_week = 1 }
+			set_temp_variable = { t_pw = 0 }
+			every_owned_state = {
+				limit = { has_state_flag = PUSSR_opposition_state }
+				add_to_temp_variable = { t_pw = 1 }
+			}
+			set_temp_variable = { t_pd = t_pw }
+			subtract_from_temp_variable = { t_pd = PUSSR_test_base }
+			log = "PUSSRTEST G purge week [?PUSSR_test_week]: opposition regions [?t_pw], purges [?SOV_total_purge_counter]"
+			if = { # week 1: the vanilla random purge effect; the next day the daily handler looks for the mark
+				limit = { check_variable = { PUSSR_test_week = 1 } }
+				set_country_flag = { flag = PUSSR_test_probe days = 14 }
+				set_country_flag = { flag = PUSSR_test_probe_v days = 14 value = 1 }
+				clr_country_flag = PUSSR_stalin_purge_pending_flag
+				set_variable = { PUSSR_test_base1 = t_pw }
+				SOV_manage_a_regular_purge_effect = yes
+				if = {
+					limit = { has_country_flag = PUSSR_stalin_purge_pending_flag }
+					log = "PUSSRTEST G ok: a random purge marks the country (the same tick)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a random purge marks the country (the same tick): NOT true"
+				}
+				set_country_flag = PUSSR_test_manage_called
+			}
+			if = { # weeks 1-3: since the start regions come only with purge events, five for each confirmed one, none for a cancelled one
+				# (an event is counted when it appears, its regions come when the option is chosen: so the totals are compared)
+				limit = { check_variable = { PUSSR_test_week < 4 } }
+				set_temp_variable = { t_dr = t_pw }
+				subtract_from_temp_variable = { t_dr = PUSSR_test_prev_regions }
+				set_temp_variable = { t_dc = SOV_total_purge_counter }
+				subtract_from_temp_variable = { t_dc = PUSSR_test_prev_counter }
+				set_temp_variable = { t_cap = t_dc }
+				multiply_temp_variable = { t_cap = 5 }
+				if = {
+					limit = { check_variable = { t_dr > t_cap } }
+					log = "PUSSRTEST ERROR regions come only with purges: [?t_dr] regions since the start, [?t_dc] purge events"
+				}
+				else = {
+					log = "PUSSRTEST G ok: since the start [?t_dc] purge event(s) and [?t_dr] regions, none without a purge"
+				}
+			}
+			if = { # week 4, 21 days after the probe flag: 14 days run out
+				limit = { check_variable = { PUSSR_test_week = 4 } }
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_test_probe } }
+					log = "PUSSRTEST G ok: a flag with 14 days runs out"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a flag with 14 days runs out: NOT true"
+				}
+			}
+			if = { # week 3: an inspection of ours (7 days; while it runs and 15 days after it no random purge)
+				limit = { check_variable = { PUSSR_test_week = 3 } }
+				complete_national_focus = PUSSR_political_purge_campaign
+				activate_decision = PUSSR_inspection_in_the_administration
+				add_political_power = -9999 # so that the AI cannot start another inspection (50) before the check
+				set_temp_variable = { t_pw = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_pw = 1 }
+				}
+				set_variable = { PUSSR_test_base = t_pw }
+				if = {
+					limit = { has_decision = PUSSR_inspection_in_the_administration }
+					set_country_flag = PUSSR_test_insp_started
+					log = "PUSSRTEST G inspection started by script, base [?PUSSR_test_base] regions"
+				}
+				else = {
+					log = "PUSSRTEST G note: script did not start the inspection - its check is skipped"
+				}
+			}
+			if = { # the inspection ended 7 days after the start and the event of its purge was answered: five regions, once
+				limit = { check_variable = { PUSSR_test_week = 5 } has_country_flag = PUSSR_test_insp_started }
+				if = {
+					limit = {
+						NOT = { has_decision = PUSSR_inspection_in_the_administration }
+						check_variable = { t_pd > 4.99 }
+						check_variable = { t_pd < 5.01 }
+					}
+					log = "PUSSRTEST G ok: the inspection brought exactly five regions ([?PUSSR_test_base] -> [?t_pw])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the inspection brought exactly five regions: [?PUSSR_test_base] -> [?t_pw]"
+				}
+			}
+			if = { # and not more later
+				limit = { check_variable = { PUSSR_test_week = 6 } has_country_flag = PUSSR_test_insp_started }
+				if = {
+					limit = { check_variable = { t_pd > 4.99 } check_variable = { t_pd < 5.01 } }
+					log = "PUSSRTEST G ok: a week later still five regions from the inspection"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a week later still five regions from the inspection: [?PUSSR_test_base] -> [?t_pw]"
+				}
 			}
 		}
 	}

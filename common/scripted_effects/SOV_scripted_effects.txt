@@ -262,6 +262,7 @@ SOV_paranoia_increase_based_on_unit_leader_level_effect = {
 }
 
 SOV_paranoia_decrease_based_on_unit_leader_level_effect = {
+	IF = { limit = { PUSSR_is_collective_opposition = yes } PUSSR_stalin_purge_regions_effect = yes } # PUSSR hook
 	if = {
 		limit = {
 			has_country_flag = SOV_paranoia_system_active_flag
@@ -733,7 +734,8 @@ SOV_purge_character_effect = { #Expected to be called in the character scope
 	PREV = { retire_character = PREV }
 }
 
-SOV_paranoia_update_portraits_ui = { #Expected to be called in the country scope
+SOV_paranoia_update_portraits_ui = {
+	IF = { limit = { PUSSR_is_collective_opposition = yes } PUSSR_stalin_purge_regions_effect = yes } # PUSSR hook #Expected to be called in the country scope
 	if = {
 		limit = {
 			NOT = { has_character = SOV_grigory_zinovyev }
@@ -867,7 +869,8 @@ SOV_check_for_a_new_purge_effect = { #Useless now. Leaving it just in case
 #Set the Area to be purged (admin, army, navy, airforce) [AREA]
 
 # REGULAR PURGE
-SOV_manage_a_regular_purge_effect = { # Phase 2: Set the Area to be purged (admin, army, navy, airforce), then set the actual targets (people), then trigger event (Phase 3)
+SOV_manage_a_regular_purge_effect = {
+	IF = { limit = { PUSSR_is_collective_opposition = yes } PUSSR_mark_stalin_purge_effect = yes } # PUSSR hook # Phase 2: Set the Area to be purged (admin, army, navy, airforce), then set the actual targets (people), then trigger event (Phase 3)
 	# Randomly choose an area to purge
 	random_list = {
 		25 = { # ADMINISTRATION
@@ -975,6 +978,7 @@ SOV_manage_a_regular_purge_effect = { # Phase 2: Set the Area to be purged (admi
 
 # GREAT PURGE
 SOV_manage_a_great_purge_effect = {
+	IF = { limit = { PUSSR_is_collective_opposition = yes } PUSSR_mark_stalin_purge_effect = yes } # PUSSR hook
 	# Randomly choose an area to purge
 	random_list = {
 		25 = { # ADMINISTRATION

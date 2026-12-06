@@ -115,6 +115,14 @@ EFFECT_HOOKS = {
     'SOV_increase_opposition_navy_support_small': 'PUSSR_increase_navy_support_small_effect',
     'SOV_decrease_all_opposition_army': 'PUSSR_decrease_army_support_effect',
     'SOV_decrease_all_opposition_navy': 'PUSSR_decrease_navy_support_effect',
+    # Stalin's checks of the administration, army, navy and air force (D-115, D-116): the two random purges only
+    # propose one and mark it for 14 days; the effects every confirming event option calls (the purged portraits,
+    # the paranoia drop by the rank of the executed - the latter also in the one that executes the accuser) take
+    # the mark off and bring five regions to the opposition. A cancelled purge gives nothing: the mark runs out.
+    'SOV_manage_a_regular_purge_effect': 'PUSSR_mark_stalin_purge_effect',
+    'SOV_manage_a_great_purge_effect': 'PUSSR_mark_stalin_purge_effect',
+    'SOV_paranoia_update_portraits_ui': 'PUSSR_stalin_purge_regions_effect',
+    'SOV_paranoia_decrease_based_on_unit_leader_level_effect': 'PUSSR_stalin_purge_regions_effect',
 }
 
 # Stalin's own focuses, done as timed missions on the vanilla opposition paths. The vanilla missions live in

@@ -513,6 +513,19 @@ def main():
     if conditional != 17:
         err(f'agitprop: {conditional} campaigns with conditions, expected 17 (vanilla changed? see build.py)')
 
+    # Stalin's checks (D-115): a mark on the country that a random purge sets and a confirming event option spends
+    # for five regions; our own inspections count five regions themselves, so they take the mark off first
+    for p, tree in own.items():
+        if rel(p) != 'common/decisions/PUSSR_decisions.txt':
+            continue
+        for k, o, v, l in walk(tree):
+            if k == 'remove_effect' and isinstance(v, list):
+                names = [x[0] for x in v]
+                picks = [i for i, n in enumerate(names) if n and n.startswith('SOV_pick_regular_purge_')]
+                clears = [i for i, x in enumerate(v) if x[:3] == ('clr_country_flag', '=', 'PUSSR_stalin_purge_pending_flag')]
+                if picks and not (clears and clears[0] < picks[0]):
+                    err(f'an inspection starts a purge without taking off PUSSR_stalin_purge_pending_flag ({rel(p)}:{l})')
+
     for p, tree in own.items():  # the engine rejects conditions in an advisor role created by script
         for k, o, v, l in walk(tree):
             if k == 'add_advisor_role' and isinstance(v, list):

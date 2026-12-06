@@ -733,6 +733,7 @@ SOV_paranoia_system = {
 			clr_country_flag = SOV_paranoia_conducting_inspection_flag
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
+			clr_country_flag = PUSSR_stalin_purge_pending_flag # the five regions below are counted here, not by the purge event
 			SOV_pick_regular_purge_administration_type_effect = yes
 			SOV_paranoia_low_decrease_effect = yes
 			PUSSR_inspection_popular_support_effect = yes
@@ -781,6 +782,7 @@ SOV_paranoia_system = {
 			clr_country_flag = SOV_paranoia_conducting_inspection_flag
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
+			clr_country_flag = PUSSR_stalin_purge_pending_flag
 			SOV_pick_regular_purge_army_type_effect = yes
 			SOV_paranoia_medium_decrease_effect = yes
 			PUSSR_inspection_army_support_effect = yes
@@ -829,6 +831,7 @@ SOV_paranoia_system = {
 			clr_country_flag = SOV_paranoia_conducting_inspection_flag
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
+			clr_country_flag = PUSSR_stalin_purge_pending_flag
 			SOV_pick_regular_purge_navy_type_effect = yes
 			SOV_paranoia_low_decrease_effect = yes
 			PUSSR_inspection_navy_support_effect = yes
@@ -874,6 +877,7 @@ SOV_paranoia_system = {
 			clr_country_flag = SOV_paranoia_conducting_inspection_flag
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
+			clr_country_flag = PUSSR_stalin_purge_pending_flag
 			SOV_pick_regular_purge_airforce_type_effect = yes
 			SOV_paranoia_low_decrease_effect = yes
 			PUSSR_inspection_air_support_effect = yes
