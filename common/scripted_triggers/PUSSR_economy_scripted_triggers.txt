@@ -29,3 +29,85 @@ PUSSR_is_chosen_development_state = {
 		}
 	}
 }
+
+# STATE scope: can the state still be one of the regions that a focus builds in? t_kind (temporary variable) names
+# the focus: 1 the factory of the "Plan of Socialist Development" (the filter of the vanilla generic focus
+# generic_construction_effort), 2 a development focus (t_region as above, not developed yet), 3 "Steel Casting
+# Industry" (steel and a free slot, the vanilla focus), 4 "Increase State Reserves" (a free silo slot, not chosen
+# by the vanilla focus yet). The regions are chosen beforehand (PUSSR_pick_work_effect) so that the tooltips
+# can name them; a region is changed only when this trigger stops being true for it.
+PUSSR_pick_state_ok = {
+	is_owned_by = SOV
+	is_controlled_by = SOV
+	OR = {
+		AND = {
+			check_variable = { t_kind = 1 }
+			impassable = no
+			free_building_slots = {
+				building = industrial_complex
+				size > 0
+				include_locked = yes
+			}
+			OR = {
+				is_in_home_area = yes
+				NOT = {
+					owner = {
+						any_owned_state = {
+							free_building_slots = {
+								building = industrial_complex
+								size > 0
+								include_locked = yes
+							}
+							is_in_home_area = yes
+						}
+					}
+				}
+			}
+		}
+		AND = {
+			check_variable = { t_kind = 2 }
+			PUSSR_is_chosen_development_state = yes
+			NOT = { has_state_flag = PUSSR_development_flag }
+		}
+		AND = {
+			check_variable = { t_kind = 3 }
+			has_resources_amount = {
+				resource = steel
+				amount > 0
+			}
+			free_building_slots = {
+				building = industrial_complex
+				size > 0
+				include_locked = yes
+			}
+		}
+		AND = {
+			check_variable = { t_kind = 4 }
+			free_building_slots = {
+				building = fuel_silo
+				size > 0
+				include_locked = yes
+			}
+			NOT = { has_state_flag = SOV_increase_state_reserves_flag }
+		}
+	}
+}
+
+# STATE scope: a state the new pick takes first, as the vanilla focuses do: development - where the
+# infrastructure can still grow (below 5), state reserves - where it is below 3. The others have no preference.
+PUSSR_pick_state_first = {
+	OR = {
+		AND = {
+			check_variable = { t_kind = 2 }
+			infrastructure < 5
+		}
+		AND = {
+			check_variable = { t_kind = 4 }
+			infrastructure < 3
+		}
+		AND = {
+			NOT = { check_variable = { t_kind = 2 } }
+			NOT = { check_variable = { t_kind = 4 } }
+		}
+	}
+}

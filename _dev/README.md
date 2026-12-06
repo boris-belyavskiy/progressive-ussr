@@ -45,7 +45,7 @@
 | `common/ideas/PUSSR_ideas.txt` | ступени «Родины революции» |
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
 | `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
-| `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов |
+| `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, on_actions | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов; регионы, в которых фокусы строят, выбираются заранее, и подсказки называют их |
 | `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects, prototype_rewards), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, on_actions; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов, учёные, ежедневный пересчёт |
 | `_dev/build.py` | генераторы; читать по функциям (`patch_…`, `gen_…`), не целиком |
 
@@ -199,6 +199,16 @@
 - Идея не читает переменные: меняющиеся числа закона — копии идеи с общим `name`, фокус меняет их `swap_ideas`.
   «Единственный закон, остальные видны» — как ванильный НЭП: `allowed = { always = no }` и `allowed_to_remove`
   (04.12.2026).
+- Регионы, в которых фокусы строят (фабрика «Плана», четыре «Развития», сталь, госрезервы), выбираются заранее и
+  лежат в массивах `PUSSR_pick_*` страны; подсказка называет их скриптовым текстом `[SOV.PUSSR_GetPick…]` по
+  `^num` (образец ваниль `SOV_military_offensive_states^0.GetName`, `WUW_GER_scripted_loc.txt`), фокус строит ровно
+  там (`for_each_scope_loop`). Выбор — `PUSSR_pick_work_effect` (фильтр `PUSSR_pick_state_ok`, вид задаёт `t_kind`):
+  регион остаётся, пока подходит, заменяется, только если перестал; предпочтительные идут первыми
+  (`PUSSR_pick_state_first`: инфраструктура < 5 у «Развития», < 3 у госрезервов). Массивы создаёт `on_startup`
+  (`PUSSR_picks_init_effect`; без этого до первого дня в подсказке стоял бы сырой текст), каждый день после «Новой
+  экономической теории» их проверяет `PUSSR_refresh_region_picks_effect`, пока фокус не взят, и ещё раз сам фокус
+  перед постройкой. Вербовка оппозиции «+5/+10 регионов» остаётся числом (Д-114). Массив нельзя назвать
+  параметром сценария, поэтому на каждую группу свой `PUSSR_refresh_pick_<группа>_effect` (05.12.2026).
 - В ванильном `common/ideas/SOV.txt` (игра 1.20) не закрыта последняя скобка: игра это терпит, `build.py` дописывает
   её в перекрытой копии (04.12.2026).
 

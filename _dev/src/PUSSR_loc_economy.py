@@ -2,6 +2,10 @@
 economy focuses). The same rules as in PUSSR_loc.py. The Russian descriptions are the author's own.
 """
 
+DEV_LINES = 10  # the developed regions listed in the tooltip of "Investment in Heavy Industry": 2 + 4 + 2 + 2
+# the groups of regions chosen beforehand (PUSSR_economy_scripted_effects.txt): name of the array without PUSSR_pick_, size
+PICK_GROUPS = [('plan', 1), ('central', 2), ('south', 4), ('ural', 2), ('fareast', 2), ('steel', 2), ('reserves', 3)]
+
 SECTIONS = [
     ('Economy focuses', [
         ('PUSSR_new_economic_theory', 'Новая экономическая теория', 'New Economic Theory'),
@@ -171,9 +175,10 @@ SECTIONS = [
          'Затраты на промышленный концерн: §G-15%§!',
          'Replaces §Y$SOV_second_five_year_plan_dynamic_modifier$§! with §Y$PUSSR_development_plan$§!\n'
          'Industrial Concern Cost: §G-15%§!'),
+        # the regions are chosen beforehand: the names come from [SOV.PUSSR_GetPick...] (PUSSR_economy_scripted_loc.txt)
         ('PUSSR_plan_new_factory_tt',
-         'В случайном регионе: §G+1§! ячейка для строительства и §G+1§! гражданская фабрика',
-         'In a random state: §G+1§! Building Slot and §G+1§! Civilian Factory'),
+         'В регионе [SOV.PUSSR_GetPickPlan]: §G+1§! ячейка для строительства и §G+1§! гражданская фабрика',
+         'In [SOV.PUSSR_GetPickPlan]: §G+1§! Building Slot and §G+1§! Civilian Factory'),
         ('PUSSR_plan_intro', '§Y$PUSSR_development_plan$§! изменится на:', 'Modify §Y$PUSSR_development_plan$§! by:'),
         ('PUSSR_plan_privatisation_tt',
          '$PUSSR_plan_intro$\nСкорость строительства: §G+10,0%§!\nМаксимум фабрик в регионе: §G+10,0%§!',
@@ -193,21 +198,40 @@ SECTIONS = [
          '$PUSSR_plan_intro$\nФабрики, производящие товары народного потребления: §G-5,0%§!\n'
          'Ресурсы на продажу: §G-20%§!',
          '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5.0%§!\nResources to Market: §G-20%§!'),
-        # regional development
+        # regional development: the regions that the focus builds in (the author, 5 December: the name of the
+        # region that the game has chosen, not "random")
         ('PUSSR_develop_central_tt',
-         'В §Y2§! случайных регионах Великороссии: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In §Y2§! random states of Great Russia: §G+1§! Infrastructure and §G+1§! Building Slot'),
+         'В регионах Великороссии ([SOV.PUSSR_GetPickCentral]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In states of Great Russia ([SOV.PUSSR_GetPickCentral]): §G+1§! Infrastructure and §G+1§! Building Slot'),
         ('PUSSR_develop_southern_tt',
-         'В §Y4§! случайных регионах Украины и Кавказа: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In §Y4§! random states of Ukraine and the Caucasus: §G+1§! Infrastructure and §G+1§! Building Slot'),
+         'В регионах Украины и Кавказа ([SOV.PUSSR_GetPickSouth]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In states of Ukraine and the Caucasus ([SOV.PUSSR_GetPickSouth]): §G+1§! Infrastructure and §G+1§! Building Slot'),
         ('PUSSR_develop_ural_tt',
-         'В §Y2§! случайных регионах Урала: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In §Y2§! random states of the Urals: §G+1§! Infrastructure and §G+1§! Building Slot'),
+         'В регионах Урала ([SOV.PUSSR_GetPickUral]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In states of the Urals ([SOV.PUSSR_GetPickUral]): §G+1§! Infrastructure and §G+1§! Building Slot'),
         ('PUSSR_develop_far_east_tt',
-         'В §Y2§! случайных регионах Дальнего Востока: инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In §Y2§! random states of the Far East: §G+1§! Infrastructure and §G+1§! Building Slot'),
+         'В регионах Дальнего Востока ([SOV.PUSSR_GetPickFarEast]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
+         'In states of the Far East ([SOV.PUSSR_GetPickFarEast]): §G+1§! Infrastructure and §G+1§! Building Slot'),
         ('PUSSR_heavy_investment_tt',
-         'В каждом регионе, получившем развитие: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!',
-         'In every developed state: §G+1§! Building Slot and §G+1§! Civilian Factory'),
+         'В каждом регионе, получившем развитие: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!'
+         + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES)),
+         'In every developed state: §G+1§! Building Slot and §G+1§! Civilian Factory'
+         + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES))),
+        ('PUSSR_steel_states_tt',
+         'В регионах [SOV.PUSSR_GetPickSteel]: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!, сталь §G+5§!',
+         'In [SOV.PUSSR_GetPickSteel]: §G+1§! Building Slot, §G+1§! Civilian Factory and §G+5§! Steel'),
+        ('PUSSR_reserves_states_tt',
+         'В регионах [SOV.PUSSR_GetPickReserves]: ячейка для строительства §G+1§!, §Yтопливное хранилище§! §G+1§!',
+         'In [SOV.PUSSR_GetPickReserves]: §G+1§! Building Slot and §G+1§! §YFuel Silo§!'),
+        # no region fits (the text of an empty group, never met in a normal game)
+        ('PUSSR_pick_none', '§Rнет подходящего§!', '§Rnone suitable§!'),
+    ] + [  # the names: PUSSR_pick_<group>_<n regions> - n names in a row, as the arrays of the scripted texts
+        (f'PUSSR_pick_{key}_{n}',
+         ', '.join(f'§Y[?SOV.PUSSR_pick_{key}^{i}.GetName]§!' for i in range(n)),
+         ', '.join(f'§Y[?SOV.PUSSR_pick_{key}^{i}.GetName]§!' for i in range(n)))
+        for key, size in PICK_GROUPS for n in range(1, size + 1)
+    ] + [  # the developed regions, one line each (the tooltip of "Investment in Heavy Industry")
+        (f'PUSSR_dev_line_{i}', f'\n§Y[?SOV.PUSSR_developed^{i}.GetName]§!',
+         f'\n§Y[?SOV.PUSSR_developed^{i}.GetName]§!') for i in range(DEV_LINES)
     ]),
 ]

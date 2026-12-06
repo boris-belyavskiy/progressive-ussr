@@ -1,0 +1,231 @@
+###############################################################################
+# Progressive USSR - economy direction: scripted localisation. COUNTRY scope, called with the tag:
+# [SOV.PUSSR_GetPickPlan]. The names of the regions that the focuses build in (the arrays PUSSR_pick_*, chosen
+# beforehand by PUSSR_refresh_region_picks_effect) and the list of the developed regions. The texts are in
+# _dev/src/PUSSR_loc_economy.py (PUSSR_pick_<group>_<number of regions>, PUSSR_dev_line_<n>). The arrays are
+# created at the start of the game (PUSSR_picks_init_effect); with no suitable region the text is PUSSR_pick_none.
+###############################################################################
+
+defined_text = {
+	name = PUSSR_GetPickPlan
+	text = {
+		trigger = { check_variable = { PUSSR_pick_plan^num > 0 } }
+		localization_key = PUSSR_pick_plan_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetPickCentral
+	text = {
+		trigger = { check_variable = { PUSSR_pick_central^num > 1 } }
+		localization_key = PUSSR_pick_central_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_central^num > 0 } }
+		localization_key = PUSSR_pick_central_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetPickSouth
+	text = {
+		trigger = { check_variable = { PUSSR_pick_south^num > 3 } }
+		localization_key = PUSSR_pick_south_4
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_south^num > 2 } }
+		localization_key = PUSSR_pick_south_3
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_south^num > 1 } }
+		localization_key = PUSSR_pick_south_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_south^num > 0 } }
+		localization_key = PUSSR_pick_south_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetPickUral
+	text = {
+		trigger = { check_variable = { PUSSR_pick_ural^num > 1 } }
+		localization_key = PUSSR_pick_ural_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_ural^num > 0 } }
+		localization_key = PUSSR_pick_ural_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetPickFarEast
+	text = {
+		trigger = { check_variable = { PUSSR_pick_fareast^num > 1 } }
+		localization_key = PUSSR_pick_fareast_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_fareast^num > 0 } }
+		localization_key = PUSSR_pick_fareast_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetPickSteel
+	text = {
+		trigger = { check_variable = { PUSSR_pick_steel^num > 1 } }
+		localization_key = PUSSR_pick_steel_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_steel^num > 0 } }
+		localization_key = PUSSR_pick_steel_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetPickReserves
+	text = {
+		trigger = { check_variable = { PUSSR_pick_reserves^num > 2 } }
+		localization_key = PUSSR_pick_reserves_3
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_reserves^num > 1 } }
+		localization_key = PUSSR_pick_reserves_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_pick_reserves^num > 0 } }
+		localization_key = PUSSR_pick_reserves_1
+	}
+	text = {
+		localization_key = PUSSR_pick_none
+	}
+}
+
+# the developed regions, one line each (the tooltip of "Investment in Heavy Industry")
+defined_text = {
+	name = PUSSR_GetDevLine0
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 0 } }
+		localization_key = PUSSR_dev_line_0
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine1
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 1 } }
+		localization_key = PUSSR_dev_line_1
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine2
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 2 } }
+		localization_key = PUSSR_dev_line_2
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine3
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 3 } }
+		localization_key = PUSSR_dev_line_3
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine4
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 4 } }
+		localization_key = PUSSR_dev_line_4
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine5
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 5 } }
+		localization_key = PUSSR_dev_line_5
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine6
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 6 } }
+		localization_key = PUSSR_dev_line_6
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine7
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 7 } }
+		localization_key = PUSSR_dev_line_7
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine8
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 8 } }
+		localization_key = PUSSR_dev_line_8
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDevLine9
+	text = {
+		trigger = { check_variable = { PUSSR_developed^num > 9 } }
+		localization_key = PUSSR_dev_line_9
+	}
+	text = {
+		localization_key = PUSSR_empty
+	}
+}

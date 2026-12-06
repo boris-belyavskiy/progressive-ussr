@@ -65,7 +65,22 @@ on_actions = {
 				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 22 } } set_variable = { PUSSR_t_cc0 = 23 } }
 				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 23 } } set_variable = { PUSSR_t_cc0 = 24 } }
 				if = { limit = { has_available_idea_with_traits = { idea = construction_company limit = 24 } } set_variable = { PUSSR_t_cc0 = 25 } }
+				log = "PUSSRTEST L regions chosen at the start: plan [SOV.PUSSR_GetPickPlan]; central [SOV.PUSSR_GetPickCentral]; south [SOV.PUSSR_GetPickSouth]; ural [SOV.PUSSR_GetPickUral]; far east [SOV.PUSSR_GetPickFarEast]; steel [SOV.PUSSR_GetPickSteel]; reserves [SOV.PUSSR_GetPickReserves]"
+				if = {
+					limit = { check_variable = { PUSSR_pick_plan^num = 1 } check_variable = { PUSSR_pick_central^num = 2 } check_variable = { PUSSR_pick_south^num = 4 } check_variable = { PUSSR_pick_ural^num = 2 } check_variable = { PUSSR_pick_fareast^num = 2 } check_variable = { PUSSR_pick_steel^num = 2 } check_variable = { PUSSR_pick_reserves^num = 3 } }
+					log = "PUSSRTEST L ok: the regions are chosen at the start: 1 + 2 + 4 + 2 + 2 + 2 + 3"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the regions are chosen at the start: 1 + 2 + 4 + 2 + 2 + 2 + 3: NOT true"
+				}
+				
+				set_variable = { PUSSR_t_plan0 = PUSSR_pick_plan^0 }
+				set_variable = { PUSSR_t_south0 = PUSSR_pick_south^0 }
+				set_variable = { PUSSR_t_south3 = PUSSR_pick_south^3 }
+				set_variable = { PUSSR_t_steel0 = PUSSR_pick_steel^0 }
+				set_variable = { PUSSR_t_res2 = PUSSR_pick_reserves^2 }
 				complete_national_focus = PUSSR_new_economic_theory
+				
 				if = {
 					limit = { has_idea = PUSSR_socialist_economy NOT = { has_idea = partial_economic_mobilisation } }
 					log = "PUSSRTEST L ok: focus 15 sets the Socialist Economy law"
@@ -99,7 +114,36 @@ on_actions = {
 				set_variable = { PUSSR_t_max = SOV_fyp_production_factory_max_efficiency_factor }
 				set_temp_variable = { t_ic0 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_ic0 = building_level@industrial_complex } }
+				log = "PUSSRTEST L a week later the regions stand: plan [SOV.PUSSR_GetPickPlan]; south [SOV.PUSSR_GetPickSouth]; steel [SOV.PUSSR_GetPickSteel]; reserves [SOV.PUSSR_GetPickReserves]"
+				if = {
+					limit = { check_variable = { PUSSR_pick_plan^0 = PUSSR_t_plan0 } check_variable = { PUSSR_pick_south^0 = PUSSR_t_south0 } check_variable = { PUSSR_pick_south^3 = PUSSR_t_south3 } check_variable = { PUSSR_pick_steel^0 = PUSSR_t_steel0 } check_variable = { PUSSR_pick_reserves^2 = PUSSR_t_res2 } }
+					log = "PUSSRTEST L ok: the chosen regions do not change while they fit"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the chosen regions do not change while they fit: NOT true"
+				}
+				
+				set_temp_variable = { t_p0 = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_plan
+					add_to_temp_variable = { t_p0 = building_level@industrial_complex }
+				}
 				complete_national_focus = PUSSR_socialist_development_plan
+				set_temp_variable = { t_p1 = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_plan
+					add_to_temp_variable = { t_p1 = building_level@industrial_complex }
+				}
+				set_temp_variable = { t_d = t_p1 }
+				subtract_from_temp_variable = { t_d = t_p0 }
+				log = "PUSSRTEST L focus 24 builds in the region it names ([SOV.PUSSR_GetPickPlan]): factories there before [?t_p0] now [?t_p1]"
+				if = {
+					limit = { check_variable = { t_d > 0.9985 } check_variable = { t_d < 1.0015 } }
+					log = "PUSSRTEST L ok: focus 24 builds the factory in the region the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 24 builds the factory in the region the tooltip names: NOT true"
+				}
 				set_temp_variable = { t_ic1 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_ic1 = building_level@industrial_complex } }
 				set_temp_variable = { t_d = t_ic1 }
@@ -383,7 +427,32 @@ on_actions = {
 					log = "PUSSRTEST ERROR the railway focus opens the Soviet Railways concern: NOT true"
 				}
 				set_variable = { PUSSR_t_capf = SOV_fyp_industrial_capacity_factory }
+				set_temp_variable = { t_s0 = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_steel
+					add_to_temp_variable = { t_s0 = building_level@industrial_complex }
+				}
 				complete_national_focus = PUSSR_steel_casting
+				set_temp_variable = { t_s1 = 0 }
+				set_temp_variable = { t_sf = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_steel
+					add_to_temp_variable = { t_s1 = building_level@industrial_complex }
+					if = {
+						limit = { has_state_flag = SOV_steel_casting_industry_flag }
+						add_to_temp_variable = { t_sf = 1 }
+					}
+				}
+				set_temp_variable = { t_d = t_s1 }
+				subtract_from_temp_variable = { t_d = t_s0 }
+				log = "PUSSRTEST L steel casting builds in the regions it names ([SOV.PUSSR_GetPickSteel]): factories there before [?t_s0] now [?t_s1], marked [?t_sf]"
+				if = {
+					limit = { check_variable = { t_d > 1.9985 } check_variable = { t_d < 2.0015 } check_variable = { t_sf = 2 } check_variable = { PUSSR_pick_steel^num = 2 } }
+					log = "PUSSRTEST L ok: steel casting builds one factory in each of the two regions the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR steel casting builds one factory in each of the two regions the tooltip names: NOT true"
+				}
 				set_temp_variable = { t_d = SOV_fyp_industrial_capacity_factory }
 				subtract_from_temp_variable = { t_d = PUSSR_t_capf }
 				log = "PUSSRTEST L steel casting adds factory output to the plan: before [?PUSSR_t_capf] now [?SOV_fyp_industrial_capacity_factory]"
@@ -402,7 +471,37 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR oil production writes both oil lines of the plan: NOT true"
 				}
+				set_temp_variable = { t_r0 = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_reserves
+					add_to_temp_variable = { t_r0 = building_level@fuel_silo }
+				}
+				log = "PUSSRTEST L state reserves will build in [SOV.PUSSR_GetPickReserves]: silos there [?t_r0]"
+				complete_national_focus = PUSSR_state_reserves
+				set_temp_variable = { t_r1 = 0 }
+				set_temp_variable = { t_rf = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_reserves
+					add_to_temp_variable = { t_r1 = building_level@fuel_silo }
+					if = {
+						limit = { has_state_flag = SOV_increase_state_reserves_flag }
+						add_to_temp_variable = { t_rf = 1 }
+					}
+				}
+				set_temp_variable = { t_d = t_r1 }
+				subtract_from_temp_variable = { t_d = t_r0 }
+				log = "PUSSRTEST L state reserves built silos in the regions it names: before [?t_r0] now [?t_r1], marked [?t_rf]"
+				if = {
+					limit = { check_variable = { t_d > 2.9985 } check_variable = { t_d < 3.0015 } check_variable = { t_rf = 3 } }
+					log = "PUSSRTEST L ok: state reserves build one silo in each of the three regions the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR state reserves build one silo in each of the three regions the tooltip names: NOT true"
+				}
+				
+				uncomplete_national_focus = { focus = PUSSR_state_reserves }
 				complete_national_focus = SOV_increase_state_reserves
+				
 				set_variable = { SOV_fyp_local_resources_factor = 0.07 }
 				complete_national_focus = PUSSR_state_reserves
 				if = {
@@ -424,7 +523,49 @@ on_actions = {
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
 				set_temp_variable = { t_i0 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				set_variable = { PUSSR_t_c0 = PUSSR_pick_central^0 }
+				set_variable = { PUSSR_t_c1 = PUSSR_pick_central^1 }
+				clear_array = PUSSR_t_bad
+				set_temp_variable = { t_n = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_central
+					if = {
+						limit = { check_variable = { t_n = 0 } }
+						set_state_flag = PUSSR_development_flag
+						add_to_array = { SOV.PUSSR_t_bad = THIS }
+						add_to_temp_variable = { t_n = 1 }
+					}
+				}
+				PUSSR_refresh_pick_central_effect = yes
+				for_each_scope_loop = {
+					array = PUSSR_t_bad
+					clr_state_flag = PUSSR_development_flag
+				}
+				log = "PUSSRTEST L the first region of the central development stopped fitting: was [?PUSSR_t_c0] and [?PUSSR_t_c1], now [?PUSSR_pick_central^0] and [?PUSSR_pick_central^1]: [SOV.PUSSR_GetPickCentral]"
+				if = {
+					limit = { check_variable = { PUSSR_pick_central^num = 2 } check_variable = { PUSSR_pick_central^0 = PUSSR_t_c1 } NOT = { check_variable = { PUSSR_pick_central^1 = PUSSR_t_c0 } } NOT = { check_variable = { PUSSR_pick_central^1 = PUSSR_t_c1 } } }
+					log = "PUSSRTEST L ok: a region that stops fitting is replaced, the other one stays"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a region that stops fitting is replaced, the other one stays: NOT true"
+				}
 				complete_national_focus = PUSSR_central_development
+				set_temp_variable = { t_pf = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_central
+					if = {
+						limit = { has_state_flag = PUSSR_development_flag }
+						add_to_temp_variable = { t_pf = 1 }
+					}
+				}
+				log = "PUSSRTEST L central development developed the regions it names ([SOV.PUSSR_GetPickCentral]): [?t_pf]"
+				if = {
+					limit = { check_variable = { t_pf = 2 } }
+					log = "PUSSRTEST L ok: central development develops exactly the regions the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR central development develops exactly the regions the tooltip names: NOT true"
+				}
 				set_temp_variable = { t_f1 = 0 }
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
 				set_temp_variable = { t_i1 = 0 }
@@ -453,7 +594,24 @@ on_actions = {
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
 				set_temp_variable = { t_i0 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				
 				complete_national_focus = PUSSR_southern_development
+				set_temp_variable = { t_pf = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_south
+					if = {
+						limit = { has_state_flag = PUSSR_development_flag }
+						add_to_temp_variable = { t_pf = 1 }
+					}
+				}
+				log = "PUSSRTEST L southern development developed the regions it names ([SOV.PUSSR_GetPickSouth]): [?t_pf]"
+				if = {
+					limit = { check_variable = { t_pf = 4 } check_variable = { PUSSR_pick_south^num = 4 } }
+					log = "PUSSRTEST L ok: southern development develops exactly the regions the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR southern development develops exactly the regions the tooltip names: NOT true"
+				}
 				set_temp_variable = { t_f1 = 0 }
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
 				set_temp_variable = { t_i1 = 0 }
@@ -482,7 +640,24 @@ on_actions = {
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
 				set_temp_variable = { t_i0 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				
 				complete_national_focus = PUSSR_ural_development
+				set_temp_variable = { t_pf = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_ural
+					if = {
+						limit = { has_state_flag = PUSSR_development_flag }
+						add_to_temp_variable = { t_pf = 1 }
+					}
+				}
+				log = "PUSSRTEST L ural development developed the regions it names ([SOV.PUSSR_GetPickUral]): [?t_pf]"
+				if = {
+					limit = { check_variable = { t_pf = 2 } check_variable = { PUSSR_pick_ural^num = 2 } }
+					log = "PUSSRTEST L ok: ural development develops exactly the regions the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR ural development develops exactly the regions the tooltip names: NOT true"
+				}
 				set_temp_variable = { t_f1 = 0 }
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
 				set_temp_variable = { t_i1 = 0 }
@@ -511,7 +686,24 @@ on_actions = {
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
 				set_temp_variable = { t_i0 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_i0 = building_level@infrastructure } }
+				
 				complete_national_focus = PUSSR_far_east_development
+				set_temp_variable = { t_pf = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_pick_fareast
+					if = {
+						limit = { has_state_flag = PUSSR_development_flag }
+						add_to_temp_variable = { t_pf = 1 }
+					}
+				}
+				log = "PUSSRTEST L far east development developed the regions it names ([SOV.PUSSR_GetPickFarEast]): [?t_pf]"
+				if = {
+					limit = { check_variable = { t_pf = 2 } check_variable = { PUSSR_pick_fareast^num = 2 } }
+					log = "PUSSRTEST L ok: far east development develops exactly the regions the tooltip names"
+				}
+				else = {
+					log = "PUSSRTEST ERROR far east development develops exactly the regions the tooltip names: NOT true"
+				}
 				set_temp_variable = { t_f1 = 0 }
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f1 = 1 } }
 				set_temp_variable = { t_i1 = 0 }
@@ -540,7 +732,16 @@ on_actions = {
 				every_owned_state = { limit = { has_state_flag = PUSSR_development_flag is_controlled_by = SOV } add_to_temp_variable = { t_f0 = 1 } }
 				set_temp_variable = { t_c0 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_c0 = building_level@industrial_complex } }
+				log = "PUSSRTEST L the developed regions in the tooltip of the investment: [SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
+				if = {
+					limit = { check_variable = { PUSSR_developed^num = 10 } }
+					log = "PUSSRTEST L ok: the list of the developed regions has ten"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the list of the developed regions has ten: NOT true"
+				}
 				complete_national_focus = PUSSR_heavy_industry_investment
+				
 				set_temp_variable = { t_c1 = 0 }
 				every_owned_state = { add_to_temp_variable = { t_c1 = building_level@industrial_complex } }
 				set_temp_variable = { t_d = t_c1 }

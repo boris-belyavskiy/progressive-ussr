@@ -115,33 +115,276 @@ PUSSR_remove_five_year_plans_effect = {
 	}
 }
 
-# Focus 24: one more building slot and a civilian factory in a random state
-# (the vanilla generic focus generic_construction_effort)
-PUSSR_plan_new_factory_effect = {
-	random_owned_controlled_state = {
+###############################################################################
+# The regions that the focuses build in are chosen beforehand, so that the tooltips name them (the author,
+# 5 December: "inside the game the value of the concrete region should be shown, for example Kalinin or Ryazan").
+# Each group of regions is an array of states of SOV, the focus builds exactly there:
+#   PUSSR_pick_plan 1 (the factory of the plan), PUSSR_pick_central 2, PUSSR_pick_south 4, PUSSR_pick_ural 2,
+#   PUSSR_pick_fareast 2 (the development focuses), PUSSR_pick_steel 2, PUSSR_pick_reserves 3.
+# A pick stays while it fits (PUSSR_pick_state_ok); when it no longer fits (lost, built over) it is replaced by
+# another random state, the preferred ones first. The regions are chosen at the start of the game and checked
+# every day until the focus is done (PUSSR_refresh_region_picks_effect); the focus checks them once more before it
+# builds. The vanilla focuses choose the regions at the moment of completion; the effects are the vanilla ones.
+# PUSSR_developed lists the developed states for the tooltip of "Investment in Heavy Industry".
+###############################################################################
+
+# COUNTRY scope (SOV), at the start of the game and for a game that began without the arrays: creates them,
+# chooses the regions of every group
+PUSSR_picks_init_effect = {
+	set_variable = { PUSSR_picks_ready = 1 }
+	clear_array = PUSSR_pick_work
+	clear_array = PUSSR_pick_keep
+	clear_array = PUSSR_pick_plan
+	clear_array = PUSSR_pick_central
+	clear_array = PUSSR_pick_south
+	clear_array = PUSSR_pick_ural
+	clear_array = PUSSR_pick_fareast
+	clear_array = PUSSR_pick_steel
+	clear_array = PUSSR_pick_reserves
+	clear_array = PUSSR_developed
+	PUSSR_refresh_region_picks_effect = yes
+}
+
+# COUNTRY scope (SOV), every day after the first focus of the branch: checks the picks of every group whose
+# focus is not done yet (the vanilla twin of the focus counts as done)
+PUSSR_refresh_region_picks_effect = {
+	if = {
+		limit = { NOT = { has_completed_focus = PUSSR_socialist_development_plan } }
+		PUSSR_refresh_pick_plan_effect = yes
+	}
+	if = {
+		limit = { NOT = { has_completed_focus = PUSSR_central_development } }
+		PUSSR_refresh_pick_central_effect = yes
+	}
+	if = {
+		limit = { NOT = { has_completed_focus = PUSSR_southern_development } }
+		PUSSR_refresh_pick_south_effect = yes
+	}
+	if = {
+		limit = { NOT = { has_completed_focus = PUSSR_ural_development } }
+		PUSSR_refresh_pick_ural_effect = yes
+	}
+	if = {
+		limit = { NOT = { has_completed_focus = PUSSR_far_east_development } }
+		PUSSR_refresh_pick_fareast_effect = yes
+	}
+	if = {
 		limit = {
-			impassable = no
-			free_building_slots = {
-				building = industrial_complex
-				size > 0
-				include_locked = yes
-			}
+			NOT = { has_completed_focus = PUSSR_steel_casting }
+			NOT = { has_completed_focus = SOV_steel_casting_industry }
+		}
+		PUSSR_refresh_pick_steel_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_completed_focus = PUSSR_state_reserves }
+			NOT = { has_completed_focus = SOV_increase_state_reserves }
+		}
+		PUSSR_refresh_pick_reserves_effect = yes
+	}
+	if = { # the developed states can be lost
+		limit = {
+			NOT = { has_completed_focus = PUSSR_heavy_industry_investment }
 			OR = {
-				is_in_home_area = yes
-				NOT = {
-					owner = {
-						any_owned_state = {
-							free_building_slots = {
-								building = industrial_complex
-								size > 0
-								include_locked = yes
-							}
-							is_in_home_area = yes
-						}
-					}
-				}
+				has_completed_focus = PUSSR_central_development
+				has_completed_focus = PUSSR_southern_development
+				has_completed_focus = PUSSR_ural_development
+				has_completed_focus = PUSSR_far_east_development
 			}
 		}
+		PUSSR_refresh_developed_list_effect = yes
+	}
+}
+
+# COUNTRY scope (SOV): the group PUSSR_pick_work (copied in by the caller, copied back by the caller) keeps the
+# states that still fit and is filled up to t_need with random states: the preferred ones first, then any.
+# Temporary variables: t_kind (see PUSSR_pick_state_ok), t_need, t_region (kind 2).
+PUSSR_pick_work_effect = {
+	clear_array = PUSSR_pick_keep
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		if = {
+			limit = { PUSSR_pick_state_ok = yes }
+			add_to_array = { SOV.PUSSR_pick_keep = THIS }
+		}
+	}
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_keep
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	while_loop_effect = {
+		limit = {
+			check_variable = { PUSSR_pick_work^num < t_need }
+			any_owned_state = {
+				PUSSR_pick_state_ok = yes
+				PUSSR_pick_state_first = yes
+				NOT = { is_in_array = { array = SOV.PUSSR_pick_work value = THIS } }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				PUSSR_pick_state_ok = yes
+				PUSSR_pick_state_first = yes
+				NOT = { is_in_array = { array = SOV.PUSSR_pick_work value = THIS } }
+			}
+			add_to_array = { SOV.PUSSR_pick_work = THIS }
+		}
+	}
+	while_loop_effect = {
+		limit = {
+			check_variable = { PUSSR_pick_work^num < t_need }
+			any_owned_state = {
+				PUSSR_pick_state_ok = yes
+				NOT = { is_in_array = { array = SOV.PUSSR_pick_work value = THIS } }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				PUSSR_pick_state_ok = yes
+				NOT = { is_in_array = { array = SOV.PUSSR_pick_work value = THIS } }
+			}
+			add_to_array = { SOV.PUSSR_pick_work = THIS }
+		}
+	}
+}
+
+# COUNTRY scope (SOV): the groups, one effect each (an array cannot be named by a parameter)
+PUSSR_refresh_pick_plan_effect = {
+	set_temp_variable = { t_kind = 1 }
+	set_temp_variable = { t_need = 1 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_plan
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_plan
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_plan = THIS }
+	}
+}
+
+PUSSR_refresh_pick_central_effect = {
+	set_temp_variable = { t_kind = 2 }
+	set_temp_variable = { t_region = 1 }
+	set_temp_variable = { t_need = 2 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_central
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_central
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_central = THIS }
+	}
+}
+
+PUSSR_refresh_pick_south_effect = {
+	set_temp_variable = { t_kind = 2 }
+	set_temp_variable = { t_region = 2 }
+	set_temp_variable = { t_need = 4 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_south
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_south
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_south = THIS }
+	}
+}
+
+PUSSR_refresh_pick_ural_effect = {
+	set_temp_variable = { t_kind = 2 }
+	set_temp_variable = { t_region = 3 }
+	set_temp_variable = { t_need = 2 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_ural
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_ural
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_ural = THIS }
+	}
+}
+
+PUSSR_refresh_pick_fareast_effect = {
+	set_temp_variable = { t_kind = 2 }
+	set_temp_variable = { t_region = 4 }
+	set_temp_variable = { t_need = 2 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_fareast
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_fareast
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_fareast = THIS }
+	}
+}
+
+PUSSR_refresh_pick_steel_effect = {
+	set_temp_variable = { t_kind = 3 }
+	set_temp_variable = { t_need = 2 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_steel
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_steel
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_steel = THIS }
+	}
+}
+
+PUSSR_refresh_pick_reserves_effect = {
+	set_temp_variable = { t_kind = 4 }
+	set_temp_variable = { t_need = 3 }
+	clear_array = PUSSR_pick_work
+	for_each_scope_loop = {
+		array = PUSSR_pick_reserves
+		add_to_array = { SOV.PUSSR_pick_work = THIS }
+	}
+	PUSSR_pick_work_effect = yes
+	clear_array = PUSSR_pick_reserves
+	for_each_scope_loop = {
+		array = PUSSR_pick_work
+		add_to_array = { SOV.PUSSR_pick_reserves = THIS }
+	}
+}
+
+# COUNTRY scope (SOV): the states that were developed and that we still hold, for the tooltip of "Investment in
+# Heavy Industry" and for the effect itself (the same condition)
+PUSSR_refresh_developed_list_effect = {
+	clear_array = PUSSR_developed
+	every_owned_state = {
+		limit = {
+			has_state_flag = PUSSR_development_flag
+			is_controlled_by = SOV
+		}
+		add_to_array = { SOV.PUSSR_developed = THIS }
+	}
+}
+
+# Focus 24: one more building slot and a civilian factory in the region chosen beforehand
+# (the vanilla generic focus generic_construction_effort, the filter is PUSSR_pick_state_ok, kind 1)
+PUSSR_plan_new_factory_effect = {
+	PUSSR_refresh_pick_plan_effect = yes
+	for_each_scope_loop = {
+		array = PUSSR_pick_plan
 		add_extra_state_shared_building_slots = 1
 		add_building_construction = {
 			type = industrial_complex
@@ -151,50 +394,46 @@ PUSSR_plan_new_factory_effect = {
 	}
 }
 
-# Development of a part of the country (slides "Ветка экономических фокусов - 2"):
-# t_count random states of region t_region (temporary variables) get one level of
-# infrastructure and a building slot; states where infrastructure can still grow
-# come first, otherwise only the slot. The states are marked for "Investment in
-# Heavy Industry"; none is taken twice. Fewer states left - as many as there are.
-PUSSR_develop_region_effect = {
-	set_temp_variable = { t_done = 0 }
-	while_loop_effect = {
-		limit = { check_variable = { t_done < t_count } }
-		if = {
-			limit = {
-				any_owned_state = {
-					PUSSR_is_chosen_development_state = yes
-					is_controlled_by = SOV
-					NOT = { has_state_flag = PUSSR_development_flag }
-					infrastructure < 5
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					PUSSR_is_chosen_development_state = yes
-					NOT = { has_state_flag = PUSSR_development_flag }
-					infrastructure < 5
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-				add_extra_state_shared_building_slots = 1
-				set_state_flag = PUSSR_development_flag
-			}
+# Development of a part of the country (slides "Ветка экономических фокусов - 2"): the states of the group
+# (PUSSR_pick_central / south / ural / fareast) each get one level of infrastructure, where it can still grow,
+# and a building slot; the states are marked for "Investment in Heavy Industry"
+# (PUSSR_development_flag). STATE scope.
+PUSSR_develop_state_effect = {
+	if = {
+		limit = { infrastructure < 5 }
+		add_building_construction = {
+			type = infrastructure
+			level = 1
+			instant_build = yes
 		}
-		else = {
-			random_owned_controlled_state = {
-				limit = {
-					PUSSR_is_chosen_development_state = yes
-					NOT = { has_state_flag = PUSSR_development_flag }
-				}
-				add_extra_state_shared_building_slots = 1
-				set_state_flag = PUSSR_development_flag
-			}
-		}
-		add_to_temp_variable = { t_done = 1 }
+	}
+	add_extra_state_shared_building_slots = 1
+	set_state_flag = PUSSR_development_flag
+}
+
+# "Steel Casting Industry", STATE scope: as the vanilla focus, a slot, a civilian factory and 5 steel
+PUSSR_steel_state_effect = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+		type = industrial_complex
+		level = 1
+		instant_build = yes
+	}
+	add_resource = {
+		type = steel
+		amount = 5
+	}
+	set_state_flag = SOV_steel_casting_industry_flag
+}
+
+# "Increase State Reserves", STATE scope: as the vanilla focus, a slot and a fuel silo
+PUSSR_reserves_state_effect = {
+	set_state_flag = SOV_increase_state_reserves_flag
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+		type = fuel_silo
+		level = 1
+		instant_build = yes
 	}
 }
 

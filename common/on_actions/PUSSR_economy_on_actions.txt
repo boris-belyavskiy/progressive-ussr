@@ -1,0 +1,33 @@
+###############################################################################
+# Progressive USSR - economy direction: on_actions (merged with the others).
+###############################################################################
+on_actions = {
+
+	# the regions that the economy focuses will build in are chosen before the first day, so that the tooltips name
+	# them (the arrays do not exist before, and the raw text of the key would stand in the tooltip)
+	on_startup = {
+		effect = {
+			SOV = {
+				PUSSR_picks_init_effect = yes
+			}
+		}
+	}
+
+	# every day, after the first focus of the branch: a chosen region that no longer fits (lost, built over) is
+	# replaced by another one; the others stay (the author, 5 December). A game that began without the arrays gets
+	# them here.
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_completed_focus = PUSSR_new_economic_theory }
+				if = {
+					limit = { NOT = { check_variable = { PUSSR_picks_ready = 1 } } }
+					PUSSR_picks_init_effect = yes
+				}
+				else = {
+					PUSSR_refresh_region_picks_effect = yes
+				}
+			}
+		}
+	}
+}

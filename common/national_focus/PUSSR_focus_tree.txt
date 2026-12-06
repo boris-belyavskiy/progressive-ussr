@@ -944,69 +944,13 @@ focus = {
 
 			custom_effect_tooltip = SOV_steel_casting_industry_ns_tt
 
-			random_owned_controlled_state = {
-				limit = {
-					has_resources_amount = {
-						resource = steel
-						amount > 0
-					}
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_resource = {
-					type = steel
-					amount = 5
-				}
-				set_state_flag = SOV_steel_casting_industry_flag
-			}
-			if = {
-				limit = {
-					any_owned_state = {
-						has_resources_amount = {
-							resource = steel
-							amount > 0
-						}
-						free_building_slots = {
-							building = industrial_complex
-							size > 1
-							include_locked = yes
-						}
-						NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
-					}
-				}
-				random_owned_controlled_state = {
-					limit = {
-						has_resources_amount = {
-							resource = steel
-							amount > 0
-						}
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-						NOT = {	has_state_flag = SOV_steel_casting_industry_flag }
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}
-					add_resource = {
-						type = steel
-						amount = 5
-					}
-					set_state_flag = SOV_steel_casting_industry_flag
+			# the two regions chosen beforehand, as the tooltip names them (the vanilla focus chooses them now)
+			custom_effect_tooltip = PUSSR_steel_states_tt
+			hidden_effect = {
+				PUSSR_refresh_pick_steel_effect = yes
+				for_each_scope_loop = {
+					array = PUSSR_pick_steel
+					PUSSR_steel_state_effect = yes
 				}
 			}
 		}
@@ -1210,84 +1154,20 @@ focus = {
 			set_variable = { SOV_fyp_local_resources_factor = 0.1 }
 			custom_effect_tooltip = SOV_increase_state_reserves_ns_tt
 
-			custom_effect_tooltip = SOV_increase_state_reserves_silo_tt
-			set_temp_variable = { temp_targets_index = 0 }
-
-			while_loop_effect = {
-				limit = {
-					check_variable = { temp_targets_index = 3 compare = less_than }
-					any_owned_state = {
-						infrastructure < 3
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-						NOT = { has_state_flag = SOV_increase_state_reserves_flag }
-					}
-				}
-				if = { #If possible, prio low-infrastructure states for silos
-					limit = {
-						any_owned_state = {
-							infrastructure < 3
-							free_building_slots = {
-								building = fuel_silo
-								size > 0
-								include_locked = yes
-							}
-							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
-						}
-					}
-					random_owned_controlled_state = {
-						limit = {
-							infrastructure < 3
-							free_building_slots = {
-								building = fuel_silo
-								size > 0
-								include_locked = yes
-							}
-							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
-						}
-						set_state_flag = SOV_increase_state_reserves_flag
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = fuel_silo
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				else = {
-					random_owned_controlled_state = {
-						limit = {
-							free_building_slots = {
-								building = fuel_silo
-								size > 0
-								include_locked = yes
-							}
-							NOT = { has_state_flag = SOV_increase_state_reserves_flag }
-						}
-						set_state_flag = SOV_increase_state_reserves_flag
-						add_extra_state_shared_building_slots = 1
-						add_building_construction = {
-							type = fuel_silo
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				add_to_temp_variable = { temp_targets_index = 1 }
-			}
-			every_owned_state = { #Tooltip purposes (lets you know which states have been selected once the focus is completed)
-				limit = {
-					has_state_flag = SOV_increase_state_reserves_flag
+			# the three regions chosen beforehand, as the tooltip names them (the vanilla focus chooses them now)
+			custom_effect_tooltip = PUSSR_reserves_states_tt
+			hidden_effect = {
+				PUSSR_refresh_pick_reserves_effect = yes
+				for_each_scope_loop = {
+					array = PUSSR_pick_reserves
+					PUSSR_reserves_state_effect = yes
 				}
 			}
 		}
 	}
 }
 
-# Central Development (35 days): 2 random states get infrastructure and a building slot
+# Central Development (35 days): 2 states (chosen beforehand, PUSSR_pick_central) get infrastructure and a building slot
 focus = {
 	id = PUSSR_central_development
 	icon = GFX_focus_PUSSR_central_development
@@ -1308,14 +1188,17 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_develop_central_tt
 		hidden_effect = {
-			set_temp_variable = { t_region = 1 }
-			set_temp_variable = { t_count = 2 }
-			PUSSR_develop_region_effect = yes
+			PUSSR_refresh_pick_central_effect = yes
+			for_each_scope_loop = {
+				array = PUSSR_pick_central
+				PUSSR_develop_state_effect = yes
+			}
+			PUSSR_refresh_developed_list_effect = yes
 		}
 	}
 }
 
-# Southern Development (35 days): 4 random states get infrastructure and a building slot
+# Southern Development (35 days): 4 states (PUSSR_pick_south) get infrastructure and a building slot
 focus = {
 	id = PUSSR_southern_development
 	icon = GFX_focus_PUSSR_southern_development
@@ -1336,14 +1219,17 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_develop_southern_tt
 		hidden_effect = {
-			set_temp_variable = { t_region = 2 }
-			set_temp_variable = { t_count = 4 }
-			PUSSR_develop_region_effect = yes
+			PUSSR_refresh_pick_south_effect = yes
+			for_each_scope_loop = {
+				array = PUSSR_pick_south
+				PUSSR_develop_state_effect = yes
+			}
+			PUSSR_refresh_developed_list_effect = yes
 		}
 	}
 }
 
-# Development of the Urals (35 days): 2 random states get infrastructure and a building slot
+# Development of the Urals (35 days): 2 states (PUSSR_pick_ural) get infrastructure and a building slot
 focus = {
 	id = PUSSR_ural_development
 	icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
@@ -1364,14 +1250,17 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_develop_ural_tt
 		hidden_effect = {
-			set_temp_variable = { t_region = 3 }
-			set_temp_variable = { t_count = 2 }
-			PUSSR_develop_region_effect = yes
+			PUSSR_refresh_pick_ural_effect = yes
+			for_each_scope_loop = {
+				array = PUSSR_pick_ural
+				PUSSR_develop_state_effect = yes
+			}
+			PUSSR_refresh_developed_list_effect = yes
 		}
 	}
 }
 
-# Development of the Far East (35 days): 2 random states get infrastructure and a building slot
+# Development of the Far East (35 days): 2 states (PUSSR_pick_fareast) get infrastructure and a building slot
 focus = {
 	id = PUSSR_far_east_development
 	icon = GFX_SOV_eastern_development_ccp_2d_sov_compatibility
@@ -1392,9 +1281,12 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_develop_far_east_tt
 		hidden_effect = {
-			set_temp_variable = { t_region = 4 }
-			set_temp_variable = { t_count = 2 }
-			PUSSR_develop_region_effect = yes
+			PUSSR_refresh_pick_fareast_effect = yes
+			for_each_scope_loop = {
+				array = PUSSR_pick_fareast
+				PUSSR_develop_state_effect = yes
+			}
+			PUSSR_refresh_developed_list_effect = yes
 		}
 	}
 }
