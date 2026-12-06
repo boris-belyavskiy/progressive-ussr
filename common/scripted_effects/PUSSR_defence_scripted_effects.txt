@@ -1,0 +1,37 @@
+###############################################################################
+# Progressive USSR - defence industry direction: effects. All: COUNTRY scope (SOV).
+###############################################################################
+
+# Focus 41: our spirit "Defence Industry" takes the place of the vanilla one (the vanilla focus
+# SOV_found_the_pcdi adds it; the variables of its lines are set in the history of the country).
+# The author, 6 December: a new spirit with the one line "production efficiency retention +5%", the vanilla
+# penalties are gone. The four lines the vanilla spirit starts with are taken off their variables (not set to
+# zero: a vanilla focus taken before our root has added to them), the lines vanilla focuses add later stay.
+# Runs once: the variables are changed only while our spirit is not there yet.
+PUSSR_defence_takeover_effect = {
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_supply } }
+		set_variable = { PUSSR_di_supply = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_fuel } }
+		set_variable = { PUSSR_di_fuel = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_oos } }
+		set_variable = { PUSSR_di_oos = 0 }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier } } }
+		add_to_variable = { SOV_defense_industry_conversion_cost_civ_to_mil_factor = 0.2 } # was -20%
+		add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = -0.05 } # was +5%
+		add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = 0.05 } # was -5%
+		add_to_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.1 } # was -10%
+		add_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}

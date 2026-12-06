@@ -549,6 +549,14 @@
  pussr_opposition_map_mode_tooltip:0 "Opposition"
  pussr_opposition_map_mode_tooltip_delayed:0 "Shows the opposition territory and the regions hit by Stalin's terror."
 
+ # Defence industry focuses
+ PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
+ PUSSR_defence_commissariat_desc:0 "$SOV_found_the_pcdi_desc$"
+ PUSSR_defence_commissariat_tt:0 "Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£prod_eff Production Efficiency Retention: §G+5.00%§!) \n\n"
+
+ # Defence industry spirit
+ PUSSR_defence_industry_dynamic_modifier:0 "$SOV_defense_industry_dynamic_modifier$"
+
  # Economy focuses
  PUSSR_new_economic_theory:0 "New Economic Theory"
  PUSSR_new_economic_theory_desc:0 "The first two five year plans have shown plainly that following the classics as dogma does not work. To build communism we must put economic development and the welfare of the people first. If that means bringing private property back, we will do it. To begin with, we will legalise small private ownership of the means of production and domestic trade, and every state enterprise will move to cost accounting."

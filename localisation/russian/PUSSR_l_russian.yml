@@ -549,6 +549,14 @@
  pussr_opposition_map_mode_tooltip:0 "Оппозиция"
  pussr_opposition_map_mode_tooltip_delayed:0 "Показывает территорию оппозиции и регионы, где Сталин провёл террор."
 
+ # Defence industry focuses
+ PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
+ PUSSR_defence_commissariat_desc:0 "$SOV_found_the_pcdi_desc$"
+ PUSSR_defence_commissariat_tt:0 "Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£prod_eff сохранение эффективности производства: §G+5,00%§!) \n\n"
+
+ # Defence industry spirit
+ PUSSR_defence_industry_dynamic_modifier:0 "$SOV_defense_industry_dynamic_modifier$"
+
  # Economy focuses
  PUSSR_new_economic_theory:0 "Новая экономическая теория"
  PUSSR_new_economic_theory_desc:0 "Опыт первых двух пятилеток наглядно показал неэффективность догматического следования классикам. Чтобы построить коммунизм, мы должны ставить в приоритет экономическое развитие, а также благосостояние населения. Если для этого потребуется вернуть частную собственность, мы сделаем это. Для начала мы легализуем малую частную собственность на средства производства и внутреннюю торговлю. А все государственные предприятия будут переведены на хозрасчет."

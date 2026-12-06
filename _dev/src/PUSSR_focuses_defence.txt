@@ -1,0 +1,35 @@
+	##############################################################################
+	### PROGRESSIVE USSR (PUSSR) - defence industry direction
+	### Source: the focus tree slides "Ветка оборонных фокусов - 1" and "- 2" (author's numbers 41-56 and 71),
+	### the slide "Ветка политических фокусов 3" and the design document "Оборонные фокусы и решения".
+	### Focuses "as in vanilla" copy the vanilla ones of common/national_focus/soviet.txt (the rewards word for
+	### word) and are skipped when the vanilla one is done. 42 "Officer Amnesty" is in PUSSR_focuses_army.txt.
+	### _dev/build.py writes these focuses into our own tree - edit HERE.
+	###
+	### Coordinates below are relative to the root (PUSSR_critical_theory); the branch stands to the right of the
+	### economy (x 17 and more).
+	##############################################################################
+
+# 41. People's Commissariat of the Defence Industry (35 days) - our spirit "Defence Industry"
+focus = {
+	id = PUSSR_defence_commissariat
+	icon = GFX_SOV_found_the_pcdi_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	relative_position_id = PUSSR_critical_theory
+	x = 17
+	y = 9
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_defence_commissariat_tt
+		hidden_effect = {
+			PUSSR_defence_takeover_effect = yes
+			add_to_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}

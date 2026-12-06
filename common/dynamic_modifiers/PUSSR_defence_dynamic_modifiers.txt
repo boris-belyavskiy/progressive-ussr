@@ -1,0 +1,33 @@
+###############################################################################
+# Progressive USSR - defence industry direction: the national spirit "Defence Industry".
+# A copy of the vanilla SOV_defense_industry_dynamic_modifier (0_dynamic_modifiers.txt) that reads every vanilla
+# line (variables SOV_defense_industry_*, so that the vanilla focuses we copy still add to it) and a few lines of
+# our own (variables PUSSR_di_*). Focus 41 takes the vanilla spirit away and puts this one in its place
+# (PUSSR_defence_takeover_effect). validate.py checks that no vanilla line is left out.
+#   focus 41  SOV_defense_industry_line_change_production_efficiency_factor +5%
+#   focus 42 (Signals and Supply)  PUSSR_di_supply, PUSSR_di_fuel, PUSSR_di_oos
+###############################################################################
+PUSSR_defence_industry_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_defense_industry_ccp_2d_sov_compatibility
+
+	# the vanilla lines
+	conversion_cost_civ_to_mil_factor = SOV_defense_industry_conversion_cost_civ_to_mil_factor
+	production_factory_max_efficiency_factor = SOV_defense_industry_production_factory_max_efficiency_factor
+	production_factory_efficiency_gain_factor = SOV_defense_industry_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = SOV_defense_industry_line_change_production_efficiency_factor
+	tank_manufacturer_cost_factor = SOV_defense_industry_tank_manufacturer_cost_factor
+	land_equipment_upgrade_xp_cost = SOV_defense_industry_land_equipment_upgrade_xp_cost
+	materiel_manufacturer_cost_factor = SOV_defense_industry_materiel_manufacturer_cost_factor
+	breakthrough_factor = SOV_defense_industry_breakthrough_factor
+	army_artillery_defence_factor = SOV_defense_industry_army_artillery_defence_factor
+	production_speed_coastal_bunker_factor = SOV_defense_industry_production_speed_coastal_bunker_factor
+	production_speed_bunker_factor = SOV_defense_industry_production_speed_bunker_factor
+	max_dig_in = SOV_defense_industry_max_dig_in
+
+	# our lines
+	supply_consumption_factor = PUSSR_di_supply
+	army_fuel_consumption_factor = PUSSR_di_fuel
+	out_of_supply_factor = PUSSR_di_oos
+}
