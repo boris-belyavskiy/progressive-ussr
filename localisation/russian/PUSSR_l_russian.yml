@@ -720,7 +720,7 @@
  production_speed_PUSSR_computing_centre_factor_tt:0 " $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$"
  PUSSR_postindustrial_megalopolis:0 "Постиндустриальный мегалополис"
  PUSSR_science_infrastructure:0 "Социо-экономическая инфраструктура"
- PUSSR_science_infrastructure_desc:0 "Расход энергии зданиями социо-экономического развития, прибавка от соседства парков научно-технической кооперации с вычислительными центрами и работа Сергея Лебедева. Пересчитывается раз в неделю."
+ PUSSR_science_infrastructure_desc:0 "Расход энергии зданиями социо-экономического развития, прибавка от соседства парков научно-технической кооперации с вычислительными центрами и работа Сергея Лебедева. Пересчитывается раз в сутки."
 
  # Social focuses
  PUSSR_society_of_solidarity:0 "Общество Солидарности"

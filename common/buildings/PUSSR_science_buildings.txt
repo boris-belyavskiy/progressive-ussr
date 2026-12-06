@@ -7,9 +7,10 @@
 # icon_frame 32-36 are our own pictures: the building strip of the game with
 # five more frames (_dev/make_icons.py; interface/countrystateview.gfx is the
 # vanilla file with the new strip, written by _dev/build.py).
-# What the game cannot give through a building (energy, breakthrough progress,
-# the 125% of a park and a centre in one state) is added by script every week:
-# PUSSR_science_weekly_effect.
+# What the game cannot give through a building (energy, the 125% of a park and
+# a centre in one state, the raise of the state category, the population of the
+# health cluster) is added by script every day: PUSSR_science_update_effect;
+# the breakthrough progress of the parks: PUSSR_parks_daily_effect.
 ###############################################################################
 buildings = {
 
@@ -39,7 +40,7 @@ buildings = {
 	}
 
 	# Park of scientific and technical cooperation: a common slot, one in a state.
-	# Breakthrough progress and energy: by script, every week
+	# Breakthrough progress and energy: by script, every day
 	PUSSR_ntk_park = {
 		hide_if_missing_tech = yes
 		missing_tech_loc = {
@@ -82,7 +83,8 @@ buildings = {
 	}
 
 	# Urban infrastructure complex: its own two slots; each level raises the state category by one
-	# (PUSSR_upgrade_state_category_effect, once a week)
+	# (PUSSR_upgrade_state_category_effect, every day). The engine has no cap of its own for a state, so in every
+	# megalopolis one of the two cells is taken by a filler level (PUSSR_urban_filler_effect)
 	PUSSR_urban_complex = {
 		hide_if_missing_tech = yes
 		missing_tech_loc = {
@@ -99,7 +101,8 @@ buildings = {
 		}
 	}
 
-	# Health cluster: a common slot, one in a state, +10% population of the state
+	# Health cluster: a common slot, one in a state, +10% population of the state, once, the next day after it is
+	# built (PUSSR_health_population_effect: add_manpower; the modifier local_manpower is not the population)
 	PUSSR_health_cluster = {
 		hide_if_missing_tech = yes
 		missing_tech_loc = {
@@ -111,10 +114,6 @@ buildings = {
 		icon_frame = 36
 		value = 5
 		infrastructure_construction_effect = yes
-		show_modifier = yes
-		state_modifiers = {
-			local_manpower = 0.1
-		}
 		level_cap = {
 			state_max = 1
 			shares_slots = yes

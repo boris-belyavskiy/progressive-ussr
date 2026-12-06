@@ -198,8 +198,8 @@ SECTIONS = [
         ('PUSSR_science_infrastructure', 'Социо-экономическая инфраструктура', 'Socio-Economic Infrastructure'),
         ('PUSSR_science_infrastructure_desc',
          'Расход энергии зданиями социо-экономического развития, прибавка от соседства парков научно-технической '
-         'кооперации с вычислительными центрами и работа Сергея Лебедева. Пересчитывается раз в неделю.',
+         'кооперации с вычислительными центрами и работа Сергея Лебедева. Пересчитывается раз в сутки.',
          'The energy use of the buildings of socio-economic development, the gain of cooperation parks next to '
-         'computing centres and the work of Sergey Lebedev. Counted once a week.'),
+         'computing centres and the work of Sergey Lebedev. Counted once a day.'),
     ]),
 ]

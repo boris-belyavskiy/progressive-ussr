@@ -720,7 +720,7 @@
  production_speed_PUSSR_computing_centre_factor_tt:0 " $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$"
  PUSSR_postindustrial_megalopolis:0 "Post-Industrial Megalopolis"
  PUSSR_science_infrastructure:0 "Socio-Economic Infrastructure"
- PUSSR_science_infrastructure_desc:0 "The energy use of the buildings of socio-economic development, the gain of cooperation parks next to computing centres and the work of Sergey Lebedev. Counted once a week."
+ PUSSR_science_infrastructure_desc:0 "The energy use of the buildings of socio-economic development, the gain of cooperation parks next to computing centres and the work of Sergey Lebedev. Counted once a day."
 
  # Social focuses
  PUSSR_society_of_solidarity:0 "Society of Solidarity"

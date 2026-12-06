@@ -2,7 +2,10 @@
 # for the USSR, Ioffe and Lebedev, breakthrough progress, the technology park focus (academies, another
 # facility in Leningrad), the six projects, the four buildings (special projects, the 125% pair, urban
 # categories, population, energy), how two of each add up, the trait of Lebedev. One step a week; "M done" at
-# the end.
+# the end. The buildings of the area are counted every day by the mod (not at the step), so a few checks are made
+# by a day handler two days after a building (PUSSR_t_wait): the category of the state and the population.
+# The fillers of the megalopolises (one of two cells of the urban complex is taken at once in every megalopolis
+# of the map): steps 4, 6, 9 and the day check.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -51,6 +54,46 @@ on_actions = {
 					log = "PUSSRTEST ERROR M Ioffe keeps the vanilla nuclear level: NOT true"
 				}
 				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	# two days after the buildings of step 7: the mod counts them every day, nothing is called by hand
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { check_variable = { PUSSR_t_wait > 0.5 } }
+				subtract_from_variable = { PUSSR_t_wait = 1 }
+				if = {
+					limit = { check_variable = { PUSSR_t_wait < 0.5 } }
+					log = "PUSSRTEST M day check: two days after the buildings, nothing called by hand"
+					if = {
+						limit = { 195 = { has_state_category = PUSSR_postindustrial_megalopolis } }
+						log = "PUSSRTEST M ok: the day after: level 2: the former metropolis becomes post-industrial (daily, not at the step)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR M the day after: level 2: the former metropolis becomes post-industrial: NOT true"
+					}
+					195 = {
+						set_temp_variable = { t_r = state_population_k }
+						divide_temp_variable = { t_r = PUSSR_t_pop }
+						log = "PUSSRTEST M Leningrad population in thousands: before [?PUSSR_t_pop] now [?state_population_k] ratio [?t_r]"
+					}
+					if = {
+						limit = { check_variable = { t_r > 1.0950 } check_variable = { t_r < 1.1050 } }
+						log = "PUSSRTEST M ok: the day after: a health cluster: +10% population of the state"
+					}
+					else = {
+						log = "PUSSRTEST ERROR M the day after: a health cluster: +10% population of the state: NOT true"
+					}
+					if = {
+						limit = { 195 = { has_state_flag = PUSSR_health_done } }
+						log = "PUSSRTEST M ok: the cluster of Leningrad is counted once (flag)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR M the cluster of Leningrad is counted once (flag): NOT true"
+					}
+				}
 			}
 		}
 	}
@@ -343,6 +386,40 @@ on_actions = {
 			else_if = {
 				limit = { check_variable = { PUSSR_t_step = 4 } }
 				log = "PUSSRTEST M step 4"
+				# the fillers: the urban complex is allowed since step 3, the day count has put one level into every megalopolis
+				219 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } }
+				log = "PUSSRTEST M the filler in Moscow: level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } 219 = { has_state_category = megalopolis } }
+					log = "PUSSRTEST M ok: Moscow: one of the two cells is taken by the filler, it is still a megalopolis"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Moscow: one of the two cells is taken by the filler, it is still a megalopolis: NOT true"
+				}
+				64 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } }
+				log = "PUSSRTEST M the filler in Brandenburg (German): level [?t_l]"
+				if = {
+					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
+					log = "PUSSRTEST M ok: a megalopolis of another country has the filler too (Brandenburg)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M a megalopolis of another country has the filler too (Brandenburg): NOT true"
+				}
+				195 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } }
+				if = {
+					limit = { check_variable = { t_l < 0.5000 } }
+					log = "PUSSRTEST M ok: no filler in Leningrad (a metropolis can still be raised twice)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M no filler in Leningrad (a metropolis can still be raised twice): level [?t_l]"
+				}
+				if = {
+					limit = { 219 = { can_construct_building = PUSSR_urban_complex } }
+					log = "PUSSRTEST M probe: Moscow can take the second level of the urban complex: true"
+				}
+				else = {
+					log = "PUSSRTEST M probe: Moscow can take the second level of the urban complex: false"
+				}
 				set_temp_variable = { t_d = modifier@special_project_speed_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_sp }
 				log = "PUSSRTEST M one computing centre: special projects +0.075: before [?PUSSR_t_sp] change [?t_d]"
@@ -432,6 +509,22 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR M level 1: the megalopolis becomes post-industrial: NOT true"
 				}
+				219 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } set_temp_variable = { t_f = PUSSR_urban_filler } set_temp_variable = { t_n = PUSSR_urban_done } }
+				log = "PUSSRTEST M Moscow after the player's level: levels [?t_l], fillers [?t_f], raises given [?t_n]"
+				if = {
+					limit = { check_variable = { t_l > 1.5000 } check_variable = { t_l < 2.5000 } check_variable = { t_f > 0.5000 } check_variable = { t_f < 1.5000 } check_variable = { t_n > 0.5000 } check_variable = { t_n < 1.5000 } }
+					log = "PUSSRTEST M ok: Moscow: the filler and the level of the player are two levels, one raise"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Moscow: the filler and the level of the player are two levels, one raise: NOT true"
+				}
+				if = {
+					limit = { NOT = { 219 = { can_construct_building = PUSSR_urban_complex } } }
+					log = "PUSSRTEST M ok: Moscow has no free cell of the urban complex any more"
+				}
+				else = {
+					log = "PUSSRTEST M probe: Moscow still reports a free cell of the urban complex (can_construct_building)"
+				}
 			}
 			else_if = {
 				limit = { check_variable = { PUSSR_t_step = 7 } }
@@ -456,30 +549,32 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR M the ribbon of the parks: day [?PUSSR_sci_bt_day] parks [?PUSSR_park_states^num] step [?PUSSR_sci_ribbon]"
 				}
+				# nothing is called by hand: the mod counts the buildings on the change of the day; the day handler
+				# above checks the category and the population two days from now
+				195 = { set_variable = { PUSSR_t_pop = state_population_k } }
 				195 = { add_building_construction = { type = PUSSR_urban_complex level = 1 instant_build = yes } }
-				PUSSR_science_update_effect = yes
+				195 = { add_building_construction = { type = PUSSR_health_cluster level = 1 instant_build = yes } }
 				if = {
-					limit = { 195 = { has_state_category = PUSSR_postindustrial_megalopolis } }
-					log = "PUSSRTEST M ok: level 2: the former metropolis becomes post-industrial"
+					limit = { 195 = { has_state_category = megalopolis } NOT = { 195 = { has_state_flag = PUSSR_health_done } } }
+					log = "PUSSRTEST M ok: right after the building nothing has changed yet (the effect comes with the change of the day)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M level 2: the former metropolis becomes post-industrial: NOT true"
+					log = "PUSSRTEST M probe: right after the building the category or the population changed at once"
 				}
-				195 = { set_variable = { PUSSR_t_mp = modifier@local_manpower } }
-				195 = { add_building_construction = { type = PUSSR_health_cluster level = 1 instant_build = yes } }
-				PUSSR_science_update_effect = yes
+				set_variable = { PUSSR_t_wait = 2 }
 			}
 			else_if = {
 				limit = { check_variable = { PUSSR_t_step = 8 } }
 				log = "PUSSRTEST M step 8"
-				195 = { set_temp_variable = { t_mp = modifier@local_manpower } subtract_from_temp_variable = { t_mp = PUSSR_t_mp } }
-				log = "PUSSRTEST M health cluster: local manpower change [?t_mp]"
+				# the day handler checked the +10% two days after the cluster; a week later it must still be +10%, not more
+				195 = { set_temp_variable = { t_r = state_population_k } divide_temp_variable = { t_r = PUSSR_t_pop } }
+				log = "PUSSRTEST M health cluster: population of Leningrad against the day before the cluster, ratio [?t_r]"
 				if = {
-					limit = { check_variable = { t_mp > 0.0980 } check_variable = { t_mp < 0.1020 } }
-					log = "PUSSRTEST M ok: a health cluster: +10% population of the state"
+					limit = { check_variable = { t_r > 1.0950 } check_variable = { t_r < 1.1050 } }
+					log = "PUSSRTEST M ok: a health cluster: +10% population of the state, once (a week later)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M a health cluster: +10% population of the state: NOT true"
+					log = "PUSSRTEST ERROR M a health cluster: +10% population of the state, once (a week later): NOT true"
 				}
 				log = "PUSSRTEST M factories worth of energy [?PUSSR_sci_factories], controlled factories [?num_of_controlled_factories], all [?num_of_factories], energy modifier [?PUSSR_sci_energy]"
 				if = {
@@ -554,13 +649,13 @@ on_actions = {
 				219 = { remove_building = { type = PUSSR_urban_complex level = 1 } }
 				PUSSR_science_update_effect = yes
 				219 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } }
-				log = "PUSSRTEST M an urban level lost in Moscow: level [?t_l]"
+				log = "PUSSRTEST M an urban level lost in Moscow: level [?t_l] (two stood there: the filler and the player's)"
 				if = {
-					limit = { check_variable = { t_l > -0.5000 } check_variable = { t_l < 0.5000 } }
-					log = "PUSSRTEST M ok: an urban level lost in Moscow"
+					limit = { check_variable = { t_l > 0.5000 } check_variable = { t_l < 1.5000 } }
+					log = "PUSSRTEST M ok: an urban level lost in Moscow (one is left)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M an urban level lost in Moscow: NOT true"
+					log = "PUSSRTEST ERROR M an urban level lost in Moscow (one is left): NOT true"
 				}
 				if = {
 					limit = { 219 = { has_state_category = PUSSR_postindustrial_megalopolis } }
@@ -578,11 +673,20 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR M rebuilding raises nothing again: NOT true"
 				}
+				219 = { set_temp_variable = { t_l = building_level@PUSSR_urban_complex } set_temp_variable = { t_f = PUSSR_urban_filler } set_temp_variable = { t_n = PUSSR_urban_done } }
+				log = "PUSSRTEST M Moscow after the rebuilding: levels [?t_l], fillers [?t_f], raises given [?t_n]"
+				if = {
+					limit = { check_variable = { t_l > 1.5000 } check_variable = { t_l < 2.5000 } check_variable = { t_f > 0.5000 } check_variable = { t_f < 1.5000 } check_variable = { t_n > 0.5000 } check_variable = { t_n < 1.5000 } }
+					log = "PUSSRTEST M ok: rebuilding gives no second raise and no second filler (two levels, one filler, one raise)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M rebuilding gives no second raise and no second filler (two levels, one filler, one raise): NOT true"
+				}
 			}
 			else_if = {
 				limit = { check_variable = { PUSSR_t_step = 10 } }
 				log = "PUSSRTEST M step 10"
-				219 = { set_variable = { PUSSR_t_mp = modifier@local_manpower } }
+				219 = { set_variable = { PUSSR_t_pop = state_population_k } }
 				219 = { add_building_construction = { type = PUSSR_ntk_park level = 1 instant_build = yes } }
 				219 = { add_building_construction = { type = PUSSR_health_cluster level = 1 instant_build = yes } }
 				PUSSR_science_update_effect = yes
@@ -614,10 +718,10 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR M stacking: two computing centres and two pairs: NOT true"
 				}
-				219 = { set_temp_variable = { t_mp = modifier@local_manpower } subtract_from_temp_variable = { t_mp = PUSSR_t_mp } }
-				log = "PUSSRTEST M second health cluster: local manpower change in Moscow [?t_mp]"
+				219 = { set_temp_variable = { t_r = state_population_k } divide_temp_variable = { t_r = PUSSR_t_pop } }
+				log = "PUSSRTEST M second health cluster: population of Moscow against the day before it, ratio [?t_r]"
 				if = {
-					limit = { check_variable = { t_mp > 0.0980 } check_variable = { t_mp < 0.1020 } }
+					limit = { check_variable = { t_r > 1.0950 } check_variable = { t_r < 1.1050 } }
 					log = "PUSSRTEST M ok: stacking: the second cluster gives Moscow +10% too"
 				}
 				else = {

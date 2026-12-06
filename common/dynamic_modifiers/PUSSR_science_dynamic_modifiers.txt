@@ -1,7 +1,7 @@
 ###############################################################################
 # Progressive USSR - science direction: what the buildings of the area give or
 # take and the game cannot give through the building itself. The variables are
-# counted once a week (PUSSR_science_update_effect).
+# counted every day (PUSSR_science_update_effect).
 ###############################################################################
 PUSSR_science_infrastructure = {
 	enable = { always = yes }

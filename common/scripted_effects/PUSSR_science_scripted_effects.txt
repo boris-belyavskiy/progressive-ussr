@@ -2,23 +2,40 @@
 # Progressive USSR - science direction: effects.
 #
 # The game gives a building its modifiers but no energy use, no breakthrough
-# progress and no 125% of a park and a computing centre in one state. Once a
-# week the USSR counts the buildings of the area (PUSSR_science_weekly_effect)
-# and writes the sums into the dynamic modifier PUSSR_science_infrastructure.
+# progress, no 125% of a park and a computing centre in one state, no one-time
+# population and no raise of the state category. Every day (change of the day,
+# the author, 5 December) the USSR counts the buildings of the area
+# (PUSSR_science_update_effect from on_daily_SOV) and writes the sums into the
+# dynamic modifier PUSSR_science_infrastructure.
 ###############################################################################
 
-# COUNTRY scope (SOV): count the buildings, raise the state categories and refresh the modifier
+# COUNTRY scope (SOV), every day: count the buildings, fill the free cells of the megalopolises, raise the state
+# categories, give the population of the health clusters and refresh the modifier
 PUSSR_science_update_effect = {
 	set_temp_variable = { t_parks = 0 }
 	set_temp_variable = { t_centres = 0 }
 	set_temp_variable = { t_pairs = 0 }
 	set_temp_variable = { t_urban = 0 }
 	set_temp_variable = { t_health = 0 }
+
+	# the cells of the urban complex that nothing can raise any more are taken by a filler in every megalopolis
+	# of the map, not only in ours (the author, 5 December): the engine has no cap of levels for one state
+	if = {
+		limit = { has_tech = PUSSR_urban_complex_tech }
+		every_state = {
+			limit = {
+				OR = {
+					has_state_category = megalopolis
+					has_state_category = PUSSR_postindustrial_megalopolis
+				}
+			}
+			PUSSR_urban_filler_effect = yes
+		}
+	}
+
 	every_controlled_state = {
 		if = { limit = { PUSSR_ntk_park > 0 } add_to_temp_variable = { t_parks = 1 } }
 		if = { limit = { PUSSR_computing_centre > 0 } add_to_temp_variable = { t_centres = 1 } }
-		if = { limit = { PUSSR_urban_complex > 1 } add_to_temp_variable = { t_urban = 2 } }
-		else_if = { limit = { PUSSR_urban_complex > 0 } add_to_temp_variable = { t_urban = 1 } }
 		if = { limit = { PUSSR_health_cluster > 0 } add_to_temp_variable = { t_health = 1 } }
 		if = {
 			limit = {
@@ -28,6 +45,8 @@ PUSSR_science_update_effect = {
 			add_to_temp_variable = { t_pairs = 1 }
 		}
 		PUSSR_raise_urban_category_effect = yes
+		add_to_temp_variable = { t_urban = PUSSR_urban_real } # levels the player built: a filler costs no energy
+		PUSSR_health_population_effect = yes
 	}
 	set_variable = { PUSSR_sci_parks = t_parks }
 	set_variable = { PUSSR_sci_centres = t_centres }
@@ -51,7 +70,7 @@ PUSSR_science_update_effect = {
 	}
 
 	# the 125% of a park and a computing centre in one state: the centre gives 7.5% from the building,
-	# a quarter of it (1.875%) is added here; the quarter of the park is added in the weekly effect
+	# a quarter of it (1.875%) is added here
 	set_variable = { PUSSR_sci_sp_speed = t_pairs }
 	multiply_variable = { PUSSR_sci_sp_speed = 1.875 }
 	divide_variable = { PUSSR_sci_sp_speed = 100 }
@@ -80,12 +99,6 @@ PUSSR_science_update_effect = {
 		limit = { has_dynamic_modifier = { modifier = PUSSR_science_infrastructure } }
 		remove_dynamic_modifier = { modifier = PUSSR_science_infrastructure }
 	}
-}
-
-# COUNTRY scope (SOV), once a week: the update of the buildings (the breakthrough progress of the parks is daily:
-# PUSSR_parks_daily_effect)
-PUSSR_science_weekly_effect = {
-	PUSSR_science_update_effect = yes
 }
 
 # COUNTRY scope (SOV), at the start of the game: the variables the ribbon of the parks shows, so that its texts
@@ -156,18 +169,80 @@ PUSSR_parks_daily_effect = {
 	}
 }
 
-# STATE scope: one category up for every level of the urban complex that has not raised it yet. Losing a level
-# (bombs, capture) takes nothing back; rebuilding it raises nothing again.
+# STATE scope: one category up for every level of the urban complex that the player built and that has not raised
+# the category yet (a filler level, PUSSR_urban_filler, raises nothing). Losing a level (bombs, capture) takes
+# nothing back; rebuilding it raises nothing again. PUSSR_urban_real is the number of the levels the player built.
 PUSSR_raise_urban_category_effect = {
+	set_variable = { PUSSR_urban_real = building_level@PUSSR_urban_complex }
+	subtract_from_variable = { PUSSR_urban_real = PUSSR_urban_filler }
+	if = {
+		limit = { check_variable = { PUSSR_urban_real < 0 } }
+		set_variable = { PUSSR_urban_real = 0 }
+	}
 	while_loop_effect = {
-		limit = {
-			OR = {
-				AND = { PUSSR_urban_complex > 1 check_variable = { PUSSR_urban_done < 2 } }
-				AND = { PUSSR_urban_complex > 0 check_variable = { PUSSR_urban_done < 1 } }
-			}
-		}
+		limit = { check_variable = { PUSSR_urban_real > PUSSR_urban_done } }
 		add_to_variable = { PUSSR_urban_done = 1 }
 		PUSSR_upgrade_state_category_effect = yes
+	}
+}
+
+# STATE scope, a megalopolis or a post-industrial one, of any owner: the urban complex has two cells, and a
+# megalopolis can be raised only once more (to post-industrial), a post-industrial one not at all, so the cells
+# that no level of the player could use are taken at once by a filler level (the author, 5 December: "one is
+# taken at once in all megalopolises on the map"). The filler gives no bonus and costs no energy. The cells of
+# use are two minus the raises this state already got from the complex (PUSSR_urban_done) minus the raises left
+# (one in a megalopolis); fillers are only added, never taken away, PUSSR_urban_filler counts them.
+PUSSR_urban_filler_effect = {
+	set_temp_variable = { t_lv = building_level@PUSSR_urban_complex }
+	if = {
+		limit = { check_variable = { PUSSR_urban_filler > t_lv } } # a filler was destroyed: it is put again
+		set_variable = { PUSSR_urban_filler = t_lv }
+	}
+	set_temp_variable = { t_want = 2 }
+	subtract_from_temp_variable = { t_want = PUSSR_urban_done }
+	if = {
+		limit = { has_state_category = megalopolis }
+		subtract_from_temp_variable = { t_want = 1 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_urban_filler < t_want } }
+		PUSSR_urban_add_filler_effect = yes
+	}
+	if = {
+		limit = { check_variable = { PUSSR_urban_filler < t_want } }
+		PUSSR_urban_add_filler_effect = yes
+	}
+}
+
+# STATE scope: one filler level; counted only when the level really appeared
+PUSSR_urban_add_filler_effect = {
+	set_temp_variable = { t_before = building_level@PUSSR_urban_complex }
+	add_building_construction = {
+		type = PUSSR_urban_complex
+		level = 1
+		instant_build = yes
+	}
+	set_temp_variable = { t_after = building_level@PUSSR_urban_complex }
+	if = {
+		limit = { check_variable = { t_after > t_before } }
+		add_to_variable = { PUSSR_urban_filler = 1 }
+	}
+}
+
+# STATE scope, every day: the health cluster adds 10% to the population of its state once (the author, 5
+# December; the modifier local_manpower is only the share of the population that can be drafted). A destroyed
+# cluster takes nothing back, a rebuilt one adds nothing again (the flag stays): like the category of the urban
+# complex. state_population_k is in thousands, 10% of the people is a hundred per thousand.
+PUSSR_health_population_effect = {
+	if = {
+		limit = {
+			PUSSR_health_cluster > 0
+			NOT = { has_state_flag = PUSSR_health_done }
+		}
+		set_state_flag = PUSSR_health_done
+		set_temp_variable = { t_pop = state_population_k }
+		multiply_temp_variable = { t_pop = 100 }
+		add_manpower = t_pop
 	}
 }
 
