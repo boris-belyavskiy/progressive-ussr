@@ -54,11 +54,21 @@ focus = {
 		# the five year plan in force becomes the new plan: same variables, all bonuses kept
 		custom_effect_tooltip = PUSSR_plan_replaces_fyp_tt
 		hidden_effect = { PUSSR_replace_five_year_plan_effect = yes }
-		if = {
-			limit = { has_idea = PUSSR_socialist_economy }
+		# the change of the law is shown from the start of the game, before the law is there (the author,
+		# 5 December): the tooltip apart from the swap, as the vanilla SOV_military_reorganization
+		effect_tooltip = {
 			swap_ideas = {
 				remove_idea = PUSSR_socialist_economy
 				add_idea = PUSSR_socialist_economy_2
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_idea = PUSSR_socialist_economy }
+				swap_ideas = {
+					remove_idea = PUSSR_socialist_economy
+					add_idea = PUSSR_socialist_economy_2
+				}
 			}
 		}
 		custom_effect_tooltip = PUSSR_plan_new_factory_tt
@@ -191,11 +201,19 @@ focus = {
 			add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 }
 			force_update_dynamic_modifier = yes
 		}
-		if = {
-			limit = { has_idea = PUSSR_socialist_economy_2 }
+		effect_tooltip = {
 			swap_ideas = {
 				remove_idea = PUSSR_socialist_economy_2
 				add_idea = PUSSR_socialist_economy_3
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_idea = PUSSR_socialist_economy_2 }
+				swap_ideas = {
+					remove_idea = PUSSR_socialist_economy_2
+					add_idea = PUSSR_socialist_economy_3
+				}
 			}
 		}
 	}
@@ -938,11 +956,19 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		if = {
-			limit = { has_idea = PUSSR_socialist_economy_3 }
+		effect_tooltip = {
 			swap_ideas = {
 				remove_idea = PUSSR_socialist_economy_3
 				add_idea = PUSSR_socialist_economy_4
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_idea = PUSSR_socialist_economy_3 }
+				swap_ideas = {
+					remove_idea = PUSSR_socialist_economy_3
+					add_idea = PUSSR_socialist_economy_4
+				}
 			}
 		}
 		custom_effect_tooltip = PUSSR_plan_wages_tt

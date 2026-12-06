@@ -22,6 +22,14 @@ on_actions = {
 				limit = { check_variable = { PUSSR_t_step = 1 } }
 				set_variable = { PUSSR_t_pm = modifier@consumer_goods_expected_value }
 				log = "PUSSRTEST L consumer goods with partial mobilisation: [?PUSSR_t_pm]"
+				# the factory conditions of the focuses count dockyards too (85 at the start; 79 without them)
+				if = {
+					limit = { num_of_factories > 79 }
+					log = "PUSSRTEST L ok: all factories are counted, dockyards too: [?num_of_factories]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR all factories are counted, dockyards too: only [?num_of_factories]"
+				}
 				if = {
 					limit = { NOT = { has_available_idea_with_traits = { idea = iron_lazar limit = 0 characters = yes } } }
 					log = "PUSSRTEST L ok: Kaganovich is not available before the plan"
