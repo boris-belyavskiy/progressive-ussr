@@ -88,10 +88,13 @@ PUSSR_doctrine_choice_grand_battleplan_effect = {
 	set_grand_doctrine = grand_battleplan
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
-		remove_trait = {
-			character = SOV_georgy_zhukov
-			slot = theorist
-			trait = mass_assault_expert
+		if = {
+			limit = { SOV_georgy_zhukov = { has_trait = mass_assault_expert } }
+			remove_trait = {
+				character = SOV_georgy_zhukov
+				slot = theorist
+				trait = mass_assault_expert
+			}
 		}
 		add_trait = {
 			character = SOV_georgy_zhukov
@@ -105,10 +108,13 @@ PUSSR_doctrine_choice_mobile_warfare_effect = {
 	set_grand_doctrine = new_mobile_warfare
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
-		remove_trait = {
-			character = SOV_georgy_zhukov
-			slot = theorist
-			trait = mass_assault_expert
+		if = {
+			limit = { SOV_georgy_zhukov = { has_trait = mass_assault_expert } }
+			remove_trait = {
+				character = SOV_georgy_zhukov
+				slot = theorist
+				trait = mass_assault_expert
+			}
 		}
 		add_trait = {
 			character = SOV_georgy_zhukov
@@ -122,10 +128,13 @@ PUSSR_doctrine_choice_superior_firepower_effect = {
 	set_grand_doctrine = superior_firepower
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
-		remove_trait = {
-			character = SOV_georgy_zhukov
-			slot = theorist
-			trait = mass_assault_expert
+		if = {
+			limit = { SOV_georgy_zhukov = { has_trait = mass_assault_expert } }
+			remove_trait = {
+				character = SOV_georgy_zhukov
+				slot = theorist
+				trait = mass_assault_expert
+			}
 		}
 		add_trait = {
 			character = SOV_georgy_zhukov
