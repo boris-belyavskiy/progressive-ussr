@@ -450,7 +450,7 @@ on_actions = {
 					log = "PUSSRTEST ERROR M a paired park: 0.08 percent of a breakthrough a day: NOT true"
 				}
 				if = {
-					limit = { check_variable = { PUSSR_sci_bt_day > 0.0799 } check_variable = { PUSSR_sci_bt_day < 0.0801 } check_variable = { PUSSR_park_states^num = 1 } check_variable = { PUSSR_sci_ribbon = 1 } }
+					limit = { check_variable = { PUSSR_sci_bt_day > 0.0799 } check_variable = { PUSSR_sci_bt_day < 0.0801 } check_variable = { PUSSR_park_states^num = 1 } check_variable = { PUSSR_sci_parks_n = 1 } check_variable = { PUSSR_sci_ribbon = 1 } }
 					log = "PUSSRTEST M ok: the ribbon of the parks: 0.08 a day, one park listed, speed step 1"
 				}
 				else = {
@@ -652,7 +652,7 @@ on_actions = {
 					log = "PUSSRTEST ERROR M stacking: two paired parks give 0.16 percent a day: NOT true"
 				}
 				if = {
-					limit = { check_variable = { PUSSR_sci_bt_day > 0.1599 } check_variable = { PUSSR_sci_bt_day < 0.1601 } check_variable = { PUSSR_park_states^num = 2 } check_variable = { PUSSR_sci_ribbon = 1 } }
+					limit = { check_variable = { PUSSR_sci_bt_day > 0.1599 } check_variable = { PUSSR_sci_bt_day < 0.1601 } check_variable = { PUSSR_park_states^num = 2 } check_variable = { PUSSR_sci_parks_n = 2 } check_variable = { PUSSR_sci_ribbon = 1 } }
 					log = "PUSSRTEST M ok: the ribbon of the parks: 0.16 a day, two parks listed, speed step 1"
 				}
 				else = {

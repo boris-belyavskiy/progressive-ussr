@@ -17,10 +17,43 @@ guiTypes = {
 			position = { x = 70 y = 10 }
 			font = "hoi_16mbs"
 			text = "PUSSR_parks_ribbon_label"
-			maxWidth = 350
+			maxWidth = 292
 			maxHeight = 30
 			format = left
 			alwaystransparent = yes
+		}
+
+		# the number of the parks built, next to the ribbon on the left; its tooltip lists the parks by region
+		containerWindowType = {
+			name = "PUSSR_parks_count_box"
+			position = { x = 364 y = 3 }
+			size = { width = 58 height = 30 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_mini_bg"
+			}
+
+			instantTextboxType = {
+				name = "PUSSR_parks_count_num"
+				position = { x = 3 y = 7 }
+				font = "hoi_16mbs"
+				text = "PUSSR_parks_count_num"
+				maxWidth = 52
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "PUSSR_parks_count_hit"
+				font = "hoi_16mbs"
+				position = { x = 0 y = 0 }
+				maxWidth = 58
+				maxHeight = 30
+				pdx_tooltip = "PUSSR_parks_count_tt"
+			}
 		}
 
 		containerWindowType = {
@@ -83,6 +116,7 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "PUSSR_parks_ribbon_hit"
+				font = "hoi_16mbs"
 				position = { x = 0 y = 0 }
 				maxWidth = 65
 				maxHeight = 30

@@ -57,8 +57,8 @@
 Строки со словами: `scripted_localisation_countries_RU_loc`, Failed to rename autosave, AI tried to post an invalid
 command, LAR_Spain promote_character. В сценариях с повторным включением паранойи — remove_trait и add_trait
 «Глава НКВД», add_country_leader_trait «Политическая паранойя». Четыре строки set_nationality already has an advisor
-role при гражданской войне безвредны. Одна строка No font with name появляется при открытых окнах игры в режиме
-отладки; источник не найден, на игру не влияет.
+role при гражданской войне безвредны. Строка No font with name — у текстового поля нашего окна нет `font`
+(поле для подсказки тоже его требует; 05.12.2026 лента парков исправлена, новых таких строк быть не должно).
 
 ## Осмотр глазами
 

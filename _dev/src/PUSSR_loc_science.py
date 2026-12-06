@@ -50,17 +50,25 @@ SECTIONS = [
         ('PUSSR_parks_ribbon_label', 'Парки Научно-Технической Кооперации', 'Science and Technology Cooperation Parks'),
         ('PUSSR_parks_ribbon_num', '[SOV.PUSSR_GetParksDay]', '[SOV.PUSSR_GetParksDay]'),
         ('PUSSR_parks_day_fmt', '+[?SOV.PUSSR_sci_bt_day|2]%', '+[?SOV.PUSSR_sci_bt_day|2]%'),
+        # from 10% a day the ribbon shows whole percents only (the author, 05.12.2026)
+        ('PUSSR_parks_day_big', '+[?SOV.PUSSR_sci_bt_day|0]%', '+[?SOV.PUSSR_sci_bt_day|0]%'),
         ('PUSSR_parks_day_none', '0%', '0%'),
+        ('PUSSR_parks_count_num', '[?SOV.PUSSR_sci_parks_n|0]', '[?SOV.PUSSR_sci_parks_n|0]'),
         ('PUSSR_parks_sum_have',
          '\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! прогресса прорыва в день во всех направлениях',
          '\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! breakthrough progress a day in every area'),
         ('PUSSR_parks_sum_none', '\nПостроенных парков нет', '\nNo parks built'),
         ('PUSSR_parks_more', '\nи ещё [?SOV.PUSSR_sci_bt_more|0]', '\nand [?SOV.PUSSR_sci_bt_more|0] more'),
         ('PUSSR_empty', '', ''),
+        # the tooltip of the ribbon: the progress of the parks a day only; the list of the parks is in the tooltip of
+        # the box with their number, to the left of the ribbon (the author, 05.12.2026)
         ('PUSSR_parks_ribbon_tt',
-         'Парки Научно-Технической Кооперации[SOV.PUSSR_GetParksSum]' + ''.join(
+         'Парки Научно-Технической Кооперации[SOV.PUSSR_GetParksSum]',
+         'Science and Technology Cooperation Parks[SOV.PUSSR_GetParksSum]'),
+        ('PUSSR_parks_count_tt',
+         'Построено парков научно-технической кооперации: §Y[?SOV.PUSSR_sci_parks_n|0]§!' + ''.join(
              f'[SOV.PUSSR_GetParkLine{i}]' for i in range(PARK_LINES)) + '[SOV.PUSSR_GetParksMore]',
-         'Science and Technology Cooperation Parks[SOV.PUSSR_GetParksSum]' + ''.join(
+         'Science and technology cooperation parks built: §Y[?SOV.PUSSR_sci_parks_n|0]§!' + ''.join(
              f'[SOV.PUSSR_GetParkLine{i}]' for i in range(PARK_LINES)) + '[SOV.PUSSR_GetParksMore]'),
     ] + [(f'PUSSR_park_line_{i}',
           f'\n[?SOV.PUSSR_park_states^{i}.GetName]: §G+[?SOV.PUSSR_park_bt^{i}|2]%§!',

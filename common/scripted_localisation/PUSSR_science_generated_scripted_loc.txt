@@ -6,6 +6,10 @@
 defined_text = {
 	name = PUSSR_GetParksDay
 	text = {
+		trigger = { check_variable = { PUSSR_sci_bt_day > 9.99 } }
+		localization_key = PUSSR_parks_day_big
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_sci_bt_day > 0 } }
 		localization_key = PUSSR_parks_day_fmt
 	}

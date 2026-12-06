@@ -804,6 +804,9 @@ def patch_facility_roster_gui(text, ver):
                               ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 57'),
                               ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 57')):  # the number stood on the word in Russian
         text = in_gui_element(text, element, [(f'position = {{ {old} }}', f'position = {{ {new} }} # PUSSR')], where)
+    # the cards of the built complexes start below the whole block: one row for the fifth area, one for the parks
+    text = in_gui_element(text, 'program_list_window', [
+        ('position = { x = 0 y=235 }', 'position = { x = 0 y=309 } # PUSSR: two rows lower')], where)
     return GUI_HEADER % ver + text
 
 
@@ -977,7 +980,8 @@ def gen_science_scripted_loc():
         return '\n'.join(out)
 
     out = [head,
-           block('PUSSR_GetParksDay', [('check_variable = { PUSSR_sci_bt_day > 0 }', 'PUSSR_parks_day_fmt'),
+           block('PUSSR_GetParksDay', [('check_variable = { PUSSR_sci_bt_day > 9.99 }', 'PUSSR_parks_day_big'),
+                                       ('check_variable = { PUSSR_sci_bt_day > 0 }', 'PUSSR_parks_day_fmt'),
                                        ('', 'PUSSR_parks_day_none')]),
            block('PUSSR_GetParksSum', [('check_variable = { PUSSR_sci_bt_day > 0 }', 'PUSSR_parks_sum_have'),
                                        ('', 'PUSSR_parks_sum_none')]),

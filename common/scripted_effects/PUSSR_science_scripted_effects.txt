@@ -93,6 +93,7 @@ PUSSR_science_weekly_effect = {
 # trial of 05.12.2026)
 PUSSR_parks_init_effect = {
 	set_variable = { PUSSR_sci_bt_day = 0 }
+	set_variable = { PUSSR_sci_parks_n = 0 }
 	set_variable = { PUSSR_sci_ribbon = 0 }
 	set_variable = { PUSSR_sci_bt_more = 0 }
 	set_variable = { PUSSR_sci_gui = 0 }
@@ -123,6 +124,7 @@ PUSSR_parks_daily_effect = {
 		add_to_array = { SOV.PUSSR_park_bt = t_one }
 	}
 	set_variable = { PUSSR_sci_bt_day = t_day }
+	set_variable = { PUSSR_sci_parks_n = PUSSR_park_states^num } # the number in the box next to the ribbon
 	set_variable = { PUSSR_sci_bt_more = 0 }
 	if = {
 		limit = { check_variable = { PUSSR_park_states^num > 20 } }
