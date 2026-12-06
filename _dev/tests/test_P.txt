@@ -100,6 +100,249 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 42: the vanilla line of experience loss is unchanged: NOT true"
 				}
+				# ---- stage 3: the stockpile for the exercises, the opinions, the focuses 57-62, the four exercises
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 40000 producer = SOV }
+				add_equipment_to_stockpile = { type = support_equipment amount = 3000 producer = SOV }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 3000 producer = SOV }
+				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 800 producer = SOV }
+				log = "PUSSRTEST P stockpile: rifles [?num_equipment@infantry_equipment], support [?num_equipment@support_equipment], artillery [?num_equipment@artillery_equipment], light tanks [?num_equipment@light_tank_chassis]"
+				if = { limit = { has_army_manpower = { size > 749999 } } log = "PUSSRTEST P the army has 750 thousand: yes" }
+				else = { log = "PUSSRTEST P the army has 750 thousand: no" }
+				if = { limit = { country_exists = ENG ENG = { has_opinion = { target = SOV value > 49 } } } log = "PUSSRTEST P opinion of Britain about us over 49: yes" }
+				else = { log = "PUSSRTEST P opinion of Britain about us over 49: no (the focus is not available at the start)" }
+				if = { limit = { has_equipment = { light_tank_chassis > 499 } } log = "PUSSRTEST P ok: has_equipment sees 500 light tanks by the archetype" }
+				else = { log = "PUSSRTEST ERROR has_equipment sees 500 light tanks by the archetype: NOT true" }
+				set_variable = { PUSSR_t_plan0 = modifier@max_planning_factor }
+				set_variable = { PUSSR_t_sup0 = modifier@supply_consumption_factor }
+				set_variable = { PUSSR_t_orgmod0 = modifier@army_org_factor }
+				set_variable = { PUSSR_t_rec0 = modifier@army_morale_factor }
+				set_variable = { PUSSR_t_amph0 = modifier@amphibious_invasion }
+				set_variable = { PUSSR_t_brk0 = modifier@breakthrough_factor }
+				set_variable = { PUSSR_t_rein0 = modifier@land_reinforce_rate }
+				set_variable = { PUSSR_t_inf0 = num_equipment@infantry_equipment }
+				set_variable = { PUSSR_t_sup_eq0 = num_equipment@support_equipment }
+				set_variable = { PUSSR_t_art0 = num_equipment@artillery_equipment }
+				set_variable = { PUSSR_t_tank0 = num_equipment@light_tank_chassis }
+				complete_national_focus = PUSSR_doctrine_review
+				complete_national_focus = PUSSR_unity_of_command
+				complete_national_focus = PUSSR_study_british_experience
+				complete_national_focus = PUSSR_study_american_experience
+				complete_national_focus = PUSSR_study_german_experience
+				complete_national_focus = PUSSR_study_japanese_experience
+				activate_decision = PUSSR_exercise_british
+				activate_decision = PUSSR_exercise_american
+				activate_decision = PUSSR_exercise_german
+				activate_decision = PUSSR_exercise_japanese
+			}
+
+			# ---- step 3: focuses 57, 58, 59-62 in force; the exercises are under way (60 days)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				log = "PUSSRTEST P the Red Army lines: mastery [?SOV_the_red_army_mastery_loss_factor], conscription [?SOV_the_red_army_conscription_factor], organisation [?SOV_the_red_army_army_org_factor], experience [?PUSSR_ra_xp]"
+				if = {
+					limit = {
+						check_variable = { SOV_the_red_army_mastery_loss_factor > -0.1015 }
+						check_variable = { SOV_the_red_army_mastery_loss_factor < -0.0985 }
+						check_variable = { SOV_the_red_army_conscription_factor > 0.0985 }
+						check_variable = { SOV_the_red_army_conscription_factor < 0.1015 }
+						check_variable = { PUSSR_ra_xp > 0.0985 }
+						check_variable = { PUSSR_ra_xp < 0.1015 }
+					}
+					log = "PUSSRTEST P ok: focus 57: mastery +5%, conscription +10%, experience +5% more"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 57: mastery +5%, conscription +10%, experience +5% more: NOT true"
+				}
+				if = {
+					limit = { has_idea = PUSSR_politicized_military_2 NOT = { has_idea = SOV_politicized_military } }
+					log = "PUSSRTEST P ok: focus 58: our Politicised Army, the vanilla one is gone"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 58: our Politicised Army, the vanilla one is gone: NOT true"
+				}
+				if = {
+					limit = { NOT = { has_idea = PUSSR_foreign_study_ns } has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } }
+					log = "PUSSRTEST P ok: focuses 59-62: Lessons of War is there, the debt of the study is gone"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 59-62: Lessons of War is there, the debt of the study is gone: NOT true"
+				}
+				if = {
+					limit = {
+						check_variable = { PUSSR_low_planning > 0.0985 } check_variable = { PUSSR_low_planning < 0.1015 }
+						check_variable = { PUSSR_low_supply > -0.1015 } check_variable = { PUSSR_low_supply < -0.0985 }
+						check_variable = { PUSSR_low_org > 0.0485 } check_variable = { PUSSR_low_org < 0.0515 }
+						check_variable = { PUSSR_low_recovery > 0.0985 } check_variable = { PUSSR_low_recovery < 0.1015 }
+					}
+					log = "PUSSRTEST P ok: focuses 59-62: planning +10%, supply -10%, organisation +5%, recovery +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 59-62: planning +10%, supply -10%, organisation +5%, recovery +10%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@max_planning_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_plan0 }
+				log = "PUSSRTEST P planning in force: before [?PUSSR_t_plan0] now [?modifier@max_planning_factor]"
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST P ok: the planning factor in force +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the planning factor in force +10%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@army_morale_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_rec0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST P ok: the division recovery rate in force +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the division recovery rate in force +10%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@supply_consumption_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sup0 }
+				if = {
+					limit = { check_variable = { t_d > -0.1015 } check_variable = { t_d < -0.0985 } }
+					log = "PUSSRTEST P ok: the supply consumption in force -10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the supply consumption in force -10%: NOT true"
+				}
+				# the exercises took the equipment at the start
+				set_temp_variable = { t_d = num_equipment@infantry_equipment }
+				subtract_from_temp_variable = { t_d = PUSSR_t_inf0 }
+				log = "PUSSRTEST P rifles: before [?PUSSR_t_inf0] now [?num_equipment@infantry_equipment]"
+				if = {
+					limit = { check_variable = { t_d > -22500.5 } check_variable = { t_d < -22499.5 } }
+					log = "PUSSRTEST P ok: the exercises took 22500 rifles (5000 x 3 and 7500)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the exercises took 22500 rifles (5000 x 3 and 7500): NOT true"
+				}
+				set_temp_variable = { t_d = num_equipment@support_equipment }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sup_eq0 }
+				if = {
+					limit = { check_variable = { t_d > -500.5 } check_variable = { t_d < -499.5 } }
+					log = "PUSSRTEST P ok: the British exercises took 500 support equipment"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the British exercises took 500 support equipment: NOT true"
+				}
+				set_temp_variable = { t_d = num_equipment@artillery_equipment }
+				subtract_from_temp_variable = { t_d = PUSSR_t_art0 }
+				if = {
+					limit = { check_variable = { t_d > -500.5 } check_variable = { t_d < -499.5 } }
+					log = "PUSSRTEST P ok: the American exercises took 500 artillery pieces"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the American exercises took 500 artillery pieces: NOT true"
+				}
+				set_temp_variable = { t_d = num_equipment@light_tank_chassis }
+				subtract_from_temp_variable = { t_d = PUSSR_t_tank0 }
+				log = "PUSSRTEST P light tanks: before [?PUSSR_t_tank0] now [?num_equipment@light_tank_chassis]"
+				if = {
+					limit = { check_variable = { t_d > -500.5 } check_variable = { t_d < -499.5 } }
+					log = "PUSSRTEST P ok: the German exercises took 500 light tanks"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the German exercises took 500 light tanks: NOT true"
+				}
+				if = {
+					limit = {
+						NOT = { has_country_flag = PUSSR_exercise_british_done }
+						NOT = { has_country_flag = PUSSR_exercise_japanese_done }
+					}
+					log = "PUSSRTEST P ok: the exercises are not over yet, no flags"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the exercises are not over yet, no flags: NOT true"
+				}
+			}
+
+			# ---- step 13: the 60 days are over
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 13 } }
+				if = {
+					limit = {
+						has_country_flag = PUSSR_exercise_british_done
+						has_country_flag = PUSSR_exercise_american_done
+						has_country_flag = PUSSR_exercise_german_done
+						has_country_flag = PUSSR_exercise_japanese_done
+					}
+					log = "PUSSRTEST P ok: the four exercises are done, the flags stand"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the four exercises are done, the flags stand: NOT true"
+				}
+				if = {
+					limit = {
+						check_variable = { PUSSR_low_amphibious > 0.1985 } check_variable = { PUSSR_low_amphibious < 0.2015 }
+						check_variable = { PUSSR_low_breakthrough > 0.0985 } check_variable = { PUSSR_low_breakthrough < 0.1015 }
+						check_variable = { PUSSR_low_reinforce > 0.0285 } check_variable = { PUSSR_low_reinforce < 0.0315 }
+						has_idea = PUSSR_exercise_american_ns
+					}
+					log = "PUSSRTEST P ok: exercises: amphibious +20%, breakthrough +10%, reinforce +3%, armour piercing (the hidden idea)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR exercises: amphibious +20%, breakthrough +10%, reinforce +3%, armour piercing (the hidden idea): NOT true"
+				}
+				set_temp_variable = { t_d = modifier@amphibious_invasion }
+				subtract_from_temp_variable = { t_d = PUSSR_t_amph0 }
+				if = {
+					limit = { check_variable = { t_d > 0.1985 } check_variable = { t_d < 0.2015 } }
+					log = "PUSSRTEST P ok: the amphibious invasion speed in force +20%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the amphibious invasion speed in force +20%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@breakthrough_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_brk0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST P ok: the breakthrough in force +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the breakthrough in force +10%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@land_reinforce_rate }
+				subtract_from_temp_variable = { t_d = PUSSR_t_rein0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0285 } check_variable = { t_d < 0.0315 } }
+					log = "PUSSRTEST P ok: the reinforce rate in force +3%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the reinforce rate in force +3%: NOT true"
+				}
+				# focus 63 and the choice of the doctrine (the effects the event options call)
+				if = { limit = { has_doctrine = mass_assault } log = "PUSSRTEST P the doctrine before the choice: Mass Assault" }
+				else = { log = "PUSSRTEST P the doctrine before the choice is not Mass Assault" }
+				complete_national_focus = PUSSR_new_army_doctrine
+				PUSSR_doctrine_choice_mobile_warfare_effect = yes
+			}
+
+			# ---- step 14: the doctrine is chosen
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 14 } }
+				if = {
+					limit = { has_doctrine = new_mobile_warfare }
+					log = "PUSSRTEST P ok: focus 63: the doctrine is Mobile Warfare"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 63: the doctrine is Mobile Warfare: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_the_red_army_experience_loss_factor > -0.0015 } check_variable = { SOV_the_red_army_experience_loss_factor < 0.0015 } }
+					log = "PUSSRTEST P ok: focus 63: experience losses -25% (0.25 - 0.25)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 63: experience losses -25% (0.25 - 0.25): [?SOV_the_red_army_experience_loss_factor]"
+				}
+				if = {
+					limit = { SOV_georgy_zhukov = { has_trait = mobile_warfare_expert } }
+					log = "PUSSRTEST P ok: focus 63: Zhukov is an expert of Mobile Warfare"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 63: Zhukov is an expert of Mobile Warfare: NOT true"
+				}
 				log = "PUSSRTEST P done"
 			}
 		}
