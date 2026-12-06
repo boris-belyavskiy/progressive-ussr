@@ -1,0 +1,49 @@
+###############################################################################
+# Progressive USSR - army direction: the national spirit "The Red Army".
+# A copy of the vanilla SOV_the_red_army_dynamic_modifier (0_dynamic_modifiers.txt) that reads every vanilla line
+# (variables SOV_the_red_army_*, so that the vanilla focuses we copy still add to it) and the lines the author's
+# army focuses need that the vanilla spirit has no place for (variables PUSSR_ra_*). Focus 42 "Amnesty of
+# Repressed Officers" takes the vanilla spirit away and puts this one in its place (PUSSR_red_army_takeover_effect).
+# validate.py checks that no vanilla line is left out. The vanilla alt spirit (a government that is not communist)
+# differs from the vanilla one by its icon only; ours has no alt.
+#   focus 42  PUSSR_ra_xp +5%, SOV_the_red_army_army_org_factor +5%
+#   later army focuses: PUSSR_ra_max_cp, PUSSR_ra_morale, PUSSR_ra_initiative, PUSSR_ra_capture, PUSSR_ra_xp
+###############################################################################
+PUSSR_red_army_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_red_army_ccp_2d_sov_compatibility
+
+	# the vanilla lines
+	mobilization_laws_cost_factor = SOV_the_red_army_mobilization_laws_cost_factor
+	army_org_factor = SOV_the_red_army_army_org_factor
+	land_mastery_gain_factor = SOV_the_red_army_mastery_loss_factor
+	experience_loss_factor = SOV_the_red_army_experience_loss_factor
+	mobilization_speed = SOV_the_red_army_mobilization_speed
+	conscription_factor = SOV_the_red_army_conscription_factor
+	modifier_army_sub_unit_cavalry_speed_factor = SOV_the_red_army_modifier_army_sub_unit_cavalry_speed_factor
+	cavalry_attack_factor = SOV_the_red_army_cavalry_attack_factor
+	training_time_factor = SOV_the_red_army_training_time_factor
+	heat_attrition_factor = SOV_the_red_army_heat_attrition_factor
+	winter_attrition_factor = SOV_the_red_army_winter_attrition_factor
+	acclimatization_cold_climate_gain_factor = SOV_the_red_army_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = SOV_the_red_army_acclimatization_hot_climate_gain_factor
+	terrain_trait_xp_gain_factor = SOV_the_red_army_terrain_trait_xp_gain_factor
+	unit_infantry_design_cost_factor = SOV_the_red_army_unit_infantry_design_cost_factor
+	unit_artillery_brigade_design_cost_factor = SOV_the_red_army_unit_artillery_brigade_design_cost_factor
+	army_org_regain = SOV_the_red_army_army_org_regain
+	special_forces_cap = SOV_the_red_army_special_forces_cap
+	land_doctrine_cost_factor = SOV_the_red_army_land_doctrine_cost_factor
+	cas_damage_reduction = SOV_the_red_army_cas_damage_reduction
+	max_dig_in = SOV_the_red_army_max_dig_in
+	dig_in_speed_factor = SOV_the_red_army_dig_in_speed_factor
+	operative_slot = SOV_the_red_army_operative_slot
+	max_command_power_mult = SOV_the_red_army_max_command_power_mult
+
+	# our lines
+	experience_gain_army_factor = PUSSR_ra_xp
+	max_command_power = PUSSR_ra_max_cp
+	army_morale_factor = PUSSR_ra_morale
+	initiative_factor = PUSSR_ra_initiative
+	equipment_capture = PUSSR_ra_capture
+}

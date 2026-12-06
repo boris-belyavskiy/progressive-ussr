@@ -549,6 +549,14 @@
  pussr_opposition_map_mode_tooltip:0 "Opposition"
  pussr_opposition_map_mode_tooltip_delayed:0 "Shows the opposition territory and the regions hit by Stalin's terror."
 
+ # Army focuses
+ PUSSR_officer_amnesty:0 "Amnesty for Repressed Officers"
+ PUSSR_officer_amnesty_desc:0 "Thousands of commanders have been shot or sit in the camps, and those who remain free are afraid to take any decision: a failed order can cost a life. An army whose commanders dare not command cannot fight. We will free those convicted without guilt and give them back their ranks and their places in the line, and we will tell the rest plainly: a commander who errs in battle will be judged by his comrades in arms, not by the NKVD."
+ PUSSR_officer_amnesty_tt:0 "Modify §Y$SOV_the_red_army_dynamic_modifier$§! by \nArmy Experience Gain: §G+5.0%§! \nDivision Organization: §G+5.0%§!\n"
+
+ # Army spirit
+ PUSSR_red_army_dynamic_modifier:0 "$SOV_the_red_army_dynamic_modifier$"
+
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
  PUSSR_defence_commissariat_desc:0 "$SOV_found_the_pcdi_desc$"
