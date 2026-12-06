@@ -420,8 +420,25 @@ def cmd_status(_a):
     print('\n'.join(status_lines()))
 
 
+READ_FILE = 'read.json'  # the documents whose diff `spec.py diff` showed, with the checksum of the file at that moment
+
+
+def load_reads():
+    try:
+        with open(os.path.join(snap_dir(), READ_FILE), encoding='utf-8') as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_reads(reads):
+    with open(os.path.join(snap_dir(create=True), READ_FILE), 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(reads, fh, ensure_ascii=False, indent=1, sort_keys=True)
+
+
 def cmd_diff(a):
     printed = False
+    reads = load_reads()
     for item in examine():
         if not match(item, a.filter) or item['state'] in ('same', 'resaved', 'gone'):
             continue
@@ -429,6 +446,7 @@ def cmd_diff(a):
         if a.art and not art:
             continue
         printed = True
+        reads[item['key']] = sha(item['path'])  # accept takes only what was shown after the last save of the file
         note = ART_NOTE if art else ''
         if item['state'] == 'new':
             new = render(item['path'], item['kind'])
@@ -445,6 +463,7 @@ def cmd_diff(a):
         for sign, names in (('+', added), ('~', changed), ('-', removed)):
             for name in names:
                 print(f'{sign} {name}')
+    save_reads(reads)
     if not printed:
         print('Нового нет: замысел совпадает с принятым снимком.')
     else:
@@ -475,6 +494,15 @@ def cmd_accept(a):
     else:  # without a filter: the mechanics or (--art) the graphics, never both at once
         todo = [(k, s['path'], s['name'], s['kind']) for k, s in sources().items() if match(s['name'], a.filter)
                 and (a.filter or P.is_art_doc(s['name']) == a.art)]
+        # a document the author saved after the last `spec.py diff` was not read: accept would mark it as done
+        # (06.12.2026: the author fixed a slide and a province number while the agent worked)
+        reads = load_reads()
+        unread = [name for k, path, name, kind in todo
+                  if (k not in man['sources'] or man['sources'][k]['sha256'] != sha(path)) and reads.get(k) != sha(path)]
+        if unread and not a.unread:
+            raise SystemExit('Не принято: после последнего `spec.py diff` изменились или не были прочитаны: '
+                             + '; '.join(unread) + '. Прочитай `spec.py diff` ещё раз (весь вывод), потом accept. '
+                             'Всё прочитано — `accept --unread`.')
     for k, path, name, kind in todo:
         lines = render(path, kind)
         with open(os.path.join(snap, k + '.txt'), 'w', encoding='utf-8', newline='\n') as fh:
@@ -516,6 +544,8 @@ def main():
     c.add_argument('filter', nargs='?')
     c.add_argument('--from', dest='source', help='accept this file (an older copy) instead of the current document')
     c.add_argument('--art', action='store_true', help='accept the graphics: its document and the pictures')
+    c.add_argument('--unread', action='store_true',
+                   help='accept documents that `spec.py diff` has not shown since they were last saved')
     a = ap.parse_args()
     {'status': cmd_status, 'diff': cmd_diff, 'show': cmd_show, 'accept': cmd_accept}[a.cmd](a)
 
