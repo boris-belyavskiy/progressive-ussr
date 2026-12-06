@@ -43,7 +43,7 @@ on_actions = {
 				complete_national_focus = PUSSR_officer_amnesty
 			}
 
-			# ---- step 2: the spirit of focus 41; focus 42 (signals and supply) and 43 (Gorky)
+			# ---- step 2: the spirit of focus 41; focus 72 (signals and supply) and 43 (Gorky)
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 2 } }
 				if = {
@@ -99,7 +99,7 @@ on_actions = {
 				complete_national_focus = PUSSR_machine_building_directorate
 			}
 
-			# ---- step 3: focus 42 and 43 in force; the copies 44, 45, 46
+			# ---- step 3: focus 72 and 43 in force; the copies 44, 45, 46
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 3 } }
 				set_variable = { PUSSR_t_sup1 = modifier@supply_consumption_factor }
@@ -107,39 +107,39 @@ on_actions = {
 				set_variable = { PUSSR_t_oos1 = modifier@out_of_supply_factor }
 				set_temp_variable = { t_d = PUSSR_t_sup1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_sup0 }
-				log = "PUSSRTEST N focus 42: supply consumption before [?PUSSR_t_sup0] now [?PUSSR_t_sup1]"
+				log = "PUSSRTEST N focus 72: supply consumption before [?PUSSR_t_sup0] now [?PUSSR_t_sup1]"
 				if = {
 					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
-					log = "PUSSRTEST N ok: focus 42: supply consumption -5%"
+					log = "PUSSRTEST N ok: focus 72: supply consumption -5%"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 42: supply consumption -5%: NOT true"
+					log = "PUSSRTEST ERROR focus 72: supply consumption -5%: NOT true"
 				}
 				set_temp_variable = { t_d = PUSSR_t_fuel1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_fuel0 }
 				if = {
 					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
-					log = "PUSSRTEST N ok: focus 42: fuel consumption -5%"
+					log = "PUSSRTEST N ok: focus 72: fuel consumption -5%"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 42: fuel consumption -5%: NOT true"
+					log = "PUSSRTEST ERROR focus 72: fuel consumption -5%: NOT true"
 				}
 				set_temp_variable = { t_d = PUSSR_t_oos1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_oos0 }
-				log = "PUSSRTEST N focus 42: non-combat out of supply before [?PUSSR_t_oos0] now [?PUSSR_t_oos1]"
+				log = "PUSSRTEST N focus 72: non-combat out of supply before [?PUSSR_t_oos0] now [?PUSSR_t_oos1]"
 				if = {
 					limit = { check_variable = { t_d > -0.1015 } check_variable = { t_d < -0.0985 } }
-					log = "PUSSRTEST N ok: focus 42: non-combat out of supply penalties -10%"
+					log = "PUSSRTEST N ok: focus 72: non-combat out of supply penalties -10%"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 42: non-combat out of supply penalties -10%: NOT true"
+					log = "PUSSRTEST ERROR focus 72: non-combat out of supply penalties -10%: NOT true"
 				}
 				if = {
 					limit = { has_idea = PUSSR_defence_reliability_ns }
-					log = "PUSSRTEST N ok: focus 42: the hidden idea of reliability is there"
+					log = "PUSSRTEST N ok: focus 72: the hidden idea of reliability is there"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 42: the hidden idea of reliability is there: NOT true"
+					log = "PUSSRTEST ERROR focus 72: the hidden idea of reliability is there: NOT true"
 				}
 				if = {
 					limit = {

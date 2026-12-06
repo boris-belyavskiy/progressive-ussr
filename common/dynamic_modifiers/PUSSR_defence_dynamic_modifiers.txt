@@ -5,7 +5,7 @@
 # our own (variables PUSSR_di_*). Focus 41 takes the vanilla spirit away and puts this one in its place
 # (PUSSR_defence_takeover_effect). validate.py checks that no vanilla line is left out.
 #   focus 41  SOV_defense_industry_line_change_production_efficiency_factor +5%
-#   focus 42 (Signals and Supply)  PUSSR_di_supply, PUSSR_di_fuel, PUSSR_di_oos
+#   focus 72 (Signals and Supply)  PUSSR_di_supply, PUSSR_di_fuel, PUSSR_di_oos
 ###############################################################################
 PUSSR_defence_industry_dynamic_modifier = {
 	enable = { always = yes }

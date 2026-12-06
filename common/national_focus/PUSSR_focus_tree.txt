@@ -568,7 +568,7 @@ focus = {
 	}
 }
 
-# 42. Main Directorate of Signals and Supply (35 days) - three lines of the spirit and the reliability of tanks and trucks
+# 72. Main Directorate of Signals and Supply (35 days) - three lines of the spirit and the reliability of tanks and trucks
 focus = {
 	id = PUSSR_signals_supply_directorate
 	icon = GFX_focus_generic_radio_communication
