@@ -22,13 +22,15 @@ on_actions = {
 				limit = { check_variable = { PUSSR_t_step = 1 } }
 				set_variable = { PUSSR_t_pm = modifier@consumer_goods_expected_value }
 				log = "PUSSRTEST L consumer goods with partial mobilisation: [?PUSSR_t_pm]"
-				# the factory conditions of the focuses count dockyards too (85 at the start; 79 without them)
+				# the factory conditions of the focuses count our own factories, dockyards too and trade not: 85 at the
+				# start (46 civilian, 33 military, 6 dockyards); num_of_factories also counts the factories from trade
+				log = "PUSSRTEST L factories: owned [?num_of_owned_factories], controlled [?num_of_controlled_factories], with trade [?num_of_factories]"
 				if = {
-					limit = { num_of_factories > 79 }
-					log = "PUSSRTEST L ok: all factories are counted, dockyards too: [?num_of_factories]"
+					limit = { num_of_owned_factories > 84 num_of_owned_factories < 86 }
+					log = "PUSSRTEST L ok: the factory conditions count 85 own factories at the start"
 				}
 				else = {
-					log = "PUSSRTEST ERROR all factories are counted, dockyards too: only [?num_of_factories]"
+					log = "PUSSRTEST ERROR the factory conditions count 85 own factories at the start: [?num_of_owned_factories]"
 				}
 				if = {
 					limit = { NOT = { has_available_idea_with_traits = { idea = iron_lazar limit = 0 characters = yes } } }

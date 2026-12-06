@@ -581,6 +581,12 @@ def main():
                 err(f'{focus_id}: no has_war = no in available ({rel(src)}:{l})')
             if first(body, 'cancel_if_invalid') == 'no' or first(body, 'continue_if_invalid') == 'yes':
                 err(f'{focus_id}: a war has to drop the focus in progress ({rel(src)}:{l})')
+    # num_of_factories counts the factories from trade too, whatever its documentation says (test runs L and M:
+    # 112 and 102 where the USSR owns 85): conditions of our focuses count own factories
+    for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
+        for k, o, v, l in walk(parse(read(src))):
+            if k == 'num_of_factories':
+                err(f'num_of_factories counts trade, use num_of_owned_factories ({rel(src)}:{l})')
     # our focuses live inside the generated soviet.txt: check their tooltips from the source file
     for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
         for k, o, v, l in walk(parse(read(src))):
