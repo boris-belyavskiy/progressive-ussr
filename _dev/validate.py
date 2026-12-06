@@ -631,6 +631,13 @@ def main():
                     err(f'{copy} does not read the line {k} = {v} of {name}')
         for name in sorted(set(variants) - taken):
             err(f'{effect} does not remove {name}')
+    # the game does not take parameters in scripted effects and triggers: "NAME = { PARAM = value }" with $PARAM$ in the body
+    # is rejected ("Invalid effect 'PARAM'"), no vanilla file does it (test P, 06.12.2026)
+    for sub in ('scripted_effects', 'scripted_triggers'):
+        for path in sorted(glob.glob(os.path.join(MOD, 'common', sub, 'PUSSR_*.txt'))):
+            for n, line in enumerate(read(path).splitlines(), 1):
+                if re.search(r'\$[A-Za-z_]+\$', line.split('#')[0]):
+                    err(f'a parameter $...$ in a scripted effect or trigger ({rel(path)}:{n})')
     # focus 58 replaces the idea "Politicised Army": every vanilla variant (common/ideas/SOV.txt) has to be taken away
     vanilla_politicized = set(re.findall(r'(?m)^\s+(SOV_politicized_military\w*)\s*=\s*\{',
                                          read(os.path.join(game, 'common', 'ideas', 'SOV.txt'))))
