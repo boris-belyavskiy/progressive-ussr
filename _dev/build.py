@@ -160,6 +160,12 @@ MACRO_NAMES = {  # for comments only
     'steppe': 'the Steppe', 'far_east': 'the Far East',
 }
 ZONE_ORDER = ('red', 'yellow', 'green', 'blue')  # highest weight first
+# Focus 48 "Adaptation to the Theatre of War" (the author, 6 December): the regions have no cold or hot property, so the
+# macro-regions of PUSSR_zones.py stand in. Cold: the North, Great Russia, Siberia and (the author's addition the same
+# day: almost all of the USSR is cold) the Urals, the Volga region, the Far East; hot: the Steppe.
+COLD_MACROS = ('north', 'great_russia', 'siberia', 'urals', 'volga', 'far_east')
+HOT_MACROS = ('steppe',)
+CLIMATE_BATTALIONS = 100  # about 100 thousand troops: a battalion is about a thousand men
 
 
 # ---------------------------------------------------------------- text structure helpers
@@ -981,6 +987,13 @@ def gen_triggers():
     out.append('# COUNTRY scope. Stalin\'s terror is running in one of the macro-regions (only one at a time)\n'
                'PUSSR_has_terror_mission = {\n\tOR = {\n' +
                '\n'.join(f'\t\thas_active_mission = PUSSR_terror_{m}' for m in Z.MACRO_REGIONS) + '\n\t}\n}\n')
+    for name, macros in (('cold', COLD_MACROS), ('hot', HOT_MACROS)):
+        ids = sorted(i for m in macros for i in Z.MACRO_REGIONS[m])
+        rows = '\n'.join('\t\t\t' + ' '.join(str(i) for i in ids[k:k + 12]) for k in range(0, len(ids), 12))
+        out.append(f'# COUNTRY scope. Focus 48: at least {CLIMATE_BATTALIONS} battalions stand in the {name} regions '
+                   f'({", ".join(MACRO_NAMES[m] for m in macros)}; {len(ids)} states)\n'
+                   f'PUSSR_{name}_regions_troops = {{\n\tnum_battalions_in_states = {{\n'
+                   f'\t\tcount > {CLIMATE_BATTALIONS - 1}\n\t\tstates = {{\n{rows}\n\t\t}}\n\t}}\n}}\n')
     return '\n'.join(out)
 
 

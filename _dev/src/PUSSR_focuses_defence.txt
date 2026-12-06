@@ -59,3 +59,788 @@ focus = {
 		}
 	}
 }
+
+# 44. Military Engineering University (35 days) - the vanilla focus SOV_military_engineering_university, the rewards word for word; skipped if that one is done
+focus = {
+	id = PUSSR_military_engineering_university
+	icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_defence_commissariat }
+	prerequisite = { focus = PUSSR_officer_amnesty }
+	relative_position_id = PUSSR_critical_theory
+	x = 21
+	y = 10
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_military_engineering_university
+	}
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_military_engineering_university } }
+			add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.05 }
+			add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.05 }
+			add_to_variable = { SOV_defense_industry_max_dig_in = 2 }
+			custom_effect_tooltip = SOV_military_engineering_university_ns_tt
+		}
+	}
+}
+
+# 45. Superior War Machines (35 days) - the vanilla focus SOV_superior_war_machines, the rewards word for word
+# the vanilla rewards plus the production cost of tanks -10% (the author); the cost line is ours, so no bypass
+focus = {
+	id = PUSSR_superior_war_machines
+	icon = GFX_SOV_superior_war_machines_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_machine_building_directorate }
+	relative_position_id = PUSSR_critical_theory
+	x = 16
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		if = {
+			limit = {
+				has_dlc = "No Step Back"
+			}
+			has_tech = basic_medium_tank_chassis
+		}
+		else = {
+			has_tech = basic_medium_tank
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_superior_war_machines } }
+			set_variable = { SOV_defense_industry_tank_manufacturer_cost_factor = -0.25 }
+			custom_effect_tooltip = SOV_superior_war_machines_ns_tt
+
+			add_tech_bonus = {
+				name = SOV_superior_war_machines
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				#T-34 tank template
+				if = {
+					limit = {
+						OR = {
+							has_tech = artillery3
+							has_tech = antitank3
+						}
+					}
+					create_equipment_variant = {
+						name = "T-34"
+						type = medium_tank_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_medium_cannon_2
+							turret_type_slot = tank_medium_two_man_tank_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 7
+						}
+						icon = "GFX_SOV_improved_medium_tank_medium"
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_tech = artillery1
+							has_tech = antitank1
+						}
+					}
+					create_equipment_variant = {
+						name = "T-34"
+						type = medium_tank_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_medium_cannon
+							turret_type_slot = tank_medium_two_man_tank_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 7
+							tank_nsb_armor_upgrade = 5
+						}
+						icon = "GFX_SOV_improved_medium_tank_medium"
+					}
+				}
+				else_if = { #Why? You ruined your T-34
+					limit = {
+						has_tech = interwar_artillery
+					}
+					create_equipment_variant = {
+						name = "T-34"
+						type = medium_tank_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_small_cannon_2
+							turret_type_slot = tank_medium_two_man_tank_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 5
+							tank_nsb_armor_upgrade = 5
+						}
+						icon = "GFX_SOV_improved_medium_tank_medium"
+					}
+				}
+				else = { #Don't do this to yourself dude
+					create_equipment_variant = {
+						name = "T-34"
+						type = medium_tank_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_small_cannon
+							turret_type_slot = tank_medium_two_man_tank_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 5
+							tank_nsb_armor_upgrade = 3
+						}
+						icon = "GFX_SOV_improved_medium_tank_medium"
+					}
+				}
+			}
+		}
+		add_ideas = PUSSR_defence_tank_cost_ns
+		custom_effect_tooltip = PUSSR_defence_tank_cost_tt
+	}
+}
+
+# 46. The Means to Wage War (35 days) - the vanilla focus SOV_the_means_to_wage_war, the rewards word for word; skipped if that one is done
+focus = {
+	id = PUSSR_means_to_wage_war
+	icon = GFX_SOV_the_means_to_wage_war_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_machine_building_directorate }
+	relative_position_id = PUSSR_critical_theory
+	x = 18
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_the_means_to_wage_war
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_the_means_to_wage_war } }
+			set_variable = { SOV_defense_industry_materiel_manufacturer_cost_factor = -0.25 }
+			custom_effect_tooltip = SOV_the_means_to_wage_war_ns_tt
+
+			add_tech_bonus = {
+				name = SOV_the_means_to_wage_war
+				bonus = 0.5
+				uses = 2
+				category = support_tech
+			}
+		}
+	}
+}
+
+# 47. Experts in Camouflage (35 days) - the vanilla focus SOV_experts_in_camouflage, the rewards word for word; skipped if that one is done
+focus = {
+	id = PUSSR_experts_in_camouflage
+	icon = GFX_SOV_experts_in_camouflage_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_military_engineering_university }
+	relative_position_id = PUSSR_critical_theory
+	x = 20
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_experts_in_camouflage
+	}
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_experts_in_camouflage } }
+			add_to_variable = { SOV_the_red_army_cas_damage_reduction = 0.05 }
+			add_to_variable = { SOV_the_red_army_max_dig_in = 5 }
+			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.05 }
+			custom_effect_tooltip = SOV_experts_in_camouflage_ns_tt
+		}
+	}
+}
+
+# 48. Adaptation to the Theatre of War (35 days) - the vanilla focus SOV_an_adaptable_army, the rewards word for word; skipped if that one is done
+# the vanilla "An Adaptable Army" rewards (the author named none) under the author's condition: troops in cold and hot regions
+focus = {
+	id = PUSSR_theatre_adaptation
+	icon = GFX_SOV_an_adaptable_army_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_military_engineering_university }
+	relative_position_id = PUSSR_critical_theory
+	x = 22
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_cold_regions_troops_tt
+			PUSSR_cold_regions_troops = yes
+		}
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_hot_regions_troops_tt
+			PUSSR_hot_regions_troops = yes
+		}
+	}
+
+	bypass = {
+		has_completed_focus = SOV_an_adaptable_army
+	}
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_an_adaptable_army } }
+			add_to_variable = { SOV_the_red_army_heat_attrition_factor = -0.1 }
+			add_to_variable = { SOV_the_red_army_winter_attrition_factor = -0.1 }
+			add_to_variable = { SOV_the_red_army_acclimatization_cold_climate_gain_factor = 0.15 }
+			add_to_variable = { SOV_the_red_army_acclimatization_hot_climate_gain_factor = 0.15 }
+			add_to_variable = { SOV_the_red_army_terrain_trait_xp_gain_factor = 0.15 }
+			custom_effect_tooltip = SOV_an_adaptable_army_ns_tt
+		}
+	}
+}
+
+# 71. Soviet Artillery (70 days) - the vanilla focus SOV_soviet_artillery, the rewards word for word; skipped if that one is done
+focus = {
+	id = PUSSR_soviet_artillery
+	icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_superior_war_machines }
+	relative_position_id = PUSSR_critical_theory
+	x = 15
+	y = 12
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_soviet_artillery
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_soviet_artillery } }
+			if = {
+				limit = {
+					has_government = communism
+				}
+				add_tech_bonus = {
+					name = SOV_soviet_artillery_tech_bonus_name_default
+					bonus = 0.75
+					uses = 2
+					ahead_reduction = 2
+					category = artillery
+				}
+			}
+			else  ={
+				add_tech_bonus = {
+					name = SOV_soviet_artillery_tech_bonus_name_alt
+					bonus = 0.75
+					uses = 2
+					ahead_reduction = 2
+					category = artillery
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			if = { # 2 Mils in Chelyabinsk
+				limit = {
+					has_full_control_of_state = 572
+					572 = {
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				572 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = { # If Chelyabinsk not available, then 1 Mil elsewhere
+				random_owned_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+						arms_factory > 1
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_ideas = SOV_defense_industry_artillery_bonus
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				#SU-85/100 tank template (AT)
+				if = {
+					limit = {
+						has_tech = antitank5
+					}
+					create_equipment_variant = {
+						name = "SU-100"
+						type = medium_tank_destroyer_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_high_velocity_cannon_3
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_advanced_medium_td_medium"
+					}
+				}
+				else_if = {
+					limit = {
+						has_tech = antitank4
+					}
+					create_equipment_variant = {
+						name = "SU-100"
+						type = medium_tank_destroyer_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_high_velocity_cannon_2
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_advanced_medium_td_medium"
+					}
+				}
+				else_if = { #You really should invest some time in research AT...
+					limit = {
+						has_tech = interwar_antitank
+					}
+					create_equipment_variant = {
+						name = "SU-85"
+						type = medium_tank_destroyer_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_high_velocity_cannon
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_improved_medium_td_medium"
+					}
+				}
+				else = { #This is just blasphemy
+					create_equipment_variant = {
+						name = "SU-85"
+						type = medium_tank_destroyer_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_heavy_cannon
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_improved_medium_td_medium"
+					}
+				}
+
+				#SU-122 tank template (SPG)
+				if = {
+					limit = {
+						has_tech = artillery4
+					}
+					create_equipment_variant = {
+						name = "SU-122"
+						type = medium_tank_artillery_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_heavy_howitzer
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_bogie_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_improved_medium_art_medium"
+					}
+				}
+				else_if = {
+					limit = {
+						has_tech = artillery1
+					}
+					create_equipment_variant = {
+						name = "SU-122"
+						type = medium_tank_artillery_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_medium_howitzer_2
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_bogie_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_improved_medium_art_medium"
+					}
+				}
+				else = { #You really need some arty research
+					create_equipment_variant = {
+						name = "SU-122"
+						type = medium_tank_artillery_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_medium_howitzer
+							turret_type_slot = tank_medium_fixed_superstructure_turret
+							suspension_type_slot = tank_bogie_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = sloped_armor
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 8
+						}
+						icon = "GFX_SOV_improved_medium_art_medium"
+					}
+				}
+			}
+		}
+	}
+}
+
+# 49. Main Directorate of Mortar Armament (35 days) - the vanilla focus SOV_pc_of_mortar_armament, the rewards word for word; skipped if that one is done
+# the arrow into it is not glued on the slide: from 43, as in vanilla (Д-131)
+focus = {
+	id = PUSSR_mortar_directorate
+	icon = GFX_SOV_pc_of_mortar_armament_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_machine_building_directorate }
+	relative_position_id = PUSSR_critical_theory
+	x = 17
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_full_control_of_state = 219 # Moscow
+	}
+
+	bypass = {
+		has_completed_focus = SOV_pc_of_mortar_armament
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_pc_of_mortar_armament } }
+			add_to_variable = { SOV_defense_industry_breakthrough_factor = 0.05 }
+			add_to_variable = { SOV_defense_industry_army_artillery_defence_factor = 0.05 }
+			custom_effect_tooltip = SOV_pc_of_mortar_armament_ns_tt
+
+			if = { #DEFAULT COMMIE
+				limit = {
+					has_government = communism
+				}
+				add_tech_bonus = {
+					name = SOV_pc_of_mortar_armament_name_default
+					bonus = 0.75
+					uses = 2
+					category = artillery
+				}
+			}
+			else = { #ALT IDEOLOGY
+				add_tech_bonus = {
+					name = SOV_pc_of_mortar_armament_name_alt
+					bonus = 0.75
+					uses = 2
+					category = artillery
+				}
+			}
+
+			219 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+# 50. Development of Tankograd (70 days) - the vanilla focus SOV_development_of_tankograd, the rewards word for word; skipped if that one is done
+# vanilla: controlled factories not below the tier 4 requirement (150); ours: own factories over 150
+focus = {
+	id = PUSSR_tankograd
+	icon = GFX_SOV_development_of_tankograd_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_means_to_wage_war }
+	relative_position_id = PUSSR_critical_theory
+	x = 19
+	y = 12
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		num_of_owned_factories > 150
+	}
+
+	bypass = {
+		has_completed_focus = SOV_development_of_tankograd
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_development_of_tankograd } }
+			add_to_variable = { SOV_defense_industry_land_equipment_upgrade_xp_cost = -0.1 }
+			custom_effect_tooltip = SOV_development_of_tankograd_ns_tt
+
+			custom_effect_tooltip = SOV_development_of_tankograd_factories_tt
+			#This is just for tooltip purposes
+			effect_tooltip = {
+				every_owned_state = {
+					limit = {
+						is_on_continent = asia
+						arms_factory > 2
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+
+			#Actual effects
+			set_temp_variable = { temp_targets_index = 0 }
+			while_loop_effect = {
+				limit = {
+					check_variable = { temp_targets_index = 10 compare = less_than }
+				}
+				hidden_effect = {
+					random_owned_state = {
+						limit = {
+							is_on_continent = asia
+							arms_factory > 2
+							free_building_slots = {
+								building = arms_factory
+								size > 1
+								include_locked = yes
+							}
+							NOT = { has_state_flag = SOV_development_of_tankograd_flag }
+						}
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+						set_state_flag = SOV_development_of_tankograd_flag
+						add_to_temp_variable = { SOV.temp_targets_index = 1 }
+						#log = "Round [?SOV.temp_targets_index]"
+					}
+				}
+			}
+		}
+	}
+}
+
+# 43. Main Directorate of Mechanical Engineering (70 days) - the experimental complex of land warfare in Gorky and +5% retention
+focus = {
+	id = PUSSR_machine_building_directorate
+	icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_defence_commissariat }
+	relative_position_id = PUSSR_critical_theory
+	x = 17
+	y = 10
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_machine_building_tt
+		custom_effect_tooltip = PUSSR_land_facility_gorky_tt
+		hidden_effect = {
+			add_to_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.05 }
+			force_update_dynamic_modifier = yes
+			PUSSR_defence_land_facility_effect = yes
+		}
+	}
+}
+
+# 51. Merge Tank and Materiel Plants (35 days) - the vanilla focus SOV_merge_tank_and_materiel_plants. Other vanilla files
+# (decisions, the military industrial organisations) ask whether it is done, so ours completes the vanilla focus itself
+# (its rewards are only tooltips) and shows its rewards
+focus = {
+	id = PUSSR_merge_plants
+	icon = GFX_focus_SOV_merge_plants
+	prerequisite = { focus = PUSSR_soviet_artillery focus = PUSSR_mortar_directorate focus = PUSSR_tankograd }
+	relative_position_id = PUSSR_critical_theory
+	x = 17
+	y = 13
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+	}
+
+	bypass = {
+		has_completed_focus = SOV_merge_tank_and_materiel_plants
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		hidden_effect = {
+			complete_national_focus = SOV_merge_tank_and_materiel_plants
+		}
+		effect_tooltip = {
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				#TANKS
+				every_military_industrial_organization = {
+					limit = {
+						has_mio_trait = SOV_mio_trait_merge_plant_no_174 #All Tank MIOs have this trait
+					}
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_174
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_112
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_ural_heavy_machine_building_plant
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				#MATERIEL
+				every_military_industrial_organization = {
+					limit = {
+						has_mio_trait = SOV_mio_trait_merge_nkmz_plant #All Materiel MIOs have this trait
+					}
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_nkmz_plant
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_magnitogorsk_metallurgical_plant
+				}
+				mio:SOV_grabin_design_bureau_organization = {
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_172
+				}
+				mio:SOV_tula_arms_plant_organization = {
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_622
+				}
+				mio:SOV_gaz_organization = {
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_automobile_tool_plant
+				}
+			}
+			else = {
+				custom_effect_tooltip = SOV_merge_tank_and_materiel_plants_tt
+			}
+		}
+	}
+}
