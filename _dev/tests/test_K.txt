@@ -1,5 +1,6 @@
 # TEMPORARY integration test (never ships with the mod): the social branch (focuses 14-23): Soviet Solidarity,
 # the five year plan bonus, the agitprop slots, the union leader, the garrison, the research slot, opinions.
+# Also a campaign of the agitprop that is hidden on our path (needs a war) but started: it must stay and end by itself.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -171,6 +172,76 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focus 22: Germany thinks better of us: NOT true"
+				}
+
+				# Agitprop, 5 December (D-117): on our path a campaign that lacks its conditions is not shown (what the
+				# player sees is checked by eye: scenario X); the one that has started stays when it turns hidden.
+				# "Hit of the Hammer" needs a war: in peace it is hidden. Script starts it as a click would; campaigns
+				# run 5 days, as in the vanilla debug decision "make campaigns faster".
+				set_country_flag = SOV_debug_fast_propaganda_campaigns_flag
+				set_variable = { SOV_default_propaganda_campaign_duration = 5 }
+				set_variable = { SOV_default_propaganda_campaign_cooldown = 1 }
+				set_variable = { SOV_default_propaganda_campaign_old_days = 2 }
+				set_variable = { PUSSR_test_agit_days = 0 }
+				activate_decision = SOV_propaganda_hit_of_hammer
+				if = {
+					limit = { has_decision = SOV_propaganda_hit_of_hammer }
+					set_country_flag = PUSSR_test_agit_started
+					log = "PUSSRTEST K ok: the hidden campaign Hit of the Hammer is started by script"
+				}
+				else = {
+					log = "PUSSRTEST K note: script did not start the hidden campaign - the check of a hidden running campaign is skipped"
+				}
+			}
+		}
+	}
+
+	# a started campaign that is hidden stays until its own end, and then frees its slot (the end runs remove_effect)
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = PUSSR_test_agit_started }
+				add_to_variable = { PUSSR_test_agit_days = 1 }
+				set_temp_variable = { t_empty = 0 }
+				if = {
+					limit = { check_variable = { SOV_poster_left_icon_frame = SOV_propaganda_empty_slot_index } }
+					add_to_temp_variable = { t_empty = 1 }
+				}
+				if = {
+					limit = { check_variable = { SOV_poster_center_icon_frame = SOV_propaganda_empty_slot_index } }
+					add_to_temp_variable = { t_empty = 1 }
+				}
+				if = {
+					limit = { check_variable = { SOV_poster_right_icon_frame = SOV_propaganda_empty_slot_index } }
+					add_to_temp_variable = { t_empty = 1 }
+				}
+				if = {
+					limit = { has_decision = SOV_propaganda_hit_of_hammer }
+					log = "PUSSRTEST K agitprop day [?PUSSR_test_agit_days]: the hidden campaign is running, empty slots=[?t_empty]"
+				}
+				else = {
+					log = "PUSSRTEST K agitprop day [?PUSSR_test_agit_days]: the campaign is not running, empty slots=[?t_empty]"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_test_agit_days = 3 } }
+					if = {
+						limit = { has_decision = SOV_propaganda_hit_of_hammer check_variable = { t_empty = 2 } }
+						log = "PUSSRTEST K ok: the running hidden campaign stays on day 3 and holds its slot"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the running hidden campaign stays on day 3 and holds its slot: NOT true"
+					}
+				}
+				if = {
+					limit = { check_variable = { PUSSR_test_agit_days = 8 } }
+					if = {
+						limit = { NOT = { has_decision = SOV_propaganda_hit_of_hammer } check_variable = { t_empty = 3 } }
+						log = "PUSSRTEST K ok: the hidden campaign ended on its own and freed its slot"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the hidden campaign ended on its own and freed its slot: NOT true"
+					}
+					clr_country_flag = PUSSR_test_agit_started
 				}
 			}
 		}

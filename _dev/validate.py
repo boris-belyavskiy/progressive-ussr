@@ -482,6 +482,37 @@ def main():
             if k == 'has_completed_focus' and isinstance(v, str) and v not in focuses:
                 err(f'unknown focus {v} ({rel(p)}:{l})')
 
+    # agitprop (D-117, 05.12.2026): on our path a campaign whose `available` holds more than the free slot is shown
+    # only while the rest holds: the rest is copied into `visible` (build.py, show_met_propaganda_only)
+    def plain(items):
+        return [(k, o, plain(v) if isinstance(v, list) else v) for k, o, v, l in items]
+
+    slot_cond = ('SOV_propaganda_poster_slot_available', '=', 'yes')
+    ours_not = ('NOT', '=', [('has_completed_focus', '=', OUR_ROOT)])
+    conditional = 0
+    for p, tree in parsed.items():
+        if rel(p) != 'common/decisions/SOV.txt':
+            continue
+        for cat, o, body, l in tree:
+            if not isinstance(body, list):
+                continue
+            for name, o2, b, l2 in body:
+                if not (name or '').startswith('SOV_propaganda_') or not isinstance(b, list):
+                    continue
+                avail = plain(first(b, 'available', []))
+                rest = [c for c in avail if c != slot_cond]
+                if slot_cond not in avail:
+                    err(f'{name}: the free slot is no longer a condition of available ({rel(p)}:{l2})')
+                added = [x for x in plain(first(b, 'visible', []))
+                         if x[0] == 'OR' and ours_not in x[2] and any(y[0] == 'AND' for y in x[2])]
+                if rest and not (len(added) == 1 and [y for y in added[0][2] if y[0] == 'AND'][0][2] == rest):
+                    err(f'{name}: its conditions of available are not all in visible on our path ({rel(p)}:{l2})')
+                if not rest and added:
+                    err(f'{name}: has no conditions besides the slot, but a block for our path ({rel(p)}:{l2})')
+                conditional += bool(rest)
+    if conditional != 17:
+        err(f'agitprop: {conditional} campaigns with conditions, expected 17 (vanilla changed? see build.py)')
+
     for p, tree in own.items():  # the engine rejects conditions in an advisor role created by script
         for k, o, v, l in walk(tree):
             if k == 'add_advisor_role' and isinstance(v, list):

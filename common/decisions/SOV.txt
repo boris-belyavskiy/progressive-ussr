@@ -1962,6 +1962,15 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					any_enemy_country = {
+						is_major = yes
+					}
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -2043,6 +2052,22 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					surrender_progress < 0.01
+					any_enemy_country = {
+						is_major = yes
+						ROOT = {
+							any_controlled_state = {
+								is_core_of = PREV.PREV
+							}
+						}
+					}
+					SOV_propaganda_victory_at_hand_available = yes
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -2119,6 +2144,19 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = PUSSR_society_of_solidarity # PUSSR
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					controls_state = 219 #Moscow
+					219 = {
+						any_neighbor_state = {
+							controller = {
+								has_war_with = ROOT
+							}
+						}
+					}
+				}
 			}
 		}
 
@@ -2218,6 +2256,13 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					surrender_progress > 0.1
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -2288,6 +2333,12 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = PUSSR_society_of_solidarity # PUSSR
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+				}
 			}
 		}
 
@@ -2435,6 +2486,17 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					any_controlled_state = {
+						has_resources_amount = {
+							resource = oil
+							amount > 0
+						}
+					}
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -2523,6 +2585,31 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = PUSSR_society_of_solidarity # PUSSR
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					any_controlled_state = {
+						OR = {
+							has_resources_amount = {
+								resource = steel
+								amount > 0
+							}
+							has_resources_amount = {
+								resource = aluminium
+								amount > 0
+							}
+							has_resources_amount = {
+								resource = chromium
+								amount > 0
+							}
+							has_resources_amount = {
+								resource = tungsten
+								amount > 0
+							}
+						}
+					}
+				}
 			}
 		}
 
@@ -2645,6 +2732,12 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_expand_the_agitprop
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					surrender_progress < 0.15
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -2726,6 +2819,15 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_collectivist_propaganda
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					any_enemy_country = {
+						is_major = yes
+					}
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -2797,6 +2899,15 @@ SOV_propaganda_campaigns = {
 			OR = {
 				has_completed_focus = SOV_positive_heroism
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					any_unit_leader = {
+						is_assigned = yes
+					}
+				}
 			}
 		}
 
@@ -2915,6 +3026,16 @@ SOV_propaganda_campaigns = {
 			OR = {
 				has_completed_focus = SOV_anti_capitalist_policies
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					any_country_of = {
+						exists = yes
+						target = {ENG FRA GER ITA USA JAP}
+						has_government = democratic
+					}
+				}
 			}
 		}
 
@@ -3165,6 +3286,16 @@ SOV_propaganda_campaigns = {
 			OR = {
 				has_completed_focus = SOV_anti_fascist_policies
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					any_country_of = {
+						exists = yes
+						target = {ENG FRA GER ITA USA JAP}
+						has_government = fascism
+					}
+				}
 			}
 		}
 
@@ -3578,6 +3709,17 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_the_komsomol
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					any_enemy_country = {
+						any_controlled_state = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -3817,6 +3959,18 @@ SOV_propaganda_campaigns = {
 				has_completed_focus = SOV_organization_of_the_partisans
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					any_enemy_country = {
+						NOT = { original_tag = SOV }
+						any_controlled_state = {
+							is_core_of = ROOT
+						}
+					}
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -3899,6 +4053,18 @@ SOV_propaganda_campaigns = {
 			OR = {
 				has_completed_focus = SOV_organization_of_the_partisans
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = yes
+					any_enemy_country = {
+						NOT = { original_tag = SOV }
+						any_controlled_state = {
+							is_core_of = ROOT
+						}
+					}
+				}
 			}
 		}
 
@@ -4150,6 +4316,13 @@ SOV_propaganda_campaigns = {
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
 			}
 			NOT = { has_country_flag = SOV_punished_for_breaking_flag }
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					has_war = no
+					NOT = { has_country_flag = SOV_punished_for_breaking_flag }
+				}
+			}
 		}
 
 		days_remove = SOV_default_propaganda_campaign_duration
@@ -4240,6 +4413,12 @@ SOV_propaganda_campaigns = {
 			OR = {
 				has_completed_focus = SOV_restoration_and_development
 				has_country_flag = SOV_debug_unlock_propaganda_campaigns_flag #debug
+			}
+			OR = { # PUSSR: on our path a campaign is shown only while its conditions hold
+				NOT = { has_completed_focus = PUSSR_critical_theory }
+				AND = {
+					surrender_progress < 0.01
+				}
 			}
 		}
 

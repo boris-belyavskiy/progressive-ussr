@@ -662,10 +662,53 @@ def our_focus_or(text, pair, expected, where):
     return new
 
 
+# Campaigns whose `available` holds conditions besides the free slot (vanilla comment "# ID = N"). On our path such a
+# campaign is only shown while they hold (D-117); the slot stays in `available`, so a campaign that lacks only a free
+# slot is still listed. The vanilla campaign "Rebuild to glory" is the model: its conditions are in `visible`.
+PROPAGANDA_SLOT = 'SOV_propaganda_poster_slot_available'
+PROPAGANDA_CONDITIONAL = {3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 18, 21, 22, 25, 26}  # 17; 26: surrender_progress
+
+
+def show_met_propaganda_only(text, where):
+    nodes = scan_blocks(text)
+    slot_line = re.compile(r'(?m)^[ \t]*%s = yes[ \t]*(#[^\n]*)?\n' % PROPAGANDA_SLOT)
+    edits, found = [], set()
+    for camp in nodes:
+        if camp[4] != 1 or not (camp[0] or '').startswith('SOV_propaganda_'):
+            continue
+        ident = re.match(r'[ \t]*# ID = (\d+)', text[camp[2] + 1:camp[2] + 40])
+        if not ident:
+            raise SystemExit(f'{where}: {camp[0]} has no "# ID = N" comment - vanilla changed?')
+        inside = {key: [n for n in nodes if n[0] == key and n[4] == 2 and camp[2] < n[1] < camp[3]]
+                  for key in ('available', 'visible')}
+        if len(inside['available']) != 1 or len(inside['visible']) != 1:
+            raise SystemExit(f'{where}: {camp[0]} has no single "available" and "visible" - vanilla changed?')
+        av, vis = inside['available'][0], inside['visible'][0]
+        body = text[av[2] + 1:av[3]]
+        if len(slot_line.findall(body + '\n')) != 1:
+            raise SystemExit(f'{where}: {camp[0]}: the condition {PROPAGANDA_SLOT} is not found once - vanilla changed?')
+        rest = [ln.rstrip() for ln in slot_line.sub('', body + '\n').split('\n') if ln.strip()]
+        if not rest:
+            continue
+        found.add(int(ident.group(1)))
+        end = vis[2] + 1 + len(text[vis[2] + 1:vis[3]].rstrip())
+        edits.append((end, end,
+                      '\n\t\t\tOR = { # PUSSR: on our path a campaign is shown only while its conditions hold\n'
+                      '\t\t\t\tNOT = { has_completed_focus = PUSSR_critical_theory }\n'
+                      '\t\t\t\tAND = {\n'
+                      + ''.join('\t\t' + ln + '\n' for ln in rest)
+                      + '\t\t\t\t}\n\t\t\t}'))
+    if found != PROPAGANDA_CONDITIONAL:
+        raise SystemExit(f'{where}: campaigns with conditions {sorted(found)}, expected '
+                         f'{sorted(PROPAGANDA_CONDITIONAL)} - vanilla changed, review build.py')
+    return apply_edits(text, edits)
+
+
 def patch_decisions_sov(text, ver):
     text = our_focus_counts(text, AGITPROP, 9, 'decisions/SOV.txt')
     text = our_focus_counts(text, KOMSOMOL, 3, 'decisions/SOV.txt')
     text = our_focus_or(text, NATIONAL_ACADEMIES, 20, 'decisions/SOV.txt')
+    text = show_met_propaganda_only(text, 'decisions/SOV.txt')
     return VANILLA_HEADER.format(ver=ver) + text
 
 
