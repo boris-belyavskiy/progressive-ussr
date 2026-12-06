@@ -811,11 +811,13 @@ def patch_facility_roster_gui(text, ver):
                               ('owned_facilities', 'x = 30 y = 20', 'x = 30 y = 68'),
                               ('owned_facilities_amount', 'x = 150 y = 20', 'x = 207 y = 68')):  # the number stood on the word in Russian
         text = in_gui_element(text, element, [(f'position = {{ {old} }}', f'position = {{ {new} }} # PUSSR')], where)
-    # the cards of the built complexes start below the whole block: one row for the fifth area, one for the parks
-    # (y = 312: the author looked at it in the game, 05.12.2026, and found it right; the vanilla relation to the
-    # frame would give 321, but the cards no longer cover anything)
+    # The cards of the built complexes start below the whole block, under its frame. The top of the first card stands
+    # exactly at the y of the window (measured on the screenshot of the author, 05.12.2026, with four complexes
+    # built): with y = 312 (right while the list was empty) the cards covered the lower part of the buttons, whose
+    # box ends at 320 now. The frame of the picture (rows 327-335, y 326-334 of the view) stays whole at y = 336;
+    # the vanilla relation (the cards 5 points above the frame, so the frame is covered) would give 321.
     text = in_gui_element(text, 'program_list_window', [
-        ('position = { x = 0 y=235 }', 'position = { x = 0 y=312 } # PUSSR: two rows lower')], where)
+        ('position = { x = 0 y=235 }', 'position = { x = 0 y=336 } # PUSSR: under the frame of the block')], where)
     return GUI_HEADER % ver + text
 
 
