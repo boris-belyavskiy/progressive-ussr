@@ -83,7 +83,9 @@ PUSSR_lessons_of_war_effect = {
 # set_grand_doctrine changes the doctrine at once, without the experience it costs in the normal way. Zhukov (the
 # theorist) is an expert of Mass Assault in vanilla; he becomes an expert of the doctrine that is chosen.
 ###############################################################################
-PUSSR_zhukov_expert_effect = {
+# (scripted effects here take no parameters: the game rejects "NAME = { PARAM = value }" calls, test P, 06.12.2026)
+PUSSR_doctrine_choice_grand_battleplan_effect = {
+	set_grand_doctrine = grand_battleplan
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
 		remove_trait = {
@@ -94,24 +96,43 @@ PUSSR_zhukov_expert_effect = {
 		add_trait = {
 			character = SOV_georgy_zhukov
 			slot = theorist
-			trait = $TRAIT$
+			trait = grand_battle_plan_expert
 		}
 	}
 }
 
-PUSSR_doctrine_choice_grand_battleplan_effect = {
-	set_grand_doctrine = grand_battleplan
-	PUSSR_zhukov_expert_effect = { TRAIT = grand_battle_plan_expert }
-}
-
 PUSSR_doctrine_choice_mobile_warfare_effect = {
 	set_grand_doctrine = new_mobile_warfare
-	PUSSR_zhukov_expert_effect = { TRAIT = mobile_warfare_expert }
+	if = {
+		limit = { has_character = SOV_georgy_zhukov }
+		remove_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = mass_assault_expert
+		}
+		add_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = mobile_warfare_expert
+		}
+	}
 }
 
 PUSSR_doctrine_choice_superior_firepower_effect = {
 	set_grand_doctrine = superior_firepower
-	PUSSR_zhukov_expert_effect = { TRAIT = superior_firepower_expert }
+	if = {
+		limit = { has_character = SOV_georgy_zhukov }
+		remove_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = mass_assault_expert
+		}
+		add_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = superior_firepower_expert
+		}
+	}
 }
 
 # Mass Assault stays; the next land doctrine (below the grand one) costs nothing

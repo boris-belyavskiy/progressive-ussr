@@ -133,6 +133,11 @@ on_actions = {
 				activate_decision = PUSSR_exercise_american
 				activate_decision = PUSSR_exercise_german
 				activate_decision = PUSSR_exercise_japanese
+				# the stockpile is measured at once: within a week the game hands it out to the divisions
+				set_variable = { PUSSR_t_inf1 = num_equipment@infantry_equipment }
+				set_variable = { PUSSR_t_sup_eq1 = num_equipment@support_equipment }
+				set_variable = { PUSSR_t_art1 = num_equipment@artillery_equipment }
+				set_variable = { PUSSR_t_tank1 = num_equipment@light_tank_chassis }
 			}
 
 			# ---- step 3: focuses 57, 58, 59-62 in force; the exercises are under way (60 days)
@@ -208,9 +213,9 @@ on_actions = {
 					log = "PUSSRTEST ERROR the supply consumption in force -10%: NOT true"
 				}
 				# the exercises took the equipment at the start
-				set_temp_variable = { t_d = num_equipment@infantry_equipment }
+				set_temp_variable = { t_d = PUSSR_t_inf1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_inf0 }
-				log = "PUSSRTEST P rifles: before [?PUSSR_t_inf0] now [?num_equipment@infantry_equipment]"
+				log = "PUSSRTEST P rifles: before [?PUSSR_t_inf0] right after the decisions [?PUSSR_t_inf1] a week later [?num_equipment@infantry_equipment]"
 				if = {
 					limit = { check_variable = { t_d > -22500.5 } check_variable = { t_d < -22499.5 } }
 					log = "PUSSRTEST P ok: the exercises took 22500 rifles (5000 x 3 and 7500)"
@@ -218,7 +223,7 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the exercises took 22500 rifles (5000 x 3 and 7500): NOT true"
 				}
-				set_temp_variable = { t_d = num_equipment@support_equipment }
+				set_temp_variable = { t_d = PUSSR_t_sup_eq1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_sup_eq0 }
 				if = {
 					limit = { check_variable = { t_d > -500.5 } check_variable = { t_d < -499.5 } }
@@ -227,7 +232,7 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the British exercises took 500 support equipment: NOT true"
 				}
-				set_temp_variable = { t_d = num_equipment@artillery_equipment }
+				set_temp_variable = { t_d = PUSSR_t_art1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_art0 }
 				if = {
 					limit = { check_variable = { t_d > -500.5 } check_variable = { t_d < -499.5 } }
@@ -236,9 +241,9 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the American exercises took 500 artillery pieces: NOT true"
 				}
-				set_temp_variable = { t_d = num_equipment@light_tank_chassis }
+				set_temp_variable = { t_d = PUSSR_t_tank1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_tank0 }
-				log = "PUSSRTEST P light tanks: before [?PUSSR_t_tank0] now [?num_equipment@light_tank_chassis]"
+				log = "PUSSRTEST P light tanks: before [?PUSSR_t_tank0] right after the decisions [?PUSSR_t_tank1] a week later [?num_equipment@light_tank_chassis]"
 				if = {
 					limit = { check_variable = { t_d > -500.5 } check_variable = { t_d < -499.5 } }
 					log = "PUSSRTEST P ok: the German exercises took 500 light tanks"
