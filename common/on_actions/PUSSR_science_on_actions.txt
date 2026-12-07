@@ -20,7 +20,7 @@ on_actions = {
 		effect = {
 			PUSSR_science_update_effect = yes
 			PUSSR_parks_daily_effect = yes
-			PUSSR_sp_clock_effect = yes # the stages 1-2 and the finales of the special projects
+			PUSSR_sp_finale_effect = yes # the finale of a special project, if the completion handler missed it
 		}
 	}
 

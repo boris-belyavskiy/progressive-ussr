@@ -2,8 +2,10 @@
 # Progressive USSR - science direction: how much of the prototype phase one
 # iteration of our projects gives. The game reads "complexity" of a project only
 # as a script constant (a number is rejected, scenario M, 04.12.2026); the
-# vanilla ones are random ranges (special_project_constants.txt). 34 every time
-# means three iterations, so a project is five steps of prototype_time.
+# vanilla ones are random ranges (special_project_constants.txt). 20 every time
+# means five iterations; the two first phases of a project take about a day
+# (run S, 07.12.2026), so a project is five times prototype_time, and one
+# iteration lost is -20 points (the author, 7 December: "5 циклов, все окнами").
 ###############################################################################
 PUSSR_sp_complexity = {
 	schema = {
@@ -20,8 +22,8 @@ PUSSR_sp_complexity = {
 		}
 	}
 
-	three_steps = {
-		min = 34
-		max = 34
+	five_steps = {
+		min = 20
+		max = 20
 	}
 }

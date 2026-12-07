@@ -46,7 +46,7 @@
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
 | `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
 | `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, on_actions | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов; регионы, в которых фокусы строят, выбираются заранее, и подсказки называют их |
-| `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, ideas, on_actions; `events/PUSSR_science_events.txt`; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов с сюжетными этапами (07.12.2026: события pussr.3x1–3x3, награды этапов в самих проектах, временные духи), учёные, ежедневный пересчёт |
+| `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, ideas, on_actions; `events/PUSSR_science_events.txt`; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов с сюжетными этапами (07.12.2026: пять циклов, этапы — награды в самих проектах, финалы — события pussr.3x3, временные духи), учёные, ежедневный пересчёт |
 | `PUSSR_defence_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, ideas, scripted_localisation; `_dev/src/PUSSR_focuses_defence.txt`, `PUSSR_loc_defence.py` | оборонпром (06.12.2026): наш дух «Оборонная промышленность» вместо ванильного (копия на тех же переменных `SOV_defense_industry_*` и свои строки `PUSSR_di_*`), скрытые духи с бонусами техники, фокусы 41–51 и 71; в именах файлов `defence`, не `defense` |
 | `PUSSR_army_*.txt` в папках `common` (файл событий армии в `events` заведут вместе с первым событием, этап 3); `_dev/src/PUSSR_focuses_army.txt`, `PUSSR_loc_army.py` | армия (06.12.2026): наш дух «Красная Армия» вместо ванильного (копия на переменных `SOV_the_red_army_*` и свои строки `PUSSR_ra_*`), фокусы 42 «Амнистия» и 57–70, решения об учениях |
 | `PUSSR_air_*.txt` в папках `common` (dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, ideas, decisions и decisions/categories); `_dev/src/PUSSR_focuses_air.txt`, `PUSSR_loc_air.py` | ВВС (06.12.2026): наш дух «Советские ВВС» вместо четырёх ванильных вариантов (копия на переменных `SOV_soviet_airforce_*`, скрытая идея −10% на самолёты), фокусы 73 и 75–87, решение «Диверсифицировать ВВС» |
@@ -324,25 +324,23 @@
   `BREAKTHROUGH_BONUS_*`, мод её не дополняет, итога в день игра не считает и скрипту не отдаёт (проба 05.12.2026,
   Н-12). Поэтому вклад парков показывает наша общая лента в строке под списком областей (`interface/PUSSR_science.gui`,
   scripted_gui `PUSSR_parks_ribbon_gui` с `parent_window_name = "facilities_overview_bottom_window"`).
-- Сюжетные этапы проектов (07.12.2026, план `architect`). Окно выбора варианта движок открывает только в конце цикла
-  прототипа (награда проекта с `option`); на двух начальных шагах ни награды, ни обработчика нет, фазу и прогресс
-  проекта скрипт не видит (Н-20). Поэтому этапы 1–2 — события по «часам» проекта (`PUSSR_sp_clock_effect`, раз в
-  сутки, в 1,4 раза быстрее проекта: оба события приходят до первого цикла), финал — событие из
-  `on_project_completion` и того же ежедневного эффекта (`PUSSR_sp_finale_effect`, только если был этап 1).
-- Порядок наград по циклам — `unique_prototype_rewards` проекта: `fire_only_once = yes`, без `threshold`, вес
-  `base = 0` и `+1000` по флагу страны прошлого этапа (вес 0 — награда не приходит, ваниль `land_projects.txt`),
-  пустая награда `0.001`. В весе ROOT — проект, FROM — страна; в `iteration_output.country_effects` страна —
-  текущая область, FROM — проект. Флаг этапа и выбора — флаг страны `PUSSR_sp_<p>_s<N>`, `..._s<N>_<a|b|c>`.
-  Проверяет `validate.py` (`check_project_stages`): порядок, флаги, один `default`, сроки шагов, ключи текстов.
-- Откат `add_project_progress_ratio = -0.34` делать при выборе варианта, а не в окне условного этапа: иначе
-  дополнительное окно попадает на цикл, который завершает проект. До прототипа прогресса нет, отрицательная прибавка
-  обрезается до нуля: потерю с этапа 1–2 записывать долгом (флаг) и снимать в окне этапа 3. Разом больше −1 нельзя.
-- У варианта награды нет условия и весов ИИ: ИИ и таймаут берут `default = yes`. У события и проекта веса ИИ есть:
-  тестовые флаги `PUSSR_test_sp_<p>` (`ai_will_do` ×1000) и `PUSSR_test_<p>_s<N>_<x>` (`ai_chance` +1000), скорость
+- Длина проекта — только циклы опытного образца: два начальных шага идут около суток (прогон S, 07.12.2026; прежняя
+  догадка «пять равных шагов», Д-100, была неверна). Срок из замысла N дней — пять циклов по N/5
+  (`PUSSR_sp_complexity.five_steps`, 20 пунктов за цикл, 100 завершают проект); потеря цикла — `-0.20`.
+- Сюжетные этапы проектов (07.12.2026). Окно выбора варианта движок открывает только в конце цикла (награда проекта
+  с `option`), поэтому этап — награда цикла, а финал — событие из `on_project_completion` и того же ежедневного
+  эффекта (`PUSSR_sp_finale_effect`, только если был этап 1). Порядок — `unique_prototype_rewards`:
+  `fire_only_once = yes`, без `threshold`, первый этап `base = 1000`, остальные `base = 0` и `+1000` по флагу
+  страны прошлого этапа (вес 0 — награда не приходит, ваниль `land_projects.txt`), пустая награда `0.001`. В весе
+  ROOT — проект, FROM — страна; в `iteration_output.country_effects` страна — текущая область, FROM — проект.
+  Флаги `PUSSR_sp_<p>_s<N>`, `..._s<N>_<a|b|c>`. Текст, зависящий от прежнего выбора, — вторая награда с теми же
+  токенами вариантов. Проверяет `validate.py` (`check_project_stages`).
+- Откат `add_project_progress_ratio` делать при выборе варианта, а не в окне условного этапа: иначе дополнительное
+  окно попадает на цикл, который завершает проект. Разом больше −1 нельзя.
+- У варианта награды нет условия и весов ИИ; ИИ выбирает в окне не всегда вариант `default` (прогон S). У проекта
+  вес ИИ есть: тестовый флаг `PUSSR_test_sp_<p>` (`ai_will_do` ×1000, ИИ начинает проект, прогон S), скорость
   проектов в тесте — `PUSSR_t_sp_boost` (прибавка к `PUSSR_sci_sp_speed`). Идея Бориса: ИИ идёт по заданному
   маршруту, как с историческими фокусами.
-- Опыт учёному проекта из события — скрытая награда проекта `PUSSR_sp_<p>_xp` (вес 0), которую событие отдаёт
-  `sp:<проект> = { complete_prototype_reward_option = { prototype_reward = … } }` (в игре ещё не проверено, Д-179).
 - Кадровая анимация (`frameAnimatedSpriteType`) в окне идёт только с `play_on_show = yes`; ванильный спрайт и спрайт без
   флага стоят, а `image` из скриптового окна анимацию не запускает. Скорость ленты — темп анимации спрайта, поэтому
   по значку на каждую скорость, нужный показывают `triggers` `<имя>_visible` (05.12.2026).
