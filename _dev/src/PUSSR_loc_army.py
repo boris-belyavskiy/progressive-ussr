@@ -42,12 +42,9 @@ SECTIONS = [
          'The double authority of the commander and the commissar slowly wears the army down: an order has to be '
          'agreed on and the responsibility shared. The commander will receive the whole of the authority, and the '
          'political workers will help him instead of checking on him.'),
-        ('PUSSR_politicized_military_2', 'Политизированная армия', 'Politicised Army'),
-        ('PUSSR_politicized_military_2_desc',
-         'Командир получил всю полноту власти, политработники помогают ему, а не проверяют его. Армия учится '
-         'быстрее, а штаб реже теряет время на согласования.',
-         'The commander has the whole of the authority and the political workers help him instead of checking on him. '
-         'The army learns faster and the staff loses less time on approvals.'),
+        ('PUSSR_unity_of_command_tt',
+         'Изменить §Y$SOV_politicized_military$§! следующим образом: \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10,0%§! \nСтоимость доктрин: §G-10,0%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10,0%§!\n',
+         'Modify §Y$SOV_politicized_military$§! by \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10.0%§! \nDoctrine Cost: §G-10.0%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10.0%§!\n'),
         ('PUSSR_study_british_experience', 'Изучить британский опыт', 'Study the British Experience'),
         ('PUSSR_study_british_experience_desc',
          'У британцев есть опыт колониальных войн, десантных операций и тщательного планирования. Мы пошлём '
@@ -103,6 +100,7 @@ SECTIONS = [
          'A choice of the main army doctrine; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
     ]),
     ('Army spirits', [
+        ('PUSSR_politicized_army_dynamic_modifier', '$SOV_politicized_military$', '$SOV_politicized_military$'),
         ('PUSSR_red_army_dynamic_modifier', '$SOV_the_red_army_dynamic_modifier$',
          '$SOV_the_red_army_dynamic_modifier$'),
         ('PUSSR_lessons_of_war_dynamic_modifier', 'Уроки войны', 'Lessons of War'),

@@ -642,12 +642,12 @@ def main():
     vanilla_politicized = set(re.findall(r'(?m)^\s+(SOV_politicized_military\w*)\s*=\s*\{',
                                          read(os.path.join(game, 'common', 'ideas', 'SOV.txt'))))
     removed_ideas = {v for p, tree in ours('common/scripted_effects').items()
-                     for name, o, body, l in tree if name == 'PUSSR_politicized_military_set_effect'
+                     for name, o, body, l in tree if name == 'PUSSR_politicized_army_takeover_effect'
                      for k, o2, v, l2 in walk(body) if k == 'remove_ideas'}
     if not vanilla_politicized:
         err('the vanilla ideas SOV_politicized_military* were not found')
     for idea in sorted(vanilla_politicized - removed_ideas):
-        err(f'PUSSR_politicized_military_set_effect does not remove {idea}')
+        err(f'PUSSR_politicized_army_takeover_effect does not remove {idea}')
     for p, tree in ours('common/characters').items():
         for k, o, v, l in first(tree, 'characters', []):
             need.add(first(v, 'name'))

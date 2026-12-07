@@ -558,8 +558,7 @@
  PUSSR_doctrine_review_tt:0 "$SOV_modify_the_red_army_ns_intro$ \nПрирост опыта армии: §G+5,0%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§! \nПрирост освоения наземной доктрины: §G+5,0%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10,0%§!\n"
  PUSSR_unity_of_command:0 "Установление единоначалия в армии"
  PUSSR_unity_of_command_desc:0 "Двоевластие командира и комиссара медленно разрушает армию: приказ нужно согласовывать, а ответственность делить. Командир получит всю полноту власти, а политработники будут помогать ему, а не проверять."
- PUSSR_politicized_military_2:0 "Политизированная армия"
- PUSSR_politicized_military_2_desc:0 "Командир получил всю полноту власти, политработники помогают ему, а не проверяют его. Армия учится быстрее, а штаб реже теряет время на согласования."
+ PUSSR_unity_of_command_tt:0 "Изменить §Y$SOV_politicized_military$§! следующим образом: \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10,0%§! \nСтоимость доктрин: §G-10,0%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10,0%§!\n"
  PUSSR_study_british_experience:0 "Изучить британский опыт"
  PUSSR_study_british_experience_desc:0 "У британцев есть опыт колониальных войн, десантных операций и тщательного планирования. Мы пошлём наблюдателей, переведём их уставы и посмотрим, что из этого пригодится нам."
  PUSSR_study_british_experience_tt:0 "Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10,0%§!\n"
@@ -579,6 +578,7 @@
  PUSSR_new_army_doctrine_tt:0 "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25,0%§!\nВыбор главной армейской доктрины, Георгий Жуков становится экспертом выбранной доктрины\n"
 
  # Army spirits
+ PUSSR_politicized_army_dynamic_modifier:0 "$SOV_politicized_military$"
  PUSSR_red_army_dynamic_modifier:0 "$SOV_the_red_army_dynamic_modifier$"
  PUSSR_lessons_of_war_dynamic_modifier:0 "Уроки войны"
  PUSSR_lessons_equipment_tt:0 "[SOV.PUSSR_GetLessonsEquipmentLines]"

@@ -43,11 +43,15 @@ PUSSR_red_army_takeover_effect = {
 }
 
 ###############################################################################
-# Focus 58: "Politicised Army" becomes our copy (an idea is replaced as a whole). Every vanilla variant is taken
-# away (the base one is in the history of the country; the others come from the vanilla focuses of the
-# commissars, which an earlier game may have taken). validate.py checks the list against common/ideas/SOV.txt.
+# Focus 58 (and 69): the spirit "Politicised Army" becomes a dynamic modifier on variables, as the Red Army and the
+# defence industry: the focuses add to the variables PUSSR_pm_*, every line piles up (the author, 6 December: "all the
+# lines of the modifier combine"). At the start the Soviet Union has the vanilla idea SOV_politicized_military
+# (common/ideas/SOV.txt): national defence +3%, defence against a change of ideology +10%, command abilities +10%
+# in cost, doctrines +20% in cost. The first focus takes every vanilla variant away (the others come from the vanilla
+# focuses of the commissars, which an earlier game may have taken) and puts the modifier in place with those values.
+# validate.py checks the list of the variants against common/ideas/SOV.txt.
 ###############################################################################
-PUSSR_politicized_military_set_effect = {
+PUSSR_politicized_army_takeover_effect = {
 	if = { limit = { has_idea = SOV_politicized_military } remove_ideas = SOV_politicized_military }
 	if = { limit = { has_idea = SOV_politicized_military_humanism } remove_ideas = SOV_politicized_military_humanism }
 	if = { limit = { has_idea = SOV_politicized_military_keep } remove_ideas = SOV_politicized_military_keep }
@@ -55,7 +59,18 @@ PUSSR_politicized_military_set_effect = {
 	if = { limit = { has_idea = SOV_politicized_military_swap } remove_ideas = SOV_politicized_military_swap }
 	if = { limit = { has_idea = SOV_politicized_military_swap_humanism } remove_ideas = SOV_politicized_military_swap_humanism }
 	if = { limit = { has_idea = SOV_politicized_military_battle_priests } remove_ideas = SOV_politicized_military_battle_priests }
-	add_ideas = PUSSR_politicized_military_2
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_politicized_army_dynamic_modifier } } }
+		set_variable = { PUSSR_pm_core_defence = 0.03 }
+		set_variable = { PUSSR_pm_drift_defence = 0.1 }
+		set_variable = { PUSSR_pm_command_cost = 0.1 }
+		set_variable = { PUSSR_pm_doctrine_cost = 0.2 }
+		set_variable = { PUSSR_pm_command_gain = 0 }
+		set_variable = { PUSSR_pm_xp_loss = 0 }
+		set_variable = { PUSSR_pm_breakthrough = 0 }
+		add_dynamic_modifier = { modifier = PUSSR_politicized_army_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
 }
 
 ###############################################################################

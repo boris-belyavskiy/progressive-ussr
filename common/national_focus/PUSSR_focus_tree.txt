@@ -565,7 +565,7 @@ focus = {
 	}
 }
 
-# 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" becomes our idea
+# 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" as a dynamic modifier; its lines pile up
 focus = {
 	id = PUSSR_unity_of_command
 	icon = GFX_SOV_swap_to_political_advisors_ccp_2d_sov_compatibility
@@ -580,14 +580,13 @@ focus = {
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 
 	completion_reward = {
-		effect_tooltip = {
-			swap_ideas = {
-				remove_idea = SOV_politicized_military
-				add_idea = PUSSR_politicized_military_2
-			}
-		}
+		custom_effect_tooltip = PUSSR_unity_of_command_tt
 		hidden_effect = {
-			PUSSR_politicized_military_set_effect = yes
+			PUSSR_politicized_army_takeover_effect = yes
+			add_to_variable = { PUSSR_pm_command_cost = -0.1 }
+			add_to_variable = { PUSSR_pm_doctrine_cost = -0.1 }
+			add_to_variable = { PUSSR_pm_command_gain = 0.1 }
+			force_update_dynamic_modifier = yes
 		}
 	}
 }
