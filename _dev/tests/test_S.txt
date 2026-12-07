@@ -21,8 +21,14 @@ on_actions = {
 				set_technology = { construction4 = 1 tech_field_hospital2 = 1 popup = no }
 				add_breakthrough_progress = { specialization = PUSSR_specialization_socioeconomic value = 8 }
 				PUSSR_leningrad_technopark_effect = yes
-				219 = { add_building_construction = { type = PUSSR_socioeconomic_facility level = 1 instant_build = yes province = 6380 } }
-				217 = { construct_building_in_random_province = { PUSSR_socioeconomic_facility = 1 } }
+				219 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = PUSSR_socioeconomic_facility level = 1 instant_build = yes province = 6380 }
+				}
+				217 = {
+					add_extra_state_shared_building_slots = 1
+					construct_building_in_random_province = { PUSSR_socioeconomic_facility = 1 }
+				}
 				generate_scientist_character = {
 					skills = { PUSSR_specialization_socioeconomic = 2 }
 				}
