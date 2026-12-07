@@ -520,6 +520,10 @@ KAGANOVICH = 'SOV_lazar_kaganovich'  # vanilla hires him after "Finish the Five 
 # 6 December: "opens Zhukov as an expert")
 ZHUKOV = 'SOV_georgy_zhukov'
 POSITIVE_HEROISM = ('SOV_positive_heroism', 'PUSSR_new_army_doctrine')
+# Rokossovsky (an adviser of the high command) is available after the same vanilla focus; on our path, after focus 66
+# "Combined Arms" (the author, 6 December)
+ROKOSSOVSKY = 'SOV_konstantin_rokossovsky'
+POSITIVE_HEROISM_ROKOSSOVSKY = ('SOV_positive_heroism', 'PUSSR_combined_arms')
 NATIONAL_ACADEMIES = ('SOV_national_academies_of_sciences', 'PUSSR_national_academies')
 FOREIGN_EXPERTS = ('SOV_foreign_experts', 'PUSSR_reorganise_gosplan')
 RAILWAYS = ('SOV_improve_railway_network', 'PUSSR_modernise_railways')
@@ -639,6 +643,11 @@ def patch_characters(text, ver):
         raise SystemExit(f'characters/SOV.txt: {ZHUKOV} found {len(char)} times - vanilla changed?')
     o, c = char[0][2], char[0][3]
     edits.append((o, c, our_focus_or(text[o:c], POSITIVE_HEROISM, 1, f'characters/SOV.txt: {ZHUKOV}')))
+    char = [n for n in nodes if n[0] == ROKOSSOVSKY and n[4] == 1]
+    if len(char) != 1:
+        raise SystemExit(f'characters/SOV.txt: {ROKOSSOVSKY} found {len(char)} times - vanilla changed?')
+    o, c = char[0][2], char[0][3]
+    edits.append((o, c, our_focus_or(text[o:c], POSITIVE_HEROISM_ROKOSSOVSKY, 1, f'characters/SOV.txt: {ROKOSSOVSKY}')))
     edits += patch_ioffe(text, nodes)
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 

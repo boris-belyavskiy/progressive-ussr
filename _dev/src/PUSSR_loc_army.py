@@ -98,6 +98,68 @@ SECTIONS = [
          'Выбор главной армейской доктрины, Георгий Жуков становится экспертом выбранной доктрины\n',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25.0%§!\n'
          'A choice of the main army doctrine; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
+        ('PUSSR_army_reorganisation', '$SOV_military_reorganization$', '$SOV_military_reorganization$'),
+        ('PUSSR_army_reorganisation_desc', '$SOV_military_reorganization_desc$', '$SOV_military_reorganization_desc$'),
+        ('PUSSR_army_reorganisation_tt',
+         '$SOV_modify_the_red_army_ns_intro$ \nПрирост освоения наземной доктрины: §G+5,0%§! \n'
+         'Стоимость проекта пехоты: §G-10,0%§! \nСтоимость проекта артиллерии: §G-10,0%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \nLand Doctrine Mastery Gain: §G+5.0%§! \n'
+         'Infantry Unit Design Cost: §G-10.0%§! \nArtillery Unit Design Cost: §G-10.0%§!\n'),
+        ('PUSSR_junior_officer_courses', 'Курсы младших офицеров', "Junior Officers' Courses"),
+        ('PUSSR_junior_officer_courses_desc',
+         'Армии не хватает лейтенантов, которые умеют не только выполнять приказ, но и принимать решение. Мы откроем '
+         'краткие курсы при каждом округе: командиры взводов и рот будут выходить с них быстрее и лучше '
+         'подготовленными.',
+         'The army lacks lieutenants who can not only carry out an order but take a decision. We will open short '
+         'courses in every district: platoon and company commanders will leave them sooner and better prepared.'),
+        ('PUSSR_junior_officer_courses_tt',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
+         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10,0%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
+         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10.0%§!\n'),
+        ('PUSSR_combined_arms', 'Взаимодействие родов войск', 'Combined Arms'),
+        ('PUSSR_combined_arms_desc',
+         'Танк без пехоты слеп, пехота без артиллерии беспомощна, а ни тот ни другая без авиации не видят дальше '
+         'горизонта. Штабные игры по взаимодействию родов войск научат командиров вести бой всеми силами сразу. Для '
+         'руководства играми мы пригласим Константина Рокоссовского.',
+         'A tank without infantry is blind, infantry without artillery is helpless, and neither sees past the horizon '
+         'without aircraft. War games on the co-operation of the arms will teach commanders to fight with all their '
+         'forces at once. We will invite Konstantin Rokossovsky to lead the games.'),
+        ('PUSSR_combined_arms_tt',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25,0%§! '
+         '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§!\nКонстантин Рокоссовский становится доступен в роли советника\n',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25.0%§! '
+         '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5.0%§!\nKonstantin Rokossovsky becomes available as an adviser\n'),
+        ('PUSSR_special_operations_directorate', 'Управление специальных операций', 'Special Operations Directorate'),
+        ('PUSSR_special_operations_directorate_desc',
+         'Диверсанты, разведчики и штурмовые группы должны подчиняться одному управлению: общая подготовка, общие '
+         'задачи, общий учёт трофеев. Трофейная техника, захваченная в тылу врага, пойдёт в наши части.',
+         'Saboteurs, scouts and assault groups must be under a single directorate: common training, common tasks, '
+         'a common account of the spoils. Equipment captured behind the enemy lines will go to our units.'),
+        ('PUSSR_special_operations_directorate_tt',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_SPECIAL_FORCES_CAP$: §G+10,0%§! '
+         '\n$MODIFIER_EQUIPMENT_CAPTURE$: §G+10,0%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_SPECIAL_FORCES_CAP$: §G+10.0%§! '
+         '\n$MODIFIER_EQUIPMENT_CAPTURE$: §G+10.0%§!\n'),
+        ('PUSSR_smersh', '$SOV_smersh$', '$SOV_smersh$'),
+        ('PUSSR_smersh_desc', '$SOV_smersh_desc$', '$SOV_smersh_desc$'),
+        ('PUSSR_political_instructors', 'Политинструкторы боевой подготовки', 'Political Instructors of Combat Training'),
+        ('PUSSR_political_instructors_desc',
+         'Беседа политрука должна быть такой же частью обучения, как стрельба и строевая. Мы подготовим политических '
+         'инструкторов, которые объяснят бойцу, за что он сражается, и научат его воевать, а не только терпеть.',
+         'A political instructor\'s talk must be as much a part of training as shooting and drill. We will train '
+         'political instructors who will explain to the soldier what he fights for and teach him to fight and not '
+         'merely to endure.'),
+        ('PUSSR_political_instructors_tt',
+         'Изменить §Y$SOV_politicized_military$§! следующим образом: \nСтоимость доктрин: §G-10,0%§! '
+         '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15,0%§! \nПрорыв: §G+5,0%§!\n',
+         'Modify §Y$SOV_politicized_military$§! by \nDoctrine Cost: §G-10.0%§! '
+         '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15.0%§! \nBreakthrough: §G+5.0%§!\n'),
+        ('PUSSR_seven_campaigns_tt', 'Проведено не менее §Y7§! пропагандистских кампаний',
+         'At least §Y7§! propaganda campaigns have been held'),
+        ('PUSSR_partisan_detachments', '$SOV_organization_of_the_partisans$', '$SOV_organization_of_the_partisans$'),
+        ('PUSSR_partisan_detachments_desc', '$SOV_organization_of_the_partisans_desc$',
+         '$SOV_organization_of_the_partisans_desc$'),
     ]),
     ('Army spirits', [
         ('PUSSR_politicized_army_dynamic_modifier', '$SOV_politicized_military$', '$SOV_politicized_military$'),

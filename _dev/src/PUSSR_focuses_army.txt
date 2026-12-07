@@ -309,3 +309,311 @@ focus = {
 		}
 	}
 }
+
+# 64. Army Reorganisation (70 days) - the vanilla SOV_military_reorganization: 1 million soldiers, a debuff for the time
+# of the focus (a spirit from the start of the focus to its end; the focus cannot be cancelled by hand), army experience
+# +50, command power +25, the design cost of infantry and artillery -10%; the author adds doctrine mastery +5%.
+# If the vanilla focus is done, only the author's line is given (so no bypass).
+focus = {
+	id = PUSSR_army_reorganisation
+	icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_new_army_doctrine }
+	relative_position_id = PUSSR_critical_theory
+	x = 27
+	y = 13
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_army_manpower = { size > 999999 }
+	}
+	continue_if_invalid = yes
+
+	select_effect = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_military_reorganization } }
+			add_ideas = SOV_military_reorganization_ns
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			add_ideas = SOV_military_reorganization_ns
+		}
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		hidden_effect = {
+			if = {
+				limit = { has_idea = SOV_military_reorganization_ns }
+				remove_ideas = SOV_military_reorganization_ns
+			}
+			PUSSR_red_army_takeover_effect = yes
+			if = {
+				limit = { NOT = { has_completed_focus = SOV_military_reorganization } }
+				add_to_variable = { SOV_the_red_army_unit_infantry_design_cost_factor = -0.1 }
+				add_to_variable = { SOV_the_red_army_unit_artillery_brigade_design_cost_factor = -0.1 }
+			}
+			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+		custom_effect_tooltip = PUSSR_army_reorganisation_tt
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_military_reorganization } }
+			army_experience = 50
+			add_command_power = 25
+		}
+	}
+}
+
+# 65. Junior Officers' Courses (35 days) - the Red Army: maximum command power +50, division recovery rate +10%
+focus = {
+	id = PUSSR_junior_officer_courses
+	icon = GFX_focus_generic_military_academy
+	prerequisite = { focus = PUSSR_army_reorganisation }
+	relative_position_id = PUSSR_critical_theory
+	x = 26
+	y = 14
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_junior_officer_courses_tt
+		hidden_effect = {
+			PUSSR_red_army_takeover_effect = yes
+			add_to_variable = { PUSSR_ra_max_cp = 50 }
+			add_to_variable = { PUSSR_ra_morale = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 66. Combined Arms (35 days) - Rokossovsky becomes available as an adviser (build.py: the condition of the vanilla
+# "Positive Heroism" gets ours); the Red Army: initiative +25%, division organisation +5%
+focus = {
+	id = PUSSR_combined_arms
+	icon = GFX_focus_generic_tank_air_support
+	prerequisite = { focus = PUSSR_army_reorganisation }
+	relative_position_id = PUSSR_critical_theory
+	x = 28
+	y = 14
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_combined_arms_tt
+		hidden_effect = {
+			PUSSR_red_army_takeover_effect = yes
+			add_to_variable = { PUSSR_ra_initiative = 0.25 }
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 67. Special Operations Directorate (70 days) - the Red Army: special forces limit +10%, equipment capture +10%
+focus = {
+	id = PUSSR_special_operations_directorate
+	icon = GFX_SOV_the_glory_of_the_red_army_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_junior_officer_courses }
+	prerequisite = { focus = PUSSR_combined_arms }
+	relative_position_id = PUSSR_critical_theory
+	x = 27
+	y = 15
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_special_operations_directorate_tt
+		hidden_effect = {
+			PUSSR_red_army_takeover_effect = yes
+			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.1 }
+			add_to_variable = { PUSSR_ra_capture = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 68. SMERSH (35 days) - the vanilla focus SOV_smersh. Other vanilla files ask whether it is done (the propaganda
+# decisions, the idea), so ours completes the vanilla focus itself (its rewards are given then) and shows them
+focus = {
+	id = PUSSR_smersh
+	icon = GFX_SOV_smersh_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_unity_of_command }
+	relative_position_id = PUSSR_critical_theory
+	x = 32
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_smersh
+	}
+
+	search_filters = { FOCUS_FILTER_PROPAGANDA }
+
+	completion_reward = {
+		hidden_effect = {
+			complete_national_focus = SOV_smersh
+		}
+		effect_tooltip = {
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				add_ideas = SOV_smersh
+			}
+			else = {
+				add_ideas = SOV_smersh_no_lar
+			}
+			if = {
+				limit = {
+					has_government = communism
+				}
+				custom_effect_tooltip = unlock_propaganda_campaign_tt
+				if = {
+					limit ={ has_dlc = "La Resistance" }
+					unlock_decision_tooltip = SOV_propaganda_treacherous_enemy
+				}
+				unlock_decision_tooltip = SOV_propaganda_do_not_blab
+				custom_effect_tooltip = propaganda_campaign_requirement_tt
+			}
+		}
+	}
+}
+
+# 69. Political Instructors of Combat Training (35 days) - seven propaganda campaigns held; "Politicised Army" (the
+# dynamic modifier of focus 58): doctrine cost -10% (to nothing), experience losses -15%, breakthrough +5%
+focus = {
+	id = PUSSR_political_instructors
+	icon = GFX_SOV_keep_commissars_organization_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_unity_of_command }
+	relative_position_id = PUSSR_critical_theory
+	x = 34
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_seven_campaigns_tt
+			check_variable = { propaganda_counter > 6 }
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_political_instructors_tt
+		hidden_effect = {
+			PUSSR_politicized_army_takeover_effect = yes
+			add_to_variable = { PUSSR_pm_doctrine_cost = -0.1 }
+			add_to_variable = { PUSSR_pm_xp_loss = -0.15 }
+			add_to_variable = { PUSSR_pm_breakthrough = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# 70. Organisation of the Partisan Detachments (35 days) - the vanilla focus SOV_organization_of_the_partisans, with its
+# vanilla condition (an enemy holds a region of ours). Vanilla decisions and characters ask whether it is done, so ours
+# completes the vanilla focus itself and shows its rewards
+focus = {
+	id = PUSSR_partisan_detachments
+	icon = GFX_focus_focus_fra_maquis
+	prerequisite = { focus = PUSSR_unity_of_command }
+	relative_position_id = PUSSR_critical_theory
+	x = 33
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		any_owned_state = {
+			controller = {
+				has_war_with = ROOT
+			}
+		}
+	}
+
+	bypass = {
+		has_completed_focus = SOV_organization_of_the_partisans
+	}
+
+	search_filters = { FOCUS_FILTER_PROPAGANDA }
+
+	completion_reward = {
+		hidden_effect = {
+			complete_national_focus = SOV_organization_of_the_partisans
+		}
+		effect_tooltip = {
+				add_to_variable = { SOV_the_red_army_operative_slot  = 1 }
+				custom_effect_tooltip = SOV_organization_of_the_partisans_ns_tt
+
+				if = {
+					limit = {
+						has_government = communism
+					}
+					show_unit_leaders_tooltip = SOV_vasily_korzh
+					show_unit_leaders_tooltip = SOV_sidor_kovpak
+				}
+
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					if = {
+						limit = {
+							has_government = communism
+						}
+						create_operative_leader = {
+							name = SOV_dimitry_medvedev
+							GFX = GFX_Portrait_dmitry_medvedev
+							female = yes
+							traits = { operative_demolition_expert operative_commando }
+							bypass_recruitment = no
+							available_to_spy_master = yes
+							nationalities = { SOV }
+						}
+					}
+
+					custom_effect_tooltip = generic_skip_one_line_tt
+
+					add_timed_idea = {
+						idea = SOV_central_headquarters_of_the_partisan_movement
+						days = 720
+					}
+				}
+				else = {
+					add_timed_idea = {
+						idea = SOV_central_headquarters_of_the_partisan_movement_no_lar
+						days = 720
+					}
+				}
+
+				if = {
+					limit = {
+						has_government = communism
+					}
+					custom_effect_tooltip = unlock_propaganda_campaign_tt
+					unlock_decision_tooltip = SOV_propaganda_glory_to_partisans
+					unlock_decision_tooltip = SOV_propaganda_death_to_invaders
+					custom_effect_tooltip = propaganda_campaign_requirement_tt
+				}
+		}
+	}
+}

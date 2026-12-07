@@ -249,7 +249,7 @@ characters = {
 				}
 			}
 			available = {
-				has_completed_focus = SOV_positive_heroism
+				OR = { has_completed_focus = PUSSR_combined_arms has_completed_focus = SOV_positive_heroism } # PUSSR 
 				if = {
 					limit = {
 						has_character_flag = SOV_exiled_flag
