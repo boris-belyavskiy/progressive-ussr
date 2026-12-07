@@ -1,0 +1,332 @@
+# TEMPORARY integration test (never ships with the mod): the stages of the special projects of the area
+# "Socio-Economic Development" (07.12.2026). Run as LUX: the AI of the USSR runs the projects, steered by the test
+# hooks of the mod (the author's idea, 07.12.2026: the AI follows a fixed route, as with the historical focuses):
+# PUSSR_test_sp_<p> makes the AI start the project, PUSSR_test_<p>_s<N>_<x> makes it pick an option of an event.
+# The reward windows of the iterations have no AI weights: the AI takes the default option (a).
+# Three projects at once in three facilities, five times faster (PUSSR_t_sp_boost): steam (stage 2 option b, the
+# loss of 5 points paid at the stage 3), urban complex (the mandatory loss of the stage 3), health cluster (stage 2
+# option b, the text of the district nurse at the stage 3). The day each stage comes is logged; a stage that comes
+# before the one before it is an error. Weekly: which projects are researched. "S done" when the three finales have
+# come or after 40 weeks.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST S start"
+				set_country_flag = PUSSR_test_sp_steam
+				set_country_flag = PUSSR_test_sp_urban
+				set_country_flag = PUSSR_test_sp_health
+				set_country_flag = PUSSR_test_steam_s2_b
+				set_country_flag = PUSSR_test_health_s2_b
+				set_variable = { PUSSR_t_sp_boost = 4 }
+				set_variable = { PUSSR_t_day = 0 }
+				set_technology = { construction4 = 1 tech_field_hospital2 = 1 popup = no }
+				add_breakthrough_progress = { specialization = PUSSR_specialization_socioeconomic value = 8 }
+				PUSSR_leningrad_technopark_effect = yes
+				219 = { add_building_construction = { type = PUSSR_socioeconomic_facility level = 1 instant_build = yes province = 6380 } }
+				217 = { add_building_construction = { type = PUSSR_socioeconomic_facility level = 1 instant_build = yes province = 3529 } }
+				generate_scientist_character = {
+					skills = { PUSSR_specialization_socioeconomic = 2 }
+				}
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = {
+					limit = { PUSSR_state_has_facility = yes }
+					add_to_temp_variable = { t_n = 1 }
+				}
+				log = "PUSSRTEST S facilities of any area: [?t_n] (Leningrad, Moscow, Volgograd expected)"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s1 NOT = { has_country_flag = PUSSRT_steam_s1 } }
+				set_country_flag = PUSSRT_steam_s1
+				set_variable = { PUSSRT_steam_s1_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: steam stage s1"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s2 NOT = { has_country_flag = PUSSRT_steam_s2 } }
+				set_country_flag = PUSSRT_steam_s2
+				set_variable = { PUSSRT_steam_s2_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: steam stage s2"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_s1 }
+					log = "PUSSRTEST S ok: steam: s2 comes after s1"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S steam: s2 came before s1"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s3 NOT = { has_country_flag = PUSSRT_steam_s3 } }
+				set_country_flag = PUSSRT_steam_s3
+				set_variable = { PUSSRT_steam_s3_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: steam stage s3"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_s2 }
+					log = "PUSSRTEST S ok: steam: s3 comes after s2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S steam: s3 came before s2"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s4 NOT = { has_country_flag = PUSSRT_steam_s4 } }
+				set_country_flag = PUSSRT_steam_s4
+				set_variable = { PUSSRT_steam_s4_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: steam stage s4"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_s3 }
+					log = "PUSSRTEST S ok: steam: s4 comes after s3"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S steam: s4 came before s3"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_end NOT = { has_country_flag = PUSSRT_steam_end } }
+				set_country_flag = PUSSRT_steam_end
+				set_variable = { PUSSRT_steam_end_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: steam stage end"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_s4 }
+					log = "PUSSRTEST S ok: steam: end comes after s4"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S steam: end came before s4"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_urban_s1 NOT = { has_country_flag = PUSSRT_urban_s1 } }
+				set_country_flag = PUSSRT_urban_s1
+				set_variable = { PUSSRT_urban_s1_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: urban stage s1"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_urban_s2 NOT = { has_country_flag = PUSSRT_urban_s2 } }
+				set_country_flag = PUSSRT_urban_s2
+				set_variable = { PUSSRT_urban_s2_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: urban stage s2"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_urban_s1 }
+					log = "PUSSRTEST S ok: urban: s2 comes after s1"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S urban: s2 came before s1"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_urban_s3 NOT = { has_country_flag = PUSSRT_urban_s3 } }
+				set_country_flag = PUSSRT_urban_s3
+				set_variable = { PUSSRT_urban_s3_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: urban stage s3"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_urban_s2 }
+					log = "PUSSRTEST S ok: urban: s3 comes after s2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S urban: s3 came before s2"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_urban_s4 NOT = { has_country_flag = PUSSRT_urban_s4 } }
+				set_country_flag = PUSSRT_urban_s4
+				set_variable = { PUSSRT_urban_s4_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: urban stage s4"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_urban_s3 }
+					log = "PUSSRTEST S ok: urban: s4 comes after s3"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S urban: s4 came before s3"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_urban_s5 NOT = { has_country_flag = PUSSRT_urban_s5 } }
+				set_country_flag = PUSSRT_urban_s5
+				set_variable = { PUSSRT_urban_s5_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: urban stage s5"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_urban_s4 }
+					log = "PUSSRTEST S ok: urban: s5 comes after s4"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S urban: s5 came before s4"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_urban_end NOT = { has_country_flag = PUSSRT_urban_end } }
+				set_country_flag = PUSSRT_urban_end
+				set_variable = { PUSSRT_urban_end_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: urban stage end"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_urban_s5 }
+					log = "PUSSRTEST S ok: urban: end comes after s5"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S urban: end came before s5"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_health_s1 NOT = { has_country_flag = PUSSRT_health_s1 } }
+				set_country_flag = PUSSRT_health_s1
+				set_variable = { PUSSRT_health_s1_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: health stage s1"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_health_s2 NOT = { has_country_flag = PUSSRT_health_s2 } }
+				set_country_flag = PUSSRT_health_s2
+				set_variable = { PUSSRT_health_s2_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: health stage s2"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_health_s1 }
+					log = "PUSSRTEST S ok: health: s2 comes after s1"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: s2 came before s1"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_health_s3 NOT = { has_country_flag = PUSSRT_health_s3 } }
+				set_country_flag = PUSSRT_health_s3
+				set_variable = { PUSSRT_health_s3_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: health stage s3"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_health_s2 }
+					log = "PUSSRTEST S ok: health: s3 comes after s2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: s3 came before s2"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_health_s4 NOT = { has_country_flag = PUSSRT_health_s4 } }
+				set_country_flag = PUSSRT_health_s4
+				set_variable = { PUSSRT_health_s4_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: health stage s4"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_health_s3 }
+					log = "PUSSRTEST S ok: health: s4 comes after s3"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: s4 came before s3"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_health_s5 NOT = { has_country_flag = PUSSRT_health_s5 } }
+				set_country_flag = PUSSRT_health_s5
+				set_variable = { PUSSRT_health_s5_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: health stage s5"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_health_s4 }
+					log = "PUSSRTEST S ok: health: s5 comes after s4"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: s5 came before s4"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_health_end NOT = { has_country_flag = PUSSRT_health_end } }
+				set_country_flag = PUSSRT_health_end
+				set_variable = { PUSSRT_health_end_day = PUSSR_t_day }
+				log = "PUSSRTEST S day [?PUSSR_t_day]: health stage end"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_health_s5 }
+					log = "PUSSRTEST S ok: health: end comes after s5"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: end came before s5"
+				}
+			}
+			# the debt of the steam stage 2-b is paid at the stage 3
+			if = {
+				limit = { has_country_flag = PUSSRT_steam_s3 NOT = { has_country_flag = PUSSRT_steam_debt } }
+				set_country_flag = PUSSRT_steam_debt
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_s2_b NOT = { has_country_flag = PUSSR_sp_steam_debt } }
+					log = "PUSSRTEST S ok: steam: option 2-b chosen by the AI (test hook), its loss of 5 points paid at the stage 3"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S steam: option 2-b by the test hook, debt paid at the stage 3: NOT true"
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSRT_health_s3 NOT = { has_country_flag = PUSSRT_health_branch } }
+				set_country_flag = PUSSRT_health_branch
+				if = {
+					limit = { has_country_flag = PUSSR_sp_health_s2_b }
+					log = "PUSSRTEST S ok: health: option 2-b chosen by the AI (test hook): the stage 3 of the district nurse"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: option 2-b by the test hook: NOT true"
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_week = 1 }
+			set_temp_variable = { t_r = 0 }
+			if = { limit = { is_special_project_being_researched = sp:PUSSR_sp_supercritical_steam } add_to_temp_variable = { t_r = 1 } }
+			if = { limit = { is_special_project_being_researched = sp:PUSSR_sp_urban_complex } add_to_temp_variable = { t_r = 10 } }
+			if = { limit = { is_special_project_being_researched = sp:PUSSR_sp_health_cluster } add_to_temp_variable = { t_r = 100 } }
+			if = { limit = { is_special_project_being_researched = sp:PUSSR_sp_ntk_park } add_to_temp_variable = { t_r = 1000 } }
+			if = { limit = { is_special_project_being_researched = sp:PUSSR_sp_scientific_programming } add_to_temp_variable = { t_r = 10000 } }
+			log = "PUSSRTEST S week [?PUSSR_t_week] day [?PUSSR_t_day] [GetDateText]: researched (steam 1, urban 10, health 100, park 1000, programming 10000) [?t_r]; clocks steam [?PUSSR_sp_steam_clock] urban [?PUSSR_sp_urban_clock] health [?PUSSR_sp_health_clock]; speed [?modifier@special_project_speed_factor]"
+			if = {
+				limit = {
+					NOT = { has_country_flag = PUSSRT_done }
+					OR = {
+						AND = {
+							has_country_flag = PUSSRT_steam_end
+							has_country_flag = PUSSRT_urban_end
+							has_country_flag = PUSSRT_health_end
+						}
+						check_variable = { PUSSR_t_week > 39.5 }
+					}
+				}
+				set_country_flag = PUSSRT_done
+				set_temp_variable = { t_a = PUSSRT_steam_end_day }
+				subtract_from_temp_variable = { t_a = PUSSRT_steam_s3_day }
+				set_temp_variable = { t_b = PUSSRT_urban_end_day }
+				subtract_from_temp_variable = { t_b = PUSSRT_urban_s3_day }
+				set_temp_variable = { t_c = PUSSRT_health_end_day }
+				subtract_from_temp_variable = { t_c = PUSSRT_health_s3_day }
+				log = "PUSSRTEST S days from the stage 3 to the finale: steam [?t_a] (3 iterations with the loss of 5), urban [?t_b] (3 iterations), health [?t_c] (3 iterations)"
+				if = {
+					limit = { has_country_flag = PUSSRT_steam_end has_country_flag = PUSSRT_urban_end has_country_flag = PUSSRT_health_end }
+					log = "PUSSRTEST S ok: the three finales have come"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S the three finales have come: NOT true (steam, urban, health finales: see the day lines)"
+				}
+				if = {
+					limit = { has_tech = PUSSR_supercritical_steam_tech has_idea = PUSSR_sp_steam_peak }
+					log = "PUSSRTEST S ok: steam: +60% energy and the finale of the branch 3-a (evening peak, 180 days)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S steam: +60% energy and the finale of the branch 3-a: NOT true"
+				}
+				if = {
+					limit = { 195 = { PUSSR_urban_complex > 0 } has_idea = PUSSR_sp_urban_tramline }
+					log = "PUSSRTEST S ok: urban: a ready level in Leningrad and the finale of the branch 4-a (tramline, 180 days)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S urban: a ready level in Leningrad and the finale of the branch 4-a: NOT true"
+				}
+				if = {
+					limit = { 219 = { PUSSR_health_cluster > 0 has_state_flag = PUSSR_health_open } }
+					log = "PUSSRTEST S ok: health: a ready cluster in Moscow, its population count started"
+				}
+				else = {
+					log = "PUSSRTEST ERROR S health: a ready cluster in Moscow, its population count started: NOT true"
+				}
+				log = "PUSSRTEST S done"
+			}
+		}
+	}
+}
