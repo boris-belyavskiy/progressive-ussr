@@ -66,6 +66,82 @@ def db_names(game, sub, indent):
     return names
 
 
+# the step of each project of the area (the author, 7 December: the park 45 days, was 35)
+STAGE_STEPS = {'PUSSR_sp_supercritical_steam': 50, 'PUSSR_sp_ntk_park': 45, 'PUSSR_sp_scientific_programming': 50,
+               'PUSSR_sp_computing_centre': 55, 'PUSSR_sp_urban_complex': 73, 'PUSSR_sp_health_cluster': 73}
+
+
+def check_project_stages(projects, own):
+    """The stages of the projects of the area (07.12.2026): the rewards of the iterations come in a fixed order by
+    country flags, so every flag a weight waits for must be set somewhere, every option marks its stage, and a
+    reward never comes by chance (fire_only_once, weight 0 or 1000, no threshold, no generic rewards). Returns the
+    localisation keys of the rewards, the options and the research bonuses."""
+    need = set()
+    flags_set = set()
+    xp_given = set()
+    for p, tree in own.items():
+        if not p.endswith('.txt'):
+            continue
+        for k, o, v, l in walk(tree):
+            if k == 'set_country_flag' and isinstance(v, str):
+                flags_set.add(v)
+            if k == 'complete_prototype_reward_option' and isinstance(v, list):
+                xp_given.add(first(v, 'prototype_reward'))
+    for name, body in projects.items():
+        where = f'project {name}'
+        if name in STAGE_STEPS and first(body, 'prototype_time') != str(STAGE_STEPS[name]):
+            err(f'{where}: prototype_time {first(body, "prototype_time")}, the design gives {STAGE_STEPS[name]}')
+        if name in STAGE_STEPS and first(body, 'generic_prototype_rewards') is not None:
+            err(f'{where}: generic rewards would come instead of the stages')
+        for reward, o, rbody, l in first(body, 'unique_prototype_rewards', []):
+            rwhere = f'{where}, reward {reward}'
+            need |= {reward, reward + '_desc'}
+            if first(rbody, 'fire_only_once') != 'yes':
+                err(f'{rwhere}: fire_only_once = yes is needed, or the stage comes again')
+            if first(rbody, 'threshold') is not None:
+                err(f'{rwhere}: a threshold would break the order of the stages (it is set by the flags)')
+            weight = first(rbody, 'weight', [])
+            if first(weight, 'base') not in ('0', '1000'):
+                err(f'{rwhere}: weight base must be 0 or 1000')
+            for mod in get(weight, 'modifier'):
+                for k, o2, v, l2 in walk(mod):
+                    if k == 'has_country_flag' and v not in flags_set:
+                        err(f'{rwhere}: waits for the flag {v}, which nothing sets')
+            options = get(rbody, 'option')
+            if len(options) > 1 and sum(first(opt, 'default') == 'yes' for opt in options) != 1:
+                err(f'{rwhere}: a reward with several options needs exactly one default = yes')
+            m = re.match(r'(PUSSR_sp_[a-z]+_s\d+[a-z]?)', reward)
+            if reward.endswith('_xp'):
+                if first(weight, 'base') != '0' or get(weight, 'modifier'):
+                    err(f'{rwhere}: the reward of an event must never come by itself (weight 0)')
+                if reward not in xp_given:
+                    err(f'{rwhere}: no event gives it (complete_prototype_reward_option)')
+            elif not m:
+                err(f'{rwhere}: the name must be PUSSR_sp_<project>_s<N>')
+            for opt in options:
+                need.add(first(opt, 'token'))
+                sets = {v for k, o2, v, l2 in walk(opt) if k == 'set_country_flag'}
+                if m and m.group(1) not in sets:
+                    err(f'{rwhere}, option {first(opt, "token")}: does not set the flag of its stage {m.group(1)}')
+                for k, o2, v, l2 in walk(opt):
+                    if k == 'add_tech_bonus' and isinstance(v, list):
+                        need.add(first(v, 'name'))
+    for p, tree in own.items():
+        if not p.endswith('.txt'):
+            continue
+        for k, o, v, l in walk(tree):
+            if k == 'add_tech_bonus' and isinstance(v, list) and str(first(v, 'name', '')).startswith('PUSSR_'):
+                need.add(first(v, 'name'))
+            if isinstance(k, str) and k.startswith('sp:') and isinstance(v, list):
+                for k2, o2, v2, l2 in walk(v):
+                    if k2 == 'complete_prototype_reward_option':
+                        reward = first(v2, 'prototype_reward')
+                        owned = [r for r, o3, b3, l3 in first(projects.get(k[3:], []), 'unique_prototype_rewards', [])]
+                        if reward not in owned:
+                            err(f'{k} has no reward {reward} ({rel(p)}:{l2})')
+    return need
+
+
 def check_science(game, own, ours, sprites):
     """Buildings, special projects, scientists and the strip of building icons (science direction, 04.12.2026).
     Returns the localisation keys they need."""
@@ -170,6 +246,7 @@ def check_science(game, own, ours, sprites):
         known(f'GFX_{name}', sprites, 'sprite', where)
     for name, body in rewards.items():
         need |= {name, name + '_desc'} | {first(v, 'token') for v in get(body, 'option')}
+    need |= check_project_stages(projects, own)
     need |= traits | categories
     for p, tree in ours('common/characters').items():
         for who, o, body, l in first(tree, 'characters', []):
@@ -443,8 +520,8 @@ def main():
         vanilla_events.update(re.findall(r'(?m)^\s*id\s*=\s*([A-Za-z0-9_.]+)', read(p)))
     for p, tree in own.items():
         for k, o, v, l in walk(tree):
-            if k in ('country_event', 'news_event') and isinstance(v, list):
-                eid = first(v, 'id', '')
+            if k in ('country_event', 'news_event') and isinstance(v, (list, str)):
+                eid = first(v, 'id', '') if isinstance(v, list) else v
                 if eid.startswith('pussr.'):
                     if eid not in event_ids:
                         err(f'event {eid} called but not defined ({rel(p)}:{l})')

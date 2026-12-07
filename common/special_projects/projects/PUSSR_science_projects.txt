@@ -1,7 +1,8 @@
 ###############################################################################
 # Progressive USSR - science direction: the six projects of the area
 # "Socio-Economic Development" (design document on the economy focuses,
-# 4 December, p. 1). Only the USSR has them.
+# 4 December, p. 1; the stages: "Специальные проекты развития.md", 7 December).
+# Only the USSR has them.
 #
 # "Research tempo N days" of the design is the length of the whole project
 # (the author, 4 December). A project has the establishing phase, the initial
@@ -9,17 +10,42 @@
 # these steps, our complexity (common/script_constants) means three iterations:
 # five steps, N/5 days.
 #
-# The outputs are country effects (not facility effects), as the buildings of
-# the area are built by the player. Rewards of the iterations: as the vanilla
-# nuclear projects; the experience of the scientist is our copy for our area.
+# The stages (7 December): the stages 1-2 come in the two first steps, where the
+# engine has no reward window, so they are events (pussr.3x1, pussr.3x2) sent by
+# the clock of the project (PUSSR_sp_clock_effect); the stages of the prototype
+# iterations are the unique rewards below, one per iteration, in a fixed order:
+# weight 0, +1000 when the country has the flag of the stage before (a reward
+# with weight 0 never comes, as land_projects.txt); the empty reward has a tiny
+# weight. The finale is an event after the completion (pussr.3x3).
+# The flags of the stages are country flags PUSSR_sp_<p>_s<N> (stage passed) and
+# PUSSR_sp_<p>_s<N>_<a|b|c> (option chosen). A loss of 34 points is taken when
+# the option is chosen, not in the extra stage it opens: otherwise the extra
+# stage 4a of the programming would fall on the iteration that completes it.
+#
+# The +70 experience that an event gives to the scientist of the project is the
+# hidden reward PUSSR_sp_<p>_xp (weight 0), given by the event with
+# complete_prototype_reward_option.
+#
+# Test hooks (the author, 7 December: in a test the AI follows a fixed route, as
+# with the historical focuses): ai_will_do is x1000 with the country flag
+# PUSSR_test_sp_<p>; the options of the events: PUSSR_test_<p>_s<N>_<a|b|c>.
 ###############################################################################
 
 # a. Supercritical Steam Power Generation: 250 days, 2 breakthroughs, energy per coal +60%
+#    stages: 1 event, 2 event, 3 iteration 1 (fork: the finale), 4 iteration 2, 5 finale event
 PUSSR_sp_supercritical_steam = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_supercritical_steam
 
 	allowed = { original_tag = SOV }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1000
+			ROOT = { has_country_flag = PUSSR_test_sp_steam }
+		}
+	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
 
@@ -43,23 +69,123 @@ PUSSR_sp_supercritical_steam = {
 	}
 
 	empty_reward_weight = {
-		base = 0.5
+		base = 0.001
 	}
 
-	generic_prototype_rewards = {
-		PUSSR_sp_socio_scientist_xp_generic_reward
-		sp_nuclear_minor_progress_generic_reward
-		sp_nuclear_generic_industry_tech_reward
-		sp_nuclear_generic_electronics_tech_reward
+	unique_prototype_rewards = {
+		# 3. Where Should the Steam Go? (iteration 1; +70 experience either way; the debt of the stage 2 is paid)
+		PUSSR_sp_steam_s3 = {
+			fire_only_once = yes
+			weight = { base = 1000 }
+
+			option = {
+				token = PUSSR_sp_steam_s3_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s3_a_tt
+						set_country_flag = PUSSR_sp_steam_s3
+						set_country_flag = PUSSR_sp_steam_s3_a
+						if = {
+							limit = { has_country_flag = PUSSR_sp_steam_debt }
+							clr_country_flag = PUSSR_sp_steam_debt
+							hidden_effect = { FROM = { add_project_progress_ratio = -0.05 } }
+						}
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_steam_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s3_b_tt
+						set_country_flag = PUSSR_sp_steam_s3
+						set_country_flag = PUSSR_sp_steam_s3_b
+						if = {
+							limit = { has_country_flag = PUSSR_sp_steam_debt }
+							clr_country_flag = PUSSR_sp_steam_debt
+							hidden_effect = { FROM = { add_project_progress_ratio = -0.05 } }
+						}
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+					facility_state_effects = {
+						set_state_flag = PUSSR_sp_steam_chp_state # the finale gives this state +10% local factories
+					}
+				}
+			}
+		}
+
+		# 4. White Crust on the Blades (iteration 2)
+		PUSSR_sp_steam_s4 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_steam_s3 }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_steam_s4_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s4_a_tt
+						set_country_flag = PUSSR_sp_steam_s4
+						set_country_flag = PUSSR_sp_steam_s4_a
+						add_political_power = -50
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_steam_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s4_b_tt
+						set_country_flag = PUSSR_sp_steam_s4
+						set_country_flag = PUSSR_sp_steam_s4_b
+						FROM = { add_project_progress_ratio = -0.05 }
+						add_tech_bonus = {
+							name = PUSSR_sp_steam_s4_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = industry
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
-# b. Park of Scientific and Technical Cooperation: 175 days, 1 breakthrough
+# b. Park of Scientific and Technical Cooperation: 225 days (the author, 7 December; was 175), 1 breakthrough;
+#    +1 slot and a ready park in Volgograd (state 217)
+#    stages: 1 event, 2 event (+70 experience), 3 iteration 1, 4 iteration 2 (fork: the finale), 5 finale event
 PUSSR_sp_ntk_park = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_ntk_park
 
 	allowed = { original_tag = SOV }
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1000
+			ROOT = { has_country_flag = PUSSR_test_sp_park }
+		}
+	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 1 }
 
@@ -67,7 +193,7 @@ PUSSR_sp_ntk_park = {
 		resources = { steel = 4 tungsten = 2 chromium = 5 }
 	}
 
-	prototype_time = 35
+	prototype_time = 45
 	complexity = PUSSR_sp_complexity.three_steps
 
 	project_output = {
@@ -84,23 +210,110 @@ PUSSR_sp_ntk_park = {
 					popup = no
 				}
 			}
+			custom_effect_tooltip = PUSSR_sp_park_build_tt
+			hidden_effect = {
+				PUSSR_sp_park_build_effect = yes
+			}
 		}
 	}
 
 	empty_reward_weight = {
-		base = 0.5
+		base = 0.001
 	}
 
-	generic_prototype_rewards = {
-		PUSSR_sp_socio_scientist_xp_generic_reward
-		sp_nuclear_minor_progress_generic_reward
-		sp_nuclear_generic_industry_tech_reward
-		sp_nuclear_generic_electronics_tech_reward
+	unique_prototype_rewards = {
+		# +70 experience of the stage 2 (an event): given by the event
+		PUSSR_sp_park_xp = {
+			fire_only_once = yes
+			weight = { base = 0 }
+
+			option = {
+				token = PUSSR_sp_park_xp_a
+				iteration_output = {
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
+
+		# 3. Glavneft Objects (iteration 1)
+		PUSSR_sp_park_s3 = {
+			fire_only_once = yes
+			weight = { base = 1000 }
+
+			option = {
+				token = PUSSR_sp_park_s3_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s3_a_tt
+						set_country_flag = PUSSR_sp_park_s3
+						set_country_flag = PUSSR_sp_park_s3_a
+						add_political_power = -50
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_park_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s3_b_tt
+						set_country_flag = PUSSR_sp_park_s3
+						set_country_flag = PUSSR_sp_park_s3_b
+						FROM = { add_project_progress_ratio = -0.05 }
+					}
+				}
+			}
+		}
+
+		# 4. Whose Tasks Make the Plan? (iteration 2; the reward of the branch comes with the finale)
+		PUSSR_sp_park_s4 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_park_s3 }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_park_s4_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s4_a_tt
+						set_country_flag = PUSSR_sp_park_s4
+						set_country_flag = PUSSR_sp_park_s4_a
+						add_political_power = -50
+						custom_effect_tooltip = PUSSR_sp_park_s4_a_later_tt
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_park_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s4_b_tt
+						set_country_flag = PUSSR_sp_park_s4
+						set_country_flag = PUSSR_sp_park_s4_b
+						add_timed_idea = { idea = PUSSR_sp_park_orders days = 30 }
+						custom_effect_tooltip = PUSSR_sp_park_s4_b_later_tt
+					}
+				}
+			}
+		}
 	}
 }
 
 # c. Scientific Programming: 250 days, 1 breakthrough, needs the computing machine of 1938; research speed +2%,
-# opens the computing centre
+#    opens the computing centre
+#    stages: 1 event, 2 event (+70 experience), 3 iteration 1 (b: one more iteration, stage 3a), 4 (b: one more
+#    iteration, stage 4a), 5 finale event; 250 / 300 / 350 days
 PUSSR_sp_scientific_programming = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_scientific_programming
@@ -109,6 +322,14 @@ PUSSR_sp_scientific_programming = {
 
 	available = {
 		FROM = { has_tech = computing_machine }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1000
+			ROOT = { has_country_flag = PUSSR_test_sp_prog }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 1 }
@@ -133,17 +354,159 @@ PUSSR_sp_scientific_programming = {
 	}
 
 	empty_reward_weight = {
-		base = 0.5
+		base = 0.001
 	}
 
-	generic_prototype_rewards = {
-		PUSSR_sp_socio_scientist_xp_generic_reward
-		sp_nuclear_minor_progress_generic_reward
-		sp_nuclear_generic_electronics_tech_reward
+	unique_prototype_rewards = {
+		# +70 experience of the stage 2 (an event): given by the event
+		PUSSR_sp_prog_xp = {
+			fire_only_once = yes
+			weight = { base = 0 }
+
+			option = {
+				token = PUSSR_sp_prog_xp_a
+				iteration_output = {
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
+
+		# 3. One Deck or Two? (iteration 1)
+		PUSSR_sp_prog_s3 = {
+			fire_only_once = yes
+			weight = { base = 1000 }
+
+			option = {
+				token = PUSSR_sp_prog_s3_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s3_a_tt
+						set_country_flag = PUSSR_sp_prog_s3
+						set_country_flag = PUSSR_sp_prog_s3_a
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_prog_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s3_b_tt
+						set_country_flag = PUSSR_sp_prog_s3
+						set_country_flag = PUSSR_sp_prog_s3_b
+						add_tech_bonus = {
+							name = PUSSR_sp_prog_s3_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = construction_tech
+						}
+						FROM = { add_project_progress_ratio = -0.34 }
+					}
+				}
+			}
+		}
+
+		# 3a. The Second Bridge (the iteration after 3-b)
+		PUSSR_sp_prog_s3a = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_prog_s3_b }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_prog_s3a_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s3a_a_tt
+						set_country_flag = PUSSR_sp_prog_s3a
+					}
+				}
+			}
+		}
+
+		# 4. What to Print on an Error? (after 3-a, or after 3a)
+		PUSSR_sp_prog_s4 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						OR = {
+							has_country_flag = PUSSR_sp_prog_s3_a
+							has_country_flag = PUSSR_sp_prog_s3a
+						}
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_prog_s4_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s4_a_tt
+						set_country_flag = PUSSR_sp_prog_s4
+						set_country_flag = PUSSR_sp_prog_s4_a
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_prog_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s4_b_tt
+						set_country_flag = PUSSR_sp_prog_s4
+						set_country_flag = PUSSR_sp_prog_s4_b
+						add_tech_bonus = {
+							name = PUSSR_sp_prog_s4_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = computing_tech
+						}
+						FROM = { add_project_progress_ratio = -0.34 }
+					}
+				}
+			}
+		}
+
+		# 4a. Error in Cell 0742 (the iteration after 4-b)
+		PUSSR_sp_prog_s4a = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_prog_s4_b }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_prog_s4a_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s4a_a_tt
+						set_country_flag = PUSSR_sp_prog_s4a
+					}
+				}
+			}
+		}
 	}
 }
 
-# d. Computing Centre: 275 days, 1 breakthrough, after Scientific Programming
+# d. Computing Centre: 275 days, 1 breakthrough, after Scientific Programming; +1 slot and a ready centre in
+#    Volgograd (state 217)
+#    stages: 1 event, 2 event, 3 iteration 1 (a: nothing more; b: stage 3b; c: stages 3a and 3b), 3a, 3b,
+#    4, 5 finale event; 275 / 330 / 385 days
 PUSSR_sp_computing_centre = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_computing_centre
@@ -152,6 +515,14 @@ PUSSR_sp_computing_centre = {
 
 	special_project_parent = {
 		PUSSR_sp_scientific_programming
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1000
+			ROOT = { has_country_flag = PUSSR_test_sp_centre }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 1 }
@@ -177,21 +548,202 @@ PUSSR_sp_computing_centre = {
 					popup = no
 				}
 			}
+			custom_effect_tooltip = PUSSR_sp_centre_build_tt
+			hidden_effect = {
+				PUSSR_sp_centre_build_effect = yes
+			}
 		}
 	}
 
 	empty_reward_weight = {
-		base = 0.5
+		base = 0.001
 	}
 
-	generic_prototype_rewards = {
-		PUSSR_sp_socio_scientist_xp_generic_reward
-		sp_nuclear_minor_progress_generic_reward
-		sp_nuclear_generic_electronics_tech_reward
+	unique_prototype_rewards = {
+		# +70 experience of the stage 2, option b (an event): given by the event
+		PUSSR_sp_centre_xp = {
+			fire_only_once = yes
+			weight = { base = 0 }
+
+			option = {
+				token = PUSSR_sp_centre_xp_a
+				iteration_output = {
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
+
+		# 3. The Second Machine (iteration 1)
+		PUSSR_sp_centre_s3 = {
+			fire_only_once = yes
+			weight = { base = 1000 }
+
+			option = {
+				token = PUSSR_sp_centre_s3_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3_a_tt
+						set_country_flag = PUSSR_sp_centre_s3
+						set_country_flag = PUSSR_sp_centre_s3_a
+						add_political_power = -50
+						add_timed_idea = { idea = PUSSR_sp_centre_site days = 55 }
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_centre_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3_b_tt
+						set_country_flag = PUSSR_sp_centre_s3
+						set_country_flag = PUSSR_sp_centre_s3_b
+						add_timed_idea = { idea = PUSSR_sp_centre_site days = 55 }
+						FROM = { add_project_progress_ratio = -0.34 }
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_centre_s3_c
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3_c_tt
+						set_country_flag = PUSSR_sp_centre_s3
+						set_country_flag = PUSSR_sp_centre_s3_c
+						FROM = { add_project_progress_ratio = -0.34 }
+					}
+				}
+			}
+		}
+
+		# 3a. The Evening Surge (the iteration after 3-c; one more iteration: 3b follows)
+		PUSSR_sp_centre_s3a = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_centre_s3_c }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_centre_s3a_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3a_a_tt
+						set_country_flag = PUSSR_sp_centre_s3a
+						add_tech_bonus = {
+							name = PUSSR_sp_centre_s3a_a_bonus
+							bonus = 0.10
+							uses = 1
+							category = construction_tech
+						}
+						FROM = { add_project_progress_ratio = -0.34 }
+					}
+				}
+			}
+		}
+
+		# 3b. Two Machines, One Queue (the iteration after 3-b or after 3a)
+		PUSSR_sp_centre_s3b = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						OR = {
+							has_country_flag = PUSSR_sp_centre_s3_b
+							has_country_flag = PUSSR_sp_centre_s3a
+						}
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_centre_s3b_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3b_a_tt
+						set_country_flag = PUSSR_sp_centre_s3b
+						add_breakthrough_progress = {
+							specialization = PUSSR_specialization_socioeconomic
+							value = 0.05
+						}
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
+
+		# 4. Who Takes Over at 2 a.m.? (after 3-a, or after 3b)
+		PUSSR_sp_centre_s4 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						OR = {
+							has_country_flag = PUSSR_sp_centre_s3_a
+							has_country_flag = PUSSR_sp_centre_s3b
+						}
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_centre_s4_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s4_a_tt
+						set_country_flag = PUSSR_sp_centre_s4
+						set_country_flag = PUSSR_sp_centre_s4_a
+						add_tech_bonus = {
+							name = PUSSR_sp_centre_s4_a_bonus
+							bonus = 0.15
+							uses = 1
+							category = electronics
+						}
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_centre_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s4_b_tt
+						set_country_flag = PUSSR_sp_centre_s4
+						set_country_flag = PUSSR_sp_centre_s4_b
+						add_tech_bonus = {
+							name = PUSSR_sp_centre_s4_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = nuclear
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
-# e. Urban Infrastructure Complex: 365 days, 2 breakthroughs, needs construction 4
+# e. Urban Infrastructure Complex: 365 days by the plan, 438 with the mandatory loss of the stage 3; 2
+#    breakthroughs, needs construction 4; a ready level of the complex in Leningrad (state 195)
+#    stages: 1 event, 2 event, 3 iteration 1 (-34, always), 4 iteration 2 (fork: the finale), 5 iteration 3,
+#    6 finale event
 PUSSR_sp_urban_complex = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_urban_complex
@@ -200,6 +752,14 @@ PUSSR_sp_urban_complex = {
 
 	available = {
 		FROM = { has_tech = construction4 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1000
+			ROOT = { has_country_flag = PUSSR_test_sp_urban }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
@@ -225,21 +785,131 @@ PUSSR_sp_urban_complex = {
 					popup = no
 				}
 			}
+			custom_effect_tooltip = PUSSR_sp_urban_build_tt
+			hidden_effect = {
+				PUSSR_sp_urban_build_effect = yes
+			}
 		}
 	}
 
 	empty_reward_weight = {
-		base = 0.5
+		base = 0.001
 	}
 
-	generic_prototype_rewards = {
-		PUSSR_sp_socio_scientist_xp_generic_reward
-		sp_nuclear_minor_progress_generic_reward
-		sp_nuclear_generic_industry_tech_reward
+	unique_prototype_rewards = {
+		# 3. Monday, Seven A.M. (iteration 1): the readiness is withdrawn, one more iteration
+		PUSSR_sp_urban_s3 = {
+			fire_only_once = yes
+			weight = { base = 1000 }
+
+			option = {
+				token = PUSSR_sp_urban_s3_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s3_a_tt
+						set_country_flag = PUSSR_sp_urban_s3
+						FROM = { add_project_progress_ratio = -0.34 }
+					}
+				}
+			}
+		}
+
+		# 4. Where Does the Next Street Go? (iteration 2; the reward of the branch comes with the finale)
+		PUSSR_sp_urban_s4 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_urban_s3 }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_urban_s4_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s4_a_tt
+						set_country_flag = PUSSR_sp_urban_s4
+						set_country_flag = PUSSR_sp_urban_s4_a
+						add_timed_idea = { idea = PUSSR_sp_urban_tram_hub days = 45 }
+						custom_effect_tooltip = PUSSR_sp_urban_s4_a_later_tt
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_urban_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s4_b_tt
+						set_country_flag = PUSSR_sp_urban_s4
+						set_country_flag = PUSSR_sp_urban_s4_b
+						add_political_power = -50
+						custom_effect_tooltip = PUSSR_sp_urban_s4_b_later_tt
+					}
+				}
+			}
+		}
+
+		# 5. Who Gets the Call Afterwards? (iteration 3)
+		PUSSR_sp_urban_s5 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_urban_s4 }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_urban_s5_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s5_a_tt
+						set_country_flag = PUSSR_sp_urban_s5
+						set_country_flag = PUSSR_sp_urban_s5_a
+						add_political_power = -50
+						add_tech_bonus = {
+							name = PUSSR_sp_urban_s5_a_bonus
+							bonus = 0.15
+							uses = 1
+							category = electronics
+						}
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_urban_s5_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s5_b_tt
+						set_country_flag = PUSSR_sp_urban_s5
+						set_country_flag = PUSSR_sp_urban_s5_b
+						add_timed_idea = { idea = PUSSR_sp_urban_district_crews days = 30 }
+						add_breakthrough_progress = {
+							specialization = PUSSR_specialization_socioeconomic
+							value = 0.1
+						}
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
-# f. Health Cluster: 365 days, 2 breakthroughs, needs hospitals 2
+# f. Health Cluster: 365 days by the plan, 438 with the mandatory loss of the stage 3; 2 breakthroughs, needs
+#    hospitals 2; a ready cluster in Moscow (state 219) with one more slot (the author, 7 December)
+#    stages: 1 event (+70 experience), 2 event (fork: the texts of 3 and 6), 3 iteration 1 (-34, always; the
+#    text by the branch: two rewards with the same options), 4 iteration 2, 5 iteration 3, 6 finale event
 PUSSR_sp_health_cluster = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_health_cluster
@@ -248,6 +918,14 @@ PUSSR_sp_health_cluster = {
 
 	available = {
 		FROM = { has_tech = tech_field_hospital2 }
+	}
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1000
+			ROOT = { has_country_flag = PUSSR_test_sp_health }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
@@ -273,16 +951,189 @@ PUSSR_sp_health_cluster = {
 					popup = no
 				}
 			}
+			custom_effect_tooltip = PUSSR_sp_health_build_tt
+			hidden_effect = {
+				PUSSR_sp_health_build_effect = yes
+			}
 		}
 	}
 
 	empty_reward_weight = {
-		base = 0.5
+		base = 0.001
 	}
 
-	generic_prototype_rewards = {
-		PUSSR_sp_socio_scientist_xp_generic_reward
-		sp_nuclear_minor_progress_generic_reward
-		sp_nuclear_generic_industry_tech_reward
+	unique_prototype_rewards = {
+		# +70 experience of the stage 1 (an event): given by the event
+		PUSSR_sp_health_xp = {
+			fire_only_once = yes
+			weight = { base = 0 }
+
+			option = {
+				token = PUSSR_sp_health_xp_a
+				iteration_output = {
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
+
+		# 3. All Vaccinated, on Paper (iteration 1): the factory doctor sees it first (2-a) ...
+		PUSSR_sp_health_s3 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						NOT = { has_country_flag = PUSSR_sp_health_s3 }
+						NOT = { has_country_flag = PUSSR_sp_health_s2_b }
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_health_s3_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s3_a_tt
+						set_country_flag = PUSSR_sp_health_s3
+						set_country_flag = PUSSR_sp_health_s3_a
+						FROM = { add_project_progress_ratio = -0.34 }
+						add_timed_idea = { idea = PUSSR_sp_health_field_clinic days = 30 }
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_health_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s3_b_tt
+						set_country_flag = PUSSR_sp_health_s3
+						set_country_flag = PUSSR_sp_health_s3_b
+						FROM = { add_project_progress_ratio = -0.34 }
+						add_political_power = -50
+					}
+				}
+			}
+		}
+
+		# ... or the district nurse (2-b): the same options
+		PUSSR_sp_health_s3_district = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						NOT = { has_country_flag = PUSSR_sp_health_s3 }
+						has_country_flag = PUSSR_sp_health_s2_b
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_health_s3_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s3_a_tt
+						set_country_flag = PUSSR_sp_health_s3
+						set_country_flag = PUSSR_sp_health_s3_a
+						FROM = { add_project_progress_ratio = -0.34 }
+						add_timed_idea = { idea = PUSSR_sp_health_field_clinic days = 30 }
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_health_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s3_b_tt
+						set_country_flag = PUSSR_sp_health_s3
+						set_country_flag = PUSSR_sp_health_s3_b
+						FROM = { add_project_progress_ratio = -0.34 }
+						add_political_power = -50
+					}
+				}
+			}
+		}
+
+		# 4. The House Not on the List (iteration 2, the repeated trial)
+		PUSSR_sp_health_s4 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_health_s3 }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_health_s4_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s4_a_tt
+						set_country_flag = PUSSR_sp_health_s4
+						add_stability = 0.02
+					}
+				}
+			}
+		}
+
+		# 5. Where to Take the Patient? (iteration 3; field hospital III or IV +25% either way)
+		PUSSR_sp_health_s5 = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = { has_country_flag = PUSSR_sp_health_s4 }
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_health_s5_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s5_a_tt
+						set_country_flag = PUSSR_sp_health_s5
+						set_country_flag = PUSSR_sp_health_s5_a
+						add_political_power = -50
+						add_tech_bonus = {
+							name = PUSSR_sp_health_s5_bonus
+							bonus = 0.25
+							uses = 1
+							technology = tech_field_hospital3
+							technology = tech_field_hospital4
+						}
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_health_s5_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s5_b_tt
+						set_country_flag = PUSSR_sp_health_s5
+						set_country_flag = PUSSR_sp_health_s5_b
+						add_timed_idea = { idea = PUSSR_sp_health_duty_posts days = 45 }
+						add_tech_bonus = {
+							name = PUSSR_sp_health_s5_bonus
+							bonus = 0.25
+							uses = 1
+							technology = tech_field_hospital3
+							technology = tech_field_hospital4
+						}
+					}
+				}
+			}
+		}
 	}
 }

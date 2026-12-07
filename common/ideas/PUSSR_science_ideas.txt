@@ -1,0 +1,154 @@
+###############################################################################
+# Progressive USSR - science direction: the timed spirits of the stages of the
+# special projects (the author, 7 December: "Специальные проекты развития.md").
+# A civilian factory busy for N days is the vanilla way: a timed idea with
+# civilian_factory_use = 1 (australia.txt, AST_singapore_strategy_idea). The
+# days are given by add_timed_idea where the stage is chosen.
+###############################################################################
+ideas = {
+	country = {
+		# Steam, stage 2-a: the batch of pipe taken from another order (consumer goods +5%, 90 days; as the vanilla
+		# special_project_consumer_costs_medium)
+		PUSSR_sp_steam_pipes = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# Steam, finale of the branch "all power to the grid": energy per coal +5% for 180 days
+		PUSSR_sp_steam_peak = {
+			picture = generic_production_bonus
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				energy_gain_factor = 0.05
+			}
+		}
+
+		# Park, stage 1-b: the own crew lays the cable (one civilian factory, 30 days)
+		PUSSR_sp_park_cable = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Park, stage 4-b: the first guaranteed orders (one civilian factory, 30 days)
+		PUSSR_sp_park_orders = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Park, finale of the branch "fixed dates for plants": parks are built 20% faster for 180 days
+		PUSSR_sp_park_contract = {
+			picture = generic_research_bonus
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_PUSSR_ntk_park_factor = 0.2
+			}
+		}
+
+		# Computing centre, stage 3-a and 3-b: the site of the second machine (one civilian factory, 55 days)
+		PUSSR_sp_centre_site = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Urban complex, stage 2-b: the crew for the late works (one civilian factory, 60 days)
+		PUSSR_sp_urban_crew = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Urban complex, stage 4-a: the tram hub is rebuilt (one civilian factory, 45 days)
+		PUSSR_sp_urban_tram_hub = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Urban complex, finale of the branch "along the tramline": urban complexes are built 20% faster for 180 days
+		PUSSR_sp_urban_tramline = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_PUSSR_urban_complex_factor = 0.2
+			}
+		}
+
+		# Urban complex, stage 5-b: the district crews are equipped (one civilian factory, 30 days)
+		PUSSR_sp_urban_district_crews = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Health cluster, stage 2-a: workplaces and aid posts refitted (one civilian factory, 45 days)
+		PUSSR_sp_health_aid_posts = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Health cluster, stage 3-a: the mobile team in the block (one civilian factory, 30 days)
+		PUSSR_sp_health_field_clinic = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+
+		# Health cluster, stage 5-b: duty posts on the outskirts (one civilian factory, 45 days)
+		PUSSR_sp_health_duty_posts = {
+			picture = generic_build_infrastructure
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				civilian_factory_use = 1
+			}
+		}
+	}
+}

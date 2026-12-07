@@ -1,0 +1,559 @@
+###############################################################################
+# Progressive USSR - science direction: events (pussr.300-399).
+# The stages of the six special projects (the author, 7 December:
+# "Специальные проекты развития.md"): pussr.3x1 and pussr.3x2 are the stages 1-2
+# (the two first steps of a project, where the engine has no reward window),
+# sent by the clock of the project (PUSSR_sp_clock_effect, which sets the flag
+# of the stage before it sends the event); pussr.3x3 is the finale, sent after
+# the completion (PUSSR_sp_finale_effect). The stages of the prototype
+# iterations are the rewards in common/special_projects/projects.
+#   x: 0 steam, 1 park, 2 programming, 3 computing centre, 4 urban complex,
+#      5 health cluster
+# The flag of the option chosen: PUSSR_sp_<p>_s<N>_<a|b>. Test hook: an option
+# is x1000 for the AI with the country flag PUSSR_test_<p>_s<N>_<a|b>.
+# +70 experience to the scientist of the project: the hidden reward
+# PUSSR_sp_<p>_xp of the project (complete_prototype_reward_option).
+###############################################################################
+add_namespace = pussr
+
+# ---------------------------------------------------------------------------
+# Supercritical Steam Power Generation
+# ---------------------------------------------------------------------------
+
+# 301. First Steam (good)
+country_event = {
+	id = pussr.301
+	title = pussr.301.t
+	desc = pussr.301.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.301.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_steam_s1_a } }
+		custom_effect_tooltip = PUSSR_sp_steam_s1_a_tt
+		set_country_flag = PUSSR_sp_steam_s1_a
+		add_tech_bonus = {
+			name = PUSSR_sp_steam_s1_a_bonus
+			bonus = 0.15
+			uses = 1
+			category = industry
+		}
+	}
+
+	option = {
+		name = pussr.301.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_steam_s1_b } }
+		custom_effect_tooltip = PUSSR_sp_steam_s1_b_tt
+		set_country_flag = PUSSR_sp_steam_s1_b
+		add_tech_bonus = {
+			name = PUSSR_sp_steam_s1_b_bonus
+			bonus = 0.15
+			uses = 1
+			category = electronics
+		}
+	}
+}
+
+# 302. The Pipe Got Longer (bad): a - consumer goods +5% for 90 days; b - -5 points, taken when the prototype
+#      phase begins (before it the progress is zero, a loss would be lost): the debt flag, paid in the stage 3
+country_event = {
+	id = pussr.302
+	title = pussr.302.t
+	desc = pussr.302.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.302.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_steam_s2_a } }
+		custom_effect_tooltip = PUSSR_sp_steam_s2_a_tt
+		set_country_flag = PUSSR_sp_steam_s2_a
+		add_timed_idea = { idea = PUSSR_sp_steam_pipes days = 90 }
+	}
+
+	option = {
+		name = pussr.302.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_steam_s2_b } }
+		custom_effect_tooltip = PUSSR_sp_steam_s2_b_tt
+		set_country_flag = PUSSR_sp_steam_s2_b
+		custom_effect_tooltip = PUSSR_sp_loss_5_tt
+		set_country_flag = PUSSR_sp_steam_debt
+	}
+}
+
+# 303. Finale: Evening Peak (3-a) or The Last Factory Stokehold (3-b)
+country_event = {
+	id = pussr.303
+	title = {
+		text = pussr.303.t_a
+		trigger = { NOT = { has_country_flag = PUSSR_sp_steam_s3_b } }
+	}
+	title = {
+		text = pussr.303.t_b
+		trigger = { has_country_flag = PUSSR_sp_steam_s3_b }
+	}
+	desc = {
+		text = pussr.303.d_a
+		trigger = { NOT = { has_country_flag = PUSSR_sp_steam_s3_b } }
+	}
+	desc = {
+		text = pussr.303.d_b
+		trigger = { has_country_flag = PUSSR_sp_steam_s3_b }
+	}
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.303.a
+		if = {
+			limit = { has_country_flag = PUSSR_sp_steam_s3_a }
+			custom_effect_tooltip = PUSSR_sp_steam_s5_a_tt
+			add_timed_idea = { idea = PUSSR_sp_steam_peak days = 180 }
+		}
+		if = {
+			limit = { has_country_flag = PUSSR_sp_steam_s3_b }
+			custom_effect_tooltip = PUSSR_sp_steam_s5_b_tt
+			custom_effect_tooltip = PUSSR_sp_steam_s5_b_state_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_sp_steam_chp_state }
+					add_dynamic_modifier = { modifier = PUSSR_sp_steam_chp_dm days = 180 }
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Park of Scientific and Technical Cooperation
+# ---------------------------------------------------------------------------
+
+# 311. Keys Handed Over, No Power (bad)
+country_event = {
+	id = pussr.311
+	title = pussr.311.t
+	desc = pussr.311.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.311.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_park_s1_a } }
+		custom_effect_tooltip = PUSSR_sp_park_s1_a_tt
+		set_country_flag = PUSSR_sp_park_s1_a
+		add_political_power = -50
+	}
+
+	option = {
+		name = pussr.311.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_park_s1_b } }
+		custom_effect_tooltip = PUSSR_sp_park_s1_b_tt
+		set_country_flag = PUSSR_sp_park_s1_b
+		add_timed_idea = { idea = PUSSR_sp_park_cable days = 30 }
+	}
+}
+
+# 312. A Talk in the Smoking Room (good, one option): +70 experience, industry research +15%
+country_event = {
+	id = pussr.312
+	title = pussr.312.t
+	desc = pussr.312.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.312.a
+		custom_effect_tooltip = PUSSR_sp_park_s2_a_tt
+		set_country_flag = PUSSR_sp_park_s2_a
+		custom_effect_tooltip = PUSSR_sp_xp_tt
+		hidden_effect = {
+			sp:PUSSR_sp_ntk_park = {
+				complete_prototype_reward_option = {
+					prototype_reward = PUSSR_sp_park_xp
+				}
+			}
+		}
+		add_tech_bonus = {
+			name = PUSSR_sp_park_s2_a_bonus
+			bonus = 0.15
+			uses = 1
+			category = industry
+		}
+	}
+}
+
+# 313. Finale: The Pilot Is a Success; the last line of the report by the stage 4
+country_event = {
+	id = pussr.313
+	title = pussr.313.t
+	desc = {
+		text = pussr.313.d_a
+		trigger = { NOT = { has_country_flag = PUSSR_sp_park_s4_b } }
+	}
+	desc = {
+		text = pussr.313.d_b
+		trigger = { has_country_flag = PUSSR_sp_park_s4_b }
+	}
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.313.a
+		if = {
+			limit = { 217 = { PUSSR_computing_centre > 0 } }
+			custom_effect_tooltip = PUSSR_sp_park_s5_with_centre_tt
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_sp_park_s5_tt
+		}
+		if = {
+			limit = { has_country_flag = PUSSR_sp_park_s4_a }
+			add_breakthrough_progress = {
+				specialization = PUSSR_specialization_socioeconomic
+				value = 0.1
+			}
+		}
+		if = {
+			limit = { has_country_flag = PUSSR_sp_park_s4_b }
+			add_timed_idea = { idea = PUSSR_sp_park_contract days = 180 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Scientific Programming
+# ---------------------------------------------------------------------------
+
+# 321. The Bridge Engineer's Notebook (one option, nothing but the task)
+country_event = {
+	id = pussr.321
+	title = pussr.321.t
+	desc = pussr.321.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.321.a
+		custom_effect_tooltip = PUSSR_sp_prog_s1_a_tt
+		set_country_flag = PUSSR_sp_prog_s1_a
+	}
+}
+
+# 322. A Formula on Punch Cards (good, one option): +70 experience
+country_event = {
+	id = pussr.322
+	title = pussr.322.t
+	desc = pussr.322.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.322.a
+		custom_effect_tooltip = PUSSR_sp_prog_s2_a_tt
+		set_country_flag = PUSSR_sp_prog_s2_a
+		custom_effect_tooltip = PUSSR_sp_xp_tt
+		hidden_effect = {
+			sp:PUSSR_sp_scientific_programming = {
+				complete_prototype_reward_option = {
+					prototype_reward = PUSSR_sp_prog_xp
+				}
+			}
+		}
+	}
+}
+
+# 323. Finale: Without the Authors
+country_event = {
+	id = pussr.323
+	title = pussr.323.t
+	desc = pussr.323.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.323.a
+		custom_effect_tooltip = PUSSR_sp_prog_s5_tt
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Computing Centre
+# ---------------------------------------------------------------------------
+
+# 331. Who Gets the Night Shift? (the request comes through the park, if there is one in the state 217)
+country_event = {
+	id = pussr.331
+	title = pussr.331.t
+	desc = {
+		text = pussr.331.d_park
+		trigger = { 217 = { PUSSR_ntk_park > 0 } }
+	}
+	desc = {
+		text = pussr.331.d
+		trigger = { NOT = { 217 = { PUSSR_ntk_park > 0 } } }
+	}
+	picture = GFX_report_event_physics_lab_02
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.331.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_centre_s1_a } }
+		custom_effect_tooltip = PUSSR_sp_centre_s1_a_tt
+		set_country_flag = PUSSR_sp_centre_s1_a
+		add_tech_bonus = {
+			name = PUSSR_sp_centre_s1_a_bonus
+			bonus = 0.15
+			uses = 1
+			category = industry
+		}
+	}
+
+	option = {
+		name = pussr.331.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_centre_s1_b } }
+		custom_effect_tooltip = PUSSR_sp_centre_s1_b_tt
+		set_country_flag = PUSSR_sp_centre_s1_b
+		add_breakthrough_progress = {
+			specialization = PUSSR_specialization_socioeconomic
+			value = 0.1
+		}
+	}
+}
+
+# 332. A Telegram from Tomsk
+country_event = {
+	id = pussr.332
+	title = pussr.332.t
+	desc = pussr.332.d
+	picture = GFX_report_event_physics_lab_02
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.332.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_centre_s2_a } }
+		custom_effect_tooltip = PUSSR_sp_centre_s2_a_tt
+		set_country_flag = PUSSR_sp_centre_s2_a
+		add_tech_bonus = {
+			name = PUSSR_sp_centre_s2_a_bonus
+			bonus = 0.15
+			uses = 1
+			category = electronics
+		}
+	}
+
+	option = {
+		name = pussr.332.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_centre_s2_b } }
+		if = {
+			limit = { 217 = { PUSSR_ntk_park > 0 } }
+			custom_effect_tooltip = PUSSR_sp_centre_s2_b_park_tt
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_sp_centre_s2_b_tt
+		}
+		set_country_flag = PUSSR_sp_centre_s2_b
+		custom_effect_tooltip = PUSSR_sp_xp_tt
+		hidden_effect = {
+			sp:PUSSR_sp_computing_centre = {
+				complete_prototype_reward_option = {
+					prototype_reward = PUSSR_sp_centre_xp
+				}
+			}
+		}
+		add_breakthrough_progress = {
+			specialization = PUSSR_specialization_socioeconomic
+			value = 0.1
+		}
+	}
+}
+
+# 333. Finale: An Order from Another City
+country_event = {
+	id = pussr.333
+	title = pussr.333.t
+	desc = pussr.333.d
+	picture = GFX_report_event_physics_lab_02
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.333.a
+		if = {
+			limit = { 217 = { PUSSR_ntk_park > 0 } }
+			custom_effect_tooltip = PUSSR_sp_centre_s5_with_park_tt
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_sp_centre_s5_tt
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Urban Infrastructure Complex
+# ---------------------------------------------------------------------------
+
+# 341. How Many Moulds per House? (good, one option): construction research +15%
+country_event = {
+	id = pussr.341
+	title = pussr.341.t
+	desc = pussr.341.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.341.a
+		custom_effect_tooltip = PUSSR_sp_urban_s1_a_tt
+		set_country_flag = PUSSR_sp_urban_s1_a
+		add_tech_bonus = {
+			name = PUSSR_sp_urban_s1_a_bonus
+			bonus = 0.15
+			uses = 1
+			category = construction_tech
+		}
+	}
+}
+
+# 342. Built, But Who Hands the Keys? (bad)
+country_event = {
+	id = pussr.342
+	title = pussr.342.t
+	desc = pussr.342.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.342.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_urban_s2_a } }
+		custom_effect_tooltip = PUSSR_sp_urban_s2_a_tt
+		set_country_flag = PUSSR_sp_urban_s2_a
+		add_political_power = -50
+	}
+
+	option = {
+		name = pussr.342.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_urban_s2_b } }
+		custom_effect_tooltip = PUSSR_sp_urban_s2_b_tt
+		set_country_flag = PUSSR_sp_urban_s2_b
+		add_timed_idea = { idea = PUSSR_sp_urban_crew days = 60 }
+	}
+}
+
+# 343. Finale: A City Off the Leningrad Map; the answer of the city and the reward by the stage 4
+country_event = {
+	id = pussr.343
+	title = pussr.343.t
+	desc = {
+		text = pussr.343.d_a
+		trigger = { NOT = { has_country_flag = PUSSR_sp_urban_s4_b } }
+	}
+	desc = {
+		text = pussr.343.d_b
+		trigger = { has_country_flag = PUSSR_sp_urban_s4_b }
+	}
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.343.a
+		custom_effect_tooltip = PUSSR_sp_urban_s6_tt
+		if = {
+			limit = { has_country_flag = PUSSR_sp_urban_s4_a }
+			add_timed_idea = { idea = PUSSR_sp_urban_tramline days = 180 }
+		}
+		if = {
+			limit = { has_country_flag = PUSSR_sp_urban_s4_b }
+			custom_effect_tooltip = PUSSR_sp_urban_s6_b_state_tt
+			hidden_effect = {
+				195 = {
+					if = {
+						limit = { is_owned_by = SOV }
+						add_dynamic_modifier = { modifier = PUSSR_sp_urban_centres_dm days = 180 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Health Cluster
+# ---------------------------------------------------------------------------
+
+# 351. A Family in Four Registers (good, one option): +70 experience
+country_event = {
+	id = pussr.351
+	title = pussr.351.t
+	desc = pussr.351.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.351.a
+		custom_effect_tooltip = PUSSR_sp_health_s1_a_tt
+		set_country_flag = PUSSR_sp_health_s1_a
+		custom_effect_tooltip = PUSSR_sp_xp_tt
+		hidden_effect = {
+			sp:PUSSR_sp_health_cluster = {
+				complete_prototype_reward_option = {
+					prototype_reward = PUSSR_sp_health_xp
+				}
+			}
+		}
+	}
+}
+
+# 352. Before They Fall Ill (fork: the texts of the stages 3 and 6)
+country_event = {
+	id = pussr.352
+	title = pussr.352.t
+	desc = pussr.352.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.352.a
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_health_s2_a } }
+		custom_effect_tooltip = PUSSR_sp_health_s2_a_tt
+		set_country_flag = PUSSR_sp_health_s2_a
+		add_timed_idea = { idea = PUSSR_sp_health_aid_posts days = 45 }
+		custom_effect_tooltip = PUSSR_sp_health_s2_a_state_tt
+		hidden_effect = {
+			219 = {
+				if = {
+					limit = { is_owned_by = SOV }
+					add_dynamic_modifier = { modifier = PUSSR_sp_health_shifts_dm days = 120 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = pussr.352.b
+		ai_chance = { base = 1 modifier = { add = 1000 has_country_flag = PUSSR_test_health_s2_b } }
+		custom_effect_tooltip = PUSSR_sp_health_s2_b_tt
+		set_country_flag = PUSSR_sp_health_s2_b
+		add_political_power = -50
+		add_stability = 0.01
+	}
+}
+
+# 353. Finale: Who Was Really Cured? (what Moscow shows the commission: by the stage 2)
+country_event = {
+	id = pussr.353
+	title = pussr.353.t
+	desc = {
+		text = pussr.353.d_a
+		trigger = { NOT = { has_country_flag = PUSSR_sp_health_s2_b } }
+	}
+	desc = {
+		text = pussr.353.d_b
+		trigger = { has_country_flag = PUSSR_sp_health_s2_b }
+	}
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.353.a
+		custom_effect_tooltip = PUSSR_sp_health_s6_tt
+	}
+}

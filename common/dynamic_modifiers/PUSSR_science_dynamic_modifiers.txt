@@ -12,3 +12,26 @@ PUSSR_science_infrastructure = {
 	special_project_speed_factor = PUSSR_sci_sp_speed
 	production_speed_PUSSR_computing_centre_factor = PUSSR_sci_cyber
 }
+
+# The stages of the special projects (the author, 7 December): state modifiers for some days (add_dynamic_modifier
+# with days, as land_projects.txt). Steam, finale of the branch "heat and power to the plants": +10% in the state
+# of the experimental facility, 180 days
+PUSSR_sp_steam_chp_dm = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_industry
+	local_factories = 0.1
+}
+
+# Health cluster, stage 2-a: fewer lost shifts in Moscow, +5% for 120 days
+PUSSR_sp_health_shifts_dm = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_industry
+	local_factories = 0.05
+}
+
+# Urban complex, finale of the branch "a centre for each plant": +10% in Leningrad for 180 days
+PUSSR_sp_urban_centres_dm = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_industry
+	local_factories = 0.1
+}

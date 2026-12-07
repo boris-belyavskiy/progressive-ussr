@@ -77,6 +77,7 @@ PUSSR_science_update_effect = {
 	set_variable = { PUSSR_sci_sp_speed = t_pairs }
 	multiply_variable = { PUSSR_sci_sp_speed = 1.875 }
 	divide_variable = { PUSSR_sci_sp_speed = 100 }
+	add_to_variable = { PUSSR_sci_sp_speed = PUSSR_t_sp_boost } # test hook: projects faster in a test (0 in a game)
 
 	set_variable = { PUSSR_sci_cyber = 0 }
 	if = {
@@ -232,20 +233,337 @@ PUSSR_urban_add_filler_effect = {
 	}
 }
 
-# STATE scope, every day: the health cluster adds 10% to the population of its state once (the author, 5
-# December; the modifier local_manpower is only the share of the population that can be drafted). A destroyed
-# cluster takes nothing back, a rebuilt one adds nothing again (the flag stays): like the category of the urban
-# complex. state_population_k is in thousands, 10% of the people is a hundred per thousand.
+# STATE scope, every day: the health cluster adds 15% of the population the state had on the day it opened,
+# evenly over 140 days (the author, 7 December; was 10% at once, 5 December; the modifier local_manpower is only
+# the share of the population that can be drafted). 1/140 a day; the people are whole, the fraction is carried to
+# the next day. A destroyed cluster finishes its 140 days, a rebuilt one adds nothing again (the flag stays): like
+# the category of the urban complex. A state that got the old 10% (flag PUSSR_health_done) gets nothing more.
+# state_population_k is in thousands: 15% of the people is 150 per thousand; divided first, so that the number
+# stays small.
 PUSSR_health_population_effect = {
 	if = {
 		limit = {
 			PUSSR_health_cluster > 0
+			NOT = { has_state_flag = PUSSR_health_open }
 			NOT = { has_state_flag = PUSSR_health_done }
 		}
-		set_state_flag = PUSSR_health_done
-		set_temp_variable = { t_pop = state_population_k }
-		multiply_temp_variable = { t_pop = 100 }
-		add_manpower = t_pop
+		set_state_flag = PUSSR_health_open
+		set_variable = { PUSSR_health_day = state_population_k }
+		divide_variable = { PUSSR_health_day = 140 }
+		multiply_variable = { PUSSR_health_day = 150 }
+		set_variable = { PUSSR_health_left = 140 }
+		set_variable = { PUSSR_health_carry = 0 }
+		set_variable = { PUSSR_health_given = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_health_left > 0 } }
+		subtract_from_variable = { PUSSR_health_left = 1 }
+		add_to_variable = { PUSSR_health_carry = PUSSR_health_day }
+		set_temp_variable = { t_give = PUSSR_health_carry }
+		round_temp_variable = t_give
+		if = {
+			limit = { check_variable = { t_give > 0 } }
+			add_manpower = t_give
+			subtract_from_variable = { PUSSR_health_carry = t_give }
+			add_to_variable = { PUSSR_health_given = t_give } # for the tests
+		}
+	}
+}
+
+###############################################################################
+# The stages of the special projects (the author, 7 December: "Специальные
+# проекты развития.md"; the plan of the architect, journal of 07.12.2026).
+###############################################################################
+
+# COUNTRY scope (SOV), every day: the clock of each project sends its stages 1-2 (events pussr.3x1, pussr.3x2):
+# the engine gives no reward window in the two first steps and no trigger for the phase or the progress of a
+# project. The clock goes while the project is researched, 1.4 times as fast as the project can (the scientist
+# adds up to +25%, his traits up to +10%), so both events come before the first prototype iteration (the end of
+# the third step): the stage 1 at one step on the clock, the stage 2 at two. The flag of the stage is set here,
+# before the event, so that the clock never sends it twice and the reward window of the iteration never waits for
+# an answer. The steps: 50, 45, 50, 55, 73, 73 days.
+PUSSR_sp_clock_effect = {
+	set_temp_variable = { t_rate = modifier@special_project_speed_factor }
+	add_to_temp_variable = { t_rate = 1 }
+	multiply_temp_variable = { t_rate = 1.4 }
+
+	if = {
+		limit = {
+			is_special_project_being_researched = sp:PUSSR_sp_supercritical_steam
+			NOT = { has_country_flag = PUSSR_sp_steam_s2 }
+		}
+		add_to_variable = { PUSSR_sp_steam_clock = t_rate }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_sp_steam_s1 }
+				check_variable = { PUSSR_sp_steam_clock > 49.99 }
+			}
+			set_country_flag = PUSSR_sp_steam_s1
+			country_event = pussr.301
+		}
+		else_if = {
+			limit = {
+				has_country_flag = PUSSR_sp_steam_s1
+				check_variable = { PUSSR_sp_steam_clock > 99.99 }
+			}
+			set_country_flag = PUSSR_sp_steam_s2
+			country_event = pussr.302
+		}
+	}
+
+	if = {
+		limit = {
+			is_special_project_being_researched = sp:PUSSR_sp_ntk_park
+			NOT = { has_country_flag = PUSSR_sp_park_s2 }
+		}
+		add_to_variable = { PUSSR_sp_park_clock = t_rate }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_sp_park_s1 }
+				check_variable = { PUSSR_sp_park_clock > 44.99 }
+			}
+			set_country_flag = PUSSR_sp_park_s1
+			country_event = pussr.311
+		}
+		else_if = {
+			limit = {
+				has_country_flag = PUSSR_sp_park_s1
+				check_variable = { PUSSR_sp_park_clock > 89.99 }
+			}
+			set_country_flag = PUSSR_sp_park_s2
+			country_event = pussr.312
+		}
+	}
+
+	if = {
+		limit = {
+			is_special_project_being_researched = sp:PUSSR_sp_scientific_programming
+			NOT = { has_country_flag = PUSSR_sp_prog_s2 }
+		}
+		add_to_variable = { PUSSR_sp_prog_clock = t_rate }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_sp_prog_s1 }
+				check_variable = { PUSSR_sp_prog_clock > 49.99 }
+			}
+			set_country_flag = PUSSR_sp_prog_s1
+			country_event = pussr.321
+		}
+		else_if = {
+			limit = {
+				has_country_flag = PUSSR_sp_prog_s1
+				check_variable = { PUSSR_sp_prog_clock > 99.99 }
+			}
+			set_country_flag = PUSSR_sp_prog_s2
+			country_event = pussr.322
+		}
+	}
+
+	if = {
+		limit = {
+			is_special_project_being_researched = sp:PUSSR_sp_computing_centre
+			NOT = { has_country_flag = PUSSR_sp_centre_s2 }
+		}
+		add_to_variable = { PUSSR_sp_centre_clock = t_rate }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_sp_centre_s1 }
+				check_variable = { PUSSR_sp_centre_clock > 54.99 }
+			}
+			set_country_flag = PUSSR_sp_centre_s1
+			country_event = pussr.331
+		}
+		else_if = {
+			limit = {
+				has_country_flag = PUSSR_sp_centre_s1
+				check_variable = { PUSSR_sp_centre_clock > 109.99 }
+			}
+			set_country_flag = PUSSR_sp_centre_s2
+			country_event = pussr.332
+		}
+	}
+
+	if = {
+		limit = {
+			is_special_project_being_researched = sp:PUSSR_sp_urban_complex
+			NOT = { has_country_flag = PUSSR_sp_urban_s2 }
+		}
+		add_to_variable = { PUSSR_sp_urban_clock = t_rate }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_sp_urban_s1 }
+				check_variable = { PUSSR_sp_urban_clock > 72.99 }
+			}
+			set_country_flag = PUSSR_sp_urban_s1
+			country_event = pussr.341
+		}
+		else_if = {
+			limit = {
+				has_country_flag = PUSSR_sp_urban_s1
+				check_variable = { PUSSR_sp_urban_clock > 145.99 }
+			}
+			set_country_flag = PUSSR_sp_urban_s2
+			country_event = pussr.342
+		}
+	}
+
+	if = {
+		limit = {
+			is_special_project_being_researched = sp:PUSSR_sp_health_cluster
+			NOT = { has_country_flag = PUSSR_sp_health_s2 }
+		}
+		add_to_variable = { PUSSR_sp_health_clock = t_rate }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_sp_health_s1 }
+				check_variable = { PUSSR_sp_health_clock > 72.99 }
+			}
+			set_country_flag = PUSSR_sp_health_s1
+			country_event = pussr.351
+		}
+		else_if = {
+			limit = {
+				has_country_flag = PUSSR_sp_health_s1
+				check_variable = { PUSSR_sp_health_clock > 145.99 }
+			}
+			set_country_flag = PUSSR_sp_health_s2
+			country_event = pussr.352
+		}
+	}
+
+	PUSSR_sp_finale_effect = yes
+}
+
+# COUNTRY scope (SOV), on the completion of a project and every day: the finale of a project that went through
+# its stages (the flag of the stage 1), once. A project completed by a command or in an old game has no finale.
+PUSSR_sp_finale_effect = {
+	if = {
+		limit = {
+			is_special_project_completed = sp:PUSSR_sp_supercritical_steam
+			has_country_flag = PUSSR_sp_steam_s1
+			NOT = { has_country_flag = PUSSR_sp_steam_end }
+		}
+		set_country_flag = PUSSR_sp_steam_end
+		country_event = pussr.303
+	}
+	if = {
+		limit = {
+			is_special_project_completed = sp:PUSSR_sp_ntk_park
+			has_country_flag = PUSSR_sp_park_s1
+			NOT = { has_country_flag = PUSSR_sp_park_end }
+		}
+		set_country_flag = PUSSR_sp_park_end
+		country_event = pussr.313
+	}
+	if = {
+		limit = {
+			is_special_project_completed = sp:PUSSR_sp_scientific_programming
+			has_country_flag = PUSSR_sp_prog_s1
+			NOT = { has_country_flag = PUSSR_sp_prog_end }
+		}
+		set_country_flag = PUSSR_sp_prog_end
+		country_event = pussr.323
+	}
+	if = {
+		limit = {
+			is_special_project_completed = sp:PUSSR_sp_computing_centre
+			has_country_flag = PUSSR_sp_centre_s1
+			NOT = { has_country_flag = PUSSR_sp_centre_end }
+		}
+		set_country_flag = PUSSR_sp_centre_end
+		country_event = pussr.333
+	}
+	if = {
+		limit = {
+			is_special_project_completed = sp:PUSSR_sp_urban_complex
+			has_country_flag = PUSSR_sp_urban_s1
+			NOT = { has_country_flag = PUSSR_sp_urban_end }
+		}
+		set_country_flag = PUSSR_sp_urban_end
+		country_event = pussr.343
+	}
+	if = {
+		limit = {
+			is_special_project_completed = sp:PUSSR_sp_health_cluster
+			has_country_flag = PUSSR_sp_health_s1
+			NOT = { has_country_flag = PUSSR_sp_health_end }
+		}
+		set_country_flag = PUSSR_sp_health_end
+		country_event = pussr.353
+	}
+}
+
+# COUNTRY scope (SOV), the output of the project "Park": one more slot and a ready park in Volgograd (state 217,
+# Stalingrad before "De-Stalinization"), if the state is ours; a park already there is not built twice
+PUSSR_sp_park_build_effect = {
+	217 = {
+		if = {
+			limit = { is_owned_and_controlled_by = SOV }
+			add_extra_state_shared_building_slots = 1
+			if = {
+				limit = { NOT = { PUSSR_ntk_park > 0 } }
+				add_building_construction = {
+					type = PUSSR_ntk_park
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+# COUNTRY scope (SOV), the output of the project "Computing Centre": one more slot and a ready centre in Volgograd
+PUSSR_sp_centre_build_effect = {
+	217 = {
+		if = {
+			limit = { is_owned_and_controlled_by = SOV }
+			add_extra_state_shared_building_slots = 1
+			if = {
+				limit = { NOT = { PUSSR_computing_centre > 0 } }
+				add_building_construction = {
+					type = PUSSR_computing_centre
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+# COUNTRY scope (SOV), the output of the project "Urban Infrastructure Complex": a ready level of the complex in
+# Leningrad (state 195, the technology park), in its own cells; the daily count raises the category
+PUSSR_sp_urban_build_effect = {
+	195 = {
+		if = {
+			limit = {
+				is_owned_and_controlled_by = SOV
+				PUSSR_urban_complex < 2
+			}
+			add_building_construction = {
+				type = PUSSR_urban_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+
+# COUNTRY scope (SOV), the output of the project "Health Cluster": one more slot, always (the author, 7
+# December), and a ready cluster in Moscow (state 219)
+PUSSR_sp_health_build_effect = {
+	219 = {
+		if = {
+			limit = { is_owned_and_controlled_by = SOV }
+			add_extra_state_shared_building_slots = 1
+			if = {
+				limit = { NOT = { PUSSR_health_cluster > 0 } }
+				add_building_construction = {
+					type = PUSSR_health_cluster
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
 	}
 }
 

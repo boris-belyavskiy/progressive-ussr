@@ -20,6 +20,17 @@ on_actions = {
 		effect = {
 			PUSSR_science_update_effect = yes
 			PUSSR_parks_daily_effect = yes
+			PUSSR_sp_clock_effect = yes # the stages 1-2 and the finales of the special projects
+		}
+	}
+
+	# ROOT the country, FROM the project (vanilla 12_wuw_on_actions.txt): the finale of a project of the area at once
+	on_project_completion = {
+		effect = {
+			if = {
+				limit = { ROOT = { original_tag = SOV } }
+				ROOT = { PUSSR_sp_finale_effect = yes }
+			}
 		}
 	}
 }
