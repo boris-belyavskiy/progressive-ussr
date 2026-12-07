@@ -1,0 +1,52 @@
+###############################################################################
+# Progressive USSR - navy direction: triggers. All: COUNTRY scope (SOV).
+###############################################################################
+
+# Focuses 97 "Surface Warfare" and 98 "Submarine Warfare" were mutually exclusive in vanilla. The game cannot make
+# an exclusion conditional, so the exclusion is a condition of the focus: the other one is not taken, unless the
+# decision "Diversify the Navy" has run its time (the flag PUSSR_navy_diversified_flag, the design document
+# "Авиационные и морские фокусы и решения", 2).
+PUSSR_navy_surface_allowed = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_navy_surface_allowed_tt
+		OR = {
+			has_country_flag = PUSSR_navy_diversified_flag
+			AND = {
+				NOT = { has_completed_focus = PUSSR_submarine_warfare }
+				NOT = { has_completed_focus = SOV_submarine_warfare }
+			}
+		}
+	}
+}
+
+PUSSR_navy_submarine_allowed = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_navy_submarine_allowed_tt
+		OR = {
+			has_country_flag = PUSSR_navy_diversified_flag
+			AND = {
+				NOT = { has_completed_focus = PUSSR_surface_warfare }
+				NOT = { has_completed_focus = SOV_surface_warfare }
+			}
+		}
+	}
+}
+
+# Focus 106 "Floating Airfields Doctrine": the carrier of the third type researched ("Improved Carrier", which the
+# vanilla focus of naval aviation calls "Carrier 3"; the author, 6 December). With the DLC "Man the Guns" it is a
+# hull, without it a ship type.
+PUSSR_has_carrier_deck_3 = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_carrier_deck_3_tt
+		OR = {
+			AND = {
+				has_dlc = "Man the Guns"
+				has_tech = improved_ship_hull_carrier
+			}
+			AND = {
+				NOT = { has_dlc = "Man the Guns" }
+				has_tech = improved_carrier
+			}
+		}
+	}
+}

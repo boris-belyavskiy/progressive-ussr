@@ -1,0 +1,48 @@
+###############################################################################
+# Progressive USSR - navy direction: scripted localisation. COUNTRY scope, called with the tag:
+# [SOV.PUSSR_GetRfSurfaceLine], [SOV.PUSSR_GetRfSubLine], [SOV.PUSSR_GetRfCarrierLine]. The lines of the spirit
+# "Red Fleet" that are bonuses of equipment (the hidden ideas: the vanilla SOV_red_fleet_*_bonus_* of
+# common/ideas/SOV.txt and our PUSSR_navy_carrier_ns of common/ideas/PUSSR_navy_ideas.txt; a dynamic modifier
+# cannot hold them). The texts are in _dev/src/PUSSR_loc_navy.py; the lines of the vanilla ideas are the vanilla texts.
+###############################################################################
+
+defined_text = {
+	name = PUSSR_GetRfSurfaceLine
+	text = {
+		trigger = { has_idea = SOV_red_fleet_surface_bonus_2 }
+		localization_key = PUSSR_rf_line_surface_2
+	}
+	text = {
+		trigger = { has_idea = SOV_red_fleet_surface_bonus_1 }
+		localization_key = PUSSR_rf_line_surface_1
+	}
+	text = {
+		localization_key = PUSSR_rf_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetRfSubLine
+	text = {
+		trigger = { has_idea = SOV_red_fleet_submarine_bonus_2 }
+		localization_key = PUSSR_rf_line_submarine_2
+	}
+	text = {
+		trigger = { has_idea = SOV_red_fleet_submarine_bonus_1 }
+		localization_key = PUSSR_rf_line_submarine_1
+	}
+	text = {
+		localization_key = PUSSR_rf_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetRfCarrierLine
+	text = {
+		trigger = { has_idea = PUSSR_navy_carrier_ns }
+		localization_key = PUSSR_rf_line_carrier
+	}
+	text = {
+		localization_key = PUSSR_rf_line_none
+	}
+}

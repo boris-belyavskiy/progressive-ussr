@@ -1,0 +1,372 @@
+# TEMPORARY integration test (never ships with the mod): the navy branch (06.12.2026): focuses 92 and 94 put our one
+# spirit "Red Fleet" in place of the ten vanilla variants (every vanilla line stays, +10% to the progress of naval
+# doctrine mastery, an experimental naval facility in Sevastopol), the focuses 97 and 98 (surface and submarine ships)
+# together give ONE spirit and the vanilla values (not two spirits and double lines, the design document, 3), focuses
+# 99 and 102 swap the hidden ideas of the ship bonuses, 104 and 105 add to the vanilla variables, the decision
+# "Diversify the Navy" (50 political power and 50 navy experience, 90 days) lifts the exclusion of 97 and 98, focus 106
+# (the carrier of the third type) gives the hidden idea of the carrier bonuses.
+# One step a week: sums of modifiers are not recalculated at once. The decision runs 90 days, i.e. 13 weeks.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST R start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			# ---- step 1: before any naval focus; the baseline of the modifiers; focus 74
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				if = {
+					limit = {
+						NOT = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier } }
+					}
+					log = "PUSSRTEST R ok: before the first naval focus there is no Red Fleet spirit"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before the first naval focus there is no Red Fleet spirit: NOT true"
+				}
+				if = {
+					limit = { PUSSR_navy_surface_allowed = yes PUSSR_navy_submarine_allowed = yes }
+					log = "PUSSRTEST R ok: before 97 and 98 are taken both are allowed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before 97 and 98 are taken both are allowed: NOT true"
+				}
+				if = {
+					limit = { PUSSR_has_carrier_deck_3 = no }
+					log = "PUSSRTEST R ok: the carrier of the third type is not researched at the start, the condition of focus 106 is not met"
+				}
+				else = {
+					log = "PUSSRTEST R the carrier of the third type is researched at the start (focus 106 condition met)"
+				}
+				log = "PUSSRTEST R before: refit line [?SOV_red_fleet_navy_refit_ic_cost], repair line [?SOV_red_fleet_repair_speed_factor]"
+				set_variable = { PUSSR_t_refit0 = modifier@refit_ic_cost }
+				set_variable = { PUSSR_t_repair0 = modifier@repair_speed_factor }
+				set_variable = { PUSSR_t_mastery0 = modifier@naval_mastery_gain_factor }
+				set_variable = { PUSSR_t_coord0 = modifier@naval_coordination }
+				navy_experience = 300
+				add_political_power = 200
+				complete_national_focus = PUSSR_expand_the_red_fleet
+			}
+
+			# ---- step 2: focus 74 done; 92 and 94
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				if = {
+					limit = { has_navy_experience > 324.99 }
+					log = "PUSSRTEST R ok: focus 74: +25 navy experience"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 74: +25 navy experience: NOT true"
+				}
+				complete_national_focus = PUSSR_naval_projects_directorate
+				complete_national_focus = PUSSR_pc_of_the_ussr_navy
+			}
+
+			# ---- step 3: the spirit; focus 97 only
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier } }
+					}
+					log = "PUSSRTEST R ok: focuses 92 and 94: our spirit is there, the vanilla ones are not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 92 and 94: our spirit is there, the vanilla ones are not: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = SOV_pc_of_the_ussr_navy }
+					log = "PUSSRTEST R ok: focus 94 completes the vanilla People's Commissariat of the Navy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 94 completes the vanilla People's Commissariat of the Navy: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@naval_mastery_gain_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_mastery0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST R ok: focus 92: the progress of naval doctrine mastery +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 92: the progress of naval doctrine mastery +10%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@refit_ic_cost }
+				subtract_from_temp_variable = { t_d = PUSSR_t_refit0 }
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST R ok: the spirit: the vanilla line of refit cost -5% is read"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the spirit: the vanilla line of refit cost -5% is read: NOT true"
+				}
+				if = {
+					limit = { 137 = { naval_facility > 0 } }
+					log = "PUSSRTEST R ok: focus 92: an experimental naval facility stands in Sevastopol (137)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 92: an experimental naval facility stands in Sevastopol (137): NOT true"
+				}
+				complete_national_focus = PUSSR_surface_warfare
+			}
+
+			# ---- step 4: 97 done: 98 is excluded; focus 95 and the decision's appearance
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				if = {
+					limit = { has_completed_focus = SOV_surface_warfare has_idea = SOV_red_fleet_surface_bonus_1 }
+					log = "PUSSRTEST R ok: focus 97 completes the vanilla Surface Warfare and its hidden idea is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 97 completes the vanilla Surface Warfare and its hidden idea is there: NOT true"
+				}
+				if = {
+					limit = { PUSSR_navy_submarine_allowed = no }
+					log = "PUSSRTEST R ok: focus 97 is done: focus 98 is excluded"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 97 is done: focus 98 is excluded: NOT true"
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier } }
+					}
+					log = "PUSSRTEST R ok: focus 97: our spirit stays, the vanilla surface variant is gone"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 97: our spirit stays, the vanilla surface variant is gone: NOT true"
+				}
+				complete_national_focus = PUSSR_merge_naval_plants
+			}
+
+			# ---- step 5: the decision
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 5 } }
+				if = {
+					limit = { has_completed_focus = SOV_merge_naval_plants has_navy_experience > 329.99 }
+					log = "PUSSRTEST R ok: focus 95 completes the vanilla Merge Naval Plants; the navy experience before the decision is 330 or more"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 95 completes the vanilla Merge Naval Plants; the navy experience before the decision is 330 or more: NOT true"
+				}
+				activate_decision = PUSSR_diversify_navy
+				if = {
+					limit = { has_decision = PUSSR_diversify_navy }
+					log = "PUSSRTEST R ok: the decision Diversify the Navy is running"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision Diversify the Navy is running: NOT true"
+				}
+				if = {
+					limit = { has_navy_experience < 295.01 has_navy_experience > 284.99 }
+					log = "PUSSRTEST R ok: the decision: 50 navy experience taken (about 340 to 290)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision: 50 navy experience taken (about 340 to 290): NOT true"
+				}
+			}
+
+			# ---- step 10: still running: the exclusion stays
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 10 } }
+				if = {
+					limit = { PUSSR_navy_submarine_allowed = no NOT = { has_country_flag = PUSSR_navy_diversified_flag } }
+					log = "PUSSRTEST R ok: while the decision runs the exclusion stays"
+				}
+				else = {
+					log = "PUSSRTEST ERROR while the decision runs the exclusion stays: NOT true"
+				}
+			}
+
+			# ---- step 19: the 90 days are over; focus 98 together with 97: the main check of the Red Fleet
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 19 } }
+				if = {
+					limit = { has_country_flag = PUSSR_navy_diversified_flag NOT = { has_decision = PUSSR_diversify_navy } }
+					log = "PUSSRTEST R ok: the decision is over: the flag PUSSR_navy_diversified_flag stands"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision is over: the flag PUSSR_navy_diversified_flag stands: NOT true"
+				}
+				if = {
+					limit = { PUSSR_navy_submarine_allowed = yes PUSSR_navy_surface_allowed = yes }
+					log = "PUSSRTEST R ok: after the decision focus 98 is allowed with 97 done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR after the decision focus 98 is allowed with 97 done: NOT true"
+				}
+				complete_national_focus = PUSSR_submarine_warfare
+			}
+
+			# ---- step 20: surface and submarine together: ONE spirit, the lines once
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 20 } }
+				if = {
+					limit = { has_completed_focus = SOV_surface_warfare has_completed_focus = SOV_submarine_warfare }
+					log = "PUSSRTEST R ok: 97 and 98 together: both vanilla focuses are done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR 97 and 98 together: both vanilla focuses are done: NOT true"
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier } }
+					}
+					log = "PUSSRTEST R ok: 97 and 98 together: ONE spirit (ours), no vanilla variant beside it"
+				}
+				else = {
+					log = "PUSSRTEST ERROR 97 and 98 together: ONE spirit (ours), no vanilla variant beside it: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@refit_ic_cost }
+				subtract_from_temp_variable = { t_d = PUSSR_t_refit0 }
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST R ok: 97 and 98 together: the refit cost line once (-5%), not twice"
+				}
+				else = {
+					log = "PUSSRTEST ERROR 97 and 98 together: the refit cost line once (-5%), not twice: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@repair_speed_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_repair0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST R ok: 97 and 98 together: the repair speed line once (+5%)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR 97 and 98 together: the repair speed line once (+5%): NOT true"
+				}
+				if = {
+					limit = { has_idea = SOV_red_fleet_surface_bonus_1 has_idea = SOV_red_fleet_submarine_bonus_1 }
+					log = "PUSSRTEST R ok: 97 and 98 together: both hidden ideas of the ship bonuses are there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR 97 and 98 together: both hidden ideas of the ship bonuses are there: NOT true"
+				}
+				complete_national_focus = PUSSR_offensive_maritime_strategy
+				complete_national_focus = PUSSR_long_range_raiders
+				complete_national_focus = PUSSR_expand_shipbuilding_plants
+				complete_national_focus = PUSSR_an_oceangoing_navy
+				complete_national_focus = PUSSR_mine_warfare
+			}
+
+			# ---- step 21: 99 and 102 swap the hidden ideas; 104, 105 and 103
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 21 } }
+				if = {
+					limit = {
+						has_idea = SOV_red_fleet_surface_bonus_2
+						has_idea = SOV_red_fleet_submarine_bonus_2
+						NOT = { has_idea = SOV_red_fleet_surface_bonus_1 }
+						NOT = { has_idea = SOV_red_fleet_submarine_bonus_1 }
+					}
+					log = "PUSSRTEST R ok: focuses 99 and 102: the hidden ideas of the ship bonuses are the second ones, the first ones are gone"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 99 and 102: the hidden ideas of the ship bonuses are the second ones, the first ones are gone: NOT true"
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier } }
+					}
+					log = "PUSSRTEST R ok: focuses 99 and 102: our spirit stays, the vanilla second variants are gone"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 99 and 102: our spirit stays, the vanilla second variants are gone: NOT true"
+				}
+				complete_national_focus = PUSSR_advanced_maneuvers
+				complete_national_focus = PUSSR_naval_infantry
+				complete_national_focus = PUSSR_rebuild_the_far_eastern_fleet
+				complete_national_focus = PUSSR_expand_the_morskaya_aviatsiya
+			}
+
+			# ---- step 22: 104 and 105 in force; the carrier technology; focus 106
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 22 } }
+				set_temp_variable = { t_d = modifier@naval_coordination }
+				subtract_from_temp_variable = { t_d = PUSSR_t_coord0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST R ok: focus 104: naval coordination +10% (the vanilla line)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 104: naval coordination +10% (the vanilla line): NOT true"
+				}
+				# focus 105 copies the vanilla rewards (it does not complete the vanilla focus); the lines are variables
+				# only without the DLC Arms Against Tyranny (with it the focus opens the special forces tree instead)
+				if = {
+					limit = { has_dlc = "Arms Against Tyranny" }
+					log = "PUSSRTEST R focus 105: the DLC Arms Against Tyranny: the special forces tree instead of the variables, not checked"
+				}
+				else_if = {
+					limit = { check_variable = { SOV_red_fleet_naval_invasion_capacity > 9.99 } }
+					log = "PUSSRTEST R ok: focus 105: naval invasion capacity +10 (the vanilla line)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 105: naval invasion capacity +10 (the vanilla line): NOT true"
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					set_technology = { improved_ship_hull_carrier = 1 }
+				}
+				else = {
+					set_technology = { improved_carrier = 1 }
+				}
+			}
+
+			# ---- step 23: the carrier technology is there: focus 106
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 23 } }
+				if = {
+					limit = { PUSSR_has_carrier_deck_3 = yes }
+					log = "PUSSRTEST R ok: the carrier of the third type is researched, the condition of focus 106 is met"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the carrier of the third type is researched, the condition of focus 106 is met: NOT true"
+				}
+				complete_national_focus = PUSSR_floating_airfields_doctrine
+			}
+
+			# ---- step 24: focus 106 in force
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 24 } }
+				if = {
+					limit = { has_idea = PUSSR_navy_carrier_ns }
+					log = "PUSSRTEST R ok: focus 106: the hidden idea of the carrier bonuses (-10% cost, deck +10) is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 106: the hidden idea of the carrier bonuses (-10% cost, deck +10) is there: NOT true"
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier } }
+					log = "PUSSRTEST R ok: after all focuses our spirit Red Fleet is still the only one"
+				}
+				else = {
+					log = "PUSSRTEST ERROR after all focuses our spirit Red Fleet is still the only one: NOT true"
+				}
+				log = "PUSSRTEST R done"
+			}
+		}
+	}
+}

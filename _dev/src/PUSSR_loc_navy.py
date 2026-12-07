@@ -1,0 +1,103 @@
+"""Texts of the navy direction (focus tree slide "Ветка флотских фокусов - 1", slide "Ветка политических
+фокусов 3", design document "Авиационные и морские фокусы и решения"). The same rules as in PUSSR_loc.py.
+Focuses that copy a vanilla one take its name and description ($KEY$); the texts that are ours are written here.
+"""
+
+# the focuses that copy a vanilla one: our id without PUSSR_ -> the vanilla id without SOV_ (the same word)
+COPIES = [
+    'expand_the_red_fleet', 'reinforce_western_naval_bases', 'reinforce_northern_naval_bases',
+    'reinforce_southern_naval_bases', 'reinforce_eastern_naval_bases', 'pc_of_the_ussr_navy',
+    'expand_shipbuilding_plants', 'rebuild_the_far_eastern_fleet', 'merge_naval_plants', 'surface_warfare',
+    'submarine_warfare', 'offensive_maritime_strategy', 'an_oceangoing_navy', 'mine_warfare', 'long_range_raiders',
+    'expand_the_morskaya_aviatsiya', 'advanced_maneuvers', 'naval_infantry',
+]
+
+_COPY_ROWS = []
+for _k in COPIES:
+    _COPY_ROWS.append((f'PUSSR_{_k}', f'$SOV_{_k}$', f'$SOV_{_k}$'))
+    _COPY_ROWS.append((f'PUSSR_{_k}_desc', f'$SOV_{_k}_desc$', f'$SOV_{_k}_desc$'))
+
+SECTIONS = [
+    ('Navy focuses', _COPY_ROWS + [
+        ('PUSSR_naval_projects_directorate', 'Главк морских проектов', 'Main Directorate of Naval Projects'),
+        ('PUSSR_naval_projects_directorate_desc',
+         'Корабли строятся годами, а проектируются ещё дольше, и разрозненные конструкторские бюро делают двойную '
+         'работу. Мы соберём их под одну крышу и создадим в Севастополе центр, где будут испытываться новые идеи '
+         'флота, а адмиралы научатся быстрее осваивать новую доктрину.',
+         'Ships are built for years and designed for longer still, and the scattered design bureaus do the same work '
+         'twice. We will gather them under one roof and set up a centre in Sevastopol where the new ideas of the '
+         'fleet will be tried, and the admirals will master a new doctrine faster.'),
+        ('PUSSR_naval_projects_tt',
+         'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \nПрирост освоения морской доктрины: '
+         '§G+10,0%§!\n',
+         'Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \nNaval Doctrine Mastery Gain: §G+10.0%§!\n'),
+        ('PUSSR_navy_facility_sevastopol_tt',
+         'В Севастополе строится §Yэкспериментальный морской комплекс§!, если там нет другого комплекса\n',
+         'An §Yexperimental naval facility§! is built in Sevastopol, unless another facility stands there\n'),
+        ('PUSSR_floating_airfields_doctrine', 'Доктрина плавучих аэродромов', 'Floating Airfields Doctrine'),
+        ('PUSSR_floating_airfields_doctrine_desc',
+         'Авианосец перестаёт быть вспомогательным кораблём при линейном флоте: он сам становится аэродромом, '
+         'который можно отправить туда, где нет ни одной полосы. Нужны более просторные палубы, а верфи должны '
+         'научиться строить такие корабли быстрее и дешевле.',
+         'The carrier ceases to be an auxiliary ship of the battle fleet: it becomes an airfield that can be sent '
+         'where there is no airstrip at all. We need roomier decks, and the yards have to learn to build such ships '
+         'faster and cheaper.'),
+        ('PUSSR_floating_airfields_tt',
+         'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \n§YАвианосец§!: £GFX_production_cost '
+         'стоимость производства: §G-10%§! \nВместимость палубы авианосца: §G+10§!\n',
+         'Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \n§YCarrier§!: £GFX_production_cost Production Cost: '
+         '§G-10%§! \nCarrier Deck Capacity: §G+10§!\n'),
+    ]),
+
+    ('Navy: the spirit and the conditions', [
+        ('PUSSR_red_fleet_dynamic_modifier', '$SOV_the_red_fleet_dynamic_modifier$',
+         '$SOV_the_red_fleet_dynamic_modifier$'),
+        ('PUSSR_red_fleet_equipment_tt',
+         '[SOV.PUSSR_GetRfSurfaceLine][SOV.PUSSR_GetRfSubLine][SOV.PUSSR_GetRfCarrierLine]',
+         '[SOV.PUSSR_GetRfSurfaceLine][SOV.PUSSR_GetRfSubLine][SOV.PUSSR_GetRfCarrierLine]'),
+        ('PUSSR_rf_line_surface_1', '$SOV_the_red_fleet_surface_1_tt$\n', '$SOV_the_red_fleet_surface_1_tt$\n'),
+        ('PUSSR_rf_line_surface_2', '$SOV_the_red_fleet_surface_2_tt$\n', '$SOV_the_red_fleet_surface_2_tt$\n'),
+        ('PUSSR_rf_line_submarine_1', '$SOV_the_red_fleet_submarine_1_tt$\n', '$SOV_the_red_fleet_submarine_1_tt$\n'),
+        ('PUSSR_rf_line_submarine_2', '$SOV_the_red_fleet_submarine_2_tt$\n', '$SOV_the_red_fleet_submarine_2_tt$\n'),
+        ('PUSSR_rf_line_carrier',
+         '§YАвианосец§!: £GFX_production_cost стоимость производства: §G-10%§!\nВместимость палубы авианосца: §G+10§!\n',
+         '§YCarrier§!: £GFX_production_cost Production Cost: §G-10%§!\nCarrier Deck Capacity: §G+10§!\n'),
+        ('PUSSR_rf_line_none', ' ', ' '),
+        # hidden idea: the text is never shown, validate.py asks for it
+        ('PUSSR_navy_carrier_ns', 'Авианосцы флота', 'Navy: carriers'),
+        ('PUSSR_navy_carrier_ns_desc', '', ''),
+        ('PUSSR_navy_surface_allowed_tt',
+         'Не выполнен фокус «$SOV_submarine_warfare$» или флот диверсифицирован',
+         'The focus "$SOV_submarine_warfare$" is not done or the Navy has been diversified'),
+        ('PUSSR_navy_submarine_allowed_tt',
+         'Не выполнен фокус «$SOV_surface_warfare$» или флот диверсифицирован',
+         'The focus "$SOV_surface_warfare$" is not done or the Navy has been diversified'),
+        ('PUSSR_carrier_deck_3_tt', 'Изучена технология «Улучшенный авианосец» (палуба авианосца 3 типа)',
+         'The technology "Improved Carrier" has been researched (the carrier deck of the third type)'),
+        ('PUSSR_navy_air_focus_tt',
+         'Выполнен фокус «$SOV_expand_the_aircraft_industry$» или «$SOV_intensify_pilot_training_program$»',
+         'The focus "$SOV_expand_the_aircraft_industry$" or "$SOV_intensify_pilot_training_program$" is done'),
+    ]),
+
+    ('Navy: the decision', [
+        ('PUSSR_navy_category', 'Военно-морской флот', 'The Navy'),
+        ('PUSSR_navy_category_desc',
+         'Верфи, конструкторские бюро и штабы работают над тем, чтобы наш флот мог делать больше, чем одно дело '
+         'сразу.',
+         'The yards, the design bureaus and the staffs work to make our fleet able to do more than one thing at '
+         'once.'),
+        ('PUSSR_diversify_navy', 'Диверсифицировать флот', 'Diversify the Navy'),
+        ('PUSSR_diversify_navy_desc',
+         'Стоимость: 50 политической власти и 50 опыта ВМФ. Через 90 дней можно будет взять и фокус '
+         '«$SOV_surface_warfare$», и фокус «$SOV_submarine_warfare$».',
+         'Cost: 50 political power and 50 navy experience. After 90 days both the focus "$SOV_surface_warfare$" '
+         'and the focus "$SOV_submarine_warfare$" can be taken.'),
+        ('PUSSR_cost_navy_xp_50_pp_50', '£pol_power  §Y50§! £navy_experience  §Y50§!',
+         '£pol_power  §Y50§! £navy_experience  §Y50§!'),
+        ('PUSSR_cost_navy_xp_50_pp_50_blocked', '£pol_power  §R50§! £navy_experience  §R50§!',
+         '£pol_power  §R50§! £navy_experience  §R50§!'),
+        ('PUSSR_cost_navy_xp_50_pp_50_tooltip',
+         'Стоимость принятия решения: £pol_power  §Y50§! £navy_experience  §Y50§!',
+         'It costs £pol_power  §Y50§! £navy_experience  §Y50§! to take the decision'),
+    ]),
+]

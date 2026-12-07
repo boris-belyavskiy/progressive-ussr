@@ -1,0 +1,41 @@
+###############################################################################
+# Progressive USSR - navy direction: the decision "Diversify the Navy" (the design document "Авиационные и морские
+# фокусы и решения", 2). Opens with focus 95 "Merge Naval Plants". 50 political power and 50 navy experience, 90 days;
+# at the end the flag PUSSR_navy_diversified_flag allows to take focuses 97 "Surface Warfare" and 98 "Submarine
+# Warfare" both (the vanilla ones exclude each other; PUSSR_navy_scripted_triggers.txt). The author, 6 December:
+# "after 90 days the ban is lifted for good". The price is taken by a custom cost, as the vanilla Australian
+# decisions do (common/decisions/AUS.txt).
+###############################################################################
+PUSSR_navy_category = {
+
+	PUSSR_diversify_navy = {
+		priority = 40
+		icon = generic_naval
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_completed_focus = PUSSR_merge_naval_plants
+			NOT = { has_country_flag = PUSSR_navy_diversified_flag }
+		}
+
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			has_navy_experience > 49.99
+		}
+		custom_cost_text = PUSSR_cost_navy_xp_50_pp_50
+
+		days_remove = 90
+		fire_only_once = yes
+
+		complete_effect = {
+			add_political_power = -50
+			navy_experience = -50
+		}
+
+		remove_effect = {
+			set_country_flag = PUSSR_navy_diversified_flag
+		}
+	}
+}

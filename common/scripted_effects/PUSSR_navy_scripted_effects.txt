@@ -1,0 +1,116 @@
+###############################################################################
+# Progressive USSR - navy direction: effects. All: COUNTRY scope (SOV).
+###############################################################################
+
+# The spirit "Red Fleet": our one takes the place of the ten vanilla variants (the focuses 94, 97, 98, 99 and 102
+# of the vanilla tree add and swap them; the focuses 92 and 94 of ours are the first to touch the spirit). The vanilla
+# lines keep their values: our spirit reads the same variables, and the focuses only add to them. Called after the
+# vanilla rewards, so what they have just put in place is taken away at once. Safe to call again: nothing is
+# changed while our spirit is there and the vanilla ones are gone.
+PUSSR_red_fleet_takeover_effect = {
+	if = {
+		limit = { NOT = { has_variable = PUSSR_rf_mastery } }
+		set_variable = { PUSSR_rf_mastery = 0 }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt } }
+		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# Focuses 97 and 98 complete the vanilla focuses (other vanilla files ask whether they are done), and the vanilla reward
+# first takes the base variant of the spirit away; ours is already in place, and the game writes an error into its
+# log for taking away a variant that is not there. So the base variants (the vanilla and the alt one) are put back for
+# that one moment; PUSSR_red_fleet_takeover_effect takes whatever the vanilla reward leaves.
+PUSSR_red_fleet_prepare_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt } } }
+		add_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt }
+	}
+}
+
+# Focus 92 "Main Directorate of Naval Projects": an experimental naval facility in Sevastopol (state 137, province
+# 3686), unless another facility stands there (they share one place in a state; the vanilla check does not see
+# the facilities of our science)
+PUSSR_navy_facility_effect = {
+	137 = {
+		if = {
+			limit = {
+				is_controlled_by = SOV
+				NOT = { PUSSR_state_has_facility = yes }
+				can_construct_building = naval_facility
+			}
+			add_building_construction = {
+				type = naval_facility
+				level = 1
+				instant_build = yes
+				province = 3686
+			}
+		}
+	}
+}
+
+# Focus 92: the spirit "Red Fleet" gets +10% to the progress of naval doctrine mastery; the first touch of the spirit
+# puts it in place
+PUSSR_navy_projects_effect = {
+	PUSSR_red_fleet_takeover_effect = yes
+	add_to_variable = { PUSSR_rf_mastery = 0.1 }
+	PUSSR_navy_facility_effect = yes
+	force_update_dynamic_modifier = yes
+}
+
+# Focus 106 "Floating Airfields Doctrine": the hidden idea of the carrier bonuses (production cost -10%, the deck
+# +10 aircraft) shown as a line of the spirit "Red Fleet"
+PUSSR_navy_carrier_effect = {
+	PUSSR_red_fleet_takeover_effect = yes
+	if = {
+		limit = { NOT = { has_idea = PUSSR_navy_carrier_ns } }
+		add_ideas = PUSSR_navy_carrier_ns
+	}
+	force_update_dynamic_modifier = yes
+}

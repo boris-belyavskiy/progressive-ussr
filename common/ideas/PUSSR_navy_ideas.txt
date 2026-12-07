@@ -1,0 +1,33 @@
+###############################################################################
+# Progressive USSR - navy direction: hidden spirits (a dynamic modifier cannot hold a bonus of equipment).
+#   PUSSR_navy_carrier_ns   focus 106 "Floating Airfields Doctrine": the production cost of carriers -10% and the deck
+#                           +10 aircraft (carrier_size 1 = 10 aircraft, CARRIER_SIZE_STAT_INCREMENT in
+#                           common/defines/00_defines.lua); shown as a text line of the spirit "Red Fleet"
+#                           (PUSSR_GetRfCarrierLine). The pattern is the vanilla Italian hidden idea
+#                           (common/ideas/italy.txt, ITA_fake_colonial_police_law)
+# The vanilla hidden ideas of the ship bonuses of surface and submarine warfare (SOV_red_fleet_surface_bonus_1/2,
+# SOV_red_fleet_submarine_bonus_1/2) are used as they are.
+###############################################################################
+ideas = {
+	hidden_ideas = {
+		PUSSR_navy_carrier_ns = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			equipment_bonus = {
+				carrier = {
+					instant = yes
+					build_cost_ic = -0.1
+					carrier_size = 1
+				}
+			}
+		}
+	}
+}

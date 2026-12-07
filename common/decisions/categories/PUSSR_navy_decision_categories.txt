@@ -1,0 +1,19 @@
+###############################################################################
+# Progressive USSR - navy direction: decision categories
+###############################################################################
+
+# "Diversify the Navy" (design document "Авиационные и морские фокусы и решения", 2): appears when focus 95 "Merge
+# Naval Plants" is done; hidden when empty (the decision runs once)
+PUSSR_navy_category = {
+	icon = GFX_decision_category_generic_naval
+	picture = GFX_decision_cat_picture_generic_shipbuilding
+	priority = 110
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		has_completed_focus = PUSSR_merge_naval_plants
+	}
+}

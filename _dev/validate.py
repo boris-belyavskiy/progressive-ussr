@@ -92,7 +92,7 @@ def check_science(game, own, ours, sprites):
     all_specs = set(specs) | db_names(game, os.path.join('special_projects', 'specialization'), '')
     all_projects = set(projects) | db_names(game, os.path.join('special_projects', 'projects'), '')
     all_rewards = set(rewards) | db_names(game, os.path.join('special_projects', 'prototype_rewards'), '')
-    all_techs = techs | db_names(game, 'technologies', r'\t')
+    all_techs = techs | db_names(game, 'technologies', r'\t?')  # the first technology of a file stands at no indent
     all_traits = traits | db_names(game, 'scientist_traits', '')
 
     def known(name, pool, what, where):
@@ -619,7 +619,10 @@ def main():
                                  # the vanilla focus; the prefix is short because "dynamic_modifier" stands in the
                                  # middle of their names)
                                  ('SOV_soviet_airforce_', 'PUSSR_soviet_airforce_dynamic_modifier',
-                                  'PUSSR_soviet_airforce_takeover_effect')):
+                                  'PUSSR_soviet_airforce_takeover_effect'),
+                                 # the navy: ten variants (surface 1 and 2, submarine 1 and 2, each with an alt)
+                                 ('SOV_the_red_fleet_', 'PUSSR_red_fleet_dynamic_modifier',
+                                  'PUSSR_red_fleet_takeover_effect')):
         variants = {name: body for name, o, body, l in vanilla_modifiers if name and name.startswith(prefix)}
         our_copy = [body for p, tree in ours('common/dynamic_modifiers').items()
                     for name, o, body, l in tree if name == copy]
@@ -706,6 +709,27 @@ def main():
                     err(f'{focus_id}: the condition {pairs[focus_id]} = yes is not in available ({rel(src)}:{l})')
         for focus_id in sorted(set(pairs) - found):
             err(f'{focus_id}: not found in {rel(src)}')
+    # the spirit "Red Fleet": a navy focus whose reward puts a vanilla variant in place (add_dynamic_modifier of
+    # SOV_the_red_fleet_*) or completes a vanilla focus that does has to call PUSSR_red_fleet_takeover_effect: the vanilla
+    # variant would stay beside ours (the design document "Авиационные и морские фокусы и решения", 3)
+    vanilla_focuses = read(os.path.join(game, 'common', 'national_focus', 'soviet.txt'))
+    navy_src = os.path.join(HERE, 'src', 'PUSSR_focuses_navy.txt')
+    if os.path.exists(navy_src):
+        for name, o, body, l in parse(read(navy_src)):
+            if name != 'focus':
+                continue
+            focus_id = first(body, 'id')
+            reward = first(body, 'completion_reward', [])
+            calls = {k for k, o2, v, l2 in walk(reward)}
+            completed = {v for k, o2, v, l2 in walk(reward) if k == 'complete_national_focus'}
+            puts = any(k == 'add_dynamic_modifier' and isinstance(v, list)
+                       and str(first(v, 'modifier')).startswith('SOV_the_red_fleet_') for k, o2, v, l2 in walk(reward))
+            for vid in completed:
+                m = re.search(r'(?m)^\s+id = %s\s*$' % re.escape(vid), vanilla_focuses)
+                if m and 'SOV_the_red_fleet_' in vanilla_focuses[m.start():m.start() + 6000].split('\n\tfocus = {')[0]:
+                    puts = True
+            if puts and 'PUSSR_red_fleet_takeover_effect' not in calls:
+                err(f'{focus_id}: puts a vanilla Red Fleet variant in place and does not call PUSSR_red_fleet_takeover_effect ({rel(navy_src)}:{l})')
     # our focuses live inside the generated soviet.txt: check their tooltips from the source file
     for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
         for k, o, v, l in walk(parse(read(src))):

@@ -1,0 +1,34 @@
+###############################################################################
+# Progressive USSR - navy direction: the national spirit "Red Fleet".
+# A copy of the vanilla SOV_the_red_fleet_dynamic_modifier (0_dynamic_modifiers.txt) that reads every vanilla line
+# (variables SOV_red_fleet_*, so that the vanilla focuses we copy still add to them) and the line our focus 92 needs
+# (variable PUSSR_rf_mastery). The vanilla spirit has ten variants that differ only by the text line of the ship
+# production bonus (surface 1 and 2, submarine 1 and 2, each with an "alt" for a government that is not communist), and
+# the vanilla focuses swap them: surface and submarine ships together gave two spirits at once (the author, 6 December,
+# "fix the Red Fleet"). Ours is one for every path; its text lines come from the hidden ideas of the ship bonuses
+# (PUSSR_GetRfSurfaceLine, PUSSR_GetRfSubLine, PUSSR_GetRfCarrierLine). The first focus that touches the spirit
+# (92 or 94) takes the vanilla variants away and puts this one in place (PUSSR_red_fleet_takeover_effect);
+# validate.py checks that no vanilla line is left out.
+###############################################################################
+PUSSR_red_fleet_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_red_navy_ccp_2d_sov_compatibility
+
+	# the equipment bonuses (hidden ideas) shown as text
+	custom_modifier_tooltip = PUSSR_red_fleet_equipment_tt
+
+	# the vanilla lines
+	refit_ic_cost = SOV_red_fleet_navy_refit_ic_cost
+	repair_speed_factor = SOV_red_fleet_repair_speed_factor
+	naval_coordination = SOV_red_fleet_naval_coordination
+	navy_visibility = SOV_red_fleet_navy_visibility
+	positioning = SOV_red_fleet_positioning
+	screening_efficiency = SOV_red_fleet_screening_efficiency
+	naval_invasion_capacity = SOV_red_fleet_naval_invasion_capacity
+	invasion_preparation = SOV_red_fleet_invasion_preparation
+	special_forces_cap = SOV_red_fleet_special_forces_cap
+
+	# our line
+	naval_mastery_gain_factor = PUSSR_rf_mastery
+}
