@@ -33,6 +33,7 @@ on_actions = {
 				# Yezhov heads the NKVD, as the vanilla purge of Yagoda does (NSB_Soviet.txt, paranoia event 13)
 				SOV_genrikh_yagoda = { SOV_purge_character_effect = yes }
 				activate_advisor = SOV_nikolay_yezhov
+				activate_advisor = SOV_PUSSR_traveller # as the scenarios A and I: the accusation needs the hero hired
 				if = {
 					limit = { has_idea = SOV_nikolay_yezhov NOT = { has_idea = SOV_genrikh_yagoda } }
 					log = "PUSSRTEST T ok: Yezhov is the head of the NKVD"
@@ -193,51 +194,79 @@ on_actions = {
 				}
 			}
 
-			# ---- the accusation of the hero (pussr.1): option b on day 45, option c on day 60
+			# ---- the accusation of the hero (pussr.1): option b on day 46, option c on day 53. Each call comes the day after a
+			#      weekly tick (the weekly paranoia change must not fall between the call and the check), before Yezhov is
+			#      recruited (the exiles start then and raise the paranoia by chance), and with 1 political power: no
+			#      decision can be paid in the window (the recruitment of regions raises the paranoia too), while option b
+			#      still can be taken (it needs political power above 0). The political power comes back the next day.
 			if = {
-				limit = { check_variable = { PUSSR_t_day = 45 } }
-				set_country_flag = PUSSR_test_ev1_b
-				set_variable = { SOV_paranoia = 60 }
-				set_variable = { PUSSRT_par1 = SOV_paranoia }
-				clr_country_flag = PUSSR_hero_accused_cooldown_flag
-				country_event = { id = pussr.1 }
-				log = "PUSSRTEST T day 45: pussr.1 called (hook b), paranoia [?SOV_paranoia] pp [?political_power]"
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 47 } }
-				set_temp_variable = { t_d = SOV_paranoia }
-				subtract_from_temp_variable = { t_d = PUSSRT_par1 }
+				limit = { OR = { check_variable = { PUSSR_t_day = 46 } check_variable = { PUSSR_t_day = 53 } } }
 				if = {
-					limit = { check_variable = { t_d > 7.9 } check_variable = { t_d < 12.1 } }
-					log = "PUSSRTEST T ok: pussr.1 option b by the test hook: all slander, paranoia +10 ([?t_d])"
+					limit = { check_variable = { PUSSR_t_day = 46 } }
+					set_country_flag = PUSSR_test_ev1_b
 				}
 				else = {
-					log = "PUSSRTEST ERROR T pussr.1 option b by the test hook (paranoia +10): NOT true, the change is [?t_d]"
+					set_country_flag = PUSSR_test_ev1_c
 				}
-				clr_country_flag = PUSSR_test_ev1_b
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 60 } }
-				set_country_flag = PUSSR_test_ev1_c
 				set_variable = { SOV_paranoia = 60 }
 				set_variable = { PUSSRT_par1 = SOV_paranoia }
+				set_variable = { PUSSRT_pp_back = political_power }
+				set_variable = { PUSSRT_pp_fix = political_power }
+				multiply_variable = { PUSSRT_pp_fix = -1 }
+				add_to_variable = { PUSSRT_pp_fix = 1 }
+				add_political_power = PUSSRT_pp_fix
 				clr_country_flag = PUSSR_hero_accused_cooldown_flag
-				country_event = { id = pussr.1 }
-				log = "PUSSRTEST T day 60: pussr.1 called (hook c), paranoia [?SOV_paranoia]"
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 62 } }
-				set_temp_variable = { t_d = SOV_paranoia }
-				subtract_from_temp_variable = { t_d = PUSSRT_par1 }
 				if = {
-					limit = { check_variable = { t_d < -14.9 } }
-					log = "PUSSRTEST T ok: pussr.1 option c by the test hook: another advisor is purged, paranoia [?t_d]"
+					limit = { PUSSR_hero_is_advisor = yes PUSSR_is_collective_opposition = yes has_country_flag = SOV_paranoia_system_active_flag }
+					log = "PUSSRTEST T ok: the conditions of pussr.1 hold (the hero is a hired advisor, the opposition, the paranoia)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR T pussr.1 option c by the test hook (paranoia -20 or -30): NOT true, the change is [?t_d] (+10 means option b: no advisor could take the blame)"
+					log = "PUSSRTEST ERROR T the conditions of pussr.1 hold: NOT true (the hero hired, the opposition, the paranoia active)"
 				}
-				clr_country_flag = PUSSR_test_ev1_c
-				set_country_flag = PUSSR_hero_accused_cooldown_flag
+				country_event = { id = pussr.1 }
+				log = "PUSSRTEST T day [?PUSSR_t_day]: pussr.1 called (hook b on day 46, c on day 53), paranoia [?SOV_paranoia], political power [?political_power] (was [?PUSSRT_pp_back])"
+			}
+			if = {
+				limit = { OR = { check_variable = { PUSSR_t_day = 47 } check_variable = { PUSSR_t_day = 54 } } }
+				# the event sets the cooldown for 120 days in its immediate: the flag shows that it came
+				if = {
+					limit = { has_country_flag = PUSSR_hero_accused_cooldown_flag }
+					log = "PUSSRTEST T ok: pussr.1 came (its cooldown is set)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T pussr.1 came: NOT true (its trigger was false, see the line of the conditions)"
+				}
+				if = {
+					limit = { any_character = { has_character_flag = PUSSR_scapegoat_flag } }
+					log = "PUSSRTEST T pussr.1 is not answered yet: the scapegoat is still marked"
+				}
+				set_temp_variable = { t_d = SOV_paranoia }
+				subtract_from_temp_variable = { t_d = PUSSRT_par1 }
+				set_temp_variable = { t_p = political_power }
+				subtract_from_temp_variable = { t_p = 1 }
+				if = {
+					limit = { has_country_flag = PUSSR_test_ev1_b }
+					if = {
+						limit = { check_variable = { t_d > 7.9 } check_variable = { t_d < 12.1 } }
+						log = "PUSSRTEST T ok: pussr.1 option b by the test hook: all slander, paranoia +10 ([?t_d]), political power [?t_p]"
+					}
+					else = {
+						log = "PUSSRTEST ERROR T pussr.1 option b by the test hook (paranoia +10, political power -50): NOT true, the changes are [?t_d] and [?t_p]"
+					}
+					clr_country_flag = PUSSR_test_ev1_b
+				}
+				else = {
+					if = {
+						limit = { check_variable = { t_d < -14.9 } }
+						log = "PUSSRTEST T ok: pussr.1 option c by the test hook: another advisor is purged, paranoia [?t_d]"
+					}
+					else = {
+						log = "PUSSRTEST ERROR T pussr.1 option c by the test hook (paranoia -20 or -30): NOT true, the change is [?t_d] (+10 means option b: no advisor could take the blame)"
+					}
+					clr_country_flag = PUSSR_test_ev1_c
+					set_country_flag = PUSSR_hero_accused_cooldown_flag
+				}
+				add_political_power = PUSSRT_pp_back # the political power comes back
 			}
 
 			# ---- the assassination: focus 9 on day 100, but the route mode holds it until its flag on day 170

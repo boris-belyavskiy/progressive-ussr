@@ -2,12 +2,12 @@
 # branches "b" and "c" of the special projects of the area "Socio-Economic Development". The options of a reward
 # window have no AI weights, so every fork has test copies of its reward with one option each (common/special_
 # projects/projects, <reward>_test_<x>), which come only with the country flag PUSSR_test_<p>_s<N>_<x>. Run as LUX,
-# speed 4, about 200 s: the AI of the USSR runs all six projects (three at a time, five times faster), the route mode
+# speed 4, about 400 s: the AI of the USSR runs all six projects (three at a time if the three facilities are built, five times faster), the route mode
 # keeps it from anything else. Forks: steam 3-b, park 4-b, programming 3-b and 4-b (both conditional stages), the
 # computing centre 3-c (the conditional stages 3a and 3b), urban complex 4-b, health cluster 2-b. Each stage is
 # logged with its day; a stage before the one before it, or a fork option other than the flag asks for, is an
-# ERROR; at the end the finales and the rewards of the branches "b". Also focus 63 with the doctrine option a.
-# "Y done" when the six finales have come or after 45 weeks.
+# ERROR; 3 days after a finale the reward of its branch "b" (they last 180 days). Also focus 63 with option a.
+# "Y done" when the six finales have come or after 60 weeks (the first run built one facility of three: the projects went one by one).
 on_actions = {
 	on_startup = {
 		effect = {
@@ -590,6 +590,54 @@ on_actions = {
 				set_country_flag = PUSSRT_health_s2_a
 				log = "PUSSRTEST ERROR Y health: the option a of the stage s2 came although the test flag asks for b"
 			}
+			if = {
+				limit = { has_country_flag = PUSSRT_steam_end NOT = { has_country_flag = PUSSRT_steam_reward } }
+				set_temp_variable = { t_d = PUSSRT_steam_end_day }
+				add_to_temp_variable = { t_d = 2.5 }
+				if = {
+					limit = { check_variable = { PUSSR_t_day > t_d } }
+					set_country_flag = PUSSRT_steam_reward
+					if = {
+						limit = { any_owned_state = { has_state_flag = PUSSR_sp_steam_chp_state has_dynamic_modifier = { modifier = PUSSR_sp_steam_chp_dm } } }
+						log = "PUSSRTEST Y ok: steam 3-b: the state of the facility got the heat-and-power plant (+10% local factories, 180 days)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Y steam 3-b: the state of the facility got the heat-and-power plant (+10% local factories, 180 days): NOT true"
+					}
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSRT_park_end NOT = { has_country_flag = PUSSRT_park_reward } }
+				set_temp_variable = { t_d = PUSSRT_park_end_day }
+				add_to_temp_variable = { t_d = 2.5 }
+				if = {
+					limit = { check_variable = { PUSSR_t_day > t_d } }
+					set_country_flag = PUSSRT_park_reward
+					if = {
+						limit = { has_idea = PUSSR_sp_park_contract }
+						log = "PUSSRTEST Y ok: park 4-b: the finale of the branch (contract, 180 days)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Y park 4-b: the finale of the branch (contract, 180 days): NOT true"
+					}
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSRT_urban_end NOT = { has_country_flag = PUSSRT_urban_reward } }
+				set_temp_variable = { t_d = PUSSRT_urban_end_day }
+				add_to_temp_variable = { t_d = 2.5 }
+				if = {
+					limit = { check_variable = { PUSSR_t_day > t_d } }
+					set_country_flag = PUSSRT_urban_reward
+					if = {
+						limit = { 195 = { has_dynamic_modifier = { modifier = PUSSR_sp_urban_centres_dm } } }
+						log = "PUSSRTEST Y ok: urban 4-b: the finale of the branch in Leningrad (180 days)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Y urban 4-b: the finale of the branch in Leningrad (180 days): NOT true"
+					}
+				}
+			}
 		}
 	}
 
@@ -610,36 +658,18 @@ on_actions = {
 			if = {
 				limit = {
 					NOT = { has_country_flag = PUSSRT_done }
-					OR = { AND = { has_country_flag = PUSSRT_steam_end has_country_flag = PUSSRT_park_end has_country_flag = PUSSRT_prog_end has_country_flag = PUSSRT_centre_end has_country_flag = PUSSRT_urban_end has_country_flag = PUSSRT_health_end } check_variable = { PUSSR_t_week > 44.5 } }
+					OR = { AND = { has_country_flag = PUSSRT_steam_end has_country_flag = PUSSRT_park_end has_country_flag = PUSSRT_prog_end has_country_flag = PUSSRT_centre_end has_country_flag = PUSSRT_urban_end has_country_flag = PUSSRT_health_end } check_variable = { PUSSR_t_week > 59.5 } }
 				}
 				set_country_flag = PUSSRT_done
-				if = { limit = { NOT = { has_country_flag = PUSSRT_steam_end } } log = "PUSSRTEST ERROR Y steam: the finale has not come in 45 weeks" }
-				if = { limit = { NOT = { has_country_flag = PUSSRT_park_end } } log = "PUSSRTEST ERROR Y park: the finale has not come in 45 weeks" }
-				if = { limit = { NOT = { has_country_flag = PUSSRT_prog_end } } log = "PUSSRTEST ERROR Y prog: the finale has not come in 45 weeks" }
-				if = { limit = { NOT = { has_country_flag = PUSSRT_centre_end } } log = "PUSSRTEST ERROR Y centre: the finale has not come in 45 weeks" }
-				if = { limit = { NOT = { has_country_flag = PUSSRT_urban_end } } log = "PUSSRTEST ERROR Y urban: the finale has not come in 45 weeks" }
-				if = { limit = { NOT = { has_country_flag = PUSSRT_health_end } } log = "PUSSRTEST ERROR Y health: the finale has not come in 45 weeks" }
-				if = {
-					limit = { any_owned_state = { has_state_flag = PUSSR_sp_steam_chp_state has_dynamic_modifier = { modifier = PUSSR_sp_steam_chp_dm } } }
-					log = "PUSSRTEST Y ok: steam 3-b: the state of the facility got the heat-and-power plant (+10% local factories, 180 days)"
-				}
-				else = {
-					log = "PUSSRTEST ERROR Y steam 3-b: the state of the facility got the heat-and-power plant: NOT true"
-				}
-				if = {
-					limit = { has_idea = PUSSR_sp_park_contract }
-					log = "PUSSRTEST Y ok: park 4-b: the finale of the branch (contract, 180 days)"
-				}
-				else = {
-					log = "PUSSRTEST ERROR Y park 4-b: the finale of the branch (contract, 180 days): NOT true"
-				}
-				if = {
-					limit = { 195 = { has_dynamic_modifier = { modifier = PUSSR_sp_urban_centres_dm } } }
-					log = "PUSSRTEST Y ok: urban 4-b: the finale of the branch in Leningrad (180 days)"
-				}
-				else = {
-					log = "PUSSRTEST ERROR Y urban 4-b: the finale of the branch in Leningrad: NOT true"
-				}
+				if = { limit = { NOT = { has_country_flag = PUSSRT_steam_end } } log = "PUSSRTEST ERROR Y steam: the finale has not come in 60 weeks" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_park_end } } log = "PUSSRTEST ERROR Y park: the finale has not come in 60 weeks" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_prog_end } } log = "PUSSRTEST ERROR Y prog: the finale has not come in 60 weeks" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_centre_end } } log = "PUSSRTEST ERROR Y centre: the finale has not come in 60 weeks" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_urban_end } } log = "PUSSRTEST ERROR Y urban: the finale has not come in 60 weeks" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_health_end } } log = "PUSSRTEST ERROR Y health: the finale has not come in 60 weeks" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_steam_reward } } log = "PUSSRTEST ERROR Y steam: the reward of the branch was not checked (no finale)" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_park_reward } } log = "PUSSRTEST ERROR Y park: the reward of the branch was not checked (no finale)" }
+				if = { limit = { NOT = { has_country_flag = PUSSRT_urban_reward } } log = "PUSSRTEST ERROR Y urban: the reward of the branch was not checked (no finale)" }
 				set_temp_variable = { t_a = PUSSRT_prog_end_day }
 				subtract_from_temp_variable = { t_a = PUSSRT_prog_s3_day }
 				set_temp_variable = { t_b = PUSSRT_centre_end_day }

@@ -63,11 +63,12 @@ on_actions = {
 				navy_experience = 150
 				air_experience = 150
 				add_political_power = 600
-				# the exercises: the studies and the equipment (as the scenario P)
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 40000 producer = SOV }
-				add_equipment_to_stockpile = { type = support_equipment amount = 3000 producer = SOV }
-				add_equipment_to_stockpile = { type = artillery_equipment amount = 3000 producer = SOV }
-				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 800 producer = SOV }
+				# the exercises: the studies and the equipment. Much more than the scenario P gives: the game sends the stockpile
+				# to the divisions within days, and the first run of U (07.12.2026) left too little for the German and Japanese ones
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 200000 producer = SOV }
+				add_equipment_to_stockpile = { type = support_equipment amount = 10000 producer = SOV }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 10000 producer = SOV }
+				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 5000 producer = SOV }
 				complete_national_focus = PUSSR_study_british_experience
 				complete_national_focus = PUSSR_study_american_experience
 				complete_national_focus = PUSSR_study_german_experience
@@ -256,7 +257,7 @@ on_actions = {
 				limit = { check_variable = { PUSSR_t_day = 28 } }
 				if = {
 					limit = { NOT = { AND = { has_country_flag = PUSSRT_ex_b has_country_flag = PUSSRT_ex_a has_country_flag = PUSSRT_ex_g has_country_flag = PUSSRT_ex_j } } }
-					log = "PUSSRTEST ERROR U the AI has not taken all four exercises in 28 days (pp [?political_power])"
+					log = "PUSSRTEST ERROR U the AI has not taken all four exercises in 28 days (pp [?political_power], stockpile: rifles [?num_equipment@infantry_equipment], support [?num_equipment@support_equipment], artillery [?num_equipment@artillery_equipment], light tanks [?num_equipment@light_tank_chassis])"
 				}
 				if = {
 					limit = { NOT = { AND = { has_country_flag = PUSSRT_div_air has_country_flag = PUSSRT_div_navy } } }
