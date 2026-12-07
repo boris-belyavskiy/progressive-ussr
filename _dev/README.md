@@ -46,7 +46,7 @@
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
 | `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
 | `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, on_actions | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов; регионы, в которых фокусы строят, выбираются заранее, и подсказки называют их |
-| `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects, prototype_rewards), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, on_actions; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов, учёные, ежедневный пересчёт |
+| `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, ideas, on_actions; `events/PUSSR_science_events.txt`; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов с сюжетными этапами (07.12.2026: события pussr.3x1–3x3, награды этапов в самих проектах, временные духи), учёные, ежедневный пересчёт |
 | `PUSSR_defence_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, ideas, scripted_localisation; `_dev/src/PUSSR_focuses_defence.txt`, `PUSSR_loc_defence.py` | оборонпром (06.12.2026): наш дух «Оборонная промышленность» вместо ванильного (копия на тех же переменных `SOV_defense_industry_*` и свои строки `PUSSR_di_*`), скрытые духи с бонусами техники, фокусы 41–51 и 71; в именах файлов `defence`, не `defense` |
 | `PUSSR_army_*.txt` в папках `common` (файл событий армии в `events` заведут вместе с первым событием, этап 3); `_dev/src/PUSSR_focuses_army.txt`, `PUSSR_loc_army.py` | армия (06.12.2026): наш дух «Красная Армия» вместо ванильного (копия на переменных `SOV_the_red_army_*` и свои строки `PUSSR_ra_*`), фокусы 42 «Амнистия» и 57–70, решения об учениях |
 | `PUSSR_air_*.txt` в папках `common` (dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, ideas, decisions и decisions/categories); `_dev/src/PUSSR_focuses_air.txt`, `PUSSR_loc_air.py` | ВВС (06.12.2026): наш дух «Советские ВВС» вместо четырёх ванильных вариантов (копия на переменных `SOV_soviet_airforce_*`, скрытая идея −10% на самолёты), фокусы 73 и 75–87, решение «Диверсифицировать ВВС» |
@@ -272,6 +272,9 @@
   загружен, только если его эффект виден в игре (строка теста), а не по одной строке Active Mod (29.11.2026).
 - Скорость 5 и скорости ниже 3 в параметрах запуска оставляют игру на паузе: прогоны идут на скорости 3 или 4.
 - В heredoc-ах Bash на этой машине пропадают обратные косые черты: скрипты на Python писать файлом.
+- Python на Windows в текстовом режиме пишет концы строк CRLF, а у файлов мода бывают и LF (скрипты игры,
+  тексты), и CRLF (этот README, validate.py): сохранять файл с теми концами, что были (читать и писать с
+  newline='' или байтами), иначе в истории весь файл выглядит изменённым (07.12.2026).
 - Счётчик `num_of_civilian_factories` растёт и от торговли: постройку проверять суммой
   `building_level@industrial_complex` по своим регионам, до и после в одном эффекте (04.12.2026).
 - `num_of_factories` тоже считает заводы от торговли, хотя справка пишет обратное (112 при своих 85): свои заводы
@@ -287,9 +290,11 @@
   до семи суток) в `PUSSR_science_infrastructure`. Недельного эффекта у науки нет. В проверке игры вызывать его
   можно напрямую, но хотя бы одна проверка должна идти без вызова (`test_M.txt`, обработчик дня).
 - Население региона меняет `add_manpower` в области региона (ваниль `poland.txt:15339`); `local_manpower` — не
-  население, а множитель призыва. Кластер здравоохранения прибавляет 10% один раз: `PUSSR_health_population_effect`,
-  флаг региона `PUSSR_health_done`; `state_population_k` в тысячах, значит 10% — это ×100. Разрушенный кластер
-  население не отнимает, восстановленный второй раз не прибавляет (Д-118) (05.12.2026).
+  население, а множитель призыва. Кластер здравоохранения прибавляет 15% от численности в день открытия за 140 дней,
+  по 1/140 в день, дробь людей переносится (07.12.2026, Д-177; было 10% разово): `PUSSR_health_population_effect`,
+  флаг региона `PUSSR_health_open`, переменные `PUSSR_health_day`, `_left`, `_carry`, `_given`; `state_population_k`
+  в тысячах, сначала делить на 140, потом ×150, иначе число велико. Регион со старым флагом `PUSSR_health_done`
+  больше не получает.
 - Движок не умеет давать региону свой предел уровней здания (Н-11). Поэтому в каждом мегалополисе на карте, не
   только в наших, и после технологии комплекса городской инфраструктуры один уровень занят заглушкой
   (`PUSSR_urban_filler_effect`, `instant_build`, без бонуса и энергии, счётчик региона `PUSSR_urban_filler`): ячеек
@@ -316,6 +321,25 @@
   `BREAKTHROUGH_BONUS_*`, мод её не дополняет, итога в день игра не считает и скрипту не отдаёт (проба 05.12.2026,
   Н-12). Поэтому вклад парков показывает наша общая лента в строке под списком областей (`interface/PUSSR_science.gui`,
   scripted_gui `PUSSR_parks_ribbon_gui` с `parent_window_name = "facilities_overview_bottom_window"`).
+- Сюжетные этапы проектов (07.12.2026, план `architect`). Окно выбора варианта движок открывает только в конце цикла
+  прототипа (награда проекта с `option`); на двух начальных шагах ни награды, ни обработчика нет, фазу и прогресс
+  проекта скрипт не видит (Н-20). Поэтому этапы 1–2 — события по «часам» проекта (`PUSSR_sp_clock_effect`, раз в
+  сутки, в 1,4 раза быстрее проекта: оба события приходят до первого цикла), финал — событие из
+  `on_project_completion` и того же ежедневного эффекта (`PUSSR_sp_finale_effect`, только если был этап 1).
+- Порядок наград по циклам — `unique_prototype_rewards` проекта: `fire_only_once = yes`, без `threshold`, вес
+  `base = 0` и `+1000` по флагу страны прошлого этапа (вес 0 — награда не приходит, ваниль `land_projects.txt`),
+  пустая награда `0.001`. В весе ROOT — проект, FROM — страна; в `iteration_output.country_effects` страна —
+  текущая область, FROM — проект. Флаг этапа и выбора — флаг страны `PUSSR_sp_<p>_s<N>`, `..._s<N>_<a|b|c>`.
+  Проверяет `validate.py` (`check_project_stages`): порядок, флаги, один `default`, сроки шагов, ключи текстов.
+- Откат `add_project_progress_ratio = -0.34` делать при выборе варианта, а не в окне условного этапа: иначе
+  дополнительное окно попадает на цикл, который завершает проект. До прототипа прогресса нет, отрицательная прибавка
+  обрезается до нуля: потерю с этапа 1–2 записывать долгом (флаг) и снимать в окне этапа 3. Разом больше −1 нельзя.
+- У варианта награды нет условия и весов ИИ: ИИ и таймаут берут `default = yes`. У события и проекта веса ИИ есть:
+  тестовые флаги `PUSSR_test_sp_<p>` (`ai_will_do` ×1000) и `PUSSR_test_<p>_s<N>_<x>` (`ai_chance` +1000), скорость
+  проектов в тесте — `PUSSR_t_sp_boost` (прибавка к `PUSSR_sci_sp_speed`). Идея Бориса: ИИ идёт по заданному
+  маршруту, как с историческими фокусами.
+- Опыт учёному проекта из события — скрытая награда проекта `PUSSR_sp_<p>_xp` (вес 0), которую событие отдаёт
+  `sp:<проект> = { complete_prototype_reward_option = { prototype_reward = … } }` (в игре ещё не проверено, Д-179).
 - Кадровая анимация (`frameAnimatedSpriteType`) в окне идёт только с `play_on_show = yes`; ванильный спрайт и спрайт без
   флага стоят, а `image` из скриптового окна анимацию не запускает. Скорость ленты — темп анимации спрайта, поэтому
   по значку на каждую скорость, нужный показывают `triggers` `<имя>_visible` (05.12.2026).
