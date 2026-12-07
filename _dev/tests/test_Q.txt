@@ -1,0 +1,330 @@
+# TEMPORARY integration test (never ships with the mod): the air force branch (06.12.2026): focus 73 "Transpolar
+# Flights" puts our spirit "Soviet Air Force" in place of the vanilla one (every vanilla line stays), the lines of
+# focuses 75, 76, 78 in force, focus 77 (50 air experience paid when chosen, our hidden idea, the vanilla one gone),
+# the decision "Diversify the Air Force" (50 political power and 50 air experience, 90 days) lifts the exclusion of
+# focuses 85 and 86, the condition of focus 84 (five national academies).
+# One step a week: sums of modifiers are not recalculated at once. The decision runs 90 days, i.e. 13 weeks.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST Q start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			# ---- step 1: before focus 73 (the vanilla spirit is there from the first day), the exclusion of 85/86 in force
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier } }
+					}
+					log = "PUSSRTEST Q ok: before focus 73 the vanilla Soviet Air Force spirit is there, ours is not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before focus 73 the vanilla Soviet Air Force spirit is there, ours is not: NOT true"
+				}
+				if = {
+					limit = { PUSSR_air_ground_support_allowed = yes PUSSR_air_long_range_allowed = yes }
+					log = "PUSSRTEST Q ok: before 85 and 86 are taken both are allowed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before 85 and 86 are taken both are allowed: NOT true"
+				}
+				if = {
+					limit = { PUSSR_has_five_national_academies = no }
+					log = "PUSSRTEST Q ok: five national academies: not yet built, the condition of focus 84 is not met"
+				}
+				else = {
+					log = "PUSSRTEST ERROR five national academies: not yet built, the condition of focus 84 is not met: NOT true"
+				}
+				log = "PUSSRTEST Q before 73: accidents line [?SOV_soviet_airforce_air_accidents_factor], range line [?SOV_soviet_airforce_air_range_factor]"
+				set_variable = { PUSSR_t_acc0 = modifier@air_accidents_factor }
+				set_variable = { PUSSR_t_range0 = modifier@air_range_factor }
+				set_variable = { PUSSR_t_fuel0 = modifier@air_fuel_consumption_factor }
+				set_variable = { PUSSR_t_agil0 = modifier@air_agility_factor }
+				set_variable = { PUSSR_t_ace0 = modifier@air_ace_generation_chance_factor }
+				air_experience = 200
+				if = {
+					limit = { has_air_experience > 199.99 }
+					log = "PUSSRTEST Q the air experience is 200 or more before focus 73"
+				}
+				complete_national_focus = PUSSR_transpolar_flights
+			}
+
+			# ---- step 2: focus 73 in force; 75 and 76
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier }
+						NOT = { has_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier_alt } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier } }
+						NOT = { has_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt } }
+					}
+					log = "PUSSRTEST Q ok: focus 73: our spirit is there, the four vanilla ones are not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 73: our spirit is there, the four vanilla ones are not: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@air_accidents_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_acc0 }
+				if = {
+					limit = { check_variable = { t_d > -0.0005 } check_variable = { t_d < 0.0005 } }
+					log = "PUSSRTEST Q ok: focus 73: the vanilla lines stay (accidents unchanged)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 73: the vanilla lines stay (accidents unchanged): NOT true"
+				}
+				if = {
+					limit = { has_air_experience > 249.99 }
+					log = "PUSSRTEST Q ok: focus 73: +50 air experience"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 73: +50 air experience: NOT true"
+				}
+				complete_national_focus = PUSSR_modernize_aircraft_facilities
+				complete_national_focus = PUSSR_foster_flying_clubs
+			}
+
+			# ---- step 3: 75 and 76 in force; the price of focus 77; focus 77 and 78
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				set_temp_variable = { t_d = modifier@air_range_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_range0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0485 } check_variable = { t_d < 0.0515 } }
+					log = "PUSSRTEST Q ok: focus 75: air range +5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 75: air range +5%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@air_fuel_consumption_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_fuel0 }
+				if = {
+					limit = { check_variable = { t_d > -0.0515 } check_variable = { t_d < -0.0485 } }
+					log = "PUSSRTEST Q ok: focus 75: fuel consumption -5%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 75: fuel consumption -5%: NOT true"
+				}
+				if = {
+					limit = { 260 = { air_facility > 0 } }
+					log = "PUSSRTEST Q ok: focus 75: an experimental air facility stands in Voronezh (260)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 75: an experimental air facility stands in Voronezh (260): NOT true"
+				}
+				set_temp_variable = { t_d = modifier@air_accidents_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_acc0 }
+				if = {
+					limit = { check_variable = { t_d > -0.2515 } check_variable = { t_d < -0.2485 } }
+					log = "PUSSRTEST Q ok: focus 76: accidents -25%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 76: accidents -25%: NOT true"
+				}
+				if = {
+					limit = { has_air_experience > 274.99 }
+					log = "PUSSRTEST Q ok: focus 76: +25 air experience"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 76: +25 air experience: NOT true"
+				}
+				# the price of focus 77: 50 air experience, taken by the effect the focus runs when chosen
+				PUSSR_air_production_pay_effect = yes
+				if = {
+					limit = { has_air_experience < 225.01 has_air_experience > 224.99 }
+					log = "PUSSRTEST Q ok: focus 77: the price is 50 air experience (275 to 225)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 77: the price is 50 air experience (275 to 225): NOT true"
+				}
+				complete_national_focus = PUSSR_increase_aircraft_production
+				complete_national_focus = PUSSR_expand_aviation_institutes
+			}
+
+			# ---- step 4: 77 and 78 in force; the decision; focus 85 taken, 86 still excluded
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				if = {
+					limit = { has_idea = PUSSR_air_production_ns NOT = { has_idea = SOV_increased_aircraft_production_ns_bonus } }
+					log = "PUSSRTEST Q ok: focus 77: our hidden idea (-10%) is there, the vanilla one (-5%) is not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 77: our hidden idea (-10%) is there, the vanilla one (-5%) is not: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@air_accidents_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_acc0 }
+				if = {
+					limit = { check_variable = { t_d > -0.4515 } check_variable = { t_d < -0.4485 } }
+					log = "PUSSRTEST Q ok: focuses 76, 77, 78: accidents -25% +5% -25% = -45%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 76, 77, 78: accidents -25% +5% -25% = -45%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@air_ace_generation_chance_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_ace0 }
+				if = {
+					limit = { check_variable = { t_d > 0.2485 } check_variable = { t_d < 0.2515 } }
+					log = "PUSSRTEST Q ok: focus 76: ace chance +25%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 76: ace chance +25%: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = PUSSR_expand_aviation_institutes NOT = { has_country_flag = PUSSR_air_diversified_flag } }
+					log = "PUSSRTEST Q ok: focus 78 is done, the Air Force is not yet diversified (the decision is visible)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 78 is done, the Air Force is not yet diversified (the decision is visible): NOT true"
+				}
+				# focus 85 is taken: 86 is excluded until the decision has run
+				complete_national_focus = PUSSR_ground_support
+			}
+
+			# ---- step 5: the exclusion works; the decision
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 5 } }
+				if = {
+					limit = { PUSSR_air_long_range_allowed = no }
+					log = "PUSSRTEST Q ok: focus 85 is done: focus 86 is excluded"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 85 is done: focus 86 is excluded: NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_soviet_airforce_air_cas_present_factor > 0.0985 } }
+					log = "PUSSRTEST Q ok: focus 85: close air support +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 85: close air support +10%: NOT true"
+				}
+				if = {
+					limit = { has_air_experience > 224.99 }
+					log = "PUSSRTEST Q the air experience before the decision is 225 or more"
+				}
+				activate_decision = PUSSR_diversify_air_force
+				if = {
+					limit = { has_decision = PUSSR_diversify_air_force }
+					log = "PUSSRTEST Q ok: the decision Diversify the Air Force is running"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision Diversify the Air Force is running: NOT true"
+				}
+				if = {
+					limit = { has_air_experience < 175.5 has_air_experience > 174.5 }
+					log = "PUSSRTEST Q ok: the decision: 50 air experience taken (225 to 175)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision: 50 air experience taken (225 to 175): NOT true"
+				}
+			}
+
+			# ---- step 10: still running: the exclusion stays
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 10 } }
+				if = {
+					limit = { PUSSR_air_long_range_allowed = no NOT = { has_country_flag = PUSSR_air_diversified_flag } }
+					log = "PUSSRTEST Q ok: while the decision runs the exclusion stays"
+				}
+				else = {
+					log = "PUSSRTEST ERROR while the decision runs the exclusion stays: NOT true"
+				}
+			}
+
+			# ---- step 19: the 90 days are over (13 weeks since step 5)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 19 } }
+				if = {
+					limit = { has_country_flag = PUSSR_air_diversified_flag NOT = { has_decision = PUSSR_diversify_air_force } }
+					log = "PUSSRTEST Q ok: the decision is over: the flag PUSSR_air_diversified_flag stands"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision is over: the flag PUSSR_air_diversified_flag stands: NOT true"
+				}
+				if = {
+					limit = { PUSSR_air_long_range_allowed = yes PUSSR_air_ground_support_allowed = yes }
+					log = "PUSSRTEST Q ok: after the decision focus 86 is allowed with 85 done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR after the decision focus 86 is allowed with 85 done: NOT true"
+				}
+				complete_national_focus = PUSSR_long_range_aircraft
+				complete_national_focus = PUSSR_women_in_aviation
+				complete_national_focus = PUSSR_merge_aircraft_plants
+				complete_national_focus = PUSSR_expand_the_aircraft_industry
+				complete_national_focus = PUSSR_intensify_pilot_training_program
+				complete_national_focus = PUSSR_raskovas_aviation_group
+				complete_national_focus = PUSSR_the_modern_war_in_the_skies
+				# focus 84 waits for five national academies: set the flags the vanilla decisions set
+				set_country_flag = SOV_national_academy_of_sciences_built_BLR_flag
+				set_country_flag = SOV_national_academy_of_sciences_built_UKR_flag
+				set_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag
+				set_country_flag = SOV_national_academy_of_sciences_built_GEO_flag
+			}
+
+			# ---- step 20: all taken; the academies
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 20 } }
+				if = {
+					limit = {
+						has_completed_focus = PUSSR_ground_support
+						has_completed_focus = PUSSR_long_range_aircraft
+						has_completed_focus = PUSSR_the_modern_war_in_the_skies
+					}
+					log = "PUSSRTEST Q ok: focuses 85, 86 and 87 are all done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 85, 86 and 87 are all done: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = SOV_merge_aircraft_plants }
+					log = "PUSSRTEST Q ok: focus 80 completes the vanilla Merge Aircraft Plants"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 80 completes the vanilla Merge Aircraft Plants: NOT true"
+				}
+				if = {
+					limit = { PUSSR_has_five_national_academies = no }
+					log = "PUSSRTEST Q ok: four academies are not five: the condition of focus 84 is not met"
+				}
+				else = {
+					log = "PUSSRTEST ERROR four academies are not five: the condition of focus 84 is not met: NOT true"
+				}
+				set_country_flag = SOV_national_academy_of_sciences_built_ARM_flag
+			}
+
+			# ---- step 21: five academies
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 21 } }
+				if = {
+					limit = { PUSSR_has_five_national_academies = yes }
+					log = "PUSSRTEST Q ok: five academies: the condition of focus 84 is met"
+				}
+				else = {
+					log = "PUSSRTEST ERROR five academies: the condition of focus 84 is met: NOT true"
+				}
+				complete_national_focus = PUSSR_found_the_jet_institute
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier } }
+					log = "PUSSRTEST Q ok: after all focuses our spirit Soviet Air Force is still the only one"
+				}
+				else = {
+					log = "PUSSRTEST ERROR after all focuses our spirit Soviet Air Force is still the only one: NOT true"
+				}
+				log = "PUSSRTEST Q done"
+			}
+		}
+	}
+}

@@ -614,7 +614,12 @@ def main():
     for prefix, copy, effect in (('SOV_defense_industry_dynamic_modifier', 'PUSSR_defence_industry_dynamic_modifier',
                                   'PUSSR_defence_takeover_effect'),
                                  ('SOV_the_red_army_dynamic_modifier', 'PUSSR_red_army_dynamic_modifier',
-                                  'PUSSR_red_army_takeover_effect')):
+                                  'PUSSR_red_army_takeover_effect'),
+                                 # the air force: four variants (the aircraft production ones carry the text line of
+                                 # the vanilla focus; the prefix is short because "dynamic_modifier" stands in the
+                                 # middle of their names)
+                                 ('SOV_soviet_airforce_', 'PUSSR_soviet_airforce_dynamic_modifier',
+                                  'PUSSR_soviet_airforce_takeover_effect')):
         variants = {name: body for name, o, body, l in vanilla_modifiers if name and name.startswith(prefix)}
         our_copy = [body for p, tree in ours('common/dynamic_modifiers').items()
                     for name, o, body, l in tree if name == copy]
@@ -627,7 +632,9 @@ def main():
         ours_lines = {(k, v) for k, o, v, l in our_copy[0] if isinstance(v, str)}
         for name, body in sorted(variants.items()):
             for k, o, v, l in body:
-                if isinstance(v, str) and v.startswith('SOV_') and (k, v) not in ours_lines:
+                # the text lines of the vanilla variants are not variables: ours come from our hidden ideas
+                if (isinstance(v, str) and v.startswith('SOV_') and k != 'custom_modifier_tooltip'
+                        and (k, v) not in ours_lines):
                     err(f'{copy} does not read the line {k} = {v} of {name}')
         for name in sorted(set(variants) - taken):
             err(f'{effect} does not remove {name}')
@@ -673,6 +680,32 @@ def main():
         for k, o, v, l in walk(parse(read(src))):
             if k == 'num_of_factories':
                 err(f'num_of_factories counts trade, use num_of_owned_factories ({rel(src)}:{l})')
+    # the pairs that exclude each other in vanilla (air: 85/86, navy: 97/98) are not mutually exclusive here: the exclusion
+    # is a condition of the focus, and the decision "Diversify ..." lifts it (the design document "Авиационные и морские
+    # фокусы и решения", 1-2; the game cannot make an exclusion conditional)
+    diversify = {
+        'air': {'PUSSR_ground_support': 'PUSSR_air_ground_support_allowed',
+                'PUSSR_long_range_aircraft': 'PUSSR_air_long_range_allowed'},
+        'navy': {'PUSSR_surface_warfare': 'PUSSR_navy_surface_allowed',
+                 'PUSSR_submarine_warfare': 'PUSSR_navy_submarine_allowed'},
+    }
+    for direction, pairs in diversify.items():
+        src = os.path.join(HERE, 'src', f'PUSSR_focuses_{direction}.txt')
+        if not os.path.exists(src):
+            continue
+        found = set()
+        for name, o, body, l in parse(read(src)):
+            if name != 'focus':
+                continue
+            focus_id = first(body, 'id')
+            if first(body, 'mutually_exclusive') is not None:
+                err(f'{focus_id}: mutually_exclusive in the {direction} direction: the exclusion is a condition ({rel(src)}:{l})')
+            if focus_id in pairs:
+                found.add(focus_id)
+                if (pairs[focus_id], 'yes') not in {(k, v) for k, o2, v, l2 in first(body, 'available', []) if isinstance(v, str)}:
+                    err(f'{focus_id}: the condition {pairs[focus_id]} = yes is not in available ({rel(src)}:{l})')
+        for focus_id in sorted(set(pairs) - found):
+            err(f'{focus_id}: not found in {rel(src)}')
     # our focuses live inside the generated soviet.txt: check their tooltips from the source file
     for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
         for k, o, v, l in walk(parse(read(src))):

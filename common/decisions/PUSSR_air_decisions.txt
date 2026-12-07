@@ -1,0 +1,41 @@
+###############################################################################
+# Progressive USSR - air force direction: the decision "Diversify the Air Force" (the design document "Авиационные
+# и морские фокусы и решения", 1). Opens with focus 78 "Expand Aviation Institutes". 50 political power and 50 air
+# experience, 90 days; at the end the flag PUSSR_air_diversified_flag allows to take focuses 85 "Ground Support"
+# and 86 "Long Range Aircraft" both (the vanilla ones exclude each other; PUSSR_air_scripted_triggers.txt). The
+# author, 6 December: "after 90 days the ban is lifted for good". The price is taken by a custom cost, as the
+# vanilla Australian decisions do (common/decisions/AUS.txt).
+###############################################################################
+PUSSR_air_category = {
+
+	PUSSR_diversify_air_force = {
+		priority = 40
+		icon = generic_air
+		allowed = { original_tag = SOV }
+
+		ai_will_do = { base = 2 }
+
+		visible = {
+			has_completed_focus = PUSSR_expand_aviation_institutes
+			NOT = { has_country_flag = PUSSR_air_diversified_flag }
+		}
+
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			has_air_experience > 49.99
+		}
+		custom_cost_text = PUSSR_cost_air_xp_50_pp_50
+
+		days_remove = 90
+		fire_only_once = yes
+
+		complete_effect = {
+			add_political_power = -50
+			air_experience = -50
+		}
+
+		remove_effect = {
+			set_country_flag = PUSSR_air_diversified_flag
+		}
+	}
+}

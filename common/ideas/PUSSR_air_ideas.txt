@@ -1,0 +1,58 @@
+###############################################################################
+# Progressive USSR - air force direction: hidden spirits (a dynamic modifier cannot hold a bonus of equipment).
+#   PUSSR_air_production_ns   focus 77 "Increase Aircraft Production": the production cost of all types of aircraft
+#                             -10% (the author, 6 December; the vanilla SOV_increased_aircraft_production_ns_bonus
+#                             gives -5%); shown as a text line of the spirit "Soviet Air Force"
+#                             (PUSSR_GetAirEquipmentLines)
+###############################################################################
+ideas = {
+	hidden_ideas = {
+		PUSSR_air_production_ns = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				small_plane_cas_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_cas_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_plane_fighter_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				medium_plane_scout_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				large_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				large_plane_maritime_patrol_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,650 @@
+##############################################################################
+### PROGRESSIVE USSR (PUSSR) - air force direction
+### Source: the focus tree slide "Ветка авиационных фокусов - 1" (author's numbers 73 and 75-87), the slide
+### "Ветка политических фокусов 3" (focus 73) and the design document "Авиационные и морские фокусы и решения".
+### Focuses "as in vanilla" copy the vanilla ones of common/national_focus/soviet.txt (the rewards word for word;
+### the links are the slide's, not the vanilla ones) and are skipped when the vanilla one is done. Focus 74 "Expand
+### the Red Fleet" is in PUSSR_focuses_navy.txt.
+### _dev/build.py writes these focuses into our own tree - edit HERE.
+###
+### Coordinates below are relative to the root (PUSSR_critical_theory); the branch stands under the branches of the
+### society, the economy, the defence and the army (the author: "the air force and the navy stand below them"),
+### from row 19 (the economy ends at row 17). One inch of the slide is two columns; x = 2 * inch - 12.
+##############################################################################
+
+# 73. Transpolar Flights (35 days) - the vanilla focus SOV_transpolar_flights: +50 air experience (if the vanilla one
+# is not done); our spirit "Soviet Air Force" takes the place of the vanilla one. No bypass: the spirit is changed even
+# when the vanilla focus is done (the vanilla history completes it in the 1939 start)
+focus = {
+	id = PUSSR_transpolar_flights
+	icon = GFX_SOV_transpolar_flights_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	relative_position_id = PUSSR_critical_theory
+	x = -1
+	y = 19
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		hidden_effect = {
+			PUSSR_soviet_airforce_takeover_effect = yes
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_transpolar_flights } }
+			air_experience = 50
+		}
+	}
+}
+
+# 75. Modernize Aircraft Facilities (35 days) - the vanilla focus SOV_modernize_aircraft_facilities, the rewards word for
+# word (the facility in Voronezh unless another stands there); after 73, as the slide has it
+focus = {
+	id = PUSSR_modernize_aircraft_facilities
+	icon = GFX_SOV_modernize_aircraft_facilities_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_transpolar_flights }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 20
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_modernize_aircraft_facilities
+	}
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_modernize_aircraft_facilities } }
+			add_to_variable = { SOV_soviet_airforce_air_fuel_consumption_factor = -0.05 }
+			add_to_variable = { SOV_soviet_airforce_air_range_factor = 0.05 }
+			add_to_variable = { SOV_soviet_airforce_air_agility_factor = 0.05 }
+			custom_effect_tooltip = SOV_modernize_aircraft_facilities_ns_tt
+
+			custom_effect_tooltip = SOV_modernize_aircraft_facilities_tt
+			hidden_effect = {
+				PUSSR_air_facility_effect = yes
+				force_update_dynamic_modifier = yes
+			}
+		}
+	}
+}
+
+# 76. Foster Flying Clubs (35 days) - the vanilla focus SOV_foster_flying_clubs, the rewards word for word
+focus = {
+	id = PUSSR_foster_flying_clubs
+	icon = GFX_focus_SOV_flying_clubs
+	prerequisite = { focus = PUSSR_transpolar_flights }
+	relative_position_id = PUSSR_critical_theory
+	x = 1
+	y = 20
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_foster_flying_clubs
+	}
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_foster_flying_clubs } }
+			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 }
+			add_to_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor = 0.25 }
+			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 }
+			add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.1 }
+			custom_effect_tooltip = SOV_foster_flying_clubs_ns_tt
+
+			air_experience = 25
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}
+
+# 77. Increase Aircraft Production (35 days) - the vanilla focus SOV_increase_aircraft_production, with three changes
+# (the author, 6 December): it costs 50 air experience (taken when the focus is chosen, as the focus goes on if the
+# experience falls below 50 on the way), the production cost of all aircraft is -10% (vanilla -5%; our hidden idea
+# PUSSR_air_production_ns, shown as a line of the spirit), no exclusion with focus 82; after 75, as the slide has it.
+# No bypass: the line is ours
+focus = {
+	id = PUSSR_increase_aircraft_production
+	icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
+	relative_position_id = PUSSR_critical_theory
+	x = -9
+	y = 21
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+		has_air_experience > 49.99
+	}
+	continue_if_invalid = yes
+
+	select_effect = {
+		PUSSR_air_production_pay_effect = yes
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		custom_effect_tooltip = SOV_focus_select_effect_tt
+		effect_tooltip = {
+			air_experience = -50
+		}
+		custom_effect_tooltip = SOV_focus_complete_effect_tt
+		hidden_effect = {
+			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = 0.05 }
+			PUSSR_air_production_effect = yes
+		}
+		custom_effect_tooltip = PUSSR_increase_aircraft_production_tt
+
+		add_tech_bonus = {
+			name = PUSSR_increase_aircraft_production
+			bonus = 1.0
+			uses = 2
+			category = light_air
+		}
+	}
+}
+
+# 78. Expand Aviation Institutes (35 days) - the vanilla focus SOV_expand_aviation_institutes, the rewards word for word,
+# and it opens the decision "Diversify the Air Force"; after 75 or 76 (either), as the slide has it. No bypass: the
+# decision is ours
+focus = {
+	id = PUSSR_expand_aviation_institutes
+	icon = GFX_SOV_expand_aviation_institutes_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
+	relative_position_id = PUSSR_critical_theory
+	x = -2
+	y = 21
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 }
+		add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 }
+		add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 }
+		add_to_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.15 }
+		custom_effect_tooltip = SOV_expand_aviation_institutes_ns_tt
+		hidden_effect = { force_update_dynamic_modifier = yes }
+		unlock_decision_tooltip = PUSSR_diversify_air_force
+	}
+}
+
+# 79. Women in Aviation (35 days) - the vanilla focus SOV_women_in_aviation, the rewards word for word; without the
+# vanilla condition of the ideological path (on our path the focus is open)
+focus = {
+	id = PUSSR_women_in_aviation
+	icon = GFX_focus_SOV_women_in_aviation
+	prerequisite = { focus = PUSSR_foster_flying_clubs }
+	relative_position_id = PUSSR_critical_theory
+	x = 6
+	y = 21
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_women_in_aviation
+	}
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_women_in_aviation } }
+			add_to_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor = 0.25 }
+			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.05 }
+			add_to_variable = { SOV_soviet_airforce_air_mission_xp_gain_factor = 0.05 }
+			add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 }
+			custom_effect_tooltip = SOV_women_in_aviation_ns_tt
+
+			air_experience = 25
+			set_rule = {
+				can_generate_female_aces = yes
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}
+
+# 80. Merge Aircraft Plants (35 days) - the vanilla focus SOV_merge_aircraft_plants. Other vanilla files (decisions,
+# the military industrial organisations) ask whether it is done, so ours completes the vanilla focus itself (its
+# rewards are only tooltips) and shows its rewards; after 77, as the slide has it
+focus = {
+	id = PUSSR_merge_aircraft_plants
+	icon = GFX_focus_SOV_merge_plants
+	prerequisite = { focus = PUSSR_increase_aircraft_production }
+	relative_position_id = PUSSR_critical_theory
+	x = -10
+	y = 22
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+	}
+
+	bypass = {
+		has_completed_focus = SOV_merge_aircraft_plants
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		hidden_effect = {
+			complete_national_focus = SOV_merge_aircraft_plants
+		}
+		effect_tooltip = {
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				every_military_industrial_organization = {
+					limit = {
+						has_mio_trait = SOV_mio_trait_merge_plant_no_28 #All Aircraft MIOs have this trait
+					}
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_28
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_150
+					unlock_mio_trait_tooltip = SOV_mio_trait_merge_vef_plant
+				}
+			}
+			else = {
+				custom_effect_tooltip = SOV_merge_aircraft_plants_tt
+			}
+		}
+	}
+}
+
+# 81. Expand the Aircraft Industry (35 days) - the vanilla focus SOV_expand_the_aircraft_industry, the rewards and the
+# condition word for word; after 75, as the slide has it
+focus = {
+	id = PUSSR_expand_the_aircraft_industry
+	icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 22
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		any_owned_state = {
+			is_fully_controlled_by = ROOT
+			free_building_slots = {
+				building = arms_factory
+				size > 1
+				include_locked = yes
+			}
+		}
+	}
+
+	bypass = {
+		has_completed_focus = SOV_expand_the_aircraft_industry
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_expand_the_aircraft_industry } }
+			set_variable = { SOV_soviet_airforce_aircraft_manufacturer_cost_factor = -0.25 }
+			custom_effect_tooltip = SOV_expand_the_aircraft_industry_ns_tt
+			hidden_effect = { force_update_dynamic_modifier = yes }
+
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				if = {
+					limit = {
+						air_base < 9
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+				else = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = {
+								air_base < 9
+							}
+							add_building_construction = {
+								type = air_base
+								level = 2
+								instant_build = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 82. Intensify Pilot Training Program (35 days) - the vanilla focus SOV_intensify_pilot_training_program, the rewards
+# word for word, without the exclusion with Increase Aircraft Production (the author)
+focus = {
+	id = PUSSR_intensify_pilot_training_program
+	icon = GFX_SOV_intensify_pilot_training_program_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_foster_flying_clubs }
+	relative_position_id = PUSSR_critical_theory
+	x = 1
+	y = 22
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+	}
+
+	bypass = {
+		has_completed_focus = SOV_intensify_pilot_training_program
+	}
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_intensify_pilot_training_program } }
+			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 }
+			add_to_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor = 0.15 }
+			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.1 }
+			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.15 }
+			add_to_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.15 }
+			add_to_variable = { SOV_soviet_airforce_air_fuel_consumption_factor = 0.1 }
+			custom_effect_tooltip = SOV_intensify_pilot_training_program_ns_tt
+
+			air_experience = 50
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}
+
+# 83. Raskova's Aviation Group (35 days) - the vanilla focus SOV_raskovas_aviation_group, the condition and the rewards
+# word for word
+focus = {
+	id = PUSSR_raskovas_aviation_group
+	icon = GFX_SOV_raskovas_aviation_group_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_women_in_aviation }
+	relative_position_id = PUSSR_critical_theory
+	x = 8
+	y = 22
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		any_enemy_country = {
+			SOV_is_major_not_original_sov = yes
+		}
+		has_full_control_of_state = 219 #MOSCOW
+	}
+
+	bypass = {
+		has_completed_focus = SOV_raskovas_aviation_group
+	}
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_raskovas_aviation_group } }
+			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.2 }
+			add_to_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.1 }
+			set_variable = { SOV_soviet_airforce_air_strategic_bomber_night_penalty = -0.1 }
+			custom_effect_tooltip = SOV_raskovas_aviation_group_ns_tt
+
+			custom_effect_tooltip = SOV_night_witches_nsb_tt
+			hidden_effect = {
+				force_update_dynamic_modifier = yes
+				if = {
+					limit = {
+						has_dlc = "By Blood Alone"
+					}
+					create_equipment_variant = {
+						name = "U-2" #
+						type = small_plane_cas_airframe_0
+						modules = {
+							fixed_main_weapon_slot = bomb_locks
+							fixed_auxiliary_weapon_slot_1 = empty
+							engine_type_slot = engine_1_1x
+							special_type_slot_1 = non_strategic_materials_small
+						}
+					}
+					create_equipment_variant = {
+						name = "Pe-2" #
+						type = small_plane_cas_airframe_2
+						allow_without_tech = yes
+						modules = {
+							fixed_main_weapon_slot = small_bomb_bay
+							fixed_auxiliary_weapon_slot_1 = light_mg_2x
+							engine_type_slot = engine_2_2x
+							special_type_slot_1 = lmg_defense_turret
+							special_type_slot_2 = dive_brakes_small
+						}
+					}
+					create_equipment_variant = {
+						name = "Yak-1" #
+						type = small_plane_airframe_1
+						modules = {
+							fixed_main_weapon_slot = aircraft_cannon_1_1x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+							engine_type_slot = engine_2_1x
+							special_type_slot_1 = non_strategic_materials_small
+						}
+					}
+					if = {
+						limit = {
+							NOT = { has_government = communism }
+						}
+
+						load_oob = "SOV_night_witches_nsb_alt_bba"
+						else = {
+							load_oob = "SOV_night_witches_nsb_bba" #nested here because otherwise it is considered a nested else for the higher level if
+						}
+					}
+				}
+				else_if = { #ALT IDEOLOGY
+					limit = {
+						NOT = { has_government = communism }
+					}
+					load_oob = "SOV_night_witches_nsb_alt"
+				}
+				else = { #DEFAULT COMMUNISM
+					load_oob = "SOV_night_witches_nsb"
+				}
+			}
+		}
+	}
+}
+
+# 84. Develop Jet Aviation (35 days) - the vanilla focus SOV_found_the_jet_institute, the rewards word for word; the
+# vanilla condition of the national academies (the focus of the Academy of Sciences before it) is replaced by five
+# national academies built (the author); after 80
+focus = {
+	id = PUSSR_found_the_jet_institute
+	icon = GFX_SOV_found_the_jet_institute_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_merge_aircraft_plants }
+	relative_position_id = PUSSR_critical_theory
+	x = -11
+	y = 24
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		PUSSR_has_five_national_academies = yes
+	}
+
+	bypass = {
+		has_completed_focus = SOV_found_the_jet_institute
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_found_the_jet_institute } }
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.75
+			}
+
+			add_tech_bonus = {
+				name = SOV_found_the_jet_institute
+				bonus = 0.5
+				uses = 2
+				category = jet_technology
+			}
+		}
+	}
+}
+
+# 85. Ground Support (35 days) - the vanilla focus SOV_ground_support, the rewards word for word. In vanilla it excludes
+# Long Range Aircraft; here the exclusion is a condition that the decision "Diversify the Air Force" lifts
+# (PUSSR_air_ground_support_allowed); after 81
+focus = {
+	id = PUSSR_ground_support
+	icon = GFX_SOV_ground_support_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_expand_the_aircraft_industry }
+	relative_position_id = PUSSR_critical_theory
+	x = -3
+	y = 23
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		PUSSR_air_ground_support_allowed = yes
+	}
+
+	bypass = {
+		has_completed_focus = SOV_ground_support
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_ground_support } }
+			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.1 }
+			custom_effect_tooltip = SOV_ground_support_ns_tt
+			hidden_effect = { force_update_dynamic_modifier = yes }
+
+			add_tech_bonus = {
+				name = SOV_ground_support
+				bonus = 0.75
+				uses = 2
+				category = light_fighter
+				category = cas_bomber
+			}
+		}
+	}
+}
+
+# 86. Long Range Aircraft (35 days) - the vanilla focus SOV_long_range_aircraft, the rewards word for word; the same
+# exclusion with Ground Support as a condition; after 82
+focus = {
+	id = PUSSR_long_range_aircraft
+	icon = GFX_SOV_long_range_aircraft_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_intensify_pilot_training_program }
+	relative_position_id = PUSSR_critical_theory
+	x = 1
+	y = 23
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		PUSSR_air_long_range_allowed = yes
+	}
+
+	bypass = {
+		has_completed_focus = SOV_long_range_aircraft
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_long_range_aircraft } }
+			add_to_variable = { SOV_soviet_airforce_strategic_bomb_visibility = -0.1 }
+			custom_effect_tooltip = SOV_long_range_aircraft_ns_tt
+			hidden_effect = { force_update_dynamic_modifier = yes }
+
+			add_tech_bonus = {
+				name = SOV_long_range_aircraft
+				bonus = 0.75
+				uses = 2
+				category = cat_heavy_fighter
+				category = tactical_bomber
+				category = cat_strategic_bomber
+			}
+		}
+	}
+}
+
+# 87. The Modern War in the Skies (35 days) - the vanilla focus SOV_the_modern_war_in_the_skies, the rewards word for
+# word; after 85 or 86 (either), as the slide has it
+focus = {
+	id = PUSSR_the_modern_war_in_the_skies
+	icon = GFX_SOV_the_modern_war_in_the_skies_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_ground_support focus = PUSSR_long_range_aircraft }
+	relative_position_id = PUSSR_critical_theory
+	x = -2
+	y = 24
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_the_modern_war_in_the_skies
+	}
+
+	search_filters = { FOCUS_FILTER_AIR_XP }
+
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_completed_focus = SOV_the_modern_war_in_the_skies } }
+			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.1 }
+			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.1 }
+			custom_effect_tooltip = SOV_the_modern_war_in_the_skies_ns_tt
+
+			air_experience = 50
+			hidden_effect = { force_update_dynamic_modifier = yes }
+
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
+		}
+	}
+}

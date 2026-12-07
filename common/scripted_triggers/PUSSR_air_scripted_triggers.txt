@@ -1,0 +1,64 @@
+###############################################################################
+# Progressive USSR - air force direction: triggers. All: COUNTRY scope (SOV).
+###############################################################################
+
+# The condition of focus 84 "Develop Jet Aviation": five national academies of sciences built (the vanilla decisions
+# set one flag per republic, SOV_scripted_effects.txt). A copy of PUSSR_has_three_national_academies: scripted
+# triggers have no parameters.
+PUSSR_has_five_national_academies = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_five_national_academies_tt
+		count_triggers = {
+			amount = 5
+			has_country_flag = SOV_national_academy_of_sciences_built_BLR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_UKR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_GEO_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_ARM_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_AZR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_UZB_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_TMS_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_KYR_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_TAN_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_DON_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_KUB_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_EST_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_LAT_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_LIT_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_POL_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_FIN_flag
+			has_country_flag = SOV_national_academy_of_sciences_built_MON_flag
+		}
+	}
+}
+
+# Focuses 85 "Ground Support" and 86 "Long Range Aircraft" were mutually exclusive in vanilla. The game cannot make
+# an exclusion conditional, so the exclusion is a condition of the focus: the other one is not taken, unless the
+# decision "Diversify the Air Force" has run its time (the flag PUSSR_air_diversified_flag, the design document
+# "Авиационные и морские фокусы и решения", 1).
+PUSSR_air_ground_support_allowed = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_air_ground_support_allowed_tt
+		OR = {
+			has_country_flag = PUSSR_air_diversified_flag
+			AND = {
+				NOT = { has_completed_focus = PUSSR_long_range_aircraft }
+				NOT = { has_completed_focus = SOV_long_range_aircraft }
+			}
+		}
+	}
+}
+
+PUSSR_air_long_range_allowed = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_air_long_range_allowed_tt
+		OR = {
+			has_country_flag = PUSSR_air_diversified_flag
+			AND = {
+				NOT = { has_completed_focus = PUSSR_ground_support }
+				NOT = { has_completed_focus = SOV_ground_support }
+			}
+		}
+	}
+}

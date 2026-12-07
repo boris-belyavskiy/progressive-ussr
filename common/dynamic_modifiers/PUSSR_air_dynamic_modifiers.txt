@@ -1,0 +1,36 @@
+###############################################################################
+# Progressive USSR - air force direction: the national spirit "Soviet Air Force".
+# A copy of the vanilla SOV_soviet_airforce_dynamic_modifier (0_dynamic_modifiers.txt) that reads every vanilla line
+# (variables SOV_soviet_airforce_*, so that the vanilla focuses we copy still add to them). The vanilla spirit has
+# four variants that differ by the icon and the text line of the aircraft production bonus; ours has one, and the
+# text line comes from the hidden idea PUSSR_air_production_ns (focus 77: the cost of aircraft -10%, the vanilla
+# focus gives -5%). Focus 73 takes the vanilla spirit away and puts this one in its place
+# (PUSSR_soviet_airforce_takeover_effect). validate.py checks that no vanilla line is left out. The vanilla alt
+# spirit (a government that is not communist) differs by the icon only; ours has no alt.
+###############################################################################
+PUSSR_soviet_airforce_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_red_airforce_ccp_2d_sov_compatibility
+
+	# the equipment bonus of focus 77 (a hidden idea) shown as text
+	custom_modifier_tooltip = PUSSR_air_equipment_tt
+
+	# the vanilla lines
+	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor
+	air_ace_generation_chance_factor = SOV_soviet_airforce_air_ace_generation_chance_factor
+	air_night_penalty = SOV_soviet_airforce_air_night_penalty
+	air_weather_penalty = SOV_soviet_airforce_air_weather_penalty
+	air_wing_xp_loss_when_killed_factor = SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor
+	air_mission_xp_gain_factor = SOV_soviet_airforce_air_mission_xp_gain_factor
+	air_training_xp_gain_factor = SOV_soviet_airforce_air_training_xp_gain_factor
+	aircraft_manufacturer_cost_factor = SOV_soviet_airforce_aircraft_manufacturer_cost_factor
+	air_range_factor = SOV_soviet_airforce_air_range_factor
+	air_fuel_consumption_factor = SOV_soviet_airforce_air_fuel_consumption_factor
+	air_agility_factor = SOV_soviet_airforce_air_agility_factor
+	air_strategic_bomber_night_penalty = SOV_soviet_airforce_air_strategic_bomber_night_penalty
+	air_cas_present_factor = SOV_soviet_airforce_air_cas_present_factor
+	strategic_bomb_visibility = SOV_soviet_airforce_strategic_bomb_visibility
+	air_mission_efficiency = SOV_soviet_airforce_air_mission_efficiency
+	air_nav_efficiency = SOV_soviet_airforce_air_nav_efficiency
+}
