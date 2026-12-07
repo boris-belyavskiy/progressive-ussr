@@ -383,6 +383,119 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 63: Zhukov is an expert of Mobile Warfare: NOT true"
 				}
+				# ---- stage 4: focuses 64-70
+				set_variable = { PUSSR_t_cp0 = modifier@max_command_power }
+				set_variable = { PUSSR_t_init0 = modifier@initiative_factor }
+				set_variable = { PUSSR_t_cap0 = modifier@equipment_capture }
+				set_variable = { PUSSR_t_xploss0 = modifier@experience_loss_factor }
+				set_variable = { PUSSR_t_brk4 = modifier@breakthrough_factor }
+				complete_national_focus = PUSSR_army_reorganisation
+				complete_national_focus = PUSSR_junior_officer_courses
+				complete_national_focus = PUSSR_combined_arms
+				complete_national_focus = PUSSR_special_operations_directorate
+				complete_national_focus = PUSSR_smersh
+				complete_national_focus = PUSSR_political_instructors
+				complete_national_focus = PUSSR_partisan_detachments
+			}
+
+			# ---- step 15: focuses 64-70 in force
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 15 } }
+				log = "PUSSRTEST P stage 4: mastery [?SOV_the_red_army_mastery_loss_factor], organisation [?SOV_the_red_army_army_org_factor], max command power [?PUSSR_ra_max_cp], recovery [?PUSSR_ra_morale], initiative [?PUSSR_ra_initiative], special forces [?SOV_the_red_army_special_forces_cap], capture [?PUSSR_ra_capture]"
+				if = {
+					limit = {
+						check_variable = { SOV_the_red_army_mastery_loss_factor > -0.0515 } check_variable = { SOV_the_red_army_mastery_loss_factor < -0.0485 }
+						check_variable = { SOV_the_red_army_unit_infantry_design_cost_factor > -0.1015 } check_variable = { SOV_the_red_army_unit_infantry_design_cost_factor < -0.0985 }
+						check_variable = { SOV_the_red_army_unit_artillery_brigade_design_cost_factor > -0.1015 } check_variable = { SOV_the_red_army_unit_artillery_brigade_design_cost_factor < -0.0985 }
+					}
+					log = "PUSSRTEST P ok: focus 64: mastery +5% more, the design cost of infantry and artillery -10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 64: mastery +5% more, the design cost of infantry and artillery -10%: NOT true"
+				}
+				if = {
+					limit = { NOT = { has_idea = SOV_military_reorganization_ns } }
+					log = "PUSSRTEST P ok: focus 64: the debuff of the focus is not left behind"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 64: the debuff of the focus is not left behind: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_ra_max_cp > 49.5 } check_variable = { PUSSR_ra_max_cp < 50.5 } check_variable = { PUSSR_ra_morale > 0.0985 } check_variable = { PUSSR_ra_morale < 0.1015 } }
+					log = "PUSSRTEST P ok: focus 65: maximum command power +50, recovery rate +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 65: maximum command power +50, recovery rate +10%: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_ra_initiative > 0.2485 } check_variable = { PUSSR_ra_initiative < 0.2515 } check_variable = { SOV_the_red_army_army_org_factor > -0.0015 } check_variable = { SOV_the_red_army_army_org_factor < 0.0015 } }
+					log = "PUSSRTEST P ok: focus 66: initiative +25%, organisation +5% more (the line is 0 now)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 66: initiative +25%, organisation +5% more (the line is 0 now): NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_the_red_army_special_forces_cap > 0.0985 } check_variable = { SOV_the_red_army_special_forces_cap < 0.1015 } check_variable = { PUSSR_ra_capture > 0.0985 } check_variable = { PUSSR_ra_capture < 0.1015 } }
+					log = "PUSSRTEST P ok: focus 67: special forces limit +10%, equipment capture +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 67: special forces limit +10%, equipment capture +10%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@max_command_power }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cp0 }
+				if = {
+					limit = { check_variable = { t_d > 49.5 } check_variable = { t_d < 50.5 } }
+					log = "PUSSRTEST P ok: the maximum command power in force +50"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the maximum command power in force +50: [?t_d]"
+				}
+				set_temp_variable = { t_d = modifier@initiative_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_init0 }
+				if = {
+					limit = { check_variable = { t_d > 0.2485 } check_variable = { t_d < 0.2515 } }
+					log = "PUSSRTEST P ok: the initiative in force +25%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the initiative in force +25%: [?t_d]"
+				}
+				set_temp_variable = { t_d = modifier@equipment_capture }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cap0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0985 } check_variable = { t_d < 0.1015 } }
+					log = "PUSSRTEST P ok: the equipment capture in force +10%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the equipment capture in force +10%: [?t_d]"
+				}
+				if = {
+					limit = { has_completed_focus = SOV_smersh OR = { has_idea = SOV_smersh has_idea = SOV_smersh_no_lar } }
+					log = "PUSSRTEST P ok: focus 68: the vanilla SMERSH is done and its spirit is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 68: the vanilla SMERSH is done and its spirit is there: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = SOV_organization_of_the_partisans check_variable = { SOV_the_red_army_operative_slot > 0.5 } }
+					log = "PUSSRTEST P ok: focus 70: the vanilla partisan focus is done, an operative slot +1 in the Red Army"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 70: the vanilla partisan focus is done, an operative slot +1 in the Red Army: NOT true"
+				}
+				log = "PUSSRTEST P Politicised Army after 69: command cost [?PUSSR_pm_command_cost], doctrine cost [?PUSSR_pm_doctrine_cost], command power gain [?PUSSR_pm_command_gain], experience loss [?PUSSR_pm_xp_loss], breakthrough [?PUSSR_pm_breakthrough]"
+				if = {
+					limit = {
+						check_variable = { PUSSR_pm_doctrine_cost > -0.0015 } check_variable = { PUSSR_pm_doctrine_cost < 0.0015 }
+						check_variable = { PUSSR_pm_xp_loss > -0.1515 } check_variable = { PUSSR_pm_xp_loss < -0.1485 }
+						check_variable = { PUSSR_pm_breakthrough > 0.0485 } check_variable = { PUSSR_pm_breakthrough < 0.0515 }
+						check_variable = { PUSSR_pm_command_gain > 0.0985 } check_variable = { PUSSR_pm_command_gain < 0.1015 }
+						check_variable = { PUSSR_pm_core_defence > 0.0285 } check_variable = { PUSSR_pm_core_defence < 0.0315 }
+					}
+					log = "PUSSRTEST P ok: focus 69: doctrine cost to 0, experience losses -15%, breakthrough +5%, the lines of focus 58 and the defence stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 69: doctrine cost to 0, experience losses -15%, breakthrough +5%, the lines of focus 58 and the defence stay: NOT true"
+				}
 				log = "PUSSRTEST P done"
 			}
 		}
