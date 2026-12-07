@@ -13,7 +13,11 @@ PUSSR_navy_category = {
 		icon = generic_naval
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_diversify_navy } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_diversify_navy } }
+		}
 
 		visible = {
 			has_completed_focus = PUSSR_merge_naval_plants

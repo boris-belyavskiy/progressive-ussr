@@ -1,0 +1,397 @@
+# TEMPORARY integration test (never ships with the mod; 07.12.2026, the author's idea, plan of the architect): the AI
+# of the USSR takes the decisions and answers the events of the opposition before the change of power along a fixed
+# route, steered by the test hooks of the mod. Run as LUX, speed 4, about 220 s. The route mode (PUSSR_test_route)
+# gives weight 0 to every decision of ours without its own flag PUSSR_test_dec_<name>; the flag gives x1000.
+# Route: the headquarters in Leningrad (Moscow never), Yezhov (the script makes him the head of the NKVD, as the
+# vanilla purge of Yagoda does), "Expand the NKVD" once, the three exiles, the inspections of the army, the navy and
+# the air force one by one (the administration never), the accusation of the hero (pussr.1, called by the script twice:
+# option b, then c), focus 63 and the doctrine kept (option e of pussr.500 while a, b and c are open), the
+# assassination of Stalin only after its flag. A decision not taken by its deadline is an ERROR with the political
+# power printed. "T done" at the end.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST T start"
+				set_country_flag = PUSSR_test_route
+				set_country_flag = PUSSR_test_dec_create_hq_leningrad
+				set_country_flag = PUSSR_test_dec_recruit_nkvd_yezhov
+				set_country_flag = PUSSR_test_dec_expand_nkvd
+				set_country_flag = PUSSR_test_dec_exile_zinovyevites
+				set_country_flag = PUSSR_test_dec_exile_left
+				set_country_flag = PUSSR_test_dec_exile_right
+				set_country_flag = PUSSR_test_dec_inspection_in_the_army
+				set_country_flag = PUSSR_test_ev500_e
+				set_country_flag = PUSSR_hero_accused_cooldown_flag # no accusation by chance: the script calls pussr.1
+				set_variable = { PUSSR_t_day = 0 }
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_political_purge_campaign
+				SOV_initiate_paranoia_effect = yes
+				add_political_power = 600
+				# Yezhov heads the NKVD, as the vanilla purge of Yagoda does (NSB_Soviet.txt, paranoia event 13)
+				SOV_genrikh_yagoda = { SOV_purge_character_effect = yes }
+				activate_advisor = SOV_nikolay_yezhov
+				if = {
+					limit = { has_idea = SOV_nikolay_yezhov NOT = { has_idea = SOV_genrikh_yagoda } }
+					log = "PUSSRTEST T ok: Yezhov is the head of the NKVD"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T Yezhov is the head of the NKVD: NOT true"
+				}
+				set_variable = { PUSSRT_nkvd0 = PUSSR_nkvd_divisions }
+				set_variable = { PUSSRT_army0 = PUSSR_army_support_bonus }
+				set_variable = { PUSSRT_navy0 = PUSSR_navy_support_bonus }
+				set_variable = { PUSSRT_air0 = PUSSR_air_support_bonus }
+				# the three studies open the options a, b and c of the doctrine event: the hook must keep Mass Assault
+				complete_national_focus = PUSSR_study_british_experience
+				complete_national_focus = PUSSR_study_german_experience
+				complete_national_focus = PUSSR_study_american_experience
+				log = "PUSSRTEST T setup done pp=[?political_power] paranoia=[?SOV_paranoia]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+
+			# ---- the headquarters: Leningrad, never Moscow
+			if = {
+				limit = { has_variable = PUSSR_hq_state NOT = { has_country_flag = PUSSRT_hq } }
+				set_country_flag = PUSSRT_hq
+				if = {
+					limit = { check_variable = { PUSSR_hq_state = 195 } }
+					log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI set up the headquarters in Leningrad (test hook)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T the headquarters is in Leningrad: NOT true (state [?PUSSR_hq_state])"
+				}
+			}
+			if = {
+				limit = { 219 = { has_state_flag = PUSSR_hq_selected_state } NOT = { has_country_flag = PUSSRT_moscow } }
+				set_country_flag = PUSSRT_moscow
+				log = "PUSSRTEST ERROR T the route mode keeps Moscow out: NOT true (the AI chose the headquarters in Moscow)"
+			}
+
+			# ---- Yezhov and the NKVD
+			if = {
+				limit = { has_decision = PUSSR_recruit_nkvd_yezhov NOT = { has_country_flag = PUSSRT_yezhov_taken } }
+				set_country_flag = PUSSRT_yezhov_taken
+				log = "PUSSRTEST T day [?PUSSR_t_day]: the AI took the recruitment of Yezhov"
+			}
+			if = {
+				limit = {
+					SOV_nikolay_yezhov = { has_character_flag = PUSSR_nkvd_recruited_flag }
+					NOT = { has_country_flag = PUSSRT_yezhov }
+				}
+				set_country_flag = PUSSRT_yezhov
+				if = {
+					limit = { PUSSR_has_recruited_nkvd_head = yes }
+					log = "PUSSRTEST T ok: day [?PUSSR_t_day]: Yezhov is recruited, the opposition has its head of the NKVD"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T Yezhov is recruited, the opposition has its head of the NKVD: NOT true"
+				}
+			}
+			if = {
+				limit = { has_decision = PUSSR_expand_nkvd NOT = { has_country_flag = PUSSRT_nkvd_taken } }
+				set_country_flag = PUSSRT_nkvd_taken
+				log = "PUSSRTEST T day [?PUSSR_t_day]: the AI took Expand the NKVD"
+			}
+			set_temp_variable = { t_n = PUSSRT_nkvd0 }
+			add_to_temp_variable = { t_n = 4.5 }
+			if = {
+				limit = { check_variable = { PUSSR_nkvd_divisions > t_n } NOT = { has_country_flag = PUSSRT_nkvd } }
+				set_country_flag = PUSSRT_nkvd
+				clr_country_flag = PUSSR_test_dec_expand_nkvd # once is enough
+				log = "PUSSRTEST T ok: day [?PUSSR_t_day]: Expand the NKVD gave five divisions ([?PUSSRT_nkvd0] -> [?PUSSR_nkvd_divisions])"
+			}
+
+			# ---- the exiles
+			if = {
+				limit = { has_country_flag = PUSSR_zinovyevites_exiled_flag NOT = { has_country_flag = PUSSRT_ex_z } }
+				set_country_flag = PUSSRT_ex_z
+				log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI exiled the Zinovyevites"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_left_exiled_flag NOT = { has_country_flag = PUSSRT_ex_l } }
+				set_country_flag = PUSSRT_ex_l
+				log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI exiled the Left"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_right_exiled_flag NOT = { has_country_flag = PUSSRT_ex_r } }
+				set_country_flag = PUSSRT_ex_r
+				log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI exiled the Right"
+			}
+
+			# ---- the inspections one by one: the army, the navy, the air force; never the administration
+			if = {
+				limit = { has_decision = PUSSR_inspection_in_the_administration NOT = { has_country_flag = PUSSRT_adm } }
+				set_country_flag = PUSSRT_adm
+				log = "PUSSRTEST ERROR T the route mode keeps the inspection of the administration out: NOT true"
+			}
+			set_temp_variable = { t_a = PUSSRT_army0 }
+			add_to_temp_variable = { t_a = 0.019 }
+			if = {
+				limit = { check_variable = { PUSSR_army_support_bonus > t_a } NOT = { has_country_flag = PUSSRT_insp_army } }
+				set_country_flag = PUSSRT_insp_army
+				clr_country_flag = PUSSR_test_dec_inspection_in_the_army
+				set_country_flag = PUSSR_test_dec_inspection_in_the_navy
+				log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI held the inspection of the army: army support +2% (bonus [?PUSSR_army_support_bonus])"
+			}
+			set_temp_variable = { t_a = PUSSRT_navy0 }
+			add_to_temp_variable = { t_a = 0.019 }
+			if = {
+				limit = { check_variable = { PUSSR_navy_support_bonus > t_a } NOT = { has_country_flag = PUSSRT_insp_navy } }
+				set_country_flag = PUSSRT_insp_navy
+				clr_country_flag = PUSSR_test_dec_inspection_in_the_navy
+				set_country_flag = PUSSR_test_dec_inspection_in_the_airforce
+				if = {
+					limit = { has_country_flag = PUSSRT_insp_army }
+					log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI held the inspection of the navy after the army: navy support +2%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T the inspection of the navy came before the army (the route is one by one)"
+				}
+			}
+			set_temp_variable = { t_a = PUSSRT_air0 }
+			add_to_temp_variable = { t_a = 0.019 }
+			if = {
+				limit = { check_variable = { PUSSR_air_support_bonus > t_a } NOT = { has_country_flag = PUSSRT_insp_air } }
+				set_country_flag = PUSSRT_insp_air
+				clr_country_flag = PUSSR_test_dec_inspection_in_the_airforce
+				if = {
+					limit = { has_country_flag = PUSSRT_insp_navy }
+					log = "PUSSRTEST T ok: day [?PUSSR_t_day]: the AI held the inspection of the air force after the navy: air support +2%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T the inspection of the air force came before the navy (the route is one by one)"
+				}
+			}
+
+			# ---- focus 63: the doctrine is kept (option e) while a, b and c are open
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 2 } }
+				complete_national_focus = PUSSR_new_army_doctrine
+				log = "PUSSRTEST T day 2: focus 63 completed by the script (the doctrine event comes)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 6 } }
+				if = {
+					limit = {
+						has_doctrine = mass_assault
+						NOT = { has_doctrine = grand_battleplan }
+						NOT = { has_doctrine = new_mobile_warfare }
+						NOT = { has_doctrine = superior_firepower }
+					}
+					log = "PUSSRTEST T ok: pussr.500 option e by the test hook: Mass Assault stays"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T pussr.500 option e by the test hook, Mass Assault stays: NOT true"
+				}
+			}
+
+			# ---- the accusation of the hero (pussr.1): option b on day 45, option c on day 60
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 45 } }
+				set_country_flag = PUSSR_test_ev1_b
+				set_variable = { SOV_paranoia = 60 }
+				set_variable = { PUSSRT_par1 = SOV_paranoia }
+				clr_country_flag = PUSSR_hero_accused_cooldown_flag
+				country_event = { id = pussr.1 }
+				log = "PUSSRTEST T day 45: pussr.1 called (hook b), paranoia [?SOV_paranoia] pp [?political_power]"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 47 } }
+				set_temp_variable = { t_d = SOV_paranoia }
+				subtract_from_temp_variable = { t_d = PUSSRT_par1 }
+				if = {
+					limit = { check_variable = { t_d > 7.9 } check_variable = { t_d < 12.1 } }
+					log = "PUSSRTEST T ok: pussr.1 option b by the test hook: all slander, paranoia +10 ([?t_d])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T pussr.1 option b by the test hook (paranoia +10): NOT true, the change is [?t_d]"
+				}
+				clr_country_flag = PUSSR_test_ev1_b
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 60 } }
+				set_country_flag = PUSSR_test_ev1_c
+				set_variable = { SOV_paranoia = 60 }
+				set_variable = { PUSSRT_par1 = SOV_paranoia }
+				clr_country_flag = PUSSR_hero_accused_cooldown_flag
+				country_event = { id = pussr.1 }
+				log = "PUSSRTEST T day 60: pussr.1 called (hook c), paranoia [?SOV_paranoia]"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 62 } }
+				set_temp_variable = { t_d = SOV_paranoia }
+				subtract_from_temp_variable = { t_d = PUSSRT_par1 }
+				if = {
+					limit = { check_variable = { t_d < -14.9 } }
+					log = "PUSSRTEST T ok: pussr.1 option c by the test hook: another advisor is purged, paranoia [?t_d]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T pussr.1 option c by the test hook (paranoia -20 or -30): NOT true, the change is [?t_d] (+10 means option b: no advisor could take the blame)"
+				}
+				clr_country_flag = PUSSR_test_ev1_c
+				set_country_flag = PUSSR_hero_accused_cooldown_flag
+			}
+
+			# ---- the assassination: focus 9 on day 100, but the route mode holds it until its flag on day 170
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 100 } }
+				complete_national_focus = PUSSR_conspiracy_against_stalin
+				log = "PUSSRTEST T day 100: focus 9 completed: the assassination is open, the route mode holds it"
+			}
+			if = {
+				limit = { has_decision = PUSSR_assassinate_stalin NOT = { has_country_flag = PUSSR_test_dec_assassinate_stalin } NOT = { has_country_flag = PUSSRT_assn_early } }
+				set_country_flag = PUSSRT_assn_early
+				log = "PUSSRTEST ERROR T the route mode holds the assassination: NOT true (taken on day [?PUSSR_t_day] without its flag)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 170 } }
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_assn_early } }
+					log = "PUSSRTEST T ok: the route mode held the assassination for 70 days"
+				}
+				set_country_flag = PUSSR_test_dec_assassinate_stalin
+				log = "PUSSRTEST T day 170: the flag of the assassination is set (pp [?political_power], popular support [?PUSSR_popular_support|2])"
+			}
+			if = {
+				limit = { has_decision = PUSSR_assassinate_stalin has_country_flag = PUSSR_test_dec_assassinate_stalin NOT = { has_country_flag = PUSSRT_assn_taken } }
+				set_country_flag = PUSSRT_assn_taken
+				set_variable = { PUSSRT_assn_day = PUSSR_t_day }
+				set_variable = { PUSSRT_par2 = SOV_paranoia }
+				log = "PUSSRTEST T day [?PUSSR_t_day]: the AI took the assassination (chance [?PUSSR_assassination_chance]%, paranoia [?SOV_paranoia])"
+			}
+			if = {
+				limit = { has_country_flag = PUSSRT_assn_taken NOT = { has_country_flag = PUSSRT_assn_checked } }
+				set_temp_variable = { t_d = PUSSRT_assn_day }
+				add_to_temp_variable = { t_d = 16 }
+				if = {
+					limit = { check_variable = { PUSSR_t_day > t_d } }
+					set_country_flag = PUSSRT_assn_checked
+					set_temp_variable = { t_p = PUSSRT_par2 }
+					add_to_temp_variable = { t_p = 25 }
+					if = {
+						limit = { has_country_flag = PUSSR_assassinated_stalin_flag NOT = { has_country_leader = { character = SOV_iosif_stalin ruling_only = yes } } }
+						log = "PUSSRTEST T ok: the assassination succeeded: Stalin no longer leads"
+					}
+					else_if = {
+						limit = { OR = { check_variable = { SOV_paranoia > t_p } check_variable = { SOV_paranoia > 98.9 } } }
+						log = "PUSSRTEST T ok: the assassination failed: paranoia [?PUSSRT_par2] -> [?SOV_paranoia]"
+					}
+					else = {
+						log = "PUSSRTEST ERROR T the assassination neither succeeded nor failed (Stalin leads, paranoia [?PUSSRT_par2] -> [?SOV_paranoia])"
+					}
+				}
+			}
+
+			# ---- deadlines
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 28 } }
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_hq_selected_flag } }
+					log = "PUSSRTEST ERROR T the AI has not taken the headquarters in Leningrad in 28 days (pp [?political_power])"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_yezhov_taken } }
+					log = "PUSSRTEST ERROR T the AI has not taken the recruitment of Yezhov in 28 days (pp [?political_power])"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_nkvd_taken } }
+					log = "PUSSRTEST ERROR T the AI has not taken Expand the NKVD in 28 days (pp [?political_power])"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_insp_army } }
+					log = "PUSSRTEST ERROR T the AI has not held the inspection of the army in 28 days (pp [?political_power], paranoia [?SOV_paranoia])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 120 } }
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_yezhov } }
+					log = "PUSSRTEST ERROR T Yezhov is not recruited in 120 days"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_nkvd } }
+					log = "PUSSRTEST ERROR T Expand the NKVD has not given five divisions in 120 days ([?PUSSRT_nkvd0] -> [?PUSSR_nkvd_divisions])"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_insp_navy } }
+					log = "PUSSRTEST ERROR T the AI has not held the inspection of the navy in 120 days (pp [?political_power])"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_insp_air } }
+					log = "PUSSRTEST ERROR T the AI has not held the inspection of the air force in 120 days (pp [?political_power])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 200 } }
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_zinovyevites_exiled_flag } }
+					if = {
+						limit = { NOT = { any_character = { PUSSR_is_zinovyevite_group = yes PUSSR_can_be_exiled = yes } } }
+						log = "PUSSRTEST T the Zinovyevites: nobody is left to exile (Stalin's trial came first): not a fault of the hooks"
+					}
+					else = {
+						log = "PUSSRTEST ERROR T the AI has not exiled the Zinovyevites in 200 days (pp [?political_power])"
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_left_exiled_flag } }
+					if = {
+						limit = { NOT = { any_character = { PUSSR_is_left_group = yes PUSSR_can_be_exiled = yes } } }
+						log = "PUSSRTEST T the Left: nobody is left to exile (Stalin's trial came first): not a fault of the hooks"
+					}
+					else = {
+						log = "PUSSRTEST ERROR T the AI has not exiled the Left in 200 days (pp [?political_power])"
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_right_exiled_flag } }
+					if = {
+						limit = { NOT = { any_character = { PUSSR_is_right_group = yes PUSSR_can_be_exiled = yes } } }
+						log = "PUSSRTEST T the Right: nobody is left to exile (Stalin's trial came first): not a fault of the hooks"
+					}
+					else = {
+						log = "PUSSRTEST ERROR T the AI has not exiled the Right in 200 days (pp [?political_power])"
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_assn_taken } }
+					log = "PUSSRTEST ERROR T the AI has not taken the assassination in 30 days after its flag (pp [?political_power])"
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_week = 1 }
+			if = {
+				limit = { has_political_power < 200 }
+				add_political_power = 150
+			}
+			log = "PUSSRTEST T week [?PUSSR_t_week] day [?PUSSR_t_day] [GetDateText]: pp [?political_power|0] paranoia [?SOV_paranoia|0] hq [?PUSSR_hq_state] nkvd [?PUSSR_nkvd_divisions] support army [?PUSSR_army_support|3] navy [?PUSSR_navy_support|3] air [?PUSSR_air_support|3] popular [?PUSSR_popular_support|2]"
+			if = {
+				limit = {
+					NOT = { has_country_flag = PUSSRT_done }
+					OR = {
+						AND = { has_country_flag = PUSSRT_assn_checked check_variable = { PUSSR_t_day > 200 } }
+						check_variable = { PUSSR_t_day > 250 }
+					}
+				}
+				set_country_flag = PUSSRT_done
+				if = {
+					limit = { NOT = { has_country_flag = PUSSRT_assn_checked } }
+					log = "PUSSRTEST ERROR T the outcome of the assassination is unknown after 250 days"
+				}
+				log = "PUSSRTEST T done"
+			}
+		}
+	}
+}

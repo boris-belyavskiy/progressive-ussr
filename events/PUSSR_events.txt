@@ -51,7 +51,11 @@ country_event = {
 	# The purge: the game is over
 	option = {
 		name = pussr.1.a
-		ai_chance = { base = 0 }
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev1_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev1_b has_country_flag = PUSSR_test_ev1_c } }
+		}
 		hidden_effect = {
 			every_character = {
 				limit = { has_character_flag = PUSSR_scapegoat_flag }
@@ -64,7 +68,11 @@ country_event = {
 	# It is all slander (as when an accused advisor is not purged in vanilla)
 	option = {
 		name = pussr.1.b
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev1_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev1_a has_country_flag = PUSSR_test_ev1_c } }
+		}
 		trigger = {
 			has_political_power > 0
 		}
@@ -81,7 +89,11 @@ country_event = {
 	# Another advisor is purged instead
 	option = {
 		name = pussr.1.c
-		ai_chance = { base = 5 }
+		ai_chance = {
+			base = 5
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev1_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev1_a has_country_flag = PUSSR_test_ev1_b } }
+		}
 		trigger = {
 			any_character = { has_character_flag = PUSSR_scapegoat_flag }
 		}
@@ -427,7 +439,11 @@ country_event = {
 
 	option = {
 		name = pussr.14.a
-		ai_chance = { base = 100 }
+		ai_chance = {
+			base = 100
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev14_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev14_b has_country_flag = PUSSR_test_ev14_c } }
+		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		if = {
 			limit = { NOT = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } } }
@@ -440,7 +456,11 @@ country_event = {
 
 	option = {
 		name = pussr.14.b
-		ai_chance = { base = 0 }
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev14_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev14_a has_country_flag = PUSSR_test_ev14_c } }
+		}
 		trigger = { PUSSR_bukharin_can_stand = yes }
 		if = {
 			limit = { NOT = { has_country_leader = { character = SOV_nikolay_bukharin ruling_only = yes } } }
@@ -453,7 +473,11 @@ country_event = {
 
 	option = {
 		name = pussr.14.c
-		ai_chance = { base = 0 }
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev14_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev14_a has_country_flag = PUSSR_test_ev14_b } }
+		}
 		trigger = { PUSSR_trotsky_can_stand = yes }
 		if = {
 			limit = { NOT = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } } }
@@ -506,7 +530,11 @@ country_event = {
 
 	option = {
 		name = NSB_soviet_civil_war_common.010.a
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev30_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev30_d }
+		}
 		set_province_name = {
 			id = 3529
 			name = SOV_Volgograd
@@ -544,7 +572,11 @@ country_event = {
 
 	option = {
 		name = NSB_soviet_civil_war_common.010.d
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev30_d } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev30_a }
+		}
 		trigger = { NOT = { has_character = SOV_nikolay_bukharin } } # as vanilla: in his memory
 		set_province_name = {
 			id = 3529

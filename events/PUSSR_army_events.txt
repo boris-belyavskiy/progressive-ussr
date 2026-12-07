@@ -26,7 +26,11 @@ country_event = {
 				has_completed_focus = PUSSR_study_japanese_experience
 			}
 		}
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e } }
+		}
 		PUSSR_doctrine_choice_grand_battleplan_effect = yes
 	}
 
@@ -35,7 +39,11 @@ country_event = {
 		trigger = {
 			has_completed_focus = PUSSR_study_german_experience
 		}
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e } }
+		}
 		PUSSR_doctrine_choice_mobile_warfare_effect = yes
 	}
 
@@ -44,13 +52,21 @@ country_event = {
 		trigger = {
 			has_completed_focus = PUSSR_study_american_experience
 		}
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_e } }
+		}
 		PUSSR_doctrine_choice_superior_firepower_effect = yes
 	}
 
 	option = {
 		name = pussr.500.e
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 1
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_e } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c } }
+		}
 		PUSSR_doctrine_choice_keep_effect = yes
 	}
 }

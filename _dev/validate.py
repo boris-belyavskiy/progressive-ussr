@@ -95,7 +95,8 @@ def check_project_stages(projects, own):
             err(f'{where}: generic rewards would come instead of the stages')
         for reward, o, rbody, l in first(body, 'unique_prototype_rewards', []):
             rwhere = f'{where}, reward {reward}'
-            need |= {reward, reward + '_desc'}
+            if not TEST_COPY.match(reward):  # a test copy shows the texts of its original (narrative)
+                need |= {reward, reward + '_desc'}
             if first(rbody, 'fire_only_once') != 'yes':
                 err(f'{rwhere}: fire_only_once = yes is needed, or the stage comes again')
             if first(rbody, 'threshold') is not None:
@@ -105,7 +106,7 @@ def check_project_stages(projects, own):
                 err(f'{rwhere}: weight base must be 0 or 1000')
             for mod in get(weight, 'modifier'):
                 for k, o2, v, l2 in walk(mod):
-                    if k == 'has_country_flag' and v not in flags_set:
+                    if k == 'has_country_flag' and v not in flags_set and not v.startswith('PUSSR_test_'):
                         err(f'{rwhere}: waits for the flag {v}, which nothing sets')
             options = get(rbody, 'option')
             if len(options) > 1 and sum(first(opt, 'default') == 'yes' for opt in options) != 1:
@@ -140,6 +141,147 @@ def check_project_stages(projects, own):
                         if reward not in owned:
                             err(f'{k} has no reward {reward} ({rel(p)}:{l2})')
     return need
+
+
+def hook_flags(items, negated=False):
+    """Country flags a weight modifier reads: (flags it wants, flags under NOT)."""
+    pos, neg = set(), set()
+    for k, o, v, l in items:
+        if k == 'has_country_flag' and isinstance(v, str):
+            (neg if negated else pos).add(v)
+        elif isinstance(v, list):
+            p2, n2 = hook_flags(v, negated or k == 'NOT')
+            pos |= p2
+            neg |= n2
+    return pos, neg
+
+
+def check_test_hooks(ours):
+    """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
+    by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
+    PUSSR_test_<place>_<option> and factor 0.001 by the flags of the other options; a decision - factor 1000 by
+    PUSSR_test_dec_<name without PUSSR_> and factor 0 by PUSSR_test_route without its own flag; a project - the same
+    with PUSSR_test_sp_<p>. Only the scenarios in _dev/tests set these flags, and every hook flag they set exists."""
+    read_by_mod = {'PUSSR_test_route'}
+    for p, tree in ours('events').items():
+        for k, o, ev, l in tree:
+            if k != 'country_event' or not isinstance(ev, list):
+                continue
+            options = get(ev, 'option')
+            if len(options) < 2:
+                continue
+            eid = first(ev, 'id')
+            own_flag = {}
+            for opt in options:
+                name = str(first(opt, 'name', '?'))
+                mods = get(first(opt, 'ai_chance', []), 'modifier')
+                flags = [f for m in mods if first(m, 'add') == '1000' for f in hook_flags(m)[0]]
+                if len(flags) != 1 or not flags[0].startswith('PUSSR_test_') \
+                        or not flags[0].endswith('_' + name.rsplit('.', 1)[-1]):
+                    err(f'event {eid}, option {name}: the test hook add = 1000 by PUSSR_test_<place>_'
+                        f'{name.rsplit(".", 1)[-1]} is missing ({rel(p)}:{l})')
+                    continue
+                own_flag[name] = flags[0]
+            read_by_mod |= set(own_flag.values())
+            for opt in options:
+                name = str(first(opt, 'name', '?'))
+                others = {f for n, f in own_flag.items() if n != name}
+                mods = get(first(opt, 'ai_chance', []), 'modifier')
+                if not any(first(m, 'factor') == '0.001' and hook_flags(m)[0] == others for m in mods):
+                    err(f'event {eid}, option {name}: the test hook factor = 0.001 by the flags of the other options '
+                        f'({", ".join(sorted(others))}) is missing ({rel(p)}:{l})')
+    places = [(p, 'decision', name, body, 'PUSSR_test_dec_' + name[len('PUSSR_'):], 1000)
+              for p, tree in ours('common/decisions').items() if 'GENERATED' not in read(p)[:300]
+              for cat, o, cbody, l in tree if isinstance(cbody, list)
+              for name, o2, body, l2 in cbody if isinstance(body, list) and str(name).startswith('PUSSR_')]
+    for p, tree in ours('common/special_projects/projects').items():
+        for name, o, body, l in tree:
+            if isinstance(body, list):
+                pos = {f for m in get(first(body, 'ai_will_do', []), 'modifier') for f in hook_flags(m)[0]}
+                sp = sorted(f for f in pos if f.startswith('PUSSR_test_sp_'))
+                places.append((p, 'project', name, body, sp[0] if sp else 'PUSSR_test_sp_<p>', 1000))
+    for p, kind, name, body, flag, factor in places:
+        aw = first(body, 'ai_will_do')
+        if aw is None or float(first(aw, 'base', first(aw, 'factor', '0'))) == 0:
+            continue
+        mods = get(aw, 'modifier')
+        if not any(first(m, 'factor') == str(factor) and hook_flags(m) == ({flag}, set()) for m in mods):
+            err(f'{kind} {name}: the test hook factor = {factor} by {flag} is missing ({rel(p)})')
+        if not any(first(m, 'factor') == '0' and hook_flags(m) == ({'PUSSR_test_route'}, {flag}) for m in mods):
+            err(f'{kind} {name}: the test hook factor = 0 by PUSSR_test_route without {flag} is missing ({rel(p)})')
+        read_by_mod.add(flag)
+    for p, tree in ours('common/special_projects/projects').items():
+        read_by_mod |= {v for k, o, v, l in walk(tree) if k == 'has_country_flag' and str(v).startswith('PUSSR_test_')}
+    for p, tree in ours('').items():
+        for k, o, v, l in walk(tree):
+            if k == 'set_country_flag':
+                f = first(v, 'flag', '') if isinstance(v, list) else v
+                if str(f).startswith('PUSSR_test_'):
+                    err(f'{f} is a test flag: only the scenarios in _dev/tests may set it ({rel(p)}:{l})')
+    family = re.compile(r'PUSSR_test_(route|dec_\w+|sp_\w+|ev\d+_\w+|[a-z]+_s\d+[a-z]?_[a-z]+)$')
+    for p in glob.glob(os.path.join(HERE, 'tests', 'test_*.txt')):
+        for n, line in enumerate(read(p).splitlines(), 1):
+            for f in re.findall(r'set_country_flag\s*=\s*(PUSSR_test_\w+)', line):
+                if family.match(f) and f not in read_by_mod:
+                    err(f'{rel(p)}:{n}: the test flag {f} is read by no hook of the mod')
+
+
+TEST_COPY = re.compile(r'^(PUSSR_sp_\w+)_test_([a-z])$')
+
+
+def bare(items):
+    """A parsed block without the line numbers, to compare two blocks."""
+    return [(k, o, bare(v) if isinstance(v, list) else v) for k, o, v, l in items]
+
+
+def check_test_copies(projects, own):
+    """Test copies of the fork rewards (07.12.2026, plan of the architect): the options of a reward window have no AI
+    weights, so every option of a fork (its flag PUSSR_sp_<p>_s<N>_<x> is read elsewhere) has a copy of the reward
+    <reward>_test_<x> with that one option, word for word, which comes only with the country flag
+    PUSSR_test_<p>_s<N>_<x>, and then the original never comes. A copy shows the texts of its original."""
+    read = {}
+    for p, tree in own.items():
+        if p.endswith('.txt'):
+            for k, o, v, l in walk(tree):
+                if k == 'has_country_flag' and isinstance(v, str):
+                    read[v] = read.get(v, 0) + 1
+    for name, body in projects.items():
+        rewards = {r: b for r, o, b, l in first(body, 'unique_prototype_rewards', [])}
+        for reward, rbody in rewards.items():
+            m = TEST_COPY.match(reward)
+            if m:
+                orig, x = m.groups()
+                where = f'project {name}, test copy {reward}'
+                if orig not in rewards:
+                    err(f'{where}: no reward {orig} in the project')
+                    continue
+                stage = re.match(r'(PUSSR_sp_[a-z]+_s\d+[a-z]?)', orig).group(1)
+                flag = 'PUSSR_test_' + stage[len('PUSSR_sp_'):] + '_' + x
+                opts, oopts = get(rbody, 'option'), get(rewards[orig], 'option')
+                twin = [o for o in oopts if first(o, 'token') == first(opts[0], 'token')] if len(opts) == 1 else []
+                if len(opts) != 1 or not str(first(opts[0], 'token')).endswith('_' + x) or not twin:
+                    err(f'{where}: one option is needed, the option {x} of {orig} with its token')
+                elif bare(first(opts[0], 'iteration_output', [])) != bare(first(twin[0], 'iteration_output', [])):
+                    err(f'{where}: the option differs from the option {x} of {orig}: copy it word for word')
+                nar = first(rbody, 'narrative', [])
+                if first(nar, 'name') != orig or first(nar, 'desc') != orig + '_desc':
+                    err(f'{where}: narrative = {{ name = {orig} desc = {orig}_desc }} is needed (the texts of the original)')
+                cpos, cneg = hook_flags(first(rbody, 'weight', []))
+                opos, oneg = hook_flags(first(rewards[orig], 'weight', []))
+                if cpos != opos | {flag} or stage not in cneg:
+                    err(f'{where}: the weight must be the one of {orig} plus has_country_flag = {flag} and '
+                        f'NOT = {{ has_country_flag = {stage} }}')
+                if flag not in oneg or stage not in oneg:
+                    err(f'project {name}, reward {orig}: the weight needs NOT = {{ has_country_flag = {flag} }} and '
+                        f'NOT = {{ has_country_flag = {stage} }} (its test copy {reward})')
+            else:
+                opts = get(rbody, 'option')
+                fork = len(opts) > 1 and any(read.get(first(o, 'token'), 0) for o in opts)
+                for o in opts if fork else []:
+                    x = str(first(o, 'token')).rsplit('_', 1)[-1]
+                    if f'{reward}_test_{x}' not in rewards:
+                        err(f'project {name}, reward {reward}: a fork (the flags of its options are read elsewhere): '
+                            f'the test copy {reward}_test_{x} is missing')
 
 
 def check_science(game, own, ours, sprites):
@@ -247,6 +389,7 @@ def check_science(game, own, ours, sprites):
     for name, body in rewards.items():
         need |= {name, name + '_desc'} | {first(v, 'token') for v in get(body, 'option')}
     need |= check_project_stages(projects, own)
+    check_test_copies(projects, own)
     need |= traits | categories
     for p, tree in ours('common/characters').items():
         for who, o, body, l in first(tree, 'characters', []):
@@ -527,6 +670,8 @@ def main():
                         err(f'event {eid} called but not defined ({rel(p)}:{l})')
                 elif eid and eid not in vanilla_events:
                     err(f'vanilla event {eid} not found ({rel(p)}:{l})')
+
+    check_test_hooks(ours)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()

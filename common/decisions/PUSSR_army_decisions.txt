@@ -13,7 +13,11 @@ PUSSR_army_exercises_category = {
 		icon = generic_army_support
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exercise_british } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exercise_british } }
+		}
 
 		visible = {
 			has_completed_focus = PUSSR_study_british_experience
@@ -53,7 +57,11 @@ PUSSR_army_exercises_category = {
 		icon = generic_army_support
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exercise_american } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exercise_american } }
+		}
 
 		visible = {
 			has_completed_focus = PUSSR_study_american_experience
@@ -93,7 +101,11 @@ PUSSR_army_exercises_category = {
 		icon = generic_army_support
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exercise_german } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exercise_german } }
+		}
 
 		visible = {
 			has_completed_focus = PUSSR_study_german_experience
@@ -133,7 +145,11 @@ PUSSR_army_exercises_category = {
 		icon = generic_army_support
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exercise_japanese } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exercise_japanese } }
+		}
 
 		visible = {
 			has_completed_focus = PUSSR_study_japanese_experience

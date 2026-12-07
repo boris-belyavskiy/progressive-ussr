@@ -67,7 +67,11 @@ PUSSR_opposition_category = {
 		days_remove = 7
 		fire_only_once = no
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_create_hq_moscow } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_create_hq_moscow } }
+		}
 
 		complete_effect = {
 			set_country_flag = PUSSR_hq_selected_flag
@@ -153,7 +157,11 @@ PUSSR_opposition_category = {
 		days_remove = 7
 		fire_only_once = no
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_create_hq_leningrad } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_create_hq_leningrad } }
+		}
 
 		complete_effect = {
 			set_country_flag = PUSSR_hq_selected_flag
@@ -214,7 +222,11 @@ PUSSR_opposition_category = {
 		days_remove = 30
 		fire_only_once = yes
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_recruit_nkvd_yagoda } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_recruit_nkvd_yagoda } }
+		}
 
 		visible = {
 			hidden_trigger = {
@@ -263,7 +275,11 @@ PUSSR_opposition_category = {
 		days_remove = 60
 		fire_only_once = yes
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_recruit_nkvd_yezhov } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_recruit_nkvd_yezhov } }
+		}
 
 		visible = {
 			hidden_trigger = {
@@ -325,7 +341,11 @@ PUSSR_opposition_category = {
 		days_remove = 60
 		days_re_enable = 120
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_expand_nkvd } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_expand_nkvd } }
+		}
 
 		complete_effect = {
 			random_list = {
@@ -396,7 +416,11 @@ PUSSR_opposition_category = {
 		days_remove = 30
 		fire_only_once = yes
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exile_zinovyevites } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exile_zinovyevites } }
+		}
 
 		complete_effect = {
 			set_country_flag = { flag = PUSSR_exile_in_progress_flag days = 30 value = 1 }
@@ -461,7 +485,11 @@ PUSSR_opposition_category = {
 		days_remove = 30
 		fire_only_once = yes
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exile_left } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exile_left } }
+		}
 
 		complete_effect = {
 			set_country_flag = { flag = PUSSR_exile_in_progress_flag days = 30 value = 1 }
@@ -526,7 +554,11 @@ PUSSR_opposition_category = {
 		days_remove = 30
 		fire_only_once = yes
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_exile_right } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_exile_right } }
+		}
 
 		complete_effect = {
 			set_country_flag = { flag = PUSSR_exile_in_progress_flag days = 30 value = 1 }
@@ -590,7 +622,11 @@ PUSSR_opposition_category = {
 
 		fixed_random_seed = no
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_assassinate_stalin } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_assassinate_stalin } }
+		}
 
 		complete_effect = {
 			custom_effect_tooltip = PUSSR_assassinate_stalin_chance_tt
@@ -696,7 +732,11 @@ SOV_paranoia_system = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_inspection_in_the_administration } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_inspection_in_the_administration } }
+		}
 
 		available = {
 			has_country_flag = SOV_paranoia_system_active_flag
@@ -746,7 +786,11 @@ SOV_paranoia_system = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_inspection_in_the_army } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_inspection_in_the_army } }
+		}
 
 		available = {
 			has_country_flag = SOV_paranoia_system_active_flag
@@ -795,7 +839,11 @@ SOV_paranoia_system = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_inspection_in_the_navy } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_inspection_in_the_navy } }
+		}
 
 		available = {
 			has_country_flag = SOV_paranoia_system_active_flag
@@ -844,7 +892,11 @@ SOV_paranoia_system = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 100 }
+		ai_will_do = {
+			base = 100
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_inspection_in_the_airforce } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_inspection_in_the_airforce } }
+		}
 
 		available = {
 			has_country_flag = SOV_paranoia_system_active_flag
@@ -897,7 +949,11 @@ SOV_paranoia_system = {
 		icon = generic_brainwash
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_loosen_prohibitions_army } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_loosen_prohibitions_army } }
+		}
 
 		visible = {
 			has_country_flag = PUSSR_hero_in_power_flag
@@ -937,7 +993,11 @@ SOV_paranoia_system = {
 		icon = generic_brainwash
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_loosen_prohibitions_navy } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_loosen_prohibitions_navy } }
+		}
 
 		visible = {
 			has_country_flag = PUSSR_hero_in_power_flag
@@ -977,7 +1037,11 @@ SOV_paranoia_system = {
 		icon = generic_brainwash
 		allowed = { original_tag = SOV }
 
-		ai_will_do = { base = 2 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_loosen_prohibitions_airforce } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_loosen_prohibitions_airforce } }
+		}
 
 		visible = {
 			has_country_flag = PUSSR_hero_in_power_flag

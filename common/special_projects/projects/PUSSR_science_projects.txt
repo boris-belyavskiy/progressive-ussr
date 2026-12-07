@@ -42,6 +42,10 @@ PUSSR_sp_supercritical_steam = {
 			factor = 1000
 			ROOT = { has_country_flag = PUSSR_test_sp_steam }
 		}
+		modifier = { # test route: no other project
+			factor = 0
+			ROOT = { has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_sp_steam } }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
@@ -153,7 +157,12 @@ PUSSR_sp_supercritical_steam = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_steam_s2 }
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s2
+						NOT = { has_country_flag = PUSSR_sp_steam_s3 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_steam_s3_a }
+						NOT = { has_country_flag = PUSSR_test_steam_s3_b }
+					}
 				}
 			}
 
@@ -174,6 +183,79 @@ PUSSR_sp_supercritical_steam = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_steam_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s3_b_tt
+						set_country_flag = PUSSR_sp_steam_s3
+						set_country_flag = PUSSR_sp_steam_s3_b
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+					facility_state_effects = {
+						set_state_flag = PUSSR_sp_steam_chp_state # the finale gives this state +10% local factories
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_steam_s3 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_steam_s3_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_steam_s3_test_a = {
+			narrative = { name = PUSSR_sp_steam_s3 desc = PUSSR_sp_steam_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s2
+						NOT = { has_country_flag = PUSSR_sp_steam_s3 }
+						has_country_flag = PUSSR_test_steam_s3_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_steam_s3_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s3_a_tt
+						set_country_flag = PUSSR_sp_steam_s3
+						set_country_flag = PUSSR_sp_steam_s3_a
+					}
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.low
+							specialization = PUSSR_specialization_socioeconomic
+						}
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_steam_s3 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_steam_s3_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_steam_s3_test_b = {
+			narrative = { name = PUSSR_sp_steam_s3 desc = PUSSR_sp_steam_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s2
+						NOT = { has_country_flag = PUSSR_sp_steam_s3 }
+						has_country_flag = PUSSR_test_steam_s3_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_steam_s3_b
 				iteration_output = {
@@ -253,6 +335,10 @@ PUSSR_sp_ntk_park = {
 		modifier = {
 			factor = 1000
 			ROOT = { has_country_flag = PUSSR_test_sp_park }
+		}
+		modifier = { # test route: no other project
+			factor = 0
+			ROOT = { has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_sp_park } }
 		}
 	}
 
@@ -398,7 +484,12 @@ PUSSR_sp_ntk_park = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_park_s3 }
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s3
+						NOT = { has_country_flag = PUSSR_sp_park_s4 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_park_s4_a }
+						NOT = { has_country_flag = PUSSR_test_park_s4_b }
+					}
 				}
 			}
 
@@ -415,6 +506,68 @@ PUSSR_sp_ntk_park = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_park_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s4_b_tt
+						set_country_flag = PUSSR_sp_park_s4
+						set_country_flag = PUSSR_sp_park_s4_b
+						add_timed_idea = { idea = PUSSR_sp_park_orders days = 30 }
+						custom_effect_tooltip = PUSSR_sp_park_s4_b_later_tt
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_park_s4 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_park_s4_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_park_s4_test_a = {
+			narrative = { name = PUSSR_sp_park_s4 desc = PUSSR_sp_park_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s3
+						NOT = { has_country_flag = PUSSR_sp_park_s4 }
+						has_country_flag = PUSSR_test_park_s4_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_park_s4_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s4_a_tt
+						set_country_flag = PUSSR_sp_park_s4
+						set_country_flag = PUSSR_sp_park_s4_a
+						add_political_power = -50
+						custom_effect_tooltip = PUSSR_sp_park_s4_a_later_tt
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_park_s4 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_park_s4_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_park_s4_test_b = {
+			narrative = { name = PUSSR_sp_park_s4 desc = PUSSR_sp_park_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s3
+						NOT = { has_country_flag = PUSSR_sp_park_s4 }
+						has_country_flag = PUSSR_test_park_s4_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_park_s4_b
 				iteration_output = {
@@ -449,6 +602,10 @@ PUSSR_sp_scientific_programming = {
 		modifier = {
 			factor = 1000
 			ROOT = { has_country_flag = PUSSR_test_sp_prog }
+		}
+		modifier = { # test route: no other project
+			factor = 0
+			ROOT = { has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_sp_prog } }
 		}
 	}
 
@@ -529,7 +686,12 @@ PUSSR_sp_scientific_programming = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_prog_s2 }
+					FROM = {
+						has_country_flag = PUSSR_sp_prog_s2
+						NOT = { has_country_flag = PUSSR_sp_prog_s3 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_prog_s3_a }
+						NOT = { has_country_flag = PUSSR_test_prog_s3_b }
+					}
 				}
 			}
 
@@ -544,6 +706,71 @@ PUSSR_sp_scientific_programming = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_prog_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s3_b_tt
+						set_country_flag = PUSSR_sp_prog_s3
+						set_country_flag = PUSSR_sp_prog_s3_b
+						add_tech_bonus = {
+							name = PUSSR_sp_prog_s3_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = construction_tech
+						}
+						FROM = { add_project_progress_ratio = -0.20 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_prog_s3 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_prog_s3_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_prog_s3_test_a = {
+			narrative = { name = PUSSR_sp_prog_s3 desc = PUSSR_sp_prog_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_prog_s2
+						NOT = { has_country_flag = PUSSR_sp_prog_s3 }
+						has_country_flag = PUSSR_test_prog_s3_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_prog_s3_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s3_a_tt
+						set_country_flag = PUSSR_sp_prog_s3
+						set_country_flag = PUSSR_sp_prog_s3_a
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_prog_s3 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_prog_s3_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_prog_s3_test_b = {
+			narrative = { name = PUSSR_sp_prog_s3 desc = PUSSR_sp_prog_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_prog_s2
+						NOT = { has_country_flag = PUSSR_sp_prog_s3 }
+						has_country_flag = PUSSR_test_prog_s3_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_prog_s3_b
 				iteration_output = {
@@ -597,6 +824,9 @@ PUSSR_sp_scientific_programming = {
 							has_country_flag = PUSSR_sp_prog_s3_a
 							has_country_flag = PUSSR_sp_prog_s3a
 						}
+						NOT = { has_country_flag = PUSSR_sp_prog_s4 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_prog_s4_a }
+						NOT = { has_country_flag = PUSSR_test_prog_s4_b }
 					}
 				}
 			}
@@ -612,6 +842,77 @@ PUSSR_sp_scientific_programming = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_prog_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s4_b_tt
+						set_country_flag = PUSSR_sp_prog_s4
+						set_country_flag = PUSSR_sp_prog_s4_b
+						add_tech_bonus = {
+							name = PUSSR_sp_prog_s4_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = computing_tech
+						}
+						FROM = { add_project_progress_ratio = -0.20 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_prog_s4 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_prog_s4_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_prog_s4_test_a = {
+			narrative = { name = PUSSR_sp_prog_s4 desc = PUSSR_sp_prog_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						OR = {
+							has_country_flag = PUSSR_sp_prog_s3_a
+							has_country_flag = PUSSR_sp_prog_s3a
+						}
+						NOT = { has_country_flag = PUSSR_sp_prog_s4 }
+						has_country_flag = PUSSR_test_prog_s4_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_prog_s4_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_prog_s4_a_tt
+						set_country_flag = PUSSR_sp_prog_s4
+						set_country_flag = PUSSR_sp_prog_s4_a
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_prog_s4 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_prog_s4_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_prog_s4_test_b = {
+			narrative = { name = PUSSR_sp_prog_s4 desc = PUSSR_sp_prog_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						OR = {
+							has_country_flag = PUSSR_sp_prog_s3_a
+							has_country_flag = PUSSR_sp_prog_s3a
+						}
+						NOT = { has_country_flag = PUSSR_sp_prog_s4 }
+						has_country_flag = PUSSR_test_prog_s4_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_prog_s4_b
 				iteration_output = {
@@ -673,6 +974,10 @@ PUSSR_sp_computing_centre = {
 		modifier = {
 			factor = 1000
 			ROOT = { has_country_flag = PUSSR_test_sp_centre }
+		}
+		modifier = { # test route: no other project
+			factor = 0
+			ROOT = { has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_sp_centre } }
 		}
 	}
 
@@ -868,7 +1173,13 @@ PUSSR_sp_computing_centre = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_centre_s2 }
+					FROM = {
+						has_country_flag = PUSSR_sp_centre_s2
+						NOT = { has_country_flag = PUSSR_sp_centre_s3 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_centre_s3_a }
+						NOT = { has_country_flag = PUSSR_test_centre_s3_b }
+						NOT = { has_country_flag = PUSSR_test_centre_s3_c }
+					}
 				}
 			}
 
@@ -897,6 +1208,98 @@ PUSSR_sp_computing_centre = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_centre_s3_c
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3_c_tt
+						set_country_flag = PUSSR_sp_centre_s3
+						set_country_flag = PUSSR_sp_centre_s3_c
+						FROM = { add_project_progress_ratio = -0.20 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_centre_s3 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_centre_s3_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_centre_s3_test_a = {
+			narrative = { name = PUSSR_sp_centre_s3 desc = PUSSR_sp_centre_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_centre_s2
+						NOT = { has_country_flag = PUSSR_sp_centre_s3 }
+						has_country_flag = PUSSR_test_centre_s3_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_centre_s3_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3_a_tt
+						set_country_flag = PUSSR_sp_centre_s3
+						set_country_flag = PUSSR_sp_centre_s3_a
+						add_political_power = -50
+						add_timed_idea = { idea = PUSSR_sp_centre_site days = 55 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_centre_s3 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_centre_s3_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_centre_s3_test_b = {
+			narrative = { name = PUSSR_sp_centre_s3 desc = PUSSR_sp_centre_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_centre_s2
+						NOT = { has_country_flag = PUSSR_sp_centre_s3 }
+						has_country_flag = PUSSR_test_centre_s3_b
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_centre_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_centre_s3_b_tt
+						set_country_flag = PUSSR_sp_centre_s3
+						set_country_flag = PUSSR_sp_centre_s3_b
+						add_timed_idea = { idea = PUSSR_sp_centre_site days = 55 }
+						FROM = { add_project_progress_ratio = -0.20 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_centre_s3 (never comes in a normal game): only the option c, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_centre_s3_c (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_centre_s3_test_c = {
+			narrative = { name = PUSSR_sp_centre_s3 desc = PUSSR_sp_centre_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_centre_s2
+						NOT = { has_country_flag = PUSSR_sp_centre_s3 }
+						has_country_flag = PUSSR_test_centre_s3_c
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_centre_s3_c
 				iteration_output = {
@@ -1048,6 +1451,10 @@ PUSSR_sp_urban_complex = {
 			factor = 1000
 			ROOT = { has_country_flag = PUSSR_test_sp_urban }
 		}
+		modifier = { # test route: no other project
+			factor = 0
+			ROOT = { has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_sp_urban } }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
@@ -1173,7 +1580,12 @@ PUSSR_sp_urban_complex = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_urban_s3 }
+					FROM = {
+						has_country_flag = PUSSR_sp_urban_s3
+						NOT = { has_country_flag = PUSSR_sp_urban_s4 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_urban_s4_a }
+						NOT = { has_country_flag = PUSSR_test_urban_s4_b }
+					}
 				}
 			}
 
@@ -1190,6 +1602,68 @@ PUSSR_sp_urban_complex = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_urban_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s4_b_tt
+						set_country_flag = PUSSR_sp_urban_s4
+						set_country_flag = PUSSR_sp_urban_s4_b
+						add_political_power = -50
+						custom_effect_tooltip = PUSSR_sp_urban_s4_b_later_tt
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_urban_s4 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_urban_s4_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_urban_s4_test_a = {
+			narrative = { name = PUSSR_sp_urban_s4 desc = PUSSR_sp_urban_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_urban_s3
+						NOT = { has_country_flag = PUSSR_sp_urban_s4 }
+						has_country_flag = PUSSR_test_urban_s4_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_urban_s4_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_urban_s4_a_tt
+						set_country_flag = PUSSR_sp_urban_s4
+						set_country_flag = PUSSR_sp_urban_s4_a
+						add_timed_idea = { idea = PUSSR_sp_urban_tram_hub days = 45 }
+						custom_effect_tooltip = PUSSR_sp_urban_s4_a_later_tt
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_urban_s4 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_urban_s4_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_urban_s4_test_b = {
+			narrative = { name = PUSSR_sp_urban_s4 desc = PUSSR_sp_urban_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_urban_s3
+						NOT = { has_country_flag = PUSSR_sp_urban_s4 }
+						has_country_flag = PUSSR_test_urban_s4_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_urban_s4_b
 				iteration_output = {
@@ -1278,6 +1752,10 @@ PUSSR_sp_health_cluster = {
 			factor = 1000
 			ROOT = { has_country_flag = PUSSR_test_sp_health }
 		}
+		modifier = { # test route: no other project
+			factor = 0
+			ROOT = { has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_sp_health } }
+		}
 	}
 
 	breakthrough_cost = { PUSSR_specialization_socioeconomic = 2 }
@@ -1344,7 +1822,12 @@ PUSSR_sp_health_cluster = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_health_s1 }
+					FROM = {
+						has_country_flag = PUSSR_sp_health_s1
+						NOT = { has_country_flag = PUSSR_sp_health_s2 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_health_s2_a }
+						NOT = { has_country_flag = PUSSR_test_health_s2_b }
+					}
 				}
 			}
 
@@ -1369,6 +1852,76 @@ PUSSR_sp_health_cluster = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_health_s2_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s2_b_tt
+						set_country_flag = PUSSR_sp_health_s2
+						set_country_flag = PUSSR_sp_health_s2_b
+						add_political_power = -50
+						add_stability = 0.01
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_health_s2 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_health_s2_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_health_s2_test_a = {
+			narrative = { name = PUSSR_sp_health_s2 desc = PUSSR_sp_health_s2_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_health_s1
+						NOT = { has_country_flag = PUSSR_sp_health_s2 }
+						has_country_flag = PUSSR_test_health_s2_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_health_s2_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_health_s2_a_tt
+						set_country_flag = PUSSR_sp_health_s2
+						set_country_flag = PUSSR_sp_health_s2_a
+						add_timed_idea = { idea = PUSSR_sp_health_aid_posts days = 45 }
+						custom_effect_tooltip = PUSSR_sp_health_s2_a_state_tt
+						hidden_effect = {
+							219 = {
+								if = {
+									limit = { is_owned_by = SOV }
+									add_dynamic_modifier = { modifier = PUSSR_sp_health_shifts_dm days = 120 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_health_s2 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_health_s2_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_health_s2_test_b = {
+			narrative = { name = PUSSR_sp_health_s2 desc = PUSSR_sp_health_s2_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_health_s1
+						NOT = { has_country_flag = PUSSR_sp_health_s2 }
+						has_country_flag = PUSSR_test_health_s2_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_health_s2_b
 				iteration_output = {

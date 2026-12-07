@@ -1,0 +1,324 @@
+# TEMPORARY integration test (never ships with the mod; 07.12.2026, the author's idea, plan of the architect): after the
+# change of power the AI of the USSR answers the events and takes the decisions along a fixed route, steered by the
+# test hooks of the mod. Run as LUX, speed 4, about 150 s. The start is the one of the scenario I (the hero takes
+# power, focuses 11-13). Route: De-Stalinization option a (Volgograd) by focus 11; the Politburo elections (pussr.14,
+# called by the script three times: c Trotsky, b Bukharin, a the hero); Bukharin purged, De-Stalinization once more
+# with option d (Bukharino); the four exercises, both "Diversify", the three "Loosen prohibitions" (not before 90 days
+# after the paranoia, then the vanilla prohibition is gone); focus 63 with option c (Superior Firepower) while a, b and
+# e are open. The names of the cities have no trigger: they are logged for the eye. "U done" at the end.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST U start"
+				set_country_flag = PUSSR_test_route
+				set_country_flag = PUSSR_test_ev30_a
+				set_country_flag = PUSSR_test_ev500_c
+				set_country_flag = PUSSR_test_dec_exercise_british
+				set_country_flag = PUSSR_test_dec_exercise_american
+				set_country_flag = PUSSR_test_dec_exercise_german
+				set_country_flag = PUSSR_test_dec_exercise_japanese
+				set_country_flag = PUSSR_test_dec_diversify_air_force
+				set_country_flag = PUSSR_test_dec_diversify_navy
+				set_country_flag = PUSSR_test_dec_loosen_prohibitions_army
+				set_country_flag = PUSSR_test_dec_loosen_prohibitions_navy
+				set_country_flag = PUSSR_test_dec_loosen_prohibitions_airforce
+				set_variable = { PUSSR_t_day = 0 }
+				# as the scenario I: our path up to the elections, then the hero takes power
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_supreme_soviet_elections
+				activate_advisor = SOV_PUSSR_traveller
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_hero_takes_power_effect = yes
+				retire_character = SOV_iosif_stalin
+				if = {
+					limit = { PUSSR_hero_is_leader = yes }
+					log = "PUSSRTEST U ok: the hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U the hero leads: NOT true"
+				}
+				complete_national_focus = PUSSR_denounce_personality_cult # De-Stalinization comes in 14-21 days
+				complete_national_focus = PUSSR_civilian_control_of_nkvd
+				complete_national_focus = PUSSR_adopt_new_constitution
+				if = {
+					limit = { PUSSR_bukharin_can_stand = yes PUSSR_trotsky_can_stand = yes }
+					log = "PUSSRTEST U ok: Bukharin and Trotsky can stand"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U Bukharin and Trotsky can stand: NOT true"
+				}
+				# the vanilla prohibitions of Stalin's purges: our three decisions remove them
+				add_ideas = SOV_anti_soviet_military_thinking_banned_army
+				add_ideas = SOV_anti_soviet_military_thinking_banned_navy
+				add_ideas = SOV_anti_soviet_military_thinking_banned_airforce
+				army_experience = 100
+				navy_experience = 150
+				air_experience = 150
+				add_political_power = 600
+				# the exercises: the studies and the equipment (as the scenario P)
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 40000 producer = SOV }
+				add_equipment_to_stockpile = { type = support_equipment amount = 3000 producer = SOV }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 3000 producer = SOV }
+				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 800 producer = SOV }
+				complete_national_focus = PUSSR_study_british_experience
+				complete_national_focus = PUSSR_study_american_experience
+				complete_national_focus = PUSSR_study_german_experience
+				complete_national_focus = PUSSR_study_japanese_experience
+				# "Diversify": the focuses that show the decisions
+				complete_national_focus = PUSSR_expand_aviation_institutes
+				complete_national_focus = PUSSR_merge_naval_plants
+				log = "PUSSRTEST U setup done pp=[?political_power] army xp [?army_experience] navy xp [?navy_experience] air xp [?air_experience]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+
+			# ---- De-Stalinization option a (focus 11)
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 25 } }
+				if = {
+					limit = { 742 = { has_state_flag = dushanbe_flag } }
+					log = "PUSSRTEST U ok: pussr.30 came with focus 11 and was answered; Stalingrad is now [217.GetName] (expected Volgograd: option a by the test hook), Kalinin is now [247.GetName]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U pussr.30 came with focus 11 and was answered: NOT true (217 is [217.GetName])"
+				}
+				clr_country_flag = PUSSR_test_ev30_a
+			}
+
+			# ---- the Politburo elections: c, b, a
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 30 } }
+				set_country_flag = PUSSR_test_ev14_c
+				country_event = { id = pussr.14 }
+				log = "PUSSRTEST U day 30: pussr.14 called (hook c)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 32 } }
+				if = {
+					limit = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } }
+					log = "PUSSRTEST U ok: pussr.14 option c by the test hook: Trotsky leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U pussr.14 option c by the test hook, Trotsky leads: NOT true (leader [SOV.GetLeader])"
+				}
+				clr_country_flag = PUSSR_test_ev14_c
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 40 } }
+				set_country_flag = PUSSR_test_ev14_b
+				country_event = { id = pussr.14 }
+				log = "PUSSRTEST U day 40: pussr.14 called (hook b)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 42 } }
+				if = {
+					limit = { has_country_leader = { character = SOV_nikolay_bukharin ruling_only = yes } }
+					log = "PUSSRTEST U ok: pussr.14 option b by the test hook: Bukharin leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U pussr.14 option b by the test hook, Bukharin leads: NOT true (leader [SOV.GetLeader])"
+				}
+				clr_country_flag = PUSSR_test_ev14_b
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 50 } }
+				set_country_flag = PUSSR_test_ev14_a
+				country_event = { id = pussr.14 }
+				log = "PUSSRTEST U day 50: pussr.14 called (hook a)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 52 } }
+				if = {
+					limit = { PUSSR_hero_is_leader = yes }
+					log = "PUSSRTEST U ok: pussr.14 option a by the test hook: the hero leads again"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U pussr.14 option a by the test hook, the hero leads again: NOT true (leader [SOV.GetLeader])"
+				}
+				clr_country_flag = PUSSR_test_ev14_a
+			}
+
+			# ---- De-Stalinization option d: Bukharin is purged first (the option is "in his memory")
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 60 } }
+				SOV_nikolay_bukharin = { SOV_purge_character_effect = yes }
+				set_country_flag = PUSSR_test_ev30_d
+				country_event = { id = pussr.30 }
+				log = "PUSSRTEST U day 60: Bukharin purged, pussr.30 called (hook d)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 62 } }
+				if = {
+					limit = { NOT = { has_character = SOV_nikolay_bukharin } }
+					log = "PUSSRTEST U ok: Bukharin is gone, option d is open; Volgograd is now [217.GetName] (expected Bukharino: option d by the test hook), 247 is [247.GetName]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U Bukharin is gone, option d is open: NOT true (217 is [217.GetName])"
+				}
+				clr_country_flag = PUSSR_test_ev30_d
+			}
+
+			# ---- focus 63: Superior Firepower (option c) while a, b and e are open
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 70 } }
+				complete_national_focus = PUSSR_new_army_doctrine
+				log = "PUSSRTEST U day 70: focus 63 completed by the script (the doctrine event comes)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 74 } }
+				if = {
+					limit = { has_doctrine = superior_firepower }
+					log = "PUSSRTEST U ok: pussr.500 option c by the test hook: Superior Firepower"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U pussr.500 option c by the test hook, Superior Firepower: NOT true"
+				}
+				if = {
+					limit = { has_character = SOV_georgy_zhukov }
+					if = {
+						limit = { SOV_georgy_zhukov = { has_trait = superior_firepower_expert } }
+						log = "PUSSRTEST U ok: Zhukov is an expert of Superior Firepower"
+					}
+					else = {
+						log = "PUSSRTEST ERROR U Zhukov is an expert of Superior Firepower: NOT true"
+					}
+				}
+			}
+
+			# ---- the exercises
+			if = {
+				limit = { has_decision = PUSSR_exercise_british NOT = { has_country_flag = PUSSRT_ex_b } }
+				set_country_flag = PUSSRT_ex_b
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took the British exercise"
+			}
+			if = {
+				limit = { has_decision = PUSSR_exercise_american NOT = { has_country_flag = PUSSRT_ex_a } }
+				set_country_flag = PUSSRT_ex_a
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took the American exercise"
+			}
+			if = {
+				limit = { has_decision = PUSSR_exercise_german NOT = { has_country_flag = PUSSRT_ex_g } }
+				set_country_flag = PUSSRT_ex_g
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took the German exercise"
+			}
+			if = {
+				limit = { has_decision = PUSSR_exercise_japanese NOT = { has_country_flag = PUSSRT_ex_j } }
+				set_country_flag = PUSSRT_ex_j
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took the Japanese exercise"
+			}
+
+			# ---- Diversify
+			if = {
+				limit = { has_decision = PUSSR_diversify_air_force NOT = { has_country_flag = PUSSRT_div_air } }
+				set_country_flag = PUSSRT_div_air
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took Diversify the Air Force (air xp [?air_experience])"
+			}
+			if = {
+				limit = { has_decision = PUSSR_diversify_navy NOT = { has_country_flag = PUSSRT_div_navy } }
+				set_country_flag = PUSSRT_div_navy
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took Diversify the Navy (navy xp [?navy_experience])"
+			}
+
+			# ---- Loosen prohibitions: not before 90 days after the paranoia
+			if = {
+				limit = {
+					OR = {
+						has_decision = PUSSR_loosen_prohibitions_army
+						has_decision = PUSSR_loosen_prohibitions_navy
+						has_decision = PUSSR_loosen_prohibitions_airforce
+					}
+					NOT = { has_country_flag = PUSSRT_loose_taken }
+				}
+				set_country_flag = PUSSRT_loose_taken
+				if = {
+					limit = { check_variable = { PUSSR_t_day > 90 } }
+					log = "PUSSRTEST U ok: day [?PUSSR_t_day]: the AI took Loosen prohibitions after 90 days"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U Loosen prohibitions only 90 days after the paranoia: NOT true (taken on day [?PUSSR_t_day])"
+				}
+			}
+
+			# ---- deadlines and results
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 28 } }
+				if = {
+					limit = { NOT = { AND = { has_country_flag = PUSSRT_ex_b has_country_flag = PUSSRT_ex_a has_country_flag = PUSSRT_ex_g has_country_flag = PUSSRT_ex_j } } }
+					log = "PUSSRTEST ERROR U the AI has not taken all four exercises in 28 days (pp [?political_power])"
+				}
+				if = {
+					limit = { NOT = { AND = { has_country_flag = PUSSRT_div_air has_country_flag = PUSSRT_div_navy } } }
+					log = "PUSSRTEST ERROR U the AI has not taken both Diversify in 28 days (pp [?political_power], air xp [?air_experience], navy xp [?navy_experience])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 100 } }
+				if = {
+					limit = {
+						has_country_flag = PUSSR_exercise_british_done
+						has_country_flag = PUSSR_exercise_american_done
+						has_country_flag = PUSSR_exercise_german_done
+						has_country_flag = PUSSR_exercise_japanese_done
+						has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier }
+					}
+					log = "PUSSRTEST U ok: the four exercises taken by the AI are over, the spirit Lessons of War stands"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U the four exercises taken by the AI are over, the spirit Lessons of War stands: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 130 } }
+				if = {
+					limit = { has_country_flag = PUSSR_air_diversified_flag has_country_flag = PUSSR_navy_diversified_flag }
+					log = "PUSSRTEST U ok: both Diversify taken by the AI are over"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U both Diversify taken by the AI are over: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 160 } }
+				if = {
+					limit = {
+						NOT = { has_idea = SOV_anti_soviet_military_thinking_banned_army }
+						NOT = { has_idea = SOV_anti_soviet_military_thinking_banned_navy }
+						NOT = { has_idea = SOV_anti_soviet_military_thinking_banned_airforce }
+					}
+					log = "PUSSRTEST U ok: the three Loosen prohibitions taken by the AI removed the vanilla prohibitions"
+				}
+				else = {
+					log = "PUSSRTEST ERROR U the three Loosen prohibitions taken by the AI removed the vanilla prohibitions: NOT true (army xp [?army_experience], navy xp [?navy_experience], air xp [?air_experience])"
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_week = 1 }
+			if = {
+				limit = { has_political_power < 200 }
+				add_political_power = 150
+			}
+			log = "PUSSRTEST U week [?PUSSR_t_week] day [?PUSSR_t_day] [GetDateText]: leader [SOV.GetLeader] pp [?political_power|0] xp army [?army_experience|0] navy [?navy_experience|0] air [?air_experience|0]"
+			if = {
+				limit = { check_variable = { PUSSR_t_day > 160 } NOT = { has_country_flag = PUSSRT_done } }
+				set_country_flag = PUSSRT_done
+				log = "PUSSRTEST U done"
+			}
+		}
+	}
+}
