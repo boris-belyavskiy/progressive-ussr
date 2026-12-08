@@ -128,19 +128,19 @@ on_actions = {
 				}
 				complete_national_focus = PUSSR_humanities_education_reform
 				if = {
-					limit = { check_variable = { PUSSR_sol_research > 0.039 } check_variable = { PUSSR_sol_research < 0.041 } check_variable = { PUSSR_sol_pol_adv > -0.501 } check_variable = { PUSSR_sol_pol_adv < -0.499 } check_variable = { PUSSR_sol_cg > 0.049 } check_variable = { PUSSR_sol_cg < 0.051000000000000004 } }
-					log = "PUSSRTEST K ok: focus 19: research 0.04, advisor cost -0.5, consumer goods 0.05"
+					limit = { check_variable = { PUSSR_sol_research > 0.039 } check_variable = { PUSSR_sol_research < 0.041 } check_variable = { PUSSR_sol_pol_adv > -0.501 } check_variable = { PUSSR_sol_pol_adv < -0.499 } NOT = { check_variable = { PUSSR_sol_cg > 0.001 } } check_variable = { PUSSR_sol_noncore_mp > 0.149 } check_variable = { PUSSR_sol_noncore_mp < 0.151 } }
+					log = "PUSSRTEST K ok: focus 19: research 0.04, advisor cost -0.5, no consumer goods (07.12.2026); focus 18: non-core manpower 0.15"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 19: research 0.04, advisor cost -0.5, consumer goods 0.05: NOT true"
+					log = "PUSSRTEST ERROR focus 19: research 0.04, advisor cost -0.5, no consumer goods (07.12.2026); focus 18: non-core manpower 0.15: NOT true"
 				}
 				complete_national_focus = PUSSR_factory_committees_law
 				if = {
-					limit = { check_variable = { PUSSR_sol_cg > 0.099 } check_variable = { PUSSR_sol_cg < 0.101 } check_variable = { PUSSR_sol_factory > 0.049 } check_variable = { PUSSR_sol_factory < 0.051000000000000004 } check_variable = { PUSSR_sol_dockyard > 0.049 } check_variable = { PUSSR_sol_dockyard < 0.051000000000000004 } }
-					log = "PUSSRTEST K ok: focus 23: consumer goods 0.10, factory 0.05, dockyard 0.05"
+					limit = { check_variable = { PUSSR_sol_cg > 0.049 } check_variable = { PUSSR_sol_cg < 0.051 } check_variable = { PUSSR_sol_factory > 0.049 } check_variable = { PUSSR_sol_factory < 0.051000000000000004 } check_variable = { PUSSR_sol_dockyard > 0.049 } check_variable = { PUSSR_sol_dockyard < 0.051000000000000004 } }
+					log = "PUSSRTEST K ok: focus 23: consumer goods 0.05, factory 0.05, dockyard 0.05"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 23: consumer goods 0.10, factory 0.05, dockyard 0.05: NOT true"
+					log = "PUSSRTEST ERROR focus 23: consumer goods 0.05, factory 0.05, dockyard 0.05: NOT true"
 				}
 				complete_national_focus = PUSSR_freedom_of_conscience
 				complete_national_focus = PUSSR_freedom_of_the_press
