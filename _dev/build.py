@@ -524,6 +524,11 @@ POSITIVE_HEROISM = ('SOV_positive_heroism', 'PUSSR_new_army_doctrine')
 # "Combined Arms" (the author, 6 December)
 ROKOSSOVSKY = 'SOV_konstantin_rokossovsky'
 POSITIVE_HEROISM_ROKOSSOVSKY = ('SOV_positive_heroism', 'PUSSR_combined_arms')
+# diplomacy direction (7 December): focus 112 "Bet on Strategic Security" opens Molotov and Litvinov as advisors
+MOLOTOV = 'SOV_vyacheslav_molotov'
+INDIVIDUAL_SECURITY = ('SOV_policy_of_individual_security', 'PUSSR_strategic_security')
+LITVINOV = 'SOV_maksim_litvinov'
+COLLECTIVE_SECURITY = ('SOV_policy_of_collective_security', 'PUSSR_strategic_security')
 NATIONAL_ACADEMIES = ('SOV_national_academies_of_sciences', 'PUSSR_national_academies')
 FOREIGN_EXPERTS = ('SOV_foreign_experts', 'PUSSR_reorganise_gosplan')
 RAILWAYS = ('SOV_improve_railway_network', 'PUSSR_modernise_railways')
@@ -613,7 +618,7 @@ EXILE_ADVISORS = [  # the groups of PUSSR_scripted_triggers.txt and Trotsky
     'SOV_aleksandr_shlyapnikov', 'SOV_karl_radek', 'SOV_ivar_smilga', 'SOV_yevgeny_preobrazhensky',
     'SOV_martemyan_ryutin', 'SOV_nikolay_ustryalov', 'SOV_nikolay_bukharin', 'SOV_aleksey_rykov',
     'SOV_mikhail_tomsky', 'SOV_lev_trotsky',
-]  # not Litvinov (the author, 3 December): he keeps his vanilla condition
+]  # not Litvinov (the author, 3 December): not tied to focus 12; since 7 December our focus 112 opens him (and Molotov)
 
 
 def patch_characters(text, ver):
@@ -648,6 +653,12 @@ def patch_characters(text, ver):
         raise SystemExit(f'characters/SOV.txt: {ROKOSSOVSKY} found {len(char)} times - vanilla changed?')
     o, c = char[0][2], char[0][3]
     edits.append((o, c, our_focus_or(text[o:c], POSITIVE_HEROISM_ROKOSSOVSKY, 1, f'characters/SOV.txt: {ROKOSSOVSKY}')))
+    for who, pair in ((MOLOTOV, INDIVIDUAL_SECURITY), (LITVINOV, COLLECTIVE_SECURITY)):
+        char = [n for n in nodes if n[0] == who and n[4] == 1]
+        if len(char) != 1:
+            raise SystemExit(f'characters/SOV.txt: {who} found {len(char)} times - vanilla changed?')
+        o, c = char[0][2], char[0][3]
+        edits.append((o, c, our_focus_or(text[o:c], pair, 1, f'characters/SOV.txt: {who}')))
     edits += patch_ioffe(text, nodes)
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 

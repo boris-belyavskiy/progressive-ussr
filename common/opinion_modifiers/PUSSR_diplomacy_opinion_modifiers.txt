@@ -1,0 +1,18 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: opinions
+###############################################################################
+opinion_modifiers = {
+
+	# Focus 107 "Comintern": every communist country thinks better of us while it is communist (the author:
+	# "communist countries: acceptance of diplomatic actions +25"; N-06). PUSSR_comintern_opinion_effect
+	PUSSR_comintern_opinion = {
+		value = 25
+	}
+
+	# A country refused an offer of the Soviet Union ("relations worsen by -50", the design document, 3d, 18c);
+	# as long as the vanilla refused_MR_pact
+	PUSSR_ci_refused_opinion = {
+		value = -50
+		months = 36
+	}
+}

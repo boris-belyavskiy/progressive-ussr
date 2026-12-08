@@ -2595,7 +2595,7 @@ characters = {
 				}
 			}
 			available = {
-				has_completed_focus = SOV_policy_of_individual_security
+				OR = { has_completed_focus = PUSSR_strategic_security has_completed_focus = SOV_policy_of_individual_security } # PUSSR 
 			}
 			traits = {
 				pc_for_foreign_affairs_molotov 
@@ -2629,7 +2629,7 @@ characters = {
 				}
 			}
 			available = {
-				has_completed_focus = SOV_policy_of_collective_security 
+				OR = { has_completed_focus = PUSSR_strategic_security has_completed_focus = SOV_policy_of_collective_security } # PUSSR 
 			}
 			traits = {
 				pc_for_foreign_affairs_litvinov 

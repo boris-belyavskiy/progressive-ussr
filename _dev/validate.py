@@ -696,12 +696,16 @@ def main():
     vanilla_decisions = set()
     for p in glob.glob(os.path.join(game, 'common', 'decisions', '*.txt')):
         vanilla_decisions.update(re.findall(r'(?m)^\t([A-Za-z0-9_]+)\s*=\s*\{', read(p)))
+    # a focus of another country (a vanilla reward copied word for word asks it of Spain, 07.12.2026)
+    any_country_focuses = set()
+    for p in glob.glob(os.path.join(game, 'common', 'national_focus', '*.txt')):
+        any_country_focuses.update(re.findall(r'(?m)^\s*id\s*=\s*([A-Za-z0-9_]+)', read(p)))
     for p, tree in own.items():
         for k, o, v, l in walk(tree):
             if k in ('activate_mission', 'remove_mission', 'has_active_mission', 'has_decision') and isinstance(v, str):
                 if v not in decisions and v not in vanilla_decisions:
                     err(f'unknown decision/mission {v} ({rel(p)}:{l})')
-            if k == 'has_completed_focus' and isinstance(v, str) and v not in focuses:
+            if k == 'has_completed_focus' and isinstance(v, str) and v not in focuses and v not in any_country_focuses:
                 err(f'unknown focus {v} ({rel(p)}:{l})')
 
     # agitprop (D-117, 05.12.2026): on our path a campaign whose `available` holds more than the free slot is shown

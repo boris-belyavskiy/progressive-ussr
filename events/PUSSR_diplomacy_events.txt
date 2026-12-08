@@ -1,0 +1,90 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: events (pussr.800-899)
+# Ten numbers a story: N0 the event of the other country, N1 the answer to the Soviet Union "accepted", N2 "refused".
+# 800 Mongolia, 810 bases, 820 referendum, 830 Comintern, 840 Comecon, 850 integration, 860 buy-out.
+# The AI of the other country answers by a lot drawn in `immediate` (the flag PUSSR_ci_yes for 30 days); a human
+# player chooses. Test hooks of the AI on every option (_dev/README.md).
+###############################################################################
+add_namespace = pussr
+
+# ---------------------------------------------------------------------------
+# 800. Focus 114 "Integrate Mongolia": the Soviet Union offers Mongolia to become its subject (the design document,
+#      18). The chance to accept is the opinion of Mongolia about the Soviet Union (opinion / 100). Accepted: a
+#      puppet, 2 building slots and 2 factories in each of two states, the law "Socialist Economy" if the Soviet Union
+#      had it when the focus was done. Refused: opinion of Mongolia about the Soviet Union -50.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.800
+	title = pussr.800.t
+	desc = pussr.800.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_temp_variable = { t_chance = opinion@SOV }
+			divide_temp_variable = { t_chance = 100 }
+			set_temp_variable_to_random = t_roll
+			if = {
+				limit = { check_variable = { t_roll < t_chance } }
+				set_country_flag = { flag = PUSSR_ci_yes value = 1 days = 30 }
+			}
+		}
+	}
+
+	option = {
+		name = pussr.800.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev800_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev800_b }
+		}
+		custom_effect_tooltip = PUSSR_ci_mongolia_accepts_tt
+		hidden_effect = {
+			PUSSR_mongolia_accepts_effect = yes
+			SOV = { country_event = { id = pussr.801 hours = 6 } }
+		}
+	}
+
+	option = {
+		name = pussr.800.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev800_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev800_a }
+		}
+		add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refused_opinion }
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.802 hours = 6 } }
+		}
+	}
+}
+
+# 801. Mongolia accepted
+country_event = {
+	id = pussr.801
+	title = pussr.801.t
+	desc = pussr.801.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.801.a
+		custom_effect_tooltip = PUSSR_ci_mongolia_accepts_tt
+	}
+}
+
+# 802. Mongolia refused
+country_event = {
+	id = pussr.802
+	title = pussr.802.t
+	desc = pussr.802.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.802.a
+	}
+}

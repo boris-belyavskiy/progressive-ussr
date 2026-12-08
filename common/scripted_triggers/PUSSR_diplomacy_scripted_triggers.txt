@@ -1,0 +1,13 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: conditions
+###############################################################################
+
+# The country has the law "Socialist Economy" in any of its four variants (common/ideas/PUSSR_economy_ideas.txt)
+PUSSR_has_socialist_economy_law = {
+	OR = {
+		has_idea = PUSSR_socialist_economy
+		has_idea = PUSSR_socialist_economy_2
+		has_idea = PUSSR_socialist_economy_3
+		has_idea = PUSSR_socialist_economy_4
+	}
+}

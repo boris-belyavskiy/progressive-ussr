@@ -70,6 +70,7 @@ focus = {
 					add_idea = PUSSR_socialist_economy_2
 				}
 			}
+			PUSSR_diplomacy_sync_economy_law_effect = yes # the subjects with the law follow (diplomacy, focus 122)
 		}
 		custom_effect_tooltip = PUSSR_plan_new_factory_tt
 		hidden_effect = { PUSSR_plan_new_factory_effect = yes }
@@ -215,6 +216,7 @@ focus = {
 					add_idea = PUSSR_socialist_economy_3
 				}
 			}
+			PUSSR_diplomacy_sync_economy_law_effect = yes # the subjects with the law follow (diplomacy, focus 122)
 		}
 	}
 }
@@ -862,6 +864,7 @@ focus = {
 					add_idea = PUSSR_socialist_economy_4
 				}
 			}
+			PUSSR_diplomacy_sync_economy_law_effect = yes # the subjects with the law follow (diplomacy, focus 122)
 		}
 		custom_effect_tooltip = PUSSR_plan_wages_tt
 		hidden_effect = {

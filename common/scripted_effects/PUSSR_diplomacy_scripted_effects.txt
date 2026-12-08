@@ -1,0 +1,156 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: effects. COUNTRY scope SOV unless said otherwise. The focuses are in
+# _dev/src/PUSSR_focuses_diplomacy.txt, the spirit in common/dynamic_modifiers/PUSSR_diplomacy_dynamic_modifiers.txt,
+# the events (pussr.800-899) in events/PUSSR_diplomacy_events.txt.
+###############################################################################
+
+# Focus 107: with no faction of its own, the Soviet Union creates the Comintern again, as at the start of the game
+# (the author, 7 December: "creates the Comintern"; vanilla history: create_faction_from_template with MON and TAN).
+# Mongolia and Tannu Tuva come with it as in the history, if they are free, communist and in no faction.
+PUSSR_comintern_create_faction_effect = {
+	if = {
+		limit = { is_in_faction = no }
+		create_faction_from_template = faction_template_comintern
+		every_other_country = {
+			limit = {
+				OR = {
+					tag = MON
+					tag = TAN
+				}
+				is_in_faction = no
+				is_subject = no
+				has_government = communism
+				NOT = { has_war_with = SOV }
+			}
+			SOV = { add_to_faction = PREV }
+		}
+	}
+}
+
+# Focus 107: the spirit "Comintern" with all its lines at 0; the opinion of the communists at once
+PUSSR_comintern_spirit_effect = {
+	if = {
+		limit = { NOT = { has_variable = PUSSR_ci_operative } }
+		set_variable = { PUSSR_ci_operative = 0 }
+		set_variable = { PUSSR_ci_subversive = 0 }
+		set_variable = { PUSSR_ci_war_stability = 0 }
+		set_variable = { PUSSR_ci_ideology = 0 }
+		set_variable = { PUSSR_ci_resistance = 0 }
+		set_variable = { PUSSR_ci_counterintel = 0 }
+		set_variable = { PUSSR_ci_propaganda = 0 }
+		set_variable = { PUSSR_ci_volunteers = 0 }
+		set_variable = { PUSSR_ci_volunteer_tension = 0 }
+		set_variable = { PUSSR_ci_autonomy = 0 }
+		set_variable = { PUSSR_ci_annex = 0 }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier }
+	}
+	PUSSR_comintern_opinion_effect = yes
+}
+
+# "Communist countries: acceptance of diplomatic actions +25" (focus 107). communism_acceptance works on the country
+# that accepts (N-06), so every communist country thinks better of us by 25 while it is communist: given and taken
+# back every week (on_weekly_SOV) and when the focus is done. The flag marks who has the opinion.
+PUSSR_comintern_opinion_effect = {
+	every_other_country = {
+		limit = {
+			has_government = communism
+			NOT = { has_country_flag = PUSSR_ci_comintern_opinion }
+		}
+		set_country_flag = PUSSR_ci_comintern_opinion
+		add_opinion_modifier = { target = SOV modifier = PUSSR_comintern_opinion }
+	}
+	every_other_country = {
+		limit = {
+			has_country_flag = PUSSR_ci_comintern_opinion
+			NOT = { has_government = communism }
+		}
+		clr_country_flag = PUSSR_ci_comintern_opinion
+		remove_opinion_modifier = { target = SOV modifier = PUSSR_comintern_opinion }
+	}
+}
+
+# Focus 114 "Integrate Mongolia": the law "Socialist Economy" goes to Mongolia only if the Soviet Union has it when the
+# focus is done (the design document, 18e; "Soviet economy" is our law, Boris, 7 December)
+PUSSR_integrate_mongolia_effect = {
+	if = {
+		limit = { PUSSR_has_socialist_economy_law = yes }
+		set_country_flag = PUSSR_ci_mon_law
+	}
+	custom_effect_tooltip = PUSSR_ci_mongolia_offer_tt
+	MON = { country_event = { id = pussr.800 hours = 6 } }
+}
+
+# pussr.800, option a. COUNTRY scope: Mongolia. A puppet of the Soviet Union; two random states get 2 shared building
+# slots and 2 civilian factories each (as the vanilla NSB_soviet_foreign_politics_events.10); the law
+PUSSR_mongolia_accepts_effect = {
+	SOV = { puppet = ROOT }
+	random_owned_controlled_state = {
+		limit = { NOT = { has_state_flag = PUSSR_ci_mongolia_built } }
+		set_state_flag = PUSSR_ci_mongolia_built
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = industrial_complex
+			level = 2
+			instant_build = yes
+		}
+	}
+	random_owned_controlled_state = {
+		limit = { NOT = { has_state_flag = PUSSR_ci_mongolia_built } }
+		set_state_flag = PUSSR_ci_mongolia_built
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = industrial_complex
+			level = 2
+			instant_build = yes
+		}
+	}
+	if = {
+		limit = { SOV = { has_country_flag = PUSSR_ci_mon_law } }
+		set_country_flag = PUSSR_ci_soviet_economy
+		SOV = { PUSSR_diplomacy_sync_economy_law_effect = yes }
+	}
+}
+
+# The law "Socialist Economy" of a subject is always the Soviet Union's (the design document, 11d and 18e): every
+# subject with the flag PUSSR_ci_soviet_economy gets the variant the Soviet Union has. Called every week, after each
+# economy focus that swaps the law (_dev/src/PUSSR_focuses_economy.txt) and when a subject gets the flag. A law idea
+# that is added takes the place of the law of its group. Without the law at the Soviet Union nothing changes.
+PUSSR_diplomacy_sync_economy_law_effect = {
+	every_other_country = {
+		limit = {
+			is_subject_of = SOV
+			has_country_flag = PUSSR_ci_soviet_economy
+		}
+		if = {
+			limit = {
+				SOV = { has_idea = PUSSR_socialist_economy }
+				NOT = { has_idea = PUSSR_socialist_economy }
+			}
+			add_ideas = PUSSR_socialist_economy
+		}
+		else_if = {
+			limit = {
+				SOV = { has_idea = PUSSR_socialist_economy_2 }
+				NOT = { has_idea = PUSSR_socialist_economy_2 }
+			}
+			add_ideas = PUSSR_socialist_economy_2
+		}
+		else_if = {
+			limit = {
+				SOV = { has_idea = PUSSR_socialist_economy_3 }
+				NOT = { has_idea = PUSSR_socialist_economy_3 }
+			}
+			add_ideas = PUSSR_socialist_economy_3
+		}
+		else_if = {
+			limit = {
+				SOV = { has_idea = PUSSR_socialist_economy_4 }
+				NOT = { has_idea = PUSSR_socialist_economy_4 }
+			}
+			add_ideas = PUSSR_socialist_economy_4
+		}
+	}
+}

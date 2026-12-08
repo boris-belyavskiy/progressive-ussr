@@ -787,11 +787,9 @@ PUSSR_start_civil_war_effect = {
 			disband = no
 		}
 
-		# as vanilla: the Comintern does not survive the split
-		if = {
-			limit = { is_faction_leader = yes }
-			dismantle_faction = yes
-		}
+		# Unlike vanilla (SOV_initiate_civil_war dismantles the Comintern): the leadership of the faction and the
+		# allies stay with the opposition, that is with SOV (the author, slide "Diplomatic focuses - 1", focus 107,
+		# 7 December 2026); the Stalinists are the new country
 	}
 
 	start_civil_war = {

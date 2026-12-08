@@ -1,0 +1,17 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: on_actions (merged with the others)
+###############################################################################
+on_actions = {
+
+	# every week after focus 107: the opinion of the communists (PUSSR_comintern_opinion_effect) follows who is
+	# communist; the law of the subjects follows the Soviet Union's (the AI may change a law of its own)
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { has_completed_focus = PUSSR_comintern }
+				PUSSR_comintern_opinion_effect = yes
+				PUSSR_diplomacy_sync_economy_law_effect = yes
+			}
+		}
+	}
+}

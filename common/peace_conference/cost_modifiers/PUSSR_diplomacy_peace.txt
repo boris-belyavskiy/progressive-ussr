@@ -1,0 +1,18 @@
+# Progressive USSR - diplomacy direction: the cost of peace actions (as the vanilla ITA_peace.txt).
+# Focus 123 "Internationalisation of the Soviet Experience": puppets at the peace conference -15% (the author,
+# 7 December). The key puppet_cost_factor is obsolete, so this is not a line of the spirit.
+
+peace_action_modifiers = {
+
+	PUSSR_internationalise_experience_puppets = {
+		category = events_or_focuses
+		peace_action_type = { puppet }
+		enable = {
+			ROOT = {
+				original_tag = SOV
+				has_completed_focus = PUSSR_internationalise_experience
+			}
+		}
+		cost_multiplier = 0.85 #15% cost reduction
+	}
+}

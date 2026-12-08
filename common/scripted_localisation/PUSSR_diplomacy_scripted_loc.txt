@@ -1,0 +1,17 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: scripted localisation. COUNTRY scope, called with the tag:
+# [SOV.PUSSR_GetCominternExtraLines]. The lines of the spirit "Comintern" that are no keys of a modifier: the opinion
+# of the communists (always) and the cost of puppets at the peace conference (after focus 123).
+# The texts are in _dev/src/PUSSR_loc_diplomacy.py.
+###############################################################################
+
+defined_text = {
+	name = PUSSR_GetCominternExtraLines
+	text = {
+		trigger = { has_completed_focus = PUSSR_internationalise_experience }
+		localization_key = PUSSR_comintern_line_opinion_puppets
+	}
+	text = {
+		localization_key = PUSSR_comintern_line_opinion
+	}
+}
