@@ -7,6 +7,8 @@
 # Stage 2: the slots of the tab "Comintern" - the choice on the map, three open and two covert slots, the
 # decision "Support Soviet Influence" (the modifier on the country, the cost a day), the removal of a country
 # (a busy one stays). The window and the icons on the map are for the eye.
+# Stage 3: bases (Estonia accepts and is annexed, China refuses), pressure (Mexico's referendum), the
+# invitations to the Comintern and the Comecon and the integration (Mexico, the events called directly).
 # One step a week: sums of modifiers are not recalculated at once.
 on_actions = {
 	on_startup = {
@@ -311,14 +313,20 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR slots: open 3 of 3, covert 2 of 2, France in both: NOT true (open [?PUSSR_ci_open^num], covert [?PUSSR_ci_covert^num])"
 				}
+			}
+
+			# ---- step 10: the support starts in Mexico (a week after Mexico took its slot: the targets of a decision are
+			# not refreshed in the same tick, the first run of the stage)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 10 } }
 				set_variable = { PUSSR_t_ppgain0 = modifier@political_power_gain }
 				MEX = { set_variable = { PUSSR_t_com0 = party_popularity_100@communism } }
 				activate_targeted_decision = { target = MEX decision = PUSSR_ci_support_influence }
 			}
 
-			# ---- step 10: the support runs in Mexico; Mexico cannot leave its slot, France can
+			# ---- step 11: the support runs in Mexico; Mexico cannot leave its slot, France can
 			if = {
-				limit = { check_variable = { PUSSR_t_step = 10 } }
+				limit = { check_variable = { PUSSR_t_step = 11 } }
 				if = {
 					limit = {
 						MEX = {
@@ -364,6 +372,113 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR removal: Mexico (busy) stays, France leaves the open slot and stays in the covert one: NOT true"
+				}
+				log = "PUSSRTEST Z stage 2 done"
+
+				# ---- stage 3: bases (Estonia accepts: annexed; China refuses), pressure on Mexico (referendum)
+				EST = { PUSSR_ci_add_open_effect = yes }
+				EST = { set_country_flag = PUSSR_test_ev810_a }
+				CHI = { set_country_flag = PUSSR_test_ev810_b }
+			}
+
+			# ---- step 12: the decisions of stage 3 start (a week after Estonia took its slot)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 12 } }
+				activate_targeted_decision = { target = EST decision = PUSSR_ci_military_bases }
+				activate_targeted_decision = { target = CHI decision = PUSSR_ci_military_bases }
+				activate_targeted_decision = { target = MEX decision = PUSSR_ci_press_government }
+				CHI = { set_variable = { PUSSR_t_op0 = opinion@SOV } }
+				if = {
+					limit = { EST = { PUSSR_ci_country_busy = yes } MEX = { has_country_flag = PUSSR_ci_busy_press } }
+					log = "PUSSRTEST Z ok: the decisions of stage 3 run, their countries are busy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decisions of stage 3 run, their countries are busy: NOT true"
+				}
+			}
+
+			# ---- step 15: 14 days passed, the countries answered
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 15 } }
+				if = {
+					limit = { NOT = { country_exists = EST } }
+					log = "PUSSRTEST Z ok: bases: Estonia accepted and was annexed (3h)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR bases: Estonia accepted and was annexed (3h): NOT true"
+				}
+				CHI = {
+					log = "PUSSRTEST Z bases: China's chance by power [?PUSSR_ci_last_chance], opinion of us before [?PUSSR_t_op0] now [?opinion@SOV]"
+					if = {
+						limit = { NOT = { has_country_flag = PUSSR_ci_bases } }
+						log = "PUSSRTEST Z ok: bases: China refused (no bases)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR bases: China refused (no bases): NOT true"
+					}
+				}
+				if = {
+					limit = { MEX = { has_government = communism } }
+					log = "PUSSRTEST Z ok: pressure: Mexico's referendum made it communist"
+				}
+				else = {
+					log = "PUSSRTEST ERROR pressure: Mexico's referendum made it communist: NOT true"
+				}
+				MEX = {
+					set_country_flag = PUSSR_test_ev830_a
+					set_country_flag = PUSSR_test_ev840_a
+					set_country_flag = PUSSR_test_ev850_a
+					country_event = { id = pussr.830 hours = 1 }
+				}
+			}
+
+			# ---- step 16: Mexico joined the Comintern; the Comecon
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 16 } }
+				if = {
+					limit = { MEX = { is_in_faction_with = SOV } }
+					log = "PUSSRTEST Z ok: Mexico joined the Comintern (pussr.830, option a)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Mexico joined the Comintern (pussr.830, option a): NOT true"
+				}
+				MEX = { country_event = { id = pussr.840 hours = 1 } }
+			}
+
+			# ---- step 17: Mexico in the Comecon (the variant of an independent country); integration
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 17 } }
+				if = {
+					limit = {
+						MEX = {
+							has_country_flag = PUSSR_ci_comecon
+							has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier }
+							NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } }
+						}
+					}
+					log = "PUSSRTEST Z ok: Mexico in the Comecon, the variant of an independent country"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Mexico in the Comecon, the variant of an independent country: NOT true"
+				}
+				MEX = { country_event = { id = pussr.850 hours = 1 } }
+			}
+
+			# ---- step 18: Mexico our puppet, the Comecon of a subject
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 18 } }
+				if = {
+					limit = {
+						MEX = {
+							is_subject_of = SOV
+							has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier }
+							NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier } }
+						}
+					}
+					log = "PUSSRTEST Z ok: integration: Mexico is our puppet with the Comecon of a subject"
+				}
+				else = {
+					log = "PUSSRTEST ERROR integration: Mexico is our puppet with the Comecon of a subject: NOT true"
 				}
 				log = "PUSSRTEST Z done"
 			}

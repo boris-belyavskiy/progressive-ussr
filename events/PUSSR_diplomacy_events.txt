@@ -88,3 +88,332 @@ country_event = {
 		name = pussr.802.a
 	}
 }
+
+# ---------------------------------------------------------------------------
+# 810. "Place Military Bases" (the design document, 3): the Soviet Union offers bases. The chance is the power of the
+#      Soviet Union and its faction against the power of the country and its faction (Boris, 7 December) minus 100%
+#      (PUSSR_ci_power_chance_effect). Accepted: military access, docking rights, a non-aggression pact; Lithuania,
+#      Latvia and Estonia are annexed at once (3h). Refused: opinion of the country about the Soviet Union -50.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.810
+	title = pussr.810.t
+	desc = pussr.810.d
+	picture = GFX_report_event_soviet_army_greeted
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_ci_power_chance_effect = yes
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.810.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev810_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev810_b }
+		}
+		PUSSR_ci_bases_accepted_effect = yes
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.811 hours = 6 } }
+		}
+	}
+
+	option = {
+		name = pussr.810.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev810_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev810_a }
+		}
+		add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refused_opinion }
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.812 hours = 6 } }
+		}
+	}
+}
+
+# 811. The bases are accepted
+country_event = {
+	id = pussr.811
+	title = pussr.811.t
+	desc = pussr.811.d
+	picture = GFX_report_event_soviet_army_greeted
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.811.a
+	}
+}
+
+# 812. The bases are refused
+country_event = {
+	id = pussr.812
+	title = pussr.812.t
+	desc = pussr.812.d
+	picture = GFX_report_event_soviet_army_greeted
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.812.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 820. "Press the Government" (4): a people's referendum on a change of government, one answer: communism, general
+#      elections every 4 years.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.820
+	title = pussr.820.t
+	desc = pussr.820.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.820.a
+		set_politics = {
+			ruling_party = communism
+			election_frequency = 48
+			elections_allowed = yes
+		}
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.821 hours = 6 } }
+		}
+	}
+}
+
+# 821. The referendum is over
+country_event = {
+	id = pussr.821
+	title = pussr.821.t
+	desc = pussr.821.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.821.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 830. "Invite to the Comintern" (5): the chance is the opinion of the country about the Soviet Union. Accepted: it
+#      leaves its faction, if any (Boris, 7 December), and joins ours.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.830
+	title = pussr.830.t
+	desc = pussr.830.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_ci_opinion_chance_effect = yes
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.830.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev830_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev830_b }
+		}
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		SOV = { add_to_faction = ROOT }
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.831 hours = 6 } }
+		}
+	}
+
+	option = {
+		name = pussr.830.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev830_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev830_a }
+		}
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.832 hours = 6 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.831
+	title = pussr.831.t
+	desc = pussr.831.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.831.a
+	}
+}
+
+country_event = {
+	id = pussr.832
+	title = pussr.832.t
+	desc = pussr.832.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.832.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 840. "Invite to the Comecon" (6-9): the chance is the opinion of the country about the Soviet Union. Accepted: the
+#      modifier "Comecon" (one variant for an independent country, another for a subject; PUSSR_comecon_refresh_effect).
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.840
+	title = pussr.840.t
+	desc = pussr.840.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_ci_opinion_chance_effect = yes
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.840.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev840_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev840_b }
+		}
+		custom_effect_tooltip = PUSSR_ci_comecon_joined_tt
+		hidden_effect = {
+			set_country_flag = PUSSR_ci_comecon
+			PUSSR_comecon_refresh_effect = yes
+			SOV = { country_event = { id = pussr.841 hours = 6 } }
+		}
+	}
+
+	option = {
+		name = pussr.840.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev840_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev840_a }
+		}
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.842 hours = 6 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.841
+	title = pussr.841.t
+	desc = pussr.841.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.841.a
+	}
+}
+
+country_event = {
+	id = pussr.842
+	title = pussr.842.t
+	desc = pussr.842.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.842.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 850. "Invitation to Integration" (10): the chance is the opinion of the country about the Soviet Union. Accepted:
+#      our puppet; the modifier "Comecon" becomes the variant of a subject (9).
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.850
+	title = pussr.850.t
+	desc = pussr.850.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_ci_opinion_chance_effect = yes
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.850.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev850_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev850_b }
+		}
+		SOV = { puppet = ROOT }
+		hidden_effect = {
+			PUSSR_comecon_refresh_effect = yes
+			SOV = { country_event = { id = pussr.851 hours = 6 } }
+		}
+	}
+
+	option = {
+		name = pussr.850.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev850_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev850_a }
+		}
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.852 hours = 6 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.851
+	title = pussr.851.t
+	desc = pussr.851.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.851.a
+	}
+}
+
+country_event = {
+	id = pussr.852
+	title = pussr.852.t
+	desc = pussr.852.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.852.a
+	}
+}

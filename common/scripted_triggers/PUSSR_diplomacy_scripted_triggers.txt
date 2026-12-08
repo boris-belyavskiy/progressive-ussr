@@ -26,7 +26,15 @@ PUSSR_ci_security_has_room = {
 # COUNTRY scope: a decision of the tab runs on the country (it cannot leave its slot: the game would drop the
 # decision). Each decision sets its own flag for its time
 PUSSR_ci_country_busy = {
-	has_country_flag = PUSSR_ci_busy_support
+	OR = {
+		has_country_flag = PUSSR_ci_busy_support
+		has_country_flag = PUSSR_ci_busy_bases
+		has_country_flag = PUSSR_ci_busy_press
+		has_country_flag = PUSSR_ci_busy_invite
+		has_country_flag = PUSSR_ci_busy_comecon
+		has_country_flag = PUSSR_ci_busy_integration
+		has_country_flag = PUSSR_ci_busy_sovietise
+	}
 }
 
 # COUNTRY scope: the slot "Revision of the Security System" takes a neighbour of the Soviet Union or a country that

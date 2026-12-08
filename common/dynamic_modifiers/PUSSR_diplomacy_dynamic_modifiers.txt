@@ -46,3 +46,29 @@ PUSSR_ci_support_dynamic_modifier = {
 
 	communism_drift = PUSSR_ci_support_drift
 }
+
+###############################################################################
+# The modifier "Comecon" (the design document, 7-9): one variant for an independent country, another for a subject of
+# the Soviet Union; PUSSR_comecon_refresh_effect swaps them when the status changes (also every week)
+###############################################################################
+PUSSR_comecon_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_communism_drift_bonus
+
+	consumer_goods_factor = -0.15
+}
+
+PUSSR_comecon_subject_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_communism_drift_bonus
+
+	consumer_goods_factor = -0.15
+	master_ideology_drift = 0.1
+	autonomy_manpower_share = -1
+	extra_trade_to_overlord_factor = 0.25
+	cic_to_overlord_factor = 0.5
+	mic_to_overlord_factor = 0.5
+	autonomy_gain_trade_factor = -0.75
+}

@@ -143,4 +143,238 @@ PUSSR_comintern_category = {
 
 		ai_will_do = { factor = 0 }
 	}
+
+	# "Place Military Bases" (3; focus 119): 50 political power, 14 days, communism 25% or more in the country; then
+	# the country is asked (pussr.810): the chance is the power of the Soviet Union and its faction against the
+	# country and its faction (Boris, 7 December), minus 100%
+	PUSSR_ci_military_bases = {
+		icon = generic_air
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_military_cooperation
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_country_flag = PUSSR_ci_bases }
+				NOT = { has_war_with = SOV }
+				communism > 0.249
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_bases value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_bases
+				country_event = { id = pussr.810 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Press the Government" (4; focus 119): 50 political power, 14 days, communism over 50% in the country; then a
+	# referendum in the country with one answer: communism, general elections every 4 years (pussr.820)
+	PUSSR_ci_press_government = {
+		icon = generic_political_rally
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_military_cooperation
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_government = communism }
+				NOT = { has_war_with = SOV }
+				communism > 0.5
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_press value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_press
+				country_event = { id = pussr.820 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Invite to the Comintern" (5; focus 120): 50 political power, 14 days; a communist country 60 days after it
+	# became communist, not a subject; a member of another faction may come over (Boris, 7 December). The chance is
+	# its opinion of the Soviet Union (pussr.830)
+	PUSSR_ci_invite_comintern = {
+		icon = generic_form_nation
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_economic_integration
+		}
+		available = {
+			is_in_faction = yes
+			FROM = {
+				exists = yes
+				has_government = communism
+				is_subject = no
+				NOT = { is_in_faction_with = SOV }
+				NOT = { has_war_with = SOV }
+				has_country_flag = { flag = PUSSR_ci_red_since days > 59 }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_invite value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_invite
+				country_event = { id = pussr.830 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Invite to the Comecon" (6; focus 120): 50 political power, 14 days; a country of our faction for 60 days. The
+	# chance is its opinion of the Soviet Union (pussr.840)
+	PUSSR_ci_invite_comecon = {
+		icon = generic_industry
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_economic_integration
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_country_flag = PUSSR_ci_comecon }
+				is_in_faction_with = SOV
+				has_country_flag = { flag = PUSSR_ci_ally_since days > 59 }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_comecon value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_comecon
+				country_event = { id = pussr.840 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Invitation to Integration" (10; focus 122): 75 political power, 60 days; a member of the Comecon for 60 days,
+	# not a subject. The chance is its opinion of the Soviet Union; accepted - our puppet (pussr.850)
+	PUSSR_ci_invite_integration = {
+		icon = generic_civil_support
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_integration_protocols
+		}
+		available = {
+			FROM = {
+				exists = yes
+				is_subject = no
+				NOT = { has_war_with = SOV }
+				has_country_flag = { flag = PUSSR_ci_comecon days > 59 }
+			}
+		}
+
+		cost = 75
+		days_remove = 60
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_integration value = 1 days = 61 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_integration
+				country_event = { id = pussr.850 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Sovietise the Economy" (11; focus 122): 50 political power, 60 days; a puppet of the Soviet Union; then the
+	# law "Socialist Economy" of the country is always the Soviet Union's (closed while we have no such law)
+	PUSSR_ci_sovietise_economy = {
+		icon = generic_factory
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_integration_protocols
+		}
+		available = {
+			PUSSR_has_socialist_economy_law = yes
+			FROM = {
+				exists = yes
+				is_subject_of = SOV
+				NOT = { has_country_flag = PUSSR_ci_soviet_economy }
+			}
+		}
+
+		cost = 50
+		days_remove = 60
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 61 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_sovietise
+				set_country_flag = PUSSR_ci_soviet_economy
+			}
+			PUSSR_diplomacy_sync_economy_law_effect = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
 }

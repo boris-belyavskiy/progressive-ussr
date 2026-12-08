@@ -408,3 +408,197 @@ PUSSR_ci_support_start_effect = {
 	}
 	force_update_dynamic_modifier = yes
 }
+
+# ---------------------------------------------------------------------------
+# Stage 3: open influence (the design document, 3-11). The AI of the country asked answers by a lot drawn when the
+# event comes (the flag PUSSR_ci_yes for 30 days); a human player chooses.
+# ---------------------------------------------------------------------------
+
+# COUNTRY scope: the country asked (ROOT of its event). The chance of "Place Military Bases" (3g): the power of the
+# Soviet Union and its faction against the power of the country and its faction (Boris, 7 December: "with the allies
+# of the country, and the power of the USSR then by the power of its faction"). Power = battalions, ships, planes,
+# own factories; each ratio has a divisor of at least 1 and a ceiling of 3; the coefficient is their average; the
+# chance is the coefficient minus 1 (100%), from 0 to 1. A country of our faction counts alone, without us.
+PUSSR_ci_power_chance_effect = {
+	set_temp_variable = { t_ob = 0 }
+	set_temp_variable = { t_os = 0 }
+	set_temp_variable = { t_op = 0 }
+	set_temp_variable = { t_of = 0 }
+	set_temp_variable = { t_tb = 0 }
+	set_temp_variable = { t_ts = 0 }
+	set_temp_variable = { t_tp = 0 }
+	set_temp_variable = { t_tf = 0 }
+	every_country = {
+		limit = {
+			OR = {
+				tag = SOV
+				is_in_faction_with = SOV
+			}
+			NOT = { tag = ROOT }
+		}
+		add_to_temp_variable = { t_ob = num_battalions }
+		add_to_temp_variable = { t_os = num_ships }
+		add_to_temp_variable = { t_op = num_deployed_planes }
+		add_to_temp_variable = { t_of = num_of_owned_factories }
+	}
+	every_country = {
+		limit = {
+			OR = {
+				tag = ROOT
+				AND = {
+					is_in_faction_with = ROOT
+					NOT = { tag = SOV }
+					NOT = { is_in_faction_with = SOV }
+				}
+			}
+		}
+		add_to_temp_variable = { t_tb = num_battalions }
+		add_to_temp_variable = { t_ts = num_ships }
+		add_to_temp_variable = { t_tp = num_deployed_planes }
+		add_to_temp_variable = { t_tf = num_of_owned_factories }
+	}
+	clamp_temp_variable = { var = t_tb min = 1 }
+	clamp_temp_variable = { var = t_ts min = 1 }
+	clamp_temp_variable = { var = t_tp min = 1 }
+	clamp_temp_variable = { var = t_tf min = 1 }
+	divide_temp_variable = { t_ob = t_tb }
+	divide_temp_variable = { t_os = t_ts }
+	divide_temp_variable = { t_op = t_tp }
+	divide_temp_variable = { t_of = t_tf }
+	clamp_temp_variable = { var = t_ob max = 3 }
+	clamp_temp_variable = { var = t_os max = 3 }
+	clamp_temp_variable = { var = t_op max = 3 }
+	clamp_temp_variable = { var = t_of max = 3 }
+	set_temp_variable = { t_chance = t_ob }
+	add_to_temp_variable = { t_chance = t_os }
+	add_to_temp_variable = { t_chance = t_op }
+	add_to_temp_variable = { t_chance = t_of }
+	divide_temp_variable = { t_chance = 4 }
+	subtract_from_temp_variable = { t_chance = 1 }
+	clamp_temp_variable = { var = t_chance min = 0 max = 1 }
+	set_variable = { PUSSR_ci_last_chance = t_chance }
+}
+
+# COUNTRY scope: the country asked. The chance is its opinion of the Soviet Union (5d, 6d, 10e, 18b): opinion / 100
+PUSSR_ci_opinion_chance_effect = {
+	set_temp_variable = { t_chance = opinion@SOV }
+	divide_temp_variable = { t_chance = 100 }
+	clamp_temp_variable = { var = t_chance min = 0 max = 1 }
+	set_variable = { PUSSR_ci_last_chance = t_chance }
+}
+
+# COUNTRY scope: the lot of the country asked by the chance t_chance: yes - the flag PUSSR_ci_yes for 30 days
+PUSSR_ci_draw_lot_effect = {
+	clr_country_flag = PUSSR_ci_yes
+	set_temp_variable_to_random = t_roll
+	if = {
+		limit = { check_variable = { t_roll < t_chance } }
+		set_country_flag = { flag = PUSSR_ci_yes value = 1 days = 30 }
+	}
+}
+
+# pussr.810, option a. COUNTRY scope: the country that accepted the bases. Lithuania, Latvia and Estonia are annexed
+# at once, "as the historical path" (3h); the others give military access, docking rights and a non-aggression pact
+PUSSR_ci_bases_accepted_effect = {
+	if = {
+		limit = {
+			OR = {
+				original_tag = LIT
+				original_tag = LAT
+				original_tag = EST
+			}
+		}
+		SOV = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	else = {
+		set_country_flag = PUSSR_ci_bases
+		give_military_access = SOV
+		diplomatic_relation = {
+			country = SOV
+			relation = docking_rights
+			active = yes
+		}
+		diplomatic_relation = {
+			country = SOV
+			relation = non_aggression_pact
+			active = yes
+		}
+	}
+}
+
+# COUNTRY scope: a member of the Comecon. The variant of the modifier follows its status (7-9): a subject of the
+# Soviet Union gets the variant of a subject, the others the variant of an independent country. Called when it joins,
+# when it becomes our puppet and every week
+PUSSR_comecon_refresh_effect = {
+	if = {
+		limit = {
+			has_country_flag = PUSSR_ci_comecon
+			is_subject_of = SOV
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = PUSSR_ci_comecon }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier }
+		}
+	}
+}
+
+# Every week (on_weekly_SOV, after 107): the clocks "60 days after" (5h, 6g): a flag without days is set when a
+# country becomes communist (PUSSR_ci_red_since) or joins our faction (PUSSR_ci_ally_since) and cleared when it stops;
+# the decisions read how long the flag stands. The Comecon modifiers follow the status of their countries
+PUSSR_ci_weekly_clocks_effect = {
+	every_other_country = {
+		limit = {
+			OR = {
+				AND = {
+					has_government = communism
+					NOT = { has_country_flag = PUSSR_ci_red_since }
+				}
+				AND = {
+					NOT = { has_government = communism }
+					has_country_flag = PUSSR_ci_red_since
+				}
+				AND = {
+					is_in_faction_with = SOV
+					NOT = { has_country_flag = PUSSR_ci_ally_since }
+				}
+				AND = {
+					NOT = { is_in_faction_with = SOV }
+					has_country_flag = PUSSR_ci_ally_since
+				}
+				has_country_flag = PUSSR_ci_comecon
+			}
+		}
+		if = {
+			limit = { has_government = communism NOT = { has_country_flag = PUSSR_ci_red_since } }
+			set_country_flag = PUSSR_ci_red_since
+		}
+		else_if = {
+			limit = { NOT = { has_government = communism } has_country_flag = PUSSR_ci_red_since }
+			clr_country_flag = PUSSR_ci_red_since
+		}
+		if = {
+			limit = { is_in_faction_with = SOV NOT = { has_country_flag = PUSSR_ci_ally_since } }
+			set_country_flag = PUSSR_ci_ally_since
+		}
+		else_if = {
+			limit = { NOT = { is_in_faction_with = SOV } has_country_flag = PUSSR_ci_ally_since }
+			clr_country_flag = PUSSR_ci_ally_since
+		}
+		PUSSR_comecon_refresh_effect = yes
+	}
+}

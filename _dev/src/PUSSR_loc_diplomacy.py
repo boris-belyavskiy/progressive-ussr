@@ -236,6 +236,125 @@ SECTIONS = [
          'by §G0.15§! a day (twice as fast with our bases there), and we spend as much political power a day.'),
         ('PUSSR_ci_support_dynamic_modifier', 'Советское влияние', 'Soviet Influence'),
     ]),
+    ('Open influence', [
+        ('PUSSR_ci_military_bases', 'Разместить военные базы', 'Place Military Bases'),
+        ('PUSSR_ci_military_bases_desc',
+         'Через 14 дней §Y[FROM.GetNameDef]§! получит предложение разместить у себя советские базы: проход войск, '
+         'авиации и флота и пакт о ненападении. Шанс согласия зависит от соотношения мощи нашего альянса и её '
+         'альянса. Нужно не меньше §Y25%§! поддержки коммунизма в стране.',
+         'In 14 days §Y[FROM.GetNameDef]§! will be offered Soviet bases: passage of troops, planes and ships and a '
+         'non-aggression pact. The chance that it accepts depends on the power of our faction against its faction. '
+         'At least §Y25%§! support of communism in the country is needed.'),
+        ('PUSSR_ci_press_government', 'Надавить на правительство', 'Press the Government'),
+        ('PUSSR_ci_press_government_desc',
+         'Через 14 дней в стране §Y[FROM.GetNameDef]§! пройдёт народный референдум о смене правительства. Нужно '
+         'больше §Y50%§! поддержки коммунизма в стране.',
+         'In 14 days a people\'s referendum on a change of government will be held in §Y[FROM.GetNameDef]§!. More '
+         'than §Y50%§! support of communism in the country is needed.'),
+        ('PUSSR_ci_invite_comintern', 'Пригласить в Коминтерн', 'Invite to the Comintern'),
+        ('PUSSR_ci_invite_comintern_desc',
+         'Через 14 дней §Y[FROM.GetNameDef]§! получит приглашение в наш альянс; если она состоит в другом альянсе, '
+         'то, согласившись, перейдёт к нам. Шанс согласия зависит от её мнения о нас. Страна должна быть '
+         'независимой и коммунистической не меньше 60 дней.',
+         'In 14 days §Y[FROM.GetNameDef]§! will be invited to our faction; if it is in another faction, it comes over '
+         'to us when it accepts. The chance depends on its opinion of us. The country must be independent and '
+         'communist for at least 60 days.'),
+        ('PUSSR_ci_invite_comecon', 'Пригласить в СЭВ', 'Invite to the Comecon'),
+        ('PUSSR_ci_invite_comecon_desc',
+         'Через 14 дней §Y[FROM.GetNameDef]§! получит приглашение в Совет экономической взаимопомощи. Шанс '
+         'согласия зависит от её мнения о нас. Страна должна быть в нашем альянсе не меньше 60 дней.',
+         'In 14 days §Y[FROM.GetNameDef]§! will be invited to the Council for Mutual Economic Assistance. The chance '
+         'depends on its opinion of us. The country must be in our faction for at least 60 days.'),
+        ('PUSSR_ci_invite_integration', 'Приглашение к интеграции', 'Invitation to Integration'),
+        ('PUSSR_ci_invite_integration_desc',
+         'Через 60 дней §Y[FROM.GetNameDef]§! получит предложение стать нашей марионеткой. Шанс согласия равен '
+         'её мнению о нас. Страна должна быть в СЭВ не меньше 60 дней.',
+         'In 60 days §Y[FROM.GetNameDef]§! will be offered to become our puppet. The chance equals its opinion of us. '
+         'The country must be in the Comecon for at least 60 days.'),
+        ('PUSSR_ci_sovietise_economy', 'Советизировать экономику', 'Sovietise the Economy'),
+        ('PUSSR_ci_sovietise_economy_desc',
+         'Через 60 дней наша марионетка §Y[FROM.GetNameDef]§! получит закон §Y$PUSSR_socialist_economy$§!, который '
+         'всегда будет таким же, как у нас.',
+         'In 60 days our puppet §Y[FROM.GetNameDef]§! will get the law §Y$PUSSR_socialist_economy$§!, always the same '
+         'as ours.'),
+        ('PUSSR_comecon_dynamic_modifier', 'СЭВ', 'Comecon'),
+        ('PUSSR_comecon_subject_dynamic_modifier', 'СЭВ', 'Comecon'),
+        ('PUSSR_ci_comecon_joined_tt',
+         'Получаем модификатор §YСЭВ§!:\nФабрики, производящие товары народного потребления: §G-15%§!',
+         'We get the modifier §YComecon§!:\nConsumer Goods Factories: §G-15%§!'),
+        ('pussr.810.t', 'Советские базы', 'Soviet Bases'),
+        ('pussr.810.d',
+         'Москва предлагает разместить в нашей стране советские военные базы: проход войск, авиации и флота и пакт '
+         'о ненападении. Советский Союз силён, и отказ может дорого нам обойтись.',
+         'Moscow offers to place Soviet military bases in our country: passage of troops, planes and ships and a '
+         'non-aggression pact. The Soviet Union is strong, and a refusal may cost us dearly.'),
+        ('pussr.810.a', 'Согласиться', 'Agree'),
+        ('pussr.810.b', 'Отказать', 'Refuse'),
+        ('pussr.811.t', 'Базы согласованы', 'The Bases Are Agreed'),
+        ('pussr.811.d', 'Правительство §Y[FROM.GetNameDef]§! согласилось на наши условия.',
+         'The government of §Y[FROM.GetNameDef]§! has agreed to our terms.'),
+        ('pussr.811.a', 'Хорошо', 'Good'),
+        ('pussr.812.t', 'Отказ в базах', 'The Bases Are Refused'),
+        ('pussr.812.d', 'Правительство §Y[FROM.GetNameDef]§! отвергло наше предложение. Отношения ухудшились.',
+         'The government of §Y[FROM.GetNameDef]§! has turned down our offer. Relations have worsened.'),
+        ('pussr.812.a', 'Жаль', 'A pity'),
+        ('pussr.820.t', 'Народный референдум', 'A People\'s Referendum'),
+        ('pussr.820.d',
+         'Под давлением улицы и Москвы правительство вынесло на референдум вопрос о смене власти. Народ высказался '
+         'за правительство коммунистов, которое будет проводить всеобщие выборы раз в четыре года.',
+         'Under the pressure of the street and of Moscow the government has put the change of power to a referendum. '
+         'The people have voted for a communist government that will hold general elections every four years.'),
+        ('pussr.820.a', 'Воля народа', 'The will of the people'),
+        ('pussr.821.t', 'Референдум прошёл', 'The Referendum Is Over'),
+        ('pussr.821.d', 'В стране §Y[FROM.GetNameDef]§! к власти пришли коммунисты.',
+         'The communists have come to power in §Y[FROM.GetNameDef]§!.'),
+        ('pussr.821.a', 'Отлично', 'Excellent'),
+        ('pussr.830.t', 'Приглашение в Коминтерн', 'An Invitation to the Comintern'),
+        ('pussr.830.d',
+         'Советский Союз приглашает нас вступить в Коминтерн. Если мы состоим в другом альянсе, нам придётся его '
+         'покинуть.',
+         'The Soviet Union invites us to join the Comintern. If we are in another faction, we will have to leave it.'),
+        ('pussr.830.a', 'Вступить', 'Join'),
+        ('pussr.830.b', 'Отказаться', 'Decline'),
+        ('pussr.831.t', 'Новый член Коминтерна', 'A New Member of the Comintern'),
+        ('pussr.831.d', '§Y[FROM.GetNameDef]§! вступила в Коминтерн.', '§Y[FROM.GetNameDef]§! has joined the Comintern.'),
+        ('pussr.831.a', 'Добро пожаловать', 'Welcome'),
+        ('pussr.832.t', 'Отказ от вступления', 'The Invitation Is Declined'),
+        ('pussr.832.d', '§Y[FROM.GetNameDef]§! отклонила приглашение в Коминтерн.',
+         '§Y[FROM.GetNameDef]§! has declined the invitation to the Comintern.'),
+        ('pussr.832.a', 'Жаль', 'A pity'),
+        ('pussr.840.t', 'Приглашение в СЭВ', 'An Invitation to the Comecon'),
+        ('pussr.840.d',
+         'Советский Союз приглашает нас в Совет экономической взаимопомощи: общие планы, взаимные поставки и '
+         'помощь в производстве товаров для населения.',
+         'The Soviet Union invites us to the Council for Mutual Economic Assistance: common plans, mutual deliveries '
+         'and help in producing goods for the population.'),
+        ('pussr.840.a', 'Вступить', 'Join'),
+        ('pussr.840.b', 'Отказаться', 'Decline'),
+        ('pussr.841.t', 'Новый член СЭВ', 'A New Member of the Comecon'),
+        ('pussr.841.d', '§Y[FROM.GetNameDef]§! вступила в СЭВ.', '§Y[FROM.GetNameDef]§! has joined the Comecon.'),
+        ('pussr.841.a', 'Хорошо', 'Good'),
+        ('pussr.842.t', 'Отказ от СЭВ', 'The Comecon Is Declined'),
+        ('pussr.842.d', '§Y[FROM.GetNameDef]§! отклонила приглашение в СЭВ.',
+         '§Y[FROM.GetNameDef]§! has declined the invitation to the Comecon.'),
+        ('pussr.842.a', 'Жаль', 'A pity'),
+        ('pussr.850.t', 'Предложение интеграции', 'An Offer of Integration'),
+        ('pussr.850.d',
+         'Москва предлагает нам войти в советскую систему: оборону и внешнюю политику берёт на себя Советский Союз, '
+         'а наша экономика будет работать вместе с советской.',
+         'Moscow offers us a place in the Soviet system: the Soviet Union takes over our defence and foreign policy, '
+         'and our economy will work together with the Soviet one.'),
+        ('pussr.850.a', 'Принять', 'Accept'),
+        ('pussr.850.b', 'Отказаться', 'Decline'),
+        ('pussr.851.t', 'Интеграция принята', 'The Integration Is Accepted'),
+        ('pussr.851.d', '§Y[FROM.GetNameDef]§! вошла в советскую систему.',
+         '§Y[FROM.GetNameDef]§! has joined the Soviet system.'),
+        ('pussr.851.a', 'Отлично', 'Excellent'),
+        ('pussr.852.t', 'Интеграция отклонена', 'The Integration Is Declined'),
+        ('pussr.852.d', '§Y[FROM.GetNameDef]§! отклонила наше предложение.',
+         '§Y[FROM.GetNameDef]§! has declined our offer.'),
+        ('pussr.852.a', 'Жаль', 'A pity'),
+    ]),
     ('Mongolia', [
         ('PUSSR_ci_mongolia_offer_tt',
          '§YМонголии§! будет предложено стать нашей марионеткой. Шанс согласия зависит от её мнения о нас.',

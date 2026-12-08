@@ -21,6 +21,7 @@ on_actions = {
 				PUSSR_comintern_opinion_effect = yes
 				PUSSR_diplomacy_sync_economy_law_effect = yes
 				PUSSR_ci_cleanup_slots_effect = yes
+				PUSSR_ci_weekly_clocks_effect = yes
 			}
 		}
 	}
