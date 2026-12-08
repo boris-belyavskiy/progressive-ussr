@@ -6,13 +6,18 @@ on_actions = {
 	# every week after focus 107: the opinion of the communists (PUSSR_comintern_opinion_effect) follows who is
 	# communist; the law of the subjects follows the Soviet Union's (the AI may change a law of its own); a country
 	# that no longer exists leaves the slots of the tab "Comintern"
-	on_weekly_SOV = {
+	# the allies of before the civil war come back the next day (the game refuses them only in the tick of the split)
+	on_daily_SOV = {
 		effect = {
-			# the allies of before the civil war come back (the game refuses them only in the tick of the split)
 			if = {
 				limit = { has_country_flag = PUSSR_ci_allies_pending }
 				PUSSR_ci_retry_allies_effect = yes
 			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
 			if = {
 				limit = { has_completed_focus = PUSSR_comintern }
 				PUSSR_comintern_opinion_effect = yes

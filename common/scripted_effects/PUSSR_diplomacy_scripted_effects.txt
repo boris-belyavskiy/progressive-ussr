@@ -161,7 +161,7 @@ PUSSR_diplomacy_sync_economy_law_effect = {
 # faction (again, if the split took it away) and the Stalinists are in none. The engine drops the allies from the
 # faction at the split and does not let them back in the same tick ("while nations are at war"); a week later, the
 # civil war still going on, it does (test B, 7 December). So they are kept in the array PUSSR_ci_allies_before and
-# come back with the weekly PUSSR_ci_retry_allies_effect, while the flag PUSSR_ci_allies_pending stands.
+# come back with PUSSR_ci_retry_allies_effect, tried every day (on_daily_SOV) while the flag PUSSR_ci_allies_pending stands.
 # ---------------------------------------------------------------------------
 PUSSR_civil_war_remember_faction_effect = {
 	clear_array = PUSSR_ci_allies_before
@@ -203,7 +203,7 @@ PUSSR_civil_war_keep_faction_effect = {
 
 # The allies of before the split that are not with us yet come back to our faction; a country that no longer exists,
 # is at war with us or is already with us leaves the list. Tried at the split (the game refuses in that tick and
-# writes it to error.log) and every week after it (on_weekly_SOV).
+# writes it to error.log) and every day after it (on_daily_SOV).
 PUSSR_ci_retry_allies_effect = {
 	if = {
 		limit = { is_in_faction = no }
@@ -658,8 +658,11 @@ PUSSR_ci_support_resistance_effect = {
 			limit = { has_active_resistance = no }
 			start_resistance = yes
 		}
-		add_compliance = -25
-		add_resistance = 10
+		if = {
+			limit = { has_active_resistance = yes }
+			add_compliance = -25
+			add_resistance = 10
+		}
 		add_dynamic_modifier = {
 			modifier = PUSSR_ci_resistance_state_modifier
 			scope = THIS.owner
@@ -686,7 +689,10 @@ PUSSR_ci_deliver_weapons_effect = {
 			limit = { has_active_resistance = no }
 			start_resistance = yes
 		}
-		add_resistance = 30
+		if = {
+			limit = { has_active_resistance = yes }
+			add_resistance = 30
+		}
 	}
 }
 
@@ -790,9 +796,10 @@ PUSSR_ci_buyout_refused_effect = {
 	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refused_opinion }
 	set_country_flag = { flag = PUSSR_ci_buyout_wait value = 1 days = 180 }
 	SOV = {
-		create_wargoal = {
+		create_wargoal = { # the states of the war goal: as the vanilla afghanistan.txt (without them no war goal, run Z)
 			type = take_claimed_state
 			target = ROOT
+			generator = owned_states
 			expire = 180
 		}
 	}

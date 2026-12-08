@@ -5,37 +5,24 @@ on_actions = {
 			if = {
 				limit = { original_tag = SOV }
 				log = "PUSSRTEST B ok: election [GetDateText] in [THIS.GetTag] leader=[THIS.GetLeader]"
-			}
-		}
-	}
-	# the allies of the Comintern after the split (07.12.2026): the game drops them at the split and refuses them in
-	# that tick; the weekly try of the mod puts them back while the civil war goes on (the first run with a direct
-	# try showed it works a week later)
-	on_weekly_SOV = {
-		effect = {
-			if = {
-				limit = { has_variable = PUSSR_t_step }
-				add_to_variable = { PUSSR_t_step = 1 }
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_step = 2 } }
+				# the allies of the Comintern (07.12.2026): the election comes on the 2nd of January at 1 o'clock, after the
+				# daily try of the mod (the game stops after it: a window for the player)
 				if = {
 					limit = {
+						tag = SOV
 						is_faction_leader = yes
 						MON = { is_in_faction_with = SOV }
 						NOT = { has_country_flag = PUSSR_ci_allies_pending }
 					}
-					log = "PUSSRTEST B ok: two weeks after the split Mongolia is back in our Comintern"
+					log = "PUSSRTEST B ok: the day after the split Mongolia is back in our Comintern"
 				}
-				else = {
-					log = "PUSSRTEST ERROR two weeks after the split Mongolia is back in our Comintern: NOT true"
+				else_if = {
+					limit = { tag = SOV }
+					log = "PUSSRTEST ERROR the day after the split Mongolia is back in our Comintern: NOT true"
 				}
-				if = { limit = { has_civil_war = yes } log = "PUSSRTEST B the civil war still goes on" }
-				log = "PUSSRTEST B done"
 			}
 		}
 	}
-
 	on_startup = {
 		effect = {
 			SOV = {
@@ -164,7 +151,6 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR we lead the Comintern after the split; Mongolia is with us or waits to come back: NOT true"
 				}
-				set_variable = { PUSSR_t_step = 0 }
 				if = { limit = { is_in_faction = yes } log = "PUSSRTEST B after war start: in a faction yes" }
 				else = { log = "PUSSRTEST B after war start: in a faction no" }
 				if = { limit = { is_faction_leader = yes } log = "PUSSRTEST B after war start: faction leader yes" }
