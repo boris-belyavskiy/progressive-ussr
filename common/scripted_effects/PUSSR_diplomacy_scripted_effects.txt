@@ -324,18 +324,29 @@ PUSSR_ci_add_security_effect = {
 
 # COUNTRY scope: the country to remove. Free; what the decisions gave it stays (1d)
 PUSSR_ci_remove_open_effect = {
-	SOV = { remove_from_array = { array = PUSSR_ci_open value = PREV } }
+	SOV = {
+		if = {
+			limit = { is_in_array = { array = PUSSR_ci_open value = PREV } }
+			remove_from_array = { array = PUSSR_ci_open value = PREV }
+		}
+	}
 }
 PUSSR_ci_remove_covert_effect = {
 	SOV = {
-		remove_from_array = { array = PUSSR_ci_covert value = PREV }
-		PUSSR_ci_refresh_nations_effect = yes
+		if = {
+			limit = { is_in_array = { array = PUSSR_ci_covert value = PREV } }
+			remove_from_array = { array = PUSSR_ci_covert value = PREV }
+			PUSSR_ci_refresh_nations_effect = yes
+		}
 	}
 }
 PUSSR_ci_remove_security_effect = {
 	SOV = {
-		remove_from_array = { array = PUSSR_ci_security value = PREV }
-		PUSSR_ci_refresh_security_states_effect = yes
+		if = {
+			limit = { is_in_array = { array = PUSSR_ci_security value = PREV } }
+			remove_from_array = { array = PUSSR_ci_security value = PREV }
+			PUSSR_ci_refresh_security_states_effect = yes
+		}
 	}
 }
 
@@ -643,6 +654,10 @@ PUSSR_ci_mark_nation_busy_effect = {
 PUSSR_ci_support_resistance_effect = {
 	every_core_state = {
 		limit = { PUSSR_ci_covert_state = yes }
+		if = {
+			limit = { has_active_resistance = no }
+			start_resistance = yes
+		}
 		add_compliance = -25
 		add_resistance = 10
 		add_dynamic_modifier = {
@@ -667,6 +682,10 @@ PUSSR_ci_deliver_weapons_effect = {
 	add_to_variable = { PUSSR_ci_arms = 1 }
 	every_core_state = {
 		limit = { PUSSR_ci_covert_state = yes }
+		if = {
+			limit = { has_active_resistance = no }
+			start_resistance = yes
+		}
 		add_resistance = 30
 	}
 }
