@@ -3,7 +3,8 @@
 # Built like the vanilla five year plan (a dynamic modifier on variables): the
 # social focuses add to the variables, so their bonuses pile up.
 #   focus 14  PUSSR_sol_conscription   17  PUSSR_sol_max_eff
-#   focus 19  PUSSR_sol_cg, PUSSR_sol_research, PUSSR_sol_pol_adv
+#   focus 18  PUSSR_sol_noncore_mp
+#   focus 19  PUSSR_sol_research, PUSSR_sol_pol_adv
 #   focus 23  PUSSR_sol_cg, PUSSR_sol_factory, PUSSR_sol_dockyard
 #   focus 21  PUSSR_sol_intel, PUSSR_sol_surrender
 #   focus 22  PUSSR_sol_operative
@@ -14,6 +15,7 @@ PUSSR_soviet_solidarity = {
 	icon = GFX_idea_generic_pp_unity_bonus
 
 	conscription = PUSSR_sol_conscription
+	non_core_manpower = PUSSR_sol_noncore_mp
 	production_factory_max_efficiency_factor = PUSSR_sol_max_eff
 	consumer_goods_factor = PUSSR_sol_cg
 	research_speed_factor = PUSSR_sol_research

@@ -83,7 +83,7 @@ PUSSR_lessons_of_war_effect = {
 		set_variable = { PUSSR_low_supply = 0 }
 		set_variable = { PUSSR_low_org = 0 }
 		set_variable = { PUSSR_low_recovery = 0 }
-		set_variable = { PUSSR_low_amphibious = 0 }
+		set_variable = { PUSSR_low_planning_speed = 0 }
 		set_variable = { PUSSR_low_breakthrough = 0 }
 		set_variable = { PUSSR_low_reinforce = 0 }
 	}

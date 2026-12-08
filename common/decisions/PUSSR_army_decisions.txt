@@ -7,7 +7,7 @@
 ###############################################################################
 PUSSR_army_exercises_category = {
 
-	# British method: 5000 rifles, 500 support equipment; amphibious invasion speed +20%
+	# British method: 5000 rifles, 500 support equipment; planning speed +10% (07.12.2026; amphibious +20% before)
 	PUSSR_exercise_british = {
 		priority = 40
 		icon = generic_army_support
@@ -46,7 +46,7 @@ PUSSR_army_exercises_category = {
 		remove_effect = {
 			set_country_flag = PUSSR_exercise_british_done
 			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_amphibious = 0.2 }
+			add_to_variable = { PUSSR_low_planning_speed = 0.1 }
 			force_update_dynamic_modifier = yes
 		}
 	}

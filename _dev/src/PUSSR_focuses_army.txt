@@ -45,7 +45,7 @@ focus = {
 	}
 }
 
-# 57. Revision of the Doctrine and the Mobilisation (70 days) - 750 thousand soldiers; the Red Army: experience +5%,
+# 57. Revision of the Doctrine and the Mobilisation (70 days) - 1.2 million soldiers; the Red Army: experience +5%,
 # organisation +5%, doctrine mastery +5%, the conscription factor +10%
 focus = {
 	id = PUSSR_doctrine_review
@@ -59,7 +59,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_army_manpower = { size > 749999 }
+		has_army_manpower = { size > 1199999 }
 	}
 
 	search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -310,7 +310,7 @@ focus = {
 	}
 }
 
-# 64. Army Reorganisation (70 days) - the vanilla SOV_military_reorganization: 1 million soldiers, a debuff for the time
+# 64. Army Reorganisation (70 days) - the vanilla SOV_military_reorganization: 1.5 million soldiers (07.12.2026; 1 million before), a debuff for the time
 # of the focus (a spirit from the start of the focus to its end; the focus cannot be cancelled by hand), army experience
 # +50, command power +25, the design cost of infantry and artillery -10%; the author adds doctrine mastery +5%.
 # If the vanilla focus is done, only the author's line is given (so no bypass).
@@ -326,7 +326,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_army_manpower = { size > 999999 }
+		has_army_manpower = { size > 1499999 }
 	}
 	continue_if_invalid = yes
 

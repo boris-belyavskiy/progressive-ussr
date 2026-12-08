@@ -131,11 +131,12 @@ SECTIONS = [
         ('PUSSR_solidarity_unions_tt',
          '$PUSSR_solidarity_intro$\n£prod_eff_cap Макс. эффективность производства: §G+5,00%§!',
          '$PUSSR_solidarity_intro$\n£prod_eff_cap Production Efficiency Cap: §G+5.00%§!'),
+        ('PUSSR_solidarity_ethnic_tt',
+         '$PUSSR_solidarity_intro$\n$MODIFIER_GLOBAL_NON_CORE_MANPOWER$: §G+15,00%§!',
+         '$PUSSR_solidarity_intro$\n$MODIFIER_GLOBAL_NON_CORE_MANPOWER$: §G+15.00%§!'),
         ('PUSSR_solidarity_education_tt',
-         '$PUSSR_solidarity_intro$\nФабрики, производящие товары народного потребления: §R+5,0%§!\n'
-         'Скорость исследований: §G+4,0%§!\nЗатраты на политического советника: §G-50%§!',
-         '$PUSSR_solidarity_intro$\nConsumer Goods Factories: §R+5.0%§!\nResearch Speed: §G+4.0%§!\n'
-         'Political Advisor Cost: §G-50%§!'),
+         '$PUSSR_solidarity_intro$\nСкорость исследований: §G+4,0%§!\nЗатраты на политического советника: §G-50%§!',
+         '$PUSSR_solidarity_intro$\nResearch Speed: §G+4.0%§!\nPolitical Advisor Cost: §G-50%§!'),
         ('PUSSR_solidarity_committees_tt',
          '$PUSSR_solidarity_intro$\nФабрики, производящие товары народного потребления: §R+5,0%§!\n'
          'Объем заводского производства: §G+5,00%§!\nПроизводительность верфи: §G+5,00%§!',

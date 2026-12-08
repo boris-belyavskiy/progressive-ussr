@@ -158,6 +158,11 @@ focus = {
 
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_cultural_integration_unlocked_tt
+		custom_effect_tooltip = PUSSR_solidarity_ethnic_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sol_noncore_mp = 0.15 }
+			force_update_dynamic_modifier = yes
+		}
 	}
 }
 
@@ -182,7 +187,6 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_solidarity_education_tt
 		hidden_effect = {
-			add_to_variable = { PUSSR_sol_cg = 0.05 }
 			add_to_variable = { PUSSR_sol_research = 0.04 }
 			add_to_variable = { PUSSR_sol_pol_adv = -0.5 }
 			force_update_dynamic_modifier = yes

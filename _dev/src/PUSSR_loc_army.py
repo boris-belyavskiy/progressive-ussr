@@ -184,9 +184,9 @@ SECTIONS = [
         ('PUSSR_exercise_british', 'Провести учения по британской методике', 'Hold Exercises after the British Method'),
         ('PUSSR_exercise_british_desc',
          'Стоимость: 50 политической власти, 5000 винтовок, 500 дополнительного оснащения. По завершении «Уроки '
-         'войны»: скорость десантной высадки +20%.',
-         'Cost: 50 political power, 5000 rifles, 500 support equipment. On completion "Lessons of War": amphibious '
-         'invasion speed +20%.'),
+         'войны»: скорость планирования +10%.',
+         'Cost: 50 political power, 5000 rifles, 500 support equipment. On completion "Lessons of War": planning '
+         'speed +10%.'),
         ('PUSSR_exercise_american', 'Провести учения по американской методике', 'Hold Exercises after the American Method'),
         ('PUSSR_exercise_american_desc',
          'Стоимость: 50 политической власти, 5000 винтовок, 500 артиллерийских орудий. По завершении «Уроки '

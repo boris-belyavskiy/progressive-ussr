@@ -52,7 +52,7 @@ PUSSR_red_army_dynamic_modifier = {
 # The national spirit "Lessons of War" (new, the author, 6 December: "adds / changes the modifier"; the lines pile
 # up, "everything piles up"). Built like the spirits above: the focuses "Study the ... Experience" (59-62) and the
 # decisions "Hold exercises after the ... method" add to the variables PUSSR_low_*.
-#   focus 59 British  PUSSR_low_planning +10%        decision British   PUSSR_low_amphibious +20%
+#   focus 59 British  PUSSR_low_planning +10%        decision British   PUSSR_low_planning_speed +10%
 #   focus 60 American supply consumption -10%         decision American  armour piercing +10% (hidden idea,
 #   focus 61 German   PUSSR_low_org +5%                                  PUSSR_exercise_american_ns, a text line)
 #   focus 62 Japanese PUSSR_low_recovery +10%         decision German    PUSSR_low_breakthrough +10%
@@ -70,7 +70,7 @@ PUSSR_lessons_of_war_dynamic_modifier = {
 	supply_consumption_factor = PUSSR_low_supply
 	army_org_factor = PUSSR_low_org
 	army_morale_factor = PUSSR_low_recovery
-	amphibious_invasion = PUSSR_low_amphibious
+	planning_speed = PUSSR_low_planning_speed
 	breakthrough_factor = PUSSR_low_breakthrough
 	land_reinforce_rate = PUSSR_low_reinforce
 }
