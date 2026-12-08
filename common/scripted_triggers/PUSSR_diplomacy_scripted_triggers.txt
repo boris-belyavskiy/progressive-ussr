@@ -34,6 +34,9 @@ PUSSR_ci_country_busy = {
 		has_country_flag = PUSSR_ci_busy_comecon
 		has_country_flag = PUSSR_ci_busy_integration
 		has_country_flag = PUSSR_ci_busy_sovietise
+		has_country_flag = PUSSR_ci_busy_covert
+		has_country_flag = PUSSR_ci_busy_revision
+		has_country_flag = PUSSR_ci_busy_buyout
 	}
 }
 
@@ -43,5 +46,18 @@ PUSSR_ci_security_target_ok = {
 	OR = {
 		is_neighbor_of = SOV
 		any_owned_state = { is_coastal = yes }
+	}
+}
+
+# STATE scope: a state that a country of a covert slot owns and that is not its core (a state of a people under it)
+PUSSR_ci_covert_state = {
+	NOT = { is_core_of = OWNER }
+	owner = { is_in_array = { array = SOV.PUSSR_ci_covert value = THIS } }
+}
+
+# COUNTRY scope (existing or not): a people with states under a country of a covert slot
+PUSSR_ci_nation_in_covert = {
+	any_core_state = {
+		PUSSR_ci_covert_state = yes
 	}
 }

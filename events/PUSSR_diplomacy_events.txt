@@ -417,3 +417,83 @@ country_event = {
 		name = pussr.852.a
 	}
 }
+
+# ---------------------------------------------------------------------------
+# 860. "Buy Out a Strategic Region" (17): the Soviet Union offers to buy every state of the country that it claims.
+#      The chance as for the bases (PUSSR_ci_power_chance_effect); Finland as in the vanilla demand of Leningrad
+#      (finland.1, 17i). Accepted: the states go to the Soviet Union, "Buy-out of a Region" for 90 days to both.
+#      Refused: opinion -50, a war goal of the Soviet Union for 180 days.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.860
+	title = pussr.860.t
+	desc = pussr.860.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { original_tag = FIN }
+				PUSSR_ci_finland_chance_effect = yes
+			}
+			else = {
+				PUSSR_ci_power_chance_effect = yes
+			}
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.860.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev860_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev860_b }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_accepted_tt
+		hidden_effect = {
+			PUSSR_ci_buyout_accepted_effect = yes
+			SOV = { country_event = { id = pussr.861 hours = 6 } }
+		}
+	}
+
+	option = {
+		name = pussr.860.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev860_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev860_a }
+		}
+		PUSSR_ci_buyout_refused_effect = yes
+		hidden_effect = {
+			SOV = { country_event = { id = pussr.862 hours = 6 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.861
+	title = pussr.861.t
+	desc = pussr.861.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.861.a
+	}
+}
+
+country_event = {
+	id = pussr.862
+	title = pussr.862.t
+	desc = pussr.862.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.862.a
+	}
+}

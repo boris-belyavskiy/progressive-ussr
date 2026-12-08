@@ -355,6 +355,71 @@ SECTIONS = [
          '§Y[FROM.GetNameDef]§! has declined our offer.'),
         ('pussr.852.a', 'Жаль', 'A pity'),
     ]),
+    ('Covert influence and security', [
+        ('PUSSR_ci_support_resistance', 'Поддержать национальное сопротивление: [FROM.GetAdjective]',
+         'Support the National Resistance: [FROM.GetAdjective]'),
+        ('PUSSR_ci_support_resistance_desc',
+         'Через 30 дней во всех регионах, где народ §Y[FROM.GetNameDef]§! живёт под властью страны тайного '
+         'влияния, согласие с властью упадёт, сопротивление вырастет, а следующий год оно будет расти быстрее. '
+         'Пока решение идёт, производительность заводов ниже.',
+         'In 30 days, in every state where the people of §Y[FROM.GetNameDef]§! live under a country of covert '
+         'influence, compliance will fall, resistance will grow, and for a year it will grow faster. While the '
+         'decision runs, factory output is lower.'),
+        ('PUSSR_ci_cost_cp_25', '£command_power §Y25§!', '£command_power §Y25§!'),
+        ('PUSSR_ci_cost_cp_25_blocked', '£command_power §R25§!', '£command_power §R25§!'),
+        ('PUSSR_ci_cost_cp_25_tooltip', 'Стоит §Y25§! командования', 'Costs §Y25§! command power'),
+        ('PUSSR_ci_supply_weapons', 'Поставка оружия движению сопротивления: [FROM.GetAdjective]',
+         'Supply Weapons to the Resistance: [FROM.GetAdjective]'),
+        ('PUSSR_ci_supply_weapons_desc',
+         'Через 60 дней с нашего склада уйдут 5000 винтовок, 1000 единиц дополнительного оснащения, 500 орудий, '
+         '100 грузовиков и 10 поездов. Сопротивление народа §Y[FROM.GetNameDef]§! вырастет сразу, а оружие он '
+         'получит, когда поднимет восстание и станет страной. Пока решение идёт, мы тратим §Y0,15§! '
+         'политической власти в день.',
+         'In 60 days 5000 rifles, 1000 support equipment, 500 guns, 100 trucks and 10 trains will leave our '
+         'stockpile. The resistance of the people of §Y[FROM.GetNameDef]§! grows at once, and it gets the weapons '
+         'when it rises and becomes a country. While the decision runs we spend §Y0.15§! political power a day.'),
+        ('PUSSR_ci_security_revision', 'Ревизия системы безопасности: [FROM.GetName]',
+         'Revision of the Security System: [FROM.GetName]'),
+        ('PUSSR_ci_security_revision_desc',
+         'Через 30 дней Советский Союз заявит претензию на регион §Y[FROM.GetName]§!.',
+         'In 30 days the Soviet Union will claim §Y[FROM.GetName]§!.'),
+        ('PUSSR_ci_buyout', 'Выкуп стратегического региона', 'Buy Out a Strategic Region'),
+        ('PUSSR_ci_buyout_desc',
+         'Через 30 дней §Y[FROM.GetNameDef]§! получит предложение продать нам все регионы, на которые у нас есть '
+         'претензии. Шанс согласия зависит от соотношения мощи наших альянсов. Отказ испортит отношения и даст нам '
+         'цель войны на 180 дней.',
+         'In 30 days §Y[FROM.GetNameDef]§! will be offered to sell us every state we claim. The chance depends on the '
+         'power of our factions. A refusal spoils relations and gives us a war goal for 180 days.'),
+        ('PUSSR_ci_resistance_state_modifier', 'Советская поддержка сопротивления',
+         'Soviet Support for the Resistance'),
+        ('PUSSR_ci_buyout_buyer_modifier', 'Выкуп региона', 'Buy-out of a Region'),
+        ('PUSSR_ci_buyout_seller_modifier', 'Выкуп региона', 'Buy-out of a Region'),
+        ('PUSSR_ci_buyout_accepted_tt',
+         'Все регионы, на которые у СССР есть претензии, переходят к СССР\nНа 90 дней: §YВыкуп региона§! — '
+         'фабрики, производящие товары народного потребления: меньше на столько фабрик, сколько СССР отдаёт на свои',
+         'Every state the USSR claims goes to the USSR\nFor 90 days: §YBuy-out of a Region§! - consumer goods '
+         'factories: fewer by as many factories as the USSR gives to its own'),
+        ('pussr.860.t', 'Выкуп региона', 'The Buy-out of a Region'),
+        ('pussr.860.d',
+         'Москва предлагает выкупить у нас земли, которые считает важными для своей безопасности. Взамен Советский '
+         'Союз на три месяца возьмёт на себя часть наших расходов на товары для населения. Отказ может обернуться '
+         'войной.',
+         'Moscow offers to buy from us the lands it considers vital for its security. In return the Soviet Union will '
+         'take over part of our spending on consumer goods for three months. A refusal may mean war.'),
+        ('pussr.860.a', 'Согласиться', 'Agree'),
+        ('pussr.860.b', 'Отказать', 'Refuse'),
+        ('pussr.861.t', 'Регион выкуплен', 'The Region Is Bought'),
+        ('pussr.861.d', '§Y[FROM.GetNameDef]§! согласилась продать нам спорные регионы.',
+         '§Y[FROM.GetNameDef]§! has agreed to sell us the disputed states.'),
+        ('pussr.861.a', 'Отлично', 'Excellent'),
+        ('pussr.862.t', 'Отказ в выкупе', 'The Buy-out Is Refused'),
+        ('pussr.862.d',
+         '§Y[FROM.GetNameDef]§! отказалась продать нам спорные регионы. Теперь у нас есть цель войны против неё на '
+         '180 дней.',
+         '§Y[FROM.GetNameDef]§! has refused to sell us the disputed states. Now we have a war goal against it for 180 '
+         'days.'),
+        ('pussr.862.a', 'Посмотрим', 'We shall see'),
+    ]),
     ('Mongolia', [
         ('PUSSR_ci_mongolia_offer_tt',
          '§YМонголии§! будет предложено стать нашей марионеткой. Шанс согласия зависит от её мнения о нас.',

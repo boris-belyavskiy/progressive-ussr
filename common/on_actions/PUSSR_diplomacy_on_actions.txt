@@ -8,12 +8,9 @@ on_actions = {
 	# that no longer exists leaves the slots of the tab "Comintern"
 	on_weekly_SOV = {
 		effect = {
-			# the allies of before the civil war come back when the game lets them (after the civil war)
+			# the allies of before the civil war come back (the game refuses them only in the tick of the split)
 			if = {
-				limit = {
-					has_country_flag = PUSSR_ci_allies_pending
-					has_civil_war = no
-				}
+				limit = { has_country_flag = PUSSR_ci_allies_pending }
 				PUSSR_ci_retry_allies_effect = yes
 			}
 			if = {
@@ -22,6 +19,9 @@ on_actions = {
 				PUSSR_diplomacy_sync_economy_law_effect = yes
 				PUSSR_ci_cleanup_slots_effect = yes
 				PUSSR_ci_weekly_clocks_effect = yes
+				PUSSR_ci_refresh_nations_effect = yes
+				PUSSR_ci_refresh_security_states_effect = yes
+				PUSSR_ci_weapons_to_new_states_effect = yes
 			}
 		}
 	}

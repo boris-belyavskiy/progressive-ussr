@@ -72,3 +72,36 @@ PUSSR_comecon_subject_dynamic_modifier = {
 	mic_to_overlord_factor = 0.5
 	autonomy_gain_trade_factor = -0.75
 }
+
+###############################################################################
+# Stage 4. "Support the National Resistance" (13): on a state of the people for a year, as the vanilla
+# ETH_state_supporting_resistance_modifier. "Buy-out of a Region" (17g): 90 days, the Soviet Union +5% consumer goods,
+# the seller as many factories less (the variable PUSSR_ci_buyout_cg of the seller, PUSSR_ci_buyout_accepted_effect)
+###############################################################################
+PUSSR_ci_resistance_state_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_bul_macedonian_revolutionaries
+
+	resistance_damage_to_garrison = 0.15
+	resistance_activity = 0.2
+	resistance_growth = 0.5
+	resistance_target = 0.8
+	compliance_growth = -0.1
+}
+
+PUSSR_ci_buyout_buyer_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_communism_drift_bonus
+
+	consumer_goods_factor = 0.05
+}
+
+PUSSR_ci_buyout_seller_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_communism_drift_bonus
+
+	consumer_goods_factor = PUSSR_ci_buyout_cg
+}

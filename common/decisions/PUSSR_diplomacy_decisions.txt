@@ -377,4 +377,165 @@ PUSSR_comintern_category = {
 
 		ai_will_do = { factor = 0 }
 	}
+
+	# ---- covert influence ------------------------------------------------------------------------------------------
+	# The target is a people (Boris, 7 December): a nation with core states in a country of a covert slot that are not
+	# cores of that country (the array PUSSR_ci_nations, PUSSR_ci_refresh_nations_effect); the action falls on all
+	# those states. A nation may not exist (yet).
+
+	# "Support the National Resistance" (13; focus 117): as the vanilla ETH_support_resistance_decision - 25 command
+	# power, 30 days, factory output -15% while it runs; then compliance -25 and resistance +10 in the states, and
+	# their resistance grows for a year. Once per people, as in vanilla
+	PUSSR_ci_support_resistance = {
+		icon = generic_nationalism
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_nations
+		target_non_existing = yes
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		fire_only_once = yes
+
+		visible = {
+			has_completed_focus = PUSSR_liberation_training
+		}
+
+		custom_cost_trigger = {
+			command_power > 24.9
+		}
+		custom_cost_text = PUSSR_ci_cost_cp_25
+
+		days_remove = 30
+
+		modifier = {
+			industrial_capacity_factory = -0.15
+		}
+
+		complete_effect = {
+			FROM = { PUSSR_ci_mark_nation_busy_effect = yes }
+		}
+
+		remove_effect = {
+			add_command_power = -25
+			FROM = { PUSSR_ci_support_resistance_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Supply Weapons to the Resistance" (14; focus 118): 50 political power, 60 days, -0.15 political power a day;
+	# then 5000 rifles, 1000 support equipment, 500 artillery, 100 trucks and 10 trains leave our stockpile; they reach
+	# the people when it rises and becomes a country (Boris: "give them at the uprising"), till then resistance +30 in
+	# its states; again 14 days after the end
+	PUSSR_ci_supply_weapons = {
+		icon = generic_military
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_nations
+		target_non_existing = yes
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_liberation_supplies
+		}
+		available = {
+			has_equipment = { infantry_equipment > 4999 }
+			has_equipment = { support_equipment > 999 }
+			has_equipment = { artillery_equipment > 499 }
+			has_equipment = { motorized_equipment > 99 }
+			has_equipment = { train_equipment > 9 }
+		}
+
+		cost = 50
+		days_remove = 60
+		days_re_enable = 14
+
+		modifier = {
+			political_power_gain = -0.15
+		}
+
+		complete_effect = {
+			FROM = { PUSSR_ci_mark_nation_busy_effect = yes }
+		}
+
+		remove_effect = {
+			FROM = { PUSSR_ci_deliver_weapons_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# ---- revision of the security system (15-17) -------------------------------------------------------------------
+	# "Revision of the Security System" (16; focus 112): put on a state of the country in the slot of the revision by a
+	# click on the map (Boris: "the choice of the state is the choice of the decision, its cost is the cost of the
+	# choice"); 50 political power, 30 days; then the Soviet Union claims the state; again 14 days after the end
+	PUSSR_ci_security_revision = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		target_array = SOV.PUSSR_ci_security_states
+		target_root_trigger = { has_completed_focus = PUSSR_strategic_security }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				FROM = {
+					NOT = { is_claimed_by = SOV }
+					NOT = { is_owned_by = SOV }
+					owner = { is_in_array = { array = SOV.PUSSR_ci_security value = THIS } }
+				}
+			}
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 14
+
+		complete_effect = {
+			FROM.owner = { set_country_flag = { flag = PUSSR_ci_busy_revision value = 1 days = 31 } }
+		}
+
+		remove_effect = {
+			FROM = { add_claim_by = SOV }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Buy Out a Strategic Region" (17; focus 115): 50 political power, 30 days; the country in the slot of the
+	# revision is asked (pussr.860) to sell every state we claim; the chance as for the bases (Finland: as in the
+	# vanilla demand of Leningrad, 17i). Refused: opinion -50, a war goal against it for 180 days; it can be asked
+	# again when the war goal is over
+	PUSSR_ci_buyout = {
+		icon = generic_industry
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_security
+		target_root_trigger = { has_completed_focus = PUSSR_strategic_security }
+
+		visible = {
+			has_completed_focus = PUSSR_investments_for_bases
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+				NOT = { has_country_flag = PUSSR_ci_buyout_wait }
+				any_owned_state = { is_claimed_by = SOV }
+			}
+		}
+
+		cost = 50
+		days_remove = 30
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_buyout value = 1 days = 31 } }
+		}
+
+		remove_effect = {
+			FROM = { country_event = { id = pussr.860 hours = 6 } }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
 }

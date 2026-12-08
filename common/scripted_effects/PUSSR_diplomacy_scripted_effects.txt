@@ -159,9 +159,9 @@ PUSSR_diplomacy_sync_economy_law_effect = {
 # The civil war (PUSSR_start_civil_war_effect): the Comintern and its allies stay with the opposition, that is with
 # SOV (slide "Diplomatic focuses - 1", focus 107). Before the split: who leads, who is with us. After it SOV leads a
 # faction (again, if the split took it away) and the Stalinists are in none. The engine drops the allies from the
-# faction at the split and does not let them back "while nations are at war" (test B, 7 December): they are kept in
-# the array PUSSR_ci_allies_before and come back as soon as the game lets them (the weekly
-# PUSSR_ci_retry_allies_effect, while the flag PUSSR_ci_allies_pending stands).
+# faction at the split and does not let them back in the same tick ("while nations are at war"); a week later, the
+# civil war still going on, it does (test B, 7 December). So they are kept in the array PUSSR_ci_allies_before and
+# come back with the weekly PUSSR_ci_retry_allies_effect, while the flag PUSSR_ci_allies_pending stands.
 # ---------------------------------------------------------------------------
 PUSSR_civil_war_remember_faction_effect = {
 	clear_array = PUSSR_ci_allies_before
@@ -202,8 +202,8 @@ PUSSR_civil_war_keep_faction_effect = {
 }
 
 # The allies of before the split that are not with us yet come back to our faction; a country that no longer exists,
-# is at war with us or is already with us leaves the list. Tried at the split and every week (on_weekly_SOV) while the
-# civil war goes on: the game refuses then (error.log), so the weekly try waits for the end of the civil war.
+# is at war with us or is already with us leaves the list. Tried at the split (the game refuses in that tick and
+# writes it to error.log) and every week after it (on_weekly_SOV).
 PUSSR_ci_retry_allies_effect = {
 	if = {
 		limit = { is_in_faction = no }
@@ -308,6 +308,7 @@ PUSSR_ci_add_covert_effect = {
 			add_to_array = { PUSSR_ci_covert = PREV }
 		}
 		PUSSR_ci_stop_picking_effect = yes
+		PUSSR_ci_refresh_nations_effect = yes
 	}
 }
 PUSSR_ci_add_security_effect = {
@@ -317,6 +318,7 @@ PUSSR_ci_add_security_effect = {
 			add_to_array = { PUSSR_ci_security = PREV }
 		}
 		PUSSR_ci_stop_picking_effect = yes
+		PUSSR_ci_refresh_security_states_effect = yes
 	}
 }
 
@@ -325,10 +327,16 @@ PUSSR_ci_remove_open_effect = {
 	SOV = { remove_from_array = { array = PUSSR_ci_open value = PREV } }
 }
 PUSSR_ci_remove_covert_effect = {
-	SOV = { remove_from_array = { array = PUSSR_ci_covert value = PREV } }
+	SOV = {
+		remove_from_array = { array = PUSSR_ci_covert value = PREV }
+		PUSSR_ci_refresh_nations_effect = yes
+	}
 }
 PUSSR_ci_remove_security_effect = {
-	SOV = { remove_from_array = { array = PUSSR_ci_security value = PREV } }
+	SOV = {
+		remove_from_array = { array = PUSSR_ci_security value = PREV }
+		PUSSR_ci_refresh_security_states_effect = yes
+	}
 }
 
 # the button "Yes" of "Remove the country?": PUSSR_ci_confirm is the country, PUSSR_ci_confirm_kind the slot
@@ -600,5 +608,173 @@ PUSSR_ci_weekly_clocks_effect = {
 			clr_country_flag = PUSSR_ci_ally_since
 		}
 		PUSSR_comecon_refresh_effect = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Stage 4: covert influence (13-14) and the revision of the security system (15-17)
+# ---------------------------------------------------------------------------
+
+# The peoples of the covert slots (Boris, 7 December: the target is a people): every nation, existing or not, with
+# core states that a country of a covert slot owns and that are not its own cores. Called when the covert slots
+# change and every week
+PUSSR_ci_refresh_nations_effect = {
+	clear_array = PUSSR_ci_nations
+	every_possible_country = {
+		limit = {
+			NOT = { tag = SOV }
+			PUSSR_ci_nation_in_covert = yes
+		}
+		SOV = { add_to_array = { PUSSR_ci_nations = PREV } }
+	}
+}
+
+# COUNTRY scope: a people a covert decision runs on. It and the countries that hold its states are busy for the time
+# of the decision (they cannot leave the slots: the game would drop the decision)
+PUSSR_ci_mark_nation_busy_effect = {
+	set_country_flag = { flag = PUSSR_ci_busy_nation value = 1 days = 61 }
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		owner = { set_country_flag = { flag = PUSSR_ci_busy_covert value = 1 days = 61 } }
+	}
+}
+
+# COUNTRY scope: the people (FROM of "Support the National Resistance"), as the vanilla ETH_support_resistance_decision
+PUSSR_ci_support_resistance_effect = {
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		add_compliance = -25
+		add_resistance = 10
+		add_dynamic_modifier = {
+			modifier = PUSSR_ci_resistance_state_modifier
+			scope = THIS.owner
+			days = 365
+		}
+	}
+}
+
+# "Supply Weapons to the Resistance" is over. COUNTRY scope: the people (FROM of the decision). The equipment leaves
+# our stockpile and is kept for the people (the count of deliveries PUSSR_ci_arms; the weekly
+# PUSSR_ci_weapons_to_new_states_effect gives it when the people becomes a country); resistance +30 in its states
+PUSSR_ci_deliver_weapons_effect = {
+	SOV = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -5000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = -1000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = -500 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = -100 }
+		add_equipment_to_stockpile = { type = train_equipment amount = -10 }
+	}
+	add_to_variable = { PUSSR_ci_arms = 1 }
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		add_resistance = 30
+	}
+}
+
+# every week: a people that has become a country gets the weapons sent to it
+PUSSR_ci_weapons_to_new_states_effect = {
+	every_other_country = {
+		limit = { check_variable = { PUSSR_ci_arms > 0 } }
+		set_temp_variable = { t_inf = PUSSR_ci_arms }
+		multiply_temp_variable = { t_inf = 5000 }
+		set_temp_variable = { t_sup = PUSSR_ci_arms }
+		multiply_temp_variable = { t_sup = 1000 }
+		set_temp_variable = { t_art = PUSSR_ci_arms }
+		multiply_temp_variable = { t_art = 500 }
+		set_temp_variable = { t_mot = PUSSR_ci_arms }
+		multiply_temp_variable = { t_mot = 100 }
+		set_temp_variable = { t_trn = PUSSR_ci_arms }
+		multiply_temp_variable = { t_trn = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = t_inf producer = SOV }
+		add_equipment_to_stockpile = { type = support_equipment amount = t_sup producer = SOV }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = t_art producer = SOV }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = t_mot producer = SOV }
+		add_equipment_to_stockpile = { type = train_equipment amount = t_trn producer = SOV }
+		set_variable = { PUSSR_ci_arms = 0 }
+	}
+}
+
+# The states of the country in the slot of the revision: the targets of "Revision of the Security System"
+PUSSR_ci_refresh_security_states_effect = {
+	clear_array = PUSSR_ci_security_states
+	for_each_scope_loop = {
+		array = PUSSR_ci_security
+		every_owned_state = {
+			SOV = { add_to_array = { PUSSR_ci_security_states = PREV } }
+		}
+	}
+}
+
+# COUNTRY scope: Finland asked to sell a state (17i): as the vanilla finland.1 (the demand of Leningrad): 25%; none if
+# a major protects it (faction or guarantee), on the historical AI or in the anti-Soviet pact; always in our faction
+# or as our subject
+PUSSR_ci_finland_chance_effect = {
+	if = {
+		limit = {
+			OR = {
+				is_in_faction_with = SOV
+				is_subject_of = SOV
+			}
+		}
+		set_temp_variable = { t_chance = 1 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				any_collection_element = {
+					collection = game:all_majors
+					OR = {
+						is_in_faction_with = FIN
+						has_guaranteed = FIN
+					}
+				}
+				FIN_is_historical_ai = yes
+				has_idea = anti_soviet_pact
+			}
+		}
+		set_temp_variable = { t_chance = 0 }
+	}
+	else = {
+		set_temp_variable = { t_chance = 0.25 }
+	}
+	set_variable = { PUSSR_ci_last_chance = t_chance }
+}
+
+# pussr.860, option a. COUNTRY scope: the seller. Every state we claim goes to the Soviet Union; for 90 days the
+# Soviet Union spends +5% of its factories on consumer goods and the seller as many factories less (Boris: "for 90
+# days, as many factories as the USSR gives"; factories = own factories with dockyards)
+PUSSR_ci_buyout_accepted_effect = {
+	clear_temp_array = t_sold
+	every_owned_state = {
+		limit = { is_claimed_by = SOV }
+		ROOT = { add_to_temp_array = { t_sold = PREV } }
+	}
+	for_each_scope_loop = {
+		array = t_sold
+		SOV = { transfer_state = PREV }
+	}
+	SOV = { set_temp_variable = { t_cg = num_of_owned_factories } }
+	multiply_temp_variable = { t_cg = -0.05 }
+	set_temp_variable = { t_own = num_of_owned_factories }
+	clamp_temp_variable = { var = t_own min = 1 }
+	divide_temp_variable = { t_cg = t_own }
+	clamp_temp_variable = { var = t_cg min = -0.5 max = 0 }
+	set_variable = { PUSSR_ci_buyout_cg = t_cg }
+	add_dynamic_modifier = { modifier = PUSSR_ci_buyout_seller_modifier days = 90 }
+	force_update_dynamic_modifier = yes
+	SOV = { add_dynamic_modifier = { modifier = PUSSR_ci_buyout_buyer_modifier days = 90 } }
+}
+
+# pussr.860, option b. COUNTRY scope: the country that refused: opinion -50, a war goal of the Soviet Union for 180
+# days; it can be asked again when the war goal is over
+PUSSR_ci_buyout_refused_effect = {
+	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refused_opinion }
+	set_country_flag = { flag = PUSSR_ci_buyout_wait value = 1 days = 180 }
+	SOV = {
+		create_wargoal = {
+			type = take_claimed_state
+			target = ROOT
+			expire = 180
+		}
 	}
 }

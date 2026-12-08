@@ -9,6 +9,11 @@
 # (a busy one stays). The window and the icons on the map are for the eye.
 # Stage 3: bases (Estonia accepts and is annexed, China refuses), pressure (Mexico's referendum), the
 # invitations to the Comintern and the Comecon and the integration (Mexico, the events called directly).
+# The decisions themselves (cost, days, the cost a day) are for the eye: activate_targeted_decision does not
+# start a decision that the interface offers ("Cannot activate if active in interface"), so the test calls
+# what each decision does at its end.
+# Stage 4: the people of Algeria (France in a covert slot): resistance, weapons kept and given when Algeria is
+# released; Finland in the revision slot: a claim on state 146 and the buy-out; Poland refuses a buy-out.
 # One step a week: sums of modifiers are not recalculated at once.
 on_actions = {
 	on_startup = {
@@ -321,7 +326,8 @@ on_actions = {
 				limit = { check_variable = { PUSSR_t_step = 10 } }
 				set_variable = { PUSSR_t_ppgain0 = modifier@political_power_gain }
 				MEX = { set_variable = { PUSSR_t_com0 = party_popularity_100@communism } }
-				activate_targeted_decision = { target = MEX decision = PUSSR_ci_support_influence }
+				# the effects of the decision: activate_targeted_decision cannot start a decision the interface offers
+				MEX = { PUSSR_ci_support_start_effect = yes }
 			}
 
 			# ---- step 11: the support runs in Mexico; Mexico cannot leave its slot, France can
@@ -346,15 +352,7 @@ on_actions = {
 					subtract_from_temp_variable = { t_d = PUSSR_t_com0 }
 					log = "PUSSRTEST Z Mexico: communism grew by [?t_d] in a week (expected about 1.05), drift in force [?modifier@communism_drift]"
 				}
-				set_temp_variable = { t_d = modifier@political_power_gain }
-				subtract_from_temp_variable = { t_d = PUSSR_t_ppgain0 }
-				if = {
-					limit = { check_variable = { t_d > -0.1501 } check_variable = { t_d < -0.1499 } }
-					log = "PUSSRTEST Z ok: Support Soviet Influence costs 0.15 political power a day"
-				}
-				else = {
-					log = "PUSSRTEST ERROR Support Soviet Influence costs 0.15 political power a day: NOT true (got [?t_d])"
-				}
+				log = "PUSSRTEST Z the cost of 0.15 political power a day is a line of the decision itself: for the eye"
 				set_variable = { PUSSR_ci_confirm = MEX }
 				set_variable = { PUSSR_ci_confirm_kind = 1 }
 				PUSSR_ci_remove_confirmed_effect = yes
@@ -384,17 +382,11 @@ on_actions = {
 			# ---- step 12: the decisions of stage 3 start (a week after Estonia took its slot)
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 12 } }
-				activate_targeted_decision = { target = EST decision = PUSSR_ci_military_bases }
-				activate_targeted_decision = { target = CHI decision = PUSSR_ci_military_bases }
-				activate_targeted_decision = { target = MEX decision = PUSSR_ci_press_government }
+				# what the decisions do when their 14 days are over: the events to the countries
 				CHI = { set_variable = { PUSSR_t_op0 = opinion@SOV } }
-				if = {
-					limit = { EST = { PUSSR_ci_country_busy = yes } MEX = { has_country_flag = PUSSR_ci_busy_press } }
-					log = "PUSSRTEST Z ok: the decisions of stage 3 run, their countries are busy"
-				}
-				else = {
-					log = "PUSSRTEST ERROR the decisions of stage 3 run, their countries are busy: NOT true"
-				}
+				EST = { country_event = { id = pussr.810 hours = 1 } }
+				CHI = { country_event = { id = pussr.810 hours = 1 } }
+				MEX = { country_event = { id = pussr.820 hours = 1 } }
 			}
 
 			# ---- step 15: 14 days passed, the countries answered
@@ -479,6 +471,105 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR integration: Mexico is our puppet with the Comecon of a subject: NOT true"
+				}
+				log = "PUSSRTEST Z stage 3 done"
+
+				# ---- stage 4: covert influence (France is in a covert slot: the people of Algeria) and the revision of security
+				if = {
+					limit = { is_in_array = { array = PUSSR_ci_nations value = ALG } }
+					log = "PUSSRTEST Z ok: the peoples of the covert slots: [?PUSSR_ci_nations^num], Algeria among them"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the peoples of the covert slots: Algeria among them: NOT true ([?PUSSR_ci_nations^num])"
+				}
+				ALG = { PUSSR_ci_support_resistance_effect = yes }
+				if = {
+					limit = { 459 = { has_dynamic_modifier = { modifier = PUSSR_ci_resistance_state_modifier scope = FRA } } }
+					log = "PUSSRTEST Z ok: Support the National Resistance: the Algerian state of France has the modifier for a year"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Support the National Resistance: the Algerian state of France has the modifier for a year: NOT true"
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 20000 producer = SOV }
+				add_equipment_to_stockpile = { type = support_equipment amount = 3000 producer = SOV }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 2000 producer = SOV }
+				add_equipment_to_stockpile = { type = motorized_equipment amount = 500 producer = SOV }
+				add_equipment_to_stockpile = { type = train_equipment amount = 30 producer = SOV }
+				set_temp_variable = { t_inf0 = num_equipment@infantry_equipment }
+				set_temp_variable = { t_trn0 = num_equipment@train_equipment }
+				ALG = { PUSSR_ci_deliver_weapons_effect = yes }
+				set_temp_variable = { t_d = t_inf0 }
+				subtract_from_temp_variable = { t_d = num_equipment@infantry_equipment }
+				set_temp_variable = { t_dt = t_trn0 }
+				subtract_from_temp_variable = { t_dt = num_equipment@train_equipment }
+				if = {
+					limit = {
+						check_variable = { t_d = 5000 }
+						check_variable = { t_dt = 10 }
+						ALG = { check_variable = { PUSSR_ci_arms = 1 } }
+					}
+					log = "PUSSRTEST Z ok: Supply Weapons: 5000 rifles and 10 trains left our stockpile, kept for Algeria (not a country)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Supply Weapons: 5000 rifles and 10 trains left our stockpile, kept for Algeria: NOT true (rifles [?t_d], trains [?t_dt], Algeria [?ALG.PUSSR_ci_arms])"
+				}
+				FRA = { release = ALG }
+				FIN = { PUSSR_ci_add_security_effect = yes }
+				FIN = { set_country_flag = PUSSR_test_ev860_a }
+			}
+
+			# ---- step 19: Algeria is a country and has the weapons; the revision of Finland
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 19 } }
+				if = {
+					limit = {
+						country_exists = ALG
+						ALG = {
+							has_equipment = { infantry_equipment > 4999 }
+							check_variable = { PUSSR_ci_arms = 0 }
+						}
+					}
+					log = "PUSSRTEST Z ok: Supply Weapons: Algeria became a country and got the weapons"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Supply Weapons: Algeria became a country and got the weapons: NOT true"
+				}
+				if = {
+					limit = {
+						is_in_array = { array = PUSSR_ci_security value = FIN }
+						is_in_array = { array = PUSSR_ci_security_states value = 146 }
+					}
+					log = "PUSSRTEST Z ok: the revision slot: Finland, its states are the targets ([?PUSSR_ci_security_states^num])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the revision slot: Finland, its states are the targets: NOT true ([?PUSSR_ci_security_states^num])"
+				}
+				# what "Revision of the Security System" does at its end; then the buy-out is asked
+				146 = { add_claim_by = SOV }
+				FIN = { country_event = { id = pussr.860 hours = 1 } }
+				POL = { PUSSR_ci_buyout_refused_effect = yes }
+			}
+
+			# ---- step 20: Finland sold the state; Poland refused: a war goal
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 20 } }
+				if = {
+					limit = {
+						146 = { is_owned_by = SOV }
+						has_dynamic_modifier = { modifier = PUSSR_ci_buyout_buyer_modifier }
+						FIN = { has_dynamic_modifier = { modifier = PUSSR_ci_buyout_seller_modifier } }
+					}
+					log = "PUSSRTEST Z ok: buy-out: Finland sold the claimed state, both have Buy-out of a Region (Finland [?FIN.PUSSR_ci_buyout_cg], chance [?FIN.PUSSR_ci_last_chance])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR buy-out: Finland sold the claimed state, both have Buy-out of a Region: NOT true"
+				}
+				if = {
+					limit = { has_wargoal_against = POL POL = { has_country_flag = PUSSR_ci_buyout_wait } }
+					log = "PUSSRTEST Z ok: buy-out refused: a war goal against Poland, it can be asked again in 180 days"
+				}
+				else = {
+					log = "PUSSRTEST ERROR buy-out refused: a war goal against Poland: NOT true"
 				}
 				log = "PUSSRTEST Z done"
 			}

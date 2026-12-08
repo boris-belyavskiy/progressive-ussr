@@ -8,8 +8,9 @@ on_actions = {
 			}
 		}
 	}
-	# the allies of the Comintern after the split (07.12.2026): week 1 - can Mongolia come back during the civil war
-	# (a direct try, for the log); week 2 - the civil war ends (we annex the Stalinists); week 4 - Mongolia is back
+	# the allies of the Comintern after the split (07.12.2026): the game drops them at the split and refuses them in
+	# that tick; the weekly try of the mod puts them back while the civil war goes on (the first run with a direct
+	# try showed it works a week later)
 	on_weekly_SOV = {
 		effect = {
 			if = {
@@ -17,37 +18,19 @@ on_actions = {
 				add_to_variable = { PUSSR_t_step = 1 }
 			}
 			if = {
-				limit = { check_variable = { PUSSR_t_step = 1 } }
-				if = { limit = { MON = { has_war = yes } } log = "PUSSRTEST B week 1: Mongolia is at war" }
-				else = { log = "PUSSRTEST B week 1: Mongolia is at peace" }
-				if = { limit = { MON = { is_in_faction = yes } } log = "PUSSRTEST B week 1: Mongolia in some faction" }
-				add_to_faction = MON
-				if = { limit = { MON = { is_in_faction_with = SOV } } log = "PUSSRTEST B week 1: a direct try during the civil war put Mongolia back in our faction" }
-				else = { log = "PUSSRTEST B week 1: a direct try during the civil war did NOT put Mongolia back (the game forbids it)" }
-			}
-			if = {
 				limit = { check_variable = { PUSSR_t_step = 2 } }
-				every_country = {
-					limit = { original_tag = SOV NOT = { tag = SOV } exists = yes }
-					SOV = { annex_country = { target = PREV transfer_troops = yes } }
-				}
-				log = "PUSSRTEST B week 2: we annexed the Stalinists to end the civil war"
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_step = 4 } }
 				if = {
 					limit = {
-						has_civil_war = no
 						is_faction_leader = yes
 						MON = { is_in_faction_with = SOV }
 						NOT = { has_country_flag = PUSSR_ci_allies_pending }
 					}
-					log = "PUSSRTEST B ok: after the civil war Mongolia is back in our Comintern"
+					log = "PUSSRTEST B ok: two weeks after the split Mongolia is back in our Comintern"
 				}
 				else = {
-					log = "PUSSRTEST ERROR after the civil war Mongolia is back in our Comintern: NOT true"
+					log = "PUSSRTEST ERROR two weeks after the split Mongolia is back in our Comintern: NOT true"
 				}
-				if = { limit = { has_civil_war = yes } log = "PUSSRTEST B week 4: the civil war still goes on" }
+				if = { limit = { has_civil_war = yes } log = "PUSSRTEST B the civil war still goes on" }
 				log = "PUSSRTEST B done"
 			}
 		}
