@@ -763,6 +763,11 @@ def main():
     chars = set()
     for p in glob.glob(os.path.join(game, 'common', 'characters', '*.txt')) + mod_files('common/characters/*.txt'):
         chars.update(re.findall(r'(?m)^\t([A-Z]{3}_[A-Za-z0-9_]+)\s*=\s*\{', read(p)))
+    # decision categories: a file of our decisions may add to a vanilla category (the agitprop campaigns, 07.12.2026)
+    categories = set()
+    for p in glob.glob(os.path.join(game, 'common', 'decisions', 'categories', '*.txt')) \
+            + mod_files('common/decisions/categories/*.txt'):
+        categories.update(re.findall(r'(?m)^([A-Za-z0-9_]+)\s*=\s*\{', read(p)))
     for p, tree in own.items():
         for k, o, v, l in walk(tree):
             if k in ('is_character', 'has_character', 'retire_character', 'recruit_character') and isinstance(v, str):
@@ -770,7 +775,7 @@ def main():
                     err(f'unknown character {v} ({rel(p)}:{l})')
             if k and re.match(r'^SOV_[a-z_]+$', k) and isinstance(v, list) and k not in chars and k not in defined \
                     and rel(p).startswith(('common/decisions', 'common/scripted', 'events')) and k not in decisions \
-                    and k != 'SOV_paranoia_system':
+                    and k != 'SOV_paranoia_system' and k not in categories:
                 err(f'unknown scope / character {k} ({rel(p)}:{l})')
 
     # ---------------------------------------------------------- 6. localisation

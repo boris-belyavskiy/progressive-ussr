@@ -1,0 +1,19 @@
+# Progressive USSR - social direction: the cost of peace actions (as the vanilla FIN_peace.txt, a leader trait).
+# Focus 125 "Wartime Work Protocols": the trait of the hero "Secretary for Political Work" - the demands at the peace
+# conference cost 10% less (the author, 7 December). No modifier key sets it, so the trait has a line of text and this
+# rule acts while the hero with the trait leads or is a hired advisor (PUSSR_secretary_war_protocols).
+
+peace_action_modifiers = {
+
+	PUSSR_wartime_protocols_demands = {
+		category = events_or_focuses
+		peace_action_type = { take_states puppet liberate force_government }
+		enable = {
+			ROOT = {
+				original_tag = SOV
+				PUSSR_secretary_war_protocols = yes
+			}
+		}
+		cost_multiplier = 0.9 #10% cost reduction
+	}
+}

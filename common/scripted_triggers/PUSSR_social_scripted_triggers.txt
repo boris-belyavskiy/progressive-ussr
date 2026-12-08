@@ -37,3 +37,22 @@ PUSSR_union_leader_hired = {
 		always = no
 	}
 }
+
+# Focus 125: the hero with the step 3 or 4 of the trait "Secretary for Political Work" leads the country or is a hired
+# political advisor (the rule of the peace conference common/peace_conference/cost_modifiers/PUSSR_social_peace.txt)
+PUSSR_secretary_war_protocols = {
+	OR = {
+		has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader_3
+		has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader_4
+		AND = {
+			has_character = SOV_PUSSR_traveller
+			SOV_PUSSR_traveller = {
+				is_hired_as_advisor = yes
+				OR = {
+					has_trait = PUSSR_secretary_for_political_work_3
+					has_trait = PUSSR_secretary_for_political_work_4
+				}
+			}
+		}
+	}
+}

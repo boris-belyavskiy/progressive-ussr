@@ -10,9 +10,9 @@ shared_focus = {
 			GFX_focus_PUSSR_critical_theory_robot = { has_country_flag = PUSSR_look_3 }
 			GFX_focus_PUSSR_critical_theory_male = yes
 		}
-		x = 11 # computed by build.py: right of the window of continuous focuses
+		x = 12 # computed by build.py: right of the window of continuous focuses
 		offset = { # in the vanilla tree: the place of the vanilla exile branch
-			x = 105
+			x = 104
 			y = 0
 			trigger = { has_focus_tree = soviet_focus }
 		}
@@ -6432,6 +6432,102 @@ focus = {
 					modifier = PUSSR_cultural_hegemony_opinion
 				}
 			}
+		}
+	}
+}
+
+# 124. Reform of Party Management (35 days) - opens three propaganda campaigns of the Politburo (the design document,
+# 7 December; common/decisions/PUSSR_social_decisions.txt); the trait of the hero "Secretary for Political Work": political
+# power gain +5% (the lines pile up: Boris, 7 December). A new column left of 15, 18 and 20 (plan of `architect`)
+focus = {
+	id = PUSSR_party_management_reform
+	icon = GFX_goal_generic_political_pressure
+	prerequisite = { focus = PUSSR_society_of_solidarity }
+	relative_position_id = PUSSR_critical_theory
+	x = -12
+	y = 10
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
+
+	completion_reward = {
+		custom_effect_tooltip = unlock_propaganda_campaign_tt
+		unlock_decision_tooltip = PUSSR_propaganda_regional_complaints
+		unlock_decision_tooltip = PUSSR_propaganda_army_review
+		unlock_decision_tooltip = PUSSR_propaganda_ministry_disputes
+		custom_effect_tooltip = PUSSR_secretary_2_tt
+		hidden_effect = {
+			PUSSR_party_campaigns_init_effect = yes
+			PUSSR_secretary_sync_effect = yes
+		}
+	}
+}
+
+# 125. Wartime Work Protocols (35 days) - after 4 starts of the campaigns of 124 (Boris: counted when a campaign is
+# started); the trait: justify war goal time -15%, peace conference demands -10% (no key: a rule of the peace
+# conference, common/peace_conference/cost_modifiers/PUSSR_social_peace.txt, and a line of text in the trait)
+focus = {
+	id = PUSSR_wartime_protocols
+	icon = GFX_goal_generic_major_war
+	prerequisite = { focus = PUSSR_party_management_reform }
+	relative_position_id = PUSSR_critical_theory
+	x = -12
+	y = 11
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_war = no
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_party_campaigns_4_tt
+			check_variable = { PUSSR_party_campaigns_done > 3 }
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_secretary_3_tt
+		hidden_effect = {
+			PUSSR_secretary_sync_effect = yes
+		}
+	}
+}
+
+# 126. Introduce Regular Open Sessions (35 days) - after 8 starts of the campaigns of 124 in all (Boris: "8 in all");
+# the trait: stability +0.1% a week
+focus = {
+	id = PUSSR_open_sessions
+	icon = GFX_focus_AFG_parliamentary_democracy
+	prerequisite = { focus = PUSSR_wartime_protocols }
+	relative_position_id = PUSSR_critical_theory
+	x = -12
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_war = no
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_party_campaigns_8_tt
+			check_variable = { PUSSR_party_campaigns_done > 7 }
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_secretary_4_tt
+		hidden_effect = {
+			PUSSR_secretary_sync_effect = yes
 		}
 	}
 }

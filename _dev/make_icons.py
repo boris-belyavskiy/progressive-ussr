@@ -22,6 +22,12 @@
    -> gfx/interface/special_project/project_icons/PUSSR_sp_*.dds  pictures of the six projects, white
       drawings as the vanilla ones (161x98)
 
+5. Social direction: the strips of the posters of the agitprop window with three frames for the campaigns of focus
+   124 (IDs 27-29: the frame of a poster is the ID of its campaign):
+   -> gfx/interface/propaganda/PUSSR_propaganda_strip.dds and PUSSR_propaganda_strip_aged_texture1..3.dds - the vanilla
+      strips (26 frames of 160x205) and frames 27-29; till Boris approves posters of their own these are copies of the
+      vanilla posters 26, 13 and 24; interface/PUSSR_social.gfx points to them, build.py shows them on our path
+
 Use --approved-only to export the approved scientist, focus icons, occupation law, national spirit and project
 drawings.
 Every picture with the hero (portraits, advisor cards, focus icon, map icons) is made by make_portraits.py.
@@ -424,6 +430,32 @@ def roster_background(game):
     return out.shape
 
 
+POSTER = (160, 205)  # a frame of the vanilla strips of posters (interface/propaganda.gfx: 26 frames)
+POSTER_FRAMES = 26
+# frames 27-29 (the campaigns of focus 124): copies of vanilla frames till our own posters are approved
+POSTER_COPIES = (26, 13, 24)  # "Life has become better", "Heroes, forward", "Rebuild to glory"
+
+
+def propaganda_strips(game):
+    """The four vanilla strips of posters (new and aged 1-3) with three frames appended (27-29)."""
+    src = os.path.join(game, 'gfx', 'interface', 'propaganda', 'SOV')
+    out = os.path.join(MOD, 'gfx', 'interface', 'propaganda')
+    for vanilla, ours in (('SOV_propaganda_strip.dds', 'PUSSR_propaganda_strip.dds'),
+                          ('SOV_propaganda_strip_aged_texture1.dds', 'PUSSR_propaganda_strip_aged_texture1.dds'),
+                          ('SOV_propaganda_strip_aged_texture2.dds', 'PUSSR_propaganda_strip_aged_texture2.dds'),
+                          ('SOV_propaganda_strip_aged_texture3.dds', 'PUSSR_propaganda_strip_aged_texture3.dds')):
+        strip = Image.open(os.path.join(src, vanilla)).convert('RGBA')
+        if strip.size != (POSTER_FRAMES * POSTER[0], POSTER[1]):
+            raise SystemExit(f'{vanilla} is {strip.size}, expected {POSTER_FRAMES} frames of {POSTER} - vanilla changed: '
+                             f'check the IDs of the campaigns in common/decisions/PUSSR_social_decisions.txt')
+        new = Image.new('RGBA', ((POSTER_FRAMES + len(POSTER_COPIES)) * POSTER[0], POSTER[1]), (0, 0, 0, 0))
+        new.paste(strip, (0, 0))
+        for n, frame in enumerate(POSTER_COPIES):
+            piece = strip.crop(((frame - 1) * POSTER[0], 0, frame * POSTER[0], POSTER[1]))
+            new.paste(piece, ((POSTER_FRAMES + n) * POSTER[0], 0))
+        save_dds(new, os.path.join(out, ours))
+
+
 def science_icons(game):
     building_strip(game)
     specialization_icons(game)
@@ -442,6 +474,7 @@ def main():
 
     speaker_icon(game)
     science_icons(game)
+    propaganda_strips(game)
 
     for state in ('deselected', 'selected'):
         strip = Image.open(os.path.join(game, 'gfx', 'interface', 'mapmode', f'mapmode_buttons_{state}_small.dds'))

@@ -681,6 +681,19 @@ SLOT_TEXTS = {
         ('has_completed_focus = PUSSR_society_of_solidarity', 'propaganda_campaign_requirement_met_tt'),
         ('has_completed_focus = PUSSR_critical_theory', 'PUSSR_propaganda_requirement_not_met_tt')],
 }
+# Focus 124 (7 December): three campaigns with the IDs 27-29 - the frames of their posters. On our path the posters come
+# from our strips of 29 frames (interface/PUSSR_social.gfx; frames 1-26 are the vanilla ones), and the tooltip of a
+# poster names the campaign (common/decisions/PUSSR_social_decisions.txt)
+PARTY_CAMPAIGNS = {27: 'PUSSR_propaganda_regional_complaints', 28: 'PUSSR_propaganda_army_review',
+                   29: 'PUSSR_propaganda_ministry_disputes'}
+for _slot, _aged in (('Left', 1), ('Center', 2), ('Right', 3)):
+    SLOT_TEXTS[f'GetPropaganda{_slot}SlotAge'] = [
+        (f'has_completed_focus = PUSSR_critical_theory has_country_flag = SOV_propaganda_{_slot.lower()}_slot_is_old_flag',
+         f'GFX_PUSSR_propaganda_strip_aged_{_aged}'),
+        ('has_completed_focus = PUSSR_critical_theory', 'GFX_PUSSR_propaganda_strip')]
+    SLOT_TEXTS[f'GetPropagandaCampaignEffects_{_slot}'] = [
+        (f'check_variable = {{ SOV_poster_{_slot.lower()}_icon_frame = {_id} }}', _key)
+        for _id, _key in PARTY_CAMPAIGNS.items()]
 
 
 def our_focus_counts(text, pair, expected, where):

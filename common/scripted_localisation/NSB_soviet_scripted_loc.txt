@@ -15,6 +15,18 @@
 
 defined_text = {
 	name = GetPropagandaCampaignEffects_Left
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_left_icon_frame = 27 } }
+		localization_key = PUSSR_propaganda_regional_complaints
+	}
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_left_icon_frame = 28 } }
+		localization_key = PUSSR_propaganda_army_review
+	}
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_left_icon_frame = 29 } }
+		localization_key = PUSSR_propaganda_ministry_disputes
+	}
 	text = {
 		trigger = {
 			check_variable = { SOV_poster_left_icon_frame = 1 }
@@ -175,6 +187,18 @@ defined_text = {
 
 defined_text = {
 	name = GetPropagandaCampaignEffects_Center
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_center_icon_frame = 27 } }
+		localization_key = PUSSR_propaganda_regional_complaints
+	}
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_center_icon_frame = 28 } }
+		localization_key = PUSSR_propaganda_army_review
+	}
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_center_icon_frame = 29 } }
+		localization_key = PUSSR_propaganda_ministry_disputes
+	}
 	text = {
 		trigger = {
 			check_variable = { SOV_poster_center_icon_frame = 1 }
@@ -335,6 +359,18 @@ defined_text = {
 
 defined_text = {
 	name = GetPropagandaCampaignEffects_Right
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_right_icon_frame = 27 } }
+		localization_key = PUSSR_propaganda_regional_complaints
+	}
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_right_icon_frame = 28 } }
+		localization_key = PUSSR_propaganda_army_review
+	}
+	text = { # PUSSR
+		trigger = { check_variable = { SOV_poster_right_icon_frame = 29 } }
+		localization_key = PUSSR_propaganda_ministry_disputes
+	}
 	text = {
 		trigger = {
 			check_variable = { SOV_poster_right_icon_frame = 1 }
@@ -543,6 +579,14 @@ defined_text = {
 
 defined_text = { #Used to change a propaganda campaign GFX, so that it looks aged.
 	name = GetPropagandaLeftSlotAge
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_critical_theory has_country_flag = SOV_propaganda_left_slot_is_old_flag }
+		localization_key = GFX_PUSSR_propaganda_strip_aged_1
+	}
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_critical_theory }
+		localization_key = GFX_PUSSR_propaganda_strip
+	}
 	text = {
 		trigger = {
 			has_country_flag = SOV_propaganda_left_slot_is_old_flag
@@ -556,6 +600,14 @@ defined_text = { #Used to change a propaganda campaign GFX, so that it looks age
 
 defined_text = { #Used to change a propaganda campaign GFX, so that it looks aged.
 	name = GetPropagandaCenterSlotAge
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_critical_theory has_country_flag = SOV_propaganda_center_slot_is_old_flag }
+		localization_key = GFX_PUSSR_propaganda_strip_aged_2
+	}
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_critical_theory }
+		localization_key = GFX_PUSSR_propaganda_strip
+	}
 	text = {
 		trigger = {
 			has_country_flag = SOV_propaganda_center_slot_is_old_flag
@@ -569,6 +621,14 @@ defined_text = { #Used to change a propaganda campaign GFX, so that it looks age
 
 defined_text = { #Used to change a propaganda campaign GFX, so that it looks aged.
 	name = GetPropagandaRightSlotAge
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_critical_theory has_country_flag = SOV_propaganda_right_slot_is_old_flag }
+		localization_key = GFX_PUSSR_propaganda_strip_aged_3
+	}
+	text = { # PUSSR
+		trigger = { has_completed_focus = PUSSR_critical_theory }
+		localization_key = GFX_PUSSR_propaganda_strip
+	}
 	text = {
 		trigger = {
 			has_country_flag = SOV_propaganda_right_slot_is_old_flag

@@ -1,6 +1,8 @@
 # TEMPORARY integration test (never ships with the mod): the social branch (focuses 14-23): Soviet Solidarity,
 # the five year plan bonus, the agitprop slots, the union leader, the garrison, the research slot, opinions.
 # Also a campaign of the agitprop that is hidden on our path (needs a war) but started: it must stay and end by itself.
+# Focuses 124-126 (07.12.2026): the three campaigns of the Politburo (IDs and poster frames 27-29), their counter of
+# starts and their cost (15, doubled at every end), the steps of the trait of the hero as an advisor and as the leader.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -242,6 +244,142 @@ on_actions = {
 						log = "PUSSRTEST ERROR the hidden campaign ended on its own and freed its slot: NOT true"
 					}
 					clr_country_flag = PUSSR_test_agit_started
+					set_variable = { PUSSR_t_party_day = 0 }
+				}
+			}
+
+			# ---- focuses 124-126: a day count from the end of the check above (campaigns run 5 days, cooldown 1)
+			if = {
+				limit = { has_variable = PUSSR_t_party_day }
+				add_to_variable = { PUSSR_t_party_day = 1 }
+				if = {
+					limit = { check_variable = { PUSSR_t_party_day = 1 } }
+					if = {
+						limit = { SOV_PUSSR_traveller = { is_hired_as_advisor = no } }
+						activate_advisor = SOV_PUSSR_traveller
+					}
+					complete_national_focus = PUSSR_party_management_reform
+					if = {
+						limit = {
+							check_variable = { PUSSR_party_campaigns_done = 0 }
+							check_variable = { PUSSR_propaganda_regional_complaints_cost = 15 }
+							check_variable = { PUSSR_propaganda_army_review_cost = 15 }
+							check_variable = { PUSSR_propaganda_ministry_disputes_cost = 15 }
+							SOV_PUSSR_traveller = {
+								has_trait = PUSSR_secretary_for_political_work_2
+								NOT = { has_trait = PUSSR_secretary_for_political_work }
+							}
+						}
+						log = "PUSSRTEST K ok: focus 124: counter 0, the three campaigns cost 15, the hero advisor has step 2 of the trait"
+					}
+					else = {
+						log = "PUSSRTEST ERROR focus 124: counter 0, the three campaigns cost 15, the hero advisor has step 2 of the trait: NOT true"
+					}
+					activate_decision = PUSSR_propaganda_regional_complaints
+					activate_decision = PUSSR_propaganda_army_review
+					activate_decision = PUSSR_propaganda_ministry_disputes
+					if = {
+						limit = {
+							has_decision = PUSSR_propaganda_regional_complaints
+							has_decision = PUSSR_propaganda_army_review
+							has_decision = PUSSR_propaganda_ministry_disputes
+							check_variable = { PUSSR_party_campaigns_done = 3 }
+							OR = {
+								check_variable = { SOV_poster_left_icon_frame = 27 }
+								check_variable = { SOV_poster_center_icon_frame = 27 }
+								check_variable = { SOV_poster_right_icon_frame = 27 }
+							}
+							OR = {
+								check_variable = { SOV_poster_left_icon_frame = 29 }
+								check_variable = { SOV_poster_center_icon_frame = 29 }
+								check_variable = { SOV_poster_right_icon_frame = 29 }
+							}
+						}
+						log = "PUSSRTEST K ok: the three campaigns run, their posters 27-29 stand in the slots, counter 3"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the three campaigns run, their posters 27-29 stand in the slots, counter 3: NOT true (counter [?PUSSR_party_campaigns_done], frames [?SOV_poster_left_icon_frame] [?SOV_poster_center_icon_frame] [?SOV_poster_right_icon_frame])"
+					}
+					log = "PUSSRTEST K factory output [?modifier@industrial_capacity_factory], weekly war support [?modifier@war_support_weekly], construction [?modifier@production_speed_buildings_factor]"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_t_party_day = 8 } }
+					if = {
+						limit = {
+							NOT = { has_decision = PUSSR_propaganda_regional_complaints }
+							check_variable = { PUSSR_propaganda_regional_complaints_cost = 30 }
+							check_variable = { PUSSR_propaganda_ministry_disputes_cost = 30 }
+							check_variable = { SOV_poster_left_icon_frame = SOV_propaganda_empty_slot_index }
+						}
+						log = "PUSSRTEST K ok: the campaigns ended, their cost doubled to 30, the slots are free"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the campaigns ended, their cost doubled to 30, the slots are free: NOT true (cost [?PUSSR_propaganda_regional_complaints_cost])"
+					}
+					activate_decision = PUSSR_propaganda_regional_complaints
+					activate_decision = PUSSR_propaganda_army_review
+					activate_decision = PUSSR_propaganda_ministry_disputes
+					complete_national_focus = PUSSR_wartime_protocols
+					if = {
+						limit = {
+							check_variable = { PUSSR_party_campaigns_done = 6 }
+							SOV_PUSSR_traveller = {
+								has_trait = PUSSR_secretary_for_political_work_3
+								NOT = { has_trait = PUSSR_secretary_for_political_work_2 }
+							}
+							PUSSR_secretary_war_protocols = yes
+						}
+						log = "PUSSRTEST K ok: focus 125: counter 6, step 3 of the trait, the rule of the peace conference is on"
+					}
+					else = {
+						log = "PUSSRTEST ERROR focus 125: counter 6, step 3 of the trait, the rule of the peace conference is on: NOT true (counter [?PUSSR_party_campaigns_done])"
+					}
+				}
+				if = {
+					limit = { check_variable = { PUSSR_t_party_day = 15 } }
+					activate_decision = PUSSR_propaganda_regional_complaints
+					activate_decision = PUSSR_propaganda_army_review
+					complete_national_focus = PUSSR_open_sessions
+					if = {
+						limit = {
+							check_variable = { PUSSR_party_campaigns_done = 8 }
+							SOV_PUSSR_traveller = {
+								has_trait = PUSSR_secretary_for_political_work_4
+								NOT = { has_trait = PUSSR_secretary_for_political_work_3 }
+							}
+						}
+						log = "PUSSRTEST K ok: focus 126: counter 8, step 4 of the trait"
+					}
+					else = {
+						log = "PUSSRTEST ERROR focus 126: counter 8, step 4 of the trait: NOT true (counter [?PUSSR_party_campaigns_done])"
+					}
+					PUSSR_hero_becomes_leader_effect = yes
+					if = {
+						limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader_4 }
+						log = "PUSSRTEST K ok: the hero as the leader has step 4 of the leader trait"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the hero as the leader has step 4 of the leader trait: NOT true"
+					}
+				}
+				if = {
+					limit = { check_variable = { PUSSR_t_party_day = 16 } }
+					PUSSR_elect_bukharin_effect = yes
+					if = {
+						limit = {
+							SOV_PUSSR_traveller = {
+								has_advisor_role = political_advisor
+								has_trait = PUSSR_secretary_for_political_work_4
+								NOT = { has_trait = PUSSR_secretary_for_political_work }
+							}
+						}
+						log = "PUSSRTEST K ok: the hero is an advisor again with step 4 of the trait"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the hero is an advisor again with step 4 of the trait: NOT true"
+					}
+					log = "PUSSRTEST K done"
+					clear_variable = PUSSR_t_party_day
 				}
 			}
 		}

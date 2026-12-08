@@ -543,6 +543,7 @@ PUSSR_hero_becomes_leader_effect = {
 	}
 	hidden_effect = {
 		SOV_PUSSR_traveller = { set_character_flag = PUSSR_leader_role_flag }
+		PUSSR_secretary_sync_effect = yes # the step of the trait (focuses 124-126)
 	}
 }
 
@@ -661,6 +662,7 @@ PUSSR_demote_former_leaders_effect = {
 				}
 			}
 		}
+		hidden_effect = { PUSSR_secretary_sync_effect = yes } # the step of the trait (focuses 124-126)
 	}
 }
 

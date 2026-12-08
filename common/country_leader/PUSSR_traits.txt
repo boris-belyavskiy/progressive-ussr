@@ -23,4 +23,68 @@ leader_traits = {
 			factor = 0
 		}
 	}
+
+	# Focuses 124-126 of the social branch: steps of the trait, the lines pile up (Boris, 7 December; as the vanilla
+	# steps of il_duce). PUSSR_secretary_sync_effect puts the step of the advisor and of the leader in place
+	PUSSR_secretary_for_political_work_2 = { # focus 124
+		random = no
+		sprite = 13
+		political_power_factor = 0.30
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	PUSSR_secretary_for_political_work_3 = { # focus 125
+		random = no
+		sprite = 13
+		political_power_factor = 0.30
+		justify_war_goal_time = -0.15
+		custom_modifier_tooltip = PUSSR_secretary_peace_tt
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	PUSSR_secretary_for_political_work_4 = { # focus 126
+		random = no
+		sprite = 13
+		political_power_factor = 0.30
+		justify_war_goal_time = -0.15
+		stability_weekly = 0.001
+		custom_modifier_tooltip = PUSSR_secretary_peace_tt
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	PUSSR_secretary_for_political_work_leader_2 = {
+		random = no
+		political_power_factor = 0.20
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	PUSSR_secretary_for_political_work_leader_3 = {
+		random = no
+		political_power_factor = 0.20
+		justify_war_goal_time = -0.15
+		custom_modifier_tooltip = PUSSR_secretary_peace_tt
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	PUSSR_secretary_for_political_work_leader_4 = {
+		random = no
+		political_power_factor = 0.20
+		justify_war_goal_time = -0.15
+		stability_weekly = 0.001
+		custom_modifier_tooltip = PUSSR_secretary_peace_tt
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }

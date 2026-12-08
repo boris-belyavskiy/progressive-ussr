@@ -185,4 +185,78 @@ SECTIONS = [
          '§RПропагандистские кампании требуют выполнения фокуса§! «§Y$PUSSR_society_of_solidarity$§!».',
          '§RPropaganda campaigns require having completed focus§! \'§Y$PUSSR_society_of_solidarity$§!\'.'),
     ]),
+    ('Party management (focuses 124-126, 7 December)', [
+        ('PUSSR_party_management_reform', 'Реформа партийного управления', 'Reform of Party Management'),
+        ('PUSSR_party_management_reform_desc',
+         'Политбюро не должно узнавать о положении в стране из сводок. Его члены будут сами разбирать жалобы в '
+         'регионах, бывать в войсках и мирить министерства, а агитпроп расскажет об этой работе всей стране.',
+         'The Politburo must not learn about the country from reports. Its members will look into complaints in the '
+         'regions themselves, visit the troops and settle the quarrels of the ministries, and the agitprop will tell '
+         'the whole country about this work.'),
+        ('PUSSR_wartime_protocols', 'Протоколы работы военного времени', 'Wartime Work Protocols'),
+        ('PUSSR_wartime_protocols_desc',
+         'Опыт партийных кампаний мы сведём в протоколы на случай войны: кто решает, кто отвечает и как быстро '
+         'партия объясняет народу, за что он сражается и чего добьётся мир.',
+         'We will turn the experience of the party campaigns into protocols for a war: who decides, who answers and '
+         'how quickly the party explains to the people what it fights for and what the peace will bring.'),
+        ('PUSSR_open_sessions', 'Ввести регулярные открытые заседания', 'Introduce Regular Open Sessions'),
+        ('PUSSR_open_sessions_desc',
+         'Заседания Политбюро станут открытыми: граждане будут видеть, как принимаются решения, и доверять им.',
+         'The sessions of the Politburo will be open: citizens will see how decisions are taken and will trust '
+         'them.'),
+        ('PUSSR_secretary_intro',
+         'Черта героя §Y$PUSSR_secretary_for_political_work$§! изменится на:',
+         'The trait of the hero §Y$PUSSR_secretary_for_political_work$§! changes by:'),
+        ('PUSSR_secretary_2_tt',
+         '$PUSSR_secretary_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!',
+         '$PUSSR_secretary_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!'),
+        ('PUSSR_secretary_3_tt',
+         '$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\n'
+         'Стоимость требований на мирной конференции: §G-10%§!',
+         '$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\nPeace conference demands cost: §G-10%§!'),
+        ('PUSSR_secretary_4_tt',
+         '$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0,10%§!',
+         '$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0.10%§!'),
+        ('PUSSR_secretary_peace_tt', 'Стоимость требований на мирной конференции: §G-10%§!',
+         'Peace conference demands cost: §G-10%§!'),
+        ('PUSSR_party_campaigns_4_tt',
+         'Проведено кампаний Политбюро: §Y[?PUSSR_party_campaigns_done]§! из §Y4§!',
+         'Campaigns of the Politburo held: §Y[?PUSSR_party_campaigns_done]§! of §Y4§!'),
+        ('PUSSR_party_campaigns_8_tt',
+         'Проведено кампаний Политбюро: §Y[?PUSSR_party_campaigns_done]§! из §Y8§!',
+         'Campaigns of the Politburo held: §Y[?PUSSR_party_campaigns_done]§! of §Y8§!'),
+        ('PUSSR_secretary_for_political_work_2', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
+        ('PUSSR_secretary_for_political_work_3', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
+        ('PUSSR_secretary_for_political_work_4', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
+        ('PUSSR_secretary_for_political_work_2_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
+        ('PUSSR_secretary_for_political_work_3_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
+        ('PUSSR_secretary_for_political_work_4_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
+        ('PUSSR_secretary_for_political_work_leader_2', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
+        ('PUSSR_secretary_for_political_work_leader_3', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
+        ('PUSSR_secretary_for_political_work_leader_4', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
+        ('PUSSR_secretary_for_political_work_leader_2_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
+        ('PUSSR_secretary_for_political_work_leader_3_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
+        ('PUSSR_secretary_for_political_work_leader_4_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
+        # the campaigns (the poster tooltips name them, build.py)
+        ('PUSSR_propaganda_regional_complaints', 'Политбюро изучает жалобы в регионах',
+         'The Politburo Studies Complaints in the Regions'),
+        ('PUSSR_propaganda_regional_complaints_desc',
+         'Члены Политбюро разбирают жалобы рабочих прямо на заводах. Пока идёт кампания: объём заводского '
+         'производства §G+5%§!.',
+         'Members of the Politburo look into the complaints of the workers right at the factories. While the campaign '
+         'runs: factory output §G+5%§!.'),
+        ('PUSSR_propaganda_army_review', 'Политбюро проводит смотр в войсках', 'The Politburo Reviews the Troops'),
+        ('PUSSR_propaganda_army_review_desc',
+         'Члены Политбюро бывают в частях и говорят с бойцами. Пока идёт кампания: поддержка войны §G+0,5%§! в '
+         'неделю.',
+         'Members of the Politburo visit the units and talk to the soldiers. While the campaign runs: war support '
+         '§G+0.5%§! a week.'),
+        ('PUSSR_propaganda_ministry_disputes', 'Политбюро разрешает споры министерств',
+         'The Politburo Settles the Disputes of the Ministries'),
+        ('PUSSR_propaganda_ministry_disputes_desc',
+         'Споры наркоматов больше не тормозят стройки: Политбюро разрешает их за неделю. Пока идёт кампания: '
+         'скорость строительства §G+10%§!.',
+         'The quarrels of the commissariats no longer hold up the building sites: the Politburo settles them in a '
+         'week. While the campaign runs: construction speed §G+10%§!.'),
+    ]),
 ]

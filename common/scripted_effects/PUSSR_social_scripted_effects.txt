@@ -36,3 +36,140 @@ PUSSR_make_union_organizer_effect = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Focuses 124-126 (7 December): the steps of the trait "Secretary for Political Work" and the campaigns of the Politburo
+# ---------------------------------------------------------------------------
+
+# Focus 124: the counter of the starts of the three campaigns (Boris: counted when a campaign is started, as Stalin's
+# counter of campaigns, only for these three) and their first cost - 15, as the vanilla campaigns (history of the
+# Soviet Union); every end doubles it (the vanilla SOV_increase_propaganda_campaign_cost_effect)
+PUSSR_party_campaigns_init_effect = {
+	if = {
+		limit = { NOT = { has_variable = PUSSR_party_campaigns_done } }
+		set_variable = { PUSSR_party_campaigns_done = 0 }
+		set_variable = { PUSSR_propaganda_regional_complaints_cost = 15 }
+		set_variable = { PUSSR_propaganda_army_review_cost = 15 }
+		set_variable = { PUSSR_propaganda_ministry_disputes_cost = 15 }
+	}
+}
+
+# The step of the trait follows the focuses: 1 base, 2 after 124, 3 after 125, 4 after 126 (the lines pile up). Called
+# by the focuses and after every change of the role of the hero (PUSSR_hero_becomes_leader_effect, PUSSR_elect_bukharin_effect):
+# the roles are created with the base trait
+PUSSR_secretary_sync_effect = {
+	if = {
+		limit = { has_completed_focus = PUSSR_open_sessions }
+		set_temp_variable = { t_sec = 4 }
+	}
+	else_if = {
+		limit = { has_completed_focus = PUSSR_wartime_protocols }
+		set_temp_variable = { t_sec = 3 }
+	}
+	else_if = {
+		limit = { has_completed_focus = PUSSR_party_management_reform }
+		set_temp_variable = { t_sec = 2 }
+	}
+	else = {
+		set_temp_variable = { t_sec = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t_sec > 1 }
+			has_character = SOV_PUSSR_traveller
+			SOV_PUSSR_traveller = { has_advisor_role = political_advisor }
+		}
+		PUSSR_secretary_advisor_sync_effect = yes
+	}
+	if = {
+		limit = { check_variable = { t_sec > 1 } }
+		PUSSR_secretary_leader_sync_effect = yes
+	}
+}
+
+# the hero as a political advisor: the trait of the step t_sec, the others off
+PUSSR_secretary_advisor_sync_effect = {
+	if = {
+		limit = { SOV_PUSSR_traveller = { has_trait = PUSSR_secretary_for_political_work } }
+		remove_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { t_sec = 2 } }
+			SOV_PUSSR_traveller = { has_trait = PUSSR_secretary_for_political_work_2 }
+		}
+		remove_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work_2 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { t_sec = 3 } }
+			SOV_PUSSR_traveller = { has_trait = PUSSR_secretary_for_political_work_3 }
+		}
+		remove_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work_3 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { t_sec = 4 } }
+			SOV_PUSSR_traveller = { has_trait = PUSSR_secretary_for_political_work_4 }
+		}
+		remove_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work_4 }
+	}
+	if = {
+		limit = {
+			check_variable = { t_sec = 2 }
+			SOV_PUSSR_traveller = { NOT = { has_trait = PUSSR_secretary_for_political_work_2 } }
+		}
+		add_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work_2 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { t_sec = 3 }
+			SOV_PUSSR_traveller = { NOT = { has_trait = PUSSR_secretary_for_political_work_3 } }
+		}
+		add_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work_3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { t_sec = 4 }
+			SOV_PUSSR_traveller = { NOT = { has_trait = PUSSR_secretary_for_political_work_4 } }
+		}
+		add_trait = { character = SOV_PUSSR_traveller slot = political_advisor trait = PUSSR_secretary_for_political_work_4 }
+	}
+}
+
+# the hero as the head of state: the trait of the ruler is swapped to the step t_sec (as the vanilla il_duce steps)
+PUSSR_secretary_leader_sync_effect = {
+	if = {
+		limit = { check_variable = { t_sec = 2 } }
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader }
+			swap_ruler_traits = { remove = PUSSR_secretary_for_political_work_leader add = PUSSR_secretary_for_political_work_leader_2 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_sec = 3 } }
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader }
+			swap_ruler_traits = { remove = PUSSR_secretary_for_political_work_leader add = PUSSR_secretary_for_political_work_leader_3 }
+		}
+		else_if = {
+			limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader_2 }
+			swap_ruler_traits = { remove = PUSSR_secretary_for_political_work_leader_2 add = PUSSR_secretary_for_political_work_leader_3 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_sec = 4 } }
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader }
+			swap_ruler_traits = { remove = PUSSR_secretary_for_political_work_leader add = PUSSR_secretary_for_political_work_leader_4 }
+		}
+		else_if = {
+			limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader_2 }
+			swap_ruler_traits = { remove = PUSSR_secretary_for_political_work_leader_2 add = PUSSR_secretary_for_political_work_leader_4 }
+		}
+		else_if = {
+			limit = { has_country_leader_with_trait = PUSSR_secretary_for_political_work_leader_3 }
+			swap_ruler_traits = { remove = PUSSR_secretary_for_political_work_leader_3 add = PUSSR_secretary_for_political_work_leader_4 }
+		}
+	}
+}

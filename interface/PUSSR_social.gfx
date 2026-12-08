@@ -1,0 +1,29 @@
+# Progressive USSR - social direction: the strips of the posters of the agitprop window with the frames 27-29 of the
+# campaigns of focus 124 (made by _dev/make_icons.py from the vanilla strips of interface/propaganda.gfx; on our path
+# _dev/build.py points the scripted texts GetPropaganda<slot>SlotAge to them)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_PUSSR_propaganda_strip"
+		texturefile = "gfx/interface/propaganda/PUSSR_propaganda_strip.dds"
+		legacy_lazy_load = no
+		noOfFrames = 29
+	}
+	spriteType = {
+		name = "GFX_PUSSR_propaganda_strip_aged_1"
+		texturefile = "gfx/interface/propaganda/PUSSR_propaganda_strip_aged_texture1.dds"
+		legacy_lazy_load = no
+		noOfFrames = 29
+	}
+	spriteType = {
+		name = "GFX_PUSSR_propaganda_strip_aged_2"
+		texturefile = "gfx/interface/propaganda/PUSSR_propaganda_strip_aged_texture2.dds"
+		legacy_lazy_load = no
+		noOfFrames = 29
+	}
+	spriteType = {
+		name = "GFX_PUSSR_propaganda_strip_aged_3"
+		texturefile = "gfx/interface/propaganda/PUSSR_propaganda_strip_aged_texture3.dds"
+		legacy_lazy_load = no
+		noOfFrames = 29
+	}
+}
