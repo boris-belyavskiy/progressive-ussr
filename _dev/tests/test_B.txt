@@ -113,6 +113,33 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR we lost our tree"
 				}
+				# diplomacy, focus 107 (07.12.2026): the Comintern and its allies stay with the opposition
+				if = {
+					limit = {
+						is_faction_leader = yes
+						OR = {
+							NOT = { country_exists = MON }
+							MON = { is_in_faction_with = SOV }
+						}
+					}
+					log = "PUSSRTEST B ok: we keep the Comintern (leader, Mongolia with us)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR we keep the Comintern (leader, Mongolia with us): NOT true"
+				}
+				if = {
+					limit = {
+						any_country = {
+							original_tag = SOV
+							NOT = { tag = SOV }
+							is_in_faction_with = SOV
+						}
+					}
+					log = "PUSSRTEST ERROR the Stalinists are not in our faction: NOT true"
+				}
+				else = {
+					log = "PUSSRTEST B ok: the Stalinists are not in our faction"
+				}
 				set_temp_variable = { t_n = 0 }
 				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
 				log = "PUSSRTEST SOV states=[?t_n] divisions=[?num_divisions]"

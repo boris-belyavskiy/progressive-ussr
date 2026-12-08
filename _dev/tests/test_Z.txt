@@ -1,0 +1,274 @@
+# TEMPORARY integration test (never ships with the mod): the diplomacy branch, stage 1 (07.12.2026): focus 107 puts the
+# spirit "Comintern" in place (+50 political power, the opinion +25 of the communist countries about us), the focuses
+# 110, 111, 115-121, 123 add to its variables (the lines pile up) and the lines are in force; focus 114 sends Mongolia
+# the event pussr.800: with the test flag of option a Mongolia becomes our puppet, two of its states get the factories
+# and the law "Socialist Economy" follows ours (also after we change its variant). Molotov and Litvinov (112), the
+# goal slots of the faction and the cost of puppets at the peace conference (123) are for the eye.
+# One step a week: sums of modifiers are not recalculated at once.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST Z start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+			MON = { set_country_flag = PUSSR_test_ev800_a }
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			# ---- step 1: the baseline; focus 107
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier } } }
+					log = "PUSSRTEST Z ok: before focus 107 there is no Comintern spirit"
+				}
+				else = {
+					log = "PUSSRTEST ERROR before focus 107 there is no Comintern spirit: NOT true"
+				}
+				if = { limit = { is_faction_leader = yes } log = "PUSSRTEST Z the Soviet Union leads a faction at the start: yes" }
+				else = { log = "PUSSRTEST Z the Soviet Union leads a faction at the start: no" }
+				set_variable = { PUSSR_t_ops0 = modifier@operative_slot }
+				set_variable = { PUSSR_t_sub0 = modifier@subversive_activites_upkeep }
+				set_variable = { PUSSR_t_war0 = modifier@war_stability_factor }
+				set_variable = { PUSSR_t_vol0 = modifier@send_volunteer_factor }
+				set_variable = { PUSSR_t_aut0 = modifier@subjects_autonomy_gain }
+				set_variable = { PUSSR_t_pp0 = political_power }
+				log = "PUSSRTEST Z before: political power [?political_power], operative slots [?modifier@operative_slot], Mongolia's opinion of us [?MON.opinion@SOV]"
+				complete_national_focus = PUSSR_comintern
+				set_variable = { PUSSR_t_pp1 = political_power }
+			}
+
+			# ---- step 2: focus 107 in force; 110, 111, 112
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				set_temp_variable = { t_d = PUSSR_t_pp1 }
+				subtract_from_temp_variable = { t_d = PUSSR_t_pp0 }
+				if = {
+					limit = { check_variable = { t_d > 49.9 } check_variable = { t_d < 50.1 } }
+					log = "PUSSRTEST Z ok: focus 107: +50 political power"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 107: +50 political power: NOT true (got [?t_d])"
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier }
+						check_variable = { PUSSR_ci_operative = 0 }
+						check_variable = { PUSSR_ci_annex = 0 }
+					}
+					log = "PUSSRTEST Z ok: focus 107: the Comintern spirit is there, its lines at 0"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 107: the Comintern spirit is there, its lines at 0: NOT true"
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					log = "PUSSRTEST Z ok: focus 107: the Soviet Union is in a faction"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 107: the Soviet Union is in a faction: NOT true"
+				}
+				if = {
+					limit = {
+						country_exists = MON
+						MON = { has_government = communism }
+					}
+					if = {
+						limit = { MON = { has_country_flag = PUSSR_ci_comintern_opinion } }
+						log = "PUSSRTEST Z ok: focus 107: communist Mongolia has the Comintern opinion of us (now [?MON.opinion@SOV])"
+					}
+					else = {
+						log = "PUSSRTEST ERROR focus 107: communist Mongolia has the Comintern opinion of us: NOT true"
+					}
+				}
+				if = {
+					limit = {
+						any_other_country = {
+							NOT = { has_government = communism }
+							has_country_flag = PUSSR_ci_comintern_opinion
+						}
+					}
+					log = "PUSSRTEST ERROR focus 107: only communists have the Comintern opinion: NOT true"
+				}
+				else = {
+					log = "PUSSRTEST Z ok: focus 107: only communists have the Comintern opinion"
+				}
+				complete_national_focus = PUSSR_civilian_attache_corps
+				complete_national_focus = PUSSR_intelligence_network
+				complete_national_focus = PUSSR_strategic_security
+			}
+
+			# ---- step 3: 110, 111 in force; 115-118, 121
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_operative = 2 }
+						check_variable = { PUSSR_ci_subversive > -0.7501 }
+						check_variable = { PUSSR_ci_subversive < -0.7499 }
+					}
+					log = "PUSSRTEST Z ok: focuses 110 and 111: operative slots +2, subversive activities -75%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 110 and 111: operative slots +2, subversive activities -75%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@operative_slot }
+				subtract_from_temp_variable = { t_d = PUSSR_t_ops0 }
+				if = {
+					limit = { check_variable = { t_d > 1.99 } check_variable = { t_d < 2.01 } }
+					log = "PUSSRTEST Z ok: the operative slots in force +2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the operative slots in force +2: NOT true (got [?t_d])"
+				}
+				set_temp_variable = { t_d = modifier@subversive_activites_upkeep }
+				subtract_from_temp_variable = { t_d = PUSSR_t_sub0 }
+				log = "PUSSRTEST Z subversive activities cost in force: [?t_d] (expected -0.75)"
+				complete_national_focus = PUSSR_investments_for_bases
+				complete_national_focus = PUSSR_science_culture_grants
+				complete_national_focus = PUSSR_liberation_training
+				complete_national_focus = PUSSR_liberation_supplies
+				complete_national_focus = PUSSR_internationalist_volunteers
+			}
+
+			# ---- step 4: 115-118, 121 in force; 119, 120
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_war_stability > 0.1499 } check_variable = { PUSSR_ci_war_stability < 0.1501 }
+						check_variable = { PUSSR_ci_ideology > 0.2499 } check_variable = { PUSSR_ci_ideology < 0.2501 }
+						check_variable = { PUSSR_ci_resistance > 0.2499 } check_variable = { PUSSR_ci_resistance < 0.2501 }
+						check_variable = { PUSSR_ci_counterintel > 0.9999 } check_variable = { PUSSR_ci_counterintel < 1.0001 }
+						check_variable = { PUSSR_ci_volunteers > 0.4999 } check_variable = { PUSSR_ci_volunteers < 0.5001 }
+						check_variable = { PUSSR_ci_volunteer_tension > -1.0001 } check_variable = { PUSSR_ci_volunteer_tension < -0.9999 }
+					}
+					log = "PUSSRTEST Z ok: focuses 115-118, 121: war stability +15%, ideology +25%, resistance +25%, counter intelligence +1, volunteers +50%, no tension needed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 115-118, 121: the lines of the spirit: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@war_stability_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_war0 }
+				if = {
+					limit = { check_variable = { t_d > 0.1499 } check_variable = { t_d < 0.1501 } }
+					log = "PUSSRTEST Z ok: the war stability factor in force +0.15"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the war stability factor in force +0.15: NOT true (got [?t_d])"
+				}
+				set_temp_variable = { t_d = modifier@send_volunteer_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_vol0 }
+				log = "PUSSRTEST Z volunteer divisions in force: [?t_d] (expected 0.5), tension [?modifier@send_volunteers_tension], ideology [?modifier@boost_ideology_mission_factor], resistance [?modifier@boost_resistance_factor], counter intelligence [?modifier@intelligence_agency_defense]"
+				complete_national_focus = PUSSR_military_cooperation
+				complete_national_focus = PUSSR_economic_integration
+			}
+
+			# ---- step 5: 119 in force; 122, 123
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 5 } }
+				if = {
+					limit = { check_variable = { PUSSR_ci_propaganda > 0.2499 } check_variable = { PUSSR_ci_propaganda < 0.2501 } }
+					log = "PUSSRTEST Z ok: focus 119: propaganda +25%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 119: propaganda +25%: NOT true"
+				}
+				log = "PUSSRTEST Z propaganda in force: [?modifier@propaganda_mission_factor]"
+				complete_national_focus = PUSSR_integration_protocols
+				complete_national_focus = PUSSR_internationalise_experience
+			}
+
+			# ---- step 6: 123 in force; the law, 108 and 114 (Mongolia: option a by the test flag)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 6 } }
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_autonomy > -0.5001 } check_variable = { PUSSR_ci_autonomy < -0.4999 }
+						check_variable = { PUSSR_ci_annex > -0.5001 } check_variable = { PUSSR_ci_annex < -0.4999 }
+					}
+					log = "PUSSRTEST Z ok: focus 123: subject autonomy gain -0.5, annexing a subject -50%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 123: subject autonomy gain -0.5, annexing a subject -50%: NOT true"
+				}
+				set_temp_variable = { t_d = modifier@subjects_autonomy_gain }
+				subtract_from_temp_variable = { t_d = PUSSR_t_aut0 }
+				log = "PUSSRTEST Z subject autonomy gain in force: [?t_d] (expected -0.5), annex cost [?modifier@annex_subject_cost_factor]"
+				add_ideas = PUSSR_socialist_economy
+				if = {
+					limit = { country_exists = MON MON = { is_subject = no } }
+					log = "PUSSRTEST Z Mongolia before 114: free, opinion of us [?MON.opinion@SOV]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Mongolia exists and is free before 114: NOT true"
+				}
+				complete_national_focus = PUSSR_eastern_allies_aid
+				complete_national_focus = PUSSR_integrate_mongolia
+			}
+
+			# ---- step 7: Mongolia answered (the event comes 6 hours after the focus); our law changes its variant
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 7 } }
+				if = {
+					limit = { MON = { is_subject_of = SOV } }
+					log = "PUSSRTEST Z ok: focus 114: Mongolia (option a) is our subject"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 114: Mongolia (option a) is our subject: NOT true"
+				}
+				set_temp_variable = { t_n = 0 }
+				MON = {
+					every_owned_state = {
+						limit = { has_state_flag = PUSSR_ci_mongolia_built }
+						add_to_temp_variable = { t_n = 1 }
+						log = "PUSSRTEST Z Mongolia built in [THIS.GetName]: factories [?THIS.building_level@industrial_complex]"
+					}
+				}
+				if = {
+					limit = { check_variable = { t_n = 2 } }
+					log = "PUSSRTEST Z ok: focus 114: two states of Mongolia got the slots and the factories"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 114: two states of Mongolia got the slots and the factories: NOT true ([?t_n])"
+				}
+				if = {
+					limit = { MON = { has_idea = PUSSR_socialist_economy has_country_flag = PUSSR_ci_soviet_economy } }
+					log = "PUSSRTEST Z ok: focus 114: Mongolia has our law Socialist Economy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 114: Mongolia has our law Socialist Economy: NOT true"
+				}
+				swap_ideas = {
+					remove_idea = PUSSR_socialist_economy
+					add_idea = PUSSR_socialist_economy_3
+				}
+			}
+
+			# ---- step 9: the weekly sync gave Mongolia the new variant (two weeks: the order of the weekly hooks is not known)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 9 } }
+				if = {
+					limit = {
+						MON = {
+							has_idea = PUSSR_socialist_economy_3
+							NOT = { has_idea = PUSSR_socialist_economy }
+						}
+					}
+					log = "PUSSRTEST Z ok: the weekly sync: Mongolia's law follows ours (variant 3)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the weekly sync: Mongolia's law follows ours (variant 3): NOT true"
+				}
+				log = "PUSSRTEST Z done"
+			}
+		}
+	}
+}

@@ -1,7 +1,7 @@
 #!/bin/bash
 # In-game test without hands (Git Bash).
 #
-#   bash _dev/tests/run_test.sh <A|B|C|D|E|F|G> <tag> <speed 3|4> [seconds]
+#   bash _dev/tests/run_test.sh <scenario: A..Z, then ZA, ZB...> <tag> <speed 3|4> [seconds]
 #   e.g.  bash _dev/tests/run_test.sh F LUX 4 480      (the AI plays the USSR on our path)
 #         bash _dev/tests/run_test.sh B SOV 3 90       (civil war)
 #
