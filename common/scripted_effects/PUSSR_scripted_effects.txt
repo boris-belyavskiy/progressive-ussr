@@ -789,7 +789,9 @@ PUSSR_start_civil_war_effect = {
 
 		# Unlike vanilla (SOV_initiate_civil_war dismantles the Comintern): the leadership of the faction and the
 		# allies stay with the opposition, that is with SOV (the author, slide "Diplomatic focuses - 1", focus 107,
-		# 7 December 2026); the Stalinists are the new country
+		# 7 December 2026); the Stalinists are the new country. The allies are remembered here and put back after
+		# the split (PUSSR_civil_war_keep_faction_effect): the first run of test B showed SOV without its faction
+		PUSSR_civil_war_remember_faction_effect = yes
 	}
 
 	start_civil_war = {
@@ -958,6 +960,9 @@ PUSSR_start_civil_war_effect = {
 			}
 			event_target:PUSSR_stalinist_ussr = { transfer_state = PREV }
 		}
+
+		# the Comintern and its allies stay with us (diplomacy, focus 107)
+		PUSSR_civil_war_keep_faction_effect = yes
 	}
 }
 

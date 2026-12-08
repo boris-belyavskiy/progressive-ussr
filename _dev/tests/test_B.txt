@@ -32,6 +32,12 @@ on_actions = {
 				activate_advisor = SOV_PUSSR_traveller
 				set_variable = { PUSSR_nkvd_divisions = 5 }
 				log = "PUSSRTEST before war: support=[?PUSSR_popular_support] army=[?PUSSR_army_support] navy=[?PUSSR_navy_support] leader=[SOV.GetLeader]"
+				if = { limit = { is_in_faction = yes } log = "PUSSRTEST B before war: in a faction yes" }
+				else = { log = "PUSSRTEST B before war: in a faction no" }
+				if = { limit = { is_faction_leader = yes } log = "PUSSRTEST B before war: faction leader yes" }
+				else = { log = "PUSSRTEST B before war: faction leader no" }
+				if = { limit = { MON = { is_in_faction_with = SOV } } log = "PUSSRTEST B before war: Mongolia in our faction yes" }
+				else = { log = "PUSSRTEST B before war: Mongolia in our faction no" }
 				set_country_flag = PUSSR_coup_started_flag
 				PUSSR_start_civil_war_effect = yes
 				PUSSR_hero_takes_power_effect = yes
@@ -126,6 +132,19 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR we keep the Comintern (leader, Mongolia with us): NOT true"
+				}
+				if = { limit = { is_in_faction = yes } log = "PUSSRTEST B after war start: in a faction yes" }
+				else = { log = "PUSSRTEST B after war start: in a faction no" }
+				if = { limit = { is_faction_leader = yes } log = "PUSSRTEST B after war start: faction leader yes" }
+				else = { log = "PUSSRTEST B after war start: faction leader no" }
+				if = { limit = { MON = { is_in_faction_with = SOV } } log = "PUSSRTEST B after war start: Mongolia in our faction yes" }
+				else = { log = "PUSSRTEST B after war start: Mongolia in our faction no" }
+				if = { limit = { MON = { is_in_faction = yes } } log = "PUSSRTEST B after war start: Mongolia in some faction yes" }
+				else = { log = "PUSSRTEST B after war start: Mongolia in some faction no" }
+				every_country = {
+					limit = { original_tag = SOV NOT = { tag = SOV } }
+					if = { limit = { is_in_faction = yes } log = "PUSSRTEST B after war start: the Stalinists in a faction yes" }
+					if = { limit = { is_faction_leader = yes } log = "PUSSRTEST B after war start: the Stalinists lead a faction" }
 				}
 				if = {
 					limit = {

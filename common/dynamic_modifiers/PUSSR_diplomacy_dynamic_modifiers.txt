@@ -34,3 +34,15 @@ PUSSR_comintern_dynamic_modifier = {
 	subjects_autonomy_gain = PUSSR_ci_autonomy
 	annex_subject_cost_factor = PUSSR_ci_annex
 }
+
+###############################################################################
+# "Support Soviet Influence" (the design document, 2): on the country in the open slot for 90 days, communism +0.15 a
+# day (0.30 with Soviet bases). The variable is the country's own (PUSSR_ci_support_start_effect)
+###############################################################################
+PUSSR_ci_support_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_communism_drift_bonus
+
+	communism_drift = PUSSR_ci_support_drift
+}

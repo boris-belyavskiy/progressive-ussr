@@ -1,0 +1,153 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: the slots of the decision tab "Comintern" (the design document, 1 and 15).
+# The window stands at the top of the category PUSSR_comintern_category (as the vanilla ROM_diplomacy_ui_container
+# and the Soviet agitprop): three slots of open influence, two of covert influence (Boris, 7 December) and, after
+# focus 112, one slot "Revision of the Security System". The slots are arrays of countries of the Soviet Union
+# (PUSSR_ci_open, PUSSR_ci_covert, PUSSR_ci_security): a flag per country (dynamic_lists, change_scope).
+# "Choose a country" turns on the choice on the map (the flag PUSSR_ci_picking_<kind>): the decisions
+# PUSSR_ci_pick_<kind> stand on the capital of every country that can be chosen, 25 political power. A click on a flag
+# asks "Remove the country?" (yes / no), free; a country with a decision running on it cannot be removed.
+# The logic of every button is a scripted effect (common/scripted_effects/PUSSR_diplomacy_scripted_effects.txt): the
+# AI does not press buttons, the tests call the effects. Layout: interface/PUSSR_diplomacy.gui.
+###############################################################################
+scripted_gui = {
+
+	PUSSR_diplomacy_slots_gui = {
+		context_type = decision_category
+		window_name = "PUSSR_diplomacy_slots_window"
+
+		visible = {
+			is_ai = no
+		}
+
+		ai_enabled = { always = no }
+
+		dynamic_lists = {
+			PUSSR_ci_open_grid = {
+				array = PUSSR_ci_open
+				entry_container = PUSSR_ci_open_entry
+				change_scope = yes
+			}
+			PUSSR_ci_covert_grid = {
+				array = PUSSR_ci_covert
+				entry_container = PUSSR_ci_covert_entry
+				change_scope = yes
+			}
+			PUSSR_ci_security_grid = {
+				array = PUSSR_ci_security
+				entry_container = PUSSR_ci_security_entry
+				change_scope = yes
+			}
+		}
+
+		properties = {
+			PUSSR_ci_open_flag = { image = [THIS.GetFlag] }
+			PUSSR_ci_covert_flag = { image = [THIS.GetFlag] }
+			PUSSR_ci_security_flag = { image = [THIS.GetFlag] }
+		}
+
+		triggers = {
+			PUSSR_ci_pick_open_button_visible = {
+				NOT = { has_country_flag = PUSSR_ci_picking_open }
+			}
+			PUSSR_ci_pick_open_button_click_enabled = {
+				PUSSR_ci_open_has_room = yes
+			}
+			PUSSR_ci_cancel_open_button_visible = {
+				has_country_flag = PUSSR_ci_picking_open
+			}
+			PUSSR_ci_pick_covert_button_visible = {
+				NOT = { has_country_flag = PUSSR_ci_picking_covert }
+			}
+			PUSSR_ci_pick_covert_button_click_enabled = {
+				PUSSR_ci_covert_has_room = yes
+			}
+			PUSSR_ci_cancel_covert_button_visible = {
+				has_country_flag = PUSSR_ci_picking_covert
+			}
+			PUSSR_ci_security_title_visible = {
+				has_completed_focus = PUSSR_strategic_security
+			}
+			PUSSR_ci_security_grid_visible = {
+				has_completed_focus = PUSSR_strategic_security
+			}
+			PUSSR_ci_pick_security_button_visible = {
+				has_completed_focus = PUSSR_strategic_security
+				NOT = { has_country_flag = PUSSR_ci_picking_security }
+			}
+			PUSSR_ci_pick_security_button_click_enabled = {
+				PUSSR_ci_security_has_room = yes
+			}
+			PUSSR_ci_cancel_security_button_visible = {
+				has_country_flag = PUSSR_ci_picking_security
+			}
+			PUSSR_ci_picking_hint_visible = {
+				OR = {
+					has_country_flag = PUSSR_ci_picking_open
+					has_country_flag = PUSSR_ci_picking_covert
+					has_country_flag = PUSSR_ci_picking_security
+				}
+				NOT = { has_variable = PUSSR_ci_confirm }
+			}
+			PUSSR_ci_confirm_window_visible = {
+				has_variable = PUSSR_ci_confirm
+			}
+			# a flag: a country with a decision running on it cannot be removed (the decision would be dropped)
+			PUSSR_ci_open_flag_click_enabled = {
+				PUSSR_ci_country_busy = no
+			}
+			PUSSR_ci_covert_flag_click_enabled = {
+				PUSSR_ci_country_busy = no
+			}
+			PUSSR_ci_security_flag_click_enabled = {
+				PUSSR_ci_country_busy = no
+			}
+		}
+
+		effects = {
+			PUSSR_ci_pick_open_button_click = {
+				PUSSR_ci_start_picking_open_effect = yes
+			}
+			PUSSR_ci_cancel_open_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_pick_covert_button_click = {
+				PUSSR_ci_start_picking_covert_effect = yes
+			}
+			PUSSR_ci_cancel_covert_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_pick_security_button_click = {
+				PUSSR_ci_start_picking_security_effect = yes
+			}
+			PUSSR_ci_cancel_security_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_open_flag_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_confirm = PREV }
+					set_variable = { PUSSR_ci_confirm_kind = 1 }
+				}
+			}
+			PUSSR_ci_covert_flag_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_confirm = PREV }
+					set_variable = { PUSSR_ci_confirm_kind = 2 }
+				}
+			}
+			PUSSR_ci_security_flag_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_confirm = PREV }
+					set_variable = { PUSSR_ci_confirm_kind = 3 }
+				}
+			}
+			PUSSR_ci_confirm_yes_click = {
+				PUSSR_ci_remove_confirmed_effect = yes
+			}
+			PUSSR_ci_confirm_no_click = {
+				clear_variable = PUSSR_ci_confirm
+				clear_variable = PUSSR_ci_confirm_kind
+			}
+		}
+	}
+}

@@ -4,6 +4,9 @@
 # the event pussr.800: with the test flag of option a Mongolia becomes our puppet, two of its states get the factories
 # and the law "Socialist Economy" follows ours (also after we change its variant). Molotov and Litvinov (112), the
 # goal slots of the faction and the cost of puppets at the peace conference (123) are for the eye.
+# Stage 2: the slots of the tab "Comintern" - the choice on the map, three open and two covert slots, the
+# decision "Support Soviet Influence" (the modifier on the country, the cost a day), the removal of a country
+# (a busy one stays). The window and the icons on the map are for the eye.
 # One step a week: sums of modifiers are not recalculated at once.
 on_actions = {
 	on_startup = {
@@ -266,6 +269,101 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR the weekly sync: Mongolia's law follows ours (variant 3): NOT true"
+				}
+				log = "PUSSRTEST Z stage 1 done"
+
+				# ---- stage 2: the slots of the tab "Comintern" (the effects of the buttons and of the decisions)
+				PUSSR_ci_start_picking_open_effect = yes
+				if = {
+					limit = {
+						has_country_flag = PUSSR_ci_picking_open
+						check_variable = { PUSSR_ci_capitals^num > 40 }
+					}
+					log = "PUSSRTEST Z ok: the choice on the map is on, [?PUSSR_ci_capitals^num] capitals are targets"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the choice on the map is on, the capitals are targets: NOT true ([?PUSSR_ci_capitals^num])"
+				}
+				MEX = { PUSSR_ci_add_open_effect = yes }
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_ci_picking_open } }
+					log = "PUSSRTEST Z ok: a country chosen ends the choice on the map"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a country chosen ends the choice on the map: NOT true"
+				}
+				FRA = { PUSSR_ci_add_open_effect = yes }
+				CHI = { PUSSR_ci_add_open_effect = yes }
+				CHI = { PUSSR_ci_add_open_effect = yes }
+				ENG = { PUSSR_ci_add_covert_effect = yes }
+				FRA = { PUSSR_ci_add_covert_effect = yes }
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_open^num = 3 }
+						check_variable = { PUSSR_ci_covert^num = 2 }
+						PUSSR_ci_open_has_room = no
+						PUSSR_ci_covert_has_room = no
+						is_in_array = { array = PUSSR_ci_open value = FRA }
+						is_in_array = { array = PUSSR_ci_covert value = FRA }
+					}
+					log = "PUSSRTEST Z ok: slots: open 3 of 3 (a country twice counts once), covert 2 of 2, France in both"
+				}
+				else = {
+					log = "PUSSRTEST ERROR slots: open 3 of 3, covert 2 of 2, France in both: NOT true (open [?PUSSR_ci_open^num], covert [?PUSSR_ci_covert^num])"
+				}
+				set_variable = { PUSSR_t_ppgain0 = modifier@political_power_gain }
+				MEX = { set_variable = { PUSSR_t_com0 = party_popularity_100@communism } }
+				activate_targeted_decision = { target = MEX decision = PUSSR_ci_support_influence }
+			}
+
+			# ---- step 10: the support runs in Mexico; Mexico cannot leave its slot, France can
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 10 } }
+				if = {
+					limit = {
+						MEX = {
+							has_dynamic_modifier = { modifier = PUSSR_ci_support_dynamic_modifier }
+							PUSSR_ci_country_busy = yes
+							check_variable = { PUSSR_ci_support_drift > 0.1499 }
+							check_variable = { PUSSR_ci_support_drift < 0.1501 }
+						}
+					}
+					log = "PUSSRTEST Z ok: Support Soviet Influence: Mexico has the modifier (communism +0.15 a day) and is busy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Support Soviet Influence: Mexico has the modifier (communism +0.15 a day) and is busy: NOT true"
+				}
+				MEX = {
+					set_temp_variable = { t_d = party_popularity_100@communism }
+					subtract_from_temp_variable = { t_d = PUSSR_t_com0 }
+					log = "PUSSRTEST Z Mexico: communism grew by [?t_d] in a week (expected about 1.05), drift in force [?modifier@communism_drift]"
+				}
+				set_temp_variable = { t_d = modifier@political_power_gain }
+				subtract_from_temp_variable = { t_d = PUSSR_t_ppgain0 }
+				if = {
+					limit = { check_variable = { t_d > -0.1501 } check_variable = { t_d < -0.1499 } }
+					log = "PUSSRTEST Z ok: Support Soviet Influence costs 0.15 political power a day"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Support Soviet Influence costs 0.15 political power a day: NOT true (got [?t_d])"
+				}
+				set_variable = { PUSSR_ci_confirm = MEX }
+				set_variable = { PUSSR_ci_confirm_kind = 1 }
+				PUSSR_ci_remove_confirmed_effect = yes
+				set_variable = { PUSSR_ci_confirm = FRA }
+				set_variable = { PUSSR_ci_confirm_kind = 1 }
+				PUSSR_ci_remove_confirmed_effect = yes
+				if = {
+					limit = {
+						is_in_array = { array = PUSSR_ci_open value = MEX }
+						NOT = { is_in_array = { array = PUSSR_ci_open value = FRA } }
+						is_in_array = { array = PUSSR_ci_covert value = FRA }
+						NOT = { has_variable = PUSSR_ci_confirm }
+					}
+					log = "PUSSRTEST Z ok: removal: Mexico (busy) stays, France leaves the open slot and stays in the covert one"
+				}
+				else = {
+					log = "PUSSRTEST ERROR removal: Mexico (busy) stays, France leaves the open slot and stays in the covert one: NOT true"
 				}
 				log = "PUSSRTEST Z done"
 			}

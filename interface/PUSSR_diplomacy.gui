@@ -1,0 +1,238 @@
+# Progressive USSR - diplomacy direction: the window of the slots in the decision tab "Comintern"
+# (common/scripted_guis/PUSSR_diplomacy_scripted_gui.txt). Built like the vanilla ROM_diplomacy.gui: flags of the
+# countries in grid boxes, the vanilla sprites only.
+guiTypes = {
+
+	containerWindowType = {
+		name = "PUSSR_diplomacy_slots_window"
+		position = { x = 0 y = 0 }
+		size = { width = 516 height = 250 }
+
+		# ---- open influence: three slots
+		instantTextboxType = {
+			name = "PUSSR_ci_open_title"
+			position = { x = 10 y = 6 }
+			text = "PUSSR_ci_open_title"
+			maxWidth = 330
+			maxHeight = 20
+			font = "hoi_18mbs"
+		}
+		gridBoxType = {
+			name = "PUSSR_ci_open_grid"
+			position = { x = 10 y = 30 }
+			size = { width = 330 height = 40 }
+			slotsize = { width = 110 height = 40 }
+			max_slots_horizontal = 3
+			max_slots_vertical = 1
+		}
+		buttonType = {
+			name = "PUSSR_ci_pick_open_button"
+			position = { x = 350 y = 32 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_pick_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_pick_open_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "PUSSR_ci_cancel_open_button"
+			position = { x = 350 y = 32 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_cancel_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		# ---- covert influence: two slots
+		instantTextboxType = {
+			name = "PUSSR_ci_covert_title"
+			position = { x = 10 y = 76 }
+			text = "PUSSR_ci_covert_title"
+			maxWidth = 330
+			maxHeight = 20
+			font = "hoi_18mbs"
+		}
+		gridBoxType = {
+			name = "PUSSR_ci_covert_grid"
+			position = { x = 10 y = 100 }
+			size = { width = 330 height = 40 }
+			slotsize = { width = 110 height = 40 }
+			max_slots_horizontal = 3
+			max_slots_vertical = 1
+		}
+		buttonType = {
+			name = "PUSSR_ci_pick_covert_button"
+			position = { x = 350 y = 102 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_pick_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_pick_covert_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "PUSSR_ci_cancel_covert_button"
+			position = { x = 350 y = 102 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_cancel_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		# ---- revision of the security system: one slot, after focus 112
+		instantTextboxType = {
+			name = "PUSSR_ci_security_title"
+			position = { x = 10 y = 146 }
+			text = "PUSSR_ci_security_title"
+			maxWidth = 330
+			maxHeight = 20
+			font = "hoi_18mbs"
+		}
+		gridBoxType = {
+			name = "PUSSR_ci_security_grid"
+			position = { x = 10 y = 170 }
+			size = { width = 330 height = 40 }
+			slotsize = { width = 110 height = 40 }
+			max_slots_horizontal = 3
+			max_slots_vertical = 1
+		}
+		buttonType = {
+			name = "PUSSR_ci_pick_security_button"
+			position = { x = 350 y = 172 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_pick_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_pick_security_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "PUSSR_ci_cancel_security_button"
+			position = { x = 350 y = 172 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_cancel_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		# ---- the choice on the map is on
+		instantTextboxType = {
+			name = "PUSSR_ci_picking_hint"
+			position = { x = 10 y = 216 }
+			text = "PUSSR_ci_picking_hint"
+			maxWidth = 496
+			maxHeight = 30
+			font = "hoi_16mbs"
+		}
+
+		# ---- "Remove the country?" (as the confirmation of the political advisors)
+		containerWindowType = {
+			name = "PUSSR_ci_confirm_window"
+			position = { x = 0 y = 212 }
+			size = { width = 516 height = 38 }
+
+			instantTextboxType = {
+				name = "PUSSR_ci_confirm_text"
+				position = { x = 10 y = 9 }
+				text = "PUSSR_ci_confirm_text"
+				maxWidth = 300
+				maxHeight = 20
+				font = "hoi_16mbs"
+			}
+			buttonType = {
+				name = "PUSSR_ci_confirm_yes"
+				position = { x = 318 y = 2 }
+				spriteType = "GFX_button_94x31"
+				buttonText = "PUSSR_ci_yes_button"
+				buttonFont = "hoi_16mbs"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "PUSSR_ci_confirm_no"
+				position = { x = 416 y = 2 }
+				spriteType = "GFX_button_94x31"
+				buttonText = "PUSSR_ci_no_button"
+				buttonFont = "hoi_16mbs"
+				clicksound = click_default
+			}
+		}
+	}
+
+	# ---- one country in a slot (THIS = the country): the flag (a click asks to remove it) and the name
+	containerWindowType = {
+		name = "PUSSR_ci_open_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 110 height = 40 }
+
+		buttonType = {
+			name = "PUSSR_ci_open_flag"
+			spriteType = "GFX_flag_small2"
+			position = { x = 4 y = 8 }
+			pdx_tooltip = "PUSSR_ci_flag_tt"
+		}
+		iconType = {
+			name = "PUSSR_ci_open_flag_frame"
+			position = { x = 0 y = 4 }
+			spriteType = "GFX_small_flag_frame_thin2"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "PUSSR_ci_open_name"
+			position = { x = 48 y = 12 }
+			text = "PUSSR_ci_country_name"
+			maxWidth = 60
+			maxHeight = 20
+			font = "hoi_16mbs"
+		}
+	}
+	containerWindowType = {
+		name = "PUSSR_ci_covert_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 110 height = 40 }
+
+		buttonType = {
+			name = "PUSSR_ci_covert_flag"
+			spriteType = "GFX_flag_small2"
+			position = { x = 4 y = 8 }
+			pdx_tooltip = "PUSSR_ci_flag_tt"
+		}
+		iconType = {
+			name = "PUSSR_ci_covert_flag_frame"
+			position = { x = 0 y = 4 }
+			spriteType = "GFX_small_flag_frame_thin2"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "PUSSR_ci_covert_name"
+			position = { x = 48 y = 12 }
+			text = "PUSSR_ci_country_name"
+			maxWidth = 60
+			maxHeight = 20
+			font = "hoi_16mbs"
+		}
+	}
+	containerWindowType = {
+		name = "PUSSR_ci_security_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 110 height = 40 }
+
+		buttonType = {
+			name = "PUSSR_ci_security_flag"
+			spriteType = "GFX_flag_small2"
+			position = { x = 4 y = 8 }
+			pdx_tooltip = "PUSSR_ci_flag_tt"
+		}
+		iconType = {
+			name = "PUSSR_ci_security_flag_frame"
+			position = { x = 0 y = 4 }
+			spriteType = "GFX_small_flag_frame_thin2"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "PUSSR_ci_security_name"
+			position = { x = 48 y = 12 }
+			text = "PUSSR_ci_country_name"
+			maxWidth = 60
+			maxHeight = 20
+			font = "hoi_16mbs"
+		}
+	}
+}

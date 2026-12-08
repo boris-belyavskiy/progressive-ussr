@@ -1,0 +1,22 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: decision categories
+###############################################################################
+
+# The tab "Comintern" (the design document, 1): appears when focus 107 is done. At its top the window of the slots of
+# countries (common/scripted_guis/PUSSR_diplomacy_scripted_gui.txt, as the vanilla ROM_diplomacy_ui_container); the
+# decisions on the countries in the slots stand below it
+PUSSR_comintern_category = {
+	icon = GFX_decision_category_generic_foreign_policy
+	priority = 120
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		has_completed_focus = PUSSR_comintern
+	}
+
+	visible_when_empty = yes
+	scripted_gui = PUSSR_diplomacy_slots_gui
+}

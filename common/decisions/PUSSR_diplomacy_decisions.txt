@@ -1,0 +1,146 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: decisions of the tab "Comintern" (the design document "Дипломатические
+# фокусы и решения"). The slots of countries are arrays of the Soviet Union: PUSSR_ci_open (open influence, up to 3),
+# PUSSR_ci_covert (covert influence, up to 2), PUSSR_ci_security (revision of the security system, 1, after focus 112).
+# - PUSSR_ci_pick_<kind>: the choice of a country on the map (1b-c, 15). They stand on the capital of every country
+#   (state targets, the array PUSSR_ci_capitals) while the choice is on (the button of the window); 25 political power.
+# - the decisions on a country in a slot: target_array = SOV.PUSSR_ci_<kind>. A kind of decision is hidden until its
+#   focus is done; its other conditions are in `available`, so it is listed even when closed (12). A country with a
+#   decision running on it carries the flag PUSSR_ci_busy and cannot be removed from its slot (the game would drop the
+#   decision, README).
+# The AI does not use the tab (ai_will_do 0): the window has no AI, and the tests call the effects.
+###############################################################################
+PUSSR_comintern_category = {
+
+	# ---- the choice of a country on the map ------------------------------------------------------------------------
+	PUSSR_ci_pick_open = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		target_array = SOV.PUSSR_ci_capitals
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_open
+			hidden_trigger = {
+				FROM.owner = {
+					NOT = { tag = SOV }
+					NOT = { is_in_array = { array = SOV.PUSSR_ci_open value = THIS } }
+				}
+			}
+		}
+		available = {
+			PUSSR_ci_open_has_room = yes
+		}
+
+		cost = 25
+
+		complete_effect = {
+			FROM.owner = { PUSSR_ci_add_open_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_covert = {
+		icon = generic_civil_support
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		target_array = SOV.PUSSR_ci_capitals
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_covert
+			hidden_trigger = {
+				FROM.owner = {
+					NOT = { tag = SOV }
+					NOT = { is_in_array = { array = SOV.PUSSR_ci_covert value = THIS } }
+				}
+			}
+		}
+		available = {
+			PUSSR_ci_covert_has_room = yes
+		}
+
+		cost = 25
+
+		complete_effect = {
+			FROM.owner = { PUSSR_ci_add_covert_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# the slot of the revision: a neighbour or a country that can be reached by sea (15a)
+	PUSSR_ci_pick_security = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		target_array = SOV.PUSSR_ci_capitals
+		target_root_trigger = { has_completed_focus = PUSSR_strategic_security }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_security
+			hidden_trigger = {
+				FROM.owner = {
+					NOT = { tag = SOV }
+					NOT = { is_in_array = { array = SOV.PUSSR_ci_security value = THIS } }
+					PUSSR_ci_security_target_ok = yes
+				}
+			}
+		}
+		available = {
+			PUSSR_ci_security_has_room = yes
+		}
+
+		cost = 25
+
+		complete_effect = {
+			FROM.owner = { PUSSR_ci_add_security_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# ---- open influence ----------------------------------------------------------------------------------------------
+	# "Support Soviet Influence" (2; focus 116): 25 political power, 90 days; communism +0.15 a day in the country
+	# (x2 with Soviet bases, 3e) and -0.15 political power a day; again 14 days after the end
+	PUSSR_ci_support_influence = {
+		icon = generic_political_rally
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_open
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			has_completed_focus = PUSSR_science_culture_grants
+		}
+		available = {
+			FROM = { exists = yes }
+		}
+
+		cost = 25
+		days_remove = 90
+		days_re_enable = 14
+
+		modifier = {
+			political_power_gain = -0.15
+		}
+
+		complete_effect = {
+			FROM = { PUSSR_ci_support_start_effect = yes }
+		}
+
+		remove_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_support }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -11,3 +11,29 @@ PUSSR_has_socialist_economy_law = {
 		has_idea = PUSSR_socialist_economy_4
 	}
 }
+
+# The slots of the tab "Comintern": room left (3 open, 2 covert - Boris, 7 December - and 1 revision of security)
+PUSSR_ci_open_has_room = {
+	check_variable = { PUSSR_ci_open^num < 3 }
+}
+PUSSR_ci_covert_has_room = {
+	check_variable = { PUSSR_ci_covert^num < 2 }
+}
+PUSSR_ci_security_has_room = {
+	check_variable = { PUSSR_ci_security^num < 1 }
+}
+
+# COUNTRY scope: a decision of the tab runs on the country (it cannot leave its slot: the game would drop the
+# decision). Each decision sets its own flag for its time
+PUSSR_ci_country_busy = {
+	has_country_flag = PUSSR_ci_busy_support
+}
+
+# COUNTRY scope: the slot "Revision of the Security System" takes a neighbour of the Soviet Union or a country that
+# can be reached by sea (15a)
+PUSSR_ci_security_target_ok = {
+	OR = {
+		is_neighbor_of = SOV
+		any_owned_state = { is_coastal = yes }
+	}
+}

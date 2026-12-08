@@ -154,3 +154,218 @@ PUSSR_diplomacy_sync_economy_law_effect = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The civil war (PUSSR_start_civil_war_effect): the Comintern and its allies stay with the opposition, that is with
+# SOV (slide "Diplomatic focuses - 1", focus 107). Before the split: who leads, who is with us. After it: SOV leads a
+# faction (again, if the split took it away), the allies of before are back with SOV, the Stalinists are in none.
+# ---------------------------------------------------------------------------
+PUSSR_civil_war_remember_faction_effect = {
+	clear_array = PUSSR_ci_allies_before
+	clr_country_flag = PUSSR_ci_led_faction_before
+	if = {
+		limit = { is_faction_leader = yes }
+		set_country_flag = PUSSR_ci_led_faction_before
+		every_other_country = {
+			limit = { is_in_faction_with = SOV }
+			SOV = { add_to_array = { PUSSR_ci_allies_before = PREV } }
+		}
+	}
+}
+
+PUSSR_civil_war_keep_faction_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_ci_led_faction_before }
+		every_other_country = {
+			limit = {
+				original_tag = SOV
+				is_in_faction = yes
+			}
+			leave_faction = yes
+		}
+		if = {
+			limit = { is_in_faction = no }
+			create_faction_from_template = faction_template_comintern
+		}
+		else_if = {
+			limit = { is_faction_leader = no }
+			set_faction_leader = yes
+		}
+		for_each_scope_loop = {
+			array = PUSSR_ci_allies_before
+			if = {
+				limit = {
+					exists = yes
+					NOT = { original_tag = SOV }
+					NOT = { is_in_faction_with = SOV }
+					NOT = { has_war_with = SOV }
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				SOV = { add_to_faction = PREV }
+			}
+		}
+		clr_country_flag = PUSSR_ci_led_faction_before
+	}
+	clear_array = PUSSR_ci_allies_before
+}
+
+# ---------------------------------------------------------------------------
+# The slots of the tab "Comintern" (the design document, 1 and 15; the window: PUSSR_diplomacy_scripted_gui.txt).
+# Arrays of countries of the Soviet Union: PUSSR_ci_open (up to 3), PUSSR_ci_covert (up to 2), PUSSR_ci_security (1).
+# The buttons of the window call these effects; the tests call them too (the AI presses no buttons).
+# ---------------------------------------------------------------------------
+
+# the capitals of all other countries: the targets of the choice on the map (decisions PUSSR_ci_pick_<kind>)
+PUSSR_ci_refresh_capitals_effect = {
+	clear_array = PUSSR_ci_capitals
+	every_other_country = {
+		limit = { exists = yes }
+		capital_scope = {
+			SOV = { add_to_array = { PUSSR_ci_capitals = PREV } }
+		}
+	}
+}
+
+# the button "Choose a country": the choice on the map is on (only one kind at a time)
+PUSSR_ci_start_picking_open_effect = {
+	PUSSR_ci_stop_picking_effect = yes
+	PUSSR_ci_refresh_capitals_effect = yes
+	set_country_flag = PUSSR_ci_picking_open
+}
+PUSSR_ci_start_picking_covert_effect = {
+	PUSSR_ci_stop_picking_effect = yes
+	PUSSR_ci_refresh_capitals_effect = yes
+	set_country_flag = PUSSR_ci_picking_covert
+}
+PUSSR_ci_start_picking_security_effect = {
+	PUSSR_ci_stop_picking_effect = yes
+	PUSSR_ci_refresh_capitals_effect = yes
+	set_country_flag = PUSSR_ci_picking_security
+}
+PUSSR_ci_stop_picking_effect = {
+	clr_country_flag = PUSSR_ci_picking_open
+	clr_country_flag = PUSSR_ci_picking_covert
+	clr_country_flag = PUSSR_ci_picking_security
+}
+
+# COUNTRY scope: the country chosen (the decisions PUSSR_ci_pick_<kind>, FROM.owner). The same country may stand in
+# the open and in the covert slots (1f)
+PUSSR_ci_add_open_effect = {
+	SOV = {
+		if = {
+			limit = { NOT = { is_in_array = { array = PUSSR_ci_open value = PREV } } }
+			add_to_array = { PUSSR_ci_open = PREV }
+		}
+		PUSSR_ci_stop_picking_effect = yes
+	}
+}
+PUSSR_ci_add_covert_effect = {
+	SOV = {
+		if = {
+			limit = { NOT = { is_in_array = { array = PUSSR_ci_covert value = PREV } } }
+			add_to_array = { PUSSR_ci_covert = PREV }
+		}
+		PUSSR_ci_stop_picking_effect = yes
+	}
+}
+PUSSR_ci_add_security_effect = {
+	SOV = {
+		if = {
+			limit = { NOT = { is_in_array = { array = PUSSR_ci_security value = PREV } } }
+			add_to_array = { PUSSR_ci_security = PREV }
+		}
+		PUSSR_ci_stop_picking_effect = yes
+	}
+}
+
+# COUNTRY scope: the country to remove. Free; what the decisions gave it stays (1d)
+PUSSR_ci_remove_open_effect = {
+	SOV = { remove_from_array = { array = PUSSR_ci_open value = PREV } }
+}
+PUSSR_ci_remove_covert_effect = {
+	SOV = { remove_from_array = { array = PUSSR_ci_covert value = PREV } }
+}
+PUSSR_ci_remove_security_effect = {
+	SOV = { remove_from_array = { array = PUSSR_ci_security value = PREV } }
+}
+
+# the button "Yes" of "Remove the country?": PUSSR_ci_confirm is the country, PUSSR_ci_confirm_kind the slot
+# (1 open, 2 covert, 3 security). A country with a decision running on it stays
+PUSSR_ci_remove_confirmed_effect = {
+	if = {
+		limit = {
+			has_variable = PUSSR_ci_confirm
+			var:PUSSR_ci_confirm = { PUSSR_ci_country_busy = no }
+		}
+		if = {
+			limit = { check_variable = { PUSSR_ci_confirm_kind = 1 } }
+			var:PUSSR_ci_confirm = { PUSSR_ci_remove_open_effect = yes }
+		}
+		else_if = {
+			limit = { check_variable = { PUSSR_ci_confirm_kind = 2 } }
+			var:PUSSR_ci_confirm = { PUSSR_ci_remove_covert_effect = yes }
+		}
+		else_if = {
+			limit = { check_variable = { PUSSR_ci_confirm_kind = 3 } }
+			var:PUSSR_ci_confirm = { PUSSR_ci_remove_security_effect = yes }
+		}
+	}
+	clear_variable = PUSSR_ci_confirm
+	clear_variable = PUSSR_ci_confirm_kind
+}
+
+# every week: a country that no longer exists leaves its slots
+PUSSR_ci_cleanup_slots_effect = {
+	clear_temp_array = t_dead
+	for_each_scope_loop = {
+		array = PUSSR_ci_open
+		if = {
+			limit = { exists = no }
+			SOV = { add_to_temp_array = { t_dead = PREV } }
+		}
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_covert
+		if = {
+			limit = { exists = no }
+			SOV = { add_to_temp_array = { t_dead = PREV } }
+		}
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_security
+		if = {
+			limit = { exists = no }
+			SOV = { add_to_temp_array = { t_dead = PREV } }
+		}
+	}
+	for_each_scope_loop = {
+		array = t_dead
+		PUSSR_ci_remove_open_effect = yes
+		PUSSR_ci_remove_covert_effect = yes
+		PUSSR_ci_remove_security_effect = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# "Support Soviet Influence" (the design document, 2). COUNTRY scope: the country in the open slot (FROM of the
+# decision). Communism +0.15 a day for 90 days, twice as much with Soviet bases (3e, the flag PUSSR_ci_bases of
+# stage 3); while it runs the country cannot leave its slot
+# ---------------------------------------------------------------------------
+PUSSR_ci_support_start_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_ci_bases }
+		set_variable = { PUSSR_ci_support_drift = 0.30 }
+	}
+	else = {
+		set_variable = { PUSSR_ci_support_drift = 0.15 }
+	}
+	set_country_flag = { flag = PUSSR_ci_busy_support value = 1 days = 90 }
+	add_dynamic_modifier = {
+		modifier = PUSSR_ci_support_dynamic_modifier
+		days = 90
+	}
+	force_update_dynamic_modifier = yes
+}
