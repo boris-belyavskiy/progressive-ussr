@@ -157,12 +157,16 @@ PUSSR_diplomacy_sync_economy_law_effect = {
 
 # ---------------------------------------------------------------------------
 # The civil war (PUSSR_start_civil_war_effect): the Comintern and its allies stay with the opposition, that is with
-# SOV (slide "Diplomatic focuses - 1", focus 107). Before the split: who leads, who is with us. After it: SOV leads a
-# faction (again, if the split took it away), the allies of before are back with SOV, the Stalinists are in none.
+# SOV (slide "Diplomatic focuses - 1", focus 107). Before the split: who leads, who is with us. After it SOV leads a
+# faction (again, if the split took it away) and the Stalinists are in none. The engine drops the allies from the
+# faction at the split and does not let them back "while nations are at war" (test B, 7 December): they are kept in
+# the array PUSSR_ci_allies_before and come back as soon as the game lets them (the weekly
+# PUSSR_ci_retry_allies_effect, while the flag PUSSR_ci_allies_pending stands).
 # ---------------------------------------------------------------------------
 PUSSR_civil_war_remember_faction_effect = {
 	clear_array = PUSSR_ci_allies_before
 	clr_country_flag = PUSSR_ci_led_faction_before
+	clr_country_flag = PUSSR_ci_allies_pending
 	if = {
 		limit = { is_faction_leader = yes }
 		set_country_flag = PUSSR_ci_led_faction_before
@@ -176,6 +180,7 @@ PUSSR_civil_war_remember_faction_effect = {
 PUSSR_civil_war_keep_faction_effect = {
 	if = {
 		limit = { has_country_flag = PUSSR_ci_led_faction_before }
+		clr_country_flag = PUSSR_ci_led_faction_before
 		every_other_country = {
 			limit = {
 				original_tag = SOV
@@ -191,6 +196,21 @@ PUSSR_civil_war_keep_faction_effect = {
 			limit = { is_faction_leader = no }
 			set_faction_leader = yes
 		}
+		set_country_flag = PUSSR_ci_allies_pending
+		PUSSR_ci_retry_allies_effect = yes
+	}
+}
+
+# The allies of before the split that are not with us yet come back to our faction; a country that no longer exists,
+# is at war with us or is already with us leaves the list. Tried at the split and every week (on_weekly_SOV) while the
+# civil war goes on: the game refuses then (error.log), so the weekly try waits for the end of the civil war.
+PUSSR_ci_retry_allies_effect = {
+	if = {
+		limit = { is_in_faction = no }
+		create_faction_from_template = faction_template_comintern
+	}
+	if = {
+		limit = { is_faction_leader = yes }
 		for_each_scope_loop = {
 			array = PUSSR_ci_allies_before
 			if = {
@@ -207,9 +227,28 @@ PUSSR_civil_war_keep_faction_effect = {
 				SOV = { add_to_faction = PREV }
 			}
 		}
-		clr_country_flag = PUSSR_ci_led_faction_before
+	}
+	clear_temp_array = t_left
+	for_each_scope_loop = {
+		array = PUSSR_ci_allies_before
+		if = {
+			limit = {
+				exists = yes
+				NOT = { is_in_faction_with = SOV }
+				NOT = { has_war_with = SOV }
+			}
+			SOV = { add_to_temp_array = { t_left = PREV } }
+		}
 	}
 	clear_array = PUSSR_ci_allies_before
+	for_each_scope_loop = {
+		array = t_left
+		SOV = { add_to_array = { PUSSR_ci_allies_before = PREV } }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_allies_before^num < 1 } }
+		clr_country_flag = PUSSR_ci_allies_pending
+	}
 }
 
 # ---------------------------------------------------------------------------

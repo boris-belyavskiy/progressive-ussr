@@ -8,6 +8,14 @@ on_actions = {
 	# that no longer exists leaves the slots of the tab "Comintern"
 	on_weekly_SOV = {
 		effect = {
+			# the allies of before the civil war come back when the game lets them (after the civil war)
+			if = {
+				limit = {
+					has_country_flag = PUSSR_ci_allies_pending
+					has_civil_war = no
+				}
+				PUSSR_ci_retry_allies_effect = yes
+			}
 			if = {
 				limit = { has_completed_focus = PUSSR_comintern }
 				PUSSR_comintern_opinion_effect = yes
