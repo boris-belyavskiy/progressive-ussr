@@ -203,7 +203,8 @@ PUSSR_civil_war_keep_faction_effect = {
 
 # The allies of before the split that are not with us yet come back to our faction; a country that no longer exists,
 # is at war with us or is already with us leaves the list. Tried at the split (the game refuses in that tick and
-# writes it to error.log) and every day after it (on_daily_SOV).
+# writes it to error.log) and every day after it (on_daily_SOV); an ally at war waits for its peace (the game refuses
+# it too: run B, a day after the split; a week after it Mongolia was at peace and came back).
 PUSSR_ci_retry_allies_effect = {
 	if = {
 		limit = { is_in_faction = no }
@@ -219,6 +220,7 @@ PUSSR_ci_retry_allies_effect = {
 					NOT = { original_tag = SOV }
 					NOT = { is_in_faction_with = SOV }
 					NOT = { has_war_with = SOV }
+					has_war = no
 				}
 				if = {
 					limit = { is_in_faction = yes }
@@ -527,7 +529,7 @@ PUSSR_ci_bases_accepted_effect = {
 				original_tag = EST
 			}
 		}
-		SOV = { annex_country = { target = ROOT transfer_troops = yes } }
+		SOV = { annex_country = { target = PREV transfer_troops = yes } }
 	}
 	else = {
 		set_country_flag = PUSSR_ci_bases
@@ -796,9 +798,9 @@ PUSSR_ci_buyout_refused_effect = {
 	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refused_opinion }
 	set_country_flag = { flag = PUSSR_ci_buyout_wait value = 1 days = 180 }
 	SOV = {
-		create_wargoal = { # the states of the war goal: as the vanilla afghanistan.txt (without them no war goal, run Z)
+		create_wargoal = { # the states of the war goal: as the vanilla afghanistan.txt; PREV - the country that refused
 			type = take_claimed_state
-			target = ROOT
+			target = PREV
 			generator = owned_states
 			expire = 180
 		}

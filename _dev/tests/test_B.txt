@@ -5,20 +5,20 @@ on_actions = {
 			if = {
 				limit = { original_tag = SOV }
 				log = "PUSSRTEST B ok: election [GetDateText] in [THIS.GetTag] leader=[THIS.GetLeader]"
-				# the allies of the Comintern (07.12.2026): the election comes on the 2nd of January at 1 o'clock, after the
-				# daily try of the mod (the game stops after it: a window for the player)
+				# the allies of the Comintern (07.12.2026): the election comes on the 2nd of January at 1 o'clock (the game
+				# stops after it: a window for the player); the game lets Mongolia back only when it is at peace, later than this
+				# run reaches (run B, 07.12: a week after the split it came back), so only the state of it is written
 				if = {
 					limit = {
 						tag = SOV
-						is_faction_leader = yes
 						MON = { is_in_faction_with = SOV }
-						NOT = { has_country_flag = PUSSR_ci_allies_pending }
 					}
-					log = "PUSSRTEST B ok: the day after the split Mongolia is back in our Comintern"
+					log = "PUSSRTEST B the day after the split Mongolia is back in our Comintern"
 				}
 				else_if = {
 					limit = { tag = SOV }
-					log = "PUSSRTEST ERROR the day after the split Mongolia is back in our Comintern: NOT true"
+					if = { limit = { MON = { has_war = yes } } log = "PUSSRTEST B the day after the split Mongolia is at war and waits to come back" }
+					else = { log = "PUSSRTEST B the day after the split Mongolia is at peace and waits to come back" }
 				}
 			}
 		}
