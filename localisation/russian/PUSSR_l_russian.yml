@@ -792,6 +792,14 @@
  PUSSR_ci_cooperation_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_PROPAGANDA_MISSION_FACTOR$: §G+25%§!"
  PUSSR_ci_volunteers_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nУровень напряжённости для отправки добровольцев: §G-100%§!"
  PUSSR_ci_experience_tt:0 "$PUSSR_comintern_intro$\nЕжедневный прирост автономии субъектов: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nСтоимость марионеток на мирной конференции: §G-15%§!"
+ PUSSR_family_of_nations:0 "Единая семья народов"
+ PUSSR_family_of_nations_desc:0 "Народы, которые живут в Союзе, должны стать его полноправными гражданами, а не подданными. Мы откроем им дорогу в советские школы, на заводы и в органы власти, и каждый край, принявший советский уклад, войдёт в единую семью народов."
+ PUSSR_ci_family_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+ PUSSR_integration_category:0 "Интеграция народов"
+ PUSSR_integration_category_desc:0 "Народ, все регионы которого вошли в состав Союза и признали советскую власть (подчинение не ниже §Y80%§!), может стать частью единой семьи народов: его регионы станут национальными для СССР. Цена — §Y5§! политической власти и §Y7§! дней за каждый такой регион."
+ PUSSR_ci_integrate_nation:0 "Интеграция народа: [FROM.GetName]"
+ PUSSR_ci_integrate_nation_desc:0 "Все регионы, где живёт народ §Y[FROM.GetNameDef]§!, уже в составе Союза и признали советскую власть. Пора сделать их национальными регионами СССР."
+ PUSSR_ci_integrate_nation_tt:0 "Регионы, где живёт народ §Y[FROM.GetNameDef]§!, станут национальными для СССР."
 
  # Diplomacy unlocks
  PUSSR_ci_security_unlocked_tt:0 "Открывает во вкладке решений §Y$SOV_the_comintern$§! слот §Y«Ревизия системы безопасности»§! и решение §Y«Ревизия системы безопасности»§!"

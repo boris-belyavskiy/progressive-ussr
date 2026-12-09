@@ -20,3 +20,19 @@ PUSSR_comintern_category = {
 	visible_when_empty = yes
 	scripted_gui = PUSSR_diplomacy_slots_gui
 }
+
+# "Integration of the People" (the design document, 8 December 2026, 1): a tab of its own at the bottom of the list of
+# decisions (priority 0, the lowest in vanilla, TUR_decision_categories.txt); without visible_when_empty it is hidden
+# while no decision can be taken (1g)
+PUSSR_integration_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 0
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		has_completed_focus = PUSSR_family_of_nations
+	}
+}

@@ -61,3 +61,20 @@ PUSSR_ci_nation_in_covert = {
 		PUSSR_ci_covert_state = yes
 	}
 }
+
+# COUNTRY scope (a people, existing or not): "Integration of the People" can be taken (the design document, 8 December
+# 2026, 1a-b, f): every core state of the people is owned and controlled by the Soviet Union, at least one of them is not
+# a Soviet core, and those have compliance 80% or more. A state that is a core of another people too counts for each
+PUSSR_ci_int_ready = {
+	NOT = { tag = SOV }
+	any_core_state = {
+		NOT = { is_core_of = SOV }
+	}
+	all_core_state = {
+		is_owned_and_controlled_by = SOV
+		OR = {
+			is_core_of = SOV
+			NOT = { compliance < 80 }
+		}
+	}
+}

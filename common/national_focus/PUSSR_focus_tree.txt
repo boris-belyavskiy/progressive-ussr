@@ -3492,6 +3492,33 @@ focus = {
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 }
+
+# 130. One Family of Peoples (70 days) - the Comintern: daily compliance gain +0.01 (compliance_gain, as the vanilla
+# trait in 00_traits.txt), and the decisions "Integration of the People" (slide "Ветка дипломатических фокусов - 2" and
+# the design document, 8 December 2026)
+focus = {
+	id = PUSSR_family_of_nations
+	icon = GFX_focus_SOV_international_union_of_soviet_republics
+	prerequisite = { focus = PUSSR_internationalise_experience }
+	relative_position_id = PUSSR_critical_theory
+	x = 17
+	y = 16
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	completion_reward = {
+		custom_effect_tooltip = PUSSR_ci_family_tt
+		unlock_decision_category_tooltip = PUSSR_integration_category
+		hidden_effect = {
+			add_to_variable = { PUSSR_ci_compliance = 0.01 }
+			force_update_dynamic_modifier = yes
+			PUSSR_ci_refresh_int_nations_effect = yes
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+}
 	##############################################################################
 	### PROGRESSIVE USSR (PUSSR) - economy direction
 	### Source: the focus tree slides "Ветка экономических фокусов - 1" to "- 3"

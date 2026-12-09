@@ -43,6 +43,10 @@ PUSSR_comintern_spirit_effect = {
 		set_variable = { PUSSR_ci_autonomy = 0 }
 		set_variable = { PUSSR_ci_annex = 0 }
 	}
+	if = { # focus 130 (8 December 2026): a line of its own, also for a spirit put in place before it existed
+		limit = { NOT = { has_variable = PUSSR_ci_compliance } }
+		set_variable = { PUSSR_ci_compliance = 0 }
+	}
 	if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier } } }
 		add_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier }
@@ -805,4 +809,57 @@ PUSSR_ci_buyout_refused_effect = {
 			expire = 180
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Focus 130 "One Family of Peoples": the decisions "Integration of the People" (the design document "Дипломатические
+# фокусы и решения", 8 December 2026, 1; plan of architect)
+# ---------------------------------------------------------------------------
+
+# The peoples whose integration can be taken: every nation, existing or not, ready (PUSSR_ci_int_ready); a people with
+# the decision running stays in the array, or the game would drop the decision. Every week after focus 130 and when it
+# is done; the count of the states of each sets the cost and the days of its decision
+PUSSR_ci_refresh_int_nations_effect = {
+	clear_array = PUSSR_ci_int_nations
+	every_possible_country = {
+		limit = {
+			OR = {
+				has_country_flag = PUSSR_ci_int_running
+				PUSSR_ci_int_ready = yes
+			}
+		}
+		SOV = { add_to_array = { PUSSR_ci_int_nations = PREV } }
+		if = {
+			limit = { NOT = { has_country_flag = PUSSR_ci_int_running } }
+			PUSSR_ci_int_count_effect = yes
+		}
+	}
+}
+
+# COUNTRY scope (a people, existing or not): PUSSR_ci_int_n - its core states that are not Soviet cores; the decision
+# costs 5 political power and takes 7 days for each (1d-e). The states that are Soviet cores already only have to be in
+# the Soviet Union (Д: they do not count)
+PUSSR_ci_int_count_effect = {
+	set_variable = { PUSSR_ci_int_n = 0 }
+	every_core_state = {
+		limit = { NOT = { is_core_of = SOV } }
+		PREV = { add_to_variable = { PUSSR_ci_int_n = 1 } }
+	}
+	set_variable = { PUSSR_ci_int_cost = PUSSR_ci_int_n }
+	multiply_variable = { PUSSR_ci_int_cost = 5 }
+	set_variable = { PUSSR_ci_int_days = PUSSR_ci_int_n }
+	multiply_variable = { PUSSR_ci_int_days = 7 }
+}
+
+# COUNTRY scope (the people, FROM of the decision): its states in the Soviet Union become Soviet cores; they stay cores
+# of the people too, as the vanilla add_core_of (JAP_core_KOR_state)
+PUSSR_ci_integrate_nation_effect = {
+	every_core_state = {
+		limit = {
+			is_owned_by = SOV
+			NOT = { is_core_of = SOV }
+		}
+		add_core_of = SOV
+	}
+	clr_country_flag = PUSSR_ci_int_running
 }

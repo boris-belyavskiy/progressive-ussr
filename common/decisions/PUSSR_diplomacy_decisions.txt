@@ -539,3 +539,52 @@ PUSSR_comintern_category = {
 		ai_will_do = { factor = 0 }
 	}
 }
+
+###############################################################################
+# "Integration of the People" (focus 130; the design document, 8 December 2026, 1; plan of architect): one decision per
+# people, existing or not (the array PUSSR_ci_int_nations, PUSSR_ci_refresh_int_nations_effect), shown only when it can
+# be taken (PUSSR_ci_int_ready: all its core states are in the Soviet Union, those that are not Soviet cores have
+# compliance 80% or more). Cost 5 political power and 7 days for each state that becomes a Soviet core (the variables of
+# the people, as the cost of the vanilla CHI_warlord decisions), then the states become Soviet cores (as the vanilla
+# JAP_core_KOR_state)
+###############################################################################
+PUSSR_integration_category = {
+
+	PUSSR_ci_integrate_nation = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_int_nations
+		target_non_existing = yes
+		target_root_trigger = { has_completed_focus = PUSSR_family_of_nations }
+
+		visible = {
+			FROM = {
+				OR = {
+					has_country_flag = PUSSR_ci_int_running
+					PUSSR_ci_int_ready = yes
+				}
+			}
+		}
+
+		cost = FROM.PUSSR_ci_int_cost
+		days_remove = FROM.PUSSR_ci_int_days
+
+		complete_effect = {
+			FROM = { set_country_flag = PUSSR_ci_int_running }
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_ci_integrate_nation_tt
+			hidden_effect = {
+				FROM = { PUSSR_ci_integrate_nation_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1 # the AI never takes our path (the root has weight 0); the hooks steer it in the tests
+			modifier = { factor = 1000 has_country_flag = PUSSR_test_dec_ci_integrate_nation } # test hooks
+			modifier = { factor = 0 has_country_flag = PUSSR_test_route NOT = { has_country_flag = PUSSR_test_dec_ci_integrate_nation } }
+		}
+	}
+}

@@ -147,6 +147,34 @@ SECTIONS = [
          '$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nСтоимость марионеток на мирной конференции: §G-15%§!',
          _INTRO[1] + 'Daily subject autonomy gain: §G-0.50§!\n'
          '$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nPuppets at the peace conference cost: §G-15%§!'),
+        ('PUSSR_family_of_nations', 'Единая семья народов', 'One Family of Peoples'),
+        ('PUSSR_family_of_nations_desc',
+         'Народы, которые живут в Союзе, должны стать его полноправными гражданами, а не подданными. Мы откроем им '
+         'дорогу в советские школы, на заводы и в органы власти, и каждый край, принявший советский уклад, войдёт в '
+         'единую семью народов.',
+         'The peoples who live in the Union must become its full citizens, not its subjects. We will open to them '
+         'the way to Soviet schools, factories and organs of power, and every land that has accepted the Soviet way '
+         'of life will join the one family of peoples.'),
+        ('PUSSR_ci_family_tt',
+         _INTRO[0] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!',
+         _INTRO[1] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!'),
+        ('PUSSR_integration_category', 'Интеграция народов', 'Integration of Peoples'),
+        ('PUSSR_integration_category_desc',
+         'Народ, все регионы которого вошли в состав Союза и признали советскую власть (подчинение не ниже §Y80%§!), '
+         'может стать частью единой семьи народов: его регионы станут национальными для СССР. Цена — §Y5§! '
+         'политической власти и §Y7§! дней за каждый такой регион.',
+         'A people whose every state has joined the Union and accepted the Soviet power (compliance §Y80%§! or more) '
+         'may join the one family of peoples: its states become cores of the USSR. It costs §Y5§! political power '
+         'and §Y7§! days for each such state.'),
+        ('PUSSR_ci_integrate_nation', 'Интеграция народа: [FROM.GetName]', 'Integration of the People: [FROM.GetName]'),
+        ('PUSSR_ci_integrate_nation_desc',
+         'Все регионы, где живёт народ §Y[FROM.GetNameDef]§!, уже в составе Союза и признали советскую власть. '
+         'Пора сделать их национальными регионами СССР.',
+         'Every state where the people of §Y[FROM.GetNameDef]§! live is in the Union already and has accepted the '
+         'Soviet power. It is time to make them cores of the USSR.'),
+        ('PUSSR_ci_integrate_nation_tt',
+         'Регионы, где живёт народ §Y[FROM.GetNameDef]§!, станут национальными для СССР.',
+         'The states where the people of §Y[FROM.GetNameDef]§! live become cores of the USSR.'),
     ]),
     ('Diplomacy unlocks', [
         ('PUSSR_ci_security_unlocked_tt',

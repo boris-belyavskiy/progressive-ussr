@@ -10,6 +10,7 @@
 #   focus 118  PUSSR_ci_counterintel +1.0       focus 119  PUSSR_ci_propaganda +0.25
 #   focus 121  PUSSR_ci_volunteers +0.5, PUSSR_ci_volunteer_tension -1
 #   focus 123  PUSSR_ci_autonomy -0.5, PUSSR_ci_annex -0.5
+#   focus 130  PUSSR_ci_compliance +0.01 (daily compliance gain, as the vanilla trait in 00_traits.txt)
 # Two lines are not keys of a modifier and stand as text (custom_modifier_tooltip): "communists +25 to acceptance of
 # our diplomatic actions" is an opinion of every communist country about us (communism_acceptance works on the
 # country that accepts, N-06; the weekly PUSSR_comintern_opinion_effect), and after focus 123 the cost of puppets at
@@ -33,6 +34,7 @@ PUSSR_comintern_dynamic_modifier = {
 	send_volunteers_tension = PUSSR_ci_volunteer_tension
 	subjects_autonomy_gain = PUSSR_ci_autonomy
 	annex_subject_cost_factor = PUSSR_ci_annex
+	compliance_gain = PUSSR_ci_compliance
 }
 
 ###############################################################################

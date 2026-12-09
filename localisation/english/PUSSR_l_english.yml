@@ -792,6 +792,14 @@
  PUSSR_ci_cooperation_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_PROPAGANDA_MISSION_FACTOR$: §G+25%§!"
  PUSSR_ci_volunteers_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nWorld tension required to send volunteers: §G-100%§!"
  PUSSR_ci_experience_tt:0 "$PUSSR_comintern_intro$\nDaily subject autonomy gain: §G-0.50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nPuppets at the peace conference cost: §G-15%§!"
+ PUSSR_family_of_nations:0 "One Family of Peoples"
+ PUSSR_family_of_nations_desc:0 "The peoples who live in the Union must become its full citizens, not its subjects. We will open to them the way to Soviet schools, factories and organs of power, and every land that has accepted the Soviet way of life will join the one family of peoples."
+ PUSSR_ci_family_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!"
+ PUSSR_integration_category:0 "Integration of Peoples"
+ PUSSR_integration_category_desc:0 "A people whose every state has joined the Union and accepted the Soviet power (compliance §Y80%§! or more) may join the one family of peoples: its states become cores of the USSR. It costs §Y5§! political power and §Y7§! days for each such state."
+ PUSSR_ci_integrate_nation:0 "Integration of the People: [FROM.GetName]"
+ PUSSR_ci_integrate_nation_desc:0 "Every state where the people of §Y[FROM.GetNameDef]§! live is in the Union already and has accepted the Soviet power. It is time to make them cores of the USSR."
+ PUSSR_ci_integrate_nation_tt:0 "The states where the people of §Y[FROM.GetNameDef]§! live become cores of the USSR."
 
  # Diplomacy unlocks
  PUSSR_ci_security_unlocked_tt:0 "Unlocks the slot §Y\"Revision of the Security System\"§! and the decision §Y\"Revision of the Security System\"§! in the decision tab §Y$SOV_the_comintern$§!"
