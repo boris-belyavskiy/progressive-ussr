@@ -859,6 +859,7 @@
  PUSSR_ci_wait_red_tt:0 "The country has been communist for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
  PUSSR_ci_wait_ally_tt:0 "The country has been in our faction for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
  PUSSR_ci_wait_comecon_tt:0 "The country has been in the Comecon for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+ PUSSR_ci_buyout_wait_tt:0 "The country has not refused to sell us a region in the last §Y180§! days"
  PUSSR_ci_revision_one_tt:0 "No other claim is being made now"
  PUSSR_ci_supply_stock_tt:0 "The stockpile has at least §Y5000§! rifles, §Y1000§! support equipment, §Y500§! artillery, §Y100§! trucks and §Y10§! trains"
  PUSSR_ci_support_dynamic_modifier:0 "Soviet Influence"

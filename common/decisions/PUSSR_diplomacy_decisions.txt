@@ -546,8 +546,12 @@ PUSSR_comintern_category = {
 			FROM = {
 				exists = yes
 				NOT = { has_war_with = SOV }
-				NOT = { has_country_flag = PUSSR_ci_buyout_wait }
 				any_owned_state = { is_claimed_by = SOV }
+			}
+			# 180 days after a refusal (words, not a flag, 1-5)
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_buyout_wait_tt
+				FROM = { NOT = { has_country_flag = PUSSR_ci_buyout_wait } }
 			}
 		}
 

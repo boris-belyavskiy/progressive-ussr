@@ -281,6 +281,8 @@ SECTIONS = [
         ('PUSSR_ci_wait_comecon_tt',
          'Страна в СЭВ не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)',
          'The country has been in the Comecon for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)'),
+        ('PUSSR_ci_buyout_wait_tt', 'Страна не отказывала нам в продаже региона в последние §Y180§! дней',
+         'The country has not refused to sell us a region in the last §Y180§! days'),
         ('PUSSR_ci_revision_one_tt', 'Другая претензия сейчас не оформляется',
          'No other claim is being made now'),
         ('PUSSR_ci_supply_stock_tt',

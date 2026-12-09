@@ -859,6 +859,7 @@
  PUSSR_ci_wait_red_tt:0 "Страна коммунистическая не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
  PUSSR_ci_wait_ally_tt:0 "Страна в нашем альянсе не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
  PUSSR_ci_wait_comecon_tt:0 "Страна в СЭВ не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+ PUSSR_ci_buyout_wait_tt:0 "Страна не отказывала нам в продаже региона в последние §Y180§! дней"
  PUSSR_ci_revision_one_tt:0 "Другая претензия сейчас не оформляется"
  PUSSR_ci_supply_stock_tt:0 "На складе не меньше §Y5000§! винтовок, §Y1000§! единиц дополнительного оснащения, §Y500§! артиллерии, §Y100§! грузовиков и §Y10§! поездов"
  PUSSR_ci_support_dynamic_modifier:0 "Советское влияние"

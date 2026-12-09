@@ -156,6 +156,76 @@ def hook_flags(items, negated=False):
     return pos, neg
 
 
+def raw_conditions(items, known):
+    """Triggers that the game shows to the player as raw text (a flag name, a variable) in a tooltip, outside
+    custom_trigger_tooltip and hidden_trigger: (trigger, value, line). A flag that has a localisation key of its own
+    (the vanilla paranoia flags, spanish_civil_war) is written by the game in words, so it is fine."""
+    found = []
+    for k, o, v, l in items:
+        if k in ('custom_trigger_tooltip', 'hidden_trigger'):
+            continue
+        if k in RAW_TRIGGERS:
+            flag = v if isinstance(v, str) else (first(v, 'flag') if isinstance(v, list) else None)
+            if k.endswith('_flag') and flag in known:
+                continue
+            found.append((k, v, l))
+        elif isinstance(v, list):
+            found += raw_conditions(v, known)
+    return found
+
+
+def loc_names(game):
+    """The localisation keys of the vanilla game and of the mod (Russian files)."""
+    names = set()
+    for folder in (os.path.join(game, 'localisation', 'russian'), os.path.join(MOD, 'localisation', 'russian')):
+        for p in glob.glob(os.path.join(folder, '**', '*.yml'), recursive=True):
+            for line in open(p, encoding='utf-8-sig', errors='replace'):
+                m = re.match(r'^ ([A-Za-z0-9_.\-]+):', line)
+                if m:
+                    names.add(m.group(1))
+    return names
+
+
+RAW_TRIGGERS = ('has_country_flag', 'has_global_flag', 'has_state_flag', 'has_variable', 'check_variable',
+                'is_in_array')
+
+
+def check_raw_conditions(ours, game):
+    """The requirements of the focuses and the decisions are written in words (the author, 9 December, 1-5): the
+    player must not see PUSSR_something. What the game writes itself from a trigger is fine (a completed focus, a
+    government, a number); a flag or a variable it writes as the raw name, so it stands inside custom_trigger_tooltip
+    with a text. Looked at: `available` of our focuses and of our hand-written decisions; the decisions of
+    generator and the vanilla copies are not (their conditions are the vanilla ones)."""
+    n = 0
+    known = loc_names(game)
+    for p, tree in ours('common/national_focus').items():
+        for name, o, body, l in tree:
+            for fk, fo, focus, fl in (body if isinstance(body, list) else []):
+                if fk != 'focus' or not isinstance(focus, list):
+                    continue
+                fid = first(focus, 'id', '?')
+                if not str(fid).startswith('PUSSR_'):
+                    continue
+                av = first(focus, 'available', [])
+                for trig, val, line in raw_conditions(av if isinstance(av, list) else [], known):
+                    n += 1
+                    err(f'focus {fid}: {trig} = {val} is shown to the player as raw text; wrap it in '
+                        f'custom_trigger_tooltip ({rel(p)}:{line})')
+    for p, tree in ours('common/decisions').items():
+        if 'GENERATED' in read(p)[:300] or os.path.basename(p) == 'SOV.txt':
+            continue
+        for cat, o, cbody, l in tree:
+            for name, o2, body, l2 in (cbody if isinstance(cbody, list) else []):
+                if not isinstance(body, list) or not str(name).startswith('PUSSR_'):
+                    continue
+                av = first(body, 'available', [])
+                for trig, val, line in raw_conditions(av if isinstance(av, list) else [], known):
+                    n += 1
+                    err(f'decision {name}: {trig} = {val} is shown to the player as raw text; wrap it in '
+                        f'custom_trigger_tooltip ({rel(p)}:{line})')
+    return n
+
+
 def check_test_hooks(ours):
     """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
     by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
@@ -689,6 +759,7 @@ def main():
                     err(f'vanilla event {eid} not found ({rel(p)}:{l})')
 
     check_test_hooks(ours)
+    check_raw_conditions(ours, game)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()
