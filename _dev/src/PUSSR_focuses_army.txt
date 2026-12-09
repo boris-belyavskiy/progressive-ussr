@@ -61,7 +61,10 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_army_manpower = { size > 1199999 }
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_manpower_1200_tt
+			has_army_manpower = { size > 1199999 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -290,12 +293,15 @@ focus = {
 			has_completed_focus = PUSSR_study_german_experience
 			has_completed_focus = PUSSR_study_japanese_experience
 		}
-		count_triggers = {
-			amount = 2
-			has_country_flag = PUSSR_exercise_british_done
-			has_country_flag = PUSSR_exercise_american_done
-			has_country_flag = PUSSR_exercise_german_done
-			has_country_flag = PUSSR_exercise_japanese_done
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_exercises_two_tt
+			count_triggers = {
+				amount = 2
+				has_country_flag = PUSSR_exercise_british_done
+				has_country_flag = PUSSR_exercise_american_done
+				has_country_flag = PUSSR_exercise_german_done
+				has_country_flag = PUSSR_exercise_japanese_done
+			}
 		}
 	}
 
@@ -329,7 +335,10 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_army_manpower = { size > 1499999 }
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_manpower_1500_tt
+			has_army_manpower = { size > 1499999 }
+		}
 	}
 	continue_if_invalid = yes
 

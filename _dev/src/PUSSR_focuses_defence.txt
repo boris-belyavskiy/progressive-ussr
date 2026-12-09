@@ -680,7 +680,10 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		num_of_owned_factories > 150
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_150_tt
+			NOT = { num_of_owned_factories < 150 }
+		}
 	}
 
 	bypass = {
@@ -1067,10 +1070,8 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		custom_effect_tooltip = PUSSR_northern_logistics_tt
-		hidden_effect = {
-			PUSSR_northern_logistics_effect = yes
-		}
+		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		PUSSR_northern_logistics_effect = yes
 	}
 }
 
@@ -1089,10 +1090,8 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		custom_effect_tooltip = PUSSR_far_east_logistics_tt
-		hidden_effect = {
-			PUSSR_far_east_logistics_effect = yes
-		}
+		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		PUSSR_far_east_logistics_effect = yes
 	}
 }
 
@@ -1111,9 +1110,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		custom_effect_tooltip = PUSSR_central_asia_logistics_tt
-		hidden_effect = {
-			PUSSR_central_asia_logistics_effect = yes
-		}
+		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		PUSSR_central_asia_logistics_effect = yes
 	}
 }

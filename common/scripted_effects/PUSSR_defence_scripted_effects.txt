@@ -114,6 +114,13 @@ PUSSR_northern_logistics_effect = {
 			}
 		}
 	}
+	build_railway = { # 4-4: the existing line to level 2 (the author, 9 December)
+		path = { 11068 9197 }
+	}
+	build_railway = { # 4-4: the new line
+		path = { 11045 3189 }
+		fallback = yes
+	}
 }
 
 # Focus 54. The supply hub in 7851 (state 561), railways of level 1 (b, e, f, g of the document), a naval base of
@@ -165,6 +172,14 @@ PUSSR_far_east_logistics_effect = {
 	build_railway = {
 		path = { 4677 7725 10559 12543 7851 10678 12657 7763 4725 }
 	}
+	build_railway = { # 4-5: the new lines (the author, 9 December)
+		path = { 7266 12189 }
+		fallback = yes
+	}
+	build_railway = {
+		path = { 4404 9604 }
+		fallback = yes
+	}
 }
 
 # Focus 56. The supply hubs in 5003 (state 584, the author's correction of 5033, which lies in Tibet), 1591 (state 586)
@@ -214,5 +229,27 @@ PUSSR_central_asia_logistics_effect = {
 	build_railway = {
 		path = { 1800 4670 4685 10630 10235 7350 10218 10584 12635 4674 10610 }
 		fallback = yes
+	}
+	build_railway = { # 4-6: the new lines (the author, 9 December)
+		path = { 1459 10660 }
+		fallback = yes
+	}
+	build_railway = {
+		path = { 10696 1800 }
+		fallback = yes
+	}
+	build_railway = {
+		path = { 10414 4482 }
+		fallback = yes
+	}
+	build_railway = {
+		path = { 10562 10549 }
+		fallback = yes
+		build_only_on_allied = yes
+	}
+	build_railway = {
+		path = { 7717 1762 }
+		fallback = yes
+		build_only_on_allied = yes
 	}
 }

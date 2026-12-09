@@ -48,6 +48,10 @@ focus = {
 
 	available = {
 		has_war = no
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_100_tt
+			NOT = { num_of_owned_factories < 100 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -164,7 +168,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 100
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_120_tt
+			NOT = { num_of_owned_factories < 120 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -238,7 +245,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 100
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_110_tt
+			NOT = { num_of_owned_factories < 110 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -332,7 +342,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 120
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_140_tt
+			NOT = { num_of_owned_factories < 140 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -366,7 +379,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 110
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_110_tt
+			NOT = { num_of_owned_factories < 110 }
+		}
 	}
 
 	bypass = {
@@ -439,7 +455,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 130
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_130_tt
+			NOT = { num_of_owned_factories < 130 }
+		}
 		any_owned_state = {
 			has_resources_amount = { resource = steel amount > 0 }
 			free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
@@ -846,7 +865,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 140
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_150_tt
+			NOT = { num_of_owned_factories < 150 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -891,7 +913,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 150
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_170_tt
+			NOT = { num_of_owned_factories < 170 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -922,6 +947,10 @@ focus = {
 
 	available = {
 		has_war = no # the economy focuses are for peace only (the author, 5 December)
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_190_tt
+			NOT = { num_of_owned_factories < 190 }
+		}
 		196 = {
 			is_controlled_by_ROOT_or_subject = yes
 		}

@@ -93,6 +93,15 @@ SECTIONS = [
          'будет воевать Красная Армия.',
          'We have studied the experience of others and held our own exercises. It is time to bring it together into '
          'a single doctrine and to choose how the Red Army will fight.'),
+        ('PUSSR_exercises_two_tt', 'Проведены не менее §Y2§! военных игр по иностранной методике',
+         'At least §Y2§! war games have been held after a foreign method'),
+        # the condition on the soldiers in the divisions (the author, 9 December, 00-4): and how many are deployed now
+        ('PUSSR_need_manpower_1200_tt',
+         'В дивизиях размещено не менее §Y1,2 млн§! солдат (сейчас §Y[?SOV.deployed_army_manpower_k|0]§! тыс.)',
+         'At least §Y1.2 million§! soldiers are deployed in divisions (now §Y[?SOV.deployed_army_manpower_k|0]§! thousand)'),
+        ('PUSSR_need_manpower_1500_tt',
+         'В дивизиях размещено не менее §Y1,5 млн§! солдат (сейчас §Y[?SOV.deployed_army_manpower_k|0]§! тыс.)',
+         'At least §Y1.5 million§! soldiers are deployed in divisions (now §Y[?SOV.deployed_army_manpower_k|0]§! thousand)'),
         ('PUSSR_new_army_doctrine_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25,0%§!\n'
          'Прирост освоения наземной доктрины: §G+5,0%§!\n'

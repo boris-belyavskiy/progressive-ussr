@@ -128,15 +128,24 @@
 
 		completion_reward = {
 			add_political_power = 75
-			if = {
-				limit = { has_idea = home_of_revolution }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = home_of_revolution
 					add_idea = PUSSR_home_of_revolution_exam
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_exam
+			hidden_effect = {
+				if = {
+					limit = { has_idea = home_of_revolution }
+					swap_ideas = {
+						remove_idea = home_of_revolution
+						add_idea = PUSSR_home_of_revolution_exam
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_exam
+				}
 			}
 			custom_effect_tooltip = PUSSR_recruitment_unlocked_tt
 		}
@@ -187,22 +196,31 @@
 
 		completion_reward = {
 			add_political_power = 50
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_exam }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_exam
 					add_idea = PUSSR_home_of_revolution_rating
 				}
 			}
-			else_if = {
-				limit = { has_idea = home_of_revolution }
-				swap_ideas = {
-					remove_idea = home_of_revolution
-					add_idea = PUSSR_home_of_revolution_rating
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_exam }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_exam
+						add_idea = PUSSR_home_of_revolution_rating
+					}
 				}
-			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_rating
+				else_if = {
+					limit = { has_idea = home_of_revolution }
+					swap_ideas = {
+						remove_idea = home_of_revolution
+						add_idea = PUSSR_home_of_revolution_rating
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_rating
+				}
 			}
 			PUSSR_add_ten_random_regions_effect = yes
 			SOV_paranoia_low_increase_effect = yes # +10
@@ -229,22 +247,31 @@
 
 		completion_reward = {
 			add_political_power = 100
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_rating }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_rating
 					add_idea = PUSSR_home_of_revolution_1
 				}
 			}
-			else_if = {
-				limit = { has_idea = home_of_revolution }
-				swap_ideas = {
-					remove_idea = home_of_revolution
-					add_idea = PUSSR_home_of_revolution_1
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_rating }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_rating
+						add_idea = PUSSR_home_of_revolution_1
+					}
 				}
-			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_1
+				else_if = {
+					limit = { has_idea = home_of_revolution }
+					swap_ideas = {
+						remove_idea = home_of_revolution
+						add_idea = PUSSR_home_of_revolution_1
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_1
+				}
 			}
 			PUSSR_add_ten_random_regions_effect = yes
 			PUSSR_paranoia_plus_15_effect = yes
@@ -274,15 +301,24 @@
 			PUSSR_add_ten_random_regions_effect = yes
 			SOV_paranoia_low_increase_effect = yes # +10
 			custom_effect_tooltip = PUSSR_centre_advisors_civil_war_tt
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_1 }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_1
 					add_idea = PUSSR_home_of_revolution_2
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_2
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_1 }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_1
+						add_idea = PUSSR_home_of_revolution_2
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_2
+				}
 			}
 		}
 	}
@@ -334,15 +370,24 @@
 
 		completion_reward = {
 			add_political_power = 75
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_2 }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_2
 					add_idea = PUSSR_home_of_revolution_3
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_3
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_2 }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_2
+						add_idea = PUSSR_home_of_revolution_3
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_3
+				}
 			}
 			custom_effect_tooltip = PUSSR_politburo_elections_unlocked_tt
 			custom_effect_tooltip = PUSSR_elections_every_4_years_tt
@@ -442,15 +487,24 @@
 
 		completion_reward = {
 			add_political_power = 50
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_3 }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_3
 					add_idea = PUSSR_home_of_revolution_4
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_4
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_3 }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_3
+						add_idea = PUSSR_home_of_revolution_4
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_4
+				}
 			}
 		}
 	}

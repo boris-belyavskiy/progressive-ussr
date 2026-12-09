@@ -52,10 +52,19 @@ SECTIONS = [
         ('PUSSR_experts_in_camouflage_desc', '$SOV_experts_in_camouflage_desc$', '$SOV_experts_in_camouflage_desc$'),
         ('PUSSR_theatre_adaptation', 'Адаптация к театру военных действий', 'Adaptation to the Theatre of War'),
         ('PUSSR_theatre_adaptation_desc', '$SOV_an_adaptable_army_desc$', '$SOV_an_adaptable_army_desc$'),
-        ('PUSSR_cold_regions_troops_tt', 'В холодных регионах стоит не менее §Y100 тыс.§! войск',
-         'At least §Y100 thousand§! troops stand in the cold regions'),
-        ('PUSSR_hot_regions_troops_tt', 'В жарких регионах стоит не менее §Y100 тыс.§! войск',
-         'At least §Y100 thousand§! troops stand in the hot regions'),
+        # the author, 9 December, 00-3 and 00-4: the words, and how many stand there now (build.py counts battalions,
+        # a battalion is about a thousand men)
+        ('PUSSR_cold_regions_troops_tt',
+         'В холодных регионах размещено не менее §Y100 тыс.§! солдат в дивизиях на поле боя (сейчас '
+         '§Y[SOV.PUSSR_GetColdTroopsNow]§! тыс.)',
+         'At least §Y100 thousand§! soldiers in divisions are deployed on the battlefield in the cold regions (now '
+         '§Y[SOV.PUSSR_GetColdTroopsNow]§! thousand)'),
+        ('PUSSR_hot_regions_troops_tt',
+         'В жарких регионах размещено не менее §Y100 тыс.§! солдат в дивизиях на поле боя (сейчас '
+         '§Y[SOV.PUSSR_GetHotTroopsNow]§! тыс.)',
+         'At least §Y100 thousand§! soldiers in divisions are deployed on the battlefield in the hot regions (now '
+         '§Y[SOV.PUSSR_GetHotTroopsNow]§! thousand)'),
+        *[(f'PUSSR_troops_k_{n}', str(n), str(n)) for n in range(0, 101, 10)],
         ('PUSSR_soviet_artillery', '$SOV_soviet_artillery$', '$SOV_soviet_artillery$'),
         ('PUSSR_soviet_artillery_desc', '$SOV_soviet_artillery_desc$', '$SOV_soviet_artillery_desc$'),
         ('PUSSR_mortar_directorate', '$SOV_pc_of_mortar_armament$', '$SOV_pc_of_mortar_armament$'),
@@ -91,11 +100,6 @@ SECTIONS = [
          'The ports, timber and nickel of the North are tied to the rest of the country by a single branch of the '
          'Murmansk railway. We will strengthen it, lay approach lines, set up a supply hub and cover Murmansk with '
          'anti-air defences.'),
-        ('PUSSR_northern_logistics_tt',
-         'На Севере строятся узел снабжения, железные дороги и ПВО 2 уровня в Мурманске; железная дорога '
-         'Волхов — Мурманск получает 2 уровень\n',
-         'A supply hub, railways and level 2 anti-air in Murmansk are built in the North; the Volkhov - Murmansk '
-         'railway becomes level 2\n'),
         ('PUSSR_far_east_logistics', 'Логистика Дальнего Востока', 'Logistics of the Far East'),
         ('PUSSR_far_east_logistics_desc',
          'Дальний Восток держится на двух ниточках: Транссибе и линии к Амуру. Мы усилим обе, проведём новые '
@@ -104,11 +108,6 @@ SECTIONS = [
          'The Far East hangs on two threads: the Trans-Siberian and the line to the Amur. We will strengthen both, '
          'lay new branches to the coast, build a naval base and a supply hub, so that the army and the fleet no '
          'longer depend on a single road.'),
-        ('PUSSR_far_east_logistics_tt',
-         'На Дальнем Востоке строятся узел снабжения, железные дороги и морская база; железные дороги Красноярск — '
-         'Иркутск и Чита — Биробиджан получают 2 уровень\n',
-         'A supply hub, railways and a naval base are built in the Far East; the Krasnoyarsk - Irkutsk and '
-         'Chita - Birobidzhan railways become level 2\n'),
         ('PUSSR_central_asia_logistics', 'Логистика Центральной Азии', 'Logistics of Central Asia'),
         ('PUSSR_central_asia_logistics_desc',
          'Хлопок, нефть и руда Центральной Азии должны идти на запад быстрее, а войска на южных рубежах — получать '
@@ -117,9 +116,6 @@ SECTIONS = [
          'The cotton, oil and ore of Central Asia must travel west faster, and the troops on the southern borders '
          'must receive everything they need. We will build supply hubs and lay railways in Turkmenia, Kirghizia and '
          'Kazakhstan.'),
-        ('PUSSR_central_asia_logistics_tt',
-         'В Средней Азии и Казахстане строятся узлы снабжения и железные дороги\n',
-         'Supply hubs and railways are built in Central Asia and Kazakhstan\n'),
         ('PUSSR_three_facilities_tt', 'Построено не менее §Y3§! экспериментальных комплексов',
          'At least §Y3§! experimental facilities are built'),
         ('PUSSR_merge_plants', '$SOV_merge_tank_and_materiel_plants$', '$SOV_merge_tank_and_materiel_plants$'),

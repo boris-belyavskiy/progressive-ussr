@@ -1081,6 +1081,19 @@ def gen_scripted_loc():
         out.append(f'\ttext = {{\n\t\ttrigger = {{ PUSSR_is_macro_{m}_state = yes }}\n'
                    f'\t\tlocalization_key = PUSSR_macro_{m}\n\t}}')
     out.append('\ttext = {\n\t\tlocalization_key = PUSSR_macro_none\n\t}\n}\n')
+    # Focus 48: the soldiers that stand in the cold / hot regions now, in thousands, rounded DOWN to ten (a battalion is
+    # about a thousand men; the trigger counts battalions, the author, 9 December, 00-3 and 00-4): the tooltip of the
+    # condition shows "(now N thousand)"; rounded down so that the number never claims what is not there
+    for name, macros in (('Cold', COLD_MACROS), ('Hot', HOT_MACROS)):
+        ids = sorted(i for m in macros for i in Z.MACRO_REGIONS[m])
+        rows = '\n'.join('\t\t\t\t\t' + ' '.join(str(i) for i in ids[k:k + 12]) for k in range(0, len(ids), 12))
+        out.append(f'# COUNTRY scope: [SOV.PUSSR_Get{name}TroopsNow] - thousands of soldiers in the {name.lower()} regions, '
+                   f'rounded down to ten\ndefined_text = {{\n\tname = PUSSR_Get{name}TroopsNow')
+        for n in range(CLIMATE_BATTALIONS, 0, -10):
+            out.append(f'\ttext = {{\n\t\ttrigger = {{\n\t\t\tnum_battalions_in_states = {{\n\t\t\t\tcount > {n - 1}\n'
+                       f'\t\t\t\tstates = {{\n{rows}\n\t\t\t\t}}\n\t\t\t}}\n\t\t}}\n'
+                       f'\t\tlocalization_key = PUSSR_troops_k_{n}\n\t}}')
+        out.append('\ttext = {\n\t\tlocalization_key = PUSSR_troops_k_0\n\t}\n}\n')
     return '\n'.join(out)
 
 

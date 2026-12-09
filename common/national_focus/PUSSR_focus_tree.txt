@@ -159,15 +159,24 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 75
-			if = {
-				limit = { has_idea = home_of_revolution }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = home_of_revolution
 					add_idea = PUSSR_home_of_revolution_exam
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_exam
+			hidden_effect = {
+				if = {
+					limit = { has_idea = home_of_revolution }
+					swap_ideas = {
+						remove_idea = home_of_revolution
+						add_idea = PUSSR_home_of_revolution_exam
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_exam
+				}
 			}
 			custom_effect_tooltip = PUSSR_recruitment_unlocked_tt
 		}
@@ -218,22 +227,31 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 50
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_exam }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_exam
 					add_idea = PUSSR_home_of_revolution_rating
 				}
 			}
-			else_if = {
-				limit = { has_idea = home_of_revolution }
-				swap_ideas = {
-					remove_idea = home_of_revolution
-					add_idea = PUSSR_home_of_revolution_rating
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_exam }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_exam
+						add_idea = PUSSR_home_of_revolution_rating
+					}
 				}
-			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_rating
+				else_if = {
+					limit = { has_idea = home_of_revolution }
+					swap_ideas = {
+						remove_idea = home_of_revolution
+						add_idea = PUSSR_home_of_revolution_rating
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_rating
+				}
 			}
 			PUSSR_add_ten_random_regions_effect = yes
 			SOV_paranoia_low_increase_effect = yes # +10
@@ -260,22 +278,31 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 100
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_rating }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_rating
 					add_idea = PUSSR_home_of_revolution_1
 				}
 			}
-			else_if = {
-				limit = { has_idea = home_of_revolution }
-				swap_ideas = {
-					remove_idea = home_of_revolution
-					add_idea = PUSSR_home_of_revolution_1
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_rating }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_rating
+						add_idea = PUSSR_home_of_revolution_1
+					}
 				}
-			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_1
+				else_if = {
+					limit = { has_idea = home_of_revolution }
+					swap_ideas = {
+						remove_idea = home_of_revolution
+						add_idea = PUSSR_home_of_revolution_1
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_1
+				}
 			}
 			PUSSR_add_ten_random_regions_effect = yes
 			PUSSR_paranoia_plus_15_effect = yes
@@ -305,15 +332,24 @@ focus_tree = {
 			PUSSR_add_ten_random_regions_effect = yes
 			SOV_paranoia_low_increase_effect = yes # +10
 			custom_effect_tooltip = PUSSR_centre_advisors_civil_war_tt
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_1 }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_1
 					add_idea = PUSSR_home_of_revolution_2
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_2
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_1 }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_1
+						add_idea = PUSSR_home_of_revolution_2
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_2
+				}
 			}
 		}
 	}
@@ -365,15 +401,24 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 75
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_2 }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_2
 					add_idea = PUSSR_home_of_revolution_3
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_3
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_2 }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_2
+						add_idea = PUSSR_home_of_revolution_3
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_3
+				}
 			}
 			custom_effect_tooltip = PUSSR_politburo_elections_unlocked_tt
 			custom_effect_tooltip = PUSSR_elections_every_4_years_tt
@@ -473,15 +518,24 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 50
-			if = {
-				limit = { has_idea = PUSSR_home_of_revolution_3 }
+			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
+			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = PUSSR_home_of_revolution_3
 					add_idea = PUSSR_home_of_revolution_4
 				}
 			}
-			else = {
-				add_ideas = PUSSR_home_of_revolution_4
+			hidden_effect = {
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_3 }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_3
+						add_idea = PUSSR_home_of_revolution_4
+					}
+				}
+				else = {
+					add_ideas = PUSSR_home_of_revolution_4
+				}
 			}
 		}
 	}
@@ -1200,7 +1254,10 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_army_manpower = { size > 1199999 }
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_manpower_1200_tt
+			has_army_manpower = { size > 1199999 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -1429,12 +1486,15 @@ focus = {
 			has_completed_focus = PUSSR_study_german_experience
 			has_completed_focus = PUSSR_study_japanese_experience
 		}
-		count_triggers = {
-			amount = 2
-			has_country_flag = PUSSR_exercise_british_done
-			has_country_flag = PUSSR_exercise_american_done
-			has_country_flag = PUSSR_exercise_german_done
-			has_country_flag = PUSSR_exercise_japanese_done
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_exercises_two_tt
+			count_triggers = {
+				amount = 2
+				has_country_flag = PUSSR_exercise_british_done
+				has_country_flag = PUSSR_exercise_american_done
+				has_country_flag = PUSSR_exercise_german_done
+				has_country_flag = PUSSR_exercise_japanese_done
+			}
 		}
 	}
 
@@ -1468,7 +1528,10 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_army_manpower = { size > 1499999 }
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_manpower_1500_tt
+			has_army_manpower = { size > 1499999 }
+		}
 	}
 	continue_if_invalid = yes
 
@@ -2441,7 +2504,10 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		num_of_owned_factories > 150
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_150_tt
+			NOT = { num_of_owned_factories < 150 }
+		}
 	}
 
 	bypass = {
@@ -2828,10 +2894,8 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		custom_effect_tooltip = PUSSR_northern_logistics_tt
-		hidden_effect = {
-			PUSSR_northern_logistics_effect = yes
-		}
+		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		PUSSR_northern_logistics_effect = yes
 	}
 }
 
@@ -2850,10 +2914,8 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		custom_effect_tooltip = PUSSR_far_east_logistics_tt
-		hidden_effect = {
-			PUSSR_far_east_logistics_effect = yes
-		}
+		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		PUSSR_far_east_logistics_effect = yes
 	}
 }
 
@@ -2872,10 +2934,8 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		custom_effect_tooltip = PUSSR_central_asia_logistics_tt
-		hidden_effect = {
-			PUSSR_central_asia_logistics_effect = yes
-		}
+		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		PUSSR_central_asia_logistics_effect = yes
 	}
 }
 ##############################################################################
@@ -3581,6 +3641,10 @@ focus = {
 
 	available = {
 		has_war = no
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_100_tt
+			NOT = { num_of_owned_factories < 100 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -3697,7 +3761,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 100
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_120_tt
+			NOT = { num_of_owned_factories < 120 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -3771,7 +3838,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 100
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_110_tt
+			NOT = { num_of_owned_factories < 110 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -3865,7 +3935,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 120
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_140_tt
+			NOT = { num_of_owned_factories < 140 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -3899,7 +3972,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 110
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_110_tt
+			NOT = { num_of_owned_factories < 110 }
+		}
 	}
 
 	bypass = {
@@ -3972,7 +4048,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 130
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_130_tt
+			NOT = { num_of_owned_factories < 130 }
+		}
 		any_owned_state = {
 			has_resources_amount = { resource = steel amount > 0 }
 			free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
@@ -4379,7 +4458,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 140
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_150_tt
+			NOT = { num_of_owned_factories < 150 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -4424,7 +4506,10 @@ focus = {
 
 	available = {
 		has_war = no
-		num_of_owned_factories > 150
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_170_tt
+			NOT = { num_of_owned_factories < 170 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -4455,6 +4540,10 @@ focus = {
 
 	available = {
 		has_war = no # the economy focuses are for peace only (the author, 5 December)
+		custom_trigger_tooltip = {
+			tooltip = PUSSR_need_factories_190_tt
+			NOT = { num_of_owned_factories < 190 }
+		}
 		196 = {
 			is_controlled_by_ROOT_or_subject = yes
 		}

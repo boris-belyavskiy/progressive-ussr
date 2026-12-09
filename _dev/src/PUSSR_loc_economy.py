@@ -222,6 +222,12 @@ SECTIONS = [
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES)),
          'Add §Y1 building slot§! and §Y1 Civilian Factory§! in every state developed by the previous focuses.'
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES))),
+        # the condition on the factories (the author, 9 December, 4-1 and 00-4): the number, and how many there are now;
+        # (the vanilla form of such a line: nsb_focus_l_russian.yml, "... (now [?ROOT.num_of_controlled_factories])")
+        *[(f'PUSSR_need_factories_{n}_tt',
+           f'Не менее §Y{n}§! фабрик (сейчас §Y[?SOV.num_of_owned_factories|0]§!)',
+           f'At least §Y{n}§! Factories (now §Y[?SOV.num_of_owned_factories|0]§!)')
+          for n in (100, 110, 120, 130, 140, 150, 170, 190)],
         ('PUSSR_steel_states_tt',
          'В регионах [SOV.PUSSR_GetPickSteel]: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!, сталь §G+5§!',
          'In [SOV.PUSSR_GetPickSteel]: §G+1§! Building Slot, §G+1§! Civilian Factory and §G+5§! Steel'),
