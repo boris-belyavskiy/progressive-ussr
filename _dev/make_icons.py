@@ -364,7 +364,7 @@ APPROVED_ART = (
     ('Гарнизон — Советская культурная интеграция.png',
      'gfx/interface/occupation/PUSSR_cultural_integration.dds', (30, 30)),
     ('Модификатор — План социалистического развития.png',
-     'gfx/interface/ideas/PUSSR_development_plan.dds', (60, 68)),
+     'gfx/interface/ideas/PUSSR_development_plan.dds', (60, 68), 0.9),  # 10% smaller than the cell (the author, 9 December)
     ('Чертёж — Энергетика на сверхкритических параметрах пара.png',
      'gfx/interface/special_project/project_icons/PUSSR_sp_supercritical_steam.dds', (161, 98)),
     ('Чертёж — Парк научно-технической кооперации.png',
@@ -382,9 +382,16 @@ APPROVED_ART = (
 
 def approved_art():
     pictures = []
-    for filename, texture, size in APPROVED_ART:
+    for filename, texture, size, *scale in APPROVED_ART:
+        # an optional fourth value: the picture is that part of the cell, centred on a transparent canvas
+        k = scale[0] if scale else 1.0
+        inner = (round(size[0] * k), round(size[1] * k))
         with Image.open(find_file(filename)) as source:
-            picture = source.convert('RGBA').resize(size, Image.Resampling.LANCZOS)
+            picture = source.convert('RGBA').resize(inner, Image.Resampling.LANCZOS)
+        if inner != tuple(size):
+            canvas = Image.new('RGBA', size, (0, 0, 0, 0))
+            canvas.paste(picture, ((size[0] - inner[0]) // 2, (size[1] - inner[1]) // 2))
+            picture = canvas
         pictures.append((picture, os.path.join(MOD, texture)))
     for picture, destination in pictures:
         save_dds(picture, destination)
