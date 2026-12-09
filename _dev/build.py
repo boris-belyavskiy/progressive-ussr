@@ -963,7 +963,9 @@ def gen_gfx():
         goals.append(goal_sprite(f'PUSSR_critical_theory_{look}'))
     goals.append('	# The speaker on the rostrum (picture: _dev/make_icons.py)')
     goals.append(goal_sprite('PUSSR_denounce_personality_cult'))
-    for focus in ('new_constitution_draft', 'central_development', 'southern_development'):
+    for focus in ('new_constitution_draft', 'central_development', 'southern_development',
+                  'study_british_experience', 'study_american_experience',
+                  'study_german_experience', 'study_japanese_experience'):
         goals.append(goal_sprite(f'PUSSR_{focus}'))
     for look in ID.LOOKS:
         portraits.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_PUSSR_hero_{look}"\n'

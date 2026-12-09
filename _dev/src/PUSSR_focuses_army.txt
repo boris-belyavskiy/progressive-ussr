@@ -110,7 +110,7 @@ focus = {
 # the decision of the exercises. The focus goes on if the opinion falls on the way, so the spirit is never left behind.
 focus = {
 	id = PUSSR_study_british_experience
-	icon = GFX_focus_generic_military_mission
+	icon = GFX_focus_PUSSR_study_british_experience
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
@@ -150,7 +150,7 @@ focus = {
 
 focus = {
 	id = PUSSR_study_american_experience
-	icon = GFX_focus_generic_befriend_usa
+	icon = GFX_focus_PUSSR_study_american_experience
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
 	x = 8
@@ -190,7 +190,7 @@ focus = {
 
 focus = {
 	id = PUSSR_study_german_experience
-	icon = GFX_focus_generic_tank_assault
+	icon = GFX_focus_PUSSR_study_german_experience
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
 	x = 10
@@ -230,7 +230,7 @@ focus = {
 
 focus = {
 	id = PUSSR_study_japanese_experience
-	icon = GFX_focus_generic_soldier_salute
+	icon = GFX_focus_PUSSR_study_japanese_experience
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
 	x = 12
