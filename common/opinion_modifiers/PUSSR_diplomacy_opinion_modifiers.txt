@@ -15,4 +15,11 @@ opinion_modifiers = {
 		value = -50
 		months = 36
 	}
+
+	# The Soviet Union and the country that refused to sell a region think worse of each other (the author, 9 December,
+	# 8-9: "relations of the countries to each other -25")
+	PUSSR_ci_buyout_tension = {
+		value = -25
+		months = 36
+	}
 }

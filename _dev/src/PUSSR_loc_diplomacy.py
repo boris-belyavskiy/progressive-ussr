@@ -164,7 +164,7 @@ SECTIONS = [
         ('PUSSR_ci_family_tt',
          _INTRO[0] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!',
          _INTRO[1] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!'),
-        ('PUSSR_integration_category', 'Интеграция народов', 'Integration of Peoples'),
+        ('PUSSR_integration_category', 'Интернациональная интеграция', 'International Integration'),
         ('PUSSR_integration_category_desc',
          'Народ, все регионы которого вошли в состав Союза и признали советскую власть (подчинение не ниже §Y80%§!), '
          'может стать частью единой семьи народов: его регионы станут национальными для СССР. Цена — §Y5§! '
@@ -264,10 +264,30 @@ SECTIONS = [
         ('PUSSR_ci_support_influence', 'Поддержка советского влияния', 'Support Soviet Influence'),
         ('PUSSR_ci_support_influence_desc',
          'Гранты, выставки и лекции в стране §Y[FROM.GetNameDef]§!: 90 дней поддержка коммунизма там растёт на '
-         '§G0,15§! в день (вдвое быстрее, если там стоят наши базы), а мы тратим столько же политической власти '
-         'в день.',
+         '[FROM.PUSSR_GetCiSupportRate], а мы тратим §R0,15§! политической власти в день.',
          'Grants, exhibitions and lectures in §Y[FROM.GetNameDef]§!: for 90 days the support of communism there grows '
-         'by §G0.15§! a day (twice as fast with our bases there), and we spend as much political power a day.'),
+         'by [FROM.PUSSR_GetCiSupportRate], and we spend §R0.15§! political power a day.'),
+        # the rate in the description follows the bases (the author, 9 December, 8-5): PUSSR_GetCiSupportRate
+        ('PUSSR_ci_rate_bases', '§G0,3§! в день (там стоят наши базы)', '§G0.3§! a day (our bases are there)'),
+        ('PUSSR_ci_rate_plain', '§G0,15§! в день (вдвое быстрее, если там стоят наши базы)',
+         '§G0.15§! a day (twice as fast with our bases there)'),
+        # the clocks of the decisions, with the days left (8-7)
+        ('PUSSR_ci_wait_red_tt',
+         'Страна коммунистическая не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_red|0]§!)',
+         'The country has been communist for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_red|0]§!)'),
+        ('PUSSR_ci_wait_ally_tt',
+         'Страна в нашем альянсе не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_ally|0]§!)',
+         'The country has been in our faction for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_ally|0]§!)'),
+        ('PUSSR_ci_wait_comecon_tt',
+         'Страна в СЭВ не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)',
+         'The country has been in the Comecon for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)'),
+        ('PUSSR_ci_revision_one_tt', 'Другая претензия сейчас не оформляется',
+         'No other claim is being made now'),
+        ('PUSSR_ci_supply_stock_tt',
+         'На складе не меньше §Y5000§! винтовок, §Y1000§! единиц дополнительного оснащения, §Y500§! артиллерии, '
+         '§Y100§! грузовиков и §Y10§! поездов',
+         'The stockpile has at least §Y5000§! rifles, §Y1000§! support equipment, §Y500§! artillery, §Y100§! trucks '
+         'and §Y10§! trains'),
         ('PUSSR_ci_support_dynamic_modifier', 'Советское влияние', 'Soviet Influence'),
     ]),
     ('Open influence', [
@@ -275,10 +295,10 @@ SECTIONS = [
         ('PUSSR_ci_military_bases_desc',
          'Через 14 дней §Y[FROM.GetNameDef]§! получит предложение разместить у себя советские базы: проход войск, '
          'авиации и флота и пакт о ненападении. Шанс согласия зависит от соотношения мощи нашего альянса и её '
-         'альянса. Нужно не меньше §Y25%§! поддержки коммунизма в стране.',
+         'альянса. Нужно больше §Y25%§! поддержки коммунизма в стране.',
          'In 14 days §Y[FROM.GetNameDef]§! will be offered Soviet bases: passage of troops, planes and ships and a '
          'non-aggression pact. The chance that it accepts depends on the power of our faction against its faction. '
-         'At least §Y25%§! support of communism in the country is needed.'),
+         'More than §Y25%§! support of communism in the country is needed.'),
         ('PUSSR_ci_press_government', 'Надавить на правительство', 'Press the Government'),
         ('PUSSR_ci_press_government_desc',
          'Через 14 дней в стране §Y[FROM.GetNameDef]§! пройдёт народный референдум о смене правительства. Нужно '
@@ -420,10 +440,10 @@ SECTIONS = [
         ('PUSSR_ci_buyout', 'Выкуп стратегического региона', 'Buy Out a Strategic Region'),
         ('PUSSR_ci_buyout_desc',
          'Через 30 дней §Y[FROM.GetNameDef]§! получит предложение продать нам все регионы, на которые у нас есть '
-         'претензии. Шанс согласия зависит от соотношения мощи наших альянсов. Отказ испортит отношения и даст нам '
-         'цель войны на 180 дней.',
+         'претензии. Шанс согласия зависит от соотношения мощи наших альянсов. Отказ испортит отношения; мы решим, '
+         'добиваться ли цели войны.',
          'In 30 days §Y[FROM.GetNameDef]§! will be offered to sell us every state we claim. The chance depends on the '
-         'power of our factions. A refusal spoils relations and gives us a war goal for 180 days.'),
+         'power of our factions. A refusal spoils relations; we shall decide whether to seek a war goal.'),
         ('PUSSR_ci_resistance_state_modifier', 'Советская поддержка сопротивления',
          'Soviet Support for the Resistance'),
         ('PUSSR_ci_buyout_buyer_modifier', 'Выкуп региона', 'Buy-out of a Region'),
@@ -448,11 +468,21 @@ SECTIONS = [
         ('pussr.861.a', 'Отлично', 'Excellent'),
         ('pussr.862.t', 'Отказ в выкупе', 'The Buy-out Is Refused'),
         ('pussr.862.d',
-         '§Y[FROM.GetNameDef]§! отказалась продать нам спорные регионы. Теперь у нас есть цель войны против неё на '
-         '180 дней.',
-         '§Y[FROM.GetNameDef]§! has refused to sell us the disputed states. Now we have a war goal against it for 180 '
-         'days.'),
-        ('pussr.862.a', 'Посмотрим', 'We shall see'),
+         '§Y[FROM.GetNameDef]§! отказалась продать нам спорные регионы. Отношения испорчены. Решим, что делать '
+         'дальше.',
+         '§Y[FROM.GetNameDef]§! has refused to sell us the disputed states. Relations are spoiled. We must decide what '
+         'to do next.'),
+        ('pussr.862.a', 'Мы раздавим их за пару недель', 'We shall crush them in a couple of weeks'),
+        ('pussr.862.b', 'Не стоит сейчас нагнетать обстановку', 'It is not the time to heat things up'),
+        ('PUSSR_ci_buyout_crush_tt',
+         'У нас появится цель войны против §Y[FROM.GetNameDef]§! на §Y180§! дней\nОтношения между странами '
+         'ухудшатся на §R25§!',
+         'We get a war goal against §Y[FROM.GetNameDef]§! for §Y180§! days\nRelations between the countries worsen '
+         'by §R25§!'),
+        ('PUSSR_ci_buyout_calm_tt',
+         'Отношения между нашими странами и §Y[FROM.GetNameDef]§! ухудшатся на §R25§!',
+         'Relations between us and §Y[FROM.GetNameDef]§! worsen by §R25§!'),
+        ('PUSSR_ci_buyout_tension', 'Спор о выкупе региона', 'The dispute over the buy-out of a region'),
     ]),
     ('Mongolia', [
         ('PUSSR_ci_mongolia_offer_tt',

@@ -373,6 +373,28 @@ on_actions = {
 					log = "PUSSRTEST Z Mexico: communism grew by [?t_d] in a week (expected about 1.05), drift in force [?modifier@communism_drift]"
 				}
 				log = "PUSSRTEST Z the cost of 0.15 political power a day is a line of the decision itself: for the eye"
+				# bases placed while the support runs (8-4): the modifier takes the bonus of the bases at once
+				MEX = { PUSSR_ci_bases_accepted_effect = yes }
+				if = {
+					limit = {
+						MEX = {
+							check_variable = { PUSSR_ci_support_drift > 0.2999 }
+							check_variable = { PUSSR_ci_support_drift < 0.3001 }
+						}
+					}
+					log = "PUSSRTEST Z ok: bases placed while the support runs: the drift is 0.30 at once (8-4)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR bases placed while the support runs: the drift is 0.30 at once (8-4): NOT true"
+				}
+				# the days left of the clocks "60 days" (8-7): a flag set today leaves 60 days, read by the tooltips
+				MEX = {
+					set_country_flag = PUSSR_ci_red_since
+					set_variable = { PUSSR_ci_red_day = global.num_days }
+					PUSSR_ci_days_left_effect = yes
+					log = "PUSSRTEST Z the days left of the clocks in Mexico: red [?PUSSR_ci_left_red] (expected 60), ally [?PUSSR_ci_left_ally], Comecon [?PUSSR_ci_left_comecon]"
+					clr_country_flag = PUSSR_ci_red_since
+				}
 				set_variable = { PUSSR_ci_confirm = MEX }
 				set_variable = { PUSSR_ci_confirm_kind = 1 }
 				PUSSR_ci_remove_confirmed_effect = yes
@@ -576,6 +598,11 @@ on_actions = {
 				FIN = { country_event = { id = pussr.860 hours = 1 } }
 				POL = { random_owned_state = { add_claim_by = SOV } }
 				POL = { PUSSR_ci_buyout_refused_effect = yes }
+				# what the answer "We shall crush them in a couple of weeks" does (pussr.862, option a)
+				POL = {
+					PUSSR_ci_buyout_wargoal_effect = yes
+					PUSSR_ci_buyout_relations_effect = yes
+				}
 			}
 
 			# ---- step 20: Finland sold the state; Poland refused: a war goal
@@ -594,10 +621,20 @@ on_actions = {
 				}
 				if = {
 					limit = { has_wargoal_against = POL POL = { has_country_flag = PUSSR_ci_buyout_wait } }
-					log = "PUSSRTEST Z ok: buy-out refused: a war goal against Poland, it can be asked again in 180 days"
+					log = "PUSSRTEST Z ok: buy-out refused, answer a: a war goal against Poland, it can be asked again in 180 days"
 				}
 				else = {
-					log = "PUSSRTEST ERROR buy-out refused: a war goal against Poland: NOT true"
+					log = "PUSSRTEST ERROR buy-out refused, answer a: a war goal against Poland: NOT true"
+				}
+				if = {
+					limit = {
+						has_opinion_modifier = PUSSR_ci_buyout_tension
+						POL = { has_opinion_modifier = PUSSR_ci_buyout_tension }
+					}
+					log = "PUSSRTEST Z ok: buy-out: relations of the two countries -25 both ways"
+				}
+				else = {
+					log = "PUSSRTEST ERROR buy-out: relations of the two countries -25 both ways: NOT true"
 				}
 				log = "PUSSRTEST Z done"
 			}

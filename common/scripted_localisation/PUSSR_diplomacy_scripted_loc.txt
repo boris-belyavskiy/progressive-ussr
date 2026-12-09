@@ -5,6 +5,19 @@
 # The texts are in _dev/src/PUSSR_loc_diplomacy.py.
 ###############################################################################
 
+# COUNTRY scope, called on the target of the decision: [FROM.PUSSR_GetCiSupportRate] in the description of
+# "Support Soviet Influence" (8-5): the growth of communism a day, twice as high when Soviet bases stand in the country
+defined_text = {
+	name = PUSSR_GetCiSupportRate
+	text = {
+		trigger = { has_country_flag = PUSSR_ci_bases }
+		localization_key = PUSSR_ci_rate_bases
+	}
+	text = {
+		localization_key = PUSSR_ci_rate_plain
+	}
+}
+
 defined_text = {
 	name = PUSSR_GetCominternExtraLines
 	text = {

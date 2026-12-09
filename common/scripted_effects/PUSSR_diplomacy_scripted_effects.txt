@@ -311,6 +311,7 @@ PUSSR_ci_add_open_effect = {
 		}
 		PUSSR_ci_stop_picking_effect = yes
 	}
+	PUSSR_ci_days_left_effect = yes
 }
 PUSSR_ci_add_covert_effect = {
 	SOV = {
@@ -542,6 +543,12 @@ PUSSR_ci_bases_accepted_effect = {
 	}
 	else = {
 		set_country_flag = PUSSR_ci_bases
+		# "Soviet Influence" already running: the modifier takes the bonus with the bases at once (the author, 9 December, 8-4)
+		if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_ci_support_dynamic_modifier } }
+			set_variable = { PUSSR_ci_support_drift = 0.30 }
+			force_update_dynamic_modifier = yes
+		}
 		give_military_access = SOV
 		diplomatic_relation = {
 			country = SOV
@@ -616,6 +623,7 @@ PUSSR_ci_weekly_clocks_effect = {
 		if = {
 			limit = { has_government = communism NOT = { has_country_flag = PUSSR_ci_red_since } }
 			set_country_flag = PUSSR_ci_red_since
+			set_variable = { PUSSR_ci_red_day = global.num_days }
 		}
 		else_if = {
 			limit = { NOT = { has_government = communism } has_country_flag = PUSSR_ci_red_since }
@@ -624,12 +632,43 @@ PUSSR_ci_weekly_clocks_effect = {
 		if = {
 			limit = { is_in_faction_with = SOV NOT = { has_country_flag = PUSSR_ci_ally_since } }
 			set_country_flag = PUSSR_ci_ally_since
+			set_variable = { PUSSR_ci_ally_day = global.num_days }
 		}
 		else_if = {
 			limit = { NOT = { is_in_faction_with = SOV } has_country_flag = PUSSR_ci_ally_since }
 			clr_country_flag = PUSSR_ci_ally_since
 		}
 		PUSSR_comecon_refresh_effect = yes
+	}
+}
+
+# COUNTRY scope: the days left of the clocks "60 days" of the decisions (the author, 9 December, 8-7): since the country
+# became communist, since it joined our faction, since it joined the Comecon. Read by the tooltips of the decisions
+# (PUSSR_ci_wait_*_tt); every day for the countries of the open slots and when a country takes a slot
+PUSSR_ci_days_left_effect = {
+	set_variable = { PUSSR_ci_left_red = 60 }
+	set_variable = { PUSSR_ci_left_ally = 60 }
+	set_variable = { PUSSR_ci_left_comecon = 60 }
+	if = {
+		limit = { has_country_flag = PUSSR_ci_red_since }
+		set_variable = { PUSSR_ci_left_red = PUSSR_ci_red_day }
+		add_to_variable = { PUSSR_ci_left_red = 60 }
+		subtract_from_variable = { PUSSR_ci_left_red = global.num_days }
+		clamp_variable = { var = PUSSR_ci_left_red min = 0 max = 60 }
+	}
+	if = {
+		limit = { has_country_flag = PUSSR_ci_ally_since }
+		set_variable = { PUSSR_ci_left_ally = PUSSR_ci_ally_day }
+		add_to_variable = { PUSSR_ci_left_ally = 60 }
+		subtract_from_variable = { PUSSR_ci_left_ally = global.num_days }
+		clamp_variable = { var = PUSSR_ci_left_ally min = 0 max = 60 }
+	}
+	if = {
+		limit = { has_country_flag = PUSSR_ci_comecon }
+		set_variable = { PUSSR_ci_left_comecon = PUSSR_ci_comecon_day }
+		add_to_variable = { PUSSR_ci_left_comecon = 60 }
+		subtract_from_variable = { PUSSR_ci_left_comecon = global.num_days }
+		clamp_variable = { var = PUSSR_ci_left_comecon min = 0 max = 60 }
 	}
 }
 
@@ -801,19 +840,31 @@ PUSSR_ci_buyout_accepted_effect = {
 	SOV = { add_dynamic_modifier = { modifier = PUSSR_ci_buyout_buyer_modifier days = 90 } }
 }
 
-# pussr.860, option b. COUNTRY scope: the country that refused: opinion -50, a war goal of the Soviet Union for 180
-# days; it can be asked again when the war goal is over
+# pussr.860, option b. COUNTRY scope: the country that refused: opinion -50; it can be asked again in 180 days. The
+# Soviet Union then chooses in pussr.862 (the author, 9 December, 8-9): a war goal or not, relations -25 either way
 PUSSR_ci_buyout_refused_effect = {
 	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refused_opinion }
 	set_country_flag = { flag = PUSSR_ci_buyout_wait value = 1 days = 180 }
+}
+
+# pussr.862, option a "We shall crush them in a couple of weeks". COUNTRY scope: the country that refused. A war goal of
+# the Soviet Union for 180 days (the states: as the vanilla afghanistan.txt)
+PUSSR_ci_buyout_wargoal_effect = {
 	SOV = {
-		create_wargoal = { # the states of the war goal: as the vanilla afghanistan.txt; PREV - the country that refused
+		create_wargoal = {
 			type = take_claimed_state
 			target = PREV
 			generator = owned_states
 			expire = 180
 		}
 	}
+}
+
+# pussr.862, both options. COUNTRY scope: the country that refused. The relations of the two countries to each other
+# worsen by 25 (36 months, as the other refusals)
+PUSSR_ci_buyout_relations_effect = {
+	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_buyout_tension }
+	reverse_add_opinion_modifier = { target = SOV modifier = PUSSR_ci_buyout_tension }
 }
 
 # ---------------------------------------------------------------------------

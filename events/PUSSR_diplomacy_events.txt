@@ -304,6 +304,7 @@ country_event = {
 		custom_effect_tooltip = PUSSR_ci_comecon_joined_tt
 		hidden_effect = {
 			set_country_flag = PUSSR_ci_comecon
+			set_variable = { PUSSR_ci_comecon_day = global.num_days } # the clock "60 days in the Comecon" (8-7)
 			PUSSR_comecon_refresh_effect = yes
 			SOV = { country_event = { id = pussr.841 hours = 6 } }
 		}
@@ -493,7 +494,34 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 
+	# two answers of the player (the author, 9 December, 8-9): a war goal or no war goal; relations -25 either way
 	option = {
 		name = pussr.862.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_test_route } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev862_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev862_b }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_crush_tt
+		hidden_effect = {
+			FROM = {
+				PUSSR_ci_buyout_wargoal_effect = yes
+				PUSSR_ci_buyout_relations_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = pussr.862.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev862_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev862_a }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_calm_tt
+		hidden_effect = {
+			FROM = { PUSSR_ci_buyout_relations_effect = yes }
+		}
 	}
 }

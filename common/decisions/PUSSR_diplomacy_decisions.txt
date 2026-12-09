@@ -156,13 +156,14 @@ PUSSR_comintern_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_military_cooperation
+			# once done, the decision is no more listed for the country (the author, 9 December, 8-3)
+			FROM = { NOT = { has_country_flag = PUSSR_ci_bases } }
 		}
 		available = {
 			FROM = {
 				exists = yes
-				NOT = { has_country_flag = PUSSR_ci_bases }
 				NOT = { has_war_with = SOV }
-				communism > 0.249
+				communism > 0.25 # more than 25% (the author, 9 December, 8-2)
 			}
 		}
 
@@ -194,11 +195,11 @@ PUSSR_comintern_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_military_cooperation
+			FROM = { NOT = { has_government = communism } } # done: the communists are in power (8-3)
 		}
 		available = {
 			FROM = {
 				exists = yes
-				NOT = { has_government = communism }
 				NOT = { has_war_with = SOV }
 				communism > 0.5
 			}
@@ -233,6 +234,7 @@ PUSSR_comintern_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_economic_integration
+			FROM = { NOT = { is_in_faction_with = SOV } } # done: it is in our faction (8-3)
 		}
 		available = {
 			is_in_faction = yes
@@ -240,9 +242,13 @@ PUSSR_comintern_category = {
 				exists = yes
 				has_government = communism
 				is_subject = no
-				NOT = { is_in_faction_with = SOV }
 				NOT = { has_war_with = SOV }
-				has_country_flag = { flag = PUSSR_ci_red_since days > 59 }
+			}
+			# 60 days since the country became communist, with the days left (8-7): the text is ours, the clock is the
+			# flag PUSSR_ci_red_since (PUSSR_ci_weekly_clocks_effect), the days left are PUSSR_ci_left_red
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_wait_red_tt
+				FROM = { has_country_flag = { flag = PUSSR_ci_red_since days > 59 } }
 			}
 		}
 
@@ -274,13 +280,16 @@ PUSSR_comintern_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_economic_integration
+			FROM = { NOT = { has_country_flag = PUSSR_ci_comecon } } # done: it is in the Comecon (8-3)
 		}
 		available = {
 			FROM = {
 				exists = yes
-				NOT = { has_country_flag = PUSSR_ci_comecon }
 				is_in_faction_with = SOV
-				has_country_flag = { flag = PUSSR_ci_ally_since days > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_wait_ally_tt
+				FROM = { has_country_flag = { flag = PUSSR_ci_ally_since days > 59 } }
 			}
 		}
 
@@ -312,13 +321,17 @@ PUSSR_comintern_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_integration_protocols
+			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
 		}
 		available = {
 			FROM = {
 				exists = yes
 				is_subject = no
 				NOT = { has_war_with = SOV }
-				has_country_flag = { flag = PUSSR_ci_comecon days > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_wait_comecon_tt
+				FROM = { has_country_flag = { flag = PUSSR_ci_comecon days > 59 } }
 			}
 		}
 
@@ -350,13 +363,13 @@ PUSSR_comintern_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_integration_protocols
+			FROM = { NOT = { has_country_flag = PUSSR_ci_soviet_economy } } # done: its law follows ours (8-3)
 		}
 		available = {
 			PUSSR_has_socialist_economy_law = yes
 			FROM = {
 				exists = yes
 				is_subject_of = SOV
-				NOT = { has_country_flag = PUSSR_ci_soviet_economy }
 			}
 		}
 
@@ -437,12 +450,16 @@ PUSSR_comintern_category = {
 		visible = {
 			has_completed_focus = PUSSR_liberation_supplies
 		}
+		# the stock in round numbers (the author, 9 December, 8-7): the text is ours, the checks are hidden
 		available = {
-			has_equipment = { infantry_equipment > 4999 }
-			has_equipment = { support_equipment > 999 }
-			has_equipment = { artillery_equipment > 499 }
-			has_equipment = { motorized_equipment > 99 }
-			has_equipment = { train_equipment > 9 }
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_supply_stock_tt
+				has_equipment = { infantry_equipment > 4999 }
+				has_equipment = { support_equipment > 999 }
+				has_equipment = { artillery_equipment > 499 }
+				has_equipment = { motorized_equipment > 99 }
+				has_equipment = { train_equipment > 9 }
+			}
 		}
 
 		cost = 50
@@ -486,16 +503,25 @@ PUSSR_comintern_category = {
 				}
 			}
 		}
+		# one state at a time (the author, 9 December, 8-6): the flag of the Soviet Union stands while a claim is made
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_revision_one_tt
+				NOT = { has_country_flag = PUSSR_ci_revision_running }
+			}
+		}
 
 		cost = 50
 		days_remove = 30
 		days_re_enable = 14
 
 		complete_effect = {
+			set_country_flag = { flag = PUSSR_ci_revision_running value = 1 days = 31 }
 			FROM.owner = { set_country_flag = { flag = PUSSR_ci_busy_revision value = 1 days = 31 } }
 		}
 
 		remove_effect = {
+			clr_country_flag = PUSSR_ci_revision_running
 			FROM = { add_claim_by = SOV }
 		}
 

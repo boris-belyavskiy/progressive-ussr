@@ -7,7 +7,7 @@
 PUSSR_army_exercises_category = {
 	icon = GFX_decision_category_army_reform
 	picture = GFX_decision_cat_picture_reforming_our_armed_forces
-	priority = 108
+	priority = 97 # below the Comintern (the author, 9 December, 00-11)
 
 	allowed = {
 		original_tag = SOV
