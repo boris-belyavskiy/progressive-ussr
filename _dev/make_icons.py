@@ -25,8 +25,9 @@
 5. Social direction: the strips of the posters of the agitprop window with three frames for the campaigns of focus
    124 (IDs 27-29: the frame of a poster is the ID of its campaign):
    -> gfx/interface/propaganda/PUSSR_propaganda_strip.dds and PUSSR_propaganda_strip_aged_texture1..3.dds - the vanilla
-      strips (26 frames of 160x205) and frames 27-29; till Boris approves posters of their own these are copies of the
-      vanilla posters 26, 13 and 24; interface/PUSSR_social.gfx points to them, build.py shows them on our path
+      strips (26 frames of 160x205) and frames 27-29: the posters Boris approved (8 December 2026, G-109..111) in the
+      paper box of a vanilla donor poster; the aged strips take the torn edges, the stains and the yellowing of the
+      donor's aged frames (POSTERS); interface/PUSSR_social.gfx points to them, build.py shows them on our path
 
 Use --approved-only to export the approved scientist, focus icons, occupation law, national spirit and project
 drawings.
@@ -433,26 +434,87 @@ def roster_background(game):
 POSTER = (160, 205)  # a frame of the vanilla strips of posters (interface/propaganda.gfx: 26 frames)
 POSTER_FRAMES = 26
 # frames 27-29 (the campaigns of focus 124): copies of vanilla frames till our own posters are approved
-POSTER_COPIES = (26, 13, 24)  # "Life has become better", "Heroes, forward", "Rebuild to glory"
+# frame (= the ID of the campaign) -> the approved poster, the vanilla poster whose paper and aging it takes
+POSTERS = (
+    (27, 'Плакат — Политбюро отвечает на запросы в регионах.png', 26),  # donor "You will live happily"
+    (28, 'Плакат — Политбюро делает смотр в войсках.png', 13),  # donor "Heroes, forward"
+    (29, 'Плакат — Политбюро налаживает работу министерств.png', 24),  # donor "Rebuild to glory"
+)
+POSTER_STRIPS = (('SOV_propaganda_strip.dds', 'PUSSR_propaganda_strip.dds'),
+                 ('SOV_propaganda_strip_aged_texture1.dds', 'PUSSR_propaganda_strip_aged_texture1.dds'),
+                 ('SOV_propaganda_strip_aged_texture2.dds', 'PUSSR_propaganda_strip_aged_texture2.dds'),
+                 ('SOV_propaganda_strip_aged_texture3.dds', 'PUSSR_propaganda_strip_aged_texture3.dds'))
+AGE_BLUR, AGE_FLOOR = 2.5, 0.18  # the stains are the donor's darkening blurred; fainter traces of its drawing go
+
+
+def _shift(a, dx, dy):
+    return np.roll(np.roll(a, dy, axis=0), dx, axis=1)
+
+
+def _blur_lum(a):
+    lum = Image.fromarray(a[:, :, :3].mean(axis=2).astype('uint8'))
+    return np.asarray(lum.filter(ImageFilter.GaussianBlur(AGE_BLUR))).astype(float)
+
+
+def poster_states(picture, new, aged_frames):
+    """The approved poster in the paper box of the donor's new frame, then in each aged state of the donor."""
+    a0 = new[:, :, 3]
+    ys, xs = np.where(a0 > 128)
+    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    pic = np.zeros_like(new)
+    fit = picture.resize((box[2] - box[0], box[3] - box[1]), Image.Resampling.LANCZOS)
+    pic[box[1]:box[3], box[0]:box[2]] = np.asarray(fit).astype(float)
+    first = pic.copy()
+    first[:, :, 3] = np.minimum(a0, pic[:, :, 3])
+    states = [first]
+    lum_new = new[:, :, :3].mean(axis=2)
+    for aged in aged_frames:
+        best = None  # the aged frames of vanilla are drawn by hand and may stand a point or two aside
+        for dy in range(-4, 5):
+            for dx in range(-4, 5):
+                e = np.abs(lum_new[12:192, 18:142] - _shift(aged[:, :, :3].mean(axis=2), -dx, -dy)[12:192, 18:142]).mean()
+                if best is None or e < best[0]:
+                    best = (e, dx, dy)
+        dx, dy = best[1], best[2]
+        al = _shift(aged, -dx, -dy)
+        dark = np.clip(1 - (_blur_lum(al) + 6) / (_blur_lum(new) + 6), 0, 0.85)
+        dark = np.clip((dark - AGE_FLOOR) / (1 - AGE_FLOOR), 0, 0.85)
+        inside = (a0 > 128) & (al[:, :, 3] > 128)
+        tint = np.median((al[:, :, :3][inside] + 6) / (new[:, :, :3][inside] + 6), axis=0)
+        tint = np.clip(tint / tint.mean(), 0.9, 1.1)
+        rgb = pic[:, :, :3] * (1 - dark)[:, :, None] * tint
+        rgb = np.where((a0 < 128)[:, :, None], al[:, :, :3], rgb)  # curled corners and torn paper outside the box
+        out = np.zeros_like(pic)
+        out[:, :, :3] = np.clip(rgb, 0, 255)
+        out[:, :, 3] = al[:, :, 3]
+        states.append(_shift(out, dx, dy))
+    return [Image.fromarray(s.astype('uint8')) for s in states]
 
 
 def propaganda_strips(game):
     """The four vanilla strips of posters (new and aged 1-3) with three frames appended (27-29)."""
     src = os.path.join(game, 'gfx', 'interface', 'propaganda', 'SOV')
     out = os.path.join(MOD, 'gfx', 'interface', 'propaganda')
-    for vanilla, ours in (('SOV_propaganda_strip.dds', 'PUSSR_propaganda_strip.dds'),
-                          ('SOV_propaganda_strip_aged_texture1.dds', 'PUSSR_propaganda_strip_aged_texture1.dds'),
-                          ('SOV_propaganda_strip_aged_texture2.dds', 'PUSSR_propaganda_strip_aged_texture2.dds'),
-                          ('SOV_propaganda_strip_aged_texture3.dds', 'PUSSR_propaganda_strip_aged_texture3.dds')):
+    strips = []
+    for vanilla, _ in POSTER_STRIPS:
         strip = Image.open(os.path.join(src, vanilla)).convert('RGBA')
         if strip.size != (POSTER_FRAMES * POSTER[0], POSTER[1]):
             raise SystemExit(f'{vanilla} is {strip.size}, expected {POSTER_FRAMES} frames of {POSTER} - vanilla changed: '
                              f'check the IDs of the campaigns in common/decisions/PUSSR_social_decisions.txt')
-        new = Image.new('RGBA', ((POSTER_FRAMES + len(POSTER_COPIES)) * POSTER[0], POSTER[1]), (0, 0, 0, 0))
+        strips.append(strip)
+    if [f for f, _, _ in POSTERS] != list(range(POSTER_FRAMES + 1, POSTER_FRAMES + 1 + len(POSTERS))):
+        raise SystemExit('POSTERS: the frames must follow the vanilla ones without a gap')
+    news = [Image.new('RGBA', ((POSTER_FRAMES + len(POSTERS)) * POSTER[0], POSTER[1]), (0, 0, 0, 0)) for _ in strips]
+    for new, strip in zip(news, strips):
         new.paste(strip, (0, 0))
-        for n, frame in enumerate(POSTER_COPIES):
-            piece = strip.crop(((frame - 1) * POSTER[0], 0, frame * POSTER[0], POSTER[1]))
-            new.paste(piece, ((POSTER_FRAMES + n) * POSTER[0], 0))
+    for frame, filename, donor in POSTERS:
+        donor_frames = [np.asarray(s.crop(((donor - 1) * POSTER[0], 0, donor * POSTER[0], POSTER[1]))).astype(float)
+                        for s in strips]
+        with Image.open(find_file(filename)) as source:
+            picture = source.convert('RGBA')
+        for new, state in zip(news, poster_states(picture, donor_frames[0], donor_frames[1:])):
+            new.paste(state, ((frame - 1) * POSTER[0], 0))
+    for new, (_, ours) in zip(news, POSTER_STRIPS):
         save_dds(new, os.path.join(out, ours))
 
 

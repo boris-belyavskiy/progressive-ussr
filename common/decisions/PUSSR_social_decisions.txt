@@ -10,7 +10,7 @@
 ###############################################################################
 SOV_propaganda_campaigns = {
 
-	# "The Politburo Studies Complaints from the Regions": factory output +5%
+	# "The Politburo Answers the Requests of the Regions": factory output +5%
 	PUSSR_propaganda_regional_complaints = { # ID = 27
 		priority = 6
 
@@ -142,7 +142,7 @@ SOV_propaganda_campaigns = {
 		}
 	}
 
-	# "The Politburo Settles the Disputes of the Ministries": construction speed +10%
+	# "The Politburo Puts the Work of the Ministries in Order": construction speed +10%
 	PUSSR_propaganda_ministry_disputes = { # ID = 29
 		priority = 6
 

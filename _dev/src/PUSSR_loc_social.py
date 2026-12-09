@@ -188,10 +188,10 @@ SECTIONS = [
     ('Party management (focuses 124-126, 7 December)', [
         ('PUSSR_party_management_reform', 'Реформа партийного управления', 'Reform of Party Management'),
         ('PUSSR_party_management_reform_desc',
-         'Политбюро не должно узнавать о положении в стране из сводок. Его члены будут сами разбирать жалобы в '
-         'регионах, бывать в войсках и мирить министерства, а агитпроп расскажет об этой работе всей стране.',
-         'The Politburo must not learn about the country from reports. Its members will look into complaints in the '
-         'regions themselves, visit the troops and settle the quarrels of the ministries, and the agitprop will tell '
+         'Политбюро не должно узнавать о положении в стране из сводок. Его члены будут сами отвечать на запросы '
+         'регионов, бывать в войсках и налаживать работу министерств, а агитпроп расскажет об этой работе всей стране.',
+         'The Politburo must not learn about the country from reports. Its members will answer the requests of the '
+         'regions themselves, visit the troops and put the work of the ministries in order, and the agitprop will tell '
          'the whole country about this work.'),
         ('PUSSR_wartime_protocols', 'Протоколы работы военного времени', 'Wartime Work Protocols'),
         ('PUSSR_wartime_protocols_desc',
@@ -238,25 +238,25 @@ SECTIONS = [
         ('PUSSR_secretary_for_political_work_leader_3_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
         ('PUSSR_secretary_for_political_work_leader_4_desc', '$PUSSR_secretary_for_political_work_desc$', '$PUSSR_secretary_for_political_work_desc$'),
         # the campaigns (the poster tooltips name them, build.py)
-        ('PUSSR_propaganda_regional_complaints', 'Политбюро изучает жалобы в регионах',
-         'The Politburo Studies Complaints in the Regions'),
+        ('PUSSR_propaganda_regional_complaints', 'Политбюро отвечает на запросы в регионах',
+         'The Politburo Answers the Requests of the Regions'),
         ('PUSSR_propaganda_regional_complaints_desc',
-         'Члены Политбюро разбирают жалобы рабочих прямо на заводах. Пока идёт кампания: объём заводского '
-         'производства §G+5%§!.',
-         'Members of the Politburo look into the complaints of the workers right at the factories. While the campaign '
-         'runs: factory output §G+5%§!.'),
+         'Члены Политбюро приезжают на заводы и сами отвечают на запросы рабочих. Пока идёт кампания: объём '
+         'заводского производства §G+5%§!.',
+         'Members of the Politburo come to the factories and answer the requests of the workers themselves. While the '
+         'campaign runs: factory output §G+5%§!.'),
         ('PUSSR_propaganda_army_review', 'Политбюро проводит смотр в войсках', 'The Politburo Reviews the Troops'),
         ('PUSSR_propaganda_army_review_desc',
          'Члены Политбюро бывают в частях и говорят с бойцами. Пока идёт кампания: поддержка войны §G+0,5%§! в '
          'неделю.',
          'Members of the Politburo visit the units and talk to the soldiers. While the campaign runs: war support '
          '§G+0.5%§! a week.'),
-        ('PUSSR_propaganda_ministry_disputes', 'Политбюро разрешает споры министерств',
-         'The Politburo Settles the Disputes of the Ministries'),
+        ('PUSSR_propaganda_ministry_disputes', 'Политбюро налаживает работу министерств',
+         'The Politburo Puts the Work of the Ministries in Order'),
         ('PUSSR_propaganda_ministry_disputes_desc',
-         'Споры наркоматов больше не тормозят стройки: Политбюро разрешает их за неделю. Пока идёт кампания: '
-         'скорость строительства §G+10%§!.',
-         'The quarrels of the commissariats no longer hold up the building sites: the Politburo settles them in a '
-         'week. While the campaign runs: construction speed §G+10%§!.'),
+         'Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек. Пока идёт '
+         'кампания: скорость строительства §G+10%§!.',
+         'The Politburo goes through the drawings and the deadlines of the building sites together with the ministries, '
+         'and the work goes on without delays. While the campaign runs: construction speed §G+10%§!.'),
     ]),
 ]

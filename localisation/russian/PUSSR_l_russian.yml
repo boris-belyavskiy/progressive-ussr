@@ -1537,7 +1537,7 @@
 
  # Party management (focuses 124-126, 7 December)
  PUSSR_party_management_reform:0 "Реформа партийного управления"
- PUSSR_party_management_reform_desc:0 "Политбюро не должно узнавать о положении в стране из сводок. Его члены будут сами разбирать жалобы в регионах, бывать в войсках и мирить министерства, а агитпроп расскажет об этой работе всей стране."
+ PUSSR_party_management_reform_desc:0 "Политбюро не должно узнавать о положении в стране из сводок. Его члены будут сами отвечать на запросы регионов, бывать в войсках и налаживать работу министерств, а агитпроп расскажет об этой работе всей стране."
  PUSSR_wartime_protocols:0 "Протоколы работы военного времени"
  PUSSR_wartime_protocols_desc:0 "Опыт партийных кампаний мы сведём в протоколы на случай войны: кто решает, кто отвечает и как быстро партия объясняет народу, за что он сражается и чего добьётся мир."
  PUSSR_open_sessions:0 "Ввести регулярные открытые заседания"
@@ -1561,9 +1561,9 @@
  PUSSR_secretary_for_political_work_leader_2_desc:0 "$PUSSR_secretary_for_political_work_desc$"
  PUSSR_secretary_for_political_work_leader_3_desc:0 "$PUSSR_secretary_for_political_work_desc$"
  PUSSR_secretary_for_political_work_leader_4_desc:0 "$PUSSR_secretary_for_political_work_desc$"
- PUSSR_propaganda_regional_complaints:0 "Политбюро изучает жалобы в регионах"
- PUSSR_propaganda_regional_complaints_desc:0 "Члены Политбюро разбирают жалобы рабочих прямо на заводах. Пока идёт кампания: объём заводского производства §G+5%§!."
+ PUSSR_propaganda_regional_complaints:0 "Политбюро отвечает на запросы в регионах"
+ PUSSR_propaganda_regional_complaints_desc:0 "Члены Политбюро приезжают на заводы и сами отвечают на запросы рабочих. Пока идёт кампания: объём заводского производства §G+5%§!."
  PUSSR_propaganda_army_review:0 "Политбюро проводит смотр в войсках"
  PUSSR_propaganda_army_review_desc:0 "Члены Политбюро бывают в частях и говорят с бойцами. Пока идёт кампания: поддержка войны §G+0,5%§! в неделю."
- PUSSR_propaganda_ministry_disputes:0 "Политбюро разрешает споры министерств"
- PUSSR_propaganda_ministry_disputes_desc:0 "Споры наркоматов больше не тормозят стройки: Политбюро разрешает их за неделю. Пока идёт кампания: скорость строительства §G+10%§!."
+ PUSSR_propaganda_ministry_disputes:0 "Политбюро налаживает работу министерств"
+ PUSSR_propaganda_ministry_disputes_desc:0 "Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек. Пока идёт кампания: скорость строительства §G+10%§!."
