@@ -1,0 +1,413 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: the decisions of the slots of the tab "Comintern" (the template).
+# _dev/src/PUSSR_diplomacy.py copies every decision below for every slot of its kind: the word SLOT becomes the
+# slot (o1, o2, o3, c1, c2) in the id and in the arrays; the copies go to common/decisions/
+# PUSSR_diplomacy_generated_decisions.txt, each into the block of its slot. The first condition of `visible` is the
+# country (peoples: a people) of the slot; the targets are the permanent arrays PUSSR_ci_countries and
+# PUSSR_ci_nations, so the list below a window is filled at once (the game refreshes the targets of a decision once a
+# day, but looks at `visible` every frame). Everything a decision does is in the scripted effects, a copy only calls
+# them. The texts of the copies: _dev/src/PUSSR_loc_diplomacy.py.
+###############################################################################
+
+open = {
+
+	# ---- open influence ----------------------------------------------------------------------------------------------
+	# "Support Soviet Influence" (2; focus 116): 25 political power, 90 days; communism +0.15 a day in the country
+	# (x2 with Soviet bases, 3e) and -0.15 political power a day; again 14 days after the end
+	PUSSR_ci_support_influence_SLOT = {
+		icon = generic_political_rally
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_science_culture_grants
+		}
+		available = {
+			FROM = { exists = yes }
+			# again 14 days after the end: a flag of the country, so that moving it to another slot does not skip it
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_support_cd_tt
+				FROM = { NOT = { has_country_flag = PUSSR_ci_support_cd } }
+			}
+		}
+
+		cost = 25
+		days_remove = 90
+
+		modifier = {
+			political_power_gain = -0.15
+		}
+
+		complete_effect = {
+			FROM = { PUSSR_ci_support_start_effect = yes }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_support
+				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 14 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Place Military Bases" (3; focus 119): 50 political power, 14 days, communism 25% or more in the country; then
+	# the country is asked (pussr.810): the chance is the power of the Soviet Union and its faction against the
+	# country and its faction (Boris, 7 December), minus 100%
+	PUSSR_ci_military_bases_SLOT = {
+		icon = generic_air
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_military_cooperation
+			# once done, the decision is no more listed for the country (the author, 9 December, 8-3)
+			FROM = { NOT = { has_country_flag = PUSSR_ci_bases } }
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+				communism > 0.25 # more than 25% (the author, 9 December, 8-2)
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_bases value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_bases
+				country_event = { id = pussr.810 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Press the Government" (4; focus 119): 50 political power, 14 days, communism over 50% in the country; then a
+	# referendum in the country with one answer: communism, general elections every 4 years (pussr.820)
+	PUSSR_ci_press_government_SLOT = {
+		icon = generic_political_rally
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_military_cooperation
+			FROM = { NOT = { has_government = communism } } # done: the communists are in power (8-3)
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+				communism > 0.5
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_press value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_press
+				country_event = { id = pussr.820 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Invite to the Comintern" (5; focus 120): 50 political power, 14 days; a communist country 60 days after it
+	# became communist, not a subject; a member of another faction may come over (Boris, 7 December). The chance is
+	# its opinion of the Soviet Union (pussr.830)
+	PUSSR_ci_invite_comintern_SLOT = {
+		icon = generic_form_nation
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_economic_integration
+			FROM = { NOT = { is_in_faction_with = SOV } } # done: it is in our faction (8-3)
+		}
+		available = {
+			is_in_faction = yes
+			FROM = {
+				exists = yes
+				has_government = communism
+				is_subject = no
+				NOT = { has_war_with = SOV }
+			}
+			# 60 days since the country became communist, with the days left (8-7): the text is ours, the clock is the
+			# flag PUSSR_ci_red_since (PUSSR_ci_weekly_clocks_effect), the days left are PUSSR_ci_left_red
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_wait_red_tt
+				FROM = { has_country_flag = { flag = PUSSR_ci_red_since days > 59 } }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_invite value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_invite
+				country_event = { id = pussr.830 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Invite to the Comecon" (6; focus 120): 50 political power, 14 days; a country of our faction for 60 days. The
+	# chance is its opinion of the Soviet Union (pussr.840)
+	PUSSR_ci_invite_comecon_SLOT = {
+		icon = generic_industry
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_economic_integration
+			FROM = { NOT = { has_country_flag = PUSSR_ci_comecon } } # done: it is in the Comecon (8-3)
+		}
+		available = {
+			FROM = {
+				exists = yes
+				is_in_faction_with = SOV
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_wait_ally_tt
+				FROM = { has_country_flag = { flag = PUSSR_ci_ally_since days > 59 } }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_comecon value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_comecon
+				country_event = { id = pussr.840 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Invitation to Integration" (10; focus 122): 75 political power, 60 days; a member of the Comecon for 60 days,
+	# not a subject. The chance is its opinion of the Soviet Union; accepted - our puppet (pussr.850)
+	PUSSR_ci_invite_integration_SLOT = {
+		icon = generic_civil_support
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_integration_protocols
+			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
+		}
+		available = {
+			FROM = {
+				exists = yes
+				is_subject = no
+				NOT = { has_war_with = SOV }
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_wait_comecon_tt
+				FROM = { has_country_flag = { flag = PUSSR_ci_comecon days > 59 } }
+			}
+		}
+
+		cost = 75
+		days_remove = 60
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_integration value = 1 days = 61 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_integration
+				country_event = { id = pussr.850 hours = 6 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Sovietise the Economy" (11; focus 122): 50 political power, 60 days; a puppet of the Soviet Union; then the
+	# law "Socialist Economy" of the country is always the Soviet Union's (closed while we have no such law)
+	PUSSR_ci_sovietise_economy_SLOT = {
+		icon = generic_factory
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_integration_protocols
+			FROM = { NOT = { has_country_flag = PUSSR_ci_soviet_economy } } # done: its law follows ours (8-3)
+		}
+		available = {
+			PUSSR_has_socialist_economy_law = yes
+			FROM = {
+				exists = yes
+				is_subject_of = SOV
+			}
+		}
+
+		cost = 50
+		days_remove = 60
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 61 } }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_sovietise
+				set_country_flag = PUSSR_ci_soviet_economy
+			}
+			PUSSR_diplomacy_sync_economy_law_effect = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+}
+
+covert = {
+
+	# "Support the National Resistance" (13; focus 117): as the vanilla ETH_support_resistance_decision - 25 command
+	# power, 30 days, factory output -15% while it runs; then compliance -25 and resistance +10 in the states, and
+	# their resistance grows for a year. Once per people, as in vanilla
+	PUSSR_ci_support_resistance_SLOT = {
+		icon = generic_nationalism
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_nations
+		target_non_existing = yes
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT_nat value = FROM } # a people chosen in this slot
+			FROM = { NOT = { check_variable = { PUSSR_ci_resistance_done = 1 } } } # once per people, as in vanilla
+			has_completed_focus = PUSSR_liberation_training
+		}
+
+		custom_cost_trigger = {
+			command_power > 24.9
+		}
+		custom_cost_text = PUSSR_ci_cost_cp_25
+
+		days_remove = 30
+
+		modifier = {
+			industrial_capacity_factory = -0.15
+		}
+
+		complete_effect = {
+			FROM = {
+				PUSSR_ci_mark_nation_busy_effect = yes
+				set_variable = { PUSSR_ci_resistance_done = 1 }
+			}
+		}
+
+		remove_effect = {
+			add_command_power = -25
+			FROM = { PUSSR_ci_support_resistance_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Supply Weapons to the Resistance" (14; focus 118): 50 political power, 60 days, -0.15 political power a day;
+	# then 5000 rifles, 1000 support equipment, 500 artillery, 100 trucks and 10 trains leave our stockpile; they reach
+	# the people when it rises and becomes a country (Boris: "give them at the uprising"), till then resistance +30 in
+	# its states; again 14 days after the end
+	PUSSR_ci_supply_weapons_SLOT = {
+		icon = generic_military
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_nations
+		target_non_existing = yes
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT_nat value = FROM } # a people chosen in this slot
+			has_completed_focus = PUSSR_liberation_supplies
+		}
+		# the stock in round numbers (the author, 9 December, 8-7): the text is ours, the checks are hidden
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_supply_stock_tt
+				has_equipment = { infantry_equipment > 4999 }
+				has_equipment = { support_equipment > 999 }
+				has_equipment = { artillery_equipment > 499 }
+				has_equipment = { motorized_equipment > 99 }
+				has_equipment = { train_equipment > 9 }
+			}
+			# again 14 days after the end: a variable of the people (the day), not a counter of the copy
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_weapons_cd_tt
+				FROM = { check_variable = { PUSSR_ci_weapons_cd_day < global.num_days } }
+			}
+		}
+
+		cost = 50
+		days_remove = 60
+
+		modifier = {
+			political_power_gain = -0.15
+		}
+
+		complete_effect = {
+			FROM = { PUSSR_ci_mark_nation_busy_effect = yes }
+		}
+
+		remove_effect = {
+			FROM = {
+				PUSSR_ci_deliver_weapons_effect = yes
+				set_variable = { PUSSR_ci_weapons_cd_day = global.num_days }
+				add_to_variable = { PUSSR_ci_weapons_cd_day = 14 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+}

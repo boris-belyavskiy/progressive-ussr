@@ -28,6 +28,14 @@ on_actions = {
 					array = PUSSR_ci_security
 					PUSSR_ci_country_stats_effect = yes
 				}
+				for_each_scope_loop = {
+					array = PUSSR_ci_c1_nat
+					PUSSR_ci_nation_stats_effect = yes
+				}
+				for_each_scope_loop = {
+					array = PUSSR_ci_c2_nat
+					PUSSR_ci_nation_stats_effect = yes
+				}
 			}
 			if = { # focus 130: the cost and the days of "Integration of the People" follow the count of the states
 				limit = { has_completed_focus = PUSSR_family_of_nations }
@@ -50,7 +58,10 @@ on_actions = {
 				PUSSR_diplomacy_sync_economy_law_effect = yes
 				PUSSR_ci_cleanup_slots_effect = yes
 				PUSSR_ci_weekly_clocks_effect = yes
+				PUSSR_ci_refresh_countries_effect = yes
+				PUSSR_ci_refresh_capitals_effect = yes
 				PUSSR_ci_refresh_nations_effect = yes
+				PUSSR_ci_refresh_nat_states_effect = yes
 				PUSSR_ci_refresh_security_states_effect = yes
 				PUSSR_ci_weapons_to_new_states_effect = yes
 			}

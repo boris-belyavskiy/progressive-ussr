@@ -2977,6 +2977,7 @@ focus = {
 
 	completion_reward = {
 		PUSSR_comintern_create_faction_effect = yes
+		hidden_effect = { PUSSR_ci_init_effect = yes } # the permanent lists of the targets of the tab (9 December)
 		add_political_power = 50
 		add_popularity = {
 			ideology = communism

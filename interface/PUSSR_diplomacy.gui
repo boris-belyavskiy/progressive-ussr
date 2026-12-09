@@ -1,227 +1,19 @@
-# Progressive USSR - diplomacy direction: the window of the slots in the decision tab "Comintern"
-# (common/scripted_guis/PUSSR_diplomacy_scripted_gui.txt). The layout of the author's slide 22 (9 December 2026) at the scale
-# of the game (about 0.71): a row for every slot - three of open influence, two of covert influence, one of the revision of
-# the security system; in a row the slot (the button: empty - "choose a country", with a country - its flag and name, a click
-# on the row chooses the slot, a click on the flag asks to change the target) and the numbers beside it: the opinion of
-# the country of us and, by the kind of the slot, our power against theirs / the target of the resistance / the number of
-# claims. The picture and the description of the category are drawn by the game above this window. Built like the vanilla
-# ROM_diplomacy.gui, the vanilla sprites only.
+# Progressive USSR - diplomacy direction: the window of the block "Comintern" (common/scripted_guis/
+# PUSSR_diplomacy_scripted_gui.txt) - the slot of the revision of the security system (the author, 9 December 2026: "for the
+# main window "Comintern" leave only the slot of the security"): a row - the button "Choose a country" or the flag and the
+# name of the country, the opinion of it of us and the number of our claims. The windows of the other slots are generated
+# (interface/PUSSR_diplomacy_generated.gui, _dev/src/PUSSR_diplomacy.py). The picture and the description of the block
+# are drawn by the game above this window. Below: the question "Change the target of influence", for every slot.
 guiTypes = {
 
 	containerWindowType = {
 		name = "PUSSR_diplomacy_slots_window"
 		position = { x = 0 y = 0 }
-		size = { width = 516 height = 282 }
+		size = { width = 516 height = 44 }
 
-		# ---- slot o1
-		buttonType = {
-			name = "PUSSR_ci_o1_pick_button"
-			position = { x = 6 y = 4 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_slot_o1"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "PUSSR_ci_pick_open_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o1_cancel_button"
-			position = { x = 6 y = 4 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_cancel_button"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o1_select"
-			position = { x = 6 y = 4 }
-			spriteType = "GFX_button_148x34"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o1_select_on"
-			position = { x = 6 y = 4 }
-			spriteType = "GFX_button_148x34_light"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		gridBoxType = {
-			name = "PUSSR_ci_o1_grid"
-			position = { x = 6 y = 4 }
-			size = { width = 506 height = 38 }
-			slotsize = { width = 506 height = 38 }
-			max_slots_horizontal = 1
-			max_slots_vertical = 1
-		}
-
-		# ---- slot o2
-		buttonType = {
-			name = "PUSSR_ci_o2_pick_button"
-			position = { x = 6 y = 44 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_slot_o2"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "PUSSR_ci_pick_open_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o2_cancel_button"
-			position = { x = 6 y = 44 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_cancel_button"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o2_select"
-			position = { x = 6 y = 44 }
-			spriteType = "GFX_button_148x34"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o2_select_on"
-			position = { x = 6 y = 44 }
-			spriteType = "GFX_button_148x34_light"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		gridBoxType = {
-			name = "PUSSR_ci_o2_grid"
-			position = { x = 6 y = 44 }
-			size = { width = 506 height = 38 }
-			slotsize = { width = 506 height = 38 }
-			max_slots_horizontal = 1
-			max_slots_vertical = 1
-		}
-
-		# ---- slot o3
-		buttonType = {
-			name = "PUSSR_ci_o3_pick_button"
-			position = { x = 6 y = 84 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_slot_o3"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "PUSSR_ci_pick_open_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o3_cancel_button"
-			position = { x = 6 y = 84 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_cancel_button"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o3_select"
-			position = { x = 6 y = 84 }
-			spriteType = "GFX_button_148x34"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_o3_select_on"
-			position = { x = 6 y = 84 }
-			spriteType = "GFX_button_148x34_light"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		gridBoxType = {
-			name = "PUSSR_ci_o3_grid"
-			position = { x = 6 y = 84 }
-			size = { width = 506 height = 38 }
-			slotsize = { width = 506 height = 38 }
-			max_slots_horizontal = 1
-			max_slots_vertical = 1
-		}
-
-		# ---- slot c1
-		buttonType = {
-			name = "PUSSR_ci_c1_pick_button"
-			position = { x = 6 y = 128 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_slot_c1"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "PUSSR_ci_pick_covert_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_c1_cancel_button"
-			position = { x = 6 y = 128 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_cancel_button"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_c1_select"
-			position = { x = 6 y = 128 }
-			spriteType = "GFX_button_148x34"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_c1_select_on"
-			position = { x = 6 y = 128 }
-			spriteType = "GFX_button_148x34_light"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		gridBoxType = {
-			name = "PUSSR_ci_c1_grid"
-			position = { x = 6 y = 128 }
-			size = { width = 506 height = 38 }
-			slotsize = { width = 506 height = 38 }
-			max_slots_horizontal = 1
-			max_slots_vertical = 1
-		}
-
-		# ---- slot c2
-		buttonType = {
-			name = "PUSSR_ci_c2_pick_button"
-			position = { x = 6 y = 168 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_slot_c2"
-			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "PUSSR_ci_pick_covert_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_c2_cancel_button"
-			position = { x = 6 y = 168 }
-			spriteType = "GFX_button_148x34"
-			buttonText = "PUSSR_ci_cancel_button"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_c2_select"
-			position = { x = 6 y = 168 }
-			spriteType = "GFX_button_148x34"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_c2_select_on"
-			position = { x = 6 y = 168 }
-			spriteType = "GFX_button_148x34_light"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		gridBoxType = {
-			name = "PUSSR_ci_c2_grid"
-			position = { x = 6 y = 168 }
-			size = { width = 506 height = 38 }
-			slotsize = { width = 506 height = 38 }
-			max_slots_horizontal = 1
-			max_slots_vertical = 1
-		}
-
-		# ---- slot s1
 		buttonType = {
 			name = "PUSSR_ci_s1_pick_button"
-			position = { x = 6 y = 212 }
+			position = { x = 6 y = 3 }
 			spriteType = "GFX_button_148x34"
 			buttonText = "PUSSR_ci_slot_s1"
 			buttonFont = "hoi_16mbs"
@@ -230,146 +22,43 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_ci_s1_cancel_button"
-			position = { x = 6 y = 212 }
+			position = { x = 6 y = 3 }
 			spriteType = "GFX_button_148x34"
 			buttonText = "PUSSR_ci_cancel_button"
 			buttonFont = "hoi_16mbs"
 			clicksound = click_default
 		}
-		buttonType = {
-			name = "PUSSR_ci_s1_select"
-			position = { x = 6 y = 212 }
-			spriteType = "GFX_button_148x34"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
-		}
-		buttonType = {
-			name = "PUSSR_ci_s1_select_on"
-			position = { x = 6 y = 212 }
-			spriteType = "GFX_button_148x34_light"
-			pdx_tooltip = "PUSSR_ci_select_tt"
-			clicksound = click_default
+		instantTextboxType = {
+			name = "PUSSR_ci_s1_hint"
+			position = { x = 164 y = 11 }
+			text = "PUSSR_ci_picking_hint"
+			maxWidth = 340
+			maxHeight = 24
+			font = "hoi_16mbs"
+			alwaystransparent = yes
 		}
 		gridBoxType = {
 			name = "PUSSR_ci_s1_grid"
-			position = { x = 6 y = 212 }
+			position = { x = 6 y = 2 }
 			size = { width = 506 height = 38 }
 			slotsize = { width = 506 height = 38 }
 			max_slots_horizontal = 1
 			max_slots_vertical = 1
 		}
-
-		# ---- the choice on the map is on
-		instantTextboxType = {
-			name = "PUSSR_ci_picking_hint"
-			position = { x = 10 y = 254 }
-			text = "PUSSR_ci_picking_hint"
-			maxWidth = 496
-			maxHeight = 24
-			font = "hoi_16mbs"
-		}
 	}
 
-	# ---- a country of a slot of open influence
-	containerWindowType = {
-		name = "PUSSR_ci_open_entry"
-		position = { x = 0 y = 0 }
-		size = { width = 506 height = 38 }
-
-		buttonType = {
-			name = "PUSSR_ci_open_flag"
-			spriteType = "GFX_flag_small2"
-			position = { x = 10 y = 8 }
-			pdx_tooltip = "PUSSR_ci_flag_tt"
-		}
-		iconType = {
-			name = "PUSSR_ci_open_flag_frame"
-			position = { x = 6 y = 4 }
-			spriteType = "GFX_small_flag_frame_thin2"
-			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "PUSSR_ci_open_name"
-			position = { x = 52 y = 4 }
-			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
-			font = "hoi_16mbs"
-			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "PUSSR_ci_open_stat1"
-			position = { x = 160 y = 2 }
-			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
-			font = "hoi_16mbs"
-			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "PUSSR_ci_open_stat2"
-			position = { x = 330 y = 2 }
-			text = "PUSSR_ci_stat_power"
-			maxWidth = 170
-			maxHeight = 34
-			font = "hoi_16mbs"
-			alwaystransparent = yes
-		}
-	}
-
-	# ---- a country of a slot of covert influence
-	containerWindowType = {
-		name = "PUSSR_ci_covert_entry"
-		position = { x = 0 y = 0 }
-		size = { width = 506 height = 38 }
-
-		buttonType = {
-			name = "PUSSR_ci_covert_flag"
-			spriteType = "GFX_flag_small2"
-			position = { x = 10 y = 8 }
-			pdx_tooltip = "PUSSR_ci_flag_tt"
-		}
-		iconType = {
-			name = "PUSSR_ci_covert_flag_frame"
-			position = { x = 6 y = 4 }
-			spriteType = "GFX_small_flag_frame_thin2"
-			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "PUSSR_ci_covert_name"
-			position = { x = 52 y = 4 }
-			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
-			font = "hoi_16mbs"
-			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "PUSSR_ci_covert_stat1"
-			position = { x = 160 y = 2 }
-			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
-			font = "hoi_16mbs"
-			alwaystransparent = yes
-		}
-		instantTextboxType = {
-			name = "PUSSR_ci_covert_stat2"
-			position = { x = 330 y = 2 }
-			text = "PUSSR_ci_stat_resistance"
-			maxWidth = 170
-			maxHeight = 34
-			font = "hoi_16mbs"
-			alwaystransparent = yes
-		}
-	}
-
-	# ---- a country of a slot of security influence
+	# ---- the country of the slot of the revision
 	containerWindowType = {
 		name = "PUSSR_ci_security_entry"
 		position = { x = 0 y = 0 }
 		size = { width = 506 height = 38 }
 
+		iconType = {
+			name = "PUSSR_ci_security_box"
+			position = { x = 0 y = 1 }
+			spriteType = "GFX_button_148x34"
+			alwaystransparent = yes
+		}
 		buttonType = {
 			name = "PUSSR_ci_security_flag"
 			spriteType = "GFX_flag_small2"
@@ -384,7 +73,7 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_name"
-			position = { x = 52 y = 4 }
+			position = { x = 52 y = 5 }
 			text = "PUSSR_ci_country_name"
 			maxWidth = 98
 			maxHeight = 30
@@ -393,7 +82,7 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat1"
-			position = { x = 160 y = 2 }
+			position = { x = 160 y = 3 }
 			text = "PUSSR_ci_stat_opinion"
 			maxWidth = 160
 			maxHeight = 34
@@ -402,7 +91,7 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat2"
-			position = { x = 330 y = 2 }
+			position = { x = 330 y = 3 }
 			text = "PUSSR_ci_stat_claims"
 			maxWidth = 170
 			maxHeight = 34

@@ -18,7 +18,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'tools'))
+sys.path.insert(0, os.path.join(HERE, 'src'))
 from pdx import parse, get, first, walk  # noqa: E402
+import PUSSR_diplomacy as DP  # noqa: E402
 from PIL import Image  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
@@ -212,7 +214,8 @@ def check_raw_conditions(ours, game):
                     err(f'focus {fid}: {trig} = {val} is shown to the player as raw text; wrap it in '
                         f'custom_trigger_tooltip ({rel(p)}:{line})')
     for p, tree in ours('common/decisions').items():
-        if 'GENERATED' in read(p)[:300] or os.path.basename(p) == 'SOV.txt':
+        # the generated decisions of the slots of the tab "Comintern" are looked at too (they have our conditions)
+        if os.path.basename(p) in ('PUSSR_generated_decisions.txt', 'SOV.txt'):
             continue
         for cat, o, cbody, l in tree:
             for name, o2, body, l2 in (cbody if isinstance(cbody, list) else []):
@@ -262,6 +265,54 @@ def check_scripted_guis(ours):
                         if element not in names:
                             err(f'scripted gui {gname}: {section} {key}: no element {element} in the .gui files '
                                 f'({rel(p)}:{l3})')
+
+
+def check_slot_copies(ours):
+    """The blocks of decisions of the slots of the tab "Comintern" (the author, 9 December): the generated files are
+    what _dev/src/PUSSR_diplomacy.py returns (a source edited and the build forgotten, or a hand edit, shows here);
+    every block holds as many decisions as the template has for its kind, each of them targets the permanent array and
+    looks at its slot in `visible`; the template's ids are not in the hand-written files."""
+    pairs = (('common/decisions/PUSSR_diplomacy_generated_decisions.txt', DP.gen_decisions()),
+             ('common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt', DP.gen_categories()),
+             ('common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt', DP.gen_scripted_gui()),
+             ('interface/PUSSR_diplomacy_generated.gui', DP.gen_gui()))
+    for path, text in pairs:
+        full = os.path.join(MOD, path)
+        if not os.path.exists(full):
+            err(f'{path}: missing - run build.py')
+            continue
+        have = open(full, 'rb').read().decode('utf8').replace('\r\n', '\n')
+        if have != text.replace('\r\n', '\n'):
+            err(f'{path}: differs from what _dev/src/PUSSR_diplomacy.py generates - run build.py (do not edit it by hand)')
+    cats = {}
+    for p, tree in ours('common/decisions').items():
+        if os.path.basename(p) != 'PUSSR_diplomacy_generated_decisions.txt':
+            continue
+        for cat, o, body, l in tree:
+            cats[cat] = [(n, v) for n, o2, v, l2 in body if isinstance(v, list)] if isinstance(body, list) else []
+    for key, kind, num, ru, en, prio in DP.SLOTS:
+        decisions = cats.get(f'PUSSR_ci_{key}_category')
+        want = DP.decision_names(kind)
+        if decisions is None or len(decisions) != len(want):
+            err(f'the block PUSSR_ci_{key}_category holds {0 if decisions is None else len(decisions)} decisions, '
+                f'the template has {len(want)} of the kind {kind}')
+            continue
+        for name, body in decisions:
+            tgt = first(body, 'target_array')
+            if not str(name).endswith('_' + key) or not tgt or str(tgt) not in ('SOV.PUSSR_ci_countries', 'SOV.PUSSR_ci_nations'):
+                err(f'{name}: the target must be the permanent array (PUSSR_ci_countries / PUSSR_ci_nations), got {tgt}')
+            vis = first(body, 'visible', [])
+            first_cond = vis[0] if isinstance(vis, list) and vis else None
+            if not first_cond or first_cond[0] != 'is_in_array':
+                err(f'{name}: the first condition of `visible` must be the country (the people) of the slot')
+    for p in mod_files('common/decisions/PUSSR_*.txt'):
+        if 'generated' in os.path.basename(p):
+            continue
+        text = read(p)
+        for kind in ('open', 'covert'):
+            for name in DP.decision_names(kind):
+                if re.search(r'(?m)^\t%s(_\w+)? = \{' % re.escape(name), text):
+                    err(f'{rel(p)}: {name} belongs to the template _dev/src/PUSSR_decisions_diplomacy.txt')
 
 
 def check_test_hooks(ours):
@@ -799,6 +850,7 @@ def main():
     check_test_hooks(ours)
     check_raw_conditions(ours, game)
     check_scripted_guis(ours)
+    check_slot_copies(ours)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()

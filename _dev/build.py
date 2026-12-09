@@ -73,6 +73,7 @@ sys.path.insert(0, os.path.join(HERE, 'src'))
 from pdx import parse, get, first  # noqa: E402
 import PUSSR_zones as Z  # noqa: E402
 import PUSSR_identity as ID  # noqa: E402
+import PUSSR_diplomacy as DP  # noqa: E402
 import PUSSR_loc_science as LS  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
@@ -1509,10 +1510,15 @@ def main():
     own[OUR_TREE_FILE], tree_x = gen_focus_tree(focus_src, read(os.path.join(a.game, 'common', 'national_focus', 'soviet.txt')))
     own['common/scripted_localisation/PUSSR_generated_name_loc.txt'] = ID.gen_name_scripted_loc()
     own['common/scripted_guis/PUSSR_identity_scripted_gui.txt'] = ID.gen_scripted_gui()
+    # the blocks of decisions of the slots of the tab "Comintern" (_dev/src/PUSSR_diplomacy.py)
+    own['common/decisions/PUSSR_diplomacy_generated_decisions.txt'] = DP.gen_decisions()
+    own['common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt'] = DP.gen_categories()
+    own['common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt'] = DP.gen_scripted_gui()
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)
         parse(read(os.path.join(MOD, rel)))
     write(os.path.join(MOD, 'interface', 'PUSSR_identity.gui'), ID.gen_gui(), False)
+    write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_generated.gui'), DP.gen_gui(), False)
     for rel, text in gen_gfx().items():
         write(os.path.join(MOD, rel), text, False)
 

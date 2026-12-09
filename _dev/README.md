@@ -52,6 +52,7 @@
 | `PUSSR_air_*.txt` в папках `common` (dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, ideas, decisions и decisions/categories); `_dev/src/PUSSR_focuses_air.txt`, `PUSSR_loc_air.py` | ВВС (06.12.2026): наш дух «Советские ВВС» вместо четырёх ванильных вариантов (копия на переменных `SOV_soviet_airforce_*`, скрытая идея −10% на самолёты), фокусы 73 и 75–87, решение «Диверсифицировать ВВС» |
 | `PUSSR_navy_*.txt` в папках `common` (те же, что у ВВС); `_dev/src/PUSSR_focuses_navy.txt`, `PUSSR_loc_navy.py` | флот (06.12.2026): один наш дух «Красный флот» вместо десяти ванильных вариантов (копия на переменных `SOV_red_fleet_*` и `PUSSR_rf_mastery`), фокусы 74 и 88–106, решение «Диверсифицировать флот». Файл фокусов флота собран скриптом из ванильного `soviet.txt` (награды дословно) |
 | `PUSSR_diplomacy_*.txt` в папках `common` (dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, opinion_modifiers, on_actions; `common/peace_conference/cost_modifiers/PUSSR_diplomacy_peace.txt`), `events/PUSSR_diplomacy_events.txt`; `_dev/src/PUSSR_focuses_diplomacy.txt`, `PUSSR_loc_diplomacy.py` | дипломатия (07.12.2026, этап 1): фокусы 107–123 (107, 108, 109, 113 — ванильные награды дословно), дух «Коминтерн» на переменных `PUSSR_ci_*`, мнение коммунистов +25, событие Монголии pussr.800, закон марионеток следует закону СССР; Молотов и Литвинов от 112 (`patch_characters`). Вкладка «Коминтерн» и решения по странам — этапы 2–4 |
+| `_dev/src/PUSSR_diplomacy.py`, `PUSSR_decisions_diplomacy.txt` | блоки слотов вкладки «Коминтерн» (09.12.2026): таблица слотов, шаблон решений открытого и тайного влияния, генераторы решений, блоков и окон; затем `make_loc.py` и `build.py` |
 | `_dev/build.py` | генераторы; читать по функциям (`patch_…`, `gen_…`), не целиком |
 
 Генерируются — руками не править, в первой строке у них стоит GENERATED:
@@ -83,6 +84,9 @@
 - Из `PUSSR_identity.py`: `interface/PUSSR_identity.gui`, `common/scripted_guis/PUSSR_identity_scripted_gui.txt`,
   `common/scripted_localisation/PUSSR_generated_name_loc.txt`, `interface/PUSSR_portraits.gfx`,
   `interface/PUSSR_goals.gfx`, `interface/PUSSR_decisions.gfx`, `interface/PUSSR_identity.gfx`.
+- Из `PUSSR_diplomacy.py` и `PUSSR_decisions_diplomacy.txt` (блоки слотов вкладки «Коминтерн», 09.12.2026):
+  `common/decisions/PUSSR_diplomacy_generated_decisions.txt`, `common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt`,
+  `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`, `interface/PUSSR_diplomacy_generated.gui`.
 - Из `PUSSR_loc*.py`: оба файла `PUSSR_l_russian.yml` и `PUSSR_l_english.yml` в `localisation`.
 
 Большие файлы целиком не читать: перекрытые ванильные (до 480 КБ), `PUSSR_generated_name_loc.txt` (330 КБ),
@@ -309,16 +313,34 @@
 - Закон «Социалистическая экономика» у субъекта с флагом `PUSSR_ci_soviet_economy` всегда такой же, как у СССР: `PUSSR_diplomacy_sync_economy_law_effect` после каждой смены закона в фокусах экономики и раз в неделю; добавленная идея закона заменяет закон своей группы.
 - Ответ ИИ другой страны на наше предложение — жребий в `immediate` события (флаг `PUSSR_ci_yes` на 30 дней, `value = 1`), веса вариантов читают флаг, плюс тестовые крючки.
 - `validate.py` знает фокусы всех стран игры: скопированная ванильная награда может спрашивать чужой фокус (испанский у 109).
-- Окно вкладки «Коминтерн» по слайду 22 (09.12.2026): строка на слот, у каждого слота свой массив из 0–1 страны у SOV
-  (`PUSSR_ci_o1..o3`, `c1`, `c2`, `s1`); общие `PUSSR_ci_open`, `PUSSR_ci_covert` и `PUSSR_ci_security` пересобирает `PUSSR_ci_rebuild_effect`,
-  решения и тесты читают их. Список решений под окном движок рисует сам и вставить решения под флаг слота нельзя
-  (проверка `architect`, Н-31): щелчок по строке слота ставит `PUSSR_ci_sel`, `PUSSR_ci_view_effect` собирает массив
-  `PUSSR_ci_view` и `PUSSR_ci_view_kind` (1 открытое, 2 тайное — народы страны, 3 безопасность), а в `visible` каждого
-  решения по цели стоит `PUSSR_ci_viewing_<вид> = yes` (образец ванильная Румыния, `ROM.txt:4345`). Окно «Сменить цель
-  влияния» — отдельное окно игрока (`context_type = player_context`, по образцу `default_confirmation_popup`). Числа справа
-  от слота считает `PUSSR_ci_country_stats_effect` каждый день (мнение — в самом тексте: `[?THIS.opinion@SOV|+0]`).
-  Файлы окна — рукописные (`interface/PUSSR_diplomacy.gui`, `common/scripted_guis/PUSSR_diplomacy_scripted_gui.txt`),
-  `validate.py` (`check_scripted_guis`) сверяет все их имена.
+- Вкладка «Коминтерн» с 09.12.2026 — шесть блоков решений: «Коминтерн» (только слот безопасности: ревизия и выкуп) и по
+  блоку на слот — «Открытое влияние — 1…3», «Тайное влияние — 1…2» (приоритеты 98 и 97…93; «Учения» 92). Блок слота — своё
+  окно-строка (кнопка «Выбрать страну», флаг, имя, мнение и второй показатель; у тайного ещё два мелких слота народов) и под
+  ним решения по стране слота, без картинки и описания. Меню под флагом внутри одного окна движок не умеет (список решений
+  рисует сам, Н-31), поэтому у каждого слота свой блок. У каждого слота свой массив из 0–1 страны у SOV (`PUSSR_ci_o1`,
+  `PUSSR_ci_o2`, `PUSSR_ci_o3`, `PUSSR_ci_c1`, `PUSSR_ci_c2`, `PUSSR_ci_s1`; народы тайного слота — `PUSSR_ci_c1n1`, `c1n2`,
+  `c2n1`, `c2n2`); общие `PUSSR_ci_open`, `PUSSR_ci_covert` и `PUSSR_ci_security` пересобирает `PUSSR_ci_rebuild_effect`.
+- Цели решений — постоянные массивы (`PUSSR_ci_countries`, `PUSSR_ci_nations`, `PUSSR_ci_capitals`, `PUSSR_ci_nat_states`), а
+  что показывает блок слота — первое условие `visible` (`is_in_array = { array = PUSSR_ci_<слот> value = FROM }`; образец
+  ванильная Румыния, `ROM.txt:4343`). Список целей решения движок пересчитывает раз в сутки, на паузе — никогда, а `visible`
+  смотрит каждый кадр: цели, зависящие от выбора игрока, «пропадали» до следующего дня (жалоба Бориса 09.12.2026).
+  Исключение — цели-регионы (`PUSSR_ci_security_states`, `PUSSR_ci_nat_states`): они пересобираются при выборе, и решение
+  по ним появляется со сменой суток (кнопка выбора народа ждёт её, `PUSSR_ci_<слот>_day`).
+- Решения слотов — копии шаблона: исходник `_dev/src/PUSSR_decisions_diplomacy.txt` (слово `SLOT` в id и в условии слота),
+  генератор `_dev/src/PUSSR_diplomacy.py`, затем `build.py` кладёт копии в `common/decisions/PUSSR_diplomacy_generated_decisions.txt`
+  (блок на слот), блоки — в `common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt`, окна — в
+  `interface/PUSSR_diplomacy_generated.gui` и `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`; тексты копий
+  берутся из текста решения в `PUSSR_loc_diplomacy.py`. Руками правят шаблон и общие эффекты; `validate.py`
+  (`check_slot_copies`) сверяет файлы на диске с тем, что отдаёт генератор. «Раз в 14 дней» и «один раз на народ» у копий —
+  флаг или переменная цели (`PUSSR_ci_support_cd`, `PUSSR_ci_weapons_cd_day`, `PUSSR_ci_resistance_done`), а не `days_re_enable` и
+  `fire_only_once` копии: перенос страны в другой слот иначе обнулил бы их.
+- Выбор народа (тайный слот): кнопка «Выбрать народ» мелкого слота включает флаг `PUSSR_ci_picking_nation` и показывает на карте
+  регионы-кандидаты (`PUSSR_ci_refresh_nat_states_effect`: у каждого народа регион с наибольшим `state_population_k` в стране
+  слота, у региона переменная `PUSSR_ci_nat_of` — народ); щелчок — решение `PUSSR_ci_pick_nation` (бесплатно). Эффекты
+  сопротивления и оружия идут на все регионы народа в стране его слота (`PUSSR_ci_covert_state` читает `PUSSR_ci_nat_slot` народа).
+  Подчинение и сопротивление народа — `PUSSR_ci_nation_stats_effect` каждый день. Окно «Сменить цель влияния / поддержки» — одно
+  на все слоты (`player_context`, `PUSSR_ci_confirm_kind` 1–3 страна, 4 народ).
+- Числа справа от слота считает `PUSSR_ci_country_stats_effect` каждый день (мнение — в самом тексте: `[?THIS.opinion@SOV|+0]`).
 - Срок «N дней с события» в условии решения: игра не отдаёт возраст флага, поэтому день события хранится в переменной
   (`PUSSR_ci_red_day`, `_ally_day`, `_comecon_day` = `global.num_days`), а остаток считает `PUSSR_ci_days_left_effect`;
   условие остаётся флагом `days > 59`, а подсказка — свой текст `custom_trigger_tooltip` с `[?FROM.PUSSR_ci_left_red|0]`.

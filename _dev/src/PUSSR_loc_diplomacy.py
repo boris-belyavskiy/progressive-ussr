@@ -242,6 +242,31 @@ SECTIONS = [
          'Target of the resistance:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!'),
         ('PUSSR_ci_stat_claims', 'Число претензий:\n§Y[?THIS.PUSSR_ci_claims|0]§!',
          'Number of claims:\n§Y[?THIS.PUSSR_ci_claims|0]§!'),
+        # the small slots of peoples under a covert slot (the author, slide 22): the choice on the map, compliance and
+        # resistance of the people (p. 8-8)
+        ('PUSSR_ci_pick_nation_button', 'Выбрать народ', 'Choose a people'),
+        ('PUSSR_ci_pick_nation_tt',
+         'Показать на карте регионы, по которым можно выбрать народ: регион с наибольшим населением народа в этой стране. '
+         'Действия пойдут на все регионы народа в стране. Бесплатно.',
+         'Show on the map the states by which a people can be chosen: the state of the people with the largest population '
+         'in this country. The actions go to all the states of the people in the country. Free.'),
+        ('PUSSR_ci_nation_wait', 'Народы появятся на карте через сутки', 'The peoples appear on the map in a day'),
+        ('PUSSR_ci_picking_nation_hint', 'Щёлкните на карте по региону нужного народа.',
+         'Click the state of the people on the map.'),
+        ('PUSSR_ci_nation_flag_tt', '§Y[THIS.GetName]§!\nЩёлкните, чтобы сменить цель поддержки',
+         '§Y[THIS.GetName]§!\nClick to change the target of support'),
+        ('PUSSR_ci_stat_compliance', 'Подчинение: §Y[?THIS.PUSSR_ci_nat_comp|0]%§!',
+         'Compliance: §Y[?THIS.PUSSR_ci_nat_comp|0]%§!'),
+        ('PUSSR_ci_stat_people_resistance', 'Сопротивление: §Y[?THIS.PUSSR_ci_nat_res|0]%§!',
+         'Resistance: §Y[?THIS.PUSSR_ci_nat_res|0]%§!'),
+        ('PUSSR_ci_pick_nation', 'Выбрать народ', 'Choose a people'),
+        ('PUSSR_ci_pick_nation_desc', 'Народ этого региона встанет в слот поддержки.',
+         'The people of this state will take the slot of support.'),
+        # the repeat of the decisions (a variable of the target, not a counter of the copy)
+        ('PUSSR_ci_support_cd_tt', 'С конца прошлой поддержки в стране прошло не меньше §Y14§! дней',
+         'At least §Y14§! days have passed since the end of the last support in the country'),
+        ('PUSSR_ci_weapons_cd_tt', 'С конца прошлой поставки оружия этому народу прошло не меньше §Y14§! дней',
+         'At least §Y14§! days have passed since the end of the last delivery of weapons to this people'),
         ('PUSSR_ci_confirm_title_influence', 'Сменить цель влияния', 'Change the target of influence'),
         ('PUSSR_ci_confirm_title_support', 'Сменить цель поддержки', 'Change the target of support'),
         ('PUSSR_ci_confirm_text_influence',
@@ -541,3 +566,18 @@ SECTIONS = [
         ('PUSSR_ci_refused_opinion', 'Отказ от предложения СССР', 'Refused an offer of the USSR'),
     ]),
 ]
+
+
+# The decisions of the slots and the blocks of the slots (PUSSR_diplomacy.py): the text of a decision is written once above,
+# the copy of every slot takes it; a block has a name and no description (the author, 9 December)
+import PUSSR_diplomacy as DP  # noqa: E402
+
+_TEXT = {_k: (_ru, _en) for _title, _rows in SECTIONS for _k, _ru, _en in _rows}
+_SLOT_ROWS = []
+for _key, _kind, _num, _ru, _en, _prio in DP.SLOTS:
+    for _d in DP.decision_names(_kind):
+        for _suffix in ('', '_desc'):
+            _SLOT_ROWS.append((f'{_d}_{_key}{_suffix}',) + _TEXT[_d + _suffix])
+    _SLOT_ROWS.append((f'PUSSR_ci_{_key}_category', _ru, _en))
+    _SLOT_ROWS.append((f'PUSSR_ci_{_key}_category_desc', '', ''))
+SECTIONS.append(('Slots of the Comintern', _SLOT_ROWS))
