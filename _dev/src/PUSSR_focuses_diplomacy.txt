@@ -11,9 +11,9 @@
 ### up. The decisions the focuses open are in common/decisions/PUSSR_diplomacy_decisions.txt.
 ### _dev/build.py writes these focuses into our own tree - edit HERE.
 ###
-### Coordinates below are relative to the root (PUSSR_critical_theory): the branch stands right of the army
-### (x 36 and more), rows 9-14; the subtree of 110 and 111 after slide 16, the rest after slide 15 (plan of
-### `architect`, 7 December 2026).
+### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
+### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
+### apart, the branches tight against each other.
 ##############################################################################
 
 # 107. The Comintern (35 days) - the vanilla focus SOV_the_comintern (+50 political power, communism +5%, a medium
@@ -24,7 +24,7 @@ focus = {
 	icon = GFX_goal_support_communism
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 44
+	x = 17
 	y = 9
 	cost = 5
 
@@ -67,7 +67,7 @@ focus = {
 	icon = GFX_SOV_development_aid_for_eastern_allies_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
-	x = 37
+	x = 13
 	y = 10
 	cost = 5
 
@@ -120,7 +120,7 @@ focus = {
 	icon = GFX_focus_intervention_spain_republic
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
-	x = 42
+	x = 15
 	y = 10
 	cost = 5
 
@@ -246,7 +246,7 @@ focus = {
 	icon = GFX_focus_generic_diplomatic_treaty
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
-	x = 45
+	x = 17
 	y = 10
 	cost = 5
 
@@ -281,7 +281,7 @@ focus = {
 	icon = GFX_goal_generic_intelligence_exchange
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
-	x = 57
+	x = 19
 	y = 10
 	cost = 5
 
@@ -317,7 +317,7 @@ focus = {
 	icon = GFX_focus_SOV_baltic_security
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
-	x = 64
+	x = 21
 	y = 10
 	cost = 5
 
@@ -338,7 +338,7 @@ focus = {
 	icon = GFX_SOV_annex_tannu_tuva_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_eastern_allies_aid }
 	relative_position_id = PUSSR_critical_theory
-	x = 36
+	x = 12
 	y = 11
 	cost = 5
 
@@ -374,7 +374,7 @@ focus = {
 	icon = GFX_focus_generic_befriend_mongolia
 	prerequisite = { focus = PUSSR_eastern_allies_aid }
 	relative_position_id = PUSSR_critical_theory
-	x = 39
+	x = 14
 	y = 11
 	cost = 5
 
@@ -402,8 +402,8 @@ focus = {
 	icon = GFX_focus_generic_air_bases
 	prerequisite = { focus = PUSSR_strategic_security }
 	relative_position_id = PUSSR_critical_theory
-	x = 64
-	y = 11
+	x = 21
+	y = 12
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -427,8 +427,8 @@ focus = {
 	icon = GFX_focus_generic_socialist_science
 	prerequisite = { focus = PUSSR_civilian_attache_corps }
 	relative_position_id = PUSSR_critical_theory
-	x = 44
-	y = 11
+	x = 17
+	y = 12
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -452,7 +452,7 @@ focus = {
 	icon = GFX_focus_generic_africa_liberation
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
-	x = 53
+	x = 18
 	y = 11
 	cost = 5
 
@@ -477,7 +477,7 @@ focus = {
 	icon = GFX_focus_generic_arms_trade
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
-	x = 61
+	x = 20
 	y = 11
 	cost = 5
 
@@ -502,8 +502,8 @@ focus = {
 	icon = GFX_focus_generic_military_mission
 	prerequisite = { focus = PUSSR_science_culture_grants }
 	relative_position_id = PUSSR_critical_theory
-	x = 40
-	y = 12
+	x = 16
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -528,8 +528,8 @@ focus = {
 	icon = GFX_focus_INS_economic_integration
 	prerequisite = { focus = PUSSR_science_culture_grants }
 	relative_position_id = PUSSR_critical_theory
-	x = 49
-	y = 12
+	x = 18
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -549,7 +549,7 @@ focus = {
 	icon = GFX_focus_GER_strengthen_the_proletarian_international
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
-	x = 57
+	x = 19
 	y = 12
 	cost = 5
 
@@ -575,8 +575,8 @@ focus = {
 	prerequisite = { focus = PUSSR_military_cooperation }
 	prerequisite = { focus = PUSSR_economic_integration }
 	relative_position_id = PUSSR_critical_theory
-	x = 43
-	y = 13
+	x = 17
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -597,8 +597,8 @@ focus = {
 	icon = GFX_focus_generic_join_comintern
 	prerequisite = { focus = PUSSR_integration_protocols }
 	relative_position_id = PUSSR_critical_theory
-	x = 51
-	y = 14
+	x = 17
+	y = 15
 	cost = 10
 
 	ai_will_do = { factor = 0 }

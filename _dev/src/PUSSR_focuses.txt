@@ -10,7 +10,7 @@
 	### tree. Cost: 1 = 7 days, so cost 5 = 35 days.
 	### Effect tooltips stay short, as in vanilla: the details show in the decisions.
 	###
-	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
+	### Layout: slide "Дизайн расположения фокусов - 1". Coordinates below are relative to the root.
 	##############################################################################
 
 # 1. Development of Critical Theory (35 days)

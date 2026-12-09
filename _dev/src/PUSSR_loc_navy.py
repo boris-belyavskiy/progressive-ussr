@@ -74,9 +74,6 @@ SECTIONS = [
          'The focus "$SOV_surface_warfare$" is not done or the Navy has been diversified'),
         ('PUSSR_carrier_deck_3_tt', 'Изучена технология «Улучшенный авианосец» (палуба авианосца 3 типа)',
          'The technology "Improved Carrier" has been researched (the carrier deck of the third type)'),
-        ('PUSSR_navy_air_focus_tt',
-         'Выполнен фокус «$SOV_expand_the_aircraft_industry$» или «$SOV_intensify_pilot_training_program$»',
-         'The focus "$SOV_expand_the_aircraft_industry$" or "$SOV_intensify_pilot_training_program$" is done'),
     ]),
 
     ('Navy: the decision', [

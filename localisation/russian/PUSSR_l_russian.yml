@@ -1088,7 +1088,6 @@
  PUSSR_navy_surface_allowed_tt:0 "Не выполнен фокус «$SOV_submarine_warfare$» или флот диверсифицирован"
  PUSSR_navy_submarine_allowed_tt:0 "Не выполнен фокус «$SOV_surface_warfare$» или флот диверсифицирован"
  PUSSR_carrier_deck_3_tt:0 "Изучена технология «Улучшенный авианосец» (палуба авианосца 3 типа)"
- PUSSR_navy_air_focus_tt:0 "Выполнен фокус «$SOV_expand_the_aircraft_industry$» или «$SOV_intensify_pilot_training_program$»"
 
  # Navy: the decision
  PUSSR_navy_category:0 "Военно-морской флот"

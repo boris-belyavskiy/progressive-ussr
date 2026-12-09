@@ -5,7 +5,9 @@
 	### The technology park opens the science stage (area "Socio-Economic Development").
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
+	### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
+	### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
+	### apart, the branches tight against each other.
 	##############################################################################
 
 # 15. New Economic Theory (70 days)
@@ -14,7 +16,7 @@ focus = {
 	icon = GFX_goal_generic_soviet_construction
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 0
+	x = -12
 	y = 9
 	cost = 10
 
@@ -38,7 +40,7 @@ focus = {
 	icon = GFX_SOV_planned_economy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = -2
+	x = -14
 	y = 10
 	cost = 10
 
@@ -87,7 +89,7 @@ focus = {
 	icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
+	x = -10
 	y = 10
 	cost = 10
 
@@ -154,7 +156,7 @@ focus = {
 	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	prerequisite = { focus = PUSSR_factory_committees_law }
 	relative_position_id = PUSSR_critical_theory
-	x = -4
+	x = -15
 	y = 12
 	cost = 10
 
@@ -183,7 +185,7 @@ focus = {
 	icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	relative_position_id = PUSSR_critical_theory
-	x = -2
+	x = -14
 	y = 11
 	cost = 10
 
@@ -228,7 +230,7 @@ focus = {
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 2
+	x = -12
 	y = 11
 	cost = 5
 
@@ -261,7 +263,7 @@ focus = {
 	icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = -10
 	y = 11
 	cost = 5
 
@@ -295,7 +297,7 @@ focus = {
 	icon = GFX_focus_generic_socialist_science
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = -8
 	y = 12
 	cost = 5
 
@@ -322,7 +324,7 @@ focus = {
 	icon = GFX_focus_DEN_no_regulations
 	prerequisite = { focus = PUSSR_privatise_medium_property }
 	relative_position_id = PUSSR_critical_theory
-	x = -4
+	x = -15
 	y = 13
 	cost = 10
 
@@ -356,7 +358,7 @@ focus = {
 	icon = GFX_goal_generic_construct_infrastructure
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 0
+	x = -13
 	y = 13
 	cost = 10
 
@@ -429,7 +431,7 @@ focus = {
 	icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
+	x = -10
 	y = 12
 	cost = 10
 
@@ -478,7 +480,7 @@ focus = {
 	prerequisite = { focus = PUSSR_oil_production }
 	prerequisite = { focus = PUSSR_state_reserves }
 	relative_position_id = PUSSR_critical_theory
-	x = 5
+	x = -10
 	y = 14
 	cost = 5
 
@@ -560,7 +562,7 @@ focus = {
 	icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 4 # next to the state reserves, two columns apart (the author, 5 December)
+	x = -11 # next to the state reserves, two columns apart (the author, 5 December)
 	y = 13
 	cost = 5
 
@@ -645,7 +647,7 @@ focus = {
 	icon = GFX_SOV_increase_state_reserves_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
-	x = 6
+	x = -9
 	y = 13
 	cost = 5
 
@@ -687,7 +689,7 @@ focus = {
 	icon = GFX_focus_PUSSR_central_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
+	x = -14
 	y = 14
 	cost = 5
 
@@ -718,7 +720,7 @@ focus = {
 	icon = GFX_focus_PUSSR_southern_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
+	x = -14
 	y = 15
 	cost = 5
 
@@ -749,7 +751,7 @@ focus = {
 	icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
+	x = -12
 	y = 14
 	cost = 5
 
@@ -780,7 +782,7 @@ focus = {
 	icon = GFX_SOV_eastern_development_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
+	x = -12
 	y = 15
 	cost = 5
 
@@ -812,7 +814,7 @@ focus = {
 	icon = GFX_SOV_heavy_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_central_development focus = PUSSR_southern_development focus = PUSSR_ural_development focus = PUSSR_far_east_development }
 	relative_position_id = PUSSR_critical_theory
-	x = 0
+	x = -13
 	y = 16
 	cost = 10
 
@@ -836,7 +838,7 @@ focus = {
 	icon = GFX_focus_generic_self_management
 	prerequisite = { focus = PUSSR_auction_ownership }
 	relative_position_id = PUSSR_critical_theory
-	x = -4
+	x = -15
 	y = 16
 	cost = 10
 
@@ -881,7 +883,7 @@ focus = {
 	prerequisite = { focus = PUSSR_performance_wages }
 	prerequisite = { focus = PUSSR_heavy_industry_investment }
 	relative_position_id = PUSSR_critical_theory
-	x = -2
+	x = -14
 	y = 17
 	cost = 10
 

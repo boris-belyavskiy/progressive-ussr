@@ -11,9 +11,10 @@
 ### bonuses (the swap of the vanilla variants is left out). Focus 73 "Transpolar Flights" is in PUSSR_focuses_air.txt.
 ### _dev/build.py writes these focuses into our own tree - edit HERE.
 ###
-### Coordinates below are relative to the root (PUSSR_critical_theory); the branch stands under the branches of the
-### society, the economy, the defence and the army, to the right of the air force (x 10 and more), from row 19. One
-### inch of the slide is two columns; x = 2 * inch + 10.
+### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
+### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
+### apart, the branches tight against each other.
+### 74 stands where the long line from 13 passes between the cards (the game forks it right under 13).
 ##############################################################################
 
 
@@ -23,8 +24,8 @@ focus = {
 	icon = GFX_SOV_expand_the_red_fleet_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 20
-	y = 19
+	x = 3
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -73,8 +74,8 @@ focus = {
 	icon = GFX_goal_generic_construct_naval_dockyard
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
-	y = 21
+	x = -1
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -96,8 +97,8 @@ focus = {
 	icon = GFX_SOV_reinforce_western_naval_bases_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
-	y = 20
+	x = 0
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -252,8 +253,8 @@ focus = {
 	icon = GFX_SOV_reinforce_northern_naval_bases_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
-	x = 19
-	y = 20
+	x = 2
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -352,8 +353,8 @@ focus = {
 	icon = GFX_SOV_reinforce_southern_naval_bases_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
-	x = 22
-	y = 20
+	x = 4
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -492,8 +493,8 @@ focus = {
 	icon = GFX_SOV_reinforce_eastern_naval_bases_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
-	x = 26
-	y = 20
+	x = 6
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -590,8 +591,8 @@ focus = {
 	icon = GFX_SOV_pc_of_the_ussr_navy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
-	x = 29
-	y = 21
+	x = 7
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -651,8 +652,8 @@ focus = {
 	icon = GFX_SOV_expand_shipbuilding_plants_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_reinforce_western_naval_bases focus = PUSSR_reinforce_northern_naval_bases focus = PUSSR_reinforce_southern_naval_bases focus = PUSSR_reinforce_eastern_naval_bases }
 	relative_position_id = PUSSR_critical_theory
-	x = 20
-	y = 21
+	x = 3
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -713,8 +714,8 @@ focus = {
 	icon = GFX_SOV_rebuild_the_far_eastern_fleet_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_shipbuilding_plants }
 	relative_position_id = PUSSR_critical_theory
-	x = 16
-	y = 23
+	x = 2
+	y = 20
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -793,8 +794,8 @@ focus = {
 	icon = GFX_focus_SOV_merge_plants
 	prerequisite = { focus = PUSSR_naval_projects_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
-	y = 22
+	x = -1
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -885,8 +886,8 @@ focus = {
 	icon = GFX_SOV_surface_warfare_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_pc_of_the_ussr_navy }
 	relative_position_id = PUSSR_critical_theory
-	x = 26
-	y = 22
+	x = 5
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -946,8 +947,8 @@ focus = {
 	icon = GFX_SOV_submarine_warfare_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_pc_of_the_ussr_navy }
 	relative_position_id = PUSSR_critical_theory
-	x = 33
-	y = 22
+	x = 9
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1008,8 +1009,8 @@ focus = {
 	icon = GFX_SOV_offensive_maritime_strategy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_surface_warfare }
 	relative_position_id = PUSSR_critical_theory
-	x = 24
-	y = 23
+	x = 4
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1123,8 +1124,8 @@ focus = {
 	icon = GFX_SOV_an_oceangoing_navy_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_surface_warfare focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
-	x = 28
-	y = 23
+	x = 6
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1262,8 +1263,8 @@ focus = {
 	icon = GFX_focus_generic_mine_warfare
 	prerequisite = { focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
-	x = 32
-	y = 23
+	x = 8
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1321,8 +1322,8 @@ focus = {
 	icon = GFX_SOV_long_range_raiders_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
-	x = 36
-	y = 23
+	x = 10
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1376,22 +1377,13 @@ focus = {
 	id = PUSSR_expand_the_morskaya_aviatsiya
 	icon = GFX_SOV_expand_the_morskaya_aviatsiya_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_merge_naval_plants }
+	prerequisite = { focus = PUSSR_expand_the_aircraft_industry focus = PUSSR_intensify_pilot_training_program } # arrows from 81 and 82 (slide "Дизайн расположения фокусов - 4")
 	relative_position_id = PUSSR_critical_theory
-	x = 10
-	y = 23
+	x = -1
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		custom_trigger_tooltip = {
-			tooltip = PUSSR_navy_air_focus_tt
-			OR = {
-				has_completed_focus = PUSSR_expand_the_aircraft_industry
-				has_completed_focus = PUSSR_intensify_pilot_training_program
-			}
-		}
-	}
 
 	bypass = {
 		has_completed_focus = SOV_expand_the_morskaya_aviatsiya
@@ -1685,8 +1677,8 @@ focus = {
 	icon = GFX_goal_generic_navy_carrier
 	prerequisite = { focus = PUSSR_expand_the_morskaya_aviatsiya }
 	relative_position_id = PUSSR_critical_theory
-	x = 10
-	y = 24
+	x = -1
+	y = 22
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -1712,8 +1704,8 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_shipbuilding_plants }
 	prerequisite = { focus = PUSSR_an_oceangoing_navy }
 	relative_position_id = PUSSR_critical_theory
-	x = 20
-	y = 24
+	x = 3
+	y = 22
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1745,8 +1737,8 @@ focus = {
 	icon = GFX_SOV_naval_infantry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_advanced_maneuvers }
 	relative_position_id = PUSSR_critical_theory
-	x = 20
-	y = 25
+	x = 3
+	y = 23
 	cost = 5
 
 	ai_will_do = { factor = 0 }

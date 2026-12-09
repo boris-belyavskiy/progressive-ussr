@@ -4,7 +4,9 @@
 	### 14-23) and the design document on the social focuses.
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Layout follows the two focus placement design slides. Coordinates below are relative to the root.
+	### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
+	### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
+	### apart, the branches tight against each other.
 	##############################################################################
 
 # 14. Society of Solidarity (70 days)
@@ -13,7 +15,7 @@ focus = {
 	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = -8
+	x = -19
 	y = 9
 	cost = 10
 
@@ -45,7 +47,7 @@ focus = {
 	icon = GFX_focus_ARG_women_in_industry
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -10
+	x = -20
 	y = 10
 	cost = 5
 
@@ -78,7 +80,7 @@ focus = {
 	icon = GFX_SOV_the_komsomol_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -8
+	x = -18
 	y = 10
 	cost = 5
 
@@ -112,7 +114,7 @@ focus = {
 	icon = GFX_goal_generic_intelligence_exchange
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -6
+	x = -16
 	y = 10
 	cost = 5
 
@@ -144,7 +146,7 @@ focus = {
 	icon = GFX_focus_SOV_international_union_of_soviet_republics
 	prerequisite = { focus = PUSSR_gender_equality }
 	relative_position_id = PUSSR_critical_theory
-	x = -10
+	x = -20
 	y = 11
 	cost = 5
 
@@ -172,7 +174,7 @@ focus = {
 	icon = GFX_focus_spr_torchbearers_of_tomorrow
 	prerequisite = { focus = PUSSR_komsomol }
 	relative_position_id = PUSSR_critical_theory
-	x = -8
+	x = -18
 	y = 11
 	cost = 5
 
@@ -200,7 +202,7 @@ focus = {
 	icon = GFX_focus_generic_worker_administration
 	prerequisite = { focus = PUSSR_democratise_trade_unions }
 	relative_position_id = PUSSR_critical_theory
-	x = -6
+	x = -16
 	y = 11
 	cost = 5
 
@@ -229,7 +231,7 @@ focus = {
 	icon = GFX_goal_generic_major_alliance
 	prerequisite = { focus = PUSSR_fight_ethnic_discrimination }
 	relative_position_id = PUSSR_critical_theory
-	x = -10
+	x = -20
 	y = 12
 	cost = 5
 
@@ -252,7 +254,7 @@ focus = {
 	icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_humanities_education_reform }
 	relative_position_id = PUSSR_critical_theory
-	x = -8
+	x = -18
 	y = 12
 	cost = 5
 
@@ -281,7 +283,7 @@ focus = {
 	prerequisite = { focus = PUSSR_freedom_of_conscience }
 	prerequisite = { focus = PUSSR_freedom_of_the_press }
 	relative_position_id = PUSSR_critical_theory
-	x = -9
+	x = -19
 	y = 13
 	cost = 10
 
@@ -320,7 +322,7 @@ focus = {
 	icon = GFX_goal_generic_political_pressure
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
-	x = -12
+	x = -22
 	y = 10
 	cost = 5
 
@@ -353,7 +355,7 @@ focus = {
 	icon = GFX_goal_generic_major_war
 	prerequisite = { focus = PUSSR_party_management_reform }
 	relative_position_id = PUSSR_critical_theory
-	x = -12
+	x = -22
 	y = 11
 	cost = 5
 
@@ -384,7 +386,7 @@ focus = {
 	icon = GFX_focus_AFG_parliamentary_democracy
 	prerequisite = { focus = PUSSR_wartime_protocols }
 	relative_position_id = PUSSR_critical_theory
-	x = -12
+	x = -22
 	y = 12
 	cost = 5
 

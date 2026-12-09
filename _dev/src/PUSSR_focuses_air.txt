@@ -7,9 +7,10 @@
 ### the Red Fleet" is in PUSSR_focuses_navy.txt.
 ### _dev/build.py writes these focuses into our own tree - edit HERE.
 ###
-### Coordinates below are relative to the root (PUSSR_critical_theory); the branch stands under the branches of the
-### society, the economy, the defence and the army (the author: "the air force and the navy stand below them"),
-### from row 19 (the economy ends at row 17). One inch of the slide is two columns; x = 2 * inch - 12.
+### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
+### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
+### apart, the branches tight against each other.
+### 73 stands where the long line from 13 passes between the cards (the game forks it right under 13).
 ##############################################################################
 
 # 73. Transpolar Flights (35 days) - the vanilla focus SOV_transpolar_flights: +50 air experience (if the vanilla one
@@ -20,8 +21,8 @@ focus = {
 	icon = GFX_SOV_transpolar_flights_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = -1
-	y = 19
+	x = -6
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -46,8 +47,8 @@ focus = {
 	icon = GFX_SOV_modernize_aircraft_facilities_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
-	y = 20
+	x = -7
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -79,8 +80,8 @@ focus = {
 	icon = GFX_focus_SOV_flying_clubs
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
-	y = 20
+	x = -5
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -116,8 +117,8 @@ focus = {
 	icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
-	x = -9
-	y = 21
+	x = -8
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -163,8 +164,8 @@ focus = {
 	icon = GFX_SOV_expand_aviation_institutes_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
-	x = -2
-	y = 21
+	x = -6
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -189,8 +190,8 @@ focus = {
 	icon = GFX_focus_SOV_women_in_aviation
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
-	x = 6
-	y = 21
+	x = -4
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -227,8 +228,8 @@ focus = {
 	icon = GFX_focus_SOV_merge_plants
 	prerequisite = { focus = PUSSR_increase_aircraft_production }
 	relative_position_id = PUSSR_critical_theory
-	x = -10
-	y = 22
+	x = -9
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -275,8 +276,8 @@ focus = {
 	icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
-	y = 22
+	x = -7
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -355,8 +356,8 @@ focus = {
 	icon = GFX_SOV_intensify_pilot_training_program_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
-	y = 22
+	x = -5
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -395,8 +396,8 @@ focus = {
 	icon = GFX_SOV_raskovas_aviation_group_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_women_in_aviation }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 22
+	x = -3
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -494,8 +495,8 @@ focus = {
 	icon = GFX_SOV_found_the_jet_institute_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_merge_aircraft_plants }
 	relative_position_id = PUSSR_critical_theory
-	x = -11
-	y = 24
+	x = -9
+	y = 22
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -536,8 +537,8 @@ focus = {
 	icon = GFX_SOV_ground_support_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_expand_the_aircraft_industry }
 	relative_position_id = PUSSR_critical_theory
-	x = -3
-	y = 23
+	x = -7
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -577,8 +578,8 @@ focus = {
 	icon = GFX_SOV_long_range_aircraft_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_intensify_pilot_training_program }
 	relative_position_id = PUSSR_critical_theory
-	x = 1
-	y = 23
+	x = -5
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -619,8 +620,8 @@ focus = {
 	icon = GFX_SOV_the_modern_war_in_the_skies_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_ground_support focus = PUSSR_long_range_aircraft }
 	relative_position_id = PUSSR_critical_theory
-	x = -2
-	y = 24
+	x = -6
+	y = 22
 	cost = 5
 
 	ai_will_do = { factor = 0 }

@@ -1088,7 +1088,6 @@
  PUSSR_navy_surface_allowed_tt:0 "The focus \"$SOV_submarine_warfare$\" is not done or the Navy has been diversified"
  PUSSR_navy_submarine_allowed_tt:0 "The focus \"$SOV_surface_warfare$\" is not done or the Navy has been diversified"
  PUSSR_carrier_deck_3_tt:0 "The technology \"Improved Carrier\" has been researched (the carrier deck of the third type)"
- PUSSR_navy_air_focus_tt:0 "The focus \"$SOV_expand_the_aircraft_industry$\" or \"$SOV_intensify_pilot_training_program$\" is done"
 
  # Navy: the decision
  PUSSR_navy_category:0 "The Navy"

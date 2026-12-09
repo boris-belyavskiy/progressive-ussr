@@ -6,8 +6,9 @@
 	### word) and are skipped when the vanilla one is done. 42 "Officer Amnesty" is in PUSSR_focuses_army.txt.
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
-	### Coordinates below are relative to the root (PUSSR_critical_theory); the branch stands to the right of the
-	### economy (x 17 and more).
+	### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
+	### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
+	### apart, the branches tight against each other.
 	##############################################################################
 
 # 41. People's Commissariat of the Defence Industry (35 days) - our spirit "Defence Industry"
@@ -16,7 +17,7 @@ focus = {
 	icon = GFX_SOV_found_the_pcdi_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 17
+	x = 0
 	y = 9
 	cost = 5
 
@@ -40,8 +41,8 @@ focus = {
 	icon = GFX_focus_generic_radio_communication
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	relative_position_id = PUSSR_critical_theory
-	x = 10
-	y = 10
+	x = -4
+	y = 12
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -67,8 +68,8 @@ focus = {
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
-	x = 21
-	y = 10
+	x = 5
+	y = 12
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -95,7 +96,7 @@ focus = {
 	icon = GFX_SOV_superior_war_machines_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 16
+	x = -1
 	y = 11
 	cost = 5
 
@@ -240,7 +241,7 @@ focus = {
 	icon = GFX_SOV_the_means_to_wage_war_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 18
+	x = 1
 	y = 11
 	cost = 5
 
@@ -274,8 +275,8 @@ focus = {
 	icon = GFX_SOV_experts_in_camouflage_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_military_engineering_university }
 	relative_position_id = PUSSR_critical_theory
-	x = 20
-	y = 11
+	x = 4
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -302,8 +303,8 @@ focus = {
 	icon = GFX_SOV_an_adaptable_army_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_military_engineering_university }
 	relative_position_id = PUSSR_critical_theory
-	x = 22
-	y = 11
+	x = 6
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -342,7 +343,7 @@ focus = {
 	icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_superior_war_machines }
 	relative_position_id = PUSSR_critical_theory
-	x = 15
+	x = -2
 	y = 12
 	cost = 10
 
@@ -601,7 +602,7 @@ focus = {
 	icon = GFX_SOV_pc_of_mortar_armament_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 17
+	x = 0
 	y = 12
 	cost = 5
 
@@ -672,7 +673,7 @@ focus = {
 	icon = GFX_SOV_development_of_tankograd_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_means_to_wage_war }
 	relative_position_id = PUSSR_critical_theory
-	x = 19
+	x = 2
 	y = 12
 	cost = 10
 
@@ -756,7 +757,7 @@ focus = {
 	icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	relative_position_id = PUSSR_critical_theory
-	x = 17
+	x = 0
 	y = 10
 	cost = 10
 
@@ -783,7 +784,7 @@ focus = {
 	icon = GFX_focus_SOV_merge_plants
 	prerequisite = { focus = PUSSR_soviet_artillery focus = PUSSR_mortar_directorate focus = PUSSR_tankograd }
 	relative_position_id = PUSSR_critical_theory
-	x = 17
+	x = 0
 	y = 13
 	cost = 5
 
@@ -853,7 +854,7 @@ focus = {
 	prerequisite = { focus = PUSSR_leningrad_technopark }
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 10
+	x = -7
 	y = 13
 	cost = 10
 
@@ -881,7 +882,7 @@ focus = {
 	icon = GFX_SOV_soviet_atomic_bomb_project_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_closed_cities_network }
 	relative_position_id = PUSSR_critical_theory
-	x = 10
+	x = -7
 	y = 14
 	cost = 10
 
@@ -992,8 +993,8 @@ focus = {
 	icon = GFX_focus_generic_railroad
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 12
-	y = 11
+	x = -5
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1014,8 +1015,8 @@ focus = {
 	icon = GFX_focus_generic_railroad
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 14
-	y = 11
+	x = -3
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1036,8 +1037,8 @@ focus = {
 	icon = GFX_focus_generic_railroad
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
-	x = 13
-	y = 12
+	x = -4
+	y = 14
 	cost = 10
 
 	ai_will_do = { factor = 0 }
