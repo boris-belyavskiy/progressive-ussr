@@ -119,6 +119,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_science_culture_grants
 		}
 		available = {
@@ -155,6 +156,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_military_cooperation
 			# once done, the decision is no more listed for the country (the author, 9 December, 8-3)
 			FROM = { NOT = { has_country_flag = PUSSR_ci_bases } }
@@ -194,6 +196,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_military_cooperation
 			FROM = { NOT = { has_government = communism } } # done: the communists are in power (8-3)
 		}
@@ -233,6 +236,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_economic_integration
 			FROM = { NOT = { is_in_faction_with = SOV } } # done: it is in our faction (8-3)
 		}
@@ -279,6 +283,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_economic_integration
 			FROM = { NOT = { has_country_flag = PUSSR_ci_comecon } } # done: it is in the Comecon (8-3)
 		}
@@ -320,6 +325,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_integration_protocols
 			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
 		}
@@ -362,6 +368,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_open = yes # only the actions of the slot chosen in the window
 			has_completed_focus = PUSSR_integration_protocols
 			FROM = { NOT = { has_country_flag = PUSSR_ci_soviet_economy } } # done: its law follows ours (8-3)
 		}
@@ -409,6 +416,7 @@ PUSSR_comintern_category = {
 		fire_only_once = yes
 
 		visible = {
+			PUSSR_ci_viewing_covert = yes
 			has_completed_focus = PUSSR_liberation_training
 		}
 
@@ -448,6 +456,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
 
 		visible = {
+			PUSSR_ci_viewing_covert = yes
 			has_completed_focus = PUSSR_liberation_supplies
 		}
 		# the stock in round numbers (the author, 9 December, 8-7): the text is ours, the checks are hidden
@@ -495,6 +504,7 @@ PUSSR_comintern_category = {
 		on_map_mode = map_only
 
 		visible = {
+			PUSSR_ci_viewing_security_state = yes
 			hidden_trigger = {
 				FROM = {
 					NOT = { is_claimed_by = SOV }
@@ -540,6 +550,7 @@ PUSSR_comintern_category = {
 		target_root_trigger = { has_completed_focus = PUSSR_strategic_security }
 
 		visible = {
+			PUSSR_ci_viewing_security = yes
 			has_completed_focus = PUSSR_investments_for_bases
 		}
 		available = {

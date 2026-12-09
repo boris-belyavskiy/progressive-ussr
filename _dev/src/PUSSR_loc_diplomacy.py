@@ -215,19 +215,41 @@ SECTIONS = [
     ('Comintern tab', [
         ('PUSSR_comintern_category', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_comintern_category_desc',
-         'Страны, на которые мы влияем. В слоты открытого влияния (до 3) и тайного влияния (до 2) страна выбирается '
-         'на карте за §Y25§! политической власти; одна страна может стоять и в открытом, и в тайном слоте. Убрать '
-         'страну можно бесплатно, щелчком по её флагу: всё, что ей уже дали наши решения, останется.',
-         'The countries we influence. A country is chosen on the map for §Y25§! political power, for the slots of '
-         'open influence (up to 3) and of covert influence (up to 2); one country may stand in an open and in a covert '
-         'slot. A country is removed for free, by a click on its flag: whatever our decisions gave it stays.'),
-        ('PUSSR_ci_open_title', 'Открытое влияние: [?PUSSR_ci_open^num] из 3',
-         'Open influence: [?PUSSR_ci_open^num] of 3'),
-        ('PUSSR_ci_covert_title', 'Тайное влияние: [?PUSSR_ci_covert^num] из 2',
-         'Covert influence: [?PUSSR_ci_covert^num] of 2'),
-        ('PUSSR_ci_security_title', 'Ревизия системы безопасности: [?PUSSR_ci_security^num] из 1',
-         'Revision of the security system: [?PUSSR_ci_security^num] of 1'),
-        ('PUSSR_ci_pick_button', 'Выбрать страну', 'Choose a country'),
+         'Цель Коммунистических партий всего мира — устроить Мировую Революцию пролетариата. Но выбор средств на пути '
+         'к Революции не менее важен, чем конечная цель. Чем меньше крови прольётся и чем меньше выстрелов прогремит, '
+         'тем лучше будет общество, которое мы строим. Мы будем действовать всеми доступными методами, но в первую '
+         'очередь — будем стремиться мирно распространять наше влияние.',
+         'The goal of the Communist Parties of the whole world is to bring about the World Revolution of the '
+         'proletariat. But the choice of means on the way to the Revolution is no less important than the final goal. '
+         'The less blood is shed and the fewer shots are fired, the better the society we build. We shall act by all '
+         'available methods, but first of all we shall strive to spread our influence peacefully.'),
+        # the window of the slots by the slide 22 (the author, 9 December): the rows, the numbers, the question
+        ('PUSSR_ci_slot_o1', 'Открытое влияние 1', 'Open influence 1'),
+        ('PUSSR_ci_slot_o2', 'Открытое влияние 2', 'Open influence 2'),
+        ('PUSSR_ci_slot_o3', 'Открытое влияние 3', 'Open influence 3'),
+        ('PUSSR_ci_slot_c1', 'Тайное влияние 1', 'Covert influence 1'),
+        ('PUSSR_ci_slot_c2', 'Тайное влияние 2', 'Covert influence 2'),
+        ('PUSSR_ci_slot_s1', 'Безопасность', 'Security'),
+        ('PUSSR_ci_select_tt',
+         'Щёлкните по строке, чтобы под окном остались действия для этой страны\nЩелчок по флагу — сменить цель влияния',
+         'Click the row to leave only the actions for this country below the window\nA click on the flag changes the '
+         'target of influence'),
+        ('PUSSR_ci_stat_opinion', 'Мнение страны о нас:\n§Y[?THIS.opinion@SOV|+0]§!',
+         'Opinion of us:\n§Y[?THIS.opinion@SOV|+0]§!'),
+        ('PUSSR_ci_stat_power', 'Наша мощь против их:\n§Y[?THIS.PUSSR_ci_power|0]%§!',
+         'Our power against theirs:\n§Y[?THIS.PUSSR_ci_power|0]%§!'),
+        ('PUSSR_ci_stat_resistance', 'Цель сопротивления:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!',
+         'Target of the resistance:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!'),
+        ('PUSSR_ci_stat_claims', 'Число претензий:\n§Y[?THIS.PUSSR_ci_claims|0]§!',
+         'Number of claims:\n§Y[?THIS.PUSSR_ci_claims|0]§!'),
+        ('PUSSR_ci_confirm_title_influence', 'Сменить цель влияния', 'Change the target of influence'),
+        ('PUSSR_ci_confirm_title_support', 'Сменить цель поддержки', 'Change the target of support'),
+        ('PUSSR_ci_confirm_text_influence',
+         'Вы уверены, что хотите прекратить операции в стране §Y[?PUSSR_ci_confirm.GetNameDef]§!?',
+         'Are you sure you want to stop the operations in §Y[?PUSSR_ci_confirm.GetNameDef]§!?'),
+        ('PUSSR_ci_confirm_text_support',
+         'Вы уверены, что хотите прекратить поддержку: §Y[?PUSSR_ci_confirm.GetNameDef]§!?',
+         'Are you sure you want to stop the support of §Y[?PUSSR_ci_confirm.GetNameDef]§!?'),
         ('PUSSR_ci_cancel_button', 'Отменить выбор', 'Cancel the choice'),
         ('PUSSR_ci_pick_open_tt',
          'Показать на карте страны, которые можно взять в слот открытого влияния (§Y25§! политической власти)',
@@ -243,8 +265,6 @@ SECTIONS = [
          'Click the icon on the capital of the country on the map.'),
         ('PUSSR_ci_flag_tt', '§Y[THIS.GetName]§!\nЩёлкните, чтобы убрать страну из слота',
          '§Y[THIS.GetName]§!\nClick to remove the country from the slot'),
-        ('PUSSR_ci_confirm_text', 'Убрать §Y[?PUSSR_ci_confirm.GetNameDef]§! из слота?',
-         'Remove §Y[?PUSSR_ci_confirm.GetNameDef]§! from the slot?'),
         ('PUSSR_ci_yes_button', 'Да', 'Yes'),
         ('PUSSR_ci_no_button', 'Нет', 'No'),
         ('PUSSR_ci_pick_open', 'Взять в открытое влияние: [FROM.Owner.GetName]',

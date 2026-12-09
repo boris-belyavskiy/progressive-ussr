@@ -338,6 +338,54 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR slots: open 3 of 3, covert 2 of 2, France in both: NOT true (open [?PUSSR_ci_open^num], covert [?PUSSR_ci_covert^num])"
 				}
+				# the rows of the window (slide 22): one array per slot, the chosen slot, the list of the actions below the window
+				if = {
+					limit = {
+						is_in_array = { array = PUSSR_ci_o1 value = MEX }
+						is_in_array = { array = PUSSR_ci_o2 value = FRA }
+						is_in_array = { array = PUSSR_ci_o3 value = CHI }
+						is_in_array = { array = PUSSR_ci_c1 value = ENG }
+						is_in_array = { array = PUSSR_ci_c2 value = FRA }
+					}
+					log = "PUSSRTEST Z ok: the rows: Mexico, France and China in the open slots 1-3, England and France in the covert slots"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the rows: Mexico, France and China in the open slots 1-3, England and France in the covert slots: NOT true"
+				}
+				PUSSR_ci_click_o2_effect = yes
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_sel = 2 }
+						check_variable = { PUSSR_ci_view_kind = 1 }
+						check_variable = { PUSSR_ci_view^num = 1 }
+						is_in_array = { array = PUSSR_ci_view value = FRA }
+					}
+					log = "PUSSRTEST Z ok: a click on slot 2 chooses it: the list below shows France only"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a click on slot 2 chooses it: the list below shows France only: NOT true (sel [?PUSSR_ci_sel], kind [?PUSSR_ci_view_kind], n [?PUSSR_ci_view^num])"
+				}
+				PUSSR_ci_click_c1_effect = yes
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_sel = 4 }
+						check_variable = { PUSSR_ci_view_kind = 2 }
+					}
+					log = "PUSSRTEST Z ok: a click on covert slot 1: the list shows the peoples under England ([?PUSSR_ci_view^num])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a click on covert slot 1 chooses it: NOT true (sel [?PUSSR_ci_sel], kind [?PUSSR_ci_view_kind])"
+				}
+				PUSSR_ci_click_c1_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_ci_sel = 0 } check_variable = { PUSSR_ci_view^num = 0 } }
+					log = "PUSSRTEST Z ok: a second click takes the choice off: no actions below the window"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a second click takes the choice off: NOT true"
+				}
+				MEX = { PUSSR_ci_country_stats_effect = yes }
+				MEX = { log = "PUSSRTEST Z the numbers of the row of Mexico: opinion [?THIS.opinion@SOV], power [?PUSSR_ci_power]%, claims [?PUSSR_ci_claims], resistance target [?PUSSR_ci_res_target]%" }
 			}
 
 			# ---- step 10: the support starts in Mexico (a week after Mexico took its slot: the targets of a decision are

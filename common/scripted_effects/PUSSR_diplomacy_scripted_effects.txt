@@ -279,7 +279,176 @@ PUSSR_ci_refresh_capitals_effect = {
 	}
 }
 
-# the button "Choose a country": the choice on the map is on (only one kind at a time)
+# The slots of the tab: one array per slot (a row of the window), each holds no country or one:
+# PUSSR_ci_o1, o2, o3 (open influence), PUSSR_ci_c1, c2 (covert), PUSSR_ci_s1 (revision of the security system).
+# PUSSR_ci_open, PUSSR_ci_covert and PUSSR_ci_security are rebuilt from them (the decisions and the tests read those).
+# PUSSR_ci_sel is the slot chosen in the window (0 none, 1-3 open, 4-5 covert, 6 security): the decisions below the window
+# are those of its country (PUSSR_ci_view, PUSSR_ci_view_kind; the author, 9 December, slide 22)
+# SOV scope
+PUSSR_ci_rebuild_effect = {
+	clear_array = PUSSR_ci_open
+	clear_array = PUSSR_ci_covert
+	clear_array = PUSSR_ci_security
+	for_each_scope_loop = {
+		array = PUSSR_ci_o1
+		SOV = { add_to_array = { PUSSR_ci_open = PREV } }
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_o2
+		SOV = { add_to_array = { PUSSR_ci_open = PREV } }
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_o3
+		SOV = { add_to_array = { PUSSR_ci_open = PREV } }
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_c1
+		SOV = { add_to_array = { PUSSR_ci_covert = PREV } }
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_c2
+		SOV = { add_to_array = { PUSSR_ci_covert = PREV } }
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_s1
+		SOV = { add_to_array = { PUSSR_ci_security = PREV } }
+	}
+}
+
+# SOV scope: what the list of decisions below the window shows. An empty slot or no slot chosen: nothing. A covert slot:
+# the peoples under its country (the targets of the covert decisions are peoples)
+PUSSR_ci_view_effect = {
+	clear_array = PUSSR_ci_view
+	set_variable = { PUSSR_ci_view_kind = 0 }
+	# a slot that is empty is not chosen
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 1 } check_variable = { PUSSR_ci_o1^num < 1 } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 2 } check_variable = { PUSSR_ci_o2^num < 1 } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 3 } check_variable = { PUSSR_ci_o3^num < 1 } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 4 } check_variable = { PUSSR_ci_c1^num < 1 } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 5 } check_variable = { PUSSR_ci_c2^num < 1 } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 6 } check_variable = { PUSSR_ci_s1^num < 1 } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_sel = 1 } }
+		for_each_scope_loop = {
+			array = PUSSR_ci_o1
+			SOV = { add_to_array = { PUSSR_ci_view = PREV } }
+		}
+		set_variable = { PUSSR_ci_view_kind = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { PUSSR_ci_sel = 2 } }
+		for_each_scope_loop = {
+			array = PUSSR_ci_o2
+			SOV = { add_to_array = { PUSSR_ci_view = PREV } }
+		}
+		set_variable = { PUSSR_ci_view_kind = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { PUSSR_ci_sel = 3 } }
+		for_each_scope_loop = {
+			array = PUSSR_ci_o3
+			SOV = { add_to_array = { PUSSR_ci_view = PREV } }
+		}
+		set_variable = { PUSSR_ci_view_kind = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { PUSSR_ci_sel = 4 } }
+		for_each_scope_loop = {
+			array = PUSSR_ci_nations
+			if = {
+				limit = {
+					any_core_state = {
+						NOT = { is_core_of = OWNER }
+						owner = { is_in_array = { array = SOV.PUSSR_ci_c1 value = THIS } }
+					}
+				}
+				SOV = { add_to_array = { PUSSR_ci_view = PREV } }
+			}
+		}
+		set_variable = { PUSSR_ci_view_kind = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { PUSSR_ci_sel = 5 } }
+		for_each_scope_loop = {
+			array = PUSSR_ci_nations
+			if = {
+				limit = {
+					any_core_state = {
+						NOT = { is_core_of = OWNER }
+						owner = { is_in_array = { array = SOV.PUSSR_ci_c2 value = THIS } }
+					}
+				}
+				SOV = { add_to_array = { PUSSR_ci_view = PREV } }
+			}
+		}
+		set_variable = { PUSSR_ci_view_kind = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { PUSSR_ci_sel = 6 } }
+		for_each_scope_loop = {
+			array = PUSSR_ci_s1
+			SOV = { add_to_array = { PUSSR_ci_view = PREV } }
+		}
+		set_variable = { PUSSR_ci_view_kind = 3 }
+	}
+}
+
+# the click on the row of a slot with a country (the window); the click on the chosen row takes the choice off
+PUSSR_ci_click_slot_effect = {
+	if = {
+		limit = { check_variable = { PUSSR_ci_click = PUSSR_ci_sel } }
+		set_variable = { PUSSR_ci_sel = 0 }
+	}
+	else = {
+		set_variable = { PUSSR_ci_sel = PUSSR_ci_click }
+	}
+	PUSSR_ci_view_effect = yes
+}
+PUSSR_ci_click_o1_effect = {
+	set_variable = { PUSSR_ci_click = 1 }
+	PUSSR_ci_click_slot_effect = yes
+}
+PUSSR_ci_click_o2_effect = {
+	set_variable = { PUSSR_ci_click = 2 }
+	PUSSR_ci_click_slot_effect = yes
+}
+PUSSR_ci_click_o3_effect = {
+	set_variable = { PUSSR_ci_click = 3 }
+	PUSSR_ci_click_slot_effect = yes
+}
+PUSSR_ci_click_c1_effect = {
+	set_variable = { PUSSR_ci_click = 4 }
+	PUSSR_ci_click_slot_effect = yes
+}
+PUSSR_ci_click_c2_effect = {
+	set_variable = { PUSSR_ci_click = 5 }
+	PUSSR_ci_click_slot_effect = yes
+}
+PUSSR_ci_click_s1_effect = {
+	set_variable = { PUSSR_ci_click = 6 }
+	PUSSR_ci_click_slot_effect = yes
+}
+
+# the button "Choose a country" of a slot: the choice on the map is on (only one slot at a time); the country chosen
+# goes into that slot (PUSSR_ci_pick_slot: 1-3 open, 4-5 covert, 6 revision of the security system, 0 the first free)
 PUSSR_ci_start_picking_open_effect = {
 	PUSSR_ci_stop_picking_effect = yes
 	PUSSR_ci_refresh_capitals_effect = yes
@@ -295,71 +464,180 @@ PUSSR_ci_start_picking_security_effect = {
 	PUSSR_ci_refresh_capitals_effect = yes
 	set_country_flag = PUSSR_ci_picking_security
 }
+PUSSR_ci_start_picking_o1_effect = {
+	PUSSR_ci_start_picking_open_effect = yes
+	set_variable = { PUSSR_ci_pick_slot = 1 }
+}
+PUSSR_ci_start_picking_o2_effect = {
+	PUSSR_ci_start_picking_open_effect = yes
+	set_variable = { PUSSR_ci_pick_slot = 2 }
+}
+PUSSR_ci_start_picking_o3_effect = {
+	PUSSR_ci_start_picking_open_effect = yes
+	set_variable = { PUSSR_ci_pick_slot = 3 }
+}
+PUSSR_ci_start_picking_c1_effect = {
+	PUSSR_ci_start_picking_covert_effect = yes
+	set_variable = { PUSSR_ci_pick_slot = 4 }
+}
+PUSSR_ci_start_picking_c2_effect = {
+	PUSSR_ci_start_picking_covert_effect = yes
+	set_variable = { PUSSR_ci_pick_slot = 5 }
+}
+PUSSR_ci_start_picking_s1_effect = {
+	PUSSR_ci_start_picking_security_effect = yes
+	set_variable = { PUSSR_ci_pick_slot = 6 }
+}
 PUSSR_ci_stop_picking_effect = {
 	clr_country_flag = PUSSR_ci_picking_open
 	clr_country_flag = PUSSR_ci_picking_covert
 	clr_country_flag = PUSSR_ci_picking_security
+	set_variable = { PUSSR_ci_pick_slot = 0 }
 }
 
 # COUNTRY scope: the country chosen (the decisions PUSSR_ci_pick_<kind>, FROM.owner). The same country may stand in
-# the open and in the covert slots (1f)
+# the open and in the covert slots (1f). It takes the slot of the button that was pressed, else the first free one
 PUSSR_ci_add_open_effect = {
 	SOV = {
 		if = {
 			limit = { NOT = { is_in_array = { array = PUSSR_ci_open value = PREV } } }
-			add_to_array = { PUSSR_ci_open = PREV }
+			if = {
+				limit = { check_variable = { PUSSR_ci_pick_slot = 1 } check_variable = { PUSSR_ci_o1^num < 1 } }
+				add_to_array = { PUSSR_ci_o1 = PREV }
+				set_variable = { PUSSR_ci_sel = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_pick_slot = 2 } check_variable = { PUSSR_ci_o2^num < 1 } }
+				add_to_array = { PUSSR_ci_o2 = PREV }
+				set_variable = { PUSSR_ci_sel = 2 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_pick_slot = 3 } check_variable = { PUSSR_ci_o3^num < 1 } }
+				add_to_array = { PUSSR_ci_o3 = PREV }
+				set_variable = { PUSSR_ci_sel = 3 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_o1^num < 1 } }
+				add_to_array = { PUSSR_ci_o1 = PREV }
+				set_variable = { PUSSR_ci_sel = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_o2^num < 1 } }
+				add_to_array = { PUSSR_ci_o2 = PREV }
+				set_variable = { PUSSR_ci_sel = 2 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_o3^num < 1 } }
+				add_to_array = { PUSSR_ci_o3 = PREV }
+				set_variable = { PUSSR_ci_sel = 3 }
+			}
+			PUSSR_ci_rebuild_effect = yes
+			PUSSR_ci_view_effect = yes
 		}
 		PUSSR_ci_stop_picking_effect = yes
 	}
 	PUSSR_ci_days_left_effect = yes
+	PUSSR_ci_country_stats_effect = yes
 }
 PUSSR_ci_add_covert_effect = {
 	SOV = {
 		if = {
 			limit = { NOT = { is_in_array = { array = PUSSR_ci_covert value = PREV } } }
-			add_to_array = { PUSSR_ci_covert = PREV }
+			if = {
+				limit = { check_variable = { PUSSR_ci_pick_slot = 4 } check_variable = { PUSSR_ci_c1^num < 1 } }
+				add_to_array = { PUSSR_ci_c1 = PREV }
+				set_variable = { PUSSR_ci_sel = 4 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_pick_slot = 5 } check_variable = { PUSSR_ci_c2^num < 1 } }
+				add_to_array = { PUSSR_ci_c2 = PREV }
+				set_variable = { PUSSR_ci_sel = 5 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_c1^num < 1 } }
+				add_to_array = { PUSSR_ci_c1 = PREV }
+				set_variable = { PUSSR_ci_sel = 4 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_ci_c2^num < 1 } }
+				add_to_array = { PUSSR_ci_c2 = PREV }
+				set_variable = { PUSSR_ci_sel = 5 }
+			}
+			PUSSR_ci_rebuild_effect = yes
 		}
 		PUSSR_ci_stop_picking_effect = yes
 		PUSSR_ci_refresh_nations_effect = yes
+		PUSSR_ci_view_effect = yes
 	}
+	PUSSR_ci_country_stats_effect = yes
 }
 PUSSR_ci_add_security_effect = {
 	SOV = {
 		if = {
 			limit = { NOT = { is_in_array = { array = PUSSR_ci_security value = PREV } } }
-			add_to_array = { PUSSR_ci_security = PREV }
+			add_to_array = { PUSSR_ci_s1 = PREV }
+			set_variable = { PUSSR_ci_sel = 6 }
+			PUSSR_ci_rebuild_effect = yes
 		}
 		PUSSR_ci_stop_picking_effect = yes
 		PUSSR_ci_refresh_security_states_effect = yes
+		PUSSR_ci_view_effect = yes
 	}
+	PUSSR_ci_country_stats_effect = yes
 }
 
 # COUNTRY scope: the country to remove. Free; what the decisions gave it stays (1d)
 PUSSR_ci_remove_open_effect = {
 	SOV = {
-		if = {
-			limit = { is_in_array = { array = PUSSR_ci_open value = PREV } }
-			remove_from_array = { array = PUSSR_ci_open value = PREV }
-		}
+		remove_from_array = { array = PUSSR_ci_o1 value = PREV }
+		remove_from_array = { array = PUSSR_ci_o2 value = PREV }
+		remove_from_array = { array = PUSSR_ci_o3 value = PREV }
+		PUSSR_ci_rebuild_effect = yes
+		PUSSR_ci_view_effect = yes
 	}
 }
 PUSSR_ci_remove_covert_effect = {
 	SOV = {
-		if = {
-			limit = { is_in_array = { array = PUSSR_ci_covert value = PREV } }
-			remove_from_array = { array = PUSSR_ci_covert value = PREV }
-			PUSSR_ci_refresh_nations_effect = yes
-		}
+		remove_from_array = { array = PUSSR_ci_c1 value = PREV }
+		remove_from_array = { array = PUSSR_ci_c2 value = PREV }
+		PUSSR_ci_rebuild_effect = yes
+		PUSSR_ci_refresh_nations_effect = yes
+		PUSSR_ci_view_effect = yes
 	}
 }
 PUSSR_ci_remove_security_effect = {
 	SOV = {
-		if = {
-			limit = { is_in_array = { array = PUSSR_ci_security value = PREV } }
-			remove_from_array = { array = PUSSR_ci_security value = PREV }
-			PUSSR_ci_refresh_security_states_effect = yes
-		}
+		remove_from_array = { array = PUSSR_ci_s1 value = PREV }
+		PUSSR_ci_rebuild_effect = yes
+		PUSSR_ci_refresh_security_states_effect = yes
+		PUSSR_ci_view_effect = yes
 	}
+}
+
+# COUNTRY scope: the numbers beside the slot in the window (the author, 9 December, slide 22): "Our power against
+# theirs" PUSSR_ci_power (percent, of the power of the factions: PUSSR_ci_power_chance_effect), "The number of claims"
+# PUSSR_ci_claims (its states that we claim), "The target of resistance" PUSSR_ci_res_target (percent, the average
+# over its states that are not its cores). The opinion is read by the text itself. Every day for the countries of the
+# slots and when a country takes a slot
+PUSSR_ci_country_stats_effect = {
+	PUSSR_ci_power_chance_effect = yes
+	set_variable = { PUSSR_ci_claims = 0 }
+	set_temp_variable = { t_rs = 0 }
+	set_temp_variable = { t_rn = 0 }
+	every_owned_state = {
+		limit = { is_claimed_by = SOV }
+		PREV = { add_to_variable = { PUSSR_ci_claims = 1 } }
+	}
+	every_owned_state = {
+		limit = { NOT = { is_core_of = OWNER } }
+		add_to_temp_variable = { t_rs = resistance_target }
+		add_to_temp_variable = { t_rn = 1 }
+	}
+	if = {
+		limit = { check_variable = { t_rn > 0 } }
+		divide_temp_variable = { t_rs = t_rn }
+	}
+	set_variable = { PUSSR_ci_res_target = t_rs }
 }
 
 # the button "Yes" of "Remove the country?": PUSSR_ci_confirm is the country, PUSSR_ci_confirm_kind the slot
@@ -465,7 +743,7 @@ PUSSR_ci_power_chance_effect = {
 				tag = SOV
 				is_in_faction_with = SOV
 			}
-			NOT = { tag = ROOT }
+			NOT = { tag = PREV }
 		}
 		add_to_temp_variable = { t_ob = num_battalions }
 		add_to_temp_variable = { t_os = num_ships }
@@ -475,9 +753,9 @@ PUSSR_ci_power_chance_effect = {
 	every_country = {
 		limit = {
 			OR = {
-				tag = ROOT
+				tag = PREV
 				AND = {
-					is_in_faction_with = ROOT
+					is_in_faction_with = PREV
 					NOT = { tag = SOV }
 					NOT = { is_in_faction_with = SOV }
 				}
@@ -505,6 +783,9 @@ PUSSR_ci_power_chance_effect = {
 	add_to_temp_variable = { t_chance = t_op }
 	add_to_temp_variable = { t_chance = t_of }
 	divide_temp_variable = { t_chance = 4 }
+	set_temp_variable = { t_pw = t_chance }
+	multiply_temp_variable = { t_pw = 100 }
+	set_variable = { PUSSR_ci_power = t_pw }
 	subtract_from_temp_variable = { t_chance = 1 }
 	clamp_temp_variable = { var = t_chance min = 0 max = 1 }
 	set_variable = { PUSSR_ci_last_chance = t_chance }

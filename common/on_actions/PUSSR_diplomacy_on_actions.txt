@@ -18,6 +18,15 @@ on_actions = {
 				for_each_scope_loop = {
 					array = PUSSR_ci_open
 					PUSSR_ci_days_left_effect = yes
+					PUSSR_ci_country_stats_effect = yes
+				}
+				for_each_scope_loop = {
+					array = PUSSR_ci_covert
+					PUSSR_ci_country_stats_effect = yes
+				}
+				for_each_scope_loop = {
+					array = PUSSR_ci_security
+					PUSSR_ci_country_stats_effect = yes
 				}
 			}
 			if = { # focus 130: the cost and the days of "Integration of the People" follow the count of the states

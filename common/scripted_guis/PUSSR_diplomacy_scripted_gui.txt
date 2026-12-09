@@ -1,14 +1,16 @@
 ###############################################################################
-# Progressive USSR - diplomacy direction: the slots of the decision tab "Comintern" (the design document, 1 and 15).
-# The window stands at the top of the category PUSSR_comintern_category (as the vanilla ROM_diplomacy_ui_container
-# and the Soviet agitprop): three slots of open influence, two of covert influence (Boris, 7 December) and, after
-# focus 112, one slot "Revision of the Security System". The slots are arrays of countries of the Soviet Union
-# (PUSSR_ci_open, PUSSR_ci_covert, PUSSR_ci_security): a flag per country (dynamic_lists, change_scope).
-# "Choose a country" turns on the choice on the map (the flag PUSSR_ci_picking_<kind>): the decisions
-# PUSSR_ci_pick_<kind> stand on the capital of every country that can be chosen, 25 political power. A click on a flag
-# asks "Remove the country?" (yes / no), free; a country with a decision running on it cannot be removed.
-# The logic of every button is a scripted effect (common/scripted_effects/PUSSR_diplomacy_scripted_effects.txt): the
-# AI does not press buttons, the tests call the effects. Layout: interface/PUSSR_diplomacy.gui.
+# Progressive USSR - diplomacy direction: the window of the slots of the decision tab "Comintern" (the design document,
+# 1 and 15; the author's slide 22 of 9 December 2026). A row for every slot: three of open influence, two of covert
+# influence and, after focus 112, one of the revision of the security system. The slots are arrays of the Soviet Union,
+# one array per slot (PUSSR_ci_o1..o3, c1, c2, s1) with no country or one; PUSSR_ci_open, PUSSR_ci_covert and
+# PUSSR_ci_security are rebuilt from them. "Choose a country" of a slot turns on the choice on the map (the flag
+# PUSSR_ci_picking_<kind>, PUSSR_ci_pick_slot): the decisions PUSSR_ci_pick_<kind> stand on the capital of every country
+# that can be chosen, 25 political power. A click on the row of a slot with a country chooses the slot (PUSSR_ci_sel):
+# below the window the list shows only the actions on its country (PUSSR_ci_view; the pattern of the vanilla ROM). A click
+# on the flag asks "Change the target of influence" in a window of its own (yes / no), free; a country with a decision
+# running on it cannot be changed. The logic of every button is a scripted effect (common/scripted_effects/
+# PUSSR_diplomacy_scripted_effects.txt): the AI does not press buttons, the tests call the effects.
+# Layout: interface/PUSSR_diplomacy.gui.
 ###############################################################################
 scripted_gui = {
 
@@ -23,18 +25,33 @@ scripted_gui = {
 		ai_enabled = { always = no }
 
 		dynamic_lists = {
-			PUSSR_ci_open_grid = {
-				array = PUSSR_ci_open
+			PUSSR_ci_o1_grid = {
+				array = PUSSR_ci_o1
 				entry_container = PUSSR_ci_open_entry
 				change_scope = yes
 			}
-			PUSSR_ci_covert_grid = {
-				array = PUSSR_ci_covert
+			PUSSR_ci_o2_grid = {
+				array = PUSSR_ci_o2
+				entry_container = PUSSR_ci_open_entry
+				change_scope = yes
+			}
+			PUSSR_ci_o3_grid = {
+				array = PUSSR_ci_o3
+				entry_container = PUSSR_ci_open_entry
+				change_scope = yes
+			}
+			PUSSR_ci_c1_grid = {
+				array = PUSSR_ci_c1
 				entry_container = PUSSR_ci_covert_entry
 				change_scope = yes
 			}
-			PUSSR_ci_security_grid = {
-				array = PUSSR_ci_security
+			PUSSR_ci_c2_grid = {
+				array = PUSSR_ci_c2
+				entry_container = PUSSR_ci_covert_entry
+				change_scope = yes
+			}
+			PUSSR_ci_s1_grid = {
+				array = PUSSR_ci_s1
 				entry_container = PUSSR_ci_security_entry
 				change_scope = yes
 			}
@@ -47,39 +64,115 @@ scripted_gui = {
 		}
 
 		triggers = {
-			PUSSR_ci_pick_open_button_visible = {
-				NOT = { has_country_flag = PUSSR_ci_picking_open }
+			PUSSR_ci_o1_pick_button_visible = {
+				check_variable = { PUSSR_ci_o1^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 1 } }
 			}
-			PUSSR_ci_pick_open_button_click_enabled = {
-				PUSSR_ci_open_has_room = yes
+			PUSSR_ci_o1_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 1 }
 			}
-			PUSSR_ci_cancel_open_button_visible = {
-				has_country_flag = PUSSR_ci_picking_open
+			PUSSR_ci_o1_select_visible = {
+				check_variable = { PUSSR_ci_o1^num > 0 }
+				NOT = { check_variable = { PUSSR_ci_sel = 1 } }
 			}
-			PUSSR_ci_pick_covert_button_visible = {
-				NOT = { has_country_flag = PUSSR_ci_picking_covert }
+			PUSSR_ci_o1_select_on_visible = {
+				check_variable = { PUSSR_ci_o1^num > 0 }
+				check_variable = { PUSSR_ci_sel = 1 }
 			}
-			PUSSR_ci_pick_covert_button_click_enabled = {
-				PUSSR_ci_covert_has_room = yes
+			PUSSR_ci_o1_grid_visible = {
+				always = yes
 			}
-			PUSSR_ci_cancel_covert_button_visible = {
-				has_country_flag = PUSSR_ci_picking_covert
+			PUSSR_ci_o2_pick_button_visible = {
+				check_variable = { PUSSR_ci_o2^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 2 } }
 			}
-			PUSSR_ci_security_title_visible = {
+			PUSSR_ci_o2_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 2 }
+			}
+			PUSSR_ci_o2_select_visible = {
+				check_variable = { PUSSR_ci_o2^num > 0 }
+				NOT = { check_variable = { PUSSR_ci_sel = 2 } }
+			}
+			PUSSR_ci_o2_select_on_visible = {
+				check_variable = { PUSSR_ci_o2^num > 0 }
+				check_variable = { PUSSR_ci_sel = 2 }
+			}
+			PUSSR_ci_o2_grid_visible = {
+				always = yes
+			}
+			PUSSR_ci_o3_pick_button_visible = {
+				check_variable = { PUSSR_ci_o3^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 3 } }
+			}
+			PUSSR_ci_o3_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 3 }
+			}
+			PUSSR_ci_o3_select_visible = {
+				check_variable = { PUSSR_ci_o3^num > 0 }
+				NOT = { check_variable = { PUSSR_ci_sel = 3 } }
+			}
+			PUSSR_ci_o3_select_on_visible = {
+				check_variable = { PUSSR_ci_o3^num > 0 }
+				check_variable = { PUSSR_ci_sel = 3 }
+			}
+			PUSSR_ci_o3_grid_visible = {
+				always = yes
+			}
+			PUSSR_ci_c1_pick_button_visible = {
+				check_variable = { PUSSR_ci_c1^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 4 } }
+			}
+			PUSSR_ci_c1_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 4 }
+			}
+			PUSSR_ci_c1_select_visible = {
+				check_variable = { PUSSR_ci_c1^num > 0 }
+				NOT = { check_variable = { PUSSR_ci_sel = 4 } }
+			}
+			PUSSR_ci_c1_select_on_visible = {
+				check_variable = { PUSSR_ci_c1^num > 0 }
+				check_variable = { PUSSR_ci_sel = 4 }
+			}
+			PUSSR_ci_c1_grid_visible = {
+				always = yes
+			}
+			PUSSR_ci_c2_pick_button_visible = {
+				check_variable = { PUSSR_ci_c2^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 5 } }
+			}
+			PUSSR_ci_c2_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 5 }
+			}
+			PUSSR_ci_c2_select_visible = {
+				check_variable = { PUSSR_ci_c2^num > 0 }
+				NOT = { check_variable = { PUSSR_ci_sel = 5 } }
+			}
+			PUSSR_ci_c2_select_on_visible = {
+				check_variable = { PUSSR_ci_c2^num > 0 }
+				check_variable = { PUSSR_ci_sel = 5 }
+			}
+			PUSSR_ci_c2_grid_visible = {
+				always = yes
+			}
+			PUSSR_ci_s1_pick_button_visible = {
 				has_completed_focus = PUSSR_strategic_security
+				check_variable = { PUSSR_ci_s1^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 6 } }
 			}
-			PUSSR_ci_security_grid_visible = {
+			PUSSR_ci_s1_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 6 }
+			}
+			PUSSR_ci_s1_select_visible = {
 				has_completed_focus = PUSSR_strategic_security
+				check_variable = { PUSSR_ci_s1^num > 0 }
+				NOT = { check_variable = { PUSSR_ci_sel = 6 } }
 			}
-			PUSSR_ci_pick_security_button_visible = {
+			PUSSR_ci_s1_select_on_visible = {
+				check_variable = { PUSSR_ci_s1^num > 0 }
+				check_variable = { PUSSR_ci_sel = 6 }
+			}
+			PUSSR_ci_s1_grid_visible = {
 				has_completed_focus = PUSSR_strategic_security
-				NOT = { has_country_flag = PUSSR_ci_picking_security }
-			}
-			PUSSR_ci_pick_security_button_click_enabled = {
-				PUSSR_ci_security_has_room = yes
-			}
-			PUSSR_ci_cancel_security_button_visible = {
-				has_country_flag = PUSSR_ci_picking_security
 			}
 			PUSSR_ci_picking_hint_visible = {
 				OR = {
@@ -87,12 +180,8 @@ scripted_gui = {
 					has_country_flag = PUSSR_ci_picking_covert
 					has_country_flag = PUSSR_ci_picking_security
 				}
-				NOT = { has_variable = PUSSR_ci_confirm }
 			}
-			PUSSR_ci_confirm_window_visible = {
-				has_variable = PUSSR_ci_confirm
-			}
-			# a flag: a country with a decision running on it cannot be removed (the decision would be dropped)
+			# a flag: a country with a decision running on it cannot be changed (the decision would be dropped)
 			PUSSR_ci_open_flag_click_enabled = {
 				PUSSR_ci_country_busy = no
 			}
@@ -105,23 +194,77 @@ scripted_gui = {
 		}
 
 		effects = {
-			PUSSR_ci_pick_open_button_click = {
-				PUSSR_ci_start_picking_open_effect = yes
+			PUSSR_ci_o1_pick_button_click = {
+				PUSSR_ci_start_picking_o1_effect = yes
 			}
-			PUSSR_ci_cancel_open_button_click = {
+			PUSSR_ci_o1_cancel_button_click = {
 				PUSSR_ci_stop_picking_effect = yes
 			}
-			PUSSR_ci_pick_covert_button_click = {
-				PUSSR_ci_start_picking_covert_effect = yes
+			PUSSR_ci_o1_select_click = {
+				PUSSR_ci_click_o1_effect = yes
 			}
-			PUSSR_ci_cancel_covert_button_click = {
+			PUSSR_ci_o1_select_on_click = {
+				PUSSR_ci_click_o1_effect = yes
+			}
+			PUSSR_ci_o2_pick_button_click = {
+				PUSSR_ci_start_picking_o2_effect = yes
+			}
+			PUSSR_ci_o2_cancel_button_click = {
 				PUSSR_ci_stop_picking_effect = yes
 			}
-			PUSSR_ci_pick_security_button_click = {
-				PUSSR_ci_start_picking_security_effect = yes
+			PUSSR_ci_o2_select_click = {
+				PUSSR_ci_click_o2_effect = yes
 			}
-			PUSSR_ci_cancel_security_button_click = {
+			PUSSR_ci_o2_select_on_click = {
+				PUSSR_ci_click_o2_effect = yes
+			}
+			PUSSR_ci_o3_pick_button_click = {
+				PUSSR_ci_start_picking_o3_effect = yes
+			}
+			PUSSR_ci_o3_cancel_button_click = {
 				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_o3_select_click = {
+				PUSSR_ci_click_o3_effect = yes
+			}
+			PUSSR_ci_o3_select_on_click = {
+				PUSSR_ci_click_o3_effect = yes
+			}
+			PUSSR_ci_c1_pick_button_click = {
+				PUSSR_ci_start_picking_c1_effect = yes
+			}
+			PUSSR_ci_c1_cancel_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_c1_select_click = {
+				PUSSR_ci_click_c1_effect = yes
+			}
+			PUSSR_ci_c1_select_on_click = {
+				PUSSR_ci_click_c1_effect = yes
+			}
+			PUSSR_ci_c2_pick_button_click = {
+				PUSSR_ci_start_picking_c2_effect = yes
+			}
+			PUSSR_ci_c2_cancel_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_c2_select_click = {
+				PUSSR_ci_click_c2_effect = yes
+			}
+			PUSSR_ci_c2_select_on_click = {
+				PUSSR_ci_click_c2_effect = yes
+			}
+			PUSSR_ci_s1_pick_button_click = {
+				PUSSR_ci_start_picking_s1_effect = yes
+			}
+			PUSSR_ci_s1_cancel_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_s1_select_click = {
+				PUSSR_ci_click_s1_effect = yes
+			}
+			PUSSR_ci_s1_select_on_click = {
+				PUSSR_ci_click_s1_effect = yes
 			}
 			PUSSR_ci_open_flag_click = {
 				SOV = {
@@ -141,6 +284,37 @@ scripted_gui = {
 					set_variable = { PUSSR_ci_confirm_kind = 3 }
 				}
 			}
+		}
+	}
+
+	# "Change the target of influence": the question after a click on a flag. A window of the player, over the screen
+	PUSSR_ci_confirm_gui = {
+		context_type = player_context
+		window_name = "PUSSR_ci_confirm_popup"
+
+		visible = {
+			is_ai = no
+			has_variable = PUSSR_ci_confirm
+		}
+
+		ai_enabled = { always = no }
+
+		triggers = {
+			PUSSR_ci_confirm_title_influence_visible = {
+				NOT = { check_variable = { PUSSR_ci_confirm_kind = 4 } }
+			}
+			PUSSR_ci_confirm_text_influence_visible = {
+				NOT = { check_variable = { PUSSR_ci_confirm_kind = 4 } }
+			}
+			PUSSR_ci_confirm_title_support_visible = {
+				check_variable = { PUSSR_ci_confirm_kind = 4 }
+			}
+			PUSSR_ci_confirm_text_support_visible = {
+				check_variable = { PUSSR_ci_confirm_kind = 4 }
+			}
+		}
+
+		effects = {
 			PUSSR_ci_confirm_yes_click = {
 				PUSSR_ci_remove_confirmed_effect = yes
 			}

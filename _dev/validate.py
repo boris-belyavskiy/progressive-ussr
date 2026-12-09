@@ -226,6 +226,44 @@ def check_raw_conditions(ours, game):
     return n
 
 
+def check_scripted_guis(ours):
+    """The windows of the scripted GUIs: every name they use exists in the .gui files of the mod (a window, an entry
+    container, a grid of a list, an element of a trigger, an effect or a property): a misspelt name is a silent bug in the
+    game (nothing shows, a button does nothing). Built from the lesson of the window of the tab "Comintern" (9 December)."""
+    names = set()
+    for p in mod_files('interface/**/*.gui'):
+        names |= set(re.findall(r'(?m)^\s*name\s*=\s*"([^"]+)"', read(p)))
+    for p, tree in ours('common/scripted_guis').items():
+        for k, o, guis, l in tree:
+            if k != 'scripted_gui' or not isinstance(guis, list):
+                continue
+            for gname, o2, body, l2 in guis:
+                if not isinstance(body, list):
+                    continue
+                win = first(body, 'window_name')
+                if win and str(win).strip('"') not in names:
+                    err(f'scripted gui {gname}: the window {win} is not in the .gui files ({rel(p)}:{l2})')
+                lists = first(body, 'dynamic_lists', [])
+                for grid, o3, gb, l3 in (lists if isinstance(lists, list) else []):
+                    if grid not in names:
+                        err(f'scripted gui {gname}: the list {grid} is not in the .gui files ({rel(p)}:{l3})')
+                    ec = first(gb, 'entry_container') if isinstance(gb, list) else None
+                    if ec and ec not in names:
+                        err(f'scripted gui {gname}: the entry container {ec} is not in the .gui files ({rel(p)}:{l3})')
+                for section, suffixes in (('triggers', ('_click_enabled', '_visible', '_enabled')),
+                                          ('effects', ('_click',)), ('properties', ())):
+                    items = first(body, section, [])
+                    for key, o3, v, l3 in (items if isinstance(items, list) else []):
+                        element = key
+                        for suf in suffixes:
+                            if element.endswith(suf):
+                                element = element[:-len(suf)]
+                                break
+                        if element not in names:
+                            err(f'scripted gui {gname}: {section} {key}: no element {element} in the .gui files '
+                                f'({rel(p)}:{l3})')
+
+
 def check_test_hooks(ours):
     """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
     by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
@@ -760,6 +798,7 @@ def main():
 
     check_test_hooks(ours)
     check_raw_conditions(ours, game)
+    check_scripted_guis(ours)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()
@@ -1118,7 +1157,7 @@ def main():
                     warn(f'loc {rel(p)}:{n}: odd number of colour marks in {m.group(1)}')
                 for var in re.findall(r'\[\?([A-Za-z0-9_.]+)', m.group(2)):
                     # the variables of the game itself that the tooltips of the conditions show ("... (now N)", 00-4)
-                    if var.split('.')[-1] in ('num_of_owned_factories', 'deployed_army_manpower_k'):
+                    if var.split('.')[-1] in ('num_of_owned_factories', 'deployed_army_manpower_k', 'opinion'):
                         continue
                     if not any(part.startswith(('PUSSR_', 'SOV_')) for part in var.split('.')):
                         warn(f'loc {rel(p)}:{n}: variable {var} in {m.group(1)}')

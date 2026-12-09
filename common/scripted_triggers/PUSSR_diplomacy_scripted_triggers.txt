@@ -23,6 +23,30 @@ PUSSR_ci_security_has_room = {
 	check_variable = { PUSSR_ci_security^num < 1 }
 }
 
+# The list of decisions below the window of the tab shows only the actions of the slot chosen in the window (the author,
+# 9 December, slide 22; the pattern of the vanilla ROM_diplomacy_selected_country). SOV scope, in `visible` of a
+# decision on a target (FROM): the target stands in PUSSR_ci_view (rebuilt by PUSSR_ci_view_effect) and the slot is of
+# the kind of the decision (1 open, 2 covert - the targets are peoples, 3 security)
+PUSSR_ci_viewing_open = {
+	check_variable = { PUSSR_ci_view_kind = 1 }
+	is_in_array = { array = PUSSR_ci_view value = FROM }
+}
+PUSSR_ci_viewing_covert = {
+	check_variable = { PUSSR_ci_view_kind = 2 }
+	is_in_array = { array = PUSSR_ci_view value = FROM }
+}
+PUSSR_ci_viewing_security = {
+	check_variable = { PUSSR_ci_view_kind = 3 }
+	is_in_array = { array = PUSSR_ci_view value = FROM }
+}
+# the same for a decision on a state of the country of the slot (the revision of the security system)
+PUSSR_ci_viewing_security_state = {
+	check_variable = { PUSSR_ci_view_kind = 3 }
+	FROM = {
+		owner = { is_in_array = { array = SOV.PUSSR_ci_view value = THIS } }
+	}
+}
+
 # COUNTRY scope: a decision of the tab runs on the country (it cannot leave its slot: the game would drop the
 # decision). Each decision sets its own flag for its time
 PUSSR_ci_country_busy = {
