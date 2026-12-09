@@ -173,6 +173,17 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focuses 76, 77, 78: accidents -25% +5% -25% = -45%: NOT true"
 				}
+				# 9 December 2026 (7-1): the institute of aviation gives +5% to the growth of the air doctrine mastery
+				if = {
+					limit = {
+						check_variable = { PUSSR_air_mastery > 0.0485 }
+						check_variable = { PUSSR_air_mastery < 0.0515 }
+					}
+					log = "PUSSRTEST Q ok: focus 78: the air doctrine mastery gain +5% is in the spirit"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 78: the air doctrine mastery gain +5% is in the spirit: NOT true (variable [?PUSSR_air_mastery])"
+				}
 				set_temp_variable = { t_d = modifier@air_ace_generation_chance_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_ace0 }
 				if = {

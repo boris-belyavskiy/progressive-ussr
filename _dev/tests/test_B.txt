@@ -134,6 +134,24 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR we lost our tree"
 				}
+				# 9 December 2026 (1-2, 1-3): our USSR takes the look of the vanilla Right Opposition and keeps the scientists
+				if = {
+					limit = { has_cosmetic_tag = SOV_right_opposition }
+					log = "PUSSRTEST B ok: our USSR has the look of the Right Opposition (the colour, the flag, the name)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR our USSR has the look of the Right Opposition: NOT true"
+				}
+				if = {
+					limit = {
+						has_character = SOV_abram_ioffe
+						NOT = { event_target:PUSSR_stalinist_ussr = { has_character = SOV_abram_ioffe } }
+					}
+					log = "PUSSRTEST B ok: the scientist Ioffe stays with us, not with the Stalinists"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the scientist Ioffe stays with us, not with the Stalinists: NOT true"
+				}
 				# diplomacy, focus 107 (07.12.2026): the Comintern and its allies stay with the opposition
 				if = {
 					limit = {
