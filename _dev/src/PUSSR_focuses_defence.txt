@@ -987,6 +987,71 @@ focus = {
 	}
 }
 
+# 128. No Time for Peace (70 days) - the vanilla focus SOV_no_time_for_peace, its rewards word for word, but the four
+# lines of its idea go into our spirit "Defence Industry" (slide "Ветка оборонных фокусов - 2", 8 December 2026);
+# skipped if the vanilla one is done
+focus = {
+	id = PUSSR_no_time_for_peace
+	icon = GFX_SOV_no_time_for_peace_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_atomic_bomb_project }
+	relative_position_id = PUSSR_critical_theory
+	x = -7
+	y = 15
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	bypass = {
+		has_completed_focus = SOV_no_time_for_peace
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+	completion_reward = {
+		add_breakthrough_progress = {
+			specialization = specialization_nuclear
+			value = 0.75
+		}
+		add_breakthrough_progress = {
+			specialization = specialization_air
+			value = 0.75
+		}
+
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		if = {
+			limit = {
+				NOT = {
+					has_tech = atomic_research
+				}
+			}
+			add_tech_bonus = {
+				name = SOV_no_time_for_peace
+				bonus = 0.5
+				uses = 1
+				category = nuclear
+			}
+		}
+		add_tech_bonus = {
+			name = SOV_no_time_for_peace
+			bonus = 0.5
+			uses = 1
+			category = rocketry
+		}
+
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		custom_effect_tooltip = PUSSR_no_time_for_peace_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_di_nuclear_prod = 0.15 }
+			add_to_variable = { PUSSR_di_radar_speed = 0.1 }
+			add_to_variable = { PUSSR_di_rocket_speed = 0.1 }
+			add_to_variable = { PUSSR_di_reactor_speed = 0.1 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
 # 53. Logistics of the North (35 days) - a supply hub, railways and anti-air in the North (design document "Оборонные фокусы и решения", 1)
 focus = {
 	id = PUSSR_northern_logistics

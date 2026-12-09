@@ -978,10 +978,11 @@ def main():
                     err(f'vanilla loc key {v} not found ({rel(p)}:{l})')
             if k == 'custom_cost_text' and isinstance(v, str) and v.startswith('PUSSR_'):
                 need |= {v, v + '_blocked', v + '_tooltip'}
-            if k == 'localization_key' and isinstance(v, str):  # scripted localisation
+            if k == 'localization_key' and isinstance(v, str):  # scripted localisation; vanilla writes key|argument
                 if v.startswith('PUSSR_'):
                     need.add(v)
-                elif v not in vanilla_loc:
+                # building_state_modifier|<building> is made by the game itself (vanilla soviet.txt, NZL.txt)
+                elif v.split('|')[0] not in vanilla_loc | {'building_state_modifier'}:
                     err(f'vanilla loc key {v} not found ({rel(p)}:{l})')
     # texts of our windows
     for p in mod_files('interface/**/*.gui'):

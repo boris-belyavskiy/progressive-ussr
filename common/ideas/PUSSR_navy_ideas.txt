@@ -30,4 +30,37 @@ ideas = {
 			}
 		}
 	}
+
+	country = {
+		# focus 129 "Pacific Expansion": the lines of the vanilla SOV_an_empire_in_the_pacific_idea (an idea: a bonus to
+		# equipment cannot be a dynamic modifier)
+		PUSSR_pacific_expansion_idea = {
+			picture = SOV_an_empire_in_the_pacific_idea_ccp_sov_compatibility
+
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			equipment_bonus = {
+				screen_ship = {
+					naval_speed = 0.1 naval_range = 0.25
+				}
+				carrier = {
+					naval_speed = 0.1 naval_range = 0.25
+				}
+				capital_ship = {
+					naval_speed = 0.1 naval_range = 0.25
+				}
+				submarine = {
+					naval_speed = 0.1 naval_range = 0.25
+				}
+			}
+		}
+	}
 }

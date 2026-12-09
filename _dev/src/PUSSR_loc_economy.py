@@ -158,6 +158,17 @@ SECTIONS = [
          'factory committees and share out part of the profit among its workers. The state, through the ministry '
          'concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of directors. '
          'Naturally, some strategically important and secret enterprises remain wholly in the hands of the state.'),
+        ('PUSSR_hydropower', 'Развитие гидроэнергетики', 'Development of Hydropower'),
+        ('PUSSR_hydropower_desc',
+         'Великие реки страны текут без пользы. Мы перегородим Волгу, Днепр и Дон плотинами, построим '
+         'гидроэлектростанции и водохранилища: дешёвая энергия придёт на заводы, а вода — на засушливые поля юга.',
+         'The great rivers of the country flow to no purpose. We will dam the Volga, the Dnieper and the Don and '
+         'build hydroelectric stations and reservoirs: cheap energy will reach the factories, and water will reach '
+         'the dry fields of the south.'),
+        ('PUSSR_hydropower_idea', 'Гидроэнергетика', 'Hydropower'),
+        ('PUSSR_hydropower_idea_desc',
+         'Плотины на Волге, Днепре и Дону дают стране дешёвую энергию, а полям — воду.',
+         'The dams on the Volga, the Dnieper and the Don give the country cheap energy and the fields water.'),
     ]),
     ('Socialist economy and its plan', [
         ('PUSSR_socialist_economy', 'Социалистическая экономика', 'Socialist Economy'),

@@ -710,6 +710,9 @@
  PUSSR_closed_cities_network_desc:0 "Work on the hardest problems calls for quiet, supplies and people who can be trusted. We will build a network of closed cities, each with its own laboratories, housing and guard, and together they will let us carry on one more research at a time."
  PUSSR_atomic_bomb_project:0 "$SOV_soviet_atomic_bomb_project$"
  PUSSR_atomic_bomb_project_desc:0 "$SOV_soviet_atomic_bomb_project_desc$"
+ PUSSR_no_time_for_peace:0 "$SOV_no_time_for_peace$"
+ PUSSR_no_time_for_peace_desc:0 "$SOV_no_time_for_peace_desc$"
+ PUSSR_no_time_for_peace_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15.0%§! \n$modifier_production_speed_radar_station_factor$: §G+10.0%§! \n$modifier_production_speed_rocket_site_factor$: §G+10.0%§! \n$modifier_production_speed_nuclear_reactor_factor$: §G+10.0%§!\n"
  PUSSR_northern_logistics:0 "Logistics of the North"
  PUSSR_northern_logistics_desc:0 "The ports, timber and nickel of the North are tied to the rest of the country by a single branch of the Murmansk railway. We will strengthen it, lay approach lines, set up a supply hub and cover Murmansk with anti-air defences."
  PUSSR_northern_logistics_tt:0 "A supply hub, railways and level 2 anti-air in Murmansk are built in the North; the Volkhov - Murmansk railway becomes level 2\n"
@@ -980,6 +983,10 @@
  PUSSR_performance_wages_desc:0 "The logic of dialectical materialism suggests that labour should be rewarded in proportion to its result. That includes the highest leaders and the elected representatives of the people. At the start of every new convocation and term of office Gosplan and the committees of the Supreme Soviet will model how the country would develop by inertia. Officials and work collectives will then draw up plans for their term that go beyond it. At the end of the term independent assessors will compare the result with the inertial scenario and reward those who did the work in proportion to what they achieved. The Supreme Soviet will assess the Politburo and the other way round, but only for 50% of the reward. The other 50% will be decided by popular vote, together with the election of the new convocation of deputies."
  PUSSR_privatise_large_industry:0 "Privatise Large Industry"
  PUSSR_privatise_large_industry_desc:0 "Our economy has grown much stronger, and our methods of management have proved their worth. The time has come to privatise large industry. Every large enterprise is bound by the same requirements: it must have factory committees and share out part of the profit among its workers. The state, through the ministry concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of directors. Naturally, some strategically important and secret enterprises remain wholly in the hands of the state."
+ PUSSR_hydropower:0 "Development of Hydropower"
+ PUSSR_hydropower_desc:0 "The great rivers of the country flow to no purpose. We will dam the Volga, the Dnieper and the Don and build hydroelectric stations and reservoirs: cheap energy will reach the factories, and water will reach the dry fields of the south."
+ PUSSR_hydropower_idea:0 "Hydropower"
+ PUSSR_hydropower_idea_desc:0 "The dams on the Volga, the Dnieper and the Don give the country cheap energy and the fields water."
 
  # Socialist economy and its plan
  PUSSR_socialist_economy:0 "Socialist Economy"
@@ -1097,6 +1104,10 @@
  PUSSR_cost_navy_xp_50_pp_50:0 "£pol_power  §Y50§! £navy_experience  §Y50§!"
  PUSSR_cost_navy_xp_50_pp_50_blocked:0 "£pol_power  §R50§! £navy_experience  §R50§!"
  PUSSR_cost_navy_xp_50_pp_50_tooltip:0 "It costs £pol_power  §Y50§! £navy_experience  §Y50§! to take the decision"
+ PUSSR_pacific_expansion:0 "Pacific Expansion"
+ PUSSR_pacific_expansion_desc:0 "The reborn Pacific Fleet must be able to sail far from its bases. We will teach it to sail faster and farther, so that the Soviet flag is seen in all the waters of the Pacific."
+ PUSSR_pacific_expansion_idea:0 "$PUSSR_pacific_expansion$"
+ PUSSR_pacific_expansion_idea_desc:0 "$PUSSR_pacific_expansion_desc$"
 
  # Technology park (focus 31, source: PUSSR_focuses_economy.txt)
  PUSSR_leningrad_technopark:0 "Open the \"Leningrad\" Technology Park"

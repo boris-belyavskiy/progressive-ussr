@@ -22,6 +22,22 @@ PUSSR_defence_takeover_effect = {
 		set_variable = { PUSSR_di_oos = 0 }
 	}
 	if = {
+		limit = { NOT = { has_variable = PUSSR_di_nuclear_prod } }
+		set_variable = { PUSSR_di_nuclear_prod = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_radar_speed } }
+		set_variable = { PUSSR_di_radar_speed = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_rocket_speed } }
+		set_variable = { PUSSR_di_rocket_speed = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_reactor_speed } }
+		set_variable = { PUSSR_di_reactor_speed = 0 }
+	}
+	if = {
 		limit = { has_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier } }
 		remove_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
 	}

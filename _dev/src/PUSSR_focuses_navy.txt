@@ -708,7 +708,8 @@ focus = {
 }
 
 
-# 96. Rebuild the Far Eastern Fleet (70 days) - the vanilla focus SOV_rebuild_the_far_eastern_fleet, the rewards word for word; skipped if the vanilla one is done
+# 96. Rebuild the Far Eastern Fleet (70 days) - the vanilla focus SOV_rebuild_the_far_eastern_fleet, the rewards word for word
+# and the spirit "Modernize the Far Eastern Fleet" of the next vanilla focus (2 years, as in vanilla); skipped if the vanilla one is done
 focus = {
 	id = PUSSR_rebuild_the_far_eastern_fleet
 	icon = GFX_SOV_rebuild_the_far_eastern_fleet_ccp_2d_sov_compatibility
@@ -783,7 +784,48 @@ focus = {
 					}
 				}
 			}
+			if = { # the spirit of the vanilla SOV_modernize_the_far_eastern_fleet, word for word (slide 14, 8 December 2026)
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				add_timed_idea = {
+					idea = SOV_modernize_the_far_eastern_fleet
+					days = 730
+				}
+			}
+			else = {
+				add_timed_idea = {
+					idea = SOV_modernize_the_far_eastern_fleet_vanilla
+					days = 730
+				}
+			}
 		}
+	}
+}
+
+# 129. Pacific Expansion (70 days) - the spirit "Pacific Expansion": the lines of the vanilla SOV_an_empire_in_the_pacific_idea
+# (slide "Ветка флотских фокусов - 1", 8 December 2026); without the claims on China of the vanilla focus
+focus = {
+	id = PUSSR_pacific_expansion
+	icon = GFX_focus_SOV_pacific_empire
+	prerequisite = { focus = PUSSR_rebuild_the_far_eastern_fleet }
+	relative_position_id = PUSSR_critical_theory
+	x = 2
+	y = 21
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available_if_capitulated = no
+
+	bypass = {
+		has_completed_focus = SOV_an_empire_in_the_pacific
+	}
+
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+
+	completion_reward = {
+		add_ideas = PUSSR_pacific_expansion_idea
 	}
 }
 

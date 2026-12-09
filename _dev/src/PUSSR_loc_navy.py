@@ -96,5 +96,13 @@ SECTIONS = [
         ('PUSSR_cost_navy_xp_50_pp_50_tooltip',
          'Стоимость принятия решения: £pol_power  §Y50§! £navy_experience  §Y50§!',
          'It costs £pol_power  §Y50§! £navy_experience  §Y50§! to take the decision'),
+        ('PUSSR_pacific_expansion', 'Экспансия на Тихом океане', 'Pacific Expansion'),
+        ('PUSSR_pacific_expansion_desc',
+         'Возрождённый Тихоокеанский флот должен уметь уходить далеко от своих баз. Мы научим его ходить быстрее и '
+         'дальше, чтобы советский флаг видели во всех водах Тихого океана.',
+         'The reborn Pacific Fleet must be able to sail far from its bases. We will teach it to sail faster and '
+         'farther, so that the Soviet flag is seen in all the waters of the Pacific.'),
+        ('PUSSR_pacific_expansion_idea', '$PUSSR_pacific_expansion$', '$PUSSR_pacific_expansion$'),
+        ('PUSSR_pacific_expansion_idea_desc', '$PUSSR_pacific_expansion_desc$', '$PUSSR_pacific_expansion_desc$'),
     ]),
 ]

@@ -6,6 +6,8 @@
 # (PUSSR_defence_takeover_effect). validate.py checks that no vanilla line is left out.
 #   focus 41  SOV_defense_industry_line_change_production_efficiency_factor +5%
 #   focus 72 (Signals and Supply)  PUSSR_di_supply, PUSSR_di_fuel, PUSSR_di_oos
+#   focus 128 (No Time for Peace)  the four lines of the vanilla idea SOV_no_time_for_peace_idea: PUSSR_di_nuclear_prod,
+#             PUSSR_di_radar_speed, PUSSR_di_rocket_speed, PUSSR_di_reactor_speed
 ###############################################################################
 PUSSR_defence_industry_dynamic_modifier = {
 	enable = { always = yes }
@@ -33,4 +35,8 @@ PUSSR_defence_industry_dynamic_modifier = {
 	supply_consumption_factor = PUSSR_di_supply
 	army_fuel_consumption_factor = PUSSR_di_fuel
 	out_of_supply_factor = PUSSR_di_oos
+	nuclear_production_factor = PUSSR_di_nuclear_prod
+	production_speed_radar_station_factor = PUSSR_di_radar_speed
+	production_speed_rocket_site_factor = PUSSR_di_rocket_speed
+	production_speed_nuclear_reactor_factor = PUSSR_di_reactor_speed
 }

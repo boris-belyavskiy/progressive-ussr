@@ -73,6 +73,17 @@ SECTIONS = [
         ('PUSSR_atomic_bomb_project', '$SOV_soviet_atomic_bomb_project$', '$SOV_soviet_atomic_bomb_project$'),
         ('PUSSR_atomic_bomb_project_desc', '$SOV_soviet_atomic_bomb_project_desc$',
          '$SOV_soviet_atomic_bomb_project_desc$'),
+        ('PUSSR_no_time_for_peace', '$SOV_no_time_for_peace$', '$SOV_no_time_for_peace$'),
+        ('PUSSR_no_time_for_peace_desc', '$SOV_no_time_for_peace_desc$', '$SOV_no_time_for_peace_desc$'),
+        ('PUSSR_no_time_for_peace_tt',
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15,0%§! '
+         '\n$modifier_production_speed_radar_station_factor$: §G+10,0%§! '
+         '\n$modifier_production_speed_rocket_site_factor$: §G+10,0%§! '
+         '\n$modifier_production_speed_nuclear_reactor_factor$: §G+10,0%§!\n',
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15.0%§! '
+         '\n$modifier_production_speed_radar_station_factor$: §G+10.0%§! '
+         '\n$modifier_production_speed_rocket_site_factor$: §G+10.0%§! '
+         '\n$modifier_production_speed_nuclear_reactor_factor$: §G+10.0%§!\n'),
         ('PUSSR_northern_logistics', 'Логистика Севера', 'Logistics of the North'),
         ('PUSSR_northern_logistics_desc',
          'Порты, лес и никель Севера связаны с остальной страной единственной веткой Мурманской дороги. Мы '

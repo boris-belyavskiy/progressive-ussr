@@ -124,4 +124,28 @@ ideas = {
 			ai_will_do = { factor = 0 }
 		}
 	}
+
+	country = {
+		# focus 127 "Development of Hydropower": the vanilla SOV_transformation_of_nature, renamed "Hydropower" (the author,
+		# slide "Ветка экономических фокусов - 3", 8 December 2026)
+		PUSSR_hydropower_idea = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				tag = SOV
+			}
+
+			picture = SOV_transformation_of_nature
+
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.06
+				global_building_slots = 1
+			}
+		}
+	}
 }

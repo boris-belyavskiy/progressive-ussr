@@ -905,3 +905,138 @@ focus = {
 		}
 	}
 }
+
+# 127. Development of Hydropower (70 days) - the vanilla focus SOV_transformation_of_nature: its condition and rewards word
+# for word (slide "Ветка экономических фокусов - 3", 8 December 2026), its spirit is ours, renamed "Hydropower"
+# (PUSSR_hydropower_idea, the same lines); skipped if the vanilla one is done
+focus = {
+	id = PUSSR_hydropower
+	icon = GFX_SOV_transformation_of_nature_ccp_2d_sov_compatibility
+	prerequisite = { focus = PUSSR_privatise_large_industry }
+	relative_position_id = PUSSR_critical_theory
+	x = -14
+	y = 18
+	cost = 10
+
+	ai_will_do = { factor = 0 }
+
+	available = {
+		has_war = no # the economy focuses are for peace only (the author, 5 December)
+		196 = {
+			is_controlled_by_ROOT_or_subject = yes
+		}
+		251 = {
+			is_controlled_by_ROOT_or_subject = yes
+		}
+		217 = {
+			is_controlled_by_ROOT_or_subject = yes
+		}
+		245 = {
+			is_controlled_by_ROOT_or_subject = yes
+		}
+	}
+
+	bypass = {
+		OR = {
+			has_completed_focus = SOV_transformation_of_nature
+			has_completed_focus = SOV_transformation_of_nature_alt
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_leader = {
+						ruling_only = yes
+						character = SOV_iosif_stalin
+					}
+				}
+				set_province_name = {
+					id = 3555
+					name = SOV_stalingrad_hydro_station
+				}
+			}
+			else = {
+				set_province_name = {
+					id = 3555
+					name = SOV_volgograd_hydro_station
+				}
+			}
+			set_province_name = {
+				id = 6275
+				name = SOV_kuybyshev_hydro_station
+			}
+			set_province_name = {
+				id = 737
+				name = SOV_kakhovka_dam
+			}
+			set_province_name = {
+				id = 3478
+				name = SOV_tsimlyanskoye_hydroelectric_station
+			}
+		}
+
+		add_ideas = PUSSR_hydropower_idea
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		217 = {
+			add_building_construction = {
+				type = dam
+				level = 1
+				instant_build = yes
+				province = {
+					id = 3555
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = building_state_modifier|dam
+				INDENT = "    "
+			}
+		}
+		196 = {
+			add_building_construction = {
+				type = dam
+				level = 1
+				instant_build = yes
+				province = {
+					id = 737
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = building_state_modifier|dam
+				INDENT = "    "
+			}
+		}
+		245 = {
+			add_building_construction = {
+				type = dam
+				level = 1
+				instant_build = yes
+				province = {
+					id = 3478
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = building_state_modifier|dam
+				INDENT = "    "
+			}
+		}
+		251 = {
+			add_building_construction = {
+				type = dam
+				level = 1
+				instant_build = yes
+				province = {
+					id = 6275
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = building_state_modifier|dam
+				INDENT = "    "
+			}
+		}
+	}
+}
