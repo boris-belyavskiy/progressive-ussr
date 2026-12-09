@@ -640,6 +640,24 @@ def main():
             for (x1, a), (x2, b) in zip(row, row[1:]):
                 if 0 < x2 - x1 < FOCUS_GAP and (a.startswith('PUSSR_') or b.startswith('PUSSR_')):
                     err(f'our tree: {a} and {b} (row {y}) stand closer than {FOCUS_GAP} columns: their plates overlap')
+        # an arrow: the game forks it right under the parent and runs it down the column of the child (Н-30, 08.12.2026),
+        # so a card standing in that column between the two rows looks linked to it. The crossings Boris drew on purpose
+        # (slides "Дизайн расположения фокусов"): 5 -> 6 behind 4, the squares 34-37 and 59-62
+        drawn = {('PUSSR_political_purge_campaign', 'PUSSR_civic_rating'),
+                 ('PUSSR_modernise_railways', 'PUSSR_southern_development'),
+                 ('PUSSR_modernise_railways', 'PUSSR_far_east_development'),
+                 ('PUSSR_doctrine_review', 'PUSSR_study_american_experience'),
+                 ('PUSSR_doctrine_review', 'PUSSR_study_german_experience')}
+        for fid, (cx, cy) in shown.items():
+            if not fid.startswith('PUSSR_') or fid not in mine:
+                continue
+            for parent in {x for g in get(mine[fid], 'prerequisite') for x in get(g, 'focus')}:
+                if parent not in shown or (parent, fid) in drawn:
+                    continue
+                py_ = shown[parent][1]
+                through = [o for o, (ox, oy) in shown.items() if ox == cx and py_ < oy < cy and o not in (fid, parent)]
+                if through:
+                    err(f'our tree: the arrow {parent} -> {fid} runs through the card of {through[0]}')
         xs, ys = [x for x, y in shown.values()], [y for x, y in shown.values()]
         win = first(our_tree, 'continuous_focus_position', [])
         wx, wy = int(first(win, 'x', 0)), int(first(win, 'y', 0))

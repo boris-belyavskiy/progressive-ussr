@@ -1012,6 +1012,26 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR replace second_five_year_plan: its own lines stay: NOT true"
 				}
+				complete_national_focus = PUSSR_hydropower # focus 127 (08.12.2026)
+			}
+
+			# ---- step 8: focus 127: our spirit "Hydropower" instead of the vanilla one, four dams
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 8 } }
+				if = {
+					limit = { has_idea = PUSSR_hydropower_idea NOT = { has_idea = SOV_transformation_of_nature } }
+					log = "PUSSRTEST L ok: focus 127: the spirit Hydropower, not the vanilla Transformation of Nature"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 127: the spirit Hydropower, not the vanilla Transformation of Nature: NOT true"
+				}
+				if = {
+					limit = { 217 = { dam > 0 } 196 = { dam > 0 } 245 = { dam > 0 } 251 = { dam > 0 } }
+					log = "PUSSRTEST L ok: focus 127: dams in 217, 196, 245, 251"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 127: dams in 217, 196, 245, 251: NOT true"
+				}
 				log = "PUSSRTEST L done"
 			}
 		}

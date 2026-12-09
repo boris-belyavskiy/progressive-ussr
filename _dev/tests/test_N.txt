@@ -412,6 +412,33 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 56: railways in Turkmenia and the mountains (584, 588): NOT true"
 				}
+				# focus 128 (08.12.2026): the baseline of its four lines, then the focus
+				set_variable = { PUSSR_t_nuc0 = modifier@nuclear_production_factor }
+				set_variable = { PUSSR_t_rock0 = modifier@production_speed_rocket_site_factor }
+				complete_national_focus = PUSSR_no_time_for_peace
+			}
+
+			# ---- step 9: focus 128 in force: the lines of the vanilla idea are in our spirit, the vanilla idea is not there
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 9 } }
+				set_temp_variable = { t_d = modifier@nuclear_production_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_nuc0 }
+				set_temp_variable = { t_r = modifier@production_speed_rocket_site_factor }
+				subtract_from_temp_variable = { t_r = PUSSR_t_rock0 }
+				if = {
+					limit = { check_variable = { t_d > 0.1485 } check_variable = { t_d < 0.1515 } check_variable = { t_r > 0.0985 } check_variable = { t_r < 0.1015 } }
+					log = "PUSSRTEST N ok: focus 128: nuclear bomb production +15%, rocket sites +10% in force"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 128: nuclear bomb production +15%, rocket sites +10% in force: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_di_radar_speed > 0.0985 } check_variable = { PUSSR_di_reactor_speed > 0.0985 } NOT = { has_idea = SOV_no_time_for_peace_idea } has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier } }
+					log = "PUSSRTEST N ok: focus 128: radar stations and reactors +10% in our spirit, no vanilla idea"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 128: radar stations and reactors +10% in our spirit, no vanilla idea: NOT true"
+				}
 				log = "PUSSRTEST N done"
 			}
 		}

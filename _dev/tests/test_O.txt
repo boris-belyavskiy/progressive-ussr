@@ -1,0 +1,235 @@
+# TEMPORARY integration test (never ships with the mod): focus 130 "One Family of Peoples" and the decisions
+# "Integration of the People" (08.12.2026, plan of the architect). Run as LUX, speed 4, about 240 s: the AI of the USSR
+# takes the decision by the test hooks, so that the cost and the days taken from the variables of the people are seen.
+# Lessons of the first runs (08.12.2026): the game sets up the compliance of a new state only the next day (set_compliance
+# in the tick of the annexation does nothing), and the AI of the USSR releases an annexed people as its puppet within a
+# week or two ("Soviet Finland"): the scenario annexes Estonia again whenever it exists and sets the compliance every day.
+# Week 1: the baseline of the daily compliance gain; focus 130 (+0.01 to the Comintern); Estonia annexed.
+# Week 2: the line in force (+0.01); the Estonian states at compliance 85, Tallinn (812) at 70: the Estonian people is
+# not ready and not in the array; Poland is not in it either.
+# Week 3: every Estonian state at 85: the people is ready, in the array, its count, cost and days are 1, 5 and 7 per state
+# that is not a Soviet core. Then the route: political power is topped up every day till the AI takes the decision; on
+# that day it drops by the cost; the states become Soviet cores after the days (one day either way), the people is no
+# longer ready (the decision is hidden). "O done" at the end.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST O start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				complete_national_focus = PUSSR_comintern
+				set_variable = { PUSSR_t_step = 0 }
+				set_variable = { PUSSR_t_day = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			# ---- week 1: baseline, focus 130, Estonia annexed
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				set_variable = { PUSSR_t_cg0 = modifier@compliance_gain }
+				log = "PUSSRTEST O before focus 130: daily compliance gain [?PUSSR_t_cg0]"
+				complete_national_focus = PUSSR_family_of_nations
+				if = {
+					limit = { check_variable = { PUSSR_ci_compliance > 0.0099 } check_variable = { PUSSR_ci_compliance < 0.0101 } }
+					log = "PUSSRTEST O ok: focus 130 adds 0.01 to the Comintern"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 130 adds 0.01 to the Comintern: NOT true (got [?PUSSR_ci_compliance])"
+				}
+				annex_country = { target = EST transfer_troops = yes }
+				812 = { set_state_flag = PUSSR_t_low }
+				set_country_flag = PUSSR_t_keep # the daily part keeps Estonia ours and its compliance set
+			}
+
+			# ---- week 2: the line in force; Estonia with Tallinn at compliance 70 is not ready
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				set_temp_variable = { t_d = modifier@compliance_gain }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cg0 }
+				if = {
+					limit = { check_variable = { t_d > 0.0099 } check_variable = { t_d < 0.0101 } }
+					log = "PUSSRTEST O ok: the daily compliance gain in force +0.01 (now [?modifier@compliance_gain])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the daily compliance gain in force +0.01: NOT true (got [?t_d])"
+				}
+				PUSSR_ci_refresh_int_nations_effect = yes
+				if = {
+					limit = { EST = { NOT = { is_in_array = { array = SOV.PUSSR_ci_int_nations value = THIS } } PUSSR_ci_int_ready = no } }
+					log = "PUSSRTEST O ok: Estonia with Tallinn at compliance 70 is not ready and not in the array"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Estonia with Tallinn at compliance 70 is not ready and not in the array: NOT true (Tallinn: [812.Owner.GetName])"
+				}
+				if = {
+					limit = { POL = { NOT = { is_in_array = { array = SOV.PUSSR_ci_int_nations value = THIS } } } }
+					log = "PUSSRTEST O ok: Poland (its states its own) is not in the array"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Poland (its states its own) is not in the array: NOT true"
+				}
+				every_state = {
+					limit = { has_state_flag = PUSSR_t_low }
+					clr_state_flag = PUSSR_t_low
+				}
+			}
+
+			# ---- week 3: Estonia ready; the route for the AI
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				set_temp_variable = { t_n = 0 }
+				set_temp_variable = { t_own = 0 }
+				set_temp_variable = { t_c80 = 0 }
+				EST = {
+					every_core_state = {
+						limit = { NOT = { is_core_of = SOV } }
+						add_to_temp_variable = { t_n = 1 }
+						if = { limit = { is_owned_and_controlled_by = SOV } add_to_temp_variable = { t_own = 1 } }
+						if = { limit = { compliance > 79 } add_to_temp_variable = { t_c80 = 1 } }
+					}
+				}
+				log = "PUSSRTEST O Estonia's states: [?t_n], owned and controlled by us [?t_own], compliance > 79 [?t_c80]"
+				PUSSR_ci_refresh_int_nations_effect = yes
+				if = {
+					limit = { EST = { is_in_array = { array = SOV.PUSSR_ci_int_nations value = THIS } PUSSR_ci_int_ready = yes } }
+					log = "PUSSRTEST O ok: Estonia with every state at compliance 85 is ready and in the array"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Estonia with every state at compliance 85 is ready and in the array: NOT true"
+				}
+				set_temp_variable = { t_c = t_n }
+				multiply_temp_variable = { t_c = 5 }
+				set_temp_variable = { t_w = t_n }
+				multiply_temp_variable = { t_w = 7 }
+				set_variable = { PUSSR_t_cost = t_c }
+				set_variable = { PUSSR_t_days = t_w }
+				if = {
+					limit = {
+						check_variable = { EST.PUSSR_ci_int_n = t_n }
+						check_variable = { EST.PUSSR_ci_int_cost = t_c }
+						check_variable = { EST.PUSSR_ci_int_days = t_w }
+					}
+					log = "PUSSRTEST O ok: Estonia: [?t_n] states, cost [?t_c], days [?t_w]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Estonia: [?t_n] states, cost [?t_c], days [?t_w]: NOT true (got [?EST.PUSSR_ci_int_n], [?EST.PUSSR_ci_int_cost], [?EST.PUSSR_ci_int_days])"
+				}
+				add_political_power = 300
+				set_variable = { PUSSR_t_pp_prev = political_power }
+				set_country_flag = PUSSR_test_route
+				set_country_flag = PUSSR_test_dec_ci_integrate_nation
+				set_country_flag = PUSSR_t_watch
+				log = "PUSSRTEST O the route is on: the AI may take the decision (political power [?political_power])"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			# keep Estonia ours (the AI releases it as a puppet) and its compliance set; Tallinn at 70 in week 2
+			if = {
+				limit = { has_country_flag = PUSSR_t_keep NOT = { has_country_flag = PUSSR_t_finished } }
+				if = {
+					limit = { country_exists = EST }
+					annex_country = { target = EST transfer_troops = yes }
+					log = "PUSSRTEST O note: the AI released Estonia, the scenario annexes it again"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_t_taken } }
+					EST = {
+						every_core_state = {
+							limit = { is_owned_by = SOV NOT = { is_core_of = SOV } }
+							if = {
+								limit = { has_state_flag = PUSSR_t_low }
+								set_compliance = 70
+							}
+							else = {
+								set_compliance = 85
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_t_watch }
+				add_to_variable = { PUSSR_t_day = 1 }
+				# the day the decision is taken: political power drops by the cost (less one day of gain)
+				if = {
+					limit = { EST = { has_country_flag = PUSSR_ci_int_running } NOT = { has_country_flag = PUSSR_t_taken } }
+					set_country_flag = PUSSR_t_taken
+					set_variable = { PUSSR_t_start = PUSSR_t_day }
+					set_temp_variable = { t_d = PUSSR_t_pp_prev }
+					subtract_from_temp_variable = { t_d = political_power }
+					set_temp_variable = { t_min = PUSSR_t_cost }
+					subtract_from_temp_variable = { t_min = 5 }
+					if = {
+						limit = { check_variable = { t_d > t_min } }
+						log = "PUSSRTEST O ok: the decision is taken on day [?PUSSR_t_day], political power -[?t_d] (cost [?PUSSR_t_cost])"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the decision is taken: political power drops by the cost [?PUSSR_t_cost]: NOT true (drop [?t_d])"
+					}
+				}
+				# the end: the states are Soviet cores after the days of the decision
+				if = {
+					limit = {
+						has_country_flag = PUSSR_t_taken
+						NOT = { has_country_flag = PUSSR_t_finished }
+						EST = { all_core_state = { is_core_of = SOV } }
+					}
+					set_country_flag = PUSSR_t_finished
+					set_temp_variable = { t_d = PUSSR_t_day }
+					subtract_from_temp_variable = { t_d = PUSSR_t_start }
+					set_temp_variable = { t_lo = PUSSR_t_days }
+					subtract_from_temp_variable = { t_lo = 2 }
+					set_temp_variable = { t_hi = PUSSR_t_days }
+					add_to_temp_variable = { t_hi = 2 }
+					if = {
+						limit = { check_variable = { t_d > t_lo } check_variable = { t_d < t_hi } }
+						log = "PUSSRTEST O ok: the states are Soviet cores after [?t_d] days (expected [?PUSSR_t_days])"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the states are Soviet cores after [?PUSSR_t_days] days: NOT true (after [?t_d])"
+					}
+					if = {
+						limit = { EST = { PUSSR_ci_int_ready = no NOT = { has_country_flag = PUSSR_ci_int_running } } }
+						log = "PUSSRTEST O ok: after the integration the Estonian people is not ready (the decision is hidden)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR after the integration the Estonian people is not ready: NOT true"
+					}
+					clr_country_flag = PUSSR_test_route
+					clr_country_flag = PUSSR_test_dec_ci_integrate_nation
+					log = "PUSSRTEST O done"
+				}
+				# deadlines
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_t_taken } check_variable = { PUSSR_t_day = 30 } }
+					log = "PUSSRTEST ERROR the AI takes the decision within 30 days: NOT true (political power [?political_power])"
+				}
+				set_temp_variable = { t_late = PUSSR_t_start }
+				add_to_temp_variable = { t_late = PUSSR_t_days }
+				add_to_temp_variable = { t_late = 10 }
+				if = {
+					limit = {
+						has_country_flag = PUSSR_t_taken
+						NOT = { has_country_flag = PUSSR_t_finished }
+						check_variable = { PUSSR_t_day = t_late }
+					}
+					log = "PUSSRTEST ERROR the states become Soviet cores within [?PUSSR_t_days] days: NOT true (day [?PUSSR_t_day])"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_t_taken } check_variable = { political_power < 150 } }
+					add_political_power = 200
+				}
+				set_variable = { PUSSR_t_pp_prev = political_power }
+			}
+		}
+	}
+}

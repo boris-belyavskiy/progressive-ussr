@@ -365,6 +365,26 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR after all focuses our spirit Red Fleet is still the only one: NOT true"
 				}
+				if = {
+					limit = { OR = { has_idea = SOV_modernize_the_far_eastern_fleet has_idea = SOV_modernize_the_far_eastern_fleet_vanilla } }
+					log = "PUSSRTEST R ok: focus 96: the spirit Modernize the Far Eastern Fleet (08.12.2026)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 96: the spirit Modernize the Far Eastern Fleet (08.12.2026): NOT true"
+				}
+				complete_national_focus = PUSSR_pacific_expansion
+			}
+
+			# ---- step 25: focus 129
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 25 } }
+				if = {
+					limit = { has_idea = PUSSR_pacific_expansion_idea NOT = { has_idea = SOV_an_empire_in_the_pacific_idea } }
+					log = "PUSSRTEST R ok: focus 129: the spirit Pacific Expansion"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 129: the spirit Pacific Expansion: NOT true"
+				}
 				log = "PUSSRTEST R done"
 			}
 		}
