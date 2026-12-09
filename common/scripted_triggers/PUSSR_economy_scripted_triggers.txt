@@ -111,3 +111,26 @@ PUSSR_pick_state_first = {
 		}
 	}
 }
+
+# COUNTRY scope (the Soviet Union): a country of our faction is not yet in the joint research group of the academies
+# of sciences (the decision "Invite to the Joint Research Group", the author, 9 December, 4-2). The group is the
+# Soviet one under the communist government and the imperial one otherwise, as at the vanilla focus
+# SOV_the_ussr_academy_of_sciences
+PUSSR_has_ally_outside_research_group = {
+	OR = {
+		AND = {
+			has_government = communism
+			any_other_country = {
+				is_in_faction_with = SOV
+				NOT = { is_in_tech_sharing_group = SOV_soviet_academies_of_sciences_joint_program }
+			}
+		}
+		AND = {
+			NOT = { has_government = communism }
+			any_other_country = {
+				is_in_faction_with = SOV
+				NOT = { is_in_tech_sharing_group = SOV_imperial_academies_of_sciences_joint_program }
+			}
+		}
+	}
+}

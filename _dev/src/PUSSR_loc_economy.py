@@ -222,6 +222,17 @@ SECTIONS = [
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES)),
          'Add §Y1 building slot§! and §Y1 Civilian Factory§! in every state developed by the previous focuses.'
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES))),
+        # the decision of the academies (the author, 9 December, 4-2)
+        ('PUSSR_invite_research_group', 'Пригласить в группу совместных исследований',
+         'Invite to the Joint Research Group'),
+        ('PUSSR_invite_research_group_desc',
+         'Союзники по альянсу ещё не вошли в нашу группу совместных исследований академий наук. Пригласим их: '
+         'исследования участников группы пойдут быстрее.',
+         'Our allies are not yet in our joint research group of the academies of sciences. Let us invite them: the '
+         'research of the members of the group will go faster.'),
+        ('PUSSR_invite_research_group_tt',
+         'Все страны нашего альянса вступят в группу совместных исследований академий наук',
+         'Every country of our faction joins the joint research group of the academies of sciences'),
         # the condition on the factories (the author, 9 December, 4-1 and 00-4): the number, and how many there are now;
         # (the vanilla form of such a line: nsb_focus_l_russian.yml, "... (now [?ROOT.num_of_controlled_factories])")
         *[(f'PUSSR_need_factories_{n}_tt',

@@ -1153,7 +1153,6 @@ technologies = {
 			cat_fortification
 		}
 
-		special_project_specialization = { PUSSR_specialization_socioeconomic } # PUSSR
 	}
 
 
@@ -1186,7 +1185,6 @@ technologies = {
 		}
 		
 
-		special_project_specialization = { PUSSR_specialization_socioeconomic } # PUSSR
 	}
 
 	land_fort_tech_2 = {
@@ -1209,7 +1207,6 @@ technologies = {
 		}
 		
 
-		special_project_specialization = { PUSSR_specialization_socioeconomic } # PUSSR
 	}
 
 
@@ -1239,7 +1236,6 @@ technologies = {
 		}
 		
 
-		special_project_specialization = { PUSSR_specialization_socioeconomic } # PUSSR
 	}
 
 	coastal_fort_tech_2 = {
@@ -1262,7 +1258,6 @@ technologies = {
 		}
 		
 
-		special_project_specialization = { PUSSR_specialization_socioeconomic } # PUSSR
 	}
 
 
@@ -1337,7 +1332,7 @@ technologies = {
 		categories = {
 			rocketry
 		}
-		special_project_specialization = { specialization_air  PUSSR_specialization_socioeconomic }
+		special_project_specialization = { specialization_air }
 	}
 	
 	rocket_engines = {
@@ -1406,7 +1401,7 @@ technologies = {
 			}
 		}
 
-		special_project_specialization = { specialization_air  PUSSR_specialization_socioeconomic }
+		special_project_specialization = { specialization_air }
 
 		is_special_project_tech = yes
 
@@ -1467,7 +1462,7 @@ technologies = {
 			has_dlc = "By Blood Alone"
 		}
 
-		special_project_specialization = { specialization_air  PUSSR_specialization_socioeconomic }
+		special_project_specialization = { specialization_air }
 
 		is_special_project_tech = yes
 		
@@ -1504,7 +1499,7 @@ technologies = {
 			}
 		}
 
-		special_project_specialization = { specialization_air  PUSSR_specialization_socioeconomic }
+		special_project_specialization = { specialization_air }
 		
 		is_special_project_tech = yes
 
@@ -1913,7 +1908,7 @@ technologies = {
 			}
 		}
 
-		special_project_specialization = { specialization_air  PUSSR_specialization_socioeconomic }
+		special_project_specialization = { specialization_air }
 
 		is_special_project_tech = yes
 				
@@ -1958,7 +1953,7 @@ technologies = {
 			}
 		}
 
-		special_project_specialization = { specialization_air  PUSSR_specialization_socioeconomic }
+		special_project_specialization = { specialization_air }
 
 		is_special_project_tech = yes
 				

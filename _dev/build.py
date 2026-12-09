@@ -545,6 +545,17 @@ SOCIO_TECHS = {
     'industry.txt': ('industry_folder', 43, 0, 0),
     'electronic_mechanical_engineering.txt': ('electronics_folder', 33, 19, 5),
 }
+# The technologies of the tab "Electronics" that do NOT give progress to our area (the author, 9 December, 4-3: "the
+# construction of rockets and fortifications gives no progress to the socio-economic development"): the fortification
+# technologies and the rocket ones. They are counted above as before; build.py stops if one of them is gone
+SOCIO_TECHS_EXCLUDED = {
+    'electronic_mechanical_engineering.txt': {
+        'basic_fortification_tech', 'land_fort_tech_1', 'land_fort_tech_2', 'coastal_fort_tech_1',
+        'coastal_fort_tech_2', 'experimental_rockets', 'sp_rockets_improved_guidance', 'sp_rockets_rocket_bomber',
+        'sp_rockets_improved_rocket_bomber', 'sp_rockets_dual_chamber_rocket_engine_1',
+        'sp_rockets_dual_chamber_rocket_engine_2',
+    },
+}
 
 
 def patch_technologies(text, ver, name):
@@ -556,12 +567,17 @@ def patch_technologies(text, ver, name):
     nodes = scan_blocks(text)
     edits = []
     found = with_list = with_two = 0
+    excluded = SOCIO_TECHS_EXCLUDED.get(name, set())
+    seen_excluded = set()
     for tech in (n for n in nodes if n[4] == 1):
         inside = [n for n in nodes if n[4] == 2 and tech[2] < n[2] < tech[3]]
         if not any(n[0] == 'folder' and re.search(r'(?m)^[^#\n]*\bname\s*=\s*%s\b' % folder, text[n[2]:n[3]])
                    for n in inside):
             continue
         found += 1
+        skip = tech[0] in excluded
+        if skip:
+            seen_excluded.add(tech[0])
         spec = [n for n in inside if n[0] == 'special_project_specialization']
         if len(spec) > 1:
             raise SystemExit(f'technologies/{name}: {tech[0]}: two lists of areas - vanilla changed?')
@@ -570,10 +586,13 @@ def patch_technologies(text, ver, name):
             areas = re.sub(r'#[^\n]*', '', text[spec[0][2] + 1:spec[0][3]]).split()
             if len(areas) >= 2:
                 with_two += 1
-            else:
+            elif not skip:
                 edits.append((spec[0][3], spec[0][3], f' {SOCIO_SPEC} '))
-        else:
+        elif not skip:
             edits.append((tech[3], tech[3], f'\tspecial_project_specialization = {{ {SOCIO_SPEC} }} # PUSSR\n\t'))
+    if seen_excluded != excluded:
+        raise SystemExit(f'technologies/{name}: not in the tab: {sorted(excluded - seen_excluded)} - vanilla changed, '
+                         f'review SOCIO_TECHS_EXCLUDED in build.py')
     if (found, with_list, with_two) != (expected, listed, full):
         raise SystemExit(f'technologies/{name}: {found} technologies of {folder}, {with_list} with a list of areas, '
                          f'{with_two} with two; expected {expected}, {listed}, {full} - vanilla changed, review '

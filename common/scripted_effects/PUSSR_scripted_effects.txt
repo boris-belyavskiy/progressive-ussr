@@ -810,6 +810,8 @@ PUSSR_start_civil_war_effect = {
 		navy_ratio = var:pussr_stalin_navy
 		air_ratio = var:pussr_stalin_air
 		keep_political_leader = yes
+		# all the scientists of the experimental facilities stay with us, the player's USSR (the author, 9 December, 1-3)
+		keep_scientists_trigger = { always = yes }
 
 		# --- runs on the Stalinist side ---
 		set_cosmetic_tag = stalinist_soviet_union
@@ -866,6 +868,10 @@ PUSSR_start_civil_war_effect = {
 	}
 
 	hidden_effect = {
+		# The player's USSR takes the look of the vanilla Right Opposition: its colour, its flag, its name "USSR" (the
+		# author, 9 December, 1-2); the look stays after the war, as in vanilla
+		set_cosmetic_tag = SOV_right_opposition
+
 		# Stalin leads the other side (Beriya if Stalin is dead)
 		if = {
 			limit = { has_character = SOV_iosif_stalin }

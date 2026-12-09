@@ -1,0 +1,36 @@
+###############################################################################
+# Progressive USSR - economy direction: decisions
+###############################################################################
+
+# The vanilla category of the decisions of the academies of sciences (SOV_national_academy_of_sciences_dec_cat): our
+# focus "National Academies of Sciences" opens it (build.py patches its condition).
+SOV_national_academy_of_sciences_dec_cat = {
+
+	# "Invite to the Joint Research Group" (the design document "Экономические фокусы и решения", 9 December 2026, 2):
+	# 25 political power; the countries of our faction that are not in the group of the academies of sciences join it
+	# (the vanilla group gives research bonus to every member). Shown while there is such a country: when a new ally
+	# comes it appears again. The AI of the Soviet Union does not take our path
+	PUSSR_invite_research_group = {
+		icon = GFX_decision_SOV_academy_of_sciences
+		allowed = { original_tag = SOV }
+
+		visible = {
+			OR = {
+				has_completed_focus = PUSSR_national_academies
+				has_completed_focus = SOV_national_academies_of_sciences
+			}
+			is_in_faction = yes
+			has_civil_war = no
+			PUSSR_has_ally_outside_research_group = yes
+		}
+
+		cost = 25
+
+		complete_effect = {
+			custom_effect_tooltip = PUSSR_invite_research_group_tt
+			hidden_effect = { PUSSR_invite_research_group_effect = yes }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
