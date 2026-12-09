@@ -6,7 +6,9 @@
 # countries (common/scripted_guis/PUSSR_diplomacy_scripted_gui.txt, as the vanilla ROM_diplomacy_ui_container); the
 # decisions on the countries in the slots stand below it
 PUSSR_comintern_category = {
-	icon = GFX_decision_category_generic_foreign_policy
+	# the icon of the focus "Comintern" and the photograph of the hall (the author, 9 December; _dev/make_icons.py)
+	icon = GFX_decision_category_PUSSR_comintern
+	picture = GFX_decision_cat_picture_PUSSR_comintern
 	priority = 98 # below the agitprop (vanilla 100) and the integration (99); the exercises are below (00-10)
 
 	allowed = {

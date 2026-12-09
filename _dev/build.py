@@ -984,8 +984,15 @@ def gen_gfx():
     goals.append(goal_sprite('PUSSR_denounce_personality_cult'))
     for focus in ('new_constitution_draft', 'central_development', 'southern_development',
                   'study_british_experience', 'study_american_experience',
-                  'study_german_experience', 'study_japanese_experience'):
+                  'study_german_experience', 'study_japanese_experience',
+                  'signals_supply_directorate', 'northern_logistics', 'far_east_logistics', 'central_asia_logistics'):
         goals.append(goal_sprite(f'PUSSR_{focus}'))
+    # the block of decisions "Comintern": its icon (the icon of the focus, _dev/make_icons.py) and its picture (114x101)
+    decisions.append('\t# The block "Comintern" (pictures: _dev/make_icons.py)')
+    decisions.append('\tspriteType = {\n\t\tname = "GFX_decision_category_PUSSR_comintern"\n'
+                     '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_category_comintern.dds"\n\t}')
+    decisions.append('\tspriteType = {\n\t\tname = "GFX_decision_cat_picture_PUSSR_comintern"\n'
+                     '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds"\n\t}')
     for look in ID.LOOKS:
         portraits.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_PUSSR_hero_{look}"\n'
                          f'\t\ttexturefile = "gfx/leaders/SOV/Portrait_PUSSR_hero_{look}.dds"\n\t}}\n'

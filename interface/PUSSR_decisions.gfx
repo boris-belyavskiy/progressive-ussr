@@ -6,6 +6,15 @@ spriteTypes = {
 
 	# Map icons of the opposition with the hero, per look (pictures: _dev/make_portraits.py):
 	# place_hq - HQ building + hero, opposition_state - red flag + hero, hq_marker - working HQ (grey)
+	# The block "Comintern" (pictures: _dev/make_icons.py)
+	spriteType = {
+		name = "GFX_decision_category_PUSSR_comintern"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_category_comintern.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_cat_picture_PUSSR_comintern"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds"
+	}
 	spriteType = {
 		name = "GFX_decision_PUSSR_place_hq_male"
 		texturefile = "gfx/interface/decisions/PUSSR_decision_place_hq_male.dds"

@@ -361,6 +361,16 @@ APPROVED_ART = (
      'gfx/interface/goals/focus_PUSSR_study_german_experience.dds', (100, 88)),
     ('Фокус — Изучить японский опыт.png',
      'gfx/interface/goals/focus_PUSSR_study_japanese_experience.dds', (100, 88)),
+    ('Фокус — Главк связи и снабжения.png',
+     'gfx/interface/goals/focus_PUSSR_signals_supply_directorate.dds', (100, 88)),
+    ('Фокус — Логистика Севера.png',
+     'gfx/interface/goals/focus_PUSSR_northern_logistics.dds', (100, 88)),
+    ('Фокус — Логистика Дальнего Востока.png',
+     'gfx/interface/goals/focus_PUSSR_far_east_logistics.dds', (100, 88)),
+    ('Фокус — Логистика Центральной Азии.png',
+     'gfx/interface/goals/focus_PUSSR_central_asia_logistics.dds', (100, 88)),
+    ('Блок решений — Коминтерн.png',
+     'gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds', (114, 101)),
     ('Гарнизон — Советская культурная интеграция.png',
      'gfx/interface/occupation/PUSSR_cultural_integration.dds', (30, 30)),
     ('Модификатор — План социалистического развития.png',
@@ -378,6 +388,19 @@ APPROVED_ART = (
     ('Чертёж — Кластер здравоохранения.png',
      'gfx/interface/special_project/project_icons/PUSSR_sp_health_cluster.dds', (161, 98)),
 )
+
+
+def comintern_category_icon(game):
+    """The small icon in the corner of the block of decisions "Comintern" (the author, 9 December): the vanilla icon of
+    the focus "Comintern" (goal_generic_support_communism, 94x77) fitted into the size of an icon of a category, 52x40."""
+    with Image.open(os.path.join(game, 'gfx', 'interface', 'goals', 'goal_generic_support_communism.dds')) as src:
+        icon = src.convert('RGBA')
+    h = 40
+    w = round(icon.width * h / icon.height)
+    icon = icon.resize((w, h), Image.Resampling.LANCZOS)
+    canvas = Image.new('RGBA', (52, 40), (0, 0, 0, 0))
+    canvas.alpha_composite(icon, ((52 - w) // 2, 0))
+    save_dds(canvas, os.path.join(MOD, 'gfx', 'interface', 'decisions', 'PUSSR_decision_category_comintern.dds'))
 
 
 def approved_art():
@@ -545,6 +568,7 @@ def main():
     ap.add_argument('--approved-only', action='store_true', help='only export approved project artwork')
     args = ap.parse_args()
     approved_art()
+    comintern_category_icon(args.game)
     if args.approved_only:
         return
     game = args.game

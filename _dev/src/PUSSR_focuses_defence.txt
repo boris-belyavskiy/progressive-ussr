@@ -38,7 +38,7 @@ focus = {
 # 72. Main Directorate of Signals and Supply (35 days) - three lines of the spirit and the reliability of tanks and trucks
 focus = {
 	id = PUSSR_signals_supply_directorate
-	icon = GFX_focus_generic_radio_communication
+	icon = GFX_focus_PUSSR_signals_supply_directorate
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	relative_position_id = PUSSR_critical_theory
 	x = -4
@@ -1058,7 +1058,7 @@ focus = {
 # 53. Logistics of the North (35 days) - a supply hub, railways and anti-air in the North (design document "Оборонные фокусы и решения", 1)
 focus = {
 	id = PUSSR_northern_logistics
-	icon = GFX_focus_generic_railroad
+	icon = GFX_focus_PUSSR_northern_logistics
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -1078,7 +1078,7 @@ focus = {
 # 54. Logistics of the Far East (35 days) - a supply hub, railways and a naval base in the Far East (design document, 2)
 focus = {
 	id = PUSSR_far_east_logistics
-	icon = GFX_focus_generic_railroad
+	icon = GFX_focus_PUSSR_far_east_logistics
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -3
@@ -1098,7 +1098,7 @@ focus = {
 # 56. Logistics of Central Asia (70 days) - supply hubs and railways in Central Asia and Kazakhstan (design document, 3)
 focus = {
 	id = PUSSR_central_asia_logistics
-	icon = GFX_focus_generic_railroad
+	icon = GFX_focus_PUSSR_central_asia_logistics
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -4
