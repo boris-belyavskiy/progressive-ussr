@@ -47,6 +47,11 @@ PUSSR_comintern_spirit_effect = {
 		limit = { NOT = { has_variable = PUSSR_ci_compliance } }
 		set_variable = { PUSSR_ci_compliance = 0 }
 	}
+	if = { # focuses 120 and 122 (slide 16, 8 December 2026): lines of their own, also for a spirit put in place before
+		limit = { NOT = { has_variable = PUSSR_ci_consumer } }
+		set_variable = { PUSSR_ci_consumer = 0 }
+		set_variable = { PUSSR_ci_pp = 0 }
+	}
 	if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier } } }
 		add_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier }

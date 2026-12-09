@@ -522,7 +522,7 @@ focus = {
 }
 
 # 120. Economic Integration Programme (35 days) - opens the decisions "Invite to the Comintern" and "Invite to the
-# Comecon"
+# Comecon"; the Comintern: consumer goods factor -5% (slide 16, 8 December 2026)
 focus = {
 	id = PUSSR_economic_integration
 	icon = GFX_focus_INS_economic_integration
@@ -537,6 +537,11 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_ci_invite_unlocked_tt
 		custom_effect_tooltip = PUSSR_ci_comecon_unlocked_tt
+		custom_effect_tooltip = PUSSR_ci_economic_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_ci_consumer = -0.05 }
+			force_update_dynamic_modifier = yes
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -568,7 +573,7 @@ focus = {
 }
 
 # 122. Standardised Integration Protocols (35 days) - opens the decisions "Invitation to Integration" and "Sovietise
-# the Economy"; after both 119 and 120
+# the Economy"; after both 119 and 120; the Comintern: political power gain +5% (slide 16, 8 December 2026)
 focus = {
 	id = PUSSR_integration_protocols
 	icon = GFX_goal_generic_major_alliance
@@ -584,6 +589,11 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_ci_integration_unlocked_tt
 		custom_effect_tooltip = PUSSR_ci_sovietise_unlocked_tt
+		custom_effect_tooltip = PUSSR_ci_protocols_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_ci_pp = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }

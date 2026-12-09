@@ -177,6 +177,7 @@ on_actions = {
 				set_temp_variable = { t_d = modifier@send_volunteer_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_vol0 }
 				log = "PUSSRTEST Z volunteer divisions in force: [?t_d] (expected 0.5), tension [?modifier@send_volunteers_tension], ideology [?modifier@boost_ideology_mission_factor], resistance [?modifier@boost_resistance_factor], counter intelligence [?modifier@intelligence_agency_defense]"
+				set_variable = { PUSSR_t_cgf0 = modifier@consumer_goods_factor }
 				complete_national_focus = PUSSR_military_cooperation
 				complete_national_focus = PUSSR_economic_integration
 			}
@@ -192,6 +193,16 @@ on_actions = {
 					log = "PUSSRTEST ERROR focus 119: propaganda +25%: NOT true"
 				}
 				log = "PUSSRTEST Z propaganda in force: [?modifier@propaganda_mission_factor]"
+				set_temp_variable = { t_d = modifier@consumer_goods_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_cgf0 }
+				if = {
+					limit = { check_variable = { PUSSR_ci_consumer > -0.0501 } check_variable = { PUSSR_ci_consumer < -0.0499 } check_variable = { t_d > -0.0501 } check_variable = { t_d < -0.0499 } }
+					log = "PUSSRTEST Z ok: focus 120: the consumer goods factor -5% in force"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 120: the consumer goods factor -5% in force: NOT true (variable [?PUSSR_ci_consumer], in force [?t_d])"
+				}
+				set_variable = { PUSSR_t_ppf0 = modifier@political_power_factor }
 				complete_national_focus = PUSSR_integration_protocols
 				complete_national_focus = PUSSR_internationalise_experience
 			}
@@ -199,6 +210,15 @@ on_actions = {
 			# ---- step 6: 123 in force; the law, 108 and 114 (Mongolia: option a by the test flag)
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 6 } }
+				set_temp_variable = { t_d = modifier@political_power_factor }
+				subtract_from_temp_variable = { t_d = PUSSR_t_ppf0 }
+				if = {
+					limit = { check_variable = { PUSSR_ci_pp > 0.0499 } check_variable = { PUSSR_ci_pp < 0.0501 } check_variable = { t_d > 0.0495 } check_variable = { t_d < 0.0505 } }
+					log = "PUSSRTEST Z ok: focus 122: the political power gain +5% in force"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 122: the political power gain +5% in force: NOT true (variable [?PUSSR_ci_pp], in force [?t_d])"
+				}
 				if = {
 					limit = {
 						check_variable = { PUSSR_ci_autonomy > -0.5001 } check_variable = { PUSSR_ci_autonomy < -0.4999 }

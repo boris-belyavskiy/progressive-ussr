@@ -792,6 +792,8 @@
  PUSSR_ci_cooperation_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_PROPAGANDA_MISSION_FACTOR$: §G+25%§!"
  PUSSR_ci_volunteers_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nУровень напряжённости для отправки добровольцев: §G-100%§!"
  PUSSR_ci_experience_tt:0 "$PUSSR_comintern_intro$\nЕжедневный прирост автономии субъектов: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nСтоимость марионеток на мирной конференции: §G-15%§!"
+ PUSSR_ci_economic_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_CONSUMER_GOODS_FACTOR$: §G-5%§!"
+ PUSSR_ci_protocols_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!"
  PUSSR_family_of_nations:0 "Единая семья народов"
  PUSSR_family_of_nations_desc:0 "Народы, которые живут в Союзе, должны стать его полноправными гражданами, а не подданными. Мы откроем им дорогу в советские школы, на заводы и в органы власти, и каждый край, принявший советский уклад, войдёт в единую семью народов."
  PUSSR_ci_family_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"

@@ -147,6 +147,12 @@ SECTIONS = [
          '$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nСтоимость марионеток на мирной конференции: §G-15%§!',
          _INTRO[1] + 'Daily subject autonomy gain: §G-0.50§!\n'
          '$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nPuppets at the peace conference cost: §G-15%§!'),
+        ('PUSSR_ci_economic_tt',
+         _INTRO[0] + '$MODIFIER_CONSUMER_GOODS_FACTOR$: §G-5%§!',
+         _INTRO[1] + '$MODIFIER_CONSUMER_GOODS_FACTOR$: §G-5%§!'),
+        ('PUSSR_ci_protocols_tt',
+         _INTRO[0] + '$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!',
+         _INTRO[1] + '$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!'),
         ('PUSSR_family_of_nations', 'Единая семья народов', 'One Family of Peoples'),
         ('PUSSR_family_of_nations_desc',
          'Народы, которые живут в Союзе, должны стать его полноправными гражданами, а не подданными. Мы откроем им '

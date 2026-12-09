@@ -792,6 +792,8 @@
  PUSSR_ci_cooperation_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_PROPAGANDA_MISSION_FACTOR$: §G+25%§!"
  PUSSR_ci_volunteers_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nWorld tension required to send volunteers: §G-100%§!"
  PUSSR_ci_experience_tt:0 "$PUSSR_comintern_intro$\nDaily subject autonomy gain: §G-0.50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nPuppets at the peace conference cost: §G-15%§!"
+ PUSSR_ci_economic_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_CONSUMER_GOODS_FACTOR$: §G-5%§!"
+ PUSSR_ci_protocols_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!"
  PUSSR_family_of_nations:0 "One Family of Peoples"
  PUSSR_family_of_nations_desc:0 "The peoples who live in the Union must become its full citizens, not its subjects. We will open to them the way to Soviet schools, factories and organs of power, and every land that has accepted the Soviet way of life will join the one family of peoples."
  PUSSR_ci_family_tt:0 "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!"
