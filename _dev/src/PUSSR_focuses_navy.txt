@@ -25,7 +25,7 @@ focus = {
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
-	y = 17
+	y = 16
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -75,7 +75,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
-	y = 19
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -98,7 +98,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
-	y = 18
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -254,7 +254,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
-	y = 18
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -354,7 +354,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 4
-	y = 18
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -494,7 +494,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
-	y = 18
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -592,7 +592,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 7
-	y = 19
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -653,7 +653,7 @@ focus = {
 	prerequisite = { focus = PUSSR_reinforce_western_naval_bases focus = PUSSR_reinforce_northern_naval_bases focus = PUSSR_reinforce_southern_naval_bases focus = PUSSR_reinforce_eastern_naval_bases }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
-	y = 19
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -716,7 +716,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_shipbuilding_plants }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
-	y = 20
+	y = 19
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -807,11 +807,11 @@ focus = {
 # (slide "Ветка флотских фокусов - 1", 8 December 2026); without the claims on China of the vanilla focus
 focus = {
 	id = PUSSR_pacific_expansion
-	icon = GFX_focus_SOV_pacific_empire
+	icon = GFX_SOV_the_fight_for_the_pacific_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_rebuild_the_far_eastern_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
-	y = 21
+	y = 20
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -837,7 +837,7 @@ focus = {
 	prerequisite = { focus = PUSSR_naval_projects_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -929,7 +929,7 @@ focus = {
 	prerequisite = { focus = PUSSR_pc_of_the_ussr_navy }
 	relative_position_id = PUSSR_critical_theory
 	x = 5
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -990,7 +990,7 @@ focus = {
 	prerequisite = { focus = PUSSR_pc_of_the_ussr_navy }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1052,7 +1052,7 @@ focus = {
 	prerequisite = { focus = PUSSR_surface_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 4
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1167,7 +1167,7 @@ focus = {
 	prerequisite = { focus = PUSSR_surface_warfare focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1306,7 +1306,7 @@ focus = {
 	prerequisite = { focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 8
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1365,7 +1365,7 @@ focus = {
 	prerequisite = { focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 10
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1422,7 +1422,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_aircraft_industry focus = PUSSR_intensify_pilot_training_program } # arrows from 81 and 82 (slide "Дизайн расположения фокусов - 4")
 	relative_position_id = PUSSR_critical_theory
 	x = -1
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1720,7 +1720,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_morskaya_aviatsiya }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
-	y = 22
+	y = 21
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -1747,7 +1747,7 @@ focus = {
 	prerequisite = { focus = PUSSR_an_oceangoing_navy }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
-	y = 22
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -1780,7 +1780,7 @@ focus = {
 	prerequisite = { focus = PUSSR_advanced_maneuvers }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
-	y = 23
+	y = 22
 	cost = 5
 
 	ai_will_do = { factor = 0 }

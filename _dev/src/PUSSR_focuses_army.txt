@@ -15,10 +15,10 @@
 # 42. Amnesty of Repressed Officers (35 days) - our spirit "The Red Army"; the commanders lose "Cowed by Stalin"
 focus = {
 	id = PUSSR_officer_amnesty
-	icon = GFX_SOV_rehabilitated_military_ccp_2d_sov_compatibility
+	icon = GFX_focus_SOV_restore_cossack_units
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = 9
 	y = 9
 	cost = 5
 
@@ -53,7 +53,7 @@ focus = {
 	icon = GFX_SOV_strengthen_the_mobilization_plan_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
+	x = 9
 	y = 10
 	cost = 10
 
@@ -84,7 +84,7 @@ focus = {
 	icon = GFX_SOV_swap_to_political_advisors_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
+	x = 13
 	y = 12
 	cost = 10
 
@@ -113,7 +113,7 @@ focus = {
 	icon = GFX_focus_generic_military_mission
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
-	x = 7
+	x = 6
 	y = 11
 	cost = 5
 
@@ -150,11 +150,11 @@ focus = {
 
 focus = {
 	id = PUSSR_study_american_experience
-	icon = GFX_focus_generic_advanced_military_studies
+	icon = GFX_focus_generic_befriend_usa
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
-	x = 7
-	y = 12
+	x = 8
+	y = 11
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -193,8 +193,8 @@ focus = {
 	icon = GFX_focus_generic_tank_assault
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
-	x = 9
-	y = 12
+	x = 10
+	y = 11
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -233,7 +233,7 @@ focus = {
 	icon = GFX_focus_generic_soldier_salute
 	prerequisite = { focus = PUSSR_doctrine_review }
 	relative_position_id = PUSSR_critical_theory
-	x = 9
+	x = 12
 	y = 11
 	cost = 5
 
@@ -275,8 +275,8 @@ focus = {
 	icon = GFX_focus_generic_army_doctrines_2
 	prerequisite = { focus = PUSSR_study_british_experience focus = PUSSR_study_american_experience focus = PUSSR_study_german_experience focus = PUSSR_study_japanese_experience }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 13
+	x = 9
+	y = 12
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -320,8 +320,8 @@ focus = {
 	icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_new_army_doctrine }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 14
+	x = 9
+	y = 13
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -375,8 +375,8 @@ focus = {
 	icon = GFX_focus_generic_military_academy
 	prerequisite = { focus = PUSSR_army_reorganisation }
 	relative_position_id = PUSSR_critical_theory
-	x = 7
-	y = 15
+	x = 8
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -401,8 +401,8 @@ focus = {
 	icon = GFX_focus_generic_tank_air_support
 	prerequisite = { focus = PUSSR_army_reorganisation }
 	relative_position_id = PUSSR_critical_theory
-	x = 9
-	y = 15
+	x = 10
+	y = 14
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -427,8 +427,8 @@ focus = {
 	prerequisite = { focus = PUSSR_junior_officer_courses }
 	prerequisite = { focus = PUSSR_combined_arms }
 	relative_position_id = PUSSR_critical_theory
-	x = 8
-	y = 16
+	x = 9
+	y = 15
 	cost = 10
 
 	ai_will_do = { factor = 0 }
@@ -453,7 +453,7 @@ focus = {
 	icon = GFX_SOV_smersh_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
-	x = 10
+	x = 12
 	y = 13
 	cost = 5
 
@@ -502,7 +502,7 @@ focus = {
 	icon = GFX_SOV_keep_commissars_organization_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
-	x = 12
+	x = 14
 	y = 13
 	cost = 5
 
@@ -537,7 +537,7 @@ focus = {
 	icon = GFX_focus_focus_fra_maquis
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
-	x = 11
+	x = 13
 	y = 14
 	cost = 5
 

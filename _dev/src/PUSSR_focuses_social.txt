@@ -319,7 +319,7 @@ focus = {
 # power gain +5% (the lines pile up: Boris, 7 December). A new column left of 15, 18 and 20 (plan of `architect`)
 focus = {
 	id = PUSSR_party_management_reform
-	icon = GFX_goal_generic_political_pressure
+	icon = GFX_SOV_the_workers_dictatorship_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -22
@@ -352,7 +352,7 @@ focus = {
 # conference, common/peace_conference/cost_modifiers/PUSSR_social_peace.txt, and a line of text in the trait)
 focus = {
 	id = PUSSR_wartime_protocols
-	icon = GFX_goal_generic_major_war
+	icon = GFX_SOV_left_opposition_coup_ccp_2d_sov_compatibility
 	prerequisite = { focus = PUSSR_party_management_reform }
 	relative_position_id = PUSSR_critical_theory
 	x = -22
@@ -383,7 +383,7 @@ focus = {
 # the trait: stability +0.1% a week
 focus = {
 	id = PUSSR_open_sessions
-	icon = GFX_focus_AFG_parliamentary_democracy
+	icon = GFX_focus_generic_soviet_politics
 	prerequisite = { focus = PUSSR_wartime_protocols }
 	relative_position_id = PUSSR_critical_theory
 	x = -22

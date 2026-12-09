@@ -211,18 +211,10 @@ SECTIONS = [
          '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5.0%§!\nResources to Market: §G-20%§!'),
         # regional development: the regions that the focus builds in (the author, 5 December: the name of the
         # region that the game has chosen, not "random")
-        ('PUSSR_develop_central_tt',
-         'В регионах Великороссии ([SOV.PUSSR_GetPickCentral]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In states of Great Russia ([SOV.PUSSR_GetPickCentral]): §G+1§! Infrastructure and §G+1§! Building Slot'),
-        ('PUSSR_develop_southern_tt',
-         'В регионах Украины и Кавказа ([SOV.PUSSR_GetPickSouth]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In states of Ukraine and the Caucasus ([SOV.PUSSR_GetPickSouth]): §G+1§! Infrastructure and §G+1§! Building Slot'),
-        ('PUSSR_develop_ural_tt',
-         'В регионах Урала ([SOV.PUSSR_GetPickUral]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In states of the Urals ([SOV.PUSSR_GetPickUral]): §G+1§! Infrastructure and §G+1§! Building Slot'),
-        ('PUSSR_develop_far_east_tt',
-         'В регионах Дальнего Востока ([SOV.PUSSR_GetPickFarEast]): инфраструктура §G+1§!, ячейка для строительства §G+1§!',
-         'In states of the Far East ([SOV.PUSSR_GetPickFarEast]): §G+1§! Infrastructure and §G+1§! Building Slot'),
+        ('PUSSR_develop_central_tt', '[SOV.PUSSR_GetBlockCentral]', '[SOV.PUSSR_GetBlockCentral]'),
+        ('PUSSR_develop_southern_tt', '[SOV.PUSSR_GetBlockSouth]', '[SOV.PUSSR_GetBlockSouth]'),
+        ('PUSSR_develop_ural_tt', '[SOV.PUSSR_GetBlockUral]', '[SOV.PUSSR_GetBlockUral]'),
+        ('PUSSR_develop_far_east_tt', '[SOV.PUSSR_GetBlockFarEast]', '[SOV.PUSSR_GetBlockFarEast]'),
         ('PUSSR_heavy_investment_tt',
          'В каждом регионе, получившем развитие: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!'
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES)),
@@ -241,6 +233,15 @@ SECTIONS = [
          ', '.join(f'§Y[?SOV.PUSSR_pick_{key}^{i}.GetName]§!' for i in range(n)),
          ', '.join(f'§Y[?SOV.PUSSR_pick_{key}^{i}.GetName]§!' for i in range(n)))
         for key, size in PICK_GROUPS for n in range(1, size + 1)
+    ] + [  # the tooltips of the regional development in the manner of the vanilla "Develop the Urals": the name of each
+        # region and under it the lines of the effect, with the words of the game (EFFECT_ADD_BUILDING_CONSTRUCTION_INSTANT,
+        # EFFECT_ADD_EXTRA_STATE_SHARED_BUILDING_SLOTS); PUSSR_block_<group>_<n regions>, called by PUSSR_GetBlock<Group>
+        (f'PUSSR_block_{key}_{n}',
+         '\n'.join(f'§Y[?SOV.PUSSR_pick_{key}^{i}.GetName]§!:\n    Будет получено §G+1§! ед. сооружения §YИнфраструктура§!.\n'
+                    f'    Будет добавлено ячеек для строительства: §G1§!.' for i in range(n)),
+         '\n'.join(f'§Y[?SOV.PUSSR_pick_{key}^{i}.GetName]§!:\n    Add §G+1§! §YInfrastructure§!.\n'
+                    f'    Add §G1§! Building Slots.' for i in range(n)))
+        for key, size in (('central', 2), ('south', 4), ('ural', 2), ('fareast', 2)) for n in range(1, size + 1)
     ] + [  # the developed regions, one line each (the tooltip of "Investment in Heavy Industry")
         (f'PUSSR_dev_line_{i}', f'\n§Y[?SOV.PUSSR_developed^{i}.GetName]§!',
          f'\n§Y[?SOV.PUSSR_developed^{i}.GetName]§!') for i in range(DEV_LINES)

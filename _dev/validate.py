@@ -642,12 +642,11 @@ def main():
                     err(f'our tree: {a} and {b} (row {y}) stand closer than {FOCUS_GAP} columns: their plates overlap')
         # an arrow: the game forks it right under the parent and runs it down the column of the child (Н-30, 08.12.2026),
         # so a card standing in that column between the two rows looks linked to it. The crossings Boris drew on purpose
-        # (slides "Дизайн расположения фокусов"): 5 -> 6 behind 4, the squares 34-37 and 59-62
+        # (slides "Дизайн расположения фокусов"): 5 -> 6 behind 4 and the square 34-37. The square 59-62 is gone (the author,
+        # 08.12.2026: extra ticks under 57 and above 59 and 62 - two children of one parent in a column): 59-62 are one row
         drawn = {('PUSSR_political_purge_campaign', 'PUSSR_civic_rating'),
                  ('PUSSR_modernise_railways', 'PUSSR_southern_development'),
-                 ('PUSSR_modernise_railways', 'PUSSR_far_east_development'),
-                 ('PUSSR_doctrine_review', 'PUSSR_study_american_experience'),
-                 ('PUSSR_doctrine_review', 'PUSSR_study_german_experience')}
+                 ('PUSSR_modernise_railways', 'PUSSR_far_east_development')}
         for fid, (cx, cy) in shown.items():
             if not fid.startswith('PUSSR_') or fid not in mine:
                 continue

@@ -58,8 +58,8 @@ SECTIONS = [
          'выставку. Мы учредим международные гранты, и о советской стране заговорят те, кого слушают.',
          'The best agitator is a scientist we helped to finish his work and an artist we invited to an exhibition. We '
          'will found international grants, and those whom people listen to will speak of the Soviet country.'),
-        ('PUSSR_liberation_training', 'Политическое обучение освободительных движений',
-         'Political Training of Liberation Movements'),
+        ('PUSSR_liberation_training', 'Обучение освободительных движений',
+         'Training of Liberation Movements'),
         ('PUSSR_liberation_training_desc',
          'Угнетённые народы мира борются за свободу, но им не хватает организации и знаний. Мы откроем для их '
          'активистов курсы политической и организационной работы.',

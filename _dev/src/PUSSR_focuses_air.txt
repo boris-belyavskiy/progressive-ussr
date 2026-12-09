@@ -22,7 +22,7 @@ focus = {
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
-	y = 17
+	y = 16
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -48,7 +48,7 @@ focus = {
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
-	y = 18
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -81,7 +81,7 @@ focus = {
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
-	y = 18
+	y = 17
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -118,7 +118,7 @@ focus = {
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
 	x = -8
-	y = 19
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -165,7 +165,7 @@ focus = {
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
-	y = 19
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -191,7 +191,7 @@ focus = {
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -4
-	y = 19
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -229,7 +229,7 @@ focus = {
 	prerequisite = { focus = PUSSR_increase_aircraft_production }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -277,7 +277,7 @@ focus = {
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -357,7 +357,7 @@ focus = {
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -397,7 +397,7 @@ focus = {
 	prerequisite = { focus = PUSSR_women_in_aviation }
 	relative_position_id = PUSSR_critical_theory
 	x = -3
-	y = 20
+	y = 19
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -496,7 +496,7 @@ focus = {
 	prerequisite = { focus = PUSSR_merge_aircraft_plants }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
-	y = 22
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -538,7 +538,7 @@ focus = {
 	prerequisite = { focus = PUSSR_expand_the_aircraft_industry }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -579,7 +579,7 @@ focus = {
 	prerequisite = { focus = PUSSR_intensify_pilot_training_program }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
-	y = 21
+	y = 20
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -621,7 +621,7 @@ focus = {
 	prerequisite = { focus = PUSSR_ground_support focus = PUSSR_long_range_aircraft }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
-	y = 22
+	y = 21
 	cost = 5
 
 	ai_will_do = { factor = 0 }
