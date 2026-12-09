@@ -32,7 +32,7 @@ SECTIONS = [
         ('PUSSR_ussr_academy_of_sciences', '$SOV_the_ussr_academy_of_sciences$', '$SOV_the_ussr_academy_of_sciences$'),
         ('PUSSR_ussr_academy_of_sciences_desc', '$SOV_the_ussr_academy_of_sciences_desc$',
          '$SOV_the_ussr_academy_of_sciences_desc$'),
-        ('PUSSR_privatise_medium_property', 'Приватизация средней собственности', 'Privatise Medium Property'),
+        ('PUSSR_privatise_medium_property', 'Приватизация средней промышленности', 'Privatise Medium Industry'),
         ('PUSSR_privatise_medium_property_desc',
          'Мы приватизируем средние предприятия и позволим частным владельцам создавать новые предприятия среднего '
          'размера. Каждое среднее предприятие обязано иметь фабричные комитеты, включая государственные.',
@@ -216,9 +216,11 @@ SECTIONS = [
         ('PUSSR_develop_ural_tt', '[SOV.PUSSR_GetBlockUral]', '[SOV.PUSSR_GetBlockUral]'),
         ('PUSSR_develop_far_east_tt', '[SOV.PUSSR_GetBlockFarEast]', '[SOV.PUSSR_GetBlockFarEast]'),
         ('PUSSR_heavy_investment_tt',
-         'В каждом регионе, получившем развитие: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!'
+         # the words of the vanilla SOV_expand_shipbuilding_plants_tt (the author, 9 December, 00-2)
+         'Добавляет §Yстройплощадку§! и §Yгражданскую фабрику§! в каждый регион, получивший развитие предыдущими '
+         'фокусами.'
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES)),
-         'In every developed state: §G+1§! Building Slot and §G+1§! Civilian Factory'
+         'Add §Y1 building slot§! and §Y1 Civilian Factory§! in every state developed by the previous focuses.'
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES))),
         ('PUSSR_steel_states_tt',
          'В регионах [SOV.PUSSR_GetPickSteel]: ячейка для строительства §G+1§!, гражданская фабрика §G+1§!, сталь §G+5§!',

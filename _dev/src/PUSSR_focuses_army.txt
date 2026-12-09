@@ -33,6 +33,7 @@ focus = {
 			PUSSR_red_army_takeover_effect = yes
 			add_to_variable = { PUSSR_ra_xp = 0.05 }
 			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 } # doctrine mastery +5% (the author, 9 December, 6-1)
 			force_update_dynamic_modifier = yes
 			every_army_leader = {
 				limit = { has_trait = trait_SOV_cowed_by_stalin_army }
@@ -305,6 +306,7 @@ focus = {
 		hidden_effect = {
 			PUSSR_red_army_takeover_effect = yes
 			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.25 }
+			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 } # doctrine mastery +5% (6-3)
 			force_update_dynamic_modifier = yes
 			country_event = { id = pussr.500 }
 		}

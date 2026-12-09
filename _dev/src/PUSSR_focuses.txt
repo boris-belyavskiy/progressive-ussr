@@ -382,8 +382,7 @@
 			hidden_effect = {
 				country_event = { # as the vanilla Right Opposition (SOV_coup_detat)
 					id = pussr.30
-					days = 14
-					random_days = 7
+					days = 1 # one day after the focus (the author, 9 December, 1-4)
 				}
 			}
 		}

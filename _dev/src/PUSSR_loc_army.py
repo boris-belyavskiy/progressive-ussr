@@ -19,9 +19,9 @@ SECTIONS = [
          'by the NKVD.'),
         ('PUSSR_officer_amnesty_tt',
          'Изменить §Y$SOV_the_red_army_dynamic_modifier$§! следующим образом: \nПрирост опыта армии: §G+5,0%§! '
-         '\nОрганизация дивизии: §G+5,0%§!\n',
+         '\nОрганизация дивизии: §G+5,0%§!\nПрирост освоения наземной доктрины: §G+5,0%§!\n',
          'Modify §Y$SOV_the_red_army_dynamic_modifier$§! by \nArmy Experience Gain: §G+5.0%§! '
-         '\nDivision Organization: §G+5.0%§!\n'),
+         '\nDivision Organization: §G+5.0%§!\nLand Doctrine Mastery Gain: §G+5.0%§!\n'),
         ('PUSSR_doctrine_review', 'Ревизия доктрины и мобилизации', 'Revision of the Doctrine and the Mobilisation'),
         ('PUSSR_doctrine_review_desc',
          'Мобилизационные планы и уставы писались для другой войны. Мы пересмотрим их по итогам учений и разведданным: '
@@ -95,9 +95,11 @@ SECTIONS = [
          'a single doctrine and to choose how the Red Army will fight.'),
         ('PUSSR_new_army_doctrine_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25,0%§!\n'
-         'Выбор главной армейской доктрины, Георгий Жуков становится экспертом выбранной доктрины\n',
+         'Прирост освоения наземной доктрины: §G+5,0%§!\n'
+         'Будет пересмотрена главная армейская доктрина, Георгий Жуков станет экспертом выбранной доктрины\n',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25.0%§!\n'
-         'A choice of the main army doctrine; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
+         'Land Doctrine Mastery Gain: §G+5.0%§!\n'
+         'The main army doctrine will be reviewed; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
         ('PUSSR_army_reorganisation', '$SOV_military_reorganization$', '$SOV_military_reorganization$'),
         ('PUSSR_army_reorganisation_desc', '$SOV_military_reorganization_desc$', '$SOV_military_reorganization_desc$'),
         ('PUSSR_army_reorganisation_tt',

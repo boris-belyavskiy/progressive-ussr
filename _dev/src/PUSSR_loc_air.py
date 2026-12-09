@@ -25,6 +25,14 @@ SECTIONS = [
         ('PUSSR_expand_aviation_institutes', '$SOV_expand_aviation_institutes$', '$SOV_expand_aviation_institutes$'),
         ('PUSSR_expand_aviation_institutes_desc', '$SOV_expand_aviation_institutes_desc$',
          '$SOV_expand_aviation_institutes_desc$'),
+        # the vanilla lines of SOV_expand_aviation_institutes_ns_tt and ours: air doctrine mastery +5% (9 December, 7-1)
+        ('PUSSR_expand_aviation_institutes_tt',
+         '$SOV_modify_airforce_ns_intro$ \nПотеря опыта авиакрыла при уничтожении: §G-15%§! \n'
+         'Получаемый опыт за подготовку авиакрыла: §G+5%§! \nВероятность лётных происшествий: §G-25,0%§! \n'
+         'Штраф от плохой погоды: §G-10,00%§! \nПрирост освоения воздушной доктрины: §G+5,0%§! \n\n',
+         '$SOV_modify_airforce_ns_intro$ \nAir Wing Experience loss when killed: §G-15%§! \n'
+         'Air Wing Training Experience Gain: §G+5%§! \nAir Accidents Chance: §G-25.0%§! \n'
+         'Bad Weather Penalty: §G-10.00%§! \nAir Doctrine Mastery Gain: §G+5.0%§! \n\n'),
         ('PUSSR_women_in_aviation', '$SOV_women_in_aviation$', '$SOV_women_in_aviation$'),
         ('PUSSR_women_in_aviation_desc', '$SOV_women_in_aviation_desc$', '$SOV_women_in_aviation_desc$'),
         ('PUSSR_merge_aircraft_plants', '$SOV_merge_aircraft_plants$', '$SOV_merge_aircraft_plants$'),

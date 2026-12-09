@@ -241,22 +241,17 @@ SECTIONS = [
         ('PUSSR_propaganda_regional_complaints', 'Политбюро отвечает на запросы в регионах',
          'The Politburo Answers the Requests of the Regions'),
         ('PUSSR_propaganda_regional_complaints_desc',
-         'Члены Политбюро приезжают на заводы и сами отвечают на запросы рабочих. Пока идёт кампания: объём '
-         'заводского производства §G+5%§!.',
-         'Members of the Politburo come to the factories and answer the requests of the workers themselves. While the '
-         'campaign runs: factory output §G+5%§!.'),
+         'Члены Политбюро приезжают на заводы и сами отвечают на запросы рабочих.',
+         'Members of the Politburo come to the factories and answer the requests of the workers themselves.'),
         ('PUSSR_propaganda_army_review', 'Политбюро проводит смотр в войсках', 'The Politburo Reviews the Troops'),
         ('PUSSR_propaganda_army_review_desc',
-         'Члены Политбюро бывают в частях и говорят с бойцами. Пока идёт кампания: поддержка войны §G+0,5%§! в '
-         'неделю.',
-         'Members of the Politburo visit the units and talk to the soldiers. While the campaign runs: war support '
-         '§G+0.5%§! a week.'),
+         'Члены Политбюро бывают в частях и говорят с бойцами.',
+         'Members of the Politburo visit the units and talk to the soldiers.'),
         ('PUSSR_propaganda_ministry_disputes', 'Политбюро налаживает работу министерств',
          'The Politburo Puts the Work of the Ministries in Order'),
         ('PUSSR_propaganda_ministry_disputes_desc',
-         'Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек. Пока идёт '
-         'кампания: скорость строительства §G+10%§!.',
+         'Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек.',
          'The Politburo goes through the drawings and the deadlines of the building sites together with the ministries, '
-         'and the work goes on without delays. While the campaign runs: construction speed §G+10%§!.'),
+         'and the work goes on without delays.'),
     ]),
 ]

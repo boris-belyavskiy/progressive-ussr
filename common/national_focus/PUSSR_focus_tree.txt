@@ -413,8 +413,7 @@ focus_tree = {
 			hidden_effect = {
 				country_event = { # as the vanilla Right Opposition (SOV_coup_detat)
 					id = pussr.30
-					days = 14
-					random_days = 7
+					days = 1 # one day after the focus (the author, 9 December, 1-4)
 				}
 			}
 		}
@@ -665,7 +664,8 @@ focus = {
 		add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 }
 		add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 }
 		add_to_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.15 }
-		custom_effect_tooltip = SOV_expand_aviation_institutes_ns_tt
+		custom_effect_tooltip = PUSSR_expand_aviation_institutes_tt
+		add_to_variable = { PUSSR_air_mastery = 0.05 } # air doctrine mastery +5% (the author, 9 December, 7-1)
 		hidden_effect = { force_update_dynamic_modifier = yes }
 		unlock_decision_tooltip = PUSSR_diversify_air_force
 	}
@@ -1172,6 +1172,7 @@ focus = {
 			PUSSR_red_army_takeover_effect = yes
 			add_to_variable = { PUSSR_ra_xp = 0.05 }
 			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 }
+			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 } # doctrine mastery +5% (the author, 9 December, 6-1)
 			force_update_dynamic_modifier = yes
 			every_army_leader = {
 				limit = { has_trait = trait_SOV_cowed_by_stalin_army }
@@ -1444,6 +1445,7 @@ focus = {
 		hidden_effect = {
 			PUSSR_red_army_takeover_effect = yes
 			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.25 }
+			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 } # doctrine mastery +5% (6-3)
 			force_update_dynamic_modifier = yes
 			country_event = { id = pussr.500 }
 		}
