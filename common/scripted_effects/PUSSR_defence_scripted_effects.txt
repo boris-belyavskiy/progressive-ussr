@@ -180,6 +180,16 @@ PUSSR_far_east_logistics_effect = {
 		path = { 4404 9604 }
 		fallback = yes
 	}
+	build_railway = { # the links to the lines of Tuva and Mongolia (the author, 10 December: moved here from focus 56)
+		path = { 10562 10549 }
+		fallback = yes
+		build_only_on_allied = yes
+	}
+	build_railway = {
+		path = { 7717 1762 }
+		fallback = yes
+		build_only_on_allied = yes
+	}
 }
 
 # Focus 56. The supply hubs in 5003 (state 584, the author's correction of 5033, which lies in Tibet), 1591 (state 586)
@@ -241,15 +251,5 @@ PUSSR_central_asia_logistics_effect = {
 	build_railway = {
 		path = { 10414 4482 }
 		fallback = yes
-	}
-	build_railway = {
-		path = { 10562 10549 }
-		fallback = yes
-		build_only_on_allied = yes
-	}
-	build_railway = {
-		path = { 7717 1762 }
-		fallback = yes
-		build_only_on_allied = yes
 	}
 }

@@ -1095,7 +1095,8 @@ focus = {
 	}
 }
 
-# 56. Logistics of Central Asia (70 days) - supply hubs and railways in Central Asia and Kazakhstan (design document, 3)
+# 56. Logistics of Central Asia (35 days; the author, 10 December) - supply hubs and railways in Central Asia and
+# Kazakhstan (design document, 3)
 focus = {
 	id = PUSSR_central_asia_logistics
 	icon = GFX_focus_PUSSR_central_asia_logistics
@@ -1103,7 +1104,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -4
 	y = 14
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
