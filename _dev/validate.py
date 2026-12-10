@@ -1093,6 +1093,20 @@ def main():
                     err(f'{copy} does not read the line {k} = {v} of {name}')
         for name in sorted(set(variants) - taken):
             err(f'{effect} does not remove {name}')
+    # the spirits with a second copy that carries the text line (10 December): apart from that line the copies are alike,
+    # and the plain one has none (an empty text line would still take its place)
+    modifiers = {name: bare(body) for p, tree in ours('common/dynamic_modifiers').items()
+                 for name, o, body, l in tree if name}
+    for plain, text_copy in (('PUSSR_lessons_of_war_dynamic_modifier', 'PUSSR_lessons_of_war_ap_dynamic_modifier'),
+                             ('PUSSR_soviet_airforce_dynamic_modifier', 'PUSSR_soviet_airforce_eq_dynamic_modifier'),
+                             ('PUSSR_red_fleet_dynamic_modifier', 'PUSSR_red_fleet_eq_dynamic_modifier'),
+                             ('PUSSR_defence_industry_dynamic_modifier', 'PUSSR_defence_industry_eq_dynamic_modifier')):
+        if plain not in modifiers or text_copy not in modifiers:
+            err(f'dynamic modifiers {plain} and {text_copy} were not both found')
+            continue
+        rest = [line for line in modifiers[text_copy] if line[0] != 'custom_modifier_tooltip']
+        if rest != modifiers[plain] or len(rest) != len(modifiers[text_copy]) - 1:
+            err(f'{text_copy} must be {plain} plus one custom_modifier_tooltip: change both copies')
     # the game does not take parameters in scripted effects and triggers: "NAME = { PARAM = value }" with $PARAM$ in the body
     # is rejected ("Invalid effect 'PARAM'"), no vanilla file does it (test P, 06.12.2026)
     for sub in ('scripted_effects', 'scripted_triggers'):

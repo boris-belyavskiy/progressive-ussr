@@ -131,3 +131,32 @@ defined_text = {
 		localization_key = PUSSR_rf_line_none
 	}
 }
+
+# a line break only between two lines that are there: no empty line before, between or after them
+defined_text = {
+	name = PUSSR_GetRfBreak1
+	text = {
+		trigger = {
+			OR = { has_idea = SOV_red_fleet_surface_bonus_1 has_idea = SOV_red_fleet_surface_bonus_2 }
+			OR = { has_idea = SOV_red_fleet_submarine_bonus_1 has_idea = SOV_red_fleet_submarine_bonus_2 has_idea = PUSSR_navy_carrier_ns }
+		}
+		localization_key = PUSSR_rf_line_break
+	}
+	text = {
+		localization_key = PUSSR_rf_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetRfBreak2
+	text = {
+		trigger = {
+			OR = { has_idea = SOV_red_fleet_submarine_bonus_1 has_idea = SOV_red_fleet_submarine_bonus_2 }
+			has_idea = PUSSR_navy_carrier_ns
+		}
+		localization_key = PUSSR_rf_line_break
+	}
+	text = {
+		localization_key = PUSSR_rf_line_none
+	}
+}

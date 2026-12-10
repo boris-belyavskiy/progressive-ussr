@@ -1838,6 +1838,7 @@ focus = {
 			add_to_variable = { PUSSR_di_fuel = -0.05 }
 			add_to_variable = { PUSSR_di_oos = -0.1 }
 			add_ideas = PUSSR_defence_reliability_ns
+			PUSSR_defence_spirit_sync_effect = yes
 			force_update_dynamic_modifier = yes
 		}
 	}
@@ -2013,6 +2014,7 @@ focus = {
 			}
 		}
 		add_ideas = PUSSR_defence_tank_cost_ns
+		hidden_effect = { PUSSR_defence_spirit_sync_effect = yes }
 		custom_effect_tooltip = PUSSR_defence_tank_cost_tt
 	}
 }
@@ -5705,6 +5707,7 @@ focus = {
 					remove_idea = SOV_red_fleet_surface_bonus_1
 					add_idea = SOV_red_fleet_surface_bonus_2
 				}
+				PUSSR_red_fleet_spirit_sync_effect = yes
 			}
 			custom_effect_tooltip = SOV_offensive_maritime_strategy_ns_tt
 
@@ -5967,6 +5970,7 @@ focus = {
 					remove_idea = SOV_red_fleet_submarine_bonus_1
 					add_idea = SOV_red_fleet_submarine_bonus_2
 				}
+				PUSSR_red_fleet_spirit_sync_effect = yes
 			}
 			custom_effect_tooltip = SOV_submarine_warfare_ns_tt
 

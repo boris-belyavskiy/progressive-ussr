@@ -15,6 +15,28 @@ PUSSR_red_fleet_dynamic_modifier = {
 
 	icon = GFX_idea_SOV_red_navy_ccp_2d_sov_compatibility
 
+	# the vanilla lines
+	refit_ic_cost = SOV_red_fleet_navy_refit_ic_cost
+	repair_speed_factor = SOV_red_fleet_repair_speed_factor
+	naval_coordination = SOV_red_fleet_naval_coordination
+	navy_visibility = SOV_red_fleet_navy_visibility
+	positioning = SOV_red_fleet_positioning
+	screening_efficiency = SOV_red_fleet_screening_efficiency
+	naval_invasion_capacity = SOV_red_fleet_naval_invasion_capacity
+	invasion_preparation = SOV_red_fleet_invasion_preparation
+	special_forces_cap = SOV_red_fleet_special_forces_cap
+
+	# our line
+	naval_mastery_gain_factor = PUSSR_rf_mastery
+}
+
+# The same spirit with the lines of the equipment bonuses. A text line takes its place even when it is empty, so only
+# this copy has it (the author, 10 December). Keep the two copies alike (validate.py)
+PUSSR_red_fleet_eq_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_red_navy_ccp_2d_sov_compatibility
+
 	# the equipment bonuses (hidden ideas) shown as text
 	custom_modifier_tooltip = PUSSR_red_fleet_equipment_tt
 

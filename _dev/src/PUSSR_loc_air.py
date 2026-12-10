@@ -64,11 +64,11 @@ SECTIONS = [
     ('Air force: the spirit and the conditions', [
         ('PUSSR_soviet_airforce_dynamic_modifier', '$SOV_soviet_airforce_dynamic_modifier$',
          '$SOV_soviet_airforce_dynamic_modifier$'),
-        ('PUSSR_air_equipment_tt', '[SOV.PUSSR_GetAirEquipmentLines]', '[SOV.PUSSR_GetAirEquipmentLines]'),
+        ('PUSSR_soviet_airforce_eq_dynamic_modifier', '$SOV_soviet_airforce_dynamic_modifier$',
+         '$SOV_soviet_airforce_dynamic_modifier$'),
         ('PUSSR_air_line_production',
-         '§YВсе типы самолетов§!: £production_cost стоимость производства: §G-10%§!\n',
-         '§YAll types of aircraft§!: £production_cost Production Cost: §G-10%§!\n'),
-        ('PUSSR_air_line_none', ' ', ' '),
+         '§YВсе типы самолетов§!: £production_cost стоимость производства: §G-10%§!',
+         '§YAll types of aircraft§!: £production_cost Production Cost: §G-10%§!'),
         # hidden idea: the text is never shown, validate.py asks for it
         ('PUSSR_air_production_ns', 'Стоимость производства самолётов', 'Aircraft production cost'),
         ('PUSSR_air_production_ns_desc', '', ''),

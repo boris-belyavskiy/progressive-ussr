@@ -29,9 +29,13 @@ PUSSR_soviet_airforce_takeover_effect = {
 		remove_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt }
 	}
 	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier } } }
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier } }
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_eq_dynamic_modifier } }
+		}
 		add_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier }
 	}
+	PUSSR_air_spirit_sync_effect = yes
 	force_update_dynamic_modifier = yes
 }
 
@@ -52,6 +56,7 @@ PUSSR_air_production_effect = {
 		limit = { NOT = { has_idea = PUSSR_air_production_ns } }
 		add_ideas = PUSSR_air_production_ns
 	}
+	PUSSR_air_spirit_sync_effect = yes
 	force_update_dynamic_modifier = yes
 }
 
@@ -73,5 +78,19 @@ PUSSR_air_facility_effect = {
 				province = 9448
 			}
 		}
+	}
+}
+
+# COUNTRY scope: call after every change of the hidden ideas that bring a line to the spirit (they are only added or
+# swapped, never taken away): the plain spirit gives way to the copy with the lines
+PUSSR_air_spirit_sync_effect = {
+	if = {
+		limit = {
+			has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier }
+			has_idea = PUSSR_air_production_ns
+		}
+		remove_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier }
+		add_dynamic_modifier = { modifier = PUSSR_soviet_airforce_eq_dynamic_modifier }
+		force_update_dynamic_modifier = yes
 	}
 }

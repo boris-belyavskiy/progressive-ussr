@@ -13,8 +13,37 @@ PUSSR_soviet_airforce_dynamic_modifier = {
 
 	icon = GFX_idea_SOV_red_airforce_ccp_2d_sov_compatibility
 
+	# the vanilla lines
+	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor
+	air_ace_generation_chance_factor = SOV_soviet_airforce_air_ace_generation_chance_factor
+	air_night_penalty = SOV_soviet_airforce_air_night_penalty
+	air_weather_penalty = SOV_soviet_airforce_air_weather_penalty
+	air_wing_xp_loss_when_killed_factor = SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor
+	air_mission_xp_gain_factor = SOV_soviet_airforce_air_mission_xp_gain_factor
+	air_training_xp_gain_factor = SOV_soviet_airforce_air_training_xp_gain_factor
+	aircraft_manufacturer_cost_factor = SOV_soviet_airforce_aircraft_manufacturer_cost_factor
+	air_range_factor = SOV_soviet_airforce_air_range_factor
+	air_fuel_consumption_factor = SOV_soviet_airforce_air_fuel_consumption_factor
+	air_agility_factor = SOV_soviet_airforce_air_agility_factor
+	air_strategic_bomber_night_penalty = SOV_soviet_airforce_air_strategic_bomber_night_penalty
+	air_cas_present_factor = SOV_soviet_airforce_air_cas_present_factor
+	strategic_bomb_visibility = SOV_soviet_airforce_strategic_bomb_visibility
+	air_mission_efficiency = SOV_soviet_airforce_air_mission_efficiency
+	air_nav_efficiency = SOV_soviet_airforce_air_nav_efficiency
+
+	# our line: the growth of the air doctrine mastery (the author, 9 December, 7-1); the variable is set by the takeover
+	air_mastery_gain_factor = PUSSR_air_mastery
+}
+
+# The same spirit with the lines of the equipment bonuses. A text line takes its place even when it is empty, so only
+# this copy has it (the author, 10 December). Keep the two copies alike (validate.py)
+PUSSR_soviet_airforce_eq_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_red_airforce_ccp_2d_sov_compatibility
+
 	# the equipment bonus of focus 77 (a hidden idea) shown as text
-	custom_modifier_tooltip = PUSSR_air_equipment_tt
+	custom_modifier_tooltip = PUSSR_air_line_production
 
 	# the vanilla lines
 	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor

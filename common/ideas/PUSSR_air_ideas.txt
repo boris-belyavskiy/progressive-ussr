@@ -3,7 +3,7 @@
 #   PUSSR_air_production_ns   focus 77 "Increase Aircraft Production": the production cost of all types of aircraft
 #                             -10% (the author, 6 December; the vanilla SOV_increased_aircraft_production_ns_bonus
 #                             gives -5%); shown as a text line of the spirit "Soviet Air Force"
-#                             (PUSSR_GetAirEquipmentLines)
+#                             (the copy PUSSR_soviet_airforce_eq_dynamic_modifier)
 ###############################################################################
 ideas = {
 	hidden_ideas = {

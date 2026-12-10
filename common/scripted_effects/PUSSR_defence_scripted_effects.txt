@@ -42,13 +42,17 @@ PUSSR_defence_takeover_effect = {
 		remove_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
 	}
 	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier } } }
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier } }
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_defence_industry_eq_dynamic_modifier } }
+		}
 		add_to_variable = { SOV_defense_industry_conversion_cost_civ_to_mil_factor = 0.2 } # was -20%
 		add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = -0.05 } # was +5%
 		add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = 0.05 } # was -5%
 		add_to_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.1 } # was -10%
 		add_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier }
 	}
+	PUSSR_defence_spirit_sync_effect = yes
 	force_update_dynamic_modifier = yes
 }
 
@@ -277,5 +281,22 @@ PUSSR_central_asia_logistics_effect = {
 			path = { 10414 4482 }
 			fallback = yes
 		}
+	}
+}
+
+# COUNTRY scope: call after every change of the hidden ideas that bring a line to the spirit (they are only added or
+# swapped, never taken away): the plain spirit gives way to the copy with the lines
+PUSSR_defence_spirit_sync_effect = {
+	if = {
+		limit = {
+			has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier }
+			OR = {
+				has_idea = PUSSR_defence_reliability_ns
+				has_idea = PUSSR_defence_tank_cost_ns
+			}
+		}
+		remove_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier }
+		add_dynamic_modifier = { modifier = PUSSR_defence_industry_eq_dynamic_modifier }
+		force_update_dynamic_modifier = yes
 	}
 }

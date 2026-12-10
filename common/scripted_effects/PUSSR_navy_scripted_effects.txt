@@ -53,9 +53,13 @@ PUSSR_red_fleet_takeover_effect = {
 		remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
 	}
 	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier } } }
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier } }
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_eq_dynamic_modifier } }
+		}
 		add_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
 	}
+	PUSSR_red_fleet_spirit_sync_effect = yes
 	force_update_dynamic_modifier = yes
 }
 
@@ -356,5 +360,26 @@ PUSSR_navy_carrier_effect = {
 		limit = { NOT = { has_idea = PUSSR_navy_carrier_ns } }
 		add_ideas = PUSSR_navy_carrier_ns
 	}
+	PUSSR_red_fleet_spirit_sync_effect = yes
 	force_update_dynamic_modifier = yes
+}
+
+# COUNTRY scope: call after every change of the hidden ideas that bring a line to the spirit (they are only added or
+# swapped, never taken away): the plain spirit gives way to the copy with the lines
+PUSSR_red_fleet_spirit_sync_effect = {
+	if = {
+		limit = {
+			has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+			OR = {
+				has_idea = SOV_red_fleet_surface_bonus_1
+				has_idea = SOV_red_fleet_surface_bonus_2
+				has_idea = SOV_red_fleet_submarine_bonus_1
+				has_idea = SOV_red_fleet_submarine_bonus_2
+				has_idea = PUSSR_navy_carrier_ns
+			}
+		}
+		remove_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }
+		add_dynamic_modifier = { modifier = PUSSR_red_fleet_eq_dynamic_modifier }
+		force_update_dynamic_modifier = yes
+	}
 }

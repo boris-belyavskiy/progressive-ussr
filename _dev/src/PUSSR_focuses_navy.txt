@@ -1082,6 +1082,7 @@ focus = {
 					remove_idea = SOV_red_fleet_surface_bonus_1
 					add_idea = SOV_red_fleet_surface_bonus_2
 				}
+				PUSSR_red_fleet_spirit_sync_effect = yes
 			}
 			custom_effect_tooltip = SOV_offensive_maritime_strategy_ns_tt
 
@@ -1344,6 +1345,7 @@ focus = {
 					remove_idea = SOV_red_fleet_submarine_bonus_1
 					add_idea = SOV_red_fleet_submarine_bonus_2
 				}
+				PUSSR_red_fleet_spirit_sync_effect = yes
 			}
 			custom_effect_tooltip = SOV_submarine_warfare_ns_tt
 
