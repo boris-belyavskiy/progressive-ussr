@@ -659,7 +659,7 @@ SECTIONS = [
          'They cannot halt the union of peoples!'),
     ]),
     ('Covert influence and security', [
-        ('PUSSR_ci_support_resistance', 'Поддержать национальное сопротивление: [FROM.GetAdjective]',
+        ('PUSSR_ci_support_resistance', 'Поддержать национальное сопротивление: [FROM.GetName]',
          'Support the National Resistance: [FROM.GetAdjective]'),
         ('PUSSR_ci_support_resistance_desc',
          'Мы соберём лидеров §Y[FROM.GetNameRuGen]§! в Москве для партийного обучения. Затем мы '
@@ -671,7 +671,7 @@ SECTIONS = [
         ('PUSSR_ci_cost_cp_25', '£command_power §Y25§!', '£command_power §Y25§!'),
         ('PUSSR_ci_cost_cp_25_blocked', '£command_power §R25§!', '£command_power §R25§!'),
         ('PUSSR_ci_cost_cp_25_tooltip', 'Стоит §Y25§! командования', 'Costs §Y25§! command power'),
-        ('PUSSR_ci_supply_weapons', 'Поставка оружия движению сопротивления: [FROM.GetAdjective]',
+        ('PUSSR_ci_supply_weapons', 'Поставка оружия движению сопротивления: [FROM.GetName]',
          'Supply Weapons to the Resistance: [FROM.GetAdjective]'),
         ('PUSSR_ci_supply_weapons_desc',
          'Мы передадим оружие и боеприпасы лидерам §Y[FROM.GetNameRuGen]§! и поможем организовать '

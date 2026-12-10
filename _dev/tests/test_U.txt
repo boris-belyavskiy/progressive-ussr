@@ -209,6 +209,52 @@ on_actions = {
 				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took Diversify the Navy (navy xp [?navy_experience])"
 			}
 
+			# ---- from day 92 (the decisions are open): experience for a prohibition that still stands and whose decision does not run.
+			# The AI spends experience on its templates and models first, and air experience does not grow without planes: a run
+			# once left the air decision without the 25 it costs (analysis of architect, 9 December 2026). A top-up every day
+			if = {
+				limit = {
+					check_variable = { PUSSR_t_day > 91 }
+					has_idea = SOV_anti_soviet_military_thinking_banned_army
+					NOT = { has_decision = PUSSR_loosen_prohibitions_army }
+					NOT = { has_army_experience > 24.99 }
+				}
+				army_experience = 30
+			}
+			if = {
+				limit = { has_decision = PUSSR_loosen_prohibitions_army NOT = { has_country_flag = PUSSRT_loose_army } }
+				set_country_flag = PUSSRT_loose_army
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took Loosen prohibitions, army"
+			}
+			if = {
+				limit = {
+					check_variable = { PUSSR_t_day > 91 }
+					has_idea = SOV_anti_soviet_military_thinking_banned_navy
+					NOT = { has_decision = PUSSR_loosen_prohibitions_navy }
+					NOT = { has_navy_experience > 24.99 }
+				}
+				navy_experience = 30
+			}
+			if = {
+				limit = { has_decision = PUSSR_loosen_prohibitions_navy NOT = { has_country_flag = PUSSRT_loose_navy } }
+				set_country_flag = PUSSRT_loose_navy
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took Loosen prohibitions, navy"
+			}
+			if = {
+				limit = {
+					check_variable = { PUSSR_t_day > 91 }
+					has_idea = SOV_anti_soviet_military_thinking_banned_airforce
+					NOT = { has_decision = PUSSR_loosen_prohibitions_airforce }
+					NOT = { has_air_experience > 24.99 }
+				}
+				air_experience = 30
+			}
+			if = {
+				limit = { has_decision = PUSSR_loosen_prohibitions_airforce NOT = { has_country_flag = PUSSRT_loose_airforce } }
+				set_country_flag = PUSSRT_loose_airforce
+				log = "PUSSRTEST U day [?PUSSR_t_day]: the AI took Loosen prohibitions, airforce"
+			}
+
 			# ---- Loosen prohibitions: not before 90 days after the paranoia
 			if = {
 				limit = {
@@ -279,6 +325,30 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR U the three Loosen prohibitions taken by the AI removed the vanilla prohibitions: NOT true (army xp [?army_experience], navy xp [?navy_experience], air xp [?air_experience])"
+				}
+				if = {
+					limit = { has_idea = SOV_anti_soviet_military_thinking_banned_army has_decision = PUSSR_loosen_prohibitions_army }
+					log = "PUSSRTEST U at the check: the army decision still runs"
+				}
+				if = {
+					limit = { has_idea = SOV_anti_soviet_military_thinking_banned_army NOT = { has_decision = PUSSR_loosen_prohibitions_army } }
+					log = "PUSSRTEST U at the check: the army prohibition stands and its decision is not running"
+				}
+				if = {
+					limit = { has_idea = SOV_anti_soviet_military_thinking_banned_navy has_decision = PUSSR_loosen_prohibitions_navy }
+					log = "PUSSRTEST U at the check: the navy decision still runs"
+				}
+				if = {
+					limit = { has_idea = SOV_anti_soviet_military_thinking_banned_navy NOT = { has_decision = PUSSR_loosen_prohibitions_navy } }
+					log = "PUSSRTEST U at the check: the navy prohibition stands and its decision is not running"
+				}
+				if = {
+					limit = { has_idea = SOV_anti_soviet_military_thinking_banned_airforce has_decision = PUSSR_loosen_prohibitions_airforce }
+					log = "PUSSRTEST U at the check: the air force decision still runs"
+				}
+				if = {
+					limit = { has_idea = SOV_anti_soviet_military_thinking_banned_airforce NOT = { has_decision = PUSSR_loosen_prohibitions_airforce } }
+					log = "PUSSRTEST U at the check: the air force prohibition stands and its decision is not running"
 				}
 			}
 		}

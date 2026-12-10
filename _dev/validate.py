@@ -1216,6 +1216,9 @@ def main():
                 for call in re.findall(r'\[(?:[A-Za-z]+\.)?((?:PUSSR_|GetPUSSR)[A-Za-z0-9_]+)\]', m.group(2)):
                     if call not in scripted_loc:
                         err(f'loc {rel(p)}:{n}: scripted localisation {call} is not defined ({m.group(1)})')
+                # the Russian adjective of a country is a stem ("Алжирск"): an ending must follow it (run of 9 December)
+                if lang == 'russian' and re.search(r'GetAdj[A-Za-z]*\](?![а-яё])', m.group(2)):
+                    err(f'loc {rel(p)}:{n}: the Russian adjective is a stem, add the ending or take GetName ({m.group(1)})')
                 for ref in re.findall(r'\$(PUSSR_[A-Za-z0-9_]+)\$', m.group(2)):
                     need.add(ref)
         loc[lang] = keys
