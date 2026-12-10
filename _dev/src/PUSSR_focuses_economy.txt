@@ -496,8 +496,7 @@ focus = {
 focus = {
 	id = PUSSR_synthetic_rubber
 	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
-	prerequisite = { focus = PUSSR_oil_production }
-	prerequisite = { focus = PUSSR_state_reserves }
+	prerequisite = { focus = PUSSR_steel_casting } # directly from the steel industry (the author, 10 December)
 	relative_position_id = PUSSR_critical_theory
 	x = -10
 	y = 14

@@ -29,7 +29,7 @@
 ###############################################################################
 
 # a. Supercritical Steam Power Generation: 250 days (300 with a loss of 5 points), 2 breakthroughs, energy per
-#    coal +60%. Stages 1-4 on iterations 1-4 (3: fork for the finale), 5: finale event
+#    coal +60%. Stages 1-4 on iterations 1-4 (3: fork for the finale), after a loss 4a on 5; then the finale event
 PUSSR_sp_supercritical_steam = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_supercritical_steam
@@ -121,7 +121,12 @@ PUSSR_sp_supercritical_steam = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_steam_s1 }
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s1
+						NOT = { has_country_flag = PUSSR_sp_steam_s2 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_steam_s2_a }
+						NOT = { has_country_flag = PUSSR_test_steam_s2_b }
+					}
 				}
 			}
 
@@ -137,6 +142,66 @@ PUSSR_sp_supercritical_steam = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_steam_s2_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s2_b_tt
+						set_country_flag = PUSSR_sp_steam_s2
+						set_country_flag = PUSSR_sp_steam_s2_b
+						FROM = { add_project_progress_ratio = -0.05 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_steam_s2 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_steam_s2_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_steam_s2_test_a = {
+			narrative = { name = PUSSR_sp_steam_s2 desc = PUSSR_sp_steam_s2_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s1
+						NOT = { has_country_flag = PUSSR_sp_steam_s2 }
+						has_country_flag = PUSSR_test_steam_s2_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_steam_s2_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s2_a_tt
+						set_country_flag = PUSSR_sp_steam_s2
+						set_country_flag = PUSSR_sp_steam_s2_a
+						add_timed_idea = { idea = PUSSR_sp_steam_pipes days = 90 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_steam_s2 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_steam_s2_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_steam_s2_test_b = {
+			narrative = { name = PUSSR_sp_steam_s2 desc = PUSSR_sp_steam_s2_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s1
+						NOT = { has_country_flag = PUSSR_sp_steam_s2 }
+						has_country_flag = PUSSR_test_steam_s2_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_steam_s2_b
 				iteration_output = {
@@ -284,7 +349,12 @@ PUSSR_sp_supercritical_steam = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_steam_s3 }
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s3
+						NOT = { has_country_flag = PUSSR_sp_steam_s4 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_steam_s4_a }
+						NOT = { has_country_flag = PUSSR_test_steam_s4_b }
+					}
 				}
 			}
 
@@ -318,12 +388,129 @@ PUSSR_sp_supercritical_steam = {
 				}
 			}
 		}
+
+		# Test copy of PUSSR_sp_steam_s4 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_steam_s4_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_steam_s4_test_a = {
+			narrative = { name = PUSSR_sp_steam_s4 desc = PUSSR_sp_steam_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s3
+						NOT = { has_country_flag = PUSSR_sp_steam_s4 }
+						has_country_flag = PUSSR_test_steam_s4_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_steam_s4_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s4_a_tt
+						set_country_flag = PUSSR_sp_steam_s4
+						set_country_flag = PUSSR_sp_steam_s4_a
+						add_political_power = -50
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_steam_s4 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_steam_s4_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_steam_s4_test_b = {
+			narrative = { name = PUSSR_sp_steam_s4 desc = PUSSR_sp_steam_s4_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s3
+						NOT = { has_country_flag = PUSSR_sp_steam_s4 }
+						has_country_flag = PUSSR_test_steam_s4_b
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_steam_s4_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s4_b_tt
+						set_country_flag = PUSSR_sp_steam_s4
+						set_country_flag = PUSSR_sp_steam_s4_b
+						FROM = { add_project_progress_ratio = -0.05 }
+						add_tech_bonus = {
+							name = PUSSR_sp_steam_s4_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = industry
+						}
+					}
+				}
+			}
+		}
+
+		# 4a. The Repeat Run: only after a loss at 2 or 4, on the extra iteration the loss costs (the author, 10
+		# December). No loss among its options: the project completes on the next iteration
+		PUSSR_sp_steam_s4a = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_steam_s4
+						OR = {
+							has_country_flag = PUSSR_sp_steam_s2_b
+							has_country_flag = PUSSR_sp_steam_s4_b
+						}
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_steam_s4a_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s4a_a_tt
+						set_country_flag = PUSSR_sp_steam_s4a
+						set_country_flag = PUSSR_sp_steam_s4a_a
+						add_breakthrough_progress = {
+							specialization = PUSSR_specialization_socioeconomic
+							value = 0.1
+						}
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_steam_s4a_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_steam_s4a_b_tt
+						set_country_flag = PUSSR_sp_steam_s4a
+						set_country_flag = PUSSR_sp_steam_s4a_b
+						add_tech_bonus = {
+							name = PUSSR_sp_steam_s4a_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = electronics
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
 # b. Park of Scientific and Technical Cooperation: 225 days (the author, 7 December; was 175; 270 with a loss of
 #    5 points), 1 breakthrough; +1 slot and a ready park in Volgograd (state 217). Stages 1-4 on iterations 1-4
-#    (4: fork for the finale), 5: finale event
+#    (4: fork for the finale), after a loss 4a on 5; then the finale event
 PUSSR_sp_ntk_park = {
 	specialization = PUSSR_specialization_socioeconomic
 	icon = GFX_PUSSR_sp_ntk_park
@@ -448,7 +635,12 @@ PUSSR_sp_ntk_park = {
 				base = 0
 				modifier = {
 					add = 1000
-					FROM = { has_country_flag = PUSSR_sp_park_s2 }
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s2
+						NOT = { has_country_flag = PUSSR_sp_park_s3 } # a test copy below may have brought the stage
+						NOT = { has_country_flag = PUSSR_test_park_s3_a }
+						NOT = { has_country_flag = PUSSR_test_park_s3_b }
+					}
 				}
 			}
 
@@ -464,6 +656,66 @@ PUSSR_sp_ntk_park = {
 					}
 				}
 			}
+			option = {
+				token = PUSSR_sp_park_s3_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s3_b_tt
+						set_country_flag = PUSSR_sp_park_s3
+						set_country_flag = PUSSR_sp_park_s3_b
+						FROM = { add_project_progress_ratio = -0.05 }
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_park_s3 (never comes in a normal game): only the option a, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_park_s3_a (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_park_s3_test_a = {
+			narrative = { name = PUSSR_sp_park_s3 desc = PUSSR_sp_park_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s2
+						NOT = { has_country_flag = PUSSR_sp_park_s3 }
+						has_country_flag = PUSSR_test_park_s3_a
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_park_s3_a
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s3_a_tt
+						set_country_flag = PUSSR_sp_park_s3
+						set_country_flag = PUSSR_sp_park_s3_a
+						add_political_power = -50
+					}
+				}
+			}
+		}
+
+		# Test copy of PUSSR_sp_park_s3 (never comes in a normal game): only the option b, for the AI route of a
+		# test scenario that sets the country flag PUSSR_test_park_s3_b (_dev/README.md, test hooks of the AI)
+		PUSSR_sp_park_s3_test_b = {
+			narrative = { name = PUSSR_sp_park_s3 desc = PUSSR_sp_park_s3_desc }
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s2
+						NOT = { has_country_flag = PUSSR_sp_park_s3 }
+						has_country_flag = PUSSR_test_park_s3_b
+					}
+				}
+			}
+
 			option = {
 				token = PUSSR_sp_park_s3_b
 				iteration_output = {
@@ -577,6 +829,54 @@ PUSSR_sp_ntk_park = {
 						set_country_flag = PUSSR_sp_park_s4_b
 						add_timed_idea = { idea = PUSSR_sp_park_orders days = 30 }
 						custom_effect_tooltip = PUSSR_sp_park_s4_b_later_tt
+					}
+				}
+			}
+		}
+
+		# 4a. Eleven Signatures: only after a loss at 3, on the extra iteration it costs (the author, 10 December).
+		# No loss among its options: the project completes on the next iteration
+		PUSSR_sp_park_s4a = {
+			fire_only_once = yes
+			weight = {
+				base = 0
+				modifier = {
+					add = 1000
+					FROM = {
+						has_country_flag = PUSSR_sp_park_s4
+						has_country_flag = PUSSR_sp_park_s3_b
+					}
+				}
+			}
+
+			option = {
+				token = PUSSR_sp_park_s4a_a
+				default = yes
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s4a_a_tt
+						set_country_flag = PUSSR_sp_park_s4a
+						set_country_flag = PUSSR_sp_park_s4a_a
+						add_breakthrough_progress = {
+							specialization = PUSSR_specialization_socioeconomic
+							value = 0.1
+						}
+					}
+				}
+			}
+			option = {
+				token = PUSSR_sp_park_s4a_b
+				iteration_output = {
+					country_effects = {
+						custom_effect_tooltip = PUSSR_sp_park_s4a_b_tt
+						set_country_flag = PUSSR_sp_park_s4a
+						set_country_flag = PUSSR_sp_park_s4a_b
+						add_tech_bonus = {
+							name = PUSSR_sp_park_s4a_b_bonus
+							bonus = 0.15
+							uses = 1
+							category = synth_resources
+						}
 					}
 				}
 			}

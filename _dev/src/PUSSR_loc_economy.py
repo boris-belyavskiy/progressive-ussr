@@ -192,23 +192,23 @@ SECTIONS = [
          'In [SOV.PUSSR_GetPickPlan]: §G+1§! Building Slot and §G+1§! Civilian Factory'),
         ('PUSSR_plan_intro', '§Y$PUSSR_development_plan$§! изменится на:', 'Modify §Y$PUSSR_development_plan$§! by:'),
         ('PUSSR_plan_privatisation_tt',
-         '$PUSSR_plan_intro$\nСкорость строительства: §G+10,0%§!\nМаксимум фабрик в регионе: §G+10,0%§!',
-         '$PUSSR_plan_intro$\nConstruction Speed: §G+10.0%§!\nMax Factories in a State: §G+10.0%§!'),
+         '$PUSSR_plan_intro$\nСкорость строительства: §G+10%§!\nМаксимум фабрик в регионе: §G+10%§!',
+         '$PUSSR_plan_intro$\nConstruction Speed: §G+10%§!\nMax Factories in a State: §G+10%§!'),
         ('PUSSR_plan_kolkhozes_tt',
-         '$PUSSR_plan_intro$\nФабрики, производящие товары народного потребления: §G-5,0%§!',
-         '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5.0%§!'),
+         '$PUSSR_plan_intro$\nФабрики, производящие товары народного потребления: §G-5%§!',
+         '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5%§!'),
         ('PUSSR_plan_auction_tt',
-         '$PUSSR_plan_intro$\n£prod_eff_cap Макс. эффективность производства: §G+10,00%§!\n'
-         'Объем заводского производства: §G+10,00%§!\nПроизводительность верфи: §G+10,00%§!',
-         '$PUSSR_plan_intro$\n£prod_eff_cap Production Efficiency Cap: §G+10.00%§!\n'
-         'Factory Output: §G+10.00%§!\nDockyard Output: §G+10.00%§!'),
+         '$PUSSR_plan_intro$\n£prod_eff_cap Макс. эффективность производства: §G+10%§!\n'
+         'Объем заводского производства: §G+10%§!\nПроизводительность верфи: §G+10%§!',
+         '$PUSSR_plan_intro$\n£prod_eff_cap Production Efficiency Cap: §G+10%§!\n'
+         'Factory Output: §G+10%§!\nDockyard Output: §G+10%§!'),
         ('PUSSR_plan_wages_tt',
-         '$PUSSR_plan_intro$\n£prod_eff Рост эффективности производства: §G+5,00%§!',
-         '$PUSSR_plan_intro$\n£prod_eff Production Efficiency Growth: §G+5.00%§!'),
+         '$PUSSR_plan_intro$\n£prod_eff Рост эффективности производства: §G+5%§!',
+         '$PUSSR_plan_intro$\n£prod_eff Production Efficiency Growth: §G+5%§!'),
         ('PUSSR_plan_large_privatisation_tt',
-         '$PUSSR_plan_intro$\nФабрики, производящие товары народного потребления: §G-5,0%§!\n'
+         '$PUSSR_plan_intro$\nФабрики, производящие товары народного потребления: §G-5%§!\n'
          'Ресурсы на продажу: §G-20%§!',
-         '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5.0%§!\nResources to Market: §G-20%§!'),
+         '$PUSSR_plan_intro$\nConsumer Goods Factories: §G-5%§!\nResources to Market: §G-20%§!'),
         # regional development: the regions that the focus builds in (the author, 5 December: the name of the
         # region that the game has chosen, not "random")
         ('PUSSR_develop_central_tt', '[SOV.PUSSR_GetBlockCentral]', '[SOV.PUSSR_GetBlockCentral]'),

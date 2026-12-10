@@ -20,7 +20,9 @@ on_actions = {
 				set_country_flag = PUSSR_test_sp_centre
 				set_country_flag = PUSSR_test_sp_urban
 				set_country_flag = PUSSR_test_sp_health
+				set_country_flag = PUSSR_test_steam_s2_b # a lost iteration: the stage 4a must come
 				set_country_flag = PUSSR_test_steam_s3_b
+				set_country_flag = PUSSR_test_park_s3_b # a lost iteration: the stage 4a must come
 				set_country_flag = PUSSR_test_park_s4_b
 				set_country_flag = PUSSR_test_prog_s3_b
 				set_country_flag = PUSSR_test_prog_s4_b
@@ -128,16 +130,28 @@ on_actions = {
 				}
 			}
 			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s4a NOT = { has_country_flag = PUSSRT_steam_s4a } }
+				set_country_flag = PUSSRT_steam_s4a
+				log = "PUSSRTEST Y day [?PUSSR_t_day]: steam stage s4a"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_s4 has_country_flag = PUSSR_sp_steam_s2_b }
+					log = "PUSSRTEST Y ok: steam: s4a comes after s4 and the loss at s2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Y steam: s4a came without s4 or without the loss at s2"
+				}
+			}
+			if = {
 				limit = { has_country_flag = PUSSR_sp_steam_end NOT = { has_country_flag = PUSSRT_steam_end } }
 				set_country_flag = PUSSRT_steam_end
 				set_variable = { PUSSRT_steam_end_day = PUSSR_t_day }
 				log = "PUSSRTEST Y day [?PUSSR_t_day]: steam stage end"
 				if = {
-					limit = { has_country_flag = PUSSR_sp_steam_s4 }
-					log = "PUSSRTEST Y ok: steam: end comes after s4"
+					limit = { has_country_flag = PUSSR_sp_steam_s4a }
+					log = "PUSSRTEST Y ok: steam: end comes after s4a"
 				}
 				else = {
-					log = "PUSSRTEST ERROR Y steam: end came before s4"
+					log = "PUSSRTEST ERROR Y steam: end came before s4a"
 				}
 			}
 			if = {
@@ -198,16 +212,28 @@ on_actions = {
 				}
 			}
 			if = {
+				limit = { has_country_flag = PUSSR_sp_park_s4a NOT = { has_country_flag = PUSSRT_park_s4a } }
+				set_country_flag = PUSSRT_park_s4a
+				log = "PUSSRTEST Y day [?PUSSR_t_day]: park stage s4a"
+				if = {
+					limit = { has_country_flag = PUSSR_sp_park_s4 has_country_flag = PUSSR_sp_park_s3_b }
+					log = "PUSSRTEST Y ok: park: s4a comes after s4 and the loss at s3"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Y park: s4a came without s4 or without the loss at s3"
+				}
+			}
+			if = {
 				limit = { has_country_flag = PUSSR_sp_park_end NOT = { has_country_flag = PUSSRT_park_end } }
 				set_country_flag = PUSSRT_park_end
 				set_variable = { PUSSRT_park_end_day = PUSSR_t_day }
 				log = "PUSSRTEST Y day [?PUSSR_t_day]: park stage end"
 				if = {
-					limit = { has_country_flag = PUSSR_sp_park_s4 }
-					log = "PUSSRTEST Y ok: park: end comes after s4"
+					limit = { has_country_flag = PUSSR_sp_park_s4a }
+					log = "PUSSRTEST Y ok: park: end comes after s4a"
 				}
 				else = {
-					log = "PUSSRTEST ERROR Y park: end came before s4"
+					log = "PUSSRTEST ERROR Y park: end came before s4a"
 				}
 			}
 			if = {

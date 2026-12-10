@@ -10,9 +10,9 @@ SECTIONS = [
         ('PUSSR_defence_commissariat_desc', '$SOV_found_the_pcdi_desc$', '$SOV_found_the_pcdi_desc$'),
         ('PUSSR_defence_commissariat_tt',
          'Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£prod_eff сохранение эффективности '
-         'производства: §G+5,00%§!) \n\n',
+         'производства: §G+5%§!) \n\n',
          'Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£prod_eff Production Efficiency Retention: '
-         '§G+5.00%§!) \n\n'),
+         '§G+5%§!) \n\n'),
         ('PUSSR_signals_supply_directorate', 'Главк Связи и Снабжения', 'Main Directorate of Signals and Supply'),
         ('PUSSR_signals_supply_directorate_desc',
          'Лучшие танки и пушки бесполезны, если к ним не доходят снаряды, бензин и приказы. Мы создадим единое '
@@ -22,18 +22,18 @@ SECTIONS = [
          'single directorate to take charge of the signals and supply of the troops: a radio set in every staff, '
          'a depot at every station, columns of trucks on a timetable.'),
         ('PUSSR_signals_supply_tt',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5,0%§! '
-         '\n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5,0%§! \n$PUSSR_defence_line_reliability$ '
-         '\n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10,0%§!\n',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5.0%§! '
-         '\n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5.0%§! \n$PUSSR_defence_line_reliability$ '
-         '\n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10.0%§!\n'),
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5%§! '
+         '\n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5%§! \n$PUSSR_defence_line_reliability$ '
+         '\n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10%§!\n',
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5%§! '
+         '\n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5%§! \n$PUSSR_defence_line_reliability$ '
+         '\n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10%§!\n'),
         ('PUSSR_machine_building_directorate', '$SOV_pc_of_mechanical_engineering$', '$SOV_pc_of_mechanical_engineering$'),
         ('PUSSR_machine_building_directorate_desc', '$SOV_pc_of_mechanical_engineering_desc$',
          '$SOV_pc_of_mechanical_engineering_desc$'),
         ('PUSSR_machine_building_tt',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5,0%§!\n',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5.0%§!\n'),
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n',
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n'),
         ('PUSSR_land_facility_gorky_tt',
          'В Горьком строится §Yэкспериментальный комплекс наземной войны§!, если там нет другого комплекса\n',
          'An §Yexperimental land warfare facility§! is built in Gorky, unless another facility stands there\n'),
@@ -85,14 +85,14 @@ SECTIONS = [
         ('PUSSR_no_time_for_peace', '$SOV_no_time_for_peace$', '$SOV_no_time_for_peace$'),
         ('PUSSR_no_time_for_peace_desc', '$SOV_no_time_for_peace_desc$', '$SOV_no_time_for_peace_desc$'),
         ('PUSSR_no_time_for_peace_tt',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15,0%§! '
-         '\n$modifier_production_speed_radar_station_factor$: §G+10,0%§! '
-         '\n$modifier_production_speed_rocket_site_factor$: §G+10,0%§! '
-         '\n$modifier_production_speed_nuclear_reactor_factor$: §G+10,0%§!\n',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15.0%§! '
-         '\n$modifier_production_speed_radar_station_factor$: §G+10.0%§! '
-         '\n$modifier_production_speed_rocket_site_factor$: §G+10.0%§! '
-         '\n$modifier_production_speed_nuclear_reactor_factor$: §G+10.0%§!\n'),
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15%§! '
+         '\n$modifier_production_speed_radar_station_factor$: §G+10%§! '
+         '\n$modifier_production_speed_rocket_site_factor$: §G+10%§! '
+         '\n$modifier_production_speed_nuclear_reactor_factor$: §G+10%§!\n',
+         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_NUCLEAR_PRODUCTION_FACTOR$: §G+15%§! '
+         '\n$modifier_production_speed_radar_station_factor$: §G+10%§! '
+         '\n$modifier_production_speed_rocket_site_factor$: §G+10%§! '
+         '\n$modifier_production_speed_nuclear_reactor_factor$: §G+10%§!\n'),
         ('PUSSR_northern_logistics', 'Логистика Севера', 'Logistics of the North'),
         ('PUSSR_northern_logistics_desc',
          'Порты, лес и никель Севера связаны с остальной страной единственной веткой Мурманской дороги. Мы '
@@ -146,10 +146,10 @@ SECTIONS = [
          '$SOV_defense_industry_dynamic_modifier$'),
         # the equipment lines of the spirit (the hidden ideas): [SOV.PUSSR_GetDefenceEquipmentLines]
         ('PUSSR_defence_equipment_tt', '[SOV.PUSSR_GetDefenceEquipmentLines]', '[SOV.PUSSR_GetDefenceEquipmentLines]'),
-        ('PUSSR_defence_line_reliability', 'Надёжность бронетехники и автотранспорта: §G+5,0%§!',
-         'Reliability of armour and trucks: §G+5.0%§!'),
-        ('PUSSR_defence_line_tank_cost', 'Стоимость производства танков: §G-10,0%§!',
-         'Tank production cost: §G-10.0%§!'),
+        ('PUSSR_defence_line_reliability', 'Надёжность бронетехники и автотранспорта: §G+5%§!',
+         'Reliability of armour and trucks: §G+5%§!'),
+        ('PUSSR_defence_line_tank_cost', 'Стоимость производства танков: §G-10%§!',
+         'Tank production cost: §G-10%§!'),
         ('PUSSR_defence_lines_both', '$PUSSR_defence_line_reliability$\n$PUSSR_defence_line_tank_cost$\n',
          '$PUSSR_defence_line_reliability$\n$PUSSR_defence_line_tank_cost$\n'),
         ('PUSSR_defence_lines_reliability', '$PUSSR_defence_line_reliability$\n',

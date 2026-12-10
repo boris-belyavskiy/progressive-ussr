@@ -107,11 +107,11 @@ focus = {
 	}
 }
 
-# 77. Increase Aircraft Production (35 days) - the vanilla focus SOV_increase_aircraft_production, with three changes
+# 77. Increase Aircraft Production (35 days) - the vanilla focus SOV_increase_aircraft_production, with changes
 # (the author, 6 December): it costs 50 air experience (taken when the focus is chosen, as the focus goes on if the
 # experience falls below 50 on the way), the production cost of all aircraft is -10% (vanilla -5%; our hidden idea
 # PUSSR_air_production_ns, shown as a line of the spirit), no exclusion with focus 82; after 75, as the slide has it.
-# No bypass: the line is ours
+# Without the vanilla +5% air accidents (the author, 10 December). No bypass: the line is ours
 focus = {
 	id = PUSSR_increase_aircraft_production
 	icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
@@ -142,7 +142,6 @@ focus = {
 		}
 		custom_effect_tooltip = SOV_focus_complete_effect_tt
 		hidden_effect = {
-			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = 0.05 }
 			PUSSR_air_production_effect = yes
 		}
 		custom_effect_tooltip = PUSSR_increase_aircraft_production_tt

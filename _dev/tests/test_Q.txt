@@ -167,11 +167,11 @@ on_actions = {
 				set_temp_variable = { t_d = modifier@air_accidents_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_acc0 }
 				if = {
-					limit = { check_variable = { t_d > -0.4515 } check_variable = { t_d < -0.4485 } }
-					log = "PUSSRTEST Q ok: focuses 76, 77, 78: accidents -25% +5% -25% = -45%"
+					limit = { check_variable = { t_d > -0.5015 } check_variable = { t_d < -0.4985 } }
+					log = "PUSSRTEST Q ok: focuses 76, 77, 78: accidents -25% -25% = -50% (77 adds none)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focuses 76, 77, 78: accidents -25% +5% -25% = -45%: NOT true"
+					log = "PUSSRTEST ERROR focuses 76, 77, 78: accidents -25% -25% = -50% (77 adds none): NOT true"
 				}
 				# 9 December 2026 (7-1): the institute of aviation gives +5% to the growth of the air doctrine mastery
 				if = {

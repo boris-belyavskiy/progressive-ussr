@@ -648,11 +648,11 @@ focus = {
 	}
 }
 
-# 77. Increase Aircraft Production (35 days) - the vanilla focus SOV_increase_aircraft_production, with three changes
+# 77. Increase Aircraft Production (35 days) - the vanilla focus SOV_increase_aircraft_production, with changes
 # (the author, 6 December): it costs 50 air experience (taken when the focus is chosen, as the focus goes on if the
 # experience falls below 50 on the way), the production cost of all aircraft is -10% (vanilla -5%; our hidden idea
 # PUSSR_air_production_ns, shown as a line of the spirit), no exclusion with focus 82; after 75, as the slide has it.
-# No bypass: the line is ours
+# Without the vanilla +5% air accidents (the author, 10 December). No bypass: the line is ours
 focus = {
 	id = PUSSR_increase_aircraft_production
 	icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
@@ -683,7 +683,6 @@ focus = {
 		}
 		custom_effect_tooltip = SOV_focus_complete_effect_tt
 		hidden_effect = {
-			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = 0.05 }
 			PUSSR_air_production_effect = yes
 		}
 		custom_effect_tooltip = PUSSR_increase_aircraft_production_tt
@@ -4050,8 +4049,7 @@ focus = {
 focus = {
 	id = PUSSR_synthetic_rubber
 	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
-	prerequisite = { focus = PUSSR_oil_production }
-	prerequisite = { focus = PUSSR_state_reserves }
+	prerequisite = { focus = PUSSR_steel_casting } # directly from the steel industry (the author, 10 December)
 	relative_position_id = PUSSR_critical_theory
 	x = -10
 	y = 14
@@ -5997,7 +5995,7 @@ focus = {
 }
 
 
-# 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, the rewards word for word; skipped if the vanilla one is done
+# 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, without the carrier design and line; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_expand_the_morskaya_aviatsiya
 	icon = GFX_SOV_expand_the_morskaya_aviatsiya_ccp_2d_sov_compatibility
@@ -6030,264 +6028,27 @@ focus = {
 				category = naval_air
 			}
 
-			###########
-			### MTG ###
-			###########
-			if = { #MTG 
+			# the vanilla focus also creates the carrier design "Project 71" and its production line: taken out (the author,
+			# 10 December); the early carrier hull it hands to a country without any stays (the author's answer, 10 December)
+			if = {
 				limit = {
 					has_dlc = "Man the Guns"
+					NOT = { has_tech = early_ship_hull_carrier }
+					NOT = { has_tech = basic_ship_hull_carrier }
+					NOT = { has_tech = improved_ship_hull_carrier }
+					NOT = { has_tech = advanced_ship_hull_carrier }
 				}
-				if = {
-					limit = { #Carrier 4 
-						has_tech = advanced_ship_hull_carrier
-					}
-					#Equipment Variant
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = ship_hull_carrier_3
-						name_group = SOV_CV_HISTORICAL
-						parent_version = 0
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = carrier_ship_engine_4
-							fixed_ship_secondaries_slot = ship_secondaries_1
-							front_1_custom_slot = ship_deck_space
-						}
-					}
-					#Line Production
-					add_equipment_production = {
-						equipment = {
-							type = ship_hull_carrier_3
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						name = "Siberia"
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
-				else_if = {
-					limit = { #Carrier 3
-						has_tech = improved_ship_hull_carrier
-					}
-					#Equipment Variant
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = ship_hull_carrier_2
-						name_group = SOV_CV_HISTORICAL
-						parent_version = 0
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = carrier_ship_engine_3
-							fixed_ship_secondaries_slot = ship_secondaries_1
-							front_1_custom_slot = ship_deck_space
-						}
-					}
-					#Line Production
-					add_equipment_production = {
-						equipment = {
-							type = ship_hull_carrier_2
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						name = "Siberia"
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
-				else_if = {
-					limit = { #Carrier 2
-						has_tech = basic_ship_hull_carrier
-					}
-					#Equipment Variant
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = ship_hull_carrier_1
-						name_group = SOV_CV_HISTORICAL
-						parent_version = 0
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = carrier_ship_engine_2
-							fixed_ship_secondaries_slot = ship_secondaries_1
-							front_1_custom_slot = ship_deck_space
-						}
-					}
-					#Line Production
-					add_equipment_production = {
-						equipment = {
-							type = ship_hull_carrier_1
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						name = "Siberia"
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
-				else = {  #Carrier 1
-					if = {
-						limit = {
-							NOT = { has_tech = early_ship_hull_carrier }
-						}
-						set_technology = { early_ship_hull_carrier = 1 }
-					}
-					#Equipment Variant
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = ship_hull_carrier_conversion_ca
-						name_group = SOV_CV_HISTORICAL
-						parent_version = 0
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						modules = {
-							fixed_ship_deck_slot_1 = ship_deck_space
-							fixed_ship_deck_slot_2 = ship_deck_space
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_radar_slot = empty
-							fixed_ship_engine_slot = carrier_ship_engine_1
-							fixed_ship_secondaries_slot = ship_secondaries_1
-						}
-					}
-					#Line Production
-					add_equipment_production = {
-						equipment = {
-							type = ship_hull_carrier_conversion_ca
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						name = "Siberia"
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
+				set_technology = { early_ship_hull_carrier = 1 }
 			}
-
-			##############
-			### NO MTG ###
-			##############
-			else = {
-				if = {
-					limit = { #Carrier 4 
-						has_tech = advanced_carrier
-					}
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = carrier_4
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						upgrades = {
-							ship_deckspace_upgrade = 4
-							carrier_armor_upgrade = 4
-							ship_engine_upgrade = 3
-							ship_reliability_upgrade = 3
-						}
-					}
-					add_equipment_production = {
-						equipment = {
-							type = carrier_4
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
+			if = {
+				limit = {
+					NOT = { has_dlc = "Man the Guns" }
+					NOT = { has_tech = early_carrier }
+					NOT = { has_tech = basic_carrier }
+					NOT = { has_tech = improved_carrier }
+					NOT = { has_tech = advanced_carrier }
 				}
-				else_if = {
-					limit = { #Carrier 3
-						has_tech = improved_carrier
-					}
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = carrier_3
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						upgrades = {
-							ship_deckspace_upgrade = 3
-							carrier_armor_upgrade = 3
-							ship_engine_upgrade = 3
-							ship_reliability_upgrade = 2
-						}
-					}
-					add_equipment_production = {
-						equipment = {
-							type = carrier_3
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
-				else_if = {
-					limit = { #Carrier 2
-						has_tech = basic_carrier
-					}
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = carrier_2
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						upgrades = {
-							ship_deckspace_upgrade = 2
-							carrier_armor_upgrade = 2
-							ship_engine_upgrade = 2
-							ship_reliability_upgrade = 2
-						}
-					}
-					add_equipment_production = {
-						equipment = {
-							type = carrier_2
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
-				else = {  #Carrier 1
-					if = {
-						limit = {
-							NOT = { has_tech = early_carrier }
-						}
-						set_technology = { early_carrier = 1 }
-					}
-					create_equipment_variant = {
-						name = "Project 71 Class"
-						type = carrier_1
-						allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-						upgrades = {
-							ship_deckspace_upgrade = 2
-							carrier_armor_upgrade = 1
-							ship_engine_upgrade = 2
-							ship_reliability_upgrade = 1
-						}
-					}
-					add_equipment_production = {
-						equipment = {
-							type = carrier_1
-							creator = "SOV"
-							version_name = "Project 71 Class"
-						}
-						requested_factories = 1
-						progress = 0.45
-						amount = 1
-					}
-				}
+				set_technology = { early_carrier = 1 }
 			}
 		}
 	}

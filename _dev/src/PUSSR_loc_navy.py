@@ -56,8 +56,8 @@ SECTIONS = [
          'fleet will be tried, and the admirals will master a new doctrine faster.'),
         ('PUSSR_naval_projects_tt',
          'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \nПрирост освоения морской доктрины: '
-         '§G+10,0%§!\n',
-         'Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \nNaval Doctrine Mastery Gain: §G+10.0%§!\n'),
+         '§G+10%§!\n',
+         'Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \nNaval Doctrine Mastery Gain: §G+10%§!\n'),
         ('PUSSR_navy_facility_sevastopol_tt',
          'В Севастополе строится §Yэкспериментальный морской комплекс§!, если там нет другого комплекса\n',
          'An §Yexperimental naval facility§! is built in Sevastopol, unless another facility stands there\n'),

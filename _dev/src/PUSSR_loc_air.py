@@ -18,21 +18,21 @@ SECTIONS = [
         ('PUSSR_increase_aircraft_production_desc', '$SOV_increase_aircraft_production_desc$',
          '$SOV_increase_aircraft_production_desc$'),
         ('PUSSR_increase_aircraft_production_tt',
-         '$SOV_modify_airforce_ns_intro$ \nВероятность летных происшествий: §R+5,0%§! \n§YВсе типы самолетов§!: '
-         '£production_cost стоимость производства: §G-10,00%§! \n\n',
-         '$SOV_modify_airforce_ns_intro$ \nAir Accidents Chance: §R+5.0%§! \n§YAll types of aircraft§!: '
-         '£production_cost Production Cost: §G-10.00%§! \n\n'),
+         '$SOV_modify_airforce_ns_intro$ \n§YВсе типы самолетов§!: '
+         '£production_cost стоимость производства: §G-10%§! \n\n',
+         '$SOV_modify_airforce_ns_intro$ \n§YAll types of aircraft§!: '
+         '£production_cost Production Cost: §G-10%§! \n\n'),
         ('PUSSR_expand_aviation_institutes', '$SOV_expand_aviation_institutes$', '$SOV_expand_aviation_institutes$'),
         ('PUSSR_expand_aviation_institutes_desc', '$SOV_expand_aviation_institutes_desc$',
          '$SOV_expand_aviation_institutes_desc$'),
         # the vanilla lines of SOV_expand_aviation_institutes_ns_tt and ours: air doctrine mastery +5% (9 December, 7-1)
         ('PUSSR_expand_aviation_institutes_tt',
          '$SOV_modify_airforce_ns_intro$ \nПотеря опыта авиакрыла при уничтожении: §G-15%§! \n'
-         'Получаемый опыт за подготовку авиакрыла: §G+5%§! \nВероятность лётных происшествий: §G-25,0%§! \n'
-         'Штраф от плохой погоды: §G-10,00%§! \nПрирост освоения воздушной доктрины: §G+5,0%§! \n\n',
+         'Получаемый опыт за подготовку авиакрыла: §G+5%§! \nВероятность лётных происшествий: §G-25%§! \n'
+         'Штраф от плохой погоды: §G-10%§! \nПрирост освоения воздушной доктрины: §G+5%§! \n\n',
          '$SOV_modify_airforce_ns_intro$ \nAir Wing Experience loss when killed: §G-15%§! \n'
-         'Air Wing Training Experience Gain: §G+5%§! \nAir Accidents Chance: §G-25.0%§! \n'
-         'Bad Weather Penalty: §G-10.00%§! \nAir Doctrine Mastery Gain: §G+5.0%§! \n\n'),
+         'Air Wing Training Experience Gain: §G+5%§! \nAir Accidents Chance: §G-25%§! \n'
+         'Bad Weather Penalty: §G-10%§! \nAir Doctrine Mastery Gain: §G+5%§! \n\n'),
         ('PUSSR_women_in_aviation', '$SOV_women_in_aviation$', '$SOV_women_in_aviation$'),
         ('PUSSR_women_in_aviation_desc', '$SOV_women_in_aviation_desc$', '$SOV_women_in_aviation_desc$'),
         ('PUSSR_merge_aircraft_plants', '$SOV_merge_aircraft_plants$', '$SOV_merge_aircraft_plants$'),
@@ -66,8 +66,8 @@ SECTIONS = [
          '$SOV_soviet_airforce_dynamic_modifier$'),
         ('PUSSR_air_equipment_tt', '[SOV.PUSSR_GetAirEquipmentLines]', '[SOV.PUSSR_GetAirEquipmentLines]'),
         ('PUSSR_air_line_production',
-         '§YВсе типы самолетов§!: £production_cost стоимость производства: §G-10,00%§!\n',
-         '§YAll types of aircraft§!: £production_cost Production Cost: §G-10.00%§!\n'),
+         '§YВсе типы самолетов§!: £production_cost стоимость производства: §G-10%§!\n',
+         '§YAll types of aircraft§!: £production_cost Production Cost: §G-10%§!\n'),
         ('PUSSR_air_line_none', ' ', ' '),
         # hidden idea: the text is never shown, validate.py asks for it
         ('PUSSR_air_production_ns', 'Стоимость производства самолётов', 'Aircraft production cost'),

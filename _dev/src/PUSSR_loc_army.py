@@ -18,10 +18,10 @@ SECTIONS = [
          'we will tell the rest plainly: a commander who errs in battle will be judged by his comrades in arms, not '
          'by the NKVD.'),
         ('PUSSR_officer_amnesty_tt',
-         'Изменить §Y$SOV_the_red_army_dynamic_modifier$§! следующим образом: \nПрирост опыта армии: §G+5,0%§! '
-         '\nОрганизация дивизии: §G+5,0%§!\nПрирост освоения наземной доктрины: §G+5,0%§!\n',
-         'Modify §Y$SOV_the_red_army_dynamic_modifier$§! by \nArmy Experience Gain: §G+5.0%§! '
-         '\nDivision Organization: §G+5.0%§!\nLand Doctrine Mastery Gain: §G+5.0%§!\n'),
+         'Изменить §Y$SOV_the_red_army_dynamic_modifier$§! следующим образом: \nПрирост опыта армии: §G+5%§! '
+         '\nОрганизация дивизии: §G+5%§!\nПрирост освоения наземной доктрины: §G+5%§!\n',
+         'Modify §Y$SOV_the_red_army_dynamic_modifier$§! by \nArmy Experience Gain: §G+5%§! '
+         '\nDivision Organization: §G+5%§!\nLand Doctrine Mastery Gain: §G+5%§!\n'),
         ('PUSSR_doctrine_review', 'Ревизия доктрины и мобилизации', 'Revision of the Doctrine and the Mobilisation'),
         ('PUSSR_doctrine_review_desc',
          'Мобилизационные планы и уставы писались для другой войны. Мы пересмотрим их по итогам учений и разведданным: '
@@ -31,10 +31,10 @@ SECTIONS = [
          'the exercises and the intelligence: how many men we can call up, how to train them and what to teach the '
          'commanders, so that an army of seven hundred and fifty thousand bayonets becomes a weapon and not a crowd.'),
         ('PUSSR_doctrine_review_tt',
-         '$SOV_modify_the_red_army_ns_intro$ \nПрирост опыта армии: §G+5,0%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§! '
-         '\nПрирост освоения наземной доктрины: §G+5,0%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10,0%§!\n',
-         '$SOV_modify_the_red_army_ns_intro$ \nArmy Experience Gain: §G+5.0%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5.0%§! '
-         '\nLand Doctrine Mastery Gain: §G+5.0%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10.0%§!\n'),
+         '$SOV_modify_the_red_army_ns_intro$ \nПрирост опыта армии: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! '
+         '\nПрирост освоения наземной доктрины: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \nArmy Experience Gain: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! '
+         '\nLand Doctrine Mastery Gain: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n'),
         ('PUSSR_unity_of_command', 'Установление единоначалия в армии', 'Establishing Unity of Command in the Army'),
         ('PUSSR_unity_of_command_desc',
          'Двоевластие командира и комиссара медленно разрушает армию: приказ нужно согласовывать, а ответственность '
@@ -43,8 +43,8 @@ SECTIONS = [
          'agreed on and the responsibility shared. The commander will receive the whole of the authority, and the '
          'political workers will help him instead of checking on him.'),
         ('PUSSR_unity_of_command_tt',
-         'Изменить §Y$SOV_politicized_military$§! следующим образом: \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10,0%§! \nСтоимость доктрин: §G-10,0%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10,0%§!\n',
-         'Modify §Y$SOV_politicized_military$§! by \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10.0%§! \nDoctrine Cost: §G-10.0%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10.0%§!\n'),
+         'Изменить §Y$SOV_politicized_military$§! следующим образом: \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10%§! \nСтоимость доктрин: §G-10%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10%§!\n',
+         'Modify §Y$SOV_politicized_military$§! by \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10%§! \nDoctrine Cost: §G-10%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10%§!\n'),
         ('PUSSR_study_british_experience', 'Изучить британский опыт', 'Study the British Experience'),
         ('PUSSR_study_british_experience_desc',
          'У британцев есть опыт колониальных войн, десантных операций и тщательного планирования. Мы пошлём '
@@ -52,8 +52,8 @@ SECTIONS = [
          'The British have the experience of colonial wars, landings and careful planning. We will send observers, '
          'translate their regulations and see what of it will be useful to us.'),
         ('PUSSR_study_british_experience_tt',
-         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10,0%§!\n',
-         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10.0%§!\n'),
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10%§!\n'),
         ('PUSSR_study_american_experience', 'Изучить американский опыт', 'Study the American Experience'),
         ('PUSSR_study_american_experience_desc',
          'Американцы лучше всех умеют снабжать армию: склады, грузовики, дороги, организация производства. Нам '
@@ -61,8 +61,8 @@ SECTIONS = [
          'The Americans are best at supplying an army: depots, trucks, roads, the organisation of production. We have '
          'something to learn from them.'),
         ('PUSSR_study_american_experience_tt',
-         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10,0%§!\n',
-         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10.0%§!\n'),
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10%§!\n'),
         ('PUSSR_study_german_experience', 'Изучить германский опыт', 'Study the German Experience'),
         ('PUSSR_study_german_experience_desc',
          'Германский генеральный штаб — школа, у которой учится вся Европа: взаимодействие танков, пехоты и '
@@ -70,8 +70,8 @@ SECTIONS = [
          'The German general staff is a school from which the whole of Europe learns: the co-operation of tanks, '
          'infantry and aircraft, strict discipline and the initiative of junior commanders.'),
         ('PUSSR_study_german_experience_tt',
-         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§!\n',
-         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5.0%§!\n'),
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\n'),
         ('PUSSR_study_japanese_experience', 'Изучить японский опыт', 'Study the Japanese Experience'),
         ('PUSSR_study_japanese_experience_desc',
          'Японская армия умеет быстро восстанавливаться и выдерживает тяготы, перед которыми отступают другие. Мы '
@@ -79,8 +79,8 @@ SECTIONS = [
          'The Japanese army recovers quickly and endures hardships before which others give way. We will study how it '
          'trains its soldiers and brings its units up to strength.'),
         ('PUSSR_study_japanese_experience_tt',
-         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10,0%§!\n',
-         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10.0%§!\n'),
+         'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n',
+         'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n'),
         ('PUSSR_new_army_doctrine', 'Разработка новой армейской доктрины', 'Development of a New Army Doctrine'),
         ('PUSSR_new_army_doctrine_desc',
          'Учения по иностранным методикам показали уязвимости нашей нынешней доктрины. Зато командиры '
@@ -99,11 +99,11 @@ SECTIONS = [
          'В дивизиях размещено не менее §Y1,5 млн§! солдат (сейчас §Y[?SOV.deployed_army_manpower_k|0]§! тыс.)',
          'At least §Y1.5 million§! soldiers are deployed in divisions (now §Y[?SOV.deployed_army_manpower_k|0]§! thousand)'),
         ('PUSSR_new_army_doctrine_tt',
-         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25,0%§!\n'
-         'Прирост освоения наземной доктрины: §G+5,0%§!\n'
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\n'
+         'Прирост освоения наземной доктрины: §G+5%§!\n'
          'Будет пересмотрена главная армейская доктрина, Георгий Жуков станет экспертом выбранной доктрины\n',
-         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25.0%§!\n'
-         'Land Doctrine Mastery Gain: §G+5.0%§!\n'
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\n'
+         'Land Doctrine Mastery Gain: §G+5%§!\n'
          'The main army doctrine will be reviewed; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
         ('PUSSR_army_reorganisation', '$SOV_military_reorganization$', '$SOV_military_reorganization$'),
         ('PUSSR_army_reorganisation_desc',
@@ -121,10 +121,10 @@ SECTIONS = [
          'from the western border to the Far East, and one great district manoeuvre after another breaks in the new '
          'chain of command under conditions as close to a great war as can be made.'),
         ('PUSSR_army_reorganisation_tt',
-         '$SOV_modify_the_red_army_ns_intro$ \nПрирост освоения наземной доктрины: §G+5,0%§! \n'
-         'Стоимость проекта пехоты: §G-10,0%§! \nСтоимость проекта артиллерии: §G-10,0%§!\n',
-         '$SOV_modify_the_red_army_ns_intro$ \nLand Doctrine Mastery Gain: §G+5.0%§! \n'
-         'Infantry Unit Design Cost: §G-10.0%§! \nArtillery Unit Design Cost: §G-10.0%§!\n'),
+         '$SOV_modify_the_red_army_ns_intro$ \nПрирост освоения наземной доктрины: §G+5%§! \n'
+         'Стоимость проекта пехоты: §G-10%§! \nСтоимость проекта артиллерии: §G-10%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \nLand Doctrine Mastery Gain: §G+5%§! \n'
+         'Infantry Unit Design Cost: §G-10%§! \nArtillery Unit Design Cost: §G-10%§!\n'),
         ('PUSSR_junior_officer_courses', 'Курсы младших офицеров', "Junior Officers' Courses"),
         ('PUSSR_junior_officer_courses_desc',
          'Новая доктрина способна побеждать лишь тогда, когда командир взвода и роты умеет самостоятельно принимать '
@@ -145,9 +145,9 @@ SECTIONS = [
          'force.'),
         ('PUSSR_junior_officer_courses_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
-         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10,0%§!\n',
+         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
-         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10.0%§!\n'),
+         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n'),
         ('PUSSR_combined_arms', 'Взаимодействие родов войск', 'Combined Arms'),
         ('PUSSR_combined_arms_desc',
          'Победа в современной войне невозможна без слаженной работы всех звеньев армии как единого боевого '
@@ -166,10 +166,10 @@ SECTIONS = [
          'gift for co-ordinating unlike forces on the battlefield and invited him to lecture senior commanders at the '
          'General Staff Academy.'),
         ('PUSSR_combined_arms_tt',
-         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25,0%§! '
-         '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§!\nКонстантин Рокоссовский становится доступен в роли советника\n',
-         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25.0%§! '
-         '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5.0%§!\nKonstantin Rokossovsky becomes available as an adviser\n'),
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25%§! '
+         '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\nКонстантин Рокоссовский становится доступен в роли советника\n',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25%§! '
+         '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\nKonstantin Rokossovsky becomes available as an adviser\n'),
         ('PUSSR_special_operations_directorate', 'Управление специальных операций', 'Special Operations Directorate'),
         ('PUSSR_special_operations_directorate_desc',
          'Диверсанты, разведчики и штурмовые группы должны подчиняться одному управлению: общая подготовка, общие '
@@ -177,10 +177,10 @@ SECTIONS = [
          'Saboteurs, scouts and assault groups must be under a single directorate: common training, common tasks, '
          'a common account of the spoils. Equipment captured behind the enemy lines will go to our units.'),
         ('PUSSR_special_operations_directorate_tt',
-         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_SPECIAL_FORCES_CAP$: §G+10,0%§! '
-         '\n$MODIFIER_EQUIPMENT_CAPTURE$: §G+10,0%§!\n',
-         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_SPECIAL_FORCES_CAP$: §G+10.0%§! '
-         '\n$MODIFIER_EQUIPMENT_CAPTURE$: §G+10.0%§!\n'),
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_SPECIAL_FORCES_CAP$: §G+10%§! '
+         '\n$MODIFIER_EQUIPMENT_CAPTURE$: §G+10%§!\n',
+         '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_SPECIAL_FORCES_CAP$: §G+10%§! '
+         '\n$MODIFIER_EQUIPMENT_CAPTURE$: §G+10%§!\n'),
         ('PUSSR_smersh', '$SOV_smersh$', '$SOV_smersh$'),
         ('PUSSR_smersh_desc', '$SOV_smersh_desc$', '$SOV_smersh_desc$'),
         ('PUSSR_political_instructors', 'Политинструкторы боевой подготовки', 'Political Instructors of Combat Training'),
@@ -200,10 +200,10 @@ SECTIONS = [
          'imperialist armies and to think for themselves when all is at stake, until every company is a close-knit, '
          'ideologically steeled and tactically supple whole.'),
         ('PUSSR_political_instructors_tt',
-         'Изменить §Y$SOV_politicized_military$§! следующим образом: \nСтоимость доктрин: §G-10,0%§! '
-         '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15,0%§! \nПрорыв: §G+5,0%§!\n',
-         'Modify §Y$SOV_politicized_military$§! by \nDoctrine Cost: §G-10.0%§! '
-         '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15.0%§! \nBreakthrough: §G+5.0%§!\n'),
+         'Изменить §Y$SOV_politicized_military$§! следующим образом: \nСтоимость доктрин: §G-10%§! '
+         '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nПрорыв: §G+5%§!\n',
+         'Modify §Y$SOV_politicized_military$§! by \nDoctrine Cost: §G-10%§! '
+         '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nBreakthrough: §G+5%§!\n'),
         ('PUSSR_seven_campaigns_tt', 'Проведено не менее §Y7§! пропагандистских кампаний',
          'At least §Y7§! propaganda campaigns have been held'),
         ('PUSSR_partisan_detachments', '$SOV_organization_of_the_partisans$', '$SOV_organization_of_the_partisans$'),
@@ -216,7 +216,7 @@ SECTIONS = [
          '$SOV_the_red_army_dynamic_modifier$'),
         ('PUSSR_lessons_of_war_dynamic_modifier', 'Уроки войны', 'Lessons of War'),
         ('PUSSR_lessons_equipment_tt', '[SOV.PUSSR_GetLessonsEquipmentLines]', '[SOV.PUSSR_GetLessonsEquipmentLines]'),
-        ('PUSSR_lessons_line_ap', 'Бронебойность: §G+10,0%§!\n', 'Armour Piercing: §G+10.0%§!\n'),
+        ('PUSSR_lessons_line_ap', 'Бронебойность: §G+10%§!\n', 'Armour Piercing: §G+10%§!\n'),
         ('PUSSR_lessons_line_none', ' ', ' '),
         ('PUSSR_exercise_american_ns', 'Бронебойность после американских учений',
          'Armour piercing after the American exercises'),
@@ -263,10 +263,10 @@ SECTIONS = [
         # while an exercise runs (the design document of the army, 10 December)
         ('PUSSR_army_exercises_dynamic_modifier', 'Армейские учения', 'Army Exercises'),
         *[(f'PUSSR_exercise_{_k}_run_tt',
-           'На время учений §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5,0%§!\n'
+           'На время учений §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\n'
            f'[{_tag}.GetName] получает на этот срок столько же фабрик (не меньше одной)\n',
            'While the exercises run, §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: '
-           f'§R+5.0%§!\n[{_tag}.GetName] receives as many factories for that time (at least one)\n')
+           f'§R+5%§!\n[{_tag}.GetName] receives as many factories for that time (at least one)\n')
           for _k, _tag in (('british', 'ENG'), ('american', 'USA'), ('german', 'GER'), ('japanese', 'JAP'))],
         # what the end of the exercises does: one line (the author's md file, 10 December)
         *[(f'PUSSR_exercise_{_k}_low_tt',
