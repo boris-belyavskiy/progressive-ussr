@@ -111,11 +111,11 @@ SECTIONS = [
         ('PUSSR_central_asia_logistics', 'Логистика Центральной Азии', 'Logistics of Central Asia'),
         ('PUSSR_central_asia_logistics_desc',
          'Хлопок, нефть и руда Центральной Азии должны идти на запад быстрее, а войска на южных рубежах — получать '
-         'всё необходимое. Мы построим узлы снабжения и проложим железные дороги в Туркмении, Киргизии и '
-         'Казахстане.',
+         'всё необходимое. Мы построим узлы снабжения, проложим железные дороги в Туркмении, Узбекистане, Киргизии '
+         'и Казахстане и укрепим их связь с Сибирью.',
          'The cotton, oil and ore of Central Asia must travel west faster, and the troops on the southern borders '
-         'must receive everything they need. We will build supply hubs and lay railways in Turkmenia, Kirghizia and '
-         'Kazakhstan.'),
+         'must receive everything they need. We will build supply hubs, lay railways in Turkmenia, Uzbekistan, '
+         'Kirghizia and Kazakhstan and tie them more closely to Siberia.'),
         ('PUSSR_three_facilities_tt', 'Построено не менее §Y3§! экспериментальных комплексов',
          'At least §Y3§! experimental facilities are built'),
         ('PUSSR_merge_plants', '$SOV_merge_tank_and_materiel_plants$', '$SOV_merge_tank_and_materiel_plants$'),

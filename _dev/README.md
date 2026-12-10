@@ -72,7 +72,9 @@
   (описание фокуса выше и с прокруткой), `common/technologies/industry.txt` и
   `electronic_mechanical_engineering.txt` (технологии вкладок «Промышленность» и «Электроника» дают прорыв нашей
   области), `interface/countrystateview.gfx` (полоса значков зданий с пятью нашими кадрами 32–36),
-  `events/NSB_Soviet.txt` (одна строка: картинка события о начале паранойи Сталина на нашем пути). Наука меняет и
+  `events/NSB_Soviet.txt` (одна строка: картинка события о начале паранойи Сталина на нашем пути),
+  `localisation/russian/replace/PUSSR_vanilla_fixes_l_russian.yml` (не файл целиком, а пять русских надписей самой
+  игры: «Центральная Азия» вместо «Средней» — правило Бориса от 10.12.2026, проверяет `validate.py`). Наука меняет и
   `history/countries/SOV - Soviet union.txt` (технология комплекса, найм Лебедева) и `common/characters/SOV.txt`
   (Иоффе).
 - Из `PUSSR_focuses*.txt`: `common/national_focus/PUSSR_focus_tree.txt` — наше древо: корень (общий фокус обоих

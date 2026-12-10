@@ -1199,6 +1199,7 @@ def main():
                     err(f'map mode {name}: sprite GFX_mapmode_buttons_{s}_small_{name} missing')
 
     loc = {}
+    replaced = set()  # keys of the game that a folder "replace" overrides: one language, not ours
     for lang in ('russian', 'english'):
         keys = {}
         for p in mod_files(f'localisation/{lang}/**/*.yml'):
@@ -1221,6 +1222,13 @@ def main():
                 if m.group(1) in keys:
                     err(f'loc {rel(p)}:{n}: duplicate key {m.group(1)}')
                 keys[m.group(1)] = m.group(2)
+                if '/replace/' in rel(p).replace('\\', '/'):
+                    replaced.add(m.group(1))
+                    if m.group(1) not in vanilla_loc:
+                        err(f'loc {rel(p)}:{n}: replaced key {m.group(1)} is not a key of the game')
+                # the author, 10 December: "Central Asia", never "Middle Asia"
+                if re.search(r'(?i)средн(?:яя|ей|юю|ею)[ -]ази|среднеазиат', m.group(2)):
+                    err(f'loc {rel(p)}:{n}: write "Центральная Азия", not "Средняя" ({m.group(1)})')
                 if m.group(2).count('§') % 2 and '§!' in m.group(2):
                     warn(f'loc {rel(p)}:{n}: odd number of colour marks in {m.group(1)}')
                 for var in re.findall(r'\[\?([A-Za-z0-9_.]+)', m.group(2)):
@@ -1240,10 +1248,13 @@ def main():
         loc[lang] = keys
         for k in sorted(need - set(keys)):
             err(f'loc {lang}: missing key {k}')
-    for k in sorted(set(loc['russian']) ^ set(loc['english'])):
+    for k in sorted((set(loc['russian']) ^ set(loc['english'])) - replaced):
         warn(f'loc key only in one language: {k}')
     generated = re.compile(r'^PUSSR_(ch_\d+|key_\d+|macro_[a-z_]+)$')  # picked by generated scripts
-    unused = sorted(k for k in loc['russian'] if k not in need and not k.endswith('_desc') and not generated.match(k))
+    unused = sorted(k for k in loc['russian']
+                    if k not in need and k not in replaced and not k.endswith('_desc') and not generated.match(k))
+    if len(replaced) < 5:
+        err('the replaced texts of the game ("Средняя Азия") are missing (run build.py)')
     if unused:
         print('  loc keys not referenced by the checks (ok if used elsewhere):', ', '.join(unused))
 

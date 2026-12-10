@@ -737,7 +737,7 @@
  PUSSR_far_east_logistics:0 "Logistics of the Far East"
  PUSSR_far_east_logistics_desc:0 "The Far East hangs on two threads: the Trans-Siberian and the line to the Amur. We will strengthen both, lay new branches to the coast, build a naval base and a supply hub, so that the army and the fleet no longer depend on a single road."
  PUSSR_central_asia_logistics:0 "Logistics of Central Asia"
- PUSSR_central_asia_logistics_desc:0 "The cotton, oil and ore of Central Asia must travel west faster, and the troops on the southern borders must receive everything they need. We will build supply hubs and lay railways in Turkmenia, Kirghizia and Kazakhstan."
+ PUSSR_central_asia_logistics_desc:0 "The cotton, oil and ore of Central Asia must travel west faster, and the troops on the southern borders must receive everything they need. We will build supply hubs, lay railways in Turkmenia, Uzbekistan, Kirghizia and Kazakhstan and tie them more closely to Siberia."
  PUSSR_three_facilities_tt:0 "At least §Y3§! experimental facilities are built"
  PUSSR_merge_plants:0 "$SOV_merge_tank_and_materiel_plants$"
  PUSSR_merge_plants_desc:0 "$SOV_merge_tank_and_materiel_plants_desc$"
