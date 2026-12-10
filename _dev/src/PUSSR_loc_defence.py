@@ -110,6 +110,23 @@ SECTIONS = [
          'Trans-Siberian. We will widen the main line, build a supply hub at Albazino and link Khabarovsk by rail '
          'with a new naval base on the coast. From the Siberian stations branches will run on to Kyzyl and Ulan '
          'Bator.'),
+        # one line per road, with its small links (the author, 10 December), in the format of EFFECT_BUILD_RAILWAY
+        *[(f'PUSSR_rail_{_k}_tt', f'Построить железную дорогу «§Y{_ru}§!» §Y{_lvl}§!-го уровня.',
+           f'Construct level §Y{_lvl}§! railway from §Y{_from}§! to §Y{_to}§!.')
+          for _k, _ru, _from, _to, _lvl in (
+              ('volkhov_murmansk', 'Волхов—Мурманск', 'Volkhov', 'Murmansk', 2),
+              ('khabarovsk_coast', 'Хабаровск—побережье', 'Khabarovsk', 'the coast', 1),
+              ('bratsk_tuva', 'Братск—Танну-Тува', 'Bratsk', 'Tannu Tuva', 1),
+              ('buryatia_ulan_bator', 'Бурятия—Улан-Батор', 'Buryatia', 'Ulan Bator', 1),
+              ('krasnoyarsk_irkutsk', 'Красноярск—Иркутск', 'Krasnoyarsk', 'Irkutsk', 2),
+              ('chita_birobidzhan', 'Чита—Биробиджан', 'Chita', 'Birobidzhan', 2),
+              ('tashkent_alma_ata', 'Ташкент—Алма-Ата', 'Tashkent', 'Alma-Ata', 1),
+              ('omsk_semipalatinsk', 'Омск—Семипалатинск', 'Omsk', 'Semipalatinsk', 1))],
+        # roads within one region, as EFFECT_BUILD_RAILWAY_IN_STATE
+        ('PUSSR_rail_onega_tt', 'Построить железную дорогу §Y1§!-го уровня в регионе §YОнега§!.',
+         'Construct level §Y1§! railway in §YOnega§!.'),
+        ('PUSSR_rail_ashkhabad_tt', 'Построить железную дорогу §Y1§!-го уровня в регионе §YАшхабад§!.',
+         'Construct level §Y1§! railway in §YAshkhabad§!.'),
         ('PUSSR_central_asia_logistics', 'Логистика Центральной Азии', 'Logistics of Central Asia'),
         ('PUSSR_central_asia_logistics_desc',
          'Хлопок, нефть и руда Центральной Азии должны идти на запад быстрее, а войска на южных рубежах — получать '

@@ -2853,7 +2853,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		# lines as at the vanilla SOV_modernize_the_railway_network (the author, 9 December); one line per road, written by the effect (10 December)
 		PUSSR_northern_logistics_effect = yes
 	}
 }
@@ -2873,7 +2873,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		# lines as at the vanilla SOV_modernize_the_railway_network (the author, 9 December); one line per road, written by the effect (10 December)
 		PUSSR_far_east_logistics_effect = yes
 	}
 }
@@ -2894,7 +2894,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
-		# the effects are open, the game writes their lines itself, as at the vanilla SOV_modernize_the_railway_network (the author, 9 December, 00-1)
+		# lines as at the vanilla SOV_modernize_the_railway_network (the author, 9 December); one line per road, written by the effect (10 December)
 		PUSSR_central_asia_logistics_effect = yes
 	}
 }

@@ -81,6 +81,8 @@ PUSSR_defence_land_facility_effect = {
 # connected path the game draws the shortest one between its ends. build_only_on_allied = yes (the author, 6
 # December): in Tuva and Mongolia only while the region is ours, allied or a puppet, otherwise the focus
 # is done without those lines.
+# What the player reads (the author, 10 December): one line per road, with its small links in it, in the format
+# of the game's EFFECT_BUILD_RAILWAY; so the build_railway calls are hidden and the lines are ours.
 ###############################################################################
 
 # Focus 53. The supply hub in 6175 (Onega, state 215), railways of level 1 along 11045 36 11096 9119 6175, the
@@ -97,12 +99,16 @@ PUSSR_northern_logistics_effect = {
 			}
 		}
 	}
-	build_railway = {
-		path = { 11045 36 11096 9119 6175 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 3134 11117 9201 6181 3121 9162 3008 86 3189 9195 94 6021 11175 155 11092 3033 9118 11159 90 6057 11153 11059 70 }
+	custom_effect_tooltip = PUSSR_rail_onega_tt
+	custom_effect_tooltip = PUSSR_rail_volkhov_murmansk_tt
+	hidden_effect = {
+		build_railway = {
+			path = { 11045 36 11096 9119 6175 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 3134 11117 9201 6181 3121 9162 3008 86 3189 9195 94 6021 11175 155 11092 3033 9118 11159 90 6057 11153 11059 70 }
+		}
 	}
 	213 = {
 		if = {
@@ -114,12 +120,14 @@ PUSSR_northern_logistics_effect = {
 			}
 		}
 	}
-	build_railway = { # 4-4: the existing line to level 2 (the author, 9 December)
-		path = { 11068 9197 }
-	}
-	build_railway = { # 4-4: the new line
-		path = { 11045 3189 }
-		fallback = yes
+	hidden_effect = {
+		build_railway = { # 4-4: the existing line to level 2 (the author, 9 December)
+			path = { 11068 9197 }
+		}
+		build_railway = { # 4-4: the new line
+			path = { 11045 3189 }
+			fallback = yes
+		}
 	}
 }
 
@@ -148,47 +156,60 @@ PUSSR_far_east_logistics_effect = {
 			}
 		}
 	}
-	build_railway = {
-		path = { 7266 1397 9749 9589 9604 }
-		fallback = yes
+	custom_effect_tooltip = PUSSR_rail_khabarovsk_coast_tt
+	if = { # built on our, allied or puppet land only (build_only_on_allied)
+		limit = { 329 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV } } } }
+		custom_effect_tooltip = PUSSR_rail_bratsk_tuva_tt
 	}
-	build_railway = {
-		path = { 10562 12625 4680 10627 }
-		fallback = yes
-		build_only_on_allied = yes
+	if = { # built on our, allied or puppet land only (build_only_on_allied)
+		limit = { 330 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV } } } }
+		custom_effect_tooltip = PUSSR_rail_buryatia_ulan_bator_tt
 	}
-	build_railway = {
-		path = { 4404 7309 4841 7868 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 7717 12605 4801 }
-		fallback = yes
-		build_only_on_allied = yes
-	}
-	build_railway = {
-		path = { 12691 12621 1876 1813 10549 10661 12540 4797 }
-	}
-	build_railway = {
-		path = { 4677 7725 10559 12543 7851 10678 12657 7763 4725 }
-	}
-	build_railway = { # 4-5: the new lines (the author, 9 December)
-		path = { 7266 12189 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 4404 9604 }
-		fallback = yes
-	}
-	build_railway = { # the links to the lines of Tuva and Mongolia (the author, 10 December: moved here from focus 56)
-		path = { 10562 10549 }
-		fallback = yes
-		build_only_on_allied = yes
-	}
-	build_railway = {
-		path = { 7717 1762 }
-		fallback = yes
-		build_only_on_allied = yes
+	custom_effect_tooltip = PUSSR_rail_krasnoyarsk_irkutsk_tt
+	custom_effect_tooltip = PUSSR_rail_chita_birobidzhan_tt
+	hidden_effect = {
+		build_railway = {
+			path = { 7266 1397 9749 9589 9604 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 10562 12625 4680 10627 }
+			fallback = yes
+			build_only_on_allied = yes
+		}
+		build_railway = {
+			path = { 4404 7309 4841 7868 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 7717 12605 4801 }
+			fallback = yes
+			build_only_on_allied = yes
+		}
+		build_railway = {
+			path = { 12691 12621 1876 1813 10549 10661 12540 4797 }
+		}
+		build_railway = {
+			path = { 4677 7725 10559 12543 7851 10678 12657 7763 4725 }
+		}
+		build_railway = { # 4-5: the new lines (the author, 9 December)
+			path = { 7266 12189 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 4404 9604 }
+			fallback = yes
+		}
+		build_railway = { # the links to the lines of Tuva and Mongolia (the author, 10 December: moved here from focus 56)
+			path = { 10562 10549 }
+			fallback = yes
+			build_only_on_allied = yes
+		}
+		build_railway = {
+			path = { 7717 1762 }
+			fallback = yes
+			build_only_on_allied = yes
+		}
 	}
 }
 
@@ -228,28 +249,33 @@ PUSSR_central_asia_logistics_effect = {
 			}
 		}
 	}
-	build_railway = {
-		path = { 4482 5003 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 10660 7706 12583 4224 1591 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 1800 4670 4685 10630 10235 7350 10218 10584 12635 4674 10610 }
-		fallback = yes
-	}
-	build_railway = { # 4-6: the new lines (the author, 9 December)
-		path = { 1459 10660 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 10696 1800 }
-		fallback = yes
-	}
-	build_railway = {
-		path = { 10414 4482 }
-		fallback = yes
+	custom_effect_tooltip = PUSSR_rail_ashkhabad_tt
+	custom_effect_tooltip = PUSSR_rail_tashkent_alma_ata_tt
+	custom_effect_tooltip = PUSSR_rail_omsk_semipalatinsk_tt
+	hidden_effect = {
+		build_railway = {
+			path = { 4482 5003 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 10660 7706 12583 4224 1591 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 1800 4670 4685 10630 10235 7350 10218 10584 12635 4674 10610 }
+			fallback = yes
+		}
+		build_railway = { # 4-6: the new lines (the author, 9 December)
+			path = { 1459 10660 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 10696 1800 }
+			fallback = yes
+		}
+		build_railway = {
+			path = { 10414 4482 }
+			fallback = yes
+		}
 	}
 }
