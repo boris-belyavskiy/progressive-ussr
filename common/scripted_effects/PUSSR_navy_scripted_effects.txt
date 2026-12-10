@@ -110,8 +110,8 @@ PUSSR_navy_projects_effect = {
 # takes no variables, so the levels are put into variables and meta_effect builds the text of the effect from them
 # (as the vanilla CZE_scripted_effects.txt does with "[?skoda_optimization_tier]"). Module names that are not a number
 # (no radar, the kind of secondary battery, the hull of the modern carrier, the nuclear engine) come from the scripted
-# texts PUSSR_GetShip* / PUSSR_GetCv* (common/scripted_localisation/PUSSR_navy_scripted_loc.txt). Four separate lines
-# of one ship each, 65% ready. Both effects need the DLC Man the Guns (the focuses keep the vanilla rewards without it).
+# texts PUSSR_GetShip* / PUSSR_GetCv* (common/scripted_localisation/PUSSR_navy_scripted_loc.txt). Two separate lines
+# of one ship each, 65% ready (the author, 10 December: two, not four as in the md file). Both effects need the DLC Man the Guns (the focuses keep the vanilla rewards without it).
 ###############################################################################
 
 # anti-air, radar: both classes
@@ -246,20 +246,6 @@ PUSSR_vladimir_lenin_effect = {
 				amount = 1
 				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
 			}
-			add_equipment_production = {
-				equipment = { type = ship_hull_heavy_[HULL] creator = "SOV" version_name = "Vladimir Lenin Class" }
-				requested_factories = 1
-				progress = 0.65
-				amount = 1
-				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
-			}
-			add_equipment_production = {
-				equipment = { type = ship_hull_heavy_[HULL] creator = "SOV" version_name = "Vladimir Lenin Class" }
-				requested_factories = 1
-				progress = 0.65
-				amount = 1
-				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
-			}
 		}
 		HULL = "[?PUSSR_sh_hull]"
 	}
@@ -343,20 +329,6 @@ PUSSR_karl_marx_effect = {
 
 	meta_effect = {
 		text = {
-			add_equipment_production = {
-				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
-				requested_factories = 1
-				progress = 0.65
-				amount = 1
-				industrial_manufacturer = mio:PUSSR_tskb4_organization
-			}
-			add_equipment_production = {
-				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
-				requested_factories = 1
-				progress = 0.65
-				amount = 1
-				industrial_manufacturer = mio:PUSSR_tskb4_organization
-			}
 			add_equipment_production = {
 				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
 				requested_factories = 1

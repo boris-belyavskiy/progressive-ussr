@@ -1269,8 +1269,8 @@
  PUSSR_navy_facility_sevastopol_tt:0 "An §Yexperimental naval facility§! is built in Sevastopol, unless another facility stands there\n"
  PUSSR_floating_airfields_doctrine:0 "Floating Airfields Doctrine"
  PUSSR_floating_airfields_doctrine_desc:0 "The carrier ceases to be an auxiliary ship of the battle fleet: it becomes an airfield that can be sent where there is no airstrip at all. We need roomier decks, and the yards have to learn to build such ships faster and cheaper."
- PUSSR_vladimir_lenin_tt:0 "§Y4§! heavy ships of the §YVladimir Lenin§! class are laid down (§Y65%§! complete), designed with the best technology we have\n"
- PUSSR_karl_marx_tt:0 "§Y4§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n"
+ PUSSR_vladimir_lenin_tt:0 "§Y2§! heavy ships of the §YVladimir Lenin§! class are laid down (§Y65%§! complete), designed with the best technology we have\n"
+ PUSSR_karl_marx_tt:0 "§Y2§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n"
  PUSSR_floating_airfields_tt:0 "Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \n§YCarrier§!: £GFX_production_cost Production Cost: §G-10%§! \nCarrier Deck Capacity: §G+10§!\n"
 
  # Navy: module ids for the ship classes

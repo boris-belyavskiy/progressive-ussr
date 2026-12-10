@@ -1106,7 +1106,7 @@ focus = {
 					category = bc_tech	
 				}
 			}
-			else = { # instead of the Kronshtadt: four "Vladimir Lenin" at 65% (the author's md file, 10 December)
+			else = { # instead of the Kronshtadt: two "Vladimir Lenin" at 65% (the author's md file, 10 December)
 				custom_effect_tooltip = PUSSR_vladimir_lenin_tt
 				hidden_effect = { PUSSR_vladimir_lenin_effect = yes }
 			}
@@ -1694,7 +1694,7 @@ focus = {
 		hidden_effect = {
 			PUSSR_navy_carrier_effect = yes
 		}
-		# four "Karl Marx" carriers of TsKB-4 at 65% (the author's md file, 10 December)
+		# two "Karl Marx" carriers of TsKB-4 at 65% (the author's md file, 10 December)
 		if = {
 			limit = { has_dlc = "Man the Guns" }
 			custom_effect_tooltip = PUSSR_karl_marx_tt

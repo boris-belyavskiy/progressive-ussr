@@ -70,13 +70,13 @@ SECTIONS = [
          'where there is no airstrip at all. We need roomier decks, and the yards have to learn to build such ships '
          'faster and cheaper.'),
         ('PUSSR_vladimir_lenin_tt',
-         'На верфях закладываются §Y4§! тяжёлых корабля типа §YVladimir Lenin§! (готовность §Y65%§!) по лучшим '
+         'На верфях закладываются §Y2§! тяжёлых корабля типа §YVladimir Lenin§! (готовность §Y65%§!) по лучшим '
          'изученным технологиям\n',
-         '§Y4§! heavy ships of the §YVladimir Lenin§! class are laid down (§Y65%§! complete), designed with the best '
+         '§Y2§! heavy ships of the §YVladimir Lenin§! class are laid down (§Y65%§! complete), designed with the best '
          'technology we have\n'),
         ('PUSSR_karl_marx_tt',
-         'На верфях закладываются §Y4§! авианосца типа §YKarl Marx§! (готовность §Y65%§!) по проекту §YЦКБ-4§!\n',
-         '§Y4§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n'),
+         'На верфях закладываются §Y2§! авианосца типа §YKarl Marx§! (готовность §Y65%§!) по проекту §YЦКБ-4§!\n',
+         '§Y2§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n'),
         ('PUSSR_floating_airfields_tt',
          'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \n§YАвианосец§!: £GFX_production_cost '
          'стоимость производства: §G-10%§! \nВместимость палубы авианосца: §G+10§!\n',
