@@ -1,0 +1,9 @@
+spriteTypes = {
+	# the text icon of "production efficiency retention": the picture the production menu of the game shows next to it
+	# (countryproductionlineview.gfx); the game has no text icon for it. In texts: £PUSSR_prod_eff_ret (the author, 10 December)
+	spriteType = {
+		name = "GFX_PUSSR_prod_eff_ret"
+		texturefile = "gfx/interface/production_efficiency_loss_icon.dds"
+		legacy_lazy_load = no
+	}
+}

@@ -144,3 +144,50 @@ defined_text = {
 		localization_key = GFX_report_event_stalin_01
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The support of the opposition: without ",0" when the number is whole. COUNTRY scope: [SOV.PUSSR_Get...Support]
+# ---------------------------------------------------------------------------
+defined_text = {
+	name = PUSSR_GetPopularSupport
+	text = {
+		trigger = { check_variable = { PUSSR_popular_support_frac = 0 } }
+		localization_key = PUSSR_popular_support_whole
+	}
+	text = {
+		localization_key = PUSSR_popular_support_tenths
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetArmySupport
+	text = {
+		trigger = { check_variable = { PUSSR_army_support_frac = 0 } }
+		localization_key = PUSSR_army_support_whole
+	}
+	text = {
+		localization_key = PUSSR_army_support_tenths
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetNavySupport
+	text = {
+		trigger = { check_variable = { PUSSR_navy_support_frac = 0 } }
+		localization_key = PUSSR_navy_support_whole
+	}
+	text = {
+		localization_key = PUSSR_navy_support_tenths
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetAirSupport
+	text = {
+		trigger = { check_variable = { PUSSR_air_support_frac = 0 } }
+		localization_key = PUSSR_air_support_whole
+	}
+	text = {
+		localization_key = PUSSR_air_support_tenths
+	}
+}

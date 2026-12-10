@@ -371,10 +371,10 @@ SECTIONS = [
          'The Stalinists get every region outside the opposition territory. The armed forces split by '
          'the support of the opposition.'),
         ('PUSSR_elections_chance_tt',
-         'Шанс бескровной смены власти равен народной поддержке: §Y[?PUSSR_popular_support|1]%§!. '
+         'Шанс бескровной смены власти равен народной поддержке: §Y[SOV.PUSSR_GetPopularSupport]%§!. '
          'Иначе начнётся §Rгражданская война§!.',
          'The chance of a bloodless change of power equals the popular support: '
-         '§Y[?PUSSR_popular_support|1]%§!. Otherwise a §Rcivil war§! begins.'),
+         '§Y[SOV.PUSSR_GetPopularSupport]%§!. Otherwise a §Rcivil war§! begins.'),
         ('PUSSR_elections_stalin_dead_tt',
          'Главой государства становится §Y[SOV.PUSSR_GetHeroName]§!',
          'The head of state becomes §Y[SOV.PUSSR_GetHeroName]§!'),
@@ -407,13 +407,21 @@ SECTIONS = [
         ('PUSSR_opposition_category', 'Оппозиция', 'The Opposition'),
         ('PUSSR_opposition_category_desc',
          'Оппозиция, которую ведёт §Y[SOV.PUSSR_GetHeroName]§!, готовит смену руководства '
-         'партии.\n\nНародная поддержка: §Y[?PUSSR_popular_support|1]%§!\nПоддержка армии: '
-         '§Y[?PUSSR_army_support|%1]§!\nПоддержка флота: §Y[?PUSSR_navy_support|%1]§!\nПоддержка ВВС: '
-         '§Y[?PUSSR_air_support|%1]§!',
+         'партии.\n\nНародная поддержка: §Y[SOV.PUSSR_GetPopularSupport]%§!\nПоддержка армии: '
+         '§Y[SOV.PUSSR_GetArmySupport]§!\nПоддержка флота: §Y[SOV.PUSSR_GetNavySupport]§!\nПоддержка ВВС: '
+         '§Y[SOV.PUSSR_GetAirSupport]§!',
          'The opposition led by §Y[SOV.PUSSR_GetHeroName]§! prepares a change of the party '
-         'leadership.\n\nPopular support: §Y[?PUSSR_popular_support|1]%§!\nArmy support: '
-         '§Y[?PUSSR_army_support|%1]§!\nNavy support: §Y[?PUSSR_navy_support|%1]§!\nAir force support: '
-         '§Y[?PUSSR_air_support|%1]§!'),
+         'leadership.\n\nPopular support: §Y[SOV.PUSSR_GetPopularSupport]%§!\nArmy support: '
+         '§Y[SOV.PUSSR_GetArmySupport]§!\nNavy support: §Y[SOV.PUSSR_GetNavySupport]§!\nAir force support: '
+         '§Y[SOV.PUSSR_GetAirSupport]§!'),
+        ('PUSSR_popular_support_whole', '[?SOV.PUSSR_popular_support|0]', '[?SOV.PUSSR_popular_support|0]'),
+        ('PUSSR_popular_support_tenths', '[?SOV.PUSSR_popular_support|1]', '[?SOV.PUSSR_popular_support|1]'),
+        ('PUSSR_army_support_whole', '[?SOV.PUSSR_army_support|%0]', '[?SOV.PUSSR_army_support|%0]'),
+        ('PUSSR_army_support_tenths', '[?SOV.PUSSR_army_support|%1]', '[?SOV.PUSSR_army_support|%1]'),
+        ('PUSSR_navy_support_whole', '[?SOV.PUSSR_navy_support|%0]', '[?SOV.PUSSR_navy_support|%0]'),
+        ('PUSSR_navy_support_tenths', '[?SOV.PUSSR_navy_support|%1]', '[?SOV.PUSSR_navy_support|%1]'),
+        ('PUSSR_air_support_whole', '[?SOV.PUSSR_air_support|%0]', '[?SOV.PUSSR_air_support|%0]'),
+        ('PUSSR_air_support_tenths', '[?SOV.PUSSR_air_support|%1]', '[?SOV.PUSSR_air_support|%1]'),
     ]),
 
     ('Decisions: headquarters', [
@@ -558,8 +566,8 @@ SECTIONS = [
          'Крайняя мера, которая избавит страну от гражданской войны — или погубит всех, кто о ней знал.',
          'The extreme measure that will spare the country a civil war - or ruin everyone who knew about it.'),
         ('PUSSR_assassinate_stalin_chance_tt',
-         'Шанс успеха равен народной поддержке на этот момент: §Y[?PUSSR_popular_support|1]%§!.',
-         'The chance of success equals the popular support at this moment: §Y[?PUSSR_popular_support|1]%§!.'),
+         'Шанс успеха равен народной поддержке на этот момент: §Y[SOV.PUSSR_GetPopularSupport]%§!.',
+         'The chance of success equals the popular support at this moment: §Y[SOV.PUSSR_GetPopularSupport]%§!.'),
         ('PUSSR_assassinate_stalin_outcome_tt',
          '§GУспех§!: Сталин мёртв, страну временно возглавит §YБерия§!.\n§RПровал§!: политическая паранойя '
          '§R+50§!.',
@@ -572,10 +580,10 @@ SECTIONS = [
         ('PUSSR_politburo_elections_tt',
          'Верховный Совет избирает Политбюро. Если Сталин убит, глава государства — '
          '§Y[SOV.PUSSR_GetHeroName]§!. Если Сталин жив, шанс бескровной смены власти равен народной '
-         'поддержке (сейчас §Y[?PUSSR_popular_support|1]%§!), иначе начнётся §Rгражданская война§!.',
+         'поддержке (сейчас §Y[SOV.PUSSR_GetPopularSupport]%§!), иначе начнётся §Rгражданская война§!.',
          'The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes '
          'the head of state. If Stalin is alive, the chance of a bloodless change of power equals the '
-         'popular support (now §Y[?PUSSR_popular_support|1]%§!), otherwise a §Rcivil war§! begins.'),
+         'popular support (now §Y[SOV.PUSSR_GetPopularSupport]%§!), otherwise a §Rcivil war§! begins.'),
     ]),
 
     ('Decisions: inspections (vanilla category Political Paranoia)', [

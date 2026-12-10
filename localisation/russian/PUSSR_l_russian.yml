@@ -338,7 +338,7 @@
  PUSSR_expand_nkvd_tt:0 "Добавляет пять дивизий НКВД, которые останутся с оппозицией в случае гражданской войны."
  PUSSR_game_over_tt:0 "§R[SOV.PUSSR_GetHeroName] — жертва чистки. Игра окончена:§! страна остаётся под властью Сталина."
  PUSSR_civil_war_tt:0 "Сталинистам отходят все регионы вне территории оппозиции. Вооружённые силы делятся по уровню поддержки оппозиции."
- PUSSR_elections_chance_tt:0 "Шанс бескровной смены власти равен народной поддержке: §Y[?PUSSR_popular_support|1]%§!. Иначе начнётся §Rгражданская война§!."
+ PUSSR_elections_chance_tt:0 "Шанс бескровной смены власти равен народной поддержке: §Y[SOV.PUSSR_GetPopularSupport]%§!. Иначе начнётся §Rгражданская война§!."
  PUSSR_elections_stalin_dead_tt:0 "Главой государства становится §Y[SOV.PUSSR_GetHeroName]§!"
 
  # Trigger tooltips
@@ -356,7 +356,15 @@
 
  # Decision category
  PUSSR_opposition_category:0 "Оппозиция"
- PUSSR_opposition_category_desc:0 "Оппозиция, которую ведёт §Y[SOV.PUSSR_GetHeroName]§!, готовит смену руководства партии.\n\nНародная поддержка: §Y[?PUSSR_popular_support|1]%§!\nПоддержка армии: §Y[?PUSSR_army_support|%1]§!\nПоддержка флота: §Y[?PUSSR_navy_support|%1]§!\nПоддержка ВВС: §Y[?PUSSR_air_support|%1]§!"
+ PUSSR_opposition_category_desc:0 "Оппозиция, которую ведёт §Y[SOV.PUSSR_GetHeroName]§!, готовит смену руководства партии.\n\nНародная поддержка: §Y[SOV.PUSSR_GetPopularSupport]%§!\nПоддержка армии: §Y[SOV.PUSSR_GetArmySupport]§!\nПоддержка флота: §Y[SOV.PUSSR_GetNavySupport]§!\nПоддержка ВВС: §Y[SOV.PUSSR_GetAirSupport]§!"
+ PUSSR_popular_support_whole:0 "[?SOV.PUSSR_popular_support|0]"
+ PUSSR_popular_support_tenths:0 "[?SOV.PUSSR_popular_support|1]"
+ PUSSR_army_support_whole:0 "[?SOV.PUSSR_army_support|%0]"
+ PUSSR_army_support_tenths:0 "[?SOV.PUSSR_army_support|%1]"
+ PUSSR_navy_support_whole:0 "[?SOV.PUSSR_navy_support|%0]"
+ PUSSR_navy_support_tenths:0 "[?SOV.PUSSR_navy_support|%1]"
+ PUSSR_air_support_whole:0 "[?SOV.PUSSR_air_support|%0]"
+ PUSSR_air_support_tenths:0 "[?SOV.PUSSR_air_support|%1]"
 
  # Decisions: headquarters
  PUSSR_create_hq_moscow:0 "Создать штаб оппозиции в Москве"
@@ -468,11 +476,11 @@
  # Decisions: assassination and elections
  PUSSR_assassinate_stalin:0 "Убить Сталина"
  PUSSR_assassinate_stalin_desc:0 "Крайняя мера, которая избавит страну от гражданской войны — или погубит всех, кто о ней знал."
- PUSSR_assassinate_stalin_chance_tt:0 "Шанс успеха равен народной поддержке на этот момент: §Y[?PUSSR_popular_support|1]%§!."
+ PUSSR_assassinate_stalin_chance_tt:0 "Шанс успеха равен народной поддержке на этот момент: §Y[SOV.PUSSR_GetPopularSupport]%§!."
  PUSSR_assassinate_stalin_outcome_tt:0 "§GУспех§!: Сталин мёртв, страну временно возглавит §YБерия§!.\n§RПровал§!: политическая паранойя §R+50§!."
  PUSSR_politburo_elections_mission:0 "Выборы в Политбюро"
  PUSSR_politburo_elections_mission_desc:0 "Новый Верховный Совет собирается, чтобы избрать Политбюро и главу государства."
- PUSSR_politburo_elections_tt:0 "Верховный Совет избирает Политбюро. Если Сталин убит, глава государства — §Y[SOV.PUSSR_GetHeroName]§!. Если Сталин жив, шанс бескровной смены власти равен народной поддержке (сейчас §Y[?PUSSR_popular_support|1]%§!), иначе начнётся §Rгражданская война§!."
+ PUSSR_politburo_elections_tt:0 "Верховный Совет избирает Политбюро. Если Сталин убит, глава государства — §Y[SOV.PUSSR_GetHeroName]§!. Если Сталин жив, шанс бескровной смены власти равен народной поддержке (сейчас §Y[SOV.PUSSR_GetPopularSupport]%§!), иначе начнётся §Rгражданская война§!."
 
  # Decisions: inspections (vanilla category Political Paranoia)
  PUSSR_inspection_in_the_administration:0 "Инспекция в администрации"
@@ -658,9 +666,8 @@
  PUSSR_politicized_army_dynamic_modifier:0 "$SOV_politicized_military$"
  PUSSR_red_army_dynamic_modifier:0 "$SOV_the_red_army_dynamic_modifier$"
  PUSSR_lessons_of_war_dynamic_modifier:0 "Уроки войны"
- PUSSR_lessons_equipment_tt:0 "[SOV.PUSSR_GetLessonsEquipmentLines]"
- PUSSR_lessons_line_ap:0 "Бронебойность: §G+10%§!\n"
- PUSSR_lessons_line_none:0 " "
+ PUSSR_lessons_of_war_ap_dynamic_modifier:0 "$PUSSR_lessons_of_war_dynamic_modifier$"
+ PUSSR_lessons_line_ap:0 "Бронебойность: §G+10%§!"
  PUSSR_exercise_american_ns:0 "Бронебойность после американских учений"
  PUSSR_exercise_american_ns_desc:0 "Скрытый дух: бронебойность оружия +10%."
 
@@ -713,13 +720,13 @@
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
  PUSSR_defence_commissariat_desc:0 "$SOV_found_the_pcdi_desc$"
- PUSSR_defence_commissariat_tt:0 "Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£prod_eff сохранение эффективности производства: §G+5%§!) \n\n"
+ PUSSR_defence_commissariat_tt:0 "Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£PUSSR_prod_eff_ret сохранение эффективности производства: §G+5%§!) \n\n"
  PUSSR_signals_supply_directorate:0 "Главк Связи и Снабжения"
  PUSSR_signals_supply_directorate_desc:0 "Лучшие танки и пушки бесполезны, если к ним не доходят снаряды, бензин и приказы. Мы создадим единое управление, которое возьмёт на себя связь и снабжение войск: радиостанции в каждом штабе, склады на каждой станции, колонны грузовиков по расписанию."
  PUSSR_signals_supply_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5%§! \n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5%§! \n$PUSSR_defence_line_reliability$ \n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10%§!\n"
  PUSSR_machine_building_directorate:0 "$SOV_pc_of_mechanical_engineering$"
  PUSSR_machine_building_directorate_desc:0 "$SOV_pc_of_mechanical_engineering_desc$"
- PUSSR_machine_building_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n"
+ PUSSR_machine_building_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n£PUSSR_prod_eff_ret $MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n"
  PUSSR_land_facility_gorky_tt:0 "В Горьком строится §Yэкспериментальный комплекс наземной войны§!, если там нет другого комплекса\n"
  PUSSR_military_engineering_university:0 "$SOV_military_engineering_university$"
  PUSSR_military_engineering_university_desc:0 "$SOV_military_engineering_university_desc$"
@@ -1785,7 +1792,7 @@
  PUSSR_secretary_intro:0 "Черта героя §Y$PUSSR_secretary_for_political_work$§! изменится на:"
  PUSSR_secretary_2_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!"
  PUSSR_secretary_3_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\nСтоимость требований на мирной конференции: §G-10%§!"
- PUSSR_secretary_4_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0,10%§!"
+ PUSSR_secretary_4_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0,1%§!"
  PUSSR_secretary_peace_tt:0 "Стоимость требований на мирной конференции: §G-10%§!"
  PUSSR_party_campaigns_4_tt:0 "Проведено кампаний Политбюро: §Y[?PUSSR_party_campaigns_done]§! из §Y4§!"
  PUSSR_party_campaigns_8_tt:0 "Проведено кампаний Политбюро: §Y[?PUSSR_party_campaigns_done]§! из §Y8§!"

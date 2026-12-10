@@ -338,7 +338,7 @@
  PUSSR_expand_nkvd_tt:0 "Adds five NKVD divisions that will stay with the opposition in case of a civil war."
  PUSSR_game_over_tt:0 "§R[SOV.PUSSR_GetHeroName] falls victim to the purge. The game is over:§! the country stays under Stalin's rule."
  PUSSR_civil_war_tt:0 "The Stalinists get every region outside the opposition territory. The armed forces split by the support of the opposition."
- PUSSR_elections_chance_tt:0 "The chance of a bloodless change of power equals the popular support: §Y[?PUSSR_popular_support|1]%§!. Otherwise a §Rcivil war§! begins."
+ PUSSR_elections_chance_tt:0 "The chance of a bloodless change of power equals the popular support: §Y[SOV.PUSSR_GetPopularSupport]%§!. Otherwise a §Rcivil war§! begins."
  PUSSR_elections_stalin_dead_tt:0 "The head of state becomes §Y[SOV.PUSSR_GetHeroName]§!"
 
  # Trigger tooltips
@@ -356,7 +356,15 @@
 
  # Decision category
  PUSSR_opposition_category:0 "The Opposition"
- PUSSR_opposition_category_desc:0 "The opposition led by §Y[SOV.PUSSR_GetHeroName]§! prepares a change of the party leadership.\n\nPopular support: §Y[?PUSSR_popular_support|1]%§!\nArmy support: §Y[?PUSSR_army_support|%1]§!\nNavy support: §Y[?PUSSR_navy_support|%1]§!\nAir force support: §Y[?PUSSR_air_support|%1]§!"
+ PUSSR_opposition_category_desc:0 "The opposition led by §Y[SOV.PUSSR_GetHeroName]§! prepares a change of the party leadership.\n\nPopular support: §Y[SOV.PUSSR_GetPopularSupport]%§!\nArmy support: §Y[SOV.PUSSR_GetArmySupport]§!\nNavy support: §Y[SOV.PUSSR_GetNavySupport]§!\nAir force support: §Y[SOV.PUSSR_GetAirSupport]§!"
+ PUSSR_popular_support_whole:0 "[?SOV.PUSSR_popular_support|0]"
+ PUSSR_popular_support_tenths:0 "[?SOV.PUSSR_popular_support|1]"
+ PUSSR_army_support_whole:0 "[?SOV.PUSSR_army_support|%0]"
+ PUSSR_army_support_tenths:0 "[?SOV.PUSSR_army_support|%1]"
+ PUSSR_navy_support_whole:0 "[?SOV.PUSSR_navy_support|%0]"
+ PUSSR_navy_support_tenths:0 "[?SOV.PUSSR_navy_support|%1]"
+ PUSSR_air_support_whole:0 "[?SOV.PUSSR_air_support|%0]"
+ PUSSR_air_support_tenths:0 "[?SOV.PUSSR_air_support|%1]"
 
  # Decisions: headquarters
  PUSSR_create_hq_moscow:0 "Create the opposition headquarters in Moscow"
@@ -468,11 +476,11 @@
  # Decisions: assassination and elections
  PUSSR_assassinate_stalin:0 "Assassinate Stalin"
  PUSSR_assassinate_stalin_desc:0 "The extreme measure that will spare the country a civil war - or ruin everyone who knew about it."
- PUSSR_assassinate_stalin_chance_tt:0 "The chance of success equals the popular support at this moment: §Y[?PUSSR_popular_support|1]%§!."
+ PUSSR_assassinate_stalin_chance_tt:0 "The chance of success equals the popular support at this moment: §Y[SOV.PUSSR_GetPopularSupport]%§!."
  PUSSR_assassinate_stalin_outcome_tt:0 "§GSuccess§!: Stalin is dead, §YBeriya§! leads the country for the time being.\n§RFailure§!: political paranoia §R+50§!."
  PUSSR_politburo_elections_mission:0 "The Politburo Elections"
  PUSSR_politburo_elections_mission_desc:0 "The new Supreme Soviet convenes to elect the Politburo and the head of state."
- PUSSR_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes the head of state. If Stalin is alive, the chance of a bloodless change of power equals the popular support (now §Y[?PUSSR_popular_support|1]%§!), otherwise a §Rcivil war§! begins."
+ PUSSR_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes the head of state. If Stalin is alive, the chance of a bloodless change of power equals the popular support (now §Y[SOV.PUSSR_GetPopularSupport]%§!), otherwise a §Rcivil war§! begins."
 
  # Decisions: inspections (vanilla category Political Paranoia)
  PUSSR_inspection_in_the_administration:0 "Inspection in the Administration"
@@ -658,9 +666,8 @@
  PUSSR_politicized_army_dynamic_modifier:0 "$SOV_politicized_military$"
  PUSSR_red_army_dynamic_modifier:0 "$SOV_the_red_army_dynamic_modifier$"
  PUSSR_lessons_of_war_dynamic_modifier:0 "Lessons of War"
- PUSSR_lessons_equipment_tt:0 "[SOV.PUSSR_GetLessonsEquipmentLines]"
- PUSSR_lessons_line_ap:0 "Armour Piercing: §G+10%§!\n"
- PUSSR_lessons_line_none:0 " "
+ PUSSR_lessons_of_war_ap_dynamic_modifier:0 "$PUSSR_lessons_of_war_dynamic_modifier$"
+ PUSSR_lessons_line_ap:0 "Armour Piercing: §G+10%§!"
  PUSSR_exercise_american_ns:0 "Armour piercing after the American exercises"
  PUSSR_exercise_american_ns_desc:0 "Hidden spirit: armour piercing of weapons +10%."
 
@@ -713,13 +720,13 @@
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
  PUSSR_defence_commissariat_desc:0 "$SOV_found_the_pcdi_desc$"
- PUSSR_defence_commissariat_tt:0 "Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£prod_eff Production Efficiency Retention: §G+5%§!) \n\n"
+ PUSSR_defence_commissariat_tt:0 "Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£PUSSR_prod_eff_ret Production Efficiency Retention: §G+5%§!) \n\n"
  PUSSR_signals_supply_directorate:0 "Main Directorate of Signals and Supply"
  PUSSR_signals_supply_directorate_desc:0 "The best tanks and guns are useless if shells, fuel and orders do not reach them. We will create a single directorate to take charge of the signals and supply of the troops: a radio set in every staff, a depot at every station, columns of trucks on a timetable."
  PUSSR_signals_supply_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5%§! \n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5%§! \n$PUSSR_defence_line_reliability$ \n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10%§!\n"
  PUSSR_machine_building_directorate:0 "$SOV_pc_of_mechanical_engineering$"
  PUSSR_machine_building_directorate_desc:0 "$SOV_pc_of_mechanical_engineering_desc$"
- PUSSR_machine_building_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n"
+ PUSSR_machine_building_tt:0 "$SOV_modify_defense_industry_ns_intro$ \n£PUSSR_prod_eff_ret $MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n"
  PUSSR_land_facility_gorky_tt:0 "An §Yexperimental land warfare facility§! is built in Gorky, unless another facility stands there\n"
  PUSSR_military_engineering_university:0 "$SOV_military_engineering_university$"
  PUSSR_military_engineering_university_desc:0 "$SOV_military_engineering_university_desc$"
@@ -1785,7 +1792,7 @@
  PUSSR_secretary_intro:0 "The trait of the hero §Y$PUSSR_secretary_for_political_work$§! changes by:"
  PUSSR_secretary_2_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!"
  PUSSR_secretary_3_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\nPeace conference demands cost: §G-10%§!"
- PUSSR_secretary_4_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0.10%§!"
+ PUSSR_secretary_4_tt:0 "$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0.1%§!"
  PUSSR_secretary_peace_tt:0 "Peace conference demands cost: §G-10%§!"
  PUSSR_party_campaigns_4_tt:0 "Campaigns of the Politburo held: §Y[?PUSSR_party_campaigns_done]§! of §Y4§!"
  PUSSR_party_campaigns_8_tt:0 "Campaigns of the Politburo held: §Y[?PUSSR_party_campaigns_done]§! of §Y8§!"

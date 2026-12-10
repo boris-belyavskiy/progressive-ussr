@@ -47,7 +47,7 @@
 | `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers ; `common/decisions/PUSSR_social_decisions.txt` (кампании Политбюро в ванильной категории агитпропа), `common/peace_conference/cost_modifiers/PUSSR_social_peace.txt`, `interface/PUSSR_social.gfx` и `gfx/interface/propaganda/PUSSR_propaganda_strip*.dds` (`make_icons.py`) | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
 | `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, on_actions, decisions (решение «Пригласить в группу совместных исследований» в ванильной категории академий; 09.12.2026) | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов; регионы, в которых фокусы строят, выбираются заранее, и подсказки называют их |
 | `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, ideas, on_actions; `events/PUSSR_science_events.txt`; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов с сюжетными этапами (07.12.2026: пять циклов, этапы — награды в самих проектах, финалы — события pussr.3x3, временные духи), учёные, ежедневный пересчёт |
-| `PUSSR_defence_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, ideas, scripted_localisation; `_dev/src/PUSSR_focuses_defence.txt`, `PUSSR_loc_defence.py` | оборонпром (06.12.2026): наш дух «Оборонная промышленность» вместо ванильного (копия на тех же переменных `SOV_defense_industry_*` и свои строки `PUSSR_di_*`), скрытые духи с бонусами техники, фокусы 41–51 и 71; в именах файлов `defence`, не `defense` |
+| `PUSSR_defence_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, ideas, scripted_localisation; `_dev/src/PUSSR_focuses_defence.txt`, `PUSSR_loc_defence.py`, `interface/PUSSR_defence.gfx` | оборонпром (06.12.2026): наш дух «Оборонная промышленность» вместо ванильного (копия на тех же переменных `SOV_defense_industry_*` и свои строки `PUSSR_di_*`), скрытые духи с бонусами техники, фокусы 41–51 и 71; в именах файлов `defence`, не `defense` |
 | `PUSSR_army_*.txt` в папках `common` (файл событий армии в `events` заведут вместе с первым событием, этап 3); `_dev/src/PUSSR_focuses_army.txt`, `PUSSR_loc_army.py` | армия (06.12.2026): наш дух «Красная Армия» вместо ванильного (копия на переменных `SOV_the_red_army_*` и свои строки `PUSSR_ra_*`), фокусы 42 «Амнистия» и 57–70, решения об учениях |
 | `PUSSR_air_*.txt` в папках `common` (dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, ideas, decisions и decisions/categories); `_dev/src/PUSSR_focuses_air.txt`, `PUSSR_loc_air.py` | ВВС (06.12.2026): наш дух «Советские ВВС» вместо четырёх ванильных вариантов (копия на переменных `SOV_soviet_airforce_*`, скрытая идея −10% на самолёты), фокусы 73 и 75–87, решение «Диверсифицировать ВВС» |
 | `PUSSR_navy_*.txt` в папках `common` (те же, что у ВВС); `_dev/src/PUSSR_focuses_navy.txt`, `PUSSR_loc_navy.py` | флот (06.12.2026): один наш дух «Красный флот» вместо десяти ванильных вариантов (копия на переменных `SOV_red_fleet_*` и `PUSSR_rf_mastery`), фокусы 74 и 88–106, решение «Диверсифицировать флот». Файл фокусов флота собран скриптом из ванильного `soviet.txt` (награды дословно) |
@@ -384,6 +384,14 @@
   регионах: `PUSSR_Get{Cold,Hot}TroopsNow` из `build.py`, число батальонов округляется вниз до десятка).
 - Смена ступени духа в награде фокуса: в подсказку — `effect_tooltip { swap_ideas = { remove_idea add_idea } }`, само
   действие — в `hidden_effect` (так игра показывает только изменение, а не весь дух; «Родина революции», 09.12.2026).
+- `custom_modifier_tooltip` занимает строку, даже когда текст пустой (пробел-заглушка): две копии модификатора, строка —
+  только в той, где есть что писать (ванильные духи ВВС СССР; «Уроки войны», 10.12.2026). У «ВВС», «Флота» и
+  «Оборонной промышленности» заглушки пока остались.
+- Числа в наших текстах — без нулей после запятой (Борис, 10.12.2026); у переменной формат выбирает скриптовый текст
+  по остатку десятых (`PUSSR_GetPopularSupport`). Строки, которые игра пишет сама из модификаторов, мод не меняет.
+- Текстовый значок `£имя` требует спрайта `GFX_имя` с `legacy_lazy_load = no` (проверяет `validate.py`). Значок
+  «сохранение эффективности производства» — свой `£PUSSR_prod_eff_ret` на картинку из меню производства
+  (`interface/PUSSR_defence.gfx`): текстового значка для него в игре нет.
 - Награду фокуса, которую игра должна описать сама (`add_building_construction`), писать открыто, без `hidden_effect` и
   своего текста: строки «Регион: получено 1 …» игра пишет как у ванильной модернизации железных дорог (09.12.2026).
   Дороги в «Логистиках» — исключение (10.12.2026): игра пишет строку на каждый вызов `build_railway`, а Борис хочет одну
@@ -492,6 +500,8 @@
   токенами вариантов. Проверяет `validate.py` (`check_project_stages`).
 - Откат `add_project_progress_ratio` делать при выборе варианта, а не в окне условного этапа: иначе дополнительное
   окно попадает на цикл, который завершает проект. Разом больше −1 нельзя.
+- Любой откат, даже −5, стоит целого цикла, и на нём нужен свой этап, иначе игрок полсрока этапа не получает ничего
+  (замечание Бориса 10.12.2026: `PUSSR_sp_steam_s4a`, `PUSSR_sp_park_s4a`). Второй откат в «Энергетике» срока не добавляет.
 - У варианта награды нет условия и весов ИИ; ИИ выбирает в окне не всегда вариант `default` (прогон S). У проекта
   вес ИИ есть: тестовый флаг `PUSSR_test_sp_<p>` (`ai_will_do` ×1000, ИИ начинает проект, прогон S), скорость
   проектов в тесте — `PUSSR_t_sp_boost` (прибавка к `PUSSR_sci_sp_speed`). Идея Бориса: ИИ идёт по заданному

@@ -22,6 +22,7 @@ on_actions = {
 				set_country_flag = PUSSR_test_sp_health
 				set_country_flag = PUSSR_test_steam_s2_b # a lost iteration: the stage 4a must come
 				set_country_flag = PUSSR_test_steam_s3_b
+				set_country_flag = PUSSR_test_steam_s4_a
 				set_country_flag = PUSSR_test_park_s3_b # a lost iteration: the stage 4a must come
 				set_country_flag = PUSSR_test_park_s4_b
 				set_country_flag = PUSSR_test_prog_s3_b
@@ -158,6 +159,21 @@ on_actions = {
 				limit = { has_country_flag = PUSSR_sp_steam_s3_a NOT = { has_country_flag = PUSSRT_steam_s3_a } }
 				set_country_flag = PUSSRT_steam_s3_a
 				log = "PUSSRTEST ERROR Y steam: the option a of the stage s3 came although the test flag asks for b"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s2_a NOT = { has_country_flag = PUSSRT_steam_s2_a } }
+				set_country_flag = PUSSRT_steam_s2_a
+				log = "PUSSRTEST ERROR Y steam: the option a of the stage s2 came although the test flag asks for b"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_steam_s4_b NOT = { has_country_flag = PUSSRT_steam_s4_b } }
+				set_country_flag = PUSSRT_steam_s4_b
+				log = "PUSSRTEST ERROR Y steam: the option b of the stage s4 came although the test flag asks for a"
+			}
+			if = {
+				limit = { has_country_flag = PUSSR_sp_park_s3_a NOT = { has_country_flag = PUSSRT_park_s3_a } }
+				set_country_flag = PUSSRT_park_s3_a
+				log = "PUSSRTEST ERROR Y park: the option a of the stage s3 came although the test flag asks for b"
 			}
 			if = {
 				limit = { has_country_flag = PUSSR_sp_park_s1 NOT = { has_country_flag = PUSSRT_park_s1 } }

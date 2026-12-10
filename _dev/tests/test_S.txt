@@ -283,6 +283,29 @@ on_actions = {
 				if = { limit = { has_country_flag = PUSSR_sp_steam_s3_b } log = "PUSSRTEST S choice of the AI: steam s3_b" }
 				if = { limit = { has_country_flag = PUSSR_sp_steam_s4_a } log = "PUSSRTEST S choice of the AI: steam s4_a" }
 				if = { limit = { has_country_flag = PUSSR_sp_steam_s4_b } log = "PUSSRTEST S choice of the AI: steam s4_b" }
+				# 10 December: the stage 4a comes exactly when an iteration was lost
+				if = {
+					limit = { has_country_flag = PUSSR_sp_steam_end }
+					if = {
+						limit = {
+							OR = {
+								AND = {
+									has_country_flag = PUSSR_sp_steam_s4a
+									OR = { has_country_flag = PUSSR_sp_steam_s2_b has_country_flag = PUSSR_sp_steam_s4_b }
+								}
+								AND = {
+									NOT = { has_country_flag = PUSSR_sp_steam_s4a }
+									NOT = { has_country_flag = PUSSR_sp_steam_s2_b }
+									NOT = { has_country_flag = PUSSR_sp_steam_s4_b }
+								}
+							}
+						}
+						log = "PUSSRTEST S ok: steam: the stage 4a comes exactly after a lost iteration"
+					}
+					else = {
+						log = "PUSSRTEST ERROR S steam: the stage 4a does not match the lost iterations"
+					}
+				}
 				if = { limit = { has_country_flag = PUSSR_sp_urban_s2_a } log = "PUSSRTEST S choice of the AI: urban s2_a" }
 				if = { limit = { has_country_flag = PUSSR_sp_urban_s2_b } log = "PUSSRTEST S choice of the AI: urban s2_b" }
 				if = { limit = { has_country_flag = PUSSR_sp_urban_s4_a } log = "PUSSRTEST S choice of the AI: urban s4_a" }

@@ -75,6 +75,7 @@ PUSSR_politicized_army_takeover_effect = {
 
 ###############################################################################
 # The spirit "Lessons of War": the first focus or decision that touches it puts it in place, all lines at zero.
+# After the American exercises its copy with the line of the armour piercing stands instead.
 ###############################################################################
 PUSSR_lessons_of_war_effect = {
 	if = {
@@ -88,6 +89,17 @@ PUSSR_lessons_of_war_effect = {
 		set_variable = { PUSSR_low_reinforce = 0 }
 	}
 	if = {
+		limit = { has_idea = PUSSR_exercise_american_ns }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_ap_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = PUSSR_lessons_of_war_ap_dynamic_modifier }
+		}
+	}
+	else_if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } } }
 		add_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier }
 	}

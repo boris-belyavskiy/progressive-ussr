@@ -9,10 +9,10 @@ SECTIONS = [
         ('PUSSR_defence_commissariat', '$SOV_found_the_pcdi$', '$SOV_found_the_pcdi$'),
         ('PUSSR_defence_commissariat_desc', '$SOV_found_the_pcdi_desc$', '$SOV_found_the_pcdi_desc$'),
         ('PUSSR_defence_commissariat_tt',
-         'Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£prod_eff сохранение эффективности '
-         'производства: §G+5%§!) \n\n',
-         'Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£prod_eff Production Efficiency Retention: '
-         '§G+5%§!) \n\n'),
+         'Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£PUSSR_prod_eff_ret сохранение '
+         'эффективности производства: §G+5%§!) \n\n',
+         'Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£PUSSR_prod_eff_ret Production Efficiency '
+         'Retention: §G+5%§!) \n\n'),
         ('PUSSR_signals_supply_directorate', 'Главк Связи и Снабжения', 'Main Directorate of Signals and Supply'),
         ('PUSSR_signals_supply_directorate_desc',
          'Лучшие танки и пушки бесполезны, если к ним не доходят снаряды, бензин и приказы. Мы создадим единое '
@@ -32,8 +32,8 @@ SECTIONS = [
         ('PUSSR_machine_building_directorate_desc', '$SOV_pc_of_mechanical_engineering_desc$',
          '$SOV_pc_of_mechanical_engineering_desc$'),
         ('PUSSR_machine_building_tt',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n',
-         '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n'),
+         '$SOV_modify_defense_industry_ns_intro$ \n£PUSSR_prod_eff_ret $MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n',
+         '$SOV_modify_defense_industry_ns_intro$ \n£PUSSR_prod_eff_ret $MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n'),
         ('PUSSR_land_facility_gorky_tt',
          'В Горьком строится §Yэкспериментальный комплекс наземной войны§!, если там нет другого комплекса\n',
          'An §Yexperimental land warfare facility§! is built in Gorky, unless another facility stands there\n'),

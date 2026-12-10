@@ -63,8 +63,24 @@ PUSSR_lessons_of_war_dynamic_modifier = {
 
 	icon = GFX_idea_SOV_rehabilitated_military_ns_nsb_ccp_sov_compatibility
 
+	max_planning_factor = PUSSR_low_planning
+	supply_consumption_factor = PUSSR_low_supply
+	army_org_factor = PUSSR_low_org
+	army_morale_factor = PUSSR_low_recovery
+	planning_speed = PUSSR_low_planning_speed
+	breakthrough_factor = PUSSR_low_breakthrough
+	land_reinforce_rate = PUSSR_low_reinforce
+}
+
+# The same spirit after the American exercises. A text line takes its place even when it is empty, so only this copy
+# has it (the author, 10 December; the vanilla air force spirits are made the same way)
+PUSSR_lessons_of_war_ap_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_rehabilitated_military_ns_nsb_ccp_sov_compatibility
+
 	# the equipment bonus of the American exercises (a hidden idea) shown as text
-	custom_modifier_tooltip = PUSSR_lessons_equipment_tt
+	custom_modifier_tooltip = PUSSR_lessons_line_ap
 
 	max_planning_factor = PUSSR_low_planning
 	supply_consumption_factor = PUSSR_low_supply

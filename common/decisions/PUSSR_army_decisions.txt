@@ -108,8 +108,8 @@ PUSSR_army_exercises_category = {
 			hidden_effect = {
 				PUSSR_exercise_american_stop_effect = yes
 				set_country_flag = PUSSR_exercise_american_done
-				PUSSR_lessons_of_war_effect = yes
 				add_ideas = PUSSR_exercise_american_ns
+				PUSSR_lessons_of_war_effect = yes
 				force_update_dynamic_modifier = yes
 				country_event = { id = pussr.502 }
 			}

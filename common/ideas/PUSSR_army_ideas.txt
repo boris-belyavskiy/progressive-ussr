@@ -1,7 +1,7 @@
 ###############################################################################
 # Progressive USSR - army direction: spirits.
 #   PUSSR_exercise_american_ns   hidden: armour piercing +10% (the American exercises), shown as text in the
-#                                 spirit "Lessons of War" (PUSSR_GetLessonsEquipmentLines)
+#                                 spirit "Lessons of War" (PUSSR_lessons_of_war_ap_dynamic_modifier)
 ###############################################################################
 ideas = {
 	hidden_ideas = {

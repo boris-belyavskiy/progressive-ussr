@@ -1294,6 +1294,11 @@ def main():
                     err(f'loc {rel(p)}:{n}: the Russian adjective is a stem, add the ending or take GetName ({m.group(1)})')
                 for ref in re.findall(r'\$(PUSSR_[A-Za-z0-9_]+)\$', m.group(2)):
                     need.add(ref)
+                # a text icon needs its sprite, or nothing stands in its place (10 December)
+                for icon in re.findall(r'£([A-Za-z0-9_]+)', m.group(2)):
+                    sprite = icon if icon.startswith('GFX_') else 'GFX_' + icon  # the game takes both spellings
+                    if sprite not in sprites:
+                        err(f'loc {rel(p)}:{n}: no sprite {sprite} for the text icon ({m.group(1)})')
         loc[lang] = keys
         for k in sorted(need - set(keys)):
             err(f'loc {lang}: missing key {k}')

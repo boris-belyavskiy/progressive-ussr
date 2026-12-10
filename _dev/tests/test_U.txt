@@ -295,7 +295,8 @@ on_actions = {
 						has_country_flag = PUSSR_exercise_american_done
 						has_country_flag = PUSSR_exercise_german_done
 						has_country_flag = PUSSR_exercise_japanese_done
-						has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier }
+						has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_ap_dynamic_modifier } # the American exercises
+						NOT = { has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } }
 					}
 					log = "PUSSRTEST U ok: the four exercises taken by the AI are over, the spirit Lessons of War stands"
 				}

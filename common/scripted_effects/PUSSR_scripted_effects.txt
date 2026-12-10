@@ -96,6 +96,25 @@ PUSSR_recalculate_support_effect = {
 		set_variable = { PUSSR_navy_support = PUSSR_coastal_share }
 		add_to_variable = { PUSSR_navy_support = PUSSR_navy_support_bonus }
 		clamp_variable = { var = PUSSR_navy_support min = 0 max = 1 }
+
+		# a whole number is shown without ",0" (the author, 10 December): the tenth of the shown percent, 0 when whole
+		# (read by the scripted texts PUSSR_Get...Support)
+		set_variable = { PUSSR_popular_support_frac = PUSSR_popular_support }
+		multiply_variable = { PUSSR_popular_support_frac = 10 }
+		round_variable = PUSSR_popular_support_frac
+		modulo_variable = { var = PUSSR_popular_support_frac value = 10 }
+		set_variable = { PUSSR_army_support_frac = PUSSR_army_support }
+		multiply_variable = { PUSSR_army_support_frac = 1000 }
+		round_variable = PUSSR_army_support_frac
+		modulo_variable = { var = PUSSR_army_support_frac value = 10 }
+		set_variable = { PUSSR_navy_support_frac = PUSSR_navy_support }
+		multiply_variable = { PUSSR_navy_support_frac = 1000 }
+		round_variable = PUSSR_navy_support_frac
+		modulo_variable = { var = PUSSR_navy_support_frac value = 10 }
+		set_variable = { PUSSR_air_support_frac = PUSSR_air_support }
+		multiply_variable = { PUSSR_air_support_frac = 1000 }
+		round_variable = PUSSR_air_support_frac
+		modulo_variable = { var = PUSSR_air_support_frac value = 10 }
 	}
 }
 
