@@ -1,0 +1,28 @@
+# Progressive USSR - the photos of our events (made by _dev/make_icons.py from the pictures the author approved on
+# 9 December 2026, G-138..143)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_PUSSR_politburo_elections"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_politburo_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_end_of_stalin_era"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_end_of_stalin_era.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_after_stalin"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_after_stalin.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_second_civil_war"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_second_civil_war.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_one_country"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_one_country.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_destalinization"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_destalinization.dds"
+	}
+}

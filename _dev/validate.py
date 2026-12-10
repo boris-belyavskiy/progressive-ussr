@@ -1160,6 +1160,9 @@ def main():
             if k == 'localization_key' and isinstance(v, str):  # scripted localisation; vanilla writes key|argument
                 if v.startswith('PUSSR_'):
                     need.add(v)
+                elif v.startswith('GFX_'):  # a picture chosen by condition: [GetPUSSR...Picture] of an event
+                    if v not in sprites:
+                        err(f'sprite missing: {v} ({rel(p)}:{l})')
                 # building_state_modifier|<building> is made by the game itself (vanilla soviet.txt, NZL.txt)
                 elif v.split('|')[0] not in vanilla_loc | {'building_state_modifier'}:
                     err(f'vanilla loc key {v} not found ({rel(p)}:{l})')
@@ -1174,6 +1177,12 @@ def main():
         for k, o, v, l in tree:
             if k == 'defined_text':
                 scripted_loc.add(first(v, 'name'))
+    for p, tree in ours('events').items():
+        for k, o, v, l in walk(tree):
+            if k == 'picture' and isinstance(v, str):
+                call = re.fullmatch(r'\[((?:PUSSR_|GetPUSSR)\w+)\]', v)
+                if call and call[1] not in scripted_loc:
+                    err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
     for p, tree in ours('common/map_modes').items():
         for name, o, v, l in first(tree, 'scripted_map_modes', []):
             up = 'MAPMODE_' + name.upper()

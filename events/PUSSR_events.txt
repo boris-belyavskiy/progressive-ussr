@@ -253,7 +253,7 @@ country_event = {
 		text = pussr.10.d
 		trigger = { has_character = SOV_iosif_stalin }
 	}
-	picture = GFX_report_event_election_vote
+	picture = GFX_report_event_PUSSR_politburo_elections
 	is_triggered_only = yes
 
 	trigger = {
@@ -333,7 +333,7 @@ country_event = {
 		text = pussr.11.d
 		trigger = { has_character = SOV_iosif_stalin }
 	}
-	picture = GFX_report_event_generic_communist_congress
+	picture = [GetPUSSRPeacefulTransferPicture] # two photos, by the same condition as the titles
 	is_triggered_only = yes
 
 	option = {
@@ -351,7 +351,7 @@ country_event = {
 	id = pussr.12
 	title = pussr.12.t
 	desc = pussr.12.d
-	picture = GFX_report_event_generic_communist_militia
+	picture = GFX_report_event_PUSSR_second_civil_war
 	is_triggered_only = yes
 
 	option = {
@@ -367,7 +367,7 @@ country_event = {
 	id = pussr.13
 	title = pussr.13.t
 	desc = pussr.13.d
-	picture = GFX_report_event_communists_cheer
+	picture = GFX_report_event_PUSSR_one_country
 	is_triggered_only = yes
 
 	option = {
@@ -442,7 +442,7 @@ country_event = {
 	id = pussr.14
 	title = pussr.10.t
 	desc = pussr.14.d
-	picture = GFX_report_event_election_vote
+	picture = GFX_report_event_PUSSR_politburo_elections
 	is_triggered_only = yes
 
 	option = {
@@ -534,7 +534,7 @@ country_event = {
 	id = pussr.30
 	title = pussr.30.t
 	desc = pussr.30.d
-	picture = GFX_report_event_stalin_01
+	picture = GFX_report_event_PUSSR_destalinization
 	is_triggered_only = yes
 
 	option = {

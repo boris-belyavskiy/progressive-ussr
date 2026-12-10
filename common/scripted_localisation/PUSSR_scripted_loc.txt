@@ -118,3 +118,16 @@ defined_text = {
 		localization_key = SOV_the_bloc_of_rights_and_trotskyites_mission_desc
 	}
 }
+
+# The photo of pussr.11 (the way of vanilla: "picture = [GetHitlerHandshakeEventPicture]"): Stalin is alive and is led
+# out / Stalin is dead and Beria is led out
+defined_text = {
+	name = GetPUSSRPeacefulTransferPicture
+	text = {
+		trigger = { has_character = SOV_iosif_stalin }
+		localization_key = GFX_report_event_PUSSR_end_of_stalin_era
+	}
+	text = {
+		localization_key = GFX_report_event_PUSSR_after_stalin
+	}
+}

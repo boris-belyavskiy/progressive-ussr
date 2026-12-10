@@ -29,8 +29,11 @@
       paper box of a vanilla donor poster; the aged strips take the torn edges, the stains and the yellowing of the
       donor's aged frames (POSTERS); interface/PUSSR_social.gfx points to them, build.py shows them on our path
 
-Use --approved-only to export the approved scientist, focus icons, occupation law, national spirit and project
-drawings.
+6. Photos of the events: the approved black-and-white pictures in the shape, tone and shadow of a vanilla report photo
+   -> gfx/event_pictures/report_event_PUSSR_*.dds (210x176, EVENT_PHOTOS); interface/PUSSR_events.gfx points to them
+
+Use --approved-only to export the approved scientist, focus icons, occupation law, national spirit, project
+drawings and photos of the events.
 Every picture with the hero (portraits, advisor cards, focus icon, map icons) is made by make_portraits.py.
 Run again after a game update: the strip and the backgrounds come from the installed game.
 """
@@ -45,7 +48,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from make_portraits import DEFAULT_GAME, save_dds  # noqa: E402
+from make_portraits import DEFAULT_GAME, crop_to_ratio, save_dds  # noqa: E402
 from tools.project import find_file  # noqa: E402
 
 FRAME, W, H = 10, 20, 18
@@ -403,6 +406,67 @@ def comintern_category_icon(game):
     save_dds(canvas, os.path.join(MOD, 'gfx', 'interface', 'decisions', 'PUSSR_decision_category_comintern.dds'))
 
 
+# The photos of the events (the author, 9 December, G-138..143): approved black-and-white pictures dressed as the vanilla
+# report events - warm paper tone, a photo lying a little askew, a soft shadow. interface/PUSSR_events.gfx points to them.
+EVENT_PHOTOS = (
+    ('Событие — Выборы в Политбюро.png', 'report_event_PUSSR_politburo_elections.dds'),
+    ('Событие — Конец эпохи Сталина (мирная передача власти).png', 'report_event_PUSSR_end_of_stalin_era.dds'),
+    ('Событие — Советский Союз после Сталина (мирная передача власти).png', 'report_event_PUSSR_after_stalin.dds'),
+    ('Событие — Вторая гражданская война.png', 'report_event_PUSSR_second_civil_war.dds'),
+    ('Событие — Одна страна, один народ.png', 'report_event_PUSSR_one_country.dds'),
+    ('Событие — Десталинизация.png', 'report_event_PUSSR_destalinization.dds'),
+)
+EVENT_DONOR = 'report_event_stalin_01.dds'  # the sample the author named: its shape, shadow, tone and stains
+EVENT_SIZE = (210, 176)
+EVENT_PRINT, EVENT_CENTRE, EVENT_TILT = (191, 150), (104.5, 86.75), 4.25  # the photo inside the donor; degrees to the left
+LUMA = np.array((0.299, 0.587, 0.114))
+
+
+def event_paper(donor):
+    """From a vanilla report photo: its alpha (the shape and the shadow), the tone of every grey level and the
+    colour of its stains (what differs from that tone, blurred so that nothing of its drawing is left)."""
+    a = np.asarray(donor).astype(float)
+    rgb, alpha = a[..., :3], a[..., 3]
+    grey = np.clip((rgb @ LUMA).round(), 0, 255).astype(int)
+    solid = alpha > 250
+    count = np.bincount(grey[solid], minlength=256)
+    have = count > 20
+    levels = np.arange(256)
+    tone = np.stack([np.interp(levels, levels[have],
+                               np.bincount(grey[solid], weights=rgb[..., c][solid], minlength=256)[have] / count[have])
+                     for c in range(3)], axis=1)
+    weight = ndimage.gaussian_filter(solid.astype(float), 4)
+    stains = np.stack([ndimage.gaussian_filter((rgb[..., c] - tone[grey, c]) * solid, 4) for c in range(3)], axis=2)
+    return alpha, tone, stains / np.maximum(weight, 1e-3)[..., None]
+
+
+def event_photo(source, paper):
+    alpha, tone, stains = paper
+    k = 4  # drawn four times larger, then reduced
+    ratio = EVENT_PRINT[0] / EVENT_PRINT[1]
+    photo = crop_to_ratio(source.convert('RGBA'), ratio, top_bias=0.5)
+    photo = photo.resize((EVENT_PRINT[0] * k, EVENT_PRINT[1] * k), Image.Resampling.LANCZOS)
+    photo = photo.rotate(EVENT_TILT, resample=Image.Resampling.BICUBIC, expand=True)
+    table = Image.new('RGBA', (EVENT_SIZE[0] * k, EVENT_SIZE[1] * k), (0, 0, 0, 255))  # black: the shadow
+    table.alpha_composite(photo, (round(EVENT_CENTRE[0] * k - photo.width / 2), round(EVENT_CENTRE[1] * k - photo.height / 2)))
+    small = table.resize(EVENT_SIZE, Image.Resampling.LANCZOS).filter(ImageFilter.UnsharpMask(0.6, 60, 2))
+    grey = np.clip((np.asarray(small)[..., :3] @ LUMA).round(), 0, 255).astype(int)
+    rgb = tone[grey] + stains * np.clip(grey / 128, 0, 1)[..., None]
+    rgb *= np.clip((alpha - 160) / 90, 0, 1)[..., None]  # the edge goes into the shadow, as in vanilla
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), alpha]).round().astype('uint8'), 'RGBA')
+
+
+def event_photos(game):
+    with Image.open(os.path.join(game, 'gfx', 'event_pictures', EVENT_DONOR)) as src:
+        donor = src.convert('RGBA')
+    if donor.size != EVENT_SIZE:
+        raise SystemExit(f'{EVENT_DONOR} is {donor.size}, expected {EVENT_SIZE} - vanilla changed?')
+    paper = event_paper(donor)
+    for filename, texture in EVENT_PHOTOS:
+        with Image.open(find_file(filename)) as source:
+            save_dds(event_photo(source, paper), os.path.join(MOD, 'gfx', 'event_pictures', texture))
+
+
 def approved_art():
     pictures = []
     for filename, texture, size, *scale in APPROVED_ART:
@@ -569,6 +633,7 @@ def main():
     args = ap.parse_args()
     approved_art()
     comintern_category_icon(args.game)
+    event_photos(args.game)
     if args.approved_only:
         return
     game = args.game
