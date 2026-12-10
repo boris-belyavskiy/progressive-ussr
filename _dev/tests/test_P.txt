@@ -134,13 +134,15 @@ on_actions = {
 				complete_national_focus = PUSSR_study_japanese_experience
 				set_variable = { PUSSR_t_avail0 = num_of_available_civilian_factories }
 				log = "PUSSRTEST P factories before the exercises: civilian [?num_of_civilian_factories], military [?num_of_military_factories], available [?num_of_available_civilian_factories], consumer goods expected [?modifier@consumer_goods_expected_value|3], consumer goods factor [?modifier@consumer_goods_factor|3]"
-				ENG = { set_variable = { PUSSR_t_civ0 = num_of_civilian_factories } }
+				ENG = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
+				USA = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
+				GER = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
+				JAP = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
 				activate_decision = PUSSR_exercise_british
 				activate_decision = PUSSR_exercise_american
 				activate_decision = PUSSR_exercise_german
 				activate_decision = PUSSR_exercise_japanese
-				ENG = { set_variable = { PUSSR_t_civ1 = num_of_civilian_factories } }
-				log = "PUSSRTEST P Britain civilian factories: before [?ENG.PUSSR_t_civ0] right after the British decision [?ENG.PUSSR_t_civ1]; the partners get [?PUSSR_ex_n_british], [?PUSSR_ex_n_american], [?PUSSR_ex_n_german], [?PUSSR_ex_n_japanese]"
+				log = "PUSSRTEST P the partners get [?PUSSR_ex_n_british], [?PUSSR_ex_n_american], [?PUSSR_ex_n_german], [?PUSSR_ex_n_japanese]"
 				# the stockpile is measured at once: within a week the game hands it out to the divisions
 				set_variable = { PUSSR_t_inf1 = num_equipment@infantry_equipment }
 				set_variable = { PUSSR_t_sup_eq1 = num_equipment@support_equipment }
@@ -267,6 +269,26 @@ on_actions = {
 					log = "PUSSRTEST ERROR every partner got at least one factory: NOT true"
 				}
 				log = "PUSSRTEST P factories a week into the exercises: civilian [?num_of_civilian_factories], military [?num_of_military_factories], available [?num_of_available_civilian_factories] (before [?PUSSR_t_avail0]), consumer goods factor [?modifier@consumer_goods_factor|3]"
+				log = "PUSSRTEST P partners' civilian factories a week into the exercises: ENG [?ENG.num_of_civilian_factories], USA [?USA.num_of_civilian_factories], GER [?GER.num_of_civilian_factories], JAP [?JAP.num_of_civilian_factories] (before the exercises [?ENG.PUSSR_t_c0], [?USA.PUSSR_t_c0], [?GER.PUSSR_t_c0], [?JAP.PUSSR_t_c0])"
+				ENG = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
+				USA = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
+				GER = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
+				JAP = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
+				set_temp_variable = { t_ENG = ENG.num_of_civilian_factories }
+				subtract_from_temp_variable = { t_ENG = ENG.PUSSR_t_c0 }
+				set_temp_variable = { t_USA = USA.num_of_civilian_factories }
+				subtract_from_temp_variable = { t_USA = USA.PUSSR_t_c0 }
+				set_temp_variable = { t_GER = GER.num_of_civilian_factories }
+				subtract_from_temp_variable = { t_GER = GER.PUSSR_t_c0 }
+				set_temp_variable = { t_JAP = JAP.num_of_civilian_factories }
+				subtract_from_temp_variable = { t_JAP = JAP.PUSSR_t_c0 }
+				if = {
+					limit = { check_variable = { t_ENG > 1.5 } check_variable = { t_USA > 1.5 } check_variable = { t_GER > 1.5 } check_variable = { t_JAP > 1.5 } }
+					log = "PUSSRTEST P ok: a week into the exercises every partner has its two factories"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a week into the exercises every partner has its two factories: NOT true"
+				}
 				# the exercises took the equipment at the start
 				set_temp_variable = { t_d = PUSSR_t_inf1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_inf0 }
@@ -379,13 +401,7 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR after the exercises Army Exercises is gone and the factories are taken back: [?PUSSR_ex_cg|3]"
 				}
-				ENG = { set_variable = { PUSSR_t_civ0 = num_of_civilian_factories } }
-				PUSSR_exercise_british_start_effect = yes
-				ENG = { set_variable = { PUSSR_t_civ1 = num_of_civilian_factories } }
-				set_variable = { PUSSR_t_n = PUSSR_ex_n_british }
-				PUSSR_exercise_british_stop_effect = yes
-				ENG = { set_variable = { PUSSR_t_civ2 = num_of_civilian_factories } }
-				log = "PUSSRTEST P Britain: civilian factories [?ENG.PUSSR_t_civ0], with the exercise [?ENG.PUSSR_t_civ1], after it [?ENG.PUSSR_t_civ2]; given [?PUSSR_t_n]"
+				log = "PUSSRTEST P partners' civilian factories after the 60 days: ENG [?ENG.num_of_civilian_factories], USA [?USA.num_of_civilian_factories], GER [?GER.num_of_civilian_factories], JAP [?JAP.num_of_civilian_factories] (before the exercises [?ENG.PUSSR_t_c0], [?USA.PUSSR_t_c0], [?GER.PUSSR_t_c0], [?JAP.PUSSR_t_c0])"
 				# focus 63 and the choice of the doctrine (the effects the event options call)
 				if = { limit = { has_doctrine = mass_assault } log = "PUSSRTEST P the doctrine before the choice: Mass Assault" }
 				else = { log = "PUSSRTEST P the doctrine before the choice is not Mass Assault" }
@@ -417,6 +433,7 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 63: Zhukov is an expert of Mobile Warfare: NOT true"
 				}
+				log = "PUSSRTEST P partners' civilian factories a week after the end: ENG [?ENG.num_of_civilian_factories], USA [?USA.num_of_civilian_factories], GER [?GER.num_of_civilian_factories], JAP [?JAP.num_of_civilian_factories] (before the exercises [?ENG.PUSSR_t_c0], [?USA.PUSSR_t_c0], [?GER.PUSSR_t_c0], [?JAP.PUSSR_t_c0])"
 				# ---- stage 4: focuses 64-70
 				set_variable = { PUSSR_t_cp0 = modifier@max_command_power }
 				set_variable = { PUSSR_t_init0 = modifier@initiative_factor }
