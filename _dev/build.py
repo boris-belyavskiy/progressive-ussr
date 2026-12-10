@@ -3,9 +3,11 @@
     python -I -X utf8 _dev/build.py            (then: python -I -X utf8 _dev/validate.py)
     Optional: --game "<path to Hearts of Iron IV>"
 
-HOI4 can only override whole files, so twelve vanilla files are regenerated from the installed game
+HOI4 can only override whole files, so these vanilla files are regenerated from the installed game
 (vanilla itself is never touched; pristine copies are kept in _dev/vanilla/<game version>/):
 
+  events/NSB_Soviet.txt
+      vanilla + the picture of the event of the start of Stalin's paranoia is the author's photo on our path
   common/national_focus/soviet.txt
       vanilla + the exile branch "Beaten but not defeated" is hidden for good
               + our root focus takes its place (a shared focus, mutually exclusive with "The Path of
@@ -818,6 +820,18 @@ def patch_nsb_soviet_scripted_loc(text, ver):
     return VANILLA_HEADER.format(ver=ver) + text
 
 
+def patch_nsb_soviet_events(text, ver):
+    """The event of the start of Stalin's paranoia takes its picture from GetPUSSRParanoiaPicture (our scripted
+    localisation): the author's photo on our path, the vanilla portrait otherwise. Nothing else changes."""
+    found = list(re.finditer(r'(?ms)^\tid = NSB_soviet_paranoia_system_events\.01\b(?:(?!^\}).)*?'
+                             r'(^\tpicture = GFX_report_event_stalin_01)\b', text))
+    if len(found) != 1:
+        raise SystemExit(f'NSB_Soviet.txt: the picture of the start of the paranoia found {len(found)} times - '
+                         f'vanilla changed?')
+    start, end = found[0].span(1)
+    return VANILLA_HEADER.format(ver=ver) + text[:start] + '\tpicture = [GetPUSSRParanoiaPicture]' + text[end:]
+
+
 # ---------------------------------------------------------------- focus view
 FOCUS_DESC_HEIGHT = 108   # px: the description box of the focus details window (vanilla 70)
 # With a scroll bar the visible width is smaller than the width the lines are wrapped to by twice the border, so
@@ -1484,6 +1498,7 @@ def main():
         ('common/technologies/electronic_mechanical_engineering.txt',
          lambda t: patch_technologies(t, ver, 'electronic_mechanical_engineering.txt')),
         ('interface/countrystateview.gfx', lambda t: patch_state_view_gfx(t, ver)),
+        ('events/NSB_Soviet.txt', lambda t: patch_nsb_soviet_events(t, ver)),
     ]
     hidden = set()
     for rel, patch in patches:

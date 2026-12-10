@@ -415,6 +415,8 @@ EVENT_PHOTOS = (
     ('Событие — Вторая гражданская война.png', 'report_event_PUSSR_second_civil_war.dds'),
     ('Событие — Одна страна, один народ.png', 'report_event_PUSSR_one_country.dds'),
     ('Событие — Десталинизация.png', 'report_event_PUSSR_destalinization.dds'),
+    # G-144, 10 December: the frames of the portraits stand at the very top, so the excess is cut off the table below
+    ('Событие — Паранойя Сталина (совещание).png', 'report_event_PUSSR_paranoia_meeting.dds', 0.0),
 )
 EVENT_DONOR = 'report_event_stalin_01.dds'  # the sample the author named: its shape, shadow, tone and stains
 EVENT_SIZE = (210, 176)
@@ -440,11 +442,12 @@ def event_paper(donor):
     return alpha, tone, stains / np.maximum(weight, 1e-3)[..., None]
 
 
-def event_photo(source, paper):
+def event_photo(source, paper, top_bias=0.5):
+    """top_bias: the part of the excess height cut off the top (the rest is cut off the bottom)."""
     alpha, tone, stains = paper
     k = 4  # drawn four times larger, then reduced
     ratio = EVENT_PRINT[0] / EVENT_PRINT[1]
-    photo = crop_to_ratio(source.convert('RGBA'), ratio, top_bias=0.5)
+    photo = crop_to_ratio(source.convert('RGBA'), ratio, top_bias=top_bias)
     photo = photo.resize((EVENT_PRINT[0] * k, EVENT_PRINT[1] * k), Image.Resampling.LANCZOS)
     photo = photo.rotate(EVENT_TILT, resample=Image.Resampling.BICUBIC, expand=True)
     table = Image.new('RGBA', (EVENT_SIZE[0] * k, EVENT_SIZE[1] * k), (0, 0, 0, 255))  # black: the shadow
@@ -462,9 +465,9 @@ def event_photos(game):
     if donor.size != EVENT_SIZE:
         raise SystemExit(f'{EVENT_DONOR} is {donor.size}, expected {EVENT_SIZE} - vanilla changed?')
     paper = event_paper(donor)
-    for filename, texture in EVENT_PHOTOS:
+    for filename, texture, *top_bias in EVENT_PHOTOS:
         with Image.open(find_file(filename)) as source:
-            save_dds(event_photo(source, paper), os.path.join(MOD, 'gfx', 'event_pictures', texture))
+            save_dds(event_photo(source, paper, *top_bias), os.path.join(MOD, 'gfx', 'event_pictures', texture))
 
 
 def approved_art():

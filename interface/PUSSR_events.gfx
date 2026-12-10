@@ -25,4 +25,8 @@ spriteTypes = {
 		name = "GFX_report_event_PUSSR_destalinization"
 		texturefile = "gfx/event_pictures/report_event_PUSSR_destalinization.dds"
 	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_paranoia_meeting"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_paranoia_meeting.dds"
+	}
 }

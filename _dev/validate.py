@@ -1177,12 +1177,19 @@ def main():
         for k, o, v, l in tree:
             if k == 'defined_text':
                 scripted_loc.add(first(v, 'name'))
-    for p, tree in ours('events').items():
+    picture_calls = set()
+    for p, tree in parsed.items():  # our events and the overridden vanilla ones
+        if not rel(p).startswith('events'):
+            continue
         for k, o, v, l in walk(tree):
             if k == 'picture' and isinstance(v, str):
                 call = re.fullmatch(r'\[((?:PUSSR_|GetPUSSR)\w+)\]', v)
-                if call and call[1] not in scripted_loc:
-                    err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
+                if call:
+                    picture_calls.add((os.path.basename(p), call[1]))
+                    if call[1] not in scripted_loc:
+                        err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
+    if ('NSB_Soviet.txt', 'GetPUSSRParanoiaPicture') not in picture_calls:
+        err('events/NSB_Soviet.txt: our picture of the start of the paranoia is gone (run build.py)')
     for p, tree in ours('common/map_modes').items():
         for name, o, v, l in first(tree, 'scripted_map_modes', []):
             up = 'MAPMODE_' + name.upper()

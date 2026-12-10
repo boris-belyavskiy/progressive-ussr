@@ -131,3 +131,16 @@ defined_text = {
 		localization_key = GFX_report_event_PUSSR_after_stalin
 	}
 }
+
+# The photo of the vanilla event of the start of Stalin's paranoia (build.py points the event here): on our path the
+# meeting in his study, G-144; otherwise the vanilla portrait
+defined_text = {
+	name = GetPUSSRParanoiaPicture
+	text = {
+		trigger = { has_completed_focus = PUSSR_critical_theory }
+		localization_key = GFX_report_event_PUSSR_paranoia_meeting
+	}
+	text = {
+		localization_key = GFX_report_event_stalin_01
+	}
+}
