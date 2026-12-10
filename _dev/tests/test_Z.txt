@@ -820,7 +820,7 @@ on_actions = {
 				FIN = { country_event = { id = pussr.860 hours = 1 } }
 				POL = { random_owned_state = { add_claim_by = SOV } }
 				POL = { PUSSR_ci_buyout_refused_effect = yes }
-				# what the answer "We shall crush them in a couple of weeks" does (pussr.862, option a)
+				# what the answer "They have chosen an unenviable fate" does (pussr.862, option a)
 				POL = {
 					PUSSR_ci_buyout_wargoal_effect = yes
 					PUSSR_ci_buyout_relations_effect = yes

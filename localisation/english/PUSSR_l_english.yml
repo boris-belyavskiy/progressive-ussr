@@ -983,7 +983,7 @@
  pussr.861.a:0 "Communism pushes back the frontiers!"
  pussr.862.t:0 "The Region Is Not for Sale"
  pussr.862.d:0 "§Y[FROM.GetNameDef]§! has flatly rejected our proposal to sell the territories of strategic importance to the Soviet Union. Despite repeated attempts by the Soviet delegation to improve the terms of the deal, the representatives of the neighbouring state refused even to discuss the size of possible compensation.\n\nAt the final session, the head of the foreign delegation declared with undisguised irritation that if the Soviet Union wanted these lands so badly, it would have to come and take them by force. Our ambassador asked the interpreter to confirm that he had heard his counterpart correctly, then ordered the words entered into the minutes verbatim. Within the hour, an urgent request reached the Soviet embassy not to take the last statement literally."
- pussr.862.a:0 "We will crush them in a couple of weeks"
+ pussr.862.a:0 "They have chosen an unenviable fate"
  pussr.862.b:0 "This is no time to heat things up"
  PUSSR_ci_buyout_crush_tt:0 "We will gain a war goal against §Y[FROM.GetNameDef]§! for §Y180 days§!\nRelations between our countries will worsen by §R25§!"
  PUSSR_ci_buyout_calm_tt:0 "Relations between our countries will worsen by §R25§!"

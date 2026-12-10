@@ -758,8 +758,8 @@ SECTIONS = [
          'words entered into the minutes verbatim. Within the hour, an urgent request reached the '
          'Soviet embassy not to take the last statement literally.'),
         ('pussr.862.a',
-         'Мы раздавим их за пару недель',
-         'We will crush them in a couple of weeks'),
+         'Они выбрали себе незавидную судьбу',
+         'They have chosen an unenviable fate'),
         ('pussr.862.b',
          'Не стоит сейчас нагнетать обстановку',
          'This is no time to heat things up'),
