@@ -18,6 +18,30 @@ defined_text = {
 	}
 }
 
+# COUNTRY scope, called on a people: [FROM.PUSSR_GetCovertCountry] in the description of "Support the National Resistance" -
+# the country of the covert slot that the people stands in (PUSSR_ci_nat_slot 4 = slot c1, 5 = slot c2); the text of the
+# country is read from the array of the slot (the author, 9 December: "the contacts of the agent network in [Country]")
+defined_text = {
+	name = PUSSR_GetCovertCountry
+	text = {
+		trigger = {
+			check_variable = { PUSSR_ci_nat_slot = 4 }
+			SOV = { check_variable = { PUSSR_ci_c1^num > 0 } }
+		}
+		localization_key = PUSSR_ci_cc_c1
+	}
+	text = {
+		trigger = {
+			check_variable = { PUSSR_ci_nat_slot = 5 }
+			SOV = { check_variable = { PUSSR_ci_c2^num > 0 } }
+		}
+		localization_key = PUSSR_ci_cc_c2
+	}
+	text = {
+		localization_key = PUSSR_ci_cc_none
+	}
+}
+
 defined_text = {
 	name = PUSSR_GetCominternExtraLines
 	text = {

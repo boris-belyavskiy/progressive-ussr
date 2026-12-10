@@ -22,4 +22,11 @@ opinion_modifiers = {
 		value = -25
 		months = 36
 	}
+
+	# The Soviet Union and the country that refused the Comintern, the Comecon or the integration think worse of each other
+	# (the author, 9 December: "relations in both directions -25")
+	PUSSR_ci_refusal_tension = {
+		value = -25
+		months = 36
+	}
 }

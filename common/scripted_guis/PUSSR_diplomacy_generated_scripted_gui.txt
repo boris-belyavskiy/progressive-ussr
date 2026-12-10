@@ -6,6 +6,9 @@
 # button "Choose a country" (the choice on the map: the flag PUSSR_ci_picking_<kind>, PUSSR_ci_pick_slot), the flag
 # (a click asks "Change the target of influence", the window PUSSR_ci_confirm_gui) and the numbers; a covert slot has
 # the two small slots of peoples under the row (the flag PUSSR_ci_picking_nation, PUSSR_ci_pick_slot, PUSSR_ci_pick_k).
+# A covert slot with no country has the narrow window of its own (PUSSR_ci_<slot>_empty_gui): the row only. Both windows
+# of a covert slot show the button and the country, so a block that is not yet swapped (the game may refresh the
+# category once a day) is never empty.
 # The logic of every button is a scripted effect (common/scripted_effects/PUSSR_diplomacy_scripted_effects.txt): the AI
 # does not press buttons, the tests call the effects.
 scripted_gui = {
@@ -46,7 +49,7 @@ scripted_gui = {
 				has_country_flag = PUSSR_ci_picking_open
 			}
 			PUSSR_ci_o1_flag_click_enabled = {
-				PUSSR_ci_country_busy = no
+				PUSSR_ci_country_busy_open = no
 			}
 		}
 
@@ -102,7 +105,7 @@ scripted_gui = {
 				has_country_flag = PUSSR_ci_picking_open
 			}
 			PUSSR_ci_o2_flag_click_enabled = {
-				PUSSR_ci_country_busy = no
+				PUSSR_ci_country_busy_open = no
 			}
 		}
 
@@ -158,7 +161,7 @@ scripted_gui = {
 				has_country_flag = PUSSR_ci_picking_open
 			}
 			PUSSR_ci_o3_flag_click_enabled = {
-				PUSSR_ci_country_busy = no
+				PUSSR_ci_country_busy_open = no
 			}
 		}
 
@@ -173,6 +176,62 @@ scripted_gui = {
 				SOV = {
 					set_variable = { PUSSR_ci_confirm = PREV }
 					set_variable = { PUSSR_ci_confirm_kind = 1 }
+				}
+			}
+		}
+	}
+
+	PUSSR_ci_c1_empty_gui = {
+		context_type = decision_category
+		window_name = "PUSSR_ci_c1_empty_window"
+
+		visible = {
+			is_ai = no
+		}
+
+		ai_enabled = { always = no }
+
+		dynamic_lists = {
+			PUSSR_ci_c1e_grid = {
+				array = PUSSR_ci_c1
+				entry_container = PUSSR_ci_c1_entry
+				change_scope = yes
+			}
+		}
+
+		properties = {
+			PUSSR_ci_c1_flag = { image = [THIS.GetFlag] }
+		}
+
+		triggers = {
+			PUSSR_ci_c1e_pick_button_visible = {
+				check_variable = { PUSSR_ci_c1^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 4 } }
+			}
+			PUSSR_ci_c1e_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 4 }
+				has_country_flag = PUSSR_ci_picking_covert
+			}
+			PUSSR_ci_c1e_hint_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 4 }
+				has_country_flag = PUSSR_ci_picking_covert
+			}
+			PUSSR_ci_c1_flag_click_enabled = {
+				PUSSR_ci_country_busy_covert = no
+			}
+		}
+
+		effects = {
+			PUSSR_ci_c1e_pick_button_click = {
+				PUSSR_ci_start_picking_c1_effect = yes
+			}
+			PUSSR_ci_c1e_cancel_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_c1_flag_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_confirm = PREV }
+					set_variable = { PUSSR_ci_confirm_kind = 2 }
 				}
 			}
 		}
@@ -226,7 +285,7 @@ scripted_gui = {
 				has_country_flag = PUSSR_ci_picking_covert
 			}
 			PUSSR_ci_c1_flag_click_enabled = {
-				PUSSR_ci_country_busy = no
+				PUSSR_ci_country_busy_covert = no
 			}
 			PUSSR_ci_c1n1_pick_button_visible = {
 				check_variable = { PUSSR_ci_c1^num > 0 }
@@ -251,7 +310,7 @@ scripted_gui = {
 				check_variable = { PUSSR_ci_pick_k = 1 }
 			}
 			PUSSR_ci_c1n1_flag_click_enabled = {
-				NOT = { has_country_flag = PUSSR_ci_busy_nation }
+				PUSSR_ci_nation_busy = no
 			}
 			PUSSR_ci_c1n2_pick_button_visible = {
 				check_variable = { PUSSR_ci_c1^num > 0 }
@@ -276,7 +335,7 @@ scripted_gui = {
 				check_variable = { PUSSR_ci_pick_k = 2 }
 			}
 			PUSSR_ci_c1n2_flag_click_enabled = {
-				NOT = { has_country_flag = PUSSR_ci_busy_nation }
+				PUSSR_ci_nation_busy = no
 			}
 		}
 
@@ -315,6 +374,62 @@ scripted_gui = {
 				SOV = {
 					set_variable = { PUSSR_ci_confirm = PREV }
 					set_variable = { PUSSR_ci_confirm_kind = 4 }
+				}
+			}
+		}
+	}
+
+	PUSSR_ci_c2_empty_gui = {
+		context_type = decision_category
+		window_name = "PUSSR_ci_c2_empty_window"
+
+		visible = {
+			is_ai = no
+		}
+
+		ai_enabled = { always = no }
+
+		dynamic_lists = {
+			PUSSR_ci_c2e_grid = {
+				array = PUSSR_ci_c2
+				entry_container = PUSSR_ci_c2_entry
+				change_scope = yes
+			}
+		}
+
+		properties = {
+			PUSSR_ci_c2_flag = { image = [THIS.GetFlag] }
+		}
+
+		triggers = {
+			PUSSR_ci_c2e_pick_button_visible = {
+				check_variable = { PUSSR_ci_c2^num < 1 }
+				NOT = { check_variable = { PUSSR_ci_pick_slot = 5 } }
+			}
+			PUSSR_ci_c2e_cancel_button_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 5 }
+				has_country_flag = PUSSR_ci_picking_covert
+			}
+			PUSSR_ci_c2e_hint_visible = {
+				check_variable = { PUSSR_ci_pick_slot = 5 }
+				has_country_flag = PUSSR_ci_picking_covert
+			}
+			PUSSR_ci_c2_flag_click_enabled = {
+				PUSSR_ci_country_busy_covert = no
+			}
+		}
+
+		effects = {
+			PUSSR_ci_c2e_pick_button_click = {
+				PUSSR_ci_start_picking_c2_effect = yes
+			}
+			PUSSR_ci_c2e_cancel_button_click = {
+				PUSSR_ci_stop_picking_effect = yes
+			}
+			PUSSR_ci_c2_flag_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_confirm = PREV }
+					set_variable = { PUSSR_ci_confirm_kind = 2 }
 				}
 			}
 		}
@@ -368,7 +483,7 @@ scripted_gui = {
 				has_country_flag = PUSSR_ci_picking_covert
 			}
 			PUSSR_ci_c2_flag_click_enabled = {
-				PUSSR_ci_country_busy = no
+				PUSSR_ci_country_busy_covert = no
 			}
 			PUSSR_ci_c2n1_pick_button_visible = {
 				check_variable = { PUSSR_ci_c2^num > 0 }
@@ -393,7 +508,7 @@ scripted_gui = {
 				check_variable = { PUSSR_ci_pick_k = 1 }
 			}
 			PUSSR_ci_c2n1_flag_click_enabled = {
-				NOT = { has_country_flag = PUSSR_ci_busy_nation }
+				PUSSR_ci_nation_busy = no
 			}
 			PUSSR_ci_c2n2_pick_button_visible = {
 				check_variable = { PUSSR_ci_c2^num > 0 }
@@ -418,7 +533,7 @@ scripted_gui = {
 				check_variable = { PUSSR_ci_pick_k = 2 }
 			}
 			PUSSR_ci_c2n2_flag_click_enabled = {
-				NOT = { has_country_flag = PUSSR_ci_busy_nation }
+				PUSSR_ci_nation_busy = no
 			}
 		}
 

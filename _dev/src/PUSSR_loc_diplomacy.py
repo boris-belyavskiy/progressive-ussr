@@ -174,10 +174,10 @@ SECTIONS = [
          'and §Y7§! days for each such state.'),
         ('PUSSR_ci_integrate_nation', 'Интеграция народа: [FROM.GetName]', 'Integration of the People: [FROM.GetName]'),
         ('PUSSR_ci_integrate_nation_desc',
-         'Все регионы, где живёт народ §Y[FROM.GetNameDef]§!, уже в составе Союза и признали советскую власть. '
-         'Пора сделать их национальными регионами СССР.',
-         'Every state where the people of §Y[FROM.GetNameDef]§! live is in the Union already and has accepted the '
-         'Soviet power. It is time to make them cores of the USSR.'),
+         'Все регионы народа §Y[FROM.GetNameRuGen]§! уже полностью интегрировались в жизнь СССР. Пора '
+         'дать им больше управленческой автономии.',
+         'Every region of the §Y[FROM.GetAdjective]§! people is now fully woven into the life of the '
+         'USSR. It is time to give them greater administrative autonomy.'),
         ('PUSSR_ci_integrate_nation_tt',
          'Регионы, где живёт народ §Y[FROM.GetNameDef]§!, станут национальными для СССР.',
          'The states where the people of §Y[FROM.GetNameDef]§! live become cores of the USSR.'),
@@ -242,6 +242,13 @@ SECTIONS = [
          'Target of the resistance:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!'),
         ('PUSSR_ci_stat_claims', 'Число претензий:\n§Y[?THIS.PUSSR_ci_claims|0]§!',
          'Number of claims:\n§Y[?THIS.PUSSR_ci_claims|0]§!'),
+        # the row of the slot of the revision of security has three numbers, so its labels are shorter (9 December)
+        ('PUSSR_ci_stat_opinion_s', 'Мнение о нас:\n§Y[?THIS.opinion@SOV|+0]§!',
+         'Opinion of us:\n§Y[?THIS.opinion@SOV|+0]§!'),
+        ('PUSSR_ci_stat_power_s', 'Мощь против их:\n§Y[?THIS.PUSSR_ci_power|0]%§!',
+         'Power vs theirs:\n§Y[?THIS.PUSSR_ci_power|0]%§!'),
+        ('PUSSR_ci_stat_claims_s', 'Претензий:\n§Y[?THIS.PUSSR_ci_claims|0]§!',
+         'Claims:\n§Y[?THIS.PUSSR_ci_claims|0]§!'),
         # the small slots of peoples under a covert slot (the author, slide 22): the choice on the map, compliance and
         # resistance of the people (p. 8-8)
         ('PUSSR_ci_pick_nation_button', 'Выбрать народ', 'Choose a people'),
@@ -308,10 +315,10 @@ SECTIONS = [
         ('PUSSR_ci_country_name', '[THIS.GetName]', '[THIS.GetName]'),
         ('PUSSR_ci_support_influence', 'Поддержка советского влияния', 'Support Soviet Influence'),
         ('PUSSR_ci_support_influence_desc',
-         'Гранты, выставки и лекции в стране §Y[FROM.GetNameDef]§!: 90 дней поддержка коммунизма там растёт на '
-         '[FROM.PUSSR_GetCiSupportRate], а мы тратим §R0,15§! политической власти в день.',
-         'Grants, exhibitions and lectures in §Y[FROM.GetNameDef]§!: for 90 days the support of communism there grows '
-         'by [FROM.PUSSR_GetCiSupportRate], and we spend §R0.15§! political power a day.'),
+         'Мы выделим средства на научные исследования, социалистические выставки и лекции в стране '
+         '§Y[FROM.GetNameDef]§!, привлекательность коммунизма вырастет среди населения.',
+         'We will fund scientific research, socialist exhibitions and lectures in '
+         '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.'),
         # the rate in the description follows the bases (the author, 9 December, 8-5): PUSSR_GetCiSupportRate
         ('PUSSR_ci_rate_bases', '§G0,3§! в день (там стоят наши базы)', '§G0.3§! a day (our bases are there)'),
         ('PUSSR_ci_rate_plain', '§G0,15§! в день (вдвое быстрее, если там стоят наши базы)',
@@ -336,48 +343,53 @@ SECTIONS = [
          'The stockpile has at least §Y5000§! rifles, §Y1000§! support equipment, §Y500§! artillery, §Y100§! trucks '
          'and §Y10§! trains'),
         ('PUSSR_ci_support_dynamic_modifier', 'Советское влияние', 'Soviet Influence'),
+        ('PUSSR_ci_cc_c1',
+         '[?SOV.PUSSR_ci_c1^0.GetNameRuPrep]',
+         '[?SOV.PUSSR_ci_c1^0.GetNameDef]'),
+        ('PUSSR_ci_cc_c2',
+         '[?SOV.PUSSR_ci_c2^0.GetNameRuPrep]',
+         '[?SOV.PUSSR_ci_c2^0.GetNameDef]'),
+        ('PUSSR_ci_cc_none',
+         'стране тайного влияния',
+         'the country of covert influence'),
     ]),
     ('Open influence', [
         ('PUSSR_ci_military_bases', 'Разместить военные базы', 'Place Military Bases'),
         ('PUSSR_ci_military_bases_desc',
-         'Через 14 дней §Y[FROM.GetNameDef]§! получит предложение разместить у себя советские базы: проход войск, '
-         'авиации и флота и пакт о ненападении. Шанс согласия зависит от соотношения мощи нашего альянса и её '
-         'альянса. Нужно больше §Y25%§! поддержки коммунизма в стране.',
-         'In 14 days §Y[FROM.GetNameDef]§! will be offered Soviet bases: passage of troops, planes and ships and a '
-         'non-aggression pact. The chance that it accepts depends on the power of our faction against its faction. '
-         'More than §Y25%§! support of communism in the country is needed.'),
+         'Через 14 дней §Y[FROM.GetNameDef]§! получит предложение разместить у себя советские базы: '
+         'проход войск, авиации и флота и пакт о ненападении. Шанс согласия зависит от соотношения '
+         'мощи нашего альянса и её альянса.',
+         'In 14 days §Y[FROM.GetNameDef]§! will be offered to host Soviet bases: passage for our '
+         'troops, aircraft and ships, and a non-aggression pact. Whether it agrees depends on the '
+         'balance of power between our alliance and its own.'),
         ('PUSSR_ci_press_government', 'Надавить на правительство', 'Press the Government'),
         ('PUSSR_ci_press_government_desc',
-         'Через 14 дней в стране §Y[FROM.GetNameDef]§! пройдёт народный референдум о смене правительства. Нужно '
-         'больше §Y50%§! поддержки коммунизма в стране.',
-         'In 14 days a people\'s referendum on a change of government will be held in §Y[FROM.GetNameDef]§!. More '
-         'than §Y50%§! support of communism in the country is needed.'),
+         'Через 14 дней в стране §Y[FROM.GetNameDef]§! пройдёт народный референдум о смене '
+         'правительства.',
+         'In 14 days a national referendum on changing the government will be held in '
+         '§Y[FROM.GetNameDef]§!.'),
         ('PUSSR_ci_invite_comintern', 'Пригласить в Коминтерн', 'Invite to the Comintern'),
         ('PUSSR_ci_invite_comintern_desc',
-         'Через 14 дней §Y[FROM.GetNameDef]§! получит приглашение в наш альянс; если она состоит в другом альянсе, '
-         'то, согласившись, перейдёт к нам. Шанс согласия зависит от её мнения о нас. Страна должна быть '
-         'независимой и коммунистической не меньше 60 дней.',
-         'In 14 days §Y[FROM.GetNameDef]§! will be invited to our faction; if it is in another faction, it comes over '
-         'to us when it accepts. The chance depends on its opinion of us. The country must be independent and '
-         'communist for at least 60 days.'),
+         'Через 14 дней §Y[FROM.GetNameDef]§! получит приглашение в наш альянс. Шанс согласия зависит '
+         'от её мнения о нас.',
+         'In 14 days §Y[FROM.GetNameDef]§! will receive an invitation to join our alliance. Whether '
+         'it accepts depends on what it thinks of us.'),
         ('PUSSR_ci_invite_comecon', 'Пригласить в СЭВ', 'Invite to the Comecon'),
         ('PUSSR_ci_invite_comecon_desc',
-         'Через 14 дней §Y[FROM.GetNameDef]§! получит приглашение в Совет экономической взаимопомощи. Шанс '
-         'согласия зависит от её мнения о нас. Страна должна быть в нашем альянсе не меньше 60 дней.',
-         'In 14 days §Y[FROM.GetNameDef]§! will be invited to the Council for Mutual Economic Assistance. The chance '
-         'depends on its opinion of us. The country must be in our faction for at least 60 days.'),
+         'Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! об их вступлении в Совет экономической '
+         'взаимопомощи.',
+         'We are opening negotiations with §Y[FROM.GetNameDef]§! on its accession to the Council for '
+         'Mutual Economic Assistance.'),
         ('PUSSR_ci_invite_integration', 'Приглашение к интеграции', 'Invitation to Integration'),
         ('PUSSR_ci_invite_integration_desc',
-         'Через 60 дней §Y[FROM.GetNameDef]§! получит предложение стать нашей марионеткой. Шанс согласия равен '
-         'её мнению о нас. Страна должна быть в СЭВ не меньше 60 дней.',
-         'In 60 days §Y[FROM.GetNameDef]§! will be offered to become our puppet. The chance equals its opinion of us. '
-         'The country must be in the Comecon for at least 60 days.'),
+         'Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! об их вступлении в СССР, пока на правах '
+         'ассоциированного члена.',
+         'We are opening negotiations with §Y[FROM.GetNameDef]§! on its entry into the USSR, for now '
+         'as an associate member.'),
         ('PUSSR_ci_sovietise_economy', 'Советизировать экономику', 'Sovietise the Economy'),
         ('PUSSR_ci_sovietise_economy_desc',
-         'Через 60 дней наша марионетка §Y[FROM.GetNameDef]§! получит закон §Y$PUSSR_socialist_economy$§!, который '
-         'всегда будет таким же, как у нас.',
-         'In 60 days our puppet §Y[FROM.GetNameDef]§! will get the law §Y$PUSSR_socialist_economy$§!, always the same '
-         'as ours.'),
+         'Мы гармонизируем экономические законы §Y[FROM.GetNameRuGen]§! с общесоюзными.',
+         'We will harmonise the economic laws of §Y[FROM.GetNameDef]§! with those of the Union.'),
         ('PUSSR_comecon_dynamic_modifier', 'СЭВ', 'Comecon'),
         ('PUSSR_comecon_subject_dynamic_modifier', 'СЭВ', 'Comecon'),
         ('PUSSR_ci_comecon_joined_tt',
@@ -391,14 +403,53 @@ SECTIONS = [
          'non-aggression pact. The Soviet Union is strong, and a refusal may cost us dearly.'),
         ('pussr.810.a', 'Согласиться', 'Agree'),
         ('pussr.810.b', 'Отказать', 'Refuse'),
-        ('pussr.811.t', 'Базы согласованы', 'The Bases Are Agreed'),
-        ('pussr.811.d', 'Правительство §Y[FROM.GetNameDef]§! согласилось на наши условия.',
-         'The government of §Y[FROM.GetNameDef]§! has agreed to our terms.'),
-        ('pussr.811.a', 'Хорошо', 'Good'),
-        ('pussr.812.t', 'Отказ в базах', 'The Bases Are Refused'),
-        ('pussr.812.d', 'Правительство §Y[FROM.GetNameDef]§! отвергло наше предложение. Отношения ухудшились.',
-         'The government of §Y[FROM.GetNameDef]§! has turned down our offer. Relations have worsened.'),
-        ('pussr.812.a', 'Жаль', 'A pity'),
+        ('pussr.811.t',
+         'Советские военные базы',
+         'Soviet Military Bases'),
+        ('pussr.811.d',
+         'Из нашего посольства в стране §Y[FROM.GetNameDef]§! поступили хорошие известия. После '
+         'продолжительных переговоров местное правительство согласилось на размещение советских '
+         'военных баз на своей территории и заключение пакта о ненападении с СССР.\n\nНовый договор '
+         'послужит надёжной гарантией безопасности для обеих стран. Новости о прибытии советских '
+         'войск появятся в газетах только утром, но первые дивизии уже обустраивают временные места '
+         'расположения в окрестностях §Y[FROM.Capital.GetName]§!, а военный транспорт доставил из '
+         'Москвы штабных офицеров, которые принимают командование местными воинскими частями. Местные '
+         'коммунисты поделились списками саботажников и вредителей, которые устраивали облавы и '
+         'погромы в рабочих кварталах. Теперь в §Y[FROM.GetNameRuPrep]§! воцарятся долгожданные мир и '
+         'порядок.',
+         'Good news has reached us from our embassy in §Y[FROM.GetNameDef]§!. After lengthy '
+         'negotiations, the local government has agreed to the stationing of Soviet military bases on '
+         'its territory and to a non-aggression pact with the USSR.\n\nThe new treaty will serve as a '
+         'firm guarantee of security for both countries. The newspapers will not report the arrival '
+         'of Soviet troops until morning, but the first divisions are already settling into temporary '
+         'quarters on the outskirts of §Y[FROM.Capital.GetName]§!, and a military transport has flown '
+         'in staff officers from Moscow, who are taking command of the local units. The local '
+         'communists have shared their lists of saboteurs and wreckers - the very people who staged '
+         "raids and pogroms in the workers' districts. Long-awaited peace and order will now reign in "
+         '§Y[FROM.GetNameDef]§!.'),
+        ('pussr.811.a',
+         'Всё ради безопасности наших народов!',
+         'Everything for the security of our peoples!'),
+        ('pussr.812.t',
+         'Переговоры о военных базах провалились',
+         'The Talks on Military Bases Have Collapsed'),
+        ('pussr.812.d',
+         'Несмотря на все усилия наших дипломатов, правительство страны §Y[FROM.GetNameDef]§! '
+         'отвергло предложение о размещении советских военных баз на своей территории. По их мнению, '
+         'присутствие Красной армии может поставить под угрозу суверенитет страны.\n\nНесмотря на '
+         'заверения министра иностранных дел в намерениях дружбы и сотрудничества, наш посол заметил, '
+         'что §Y[FROM.GetNameDef]§! ведёт тайные переговоры с атташе из капиталистических и '
+         'фашистских стран. Нам придётся усилить бдительность и подготовиться на случай возможного '
+         'удара в спину.',
+         'Despite every effort of our diplomats, the government of §Y[FROM.GetNameDef]§! has rejected '
+         'the proposal to host Soviet military bases on its territory. In its view, the presence of '
+         'the Red Army could threaten the sovereignty of the country.\n\nThe foreign minister assured '
+         'us of his friendship and goodwill, yet our ambassador has noticed that '
+         '§Y[FROM.GetNameDef]§! is holding secret talks with attachés from the capitalist and fascist '
+         'powers. We shall have to redouble our vigilance and prepare for a possible stab in the back.'),
+        ('pussr.812.a',
+         'Им не стоило отклонять наше предложение',
+         'They should not have turned down our offer'),
         ('pussr.820.t', 'Народный референдум', 'A People\'s Referendum'),
         ('pussr.820.d',
          'Под давлением улицы и Москвы правительство вынесло на референдум вопрос о смене власти. Народ высказался '
@@ -406,10 +457,32 @@ SECTIONS = [
          'Under the pressure of the street and of Moscow the government has put the change of power to a referendum. '
          'The people have voted for a communist government that will hold general elections every four years.'),
         ('pussr.820.a', 'Воля народа', 'The will of the people'),
-        ('pussr.821.t', 'Референдум прошёл', 'The Referendum Is Over'),
-        ('pussr.821.d', 'В стране §Y[FROM.GetNameDef]§! к власти пришли коммунисты.',
-         'The communists have come to power in §Y[FROM.GetNameDef]§!.'),
-        ('pussr.821.a', 'Отлично', 'Excellent'),
+        ('pussr.821.t',
+         'Народ сделал свой выбор',
+         'The People Have Chosen'),
+        ('pussr.821.d',
+         'В стране §Y[FROM.GetNameDef]§! завершился всенародный референдум. Большинство граждан '
+         'высказалось за передачу власти коммунистической партии. В своём первом обращении к народу '
+         'новое правительство гарантировало свободу печати, неприкосновенность частной собственности '
+         'и проведение всеобщих выборов каждые четыре года. Уже в ближайшие дни парламент рассмотрит '
+         'проект закона о государственном социальном страховании.\n\nНакануне голосования несколько '
+         'генералов и министров, постоянно саботировавших работу местной коммунистической партии, '
+         'собрались за ужином в загородной резиденции военного министра. На случай победы коммунистов '
+         'им предстояло согласовать состав временного военного правительства. Как доложили нам '
+         'товарищи из НКВД, из всех присутствовавших на ужине к утру домой вернулся только наш '
+         'человек.',
+         'The national referendum in §Y[FROM.GetNameDef]§! is over. A majority of citizens voted to '
+         'hand power to the Communist Party. In its first address to the nation, the new government '
+         'pledged freedom of the press, the inviolability of private property and general elections '
+         'every four years. In the coming days, parliament will consider a bill on state social '
+         'insurance.\n\nOn the eve of the vote, several generals and ministers who had long sabotaged '
+         "the work of the local Communist Party gathered for dinner at the war minister's country "
+         'residence. Should the communists win, they were to agree on the makeup of a provisional '
+         'military government. According to our comrades in the NKVD, of everyone at that dinner, '
+         'only our man was home by morning.'),
+        ('pussr.821.a',
+         'Воля народа неприкосновенна!',
+         'The will of the people is sacred!'),
         ('pussr.830.t', 'Приглашение в Коминтерн', 'An Invitation to the Comintern'),
         ('pussr.830.d',
          'Советский Союз приглашает нас вступить в Коминтерн. Если мы состоим в другом альянсе, нам придётся его '
@@ -417,13 +490,53 @@ SECTIONS = [
          'The Soviet Union invites us to join the Comintern. If we are in another faction, we will have to leave it.'),
         ('pussr.830.a', 'Вступить', 'Join'),
         ('pussr.830.b', 'Отказаться', 'Decline'),
-        ('pussr.831.t', 'Новый член Коминтерна', 'A New Member of the Comintern'),
-        ('pussr.831.d', '§Y[FROM.GetNameDef]§! вступила в Коминтерн.', '§Y[FROM.GetNameDef]§! has joined the Comintern.'),
-        ('pussr.831.a', 'Добро пожаловать', 'Welcome'),
-        ('pussr.832.t', 'Отказ от вступления', 'The Invitation Is Declined'),
-        ('pussr.832.d', '§Y[FROM.GetNameDef]§! отклонила приглашение в Коминтерн.',
-         '§Y[FROM.GetNameDef]§! has declined the invitation to the Comintern.'),
-        ('pussr.832.a', 'Жаль', 'A pity'),
+        ('pussr.831.t',
+         'Новый член Коминтерна',
+         'A New Member of the Comintern'),
+        ('pussr.831.d',
+         'Сегодня страна §Y[FROM.GetNameDef]§! официально вступила в Коминтерн. Выступая с трибуны '
+         'перед делегатами, глава правительства вспомнил, как ещё несколько лет назад вместе с '
+         'товарищами собирал последние деньги на издание подпольной рабочей газеты. Сегодня же от '
+         'имени своего народа он подписывает договор о взаимной помощи с крупнейшей социалистической '
+         'державой мира.\n\nНа торжественном приёме по случаю вступления страны в Коминтерн наш посол '
+         'решил познакомить местного министра иностранных дел с советским военным атташе. К '
+         'некоторому смущению посла, оба рассмеялись. Как оказалось, последние пятнадцать лет они '
+         'были прекрасно знакомы, хотя и под другими именами.',
+         'Today §Y[FROM.GetNameDef]§! formally joined the Comintern. Speaking from the rostrum before '
+         'the delegates, the head of government recalled how, only a few years ago, he and his '
+         "comrades had scraped together their last coins to print an underground workers' newspaper. "
+         'Today, in the name of his people, he signs a treaty of mutual assistance with the greatest '
+         "socialist power in the world.\n\nAt the reception celebrating the country's entry into the "
+         'Comintern, our ambassador decided to introduce the local foreign minister to the Soviet '
+         "military attaché. To the ambassador's mild embarrassment, both men burst out laughing. It "
+         'turned out they had known each other perfectly well for the past fifteen years, though '
+         'under different names.'),
+        ('pussr.831.a',
+         'Добро пожаловать в альянс, товарищи!',
+         'Welcome to the alliance, comrades!'),
+        ('pussr.832.t',
+         'У каждого свой путь к социализму',
+         'Every Nation Has Its Own Road to Socialism'),
+        ('pussr.832.d',
+         'Правительство страны §Y[FROM.GetNameDef]§! отклонило наше приглашение вступить в Коминтерн, '
+         'сославшись на необходимость проведения самостоятельной внешней политики. В своём обращении '
+         'к гражданам глава правительства подчеркнул, что каждая нация вправе самостоятельно '
+         'определять свой путь к социализму.\n\nВ личном письме в Москву генеральный секретарь местной '
+         'коммунистической партии заверил нас, что до последнего отстаивал вступление в Коминтерн, но '
+         'уступил перед угрозой раскола партии. По всей видимости, товарищ генеральный секретарь не '
+         'знал, что в Москве уже успели ознакомиться со стенограммой заседания политбюро. Предложение '
+         'отклонить наше приглашение внёс он сам.',
+         'The government of §Y[FROM.GetNameDef]§! has declined our invitation to join the Comintern, '
+         'citing the need for an independent foreign policy. In his address to the citizens, the head '
+         'of government stressed that every nation has the right to choose its own road to '
+         'socialism.\n\nIn a personal letter to Moscow, the general secretary of the local Communist '
+         'Party assured us that he had fought for membership to the very end, yielding only under the '
+         'threat of a party split. Evidently the comrade general secretary was unaware that Moscow '
+         'had already read the minutes of the Politburo session. The motion to decline our invitation '
+         'was his own.'),
+        ('pussr.832.a',
+         'Мы этого так не оставим.',
+         'We will not let this stand.'),
         ('pussr.840.t', 'Приглашение в СЭВ', 'An Invitation to the Comecon'),
         ('pussr.840.d',
          'Советский Союз приглашает нас в Совет экономической взаимопомощи: общие планы, взаимные поставки и '
@@ -432,13 +545,56 @@ SECTIONS = [
          'and help in producing goods for the population.'),
         ('pussr.840.a', 'Вступить', 'Join'),
         ('pussr.840.b', 'Отказаться', 'Decline'),
-        ('pussr.841.t', 'Новый член СЭВ', 'A New Member of the Comecon'),
-        ('pussr.841.d', '§Y[FROM.GetNameDef]§! вступила в СЭВ.', '§Y[FROM.GetNameDef]§! has joined the Comecon.'),
-        ('pussr.841.a', 'Хорошо', 'Good'),
-        ('pussr.842.t', 'Отказ от СЭВ', 'The Comecon Is Declined'),
-        ('pussr.842.d', '§Y[FROM.GetNameDef]§! отклонила приглашение в СЭВ.',
-         '§Y[FROM.GetNameDef]§! has declined the invitation to the Comecon.'),
-        ('pussr.842.a', 'Жаль', 'A pity'),
+        ('pussr.841.t',
+         'Совет экономической взаимопомощи расширяет границы',
+         'The Comecon Widens Its Borders'),
+        ('pussr.841.d',
+         'Страна §Y[FROM.GetNameDef]§! приняла наше приглашение вступить в Совет экономической '
+         'взаимопомощи. Уже в следующем году на прилавках советских магазинов появятся новые товары '
+         'из дружественной республики, а наши специалисты отправятся за рубеж помогать в '
+         'строительстве электростанций, заводов и жилых кварталов для рабочих.\n\nГоспланы обеих стран '
+         'уже приступили к совместной корректировке планов экономического развития. Советские '
+         'субсидии на развитие тяжёлой промышленности распространятся и на предприятия страны '
+         '§Y[FROM.GetNameDef]§!. В совместном заявлении главы обоих государств заверили '
+         'общественность, что в §Y[FROM.GetNameRuPrep]§! сохранится частная собственность, а на '
+         'предприятиях появятся фабричные комитеты по советскому образцу.',
+         '§Y[FROM.GetNameDef]§! has accepted our invitation to join the Council for Mutual Economic '
+         'Assistance. As early as next year, new goods from the friendly republic will appear on the '
+         'shelves of Soviet shops, while our specialists will travel abroad to help build power '
+         'stations, factories and housing for workers.\n\nThe state planning commissions of both '
+         'countries have already begun jointly adjusting their plans for economic development. Soviet '
+         'subsidies for heavy industry will extend to the enterprises of §Y[FROM.GetNameDef]§! as '
+         'well. In a joint statement, the leaders of both states assured the public that private '
+         'property will be preserved, while factory committees on the Soviet model will appear in its '
+         'enterprises.'),
+        ('pussr.841.a',
+         'Вместе мы построим экономику будущего!',
+         'Together we will build the economy of the future!'),
+        ('pussr.842.t',
+         'Отказ от вступления в СЭВ',
+         'Membership of the Comecon Refused'),
+        ('pussr.842.d',
+         'Страна §Y[FROM.GetNameDef]§! отказалась от вступления в Совет экономической взаимопомощи. '
+         'По мнению местного министра экономики, предложенные Москвой условия сотрудничества могут '
+         'поставить национальную промышленность в чрезмерную зависимость от советского сырья и '
+         'оборудования. Правительство намерено сохранить сложившиеся торговые отношения с западными '
+         'державами.\n\nНам хорошо известно, насколько дороги господину министру эти торговые '
+         'отношения. В распоряжении советской разведки оказались выписки из нескольких швейцарских '
+         'банков, свидетельствующие о том, что за каждый заключённый с иностранными промышленниками '
+         'контракт господин министр получал весьма щедрое вознаграждение. Завтра утром с этими '
+         'документами смогут ознакомиться и читатели местных газет.',
+         '§Y[FROM.GetNameDef]§! has refused to join the Council for Mutual Economic Assistance. '
+         'According to the local minister of the economy, the terms of cooperation proposed by Moscow '
+         'could make the national industry excessively dependent on Soviet raw materials and '
+         'equipment. The government intends to preserve its established trade relations with the '
+         'Western powers.\n\nWe know very well how dear these trade relations are to the honourable '
+         'minister. Soviet intelligence has come into possession of statements from several Swiss '
+         'banks showing that for every contract signed with foreign industrialists the honourable '
+         'minister received a most generous reward. Tomorrow morning the readers of the local '
+         'newspapers will be able to examine these documents too.'),
+        ('pussr.842.a',
+         'Его народ не простит расхищения собственности!',
+         'His people will not forgive the plunder of their property!'),
         ('pussr.850.t', 'Предложение интеграции', 'An Offer of Integration'),
         ('pussr.850.d',
          'Москва предлагает нам войти в советскую систему: оборону и внешнюю политику берёт на себя Советский Союз, '
@@ -447,50 +603,93 @@ SECTIONS = [
          'and our economy will work together with the Soviet one.'),
         ('pussr.850.a', 'Принять', 'Accept'),
         ('pussr.850.b', 'Отказаться', 'Decline'),
-        ('pussr.851.t', 'Интеграция принята', 'The Integration Is Accepted'),
-        ('pussr.851.d', '§Y[FROM.GetNameDef]§! вошла в советскую систему.',
-         '§Y[FROM.GetNameDef]§! has joined the Soviet system.'),
-        ('pussr.851.a', 'Отлично', 'Excellent'),
-        ('pussr.852.t', 'Интеграция отклонена', 'The Integration Is Declined'),
-        ('pussr.852.d', '§Y[FROM.GetNameDef]§! отклонила наше предложение.',
-         '§Y[FROM.GetNameDef]§! has declined our offer.'),
-        ('pussr.852.a', 'Жаль', 'A pity'),
+        ('pussr.851.t',
+         'Новая братская республика',
+         'A New Fraternal Republic'),
+        ('pussr.851.d',
+         'Сегодня в Большом Кремлёвском дворце состоялось торжественное подписание договора, по '
+         'которому §Y[FROM.GetNameDef]§! входит в состав Советского Союза на правах ассоциированного '
+         'члена. Тысячи людей вышли на улицы столицы нового члена Союза с красными знамёнами и '
+         'портретами руководителей обеих стран. Вечером по всему Советскому Союзу пройдут праздничные '
+         'концерты, посвящённые дружбе наших народов.\n\nСогласно положениям договора, вопросы внешней '
+         'политики и обороны §Y[FROM.GetNameRuGen]§! переходят в ведение Политбюро СССР. За местным '
+         'правительством сохраняются широкие полномочия в области экономической политики, '
+         'налогообложения, образования, здравоохранения и охраны общественного порядка. Граждане '
+         'нового члена Союза получат право свободно перемещаться по территории СССР, поступать в '
+         'советские университеты и пользоваться всеми преимуществами общесоюзной системы социального '
+         'обеспечения.',
+         'Today, in the Grand Kremlin Palace, the treaty was solemnly signed under which '
+         '§Y[FROM.GetNameDef]§! joins the Soviet Union as an associate member. Thousands of people '
+         "have poured into the streets of the new member's capital with red banners and portraits of "
+         'the leaders of both countries. This evening, festive concerts celebrating the friendship of '
+         'our peoples will be held across the Soviet Union.\n\nUnder the terms of the treaty, the '
+         'foreign policy and defence of §Y[FROM.GetNameDef]§! pass to the jurisdiction of the '
+         'Politburo of the USSR. The local government retains broad powers over economic policy, '
+         'taxation, education, healthcare and public order. Citizens of the new member will be free '
+         'to travel across the territory of the USSR, enter Soviet universities and enjoy all the '
+         'benefits of the Union-wide social security system.'),
+        ('pussr.851.a',
+         'Наша великая семья становится больше!',
+         'Our great family grows larger!'),
+        ('pussr.852.t',
+         'Отказ от членства',
+         'Membership Refused'),
+        ('pussr.852.d',
+         'После продолжительных парламентских дебатов страна §Y[FROM.GetNameDef]§! отклонила наше '
+         'предложение о вступлении в состав СССР на правах ассоциированного члена. В своей '
+         'заключительной речи председатель правительства заявил, что никакие экономические выгоды не '
+         'стоят утраты национального суверенитета, а местные трудящиеся вполне способны '
+         'самостоятельно решать свою судьбу.\n\nУже на следующее утро крупнейшие профсоюзы страны '
+         'объявили всеобщую забастовку с требованием пересмотреть решение парламента. К полудню '
+         'остановились железные дороги, прекратилась работа портов и большинства промышленных '
+         'предприятий. Поздним вечером председатель правительства лично позвонил в советское '
+         'посольство с настоятельной просьбой воспользоваться нашим влиянием на руководство '
+         'профсоюзов.',
+         'After lengthy parliamentary debate, §Y[FROM.GetNameDef]§! has rejected our proposal to join '
+         'the USSR as an associate member. In his closing speech, the head of government declared '
+         'that no economic advantage is worth the loss of national sovereignty, and that the local '
+         'working people are perfectly capable of deciding their own fate.\n\nBy the very next morning, '
+         "the country's largest trade unions had called a general strike demanding that parliament "
+         'reverse its decision. By noon the railways had stopped, the ports had fallen silent and '
+         'most industrial enterprises had ceased work. Late that night the head of government '
+         'telephoned the Soviet embassy in person, urgently asking us to use our influence with the '
+         'union leadership.'),
+        ('pussr.852.a',
+         'Им не остановить объединение народов!',
+         'They cannot halt the union of peoples!'),
     ]),
     ('Covert influence and security', [
         ('PUSSR_ci_support_resistance', 'Поддержать национальное сопротивление: [FROM.GetAdjective]',
          'Support the National Resistance: [FROM.GetAdjective]'),
         ('PUSSR_ci_support_resistance_desc',
-         'Через 30 дней во всех регионах, где народ §Y[FROM.GetNameDef]§! живёт под властью страны тайного '
-         'влияния, согласие с властью упадёт, сопротивление вырастет, а следующий год оно будет расти быстрее. '
-         'Пока решение идёт, производительность заводов ниже.',
-         'In 30 days, in every state where the people of §Y[FROM.GetNameDef]§! live under a country of covert '
-         'influence, compliance will fall, resistance will grow, and for a year it will grow faster. While the '
-         'decision runs, factory output is lower.'),
+         'Мы соберём лидеров §Y[FROM.GetNameRuGen]§! в Москве для партийного обучения. Затем мы '
+         'снабдим их средствами и поделимся контактами агентурной сети в '
+         '§Y[FROM.PUSSR_GetCovertCountry]§!, чтобы помочь разжечь пламя национального восстания.',
+         'We will bring the leaders of the §Y[FROM.GetAdjective]§! people to Moscow for Party '
+         'training. Then we will supply them with funds and share the contacts of our agent network '
+         'in §Y[FROM.PUSSR_GetCovertCountry]§!, to help kindle the flame of a national uprising.'),
         ('PUSSR_ci_cost_cp_25', '£command_power §Y25§!', '£command_power §Y25§!'),
         ('PUSSR_ci_cost_cp_25_blocked', '£command_power §R25§!', '£command_power §R25§!'),
         ('PUSSR_ci_cost_cp_25_tooltip', 'Стоит §Y25§! командования', 'Costs §Y25§! command power'),
         ('PUSSR_ci_supply_weapons', 'Поставка оружия движению сопротивления: [FROM.GetAdjective]',
          'Supply Weapons to the Resistance: [FROM.GetAdjective]'),
         ('PUSSR_ci_supply_weapons_desc',
-         'Через 60 дней с нашего склада уйдут 5000 винтовок, 1000 единиц дополнительного оснащения, 500 орудий, '
-         '100 грузовиков и 10 поездов. Сопротивление народа §Y[FROM.GetNameDef]§! вырастет сразу, а оружие он '
-         'получит, когда поднимет восстание и станет страной. Пока решение идёт, мы тратим §Y0,15§! '
-         'политической власти в день.',
-         'In 60 days 5000 rifles, 1000 support equipment, 500 guns, 100 trucks and 10 trains will leave our '
-         'stockpile. The resistance of the people of §Y[FROM.GetNameDef]§! grows at once, and it gets the weapons '
-         'when it rises and becomes a country. While the decision runs we spend §Y0.15§! political power a day.'),
+         'Мы передадим оружие и боеприпасы лидерам §Y[FROM.GetNameRuGen]§! и поможем организовать '
+         'боевые ячейки. В назначенный час это оружие пробьёт дорогу к победе народа за свою свободу.',
+         'We will deliver arms and ammunition to the leaders of the §Y[FROM.GetAdjective]§! people '
+         'and help them organise fighting cells. When the appointed hour comes, those weapons will '
+         'cut a path to the victory of a people fighting for its freedom.'),
         ('PUSSR_ci_security_revision', 'Ревизия системы безопасности: [FROM.GetName]',
          'Revision of the Security System: [FROM.GetName]'),
         ('PUSSR_ci_security_revision_desc',
-         'Через 30 дней Советский Союз заявит претензию на регион §Y[FROM.GetName]§!.',
-         'In 30 days the Soviet Union will claim §Y[FROM.GetName]§!.'),
+         'Командование изучит роль региона §Y[FROM.GetName]§! для безопасности страны.',
+         'The High Command will study what §Y[FROM.GetName]§! means for the security of our country.'),
         ('PUSSR_ci_buyout', 'Выкуп стратегического региона', 'Buy Out a Strategic Region'),
         ('PUSSR_ci_buyout_desc',
-         'Через 30 дней §Y[FROM.GetNameDef]§! получит предложение продать нам все регионы, на которые у нас есть '
-         'претензии. Шанс согласия зависит от соотношения мощи наших альянсов. Отказ испортит отношения; мы решим, '
-         'добиваться ли цели войны.',
-         'In 30 days §Y[FROM.GetNameDef]§! will be offered to sell us every state we claim. The chance depends on the '
-         'power of our factions. A refusal spoils relations; we shall decide whether to seek a war goal.'),
+         'Мы предложим §Y[FROM.GetNameRuDat]§! продать нам регионы, стратегически значимые для '
+         'обеспечения безопасности. Им не стоит отказываться от нашего предложения.',
+         'We will propose that §Y[FROM.GetNameDef]§! sell us the regions that matter strategically '
+         'for our security. They would do well not to turn down our offer.'),
         ('PUSSR_ci_resistance_state_modifier', 'Советская поддержка сопротивления',
          'Soviet Support for the Resistance'),
         ('PUSSR_ci_buyout_buyer_modifier', 'Выкуп региона', 'Buy-out of a Region'),
@@ -509,27 +708,76 @@ SECTIONS = [
          'take over part of our spending on consumer goods for three months. A refusal may mean war.'),
         ('pussr.860.a', 'Согласиться', 'Agree'),
         ('pussr.860.b', 'Отказать', 'Refuse'),
-        ('pussr.861.t', 'Регион выкуплен', 'The Region Is Bought'),
-        ('pussr.861.d', '§Y[FROM.GetNameDef]§! согласилась продать нам спорные регионы.',
-         '§Y[FROM.GetNameDef]§! has agreed to sell us the disputed states.'),
-        ('pussr.861.a', 'Отлично', 'Excellent'),
-        ('pussr.862.t', 'Отказ в выкупе', 'The Buy-out Is Refused'),
+        ('pussr.861.t',
+         'Новые рубежи Советского Союза',
+         'New Frontiers of the Soviet Union'),
+        ('pussr.861.d',
+         'После продолжительных переговоров страна §Y[FROM.GetNameDef]§! согласилась уступить '
+         'Советскому Союзу территории, имеющие стратегическое значение для обороны нашей страны. В '
+         'обмен на территориальные уступки СССР в течение ближайших трёх месяцев будет обеспечивать '
+         'население соседнего государства товарами народного потребления на весьма выгодных '
+         'условиях.\n\nПервые подразделения советских пограничников уже приступили к обустройству новой '
+         'государственной границы. Местным жителям будет предоставлено советское гражданство с '
+         'сохранением прав на частную собственность и земельные наделы. По распоряжению Совнаркома в '
+         'ближайшее время в новых регионах начнётся строительство школ, больниц и объектов '
+         'транспортной инфраструктуры. Генеральный штаб уже представил свои пожелания относительно '
+         'ширины и направления будущих автомобильных дорог.',
+         'After lengthy negotiations, §Y[FROM.GetNameDef]§! has agreed to cede to the Soviet Union '
+         'territories of strategic importance to the defence of our country. In exchange for the '
+         'territorial concessions, over the next three months the USSR will supply the population of '
+         'the neighbouring state with consumer goods on highly favourable terms.\n\nThe first units of '
+         'Soviet border guards have already begun setting up the new state frontier. The local '
+         'residents will be granted Soviet citizenship, with their rights to private property and '
+         "land allotments preserved. By order of the Council of People's Commissars, construction of "
+         'schools, hospitals and transport infrastructure will soon begin in the new regions. The '
+         'General Staff has already submitted its wishes as to the width and direction of the future '
+         'highways.'),
+        ('pussr.861.a',
+         'Коммунизм расширяет границы!',
+         'Communism pushes back the frontiers!'),
+        ('pussr.862.t',
+         'Отказ от продажи региона',
+         'The Region Is Not for Sale'),
         ('pussr.862.d',
-         '§Y[FROM.GetNameDef]§! отказалась продать нам спорные регионы. Отношения испорчены. Решим, что делать '
-         'дальше.',
-         '§Y[FROM.GetNameDef]§! has refused to sell us the disputed states. Relations are spoiled. We must decide what '
-         'to do next.'),
-        ('pussr.862.a', 'Мы раздавим их за пару недель', 'We shall crush them in a couple of weeks'),
-        ('pussr.862.b', 'Не стоит сейчас нагнетать обстановку', 'It is not the time to heat things up'),
+         'Страна §Y[FROM.GetNameDef]§! категорически отвергла наше предложение о продаже '
+         'стратегически важных для Советского Союза территорий. Несмотря на неоднократные попытки '
+         'советской делегации улучшить условия сделки, представители соседнего государства отказались '
+         'даже обсуждать размеры возможной компенсации.\n\nНа последнем заседании глава иностранной '
+         'делегации с нескрываемым раздражением заявил, что если Советский Союз так сильно желает '
+         'заполучить эти земли, то ему придётся прийти и взять их силой. Наш посол попросил '
+         'переводчика уточнить, правильно ли он расслышал слова своего собеседника, после чего '
+         'распорядился дословно занести их в протокол встречи. Уже через час в советское посольство '
+         'поступила настоятельная просьба не воспринимать последнее заявление буквально.',
+         '§Y[FROM.GetNameDef]§! has flatly rejected our proposal to sell the territories of strategic '
+         'importance to the Soviet Union. Despite repeated attempts by the Soviet delegation to '
+         'improve the terms of the deal, the representatives of the neighbouring state refused even '
+         'to discuss the size of possible compensation.\n\nAt the final session, the head of the '
+         'foreign delegation declared with undisguised irritation that if the Soviet Union wanted '
+         'these lands so badly, it would have to come and take them by force. Our ambassador asked '
+         'the interpreter to confirm that he had heard his counterpart correctly, then ordered the '
+         'words entered into the minutes verbatim. Within the hour, an urgent request reached the '
+         'Soviet embassy not to take the last statement literally.'),
+        ('pussr.862.a',
+         'Мы раздавим их за пару недель',
+         'We will crush them in a couple of weeks'),
+        ('pussr.862.b',
+         'Не стоит сейчас нагнетать обстановку',
+         'This is no time to heat things up'),
         ('PUSSR_ci_buyout_crush_tt',
-         'У нас появится цель войны против §Y[FROM.GetNameDef]§! на §Y180§! дней\nОтношения между странами '
-         'ухудшатся на §R25§!',
-         'We get a war goal against §Y[FROM.GetNameDef]§! for §Y180§! days\nRelations between the countries worsen '
-         'by §R25§!'),
+         'У нас появится цель войны против §Y[FROM.GetNameRuGen]§! на §Y180 дней§!\nОтношения между '
+         'нашими странами ухудшатся на §R25§!',
+         'We will gain a war goal against §Y[FROM.GetNameDef]§! for §Y180 days§!\nRelations between '
+         'our countries will worsen by §R25§!'),
         ('PUSSR_ci_buyout_calm_tt',
-         'Отношения между нашими странами и §Y[FROM.GetNameDef]§! ухудшатся на §R25§!',
-         'Relations between us and §Y[FROM.GetNameDef]§! worsen by §R25§!'),
+         'Отношения между нашими странами ухудшатся на §R25§!',
+         'Relations between our countries will worsen by §R25§!'),
+        ('PUSSR_ci_refusal_tt',
+         'Отношения между нашими странами ухудшатся на §R25§!.',
+         'Relations between our countries will worsen by §R25§!.'),
         ('PUSSR_ci_buyout_tension', 'Спор о выкупе региона', 'The dispute over the buy-out of a region'),
+        ('PUSSR_ci_refusal_tension',
+         'Отказ от предложения Москвы',
+         'A refused Soviet offer'),
     ]),
     ('Mongolia', [
         ('PUSSR_ci_mongolia_offer_tt',
@@ -578,6 +826,8 @@ for _key, _kind, _num, _ru, _en, _prio in DP.SLOTS:
     for _d in DP.decision_names(_kind):
         for _suffix in ('', '_desc'):
             _SLOT_ROWS.append((f'{_d}_{_key}{_suffix}',) + _TEXT[_d + _suffix])
-    _SLOT_ROWS.append((f'PUSSR_ci_{_key}_category', _ru, _en))
-    _SLOT_ROWS.append((f'PUSSR_ci_{_key}_category_desc', '', ''))
+    # a covert slot has two blocks (the narrow one with no country, the full one), the same name
+    for _name, _gui, _cond in DP.blocks_of(_key, _kind):
+        _SLOT_ROWS.append((f'PUSSR_ci_{_name}_category', _ru, _en))
+        _SLOT_ROWS.append((f'PUSSR_ci_{_name}_category_desc', '', ''))
 SECTIONS.append(('Slots of the Comintern', _SLOT_ROWS))

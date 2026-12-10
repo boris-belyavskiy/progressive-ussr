@@ -11,8 +11,8 @@
 #   power. PUSSR_ci_pick_nation: the choice of a people (a state, PUSSR_ci_nat_states), free.
 # - the targets of the decisions on a country are the permanent arrays PUSSR_ci_countries and PUSSR_ci_nations (the game
 #   refreshes the targets of a decision once a day); what a block shows is a condition of `visible`. A country with a
-#   decision running on it carries the flag PUSSR_ci_busy and cannot be removed from its slot (the game would drop the
-#   decision, README).
+#   decision of the kind of its slot running on it (the flags PUSSR_ci_busy_*, the count PUSSR_ci_run of a people) cannot be
+#   removed from that slot until the decision is over; the other kinds do not hold it (9 December).
 # The AI does not use the tab (ai_will_do 0): the windows have no AI, and the tests call the effects.
 ###############################################################################
 PUSSR_comintern_category = {
@@ -185,6 +185,7 @@ PUSSR_comintern_category = {
 
 		remove_effect = {
 			clr_country_flag = PUSSR_ci_revision_running
+			FROM.owner = { clr_country_flag = PUSSR_ci_busy_revision }
 			FROM = { add_claim_by = SOV }
 		}
 
@@ -227,7 +228,10 @@ PUSSR_comintern_category = {
 		}
 
 		remove_effect = {
-			FROM = { country_event = { id = pussr.860 hours = 6 } }
+			FROM = {
+				clr_country_flag = PUSSR_ci_busy_buyout
+				country_event = { id = pussr.860 hours = 6 }
+			}
 		}
 
 		ai_will_do = { factor = 0 }

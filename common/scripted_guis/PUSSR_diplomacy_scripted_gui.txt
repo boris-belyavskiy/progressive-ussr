@@ -49,7 +49,7 @@ scripted_gui = {
 				has_country_flag = PUSSR_ci_picking_security
 			}
 			PUSSR_ci_security_flag_click_enabled = {
-				PUSSR_ci_country_busy = no
+				PUSSR_ci_country_busy_security = no
 			}
 		}
 

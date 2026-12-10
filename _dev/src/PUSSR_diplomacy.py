@@ -8,7 +8,10 @@ _dev/README.md. This module only copies, for every slot, what is the same for al
 - gen_decisions()      common/decisions/PUSSR_diplomacy_generated_decisions.txt: the decisions of the template
                        _dev/src/PUSSR_decisions_diplomacy.txt (the word SLOT becomes the slot), a block per slot;
 - gen_categories()     common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt: a block per slot,
-                       with no picture and no description, with the window of its slot;
+                       with no picture and no description, with the window of its slot. A covert slot has two blocks: the
+                       narrow one (a single row with the button "Choose a country") while no country stands in the slot
+                       (the author, 9 December: "while no country is chosen show the window narrower") and the full one
+                       (the row and the two small slots of peoples) once a country is chosen;
 - gen_gui()            interface/PUSSR_diplomacy_generated.gui: the window of every slot - the row (the button "Choose a
                        country", the flag and the name, the opinion and the second number) and, for a covert slot, the two
                        small slots of peoples under it;
@@ -41,6 +44,15 @@ HEAD = ('# =====================================================================
 
 def slots_of(kind):
     return [s for s in SLOTS if s[1] == kind]
+
+
+def blocks_of(key, kind):
+    """The blocks of a slot: [(name of the block without PUSSR_ci_ and _category, window gui, condition of the block)].
+    The block of the decisions of a slot is the one named after the slot."""
+    if kind == 'open':
+        return [(key, f'PUSSR_ci_{key}_slot_gui', None)]
+    return [(key, f'PUSSR_ci_{key}_slot_gui', f'check_variable = {{ PUSSR_ci_{key}^num > 0 }}'),
+            (f'{key}_empty', f'PUSSR_ci_{key}_empty_gui', f'check_variable = {{ PUSSR_ci_{key}^num < 1 }}')]
 
 
 def _strip(line):
@@ -108,11 +120,13 @@ def gen_decisions():
 
 def gen_categories():
     out = [HEAD, '# The blocks of the slots of the tab "Comintern": no picture, no description (the author, 9 December), the '
-                 'window of the slot above the list.\n']
+                 'window of the slot above the list. A covert slot has the narrow block (no country chosen) and the full one.\n']
     for key, kind, num, ru, en, prio in SLOTS:
-        out.append(f'PUSSR_ci_{key}_category = {{\n\ticon = GFX_decision_category_PUSSR_comintern\n\tpriority = {prio}\n\n'
-                   f'\tallowed = {{\n\t\toriginal_tag = SOV\n\t}}\n\n\tvisible = {{\n\t\thas_completed_focus = PUSSR_comintern\n\t}}\n\n'
-                   f'\tvisible_when_empty = yes\n\tscripted_gui = PUSSR_ci_{key}_slot_gui\n}}\n')
+        for name, gui, cond in blocks_of(key, kind):
+            visible = '\t\thas_completed_focus = PUSSR_comintern\n' + (f'\t\t{cond}\n' if cond else '')
+            out.append(f'PUSSR_ci_{name}_category = {{\n\ticon = GFX_decision_category_PUSSR_comintern\n\tpriority = {prio}\n\n'
+                       f'\tallowed = {{\n\t\toriginal_tag = SOV\n\t}}\n\n\tvisible = {{\n{visible}\t}}\n\n'
+                       f'\tvisible_when_empty = yes\n\tscripted_gui = {gui}\n}}\n')
     return '\n'.join(out)
 
 
@@ -162,10 +176,17 @@ def _grid(a, n, name, x, y, w, h):
 ROW_Y = 3
 NAT_Y = {1: 44, 2: 84}
 NAT_X = 36
+ONE_ROW_H = 44      # an open slot, and the narrow window of a covert slot without a country
+FULL_COVERT_H = 126  # a covert slot with a country: the row and the two small slots of peoples
 
 
-def _height(kind):
-    return 44 if kind == 'open' else 126
+def _pick_elements(a, key, kind, nk=None):
+    """The three things of an empty slot: the button "Choose a country", "Cancel" and the hint of the choice. nk is the
+    key of the names of the elements (the narrow window of a covert slot has its own, <slot>e)."""
+    nk = nk or key
+    _button(a, 2, f'PUSSR_ci_{nk}_pick_button', 6, ROW_Y, 'GFX_button_148x34', f'PUSSR_ci_slot_{key}', f'PUSSR_ci_pick_{kind}_tt')
+    _button(a, 2, f'PUSSR_ci_{nk}_cancel_button', 6, ROW_Y, 'GFX_button_148x34', 'PUSSR_ci_cancel_button')
+    _text(a, 2, f'PUSSR_ci_{nk}_hint', 164, ROW_Y + 8, 'PUSSR_ci_picking_hint', 340, 24)
 
 
 def gen_gui():
@@ -175,28 +196,49 @@ def gen_gui():
     a('# The window of every slot of the tab "Comintern" (the author, slide 22 and the remarks of 9 December): a row - the')
     a('# button "Choose a country" (an empty slot) or the flag and the name of the country, the opinion of it of us and the')
     a('# second number; a covert slot has under the row two small slots of peoples (the button "Choose a people" or the flag,')
-    a('# the name, compliance and resistance of the people).')
+    a('# the name, compliance and resistance of the people). A covert slot with no country has the narrow window: the row of')
+    a('# the button only.')
     a('guiTypes = {')
     a('')
     for key, kind, num, ru, en, prio in SLOTS:
-        a(_t(1, f'# ---- the slot {key}'))
+        if kind == 'open':
+            a(_t(1, f'# ---- the slot {key}'))
+            a(_t(1, 'containerWindowType = {'))
+            a(_t(2, f'name = "PUSSR_ci_{key}_slot_window"'))
+            a(_t(2, 'position = { x = 0 y = 0 }'))
+            a(_t(2, f'size = {{ width = 516 height = {ONE_ROW_H} }}'))
+            _pick_elements(a, key, kind)
+            _grid(a, 2, f'PUSSR_ci_{key}_grid', 6, ROW_Y - 1, ROW_W, 38)
+            a(_t(1, '}'))
+            a('')
+            continue
+        # a covert slot with no country: the narrow window (the row of the open slot). It shows the country row too: the
+        # window of the other state of the slot may stand for a day (the category may be refreshed once a day)
+        a(_t(1, f'# ---- the slot {key} with no country: the narrow window'))
+        a(_t(1, 'containerWindowType = {'))
+        a(_t(2, f'name = "PUSSR_ci_{key}_empty_window"'))
+        a(_t(2, 'position = { x = 0 y = 0 }'))
+        a(_t(2, f'size = {{ width = 516 height = {ONE_ROW_H} }}'))
+        _pick_elements(a, key, kind, f'{key}e')
+        _grid(a, 2, f'PUSSR_ci_{key}e_grid', 6, ROW_Y - 1, ROW_W, 38)
+        a(_t(1, '}'))
+        a('')
+        # a covert slot with a country: the row and the two small slots of peoples
+        a(_t(1, f'# ---- the slot {key} with a country'))
         a(_t(1, 'containerWindowType = {'))
         a(_t(2, f'name = "PUSSR_ci_{key}_slot_window"'))
         a(_t(2, 'position = { x = 0 y = 0 }'))
-        a(_t(2, f'size = {{ width = 516 height = {_height(kind)} }}'))
-        _button(a, 2, f'PUSSR_ci_{key}_pick_button', 6, ROW_Y, 'GFX_button_148x34', f'PUSSR_ci_slot_{key}', f'PUSSR_ci_pick_{kind}_tt')
-        _button(a, 2, f'PUSSR_ci_{key}_cancel_button', 6, ROW_Y, 'GFX_button_148x34', 'PUSSR_ci_cancel_button')
-        _text(a, 2, f'PUSSR_ci_{key}_hint', 164, ROW_Y + 8, 'PUSSR_ci_picking_hint', 340, 24)
+        a(_t(2, f'size = {{ width = 516 height = {FULL_COVERT_H} }}'))
+        _pick_elements(a, key, kind)
         _grid(a, 2, f'PUSSR_ci_{key}_grid', 6, ROW_Y - 1, ROW_W, 38)
-        if kind == 'covert':
-            for k in (1, 2):
-                y = NAT_Y[k]
-                nk = f'{key}n{k}'
-                _button(a, 2, f'PUSSR_ci_{nk}_pick_button', NAT_X, y, 'GFX_button_148x34', 'PUSSR_ci_pick_nation_button', 'PUSSR_ci_pick_nation_tt')
-                _button(a, 2, f'PUSSR_ci_{nk}_cancel_button', NAT_X, y, 'GFX_button_148x34', 'PUSSR_ci_cancel_button')
-                _text(a, 2, f'PUSSR_ci_{nk}_wait', NAT_X + 156, y + 8, 'PUSSR_ci_nation_wait', 320, 24)
-                _text(a, 2, f'PUSSR_ci_{nk}_hint', NAT_X + 156, y + 8, 'PUSSR_ci_picking_nation_hint', 320, 24)
-                _grid(a, 2, f'PUSSR_ci_{nk}_grid', NAT_X, y - 1, ROW_W - NAT_X, 38)
+        for k in (1, 2):
+            y = NAT_Y[k]
+            nk = f'{key}n{k}'
+            _button(a, 2, f'PUSSR_ci_{nk}_pick_button', NAT_X, y, 'GFX_button_148x34', 'PUSSR_ci_pick_nation_button', 'PUSSR_ci_pick_nation_tt')
+            _button(a, 2, f'PUSSR_ci_{nk}_cancel_button', NAT_X, y, 'GFX_button_148x34', 'PUSSR_ci_cancel_button')
+            _text(a, 2, f'PUSSR_ci_{nk}_wait', NAT_X + 156, y + 8, 'PUSSR_ci_nation_wait', 320, 24)
+            _text(a, 2, f'PUSSR_ci_{nk}_hint', NAT_X + 156, y + 8, 'PUSSR_ci_picking_nation_hint', 320, 24)
+            _grid(a, 2, f'PUSSR_ci_{nk}_grid', NAT_X, y - 1, ROW_W - NAT_X, 38)
         a(_t(1, '}'))
         a('')
     for key, kind, num, ru, en, prio in SLOTS:
@@ -248,6 +290,107 @@ def gen_gui():
     return '\n'.join(g) + '\n'
 
 
+def _gui_pick_triggers(b, key, kind, num, nk=None):
+    """The triggers of the button "Choose a country", "Cancel" and the hint (an empty slot); nk - the key of the names."""
+    nk = nk or key
+    b(f'\t\t\tPUSSR_ci_{nk}_pick_button_visible = {{')
+    b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{key}^num < 1 }}')
+    b(f'\t\t\t\tNOT = {{ check_variable = {{ PUSSR_ci_pick_slot = {num} }} }}')
+    b('\t\t\t}')
+    b(f'\t\t\tPUSSR_ci_{nk}_cancel_button_visible = {{')
+    b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
+    b(f'\t\t\t\thas_country_flag = PUSSR_ci_picking_{kind}')
+    b('\t\t\t}')
+    b(f'\t\t\tPUSSR_ci_{nk}_hint_visible = {{')
+    b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
+    b(f'\t\t\t\thas_country_flag = PUSSR_ci_picking_{kind}')
+    b('\t\t\t}')
+
+
+def _gui_pick_effects(b, key, nk=None):
+    nk = nk or key
+    b(f'\t\t\tPUSSR_ci_{nk}_pick_button_click = {{\n\t\t\t\tPUSSR_ci_start_picking_{key}_effect = yes\n\t\t\t}}')
+    b(f'\t\t\tPUSSR_ci_{nk}_cancel_button_click = {{\n\t\t\t\tPUSSR_ci_stop_picking_effect = yes\n\t\t\t}}')
+
+
+def _emit_gui(b, key, kind, num, gui, window, nk, nations):
+    """One scripted window of a slot. nk - the key of the names of the pick elements and of the grid of the country;
+    nations - the two small slots of peoples (the full window of a covert slot)."""
+    b('')
+    b(f'\t{gui} = {{')
+    b('\t\tcontext_type = decision_category')
+    b(f'\t\twindow_name = "{window}"')
+    b('')
+    b('\t\tvisible = {\n\t\t\tis_ai = no\n\t\t}')
+    b('')
+    b('\t\tai_enabled = { always = no }')
+    b('')
+    b('\t\tdynamic_lists = {')
+    b(f'\t\t\tPUSSR_ci_{nk}_grid = {{\n\t\t\t\tarray = PUSSR_ci_{key}\n\t\t\t\tentry_container = PUSSR_ci_{key}_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
+    if nations:
+        for k in (1, 2):
+            n2 = f'{key}n{k}'
+            b(f'\t\t\tPUSSR_ci_{n2}_grid = {{\n\t\t\t\tarray = PUSSR_ci_{n2}\n\t\t\t\tentry_container = PUSSR_ci_{n2}_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
+    b('\t\t}')
+    b('')
+    b('\t\tproperties = {')
+    b(f'\t\t\tPUSSR_ci_{key}_flag = {{ image = [THIS.GetFlag] }}')
+    if nations:
+        for k in (1, 2):
+            b(f'\t\t\tPUSSR_ci_{key}n{k}_flag = {{ image = [THIS.GetFlag] }}')
+    b('\t\t}')
+    b('')
+    b('\t\ttriggers = {')
+    _gui_pick_triggers(b, key, kind, num, nk)
+    # a slot is not emptied while a decision of its own kind runs in it (the author, 9 December)
+    b(f'\t\t\tPUSSR_ci_{key}_flag_click_enabled = {{')
+    b(f'\t\t\t\tPUSSR_ci_country_busy_{kind} = no')
+    b('\t\t\t}')
+    if nations:
+        for k in (1, 2):
+            n2 = f'{key}n{k}'
+            b(f'\t\t\tPUSSR_ci_{n2}_pick_button_visible = {{')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{key}^num > 0 }}')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{n2}^num < 1 }}')
+            b('\t\t\t\tNOT = { has_country_flag = PUSSR_ci_picking_nation }')
+            b(f'\t\t\t\tcheck_variable = {{ global.num_days > PUSSR_ci_{key}_day }}')
+            b('\t\t\t}')
+            b(f'\t\t\tPUSSR_ci_{n2}_wait_visible = {{')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{key}^num > 0 }}')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{n2}^num < 1 }}')
+            b('\t\t\t\tNOT = { has_country_flag = PUSSR_ci_picking_nation }')
+            b(f'\t\t\t\tNOT = {{ check_variable = {{ global.num_days > PUSSR_ci_{key}_day }} }}')
+            b('\t\t\t}')
+            b(f'\t\t\tPUSSR_ci_{n2}_cancel_button_visible = {{')
+            b('\t\t\t\thas_country_flag = PUSSR_ci_picking_nation')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_k = {k} }}')
+            b('\t\t\t}')
+            b(f'\t\t\tPUSSR_ci_{n2}_hint_visible = {{')
+            b('\t\t\t\thas_country_flag = PUSSR_ci_picking_nation')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
+            b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_k = {k} }}')
+            b('\t\t\t}')
+            b(f'\t\t\tPUSSR_ci_{n2}_flag_click_enabled = {{')
+            b('\t\t\t\tPUSSR_ci_nation_busy = no')
+            b('\t\t\t}')
+    b('\t\t}')
+    b('')
+    b('\t\teffects = {')
+    _gui_pick_effects(b, key, nk)
+    b(f'\t\t\tPUSSR_ci_{key}_flag_click = {{\n\t\t\t\tSOV = {{\n\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm = PREV }}\n'
+      f'\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm_kind = {1 if kind == "open" else 2} }}\n\t\t\t\t}}\n\t\t\t}}')
+    if nations:
+        for k in (1, 2):
+            n2 = f'{key}n{k}'
+            b(f'\t\t\tPUSSR_ci_{n2}_pick_button_click = {{\n\t\t\t\tPUSSR_ci_start_picking_{n2}_effect = yes\n\t\t\t}}')
+            b(f'\t\t\tPUSSR_ci_{n2}_cancel_button_click = {{\n\t\t\t\tPUSSR_ci_stop_picking_effect = yes\n\t\t\t}}')
+            b(f'\t\t\tPUSSR_ci_{n2}_flag_click = {{\n\t\t\t\tSOV = {{\n\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm = PREV }}\n'
+              f'\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm_kind = 4 }}\n\t\t\t\t}}\n\t\t\t}}')
+    b('\t\t}')
+    b('\t}')
+
+
 def gen_scripted_gui():
     s = []
     b = s.append
@@ -256,93 +399,17 @@ def gen_scripted_gui():
     b('# button "Choose a country" (the choice on the map: the flag PUSSR_ci_picking_<kind>, PUSSR_ci_pick_slot), the flag')
     b('# (a click asks "Change the target of influence", the window PUSSR_ci_confirm_gui) and the numbers; a covert slot has')
     b('# the two small slots of peoples under the row (the flag PUSSR_ci_picking_nation, PUSSR_ci_pick_slot, PUSSR_ci_pick_k).')
+    b('# A covert slot with no country has the narrow window of its own (PUSSR_ci_<slot>_empty_gui): the row only. Both windows')
+    b('# of a covert slot show the button and the country, so a block that is not yet swapped (the game may refresh the')
+    b('# category once a day) is never empty.')
     b('# The logic of every button is a scripted effect (common/scripted_effects/PUSSR_diplomacy_scripted_effects.txt): the AI')
     b('# does not press buttons, the tests call the effects.')
     b('scripted_gui = {')
     for key, kind, num, ru, en, prio in SLOTS:
-        b('')
-        b(f'\tPUSSR_ci_{key}_slot_gui = {{')
-        b('\t\tcontext_type = decision_category')
-        b(f'\t\twindow_name = "PUSSR_ci_{key}_slot_window"')
-        b('')
-        b('\t\tvisible = {\n\t\t\tis_ai = no\n\t\t}')
-        b('')
-        b('\t\tai_enabled = { always = no }')
-        b('')
-        b('\t\tdynamic_lists = {')
-        b(f'\t\t\tPUSSR_ci_{key}_grid = {{\n\t\t\t\tarray = PUSSR_ci_{key}\n\t\t\t\tentry_container = PUSSR_ci_{key}_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
         if kind == 'covert':
-            for k in (1, 2):
-                nk = f'{key}n{k}'
-                b(f'\t\t\tPUSSR_ci_{nk}_grid = {{\n\t\t\t\tarray = PUSSR_ci_{nk}\n\t\t\t\tentry_container = PUSSR_ci_{nk}_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
-        b('\t\t}')
-        b('')
-        b('\t\tproperties = {')
-        b(f'\t\t\tPUSSR_ci_{key}_flag = {{ image = [THIS.GetFlag] }}')
-        if kind == 'covert':
-            for k in (1, 2):
-                b(f'\t\t\tPUSSR_ci_{key}n{k}_flag = {{ image = [THIS.GetFlag] }}')
-        b('\t\t}')
-        b('')
-        b('\t\ttriggers = {')
-        b(f'\t\t\tPUSSR_ci_{key}_pick_button_visible = {{')
-        b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{key}^num < 1 }}')
-        b(f'\t\t\t\tNOT = {{ check_variable = {{ PUSSR_ci_pick_slot = {num} }} }}')
-        b('\t\t\t}')
-        b(f'\t\t\tPUSSR_ci_{key}_cancel_button_visible = {{')
-        b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
-        b(f'\t\t\t\thas_country_flag = PUSSR_ci_picking_{kind}')
-        b('\t\t\t}')
-        b(f'\t\t\tPUSSR_ci_{key}_hint_visible = {{')
-        b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
-        b(f'\t\t\t\thas_country_flag = PUSSR_ci_picking_{kind}')
-        b('\t\t\t}')
-        b(f'\t\t\tPUSSR_ci_{key}_flag_click_enabled = {{')
-        b('\t\t\t\tPUSSR_ci_country_busy = no')
-        b('\t\t\t}')
-        if kind == 'covert':
-            for k in (1, 2):
-                nk = f'{key}n{k}'
-                b(f'\t\t\tPUSSR_ci_{nk}_pick_button_visible = {{')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{key}^num > 0 }}')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{nk}^num < 1 }}')
-                b('\t\t\t\tNOT = { has_country_flag = PUSSR_ci_picking_nation }')
-                b(f'\t\t\t\tcheck_variable = {{ global.num_days > PUSSR_ci_{key}_day }}')
-                b('\t\t\t}')
-                b(f'\t\t\tPUSSR_ci_{nk}_wait_visible = {{')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{key}^num > 0 }}')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_{nk}^num < 1 }}')
-                b('\t\t\t\tNOT = { has_country_flag = PUSSR_ci_picking_nation }')
-                b(f'\t\t\t\tNOT = {{ check_variable = {{ global.num_days > PUSSR_ci_{key}_day }} }}')
-                b('\t\t\t}')
-                b(f'\t\t\tPUSSR_ci_{nk}_cancel_button_visible = {{')
-                b('\t\t\t\thas_country_flag = PUSSR_ci_picking_nation')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_k = {k} }}')
-                b('\t\t\t}')
-                b(f'\t\t\tPUSSR_ci_{nk}_hint_visible = {{')
-                b('\t\t\t\thas_country_flag = PUSSR_ci_picking_nation')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_slot = {num} }}')
-                b(f'\t\t\t\tcheck_variable = {{ PUSSR_ci_pick_k = {k} }}')
-                b('\t\t\t}')
-                b(f'\t\t\tPUSSR_ci_{nk}_flag_click_enabled = {{')
-                b('\t\t\t\tNOT = { has_country_flag = PUSSR_ci_busy_nation }')
-                b('\t\t\t}')
-        b('\t\t}')
-        b('')
-        b('\t\teffects = {')
-        b(f'\t\t\tPUSSR_ci_{key}_pick_button_click = {{\n\t\t\t\tPUSSR_ci_start_picking_{key}_effect = yes\n\t\t\t}}')
-        b(f'\t\t\tPUSSR_ci_{key}_cancel_button_click = {{\n\t\t\t\tPUSSR_ci_stop_picking_effect = yes\n\t\t\t}}')
-        b(f'\t\t\tPUSSR_ci_{key}_flag_click = {{\n\t\t\t\tSOV = {{\n\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm = PREV }}\n'
-          f'\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm_kind = {1 if kind == "open" else 2} }}\n\t\t\t\t}}\n\t\t\t}}')
-        if kind == 'covert':
-            for k in (1, 2):
-                nk = f'{key}n{k}'
-                b(f'\t\t\tPUSSR_ci_{nk}_pick_button_click = {{\n\t\t\t\tPUSSR_ci_start_picking_{nk}_effect = yes\n\t\t\t}}')
-                b(f'\t\t\tPUSSR_ci_{nk}_cancel_button_click = {{\n\t\t\t\tPUSSR_ci_stop_picking_effect = yes\n\t\t\t}}')
-                b(f'\t\t\tPUSSR_ci_{nk}_flag_click = {{\n\t\t\t\tSOV = {{\n\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm = PREV }}\n'
-                  f'\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm_kind = 4 }}\n\t\t\t\t}}\n\t\t\t}}')
-        b('\t\t}')
-        b('\t}')
+            _emit_gui(b, key, kind, num, f'PUSSR_ci_{key}_empty_gui', f'PUSSR_ci_{key}_empty_window', f'{key}e', False)
+            _emit_gui(b, key, kind, num, f'PUSSR_ci_{key}_slot_gui', f'PUSSR_ci_{key}_slot_window', key, True)
+        else:
+            _emit_gui(b, key, kind, num, f'PUSSR_ci_{key}_slot_gui', f'PUSSR_ci_{key}_slot_window', key, False)
     b('}')
     return '\n'.join(s) + '\n'

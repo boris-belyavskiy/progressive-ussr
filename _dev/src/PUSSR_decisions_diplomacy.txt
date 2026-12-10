@@ -349,7 +349,10 @@ covert = {
 
 		remove_effect = {
 			add_command_power = -25
-			FROM = { PUSSR_ci_support_resistance_effect = yes }
+			FROM = {
+				PUSSR_ci_unmark_nation_busy_effect = yes
+				PUSSR_ci_support_resistance_effect = yes
+			}
 		}
 
 		ai_will_do = { factor = 0 }
@@ -401,6 +404,7 @@ covert = {
 
 		remove_effect = {
 			FROM = {
+				PUSSR_ci_unmark_nation_busy_effect = yes
 				PUSSR_ci_deliver_weapons_effect = yes
 				set_variable = { PUSSR_ci_weapons_cd_day = global.num_days }
 				add_to_variable = { PUSSR_ci_weapons_cd_day = 14 }

@@ -270,8 +270,13 @@ country_event = {
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 
+	# the refusal spoils the relations both ways, -25 (the author, 9 December)
 	option = {
 		name = pussr.832.a
+		custom_effect_tooltip = PUSSR_ci_refusal_tt
+		hidden_effect = {
+			FROM = { PUSSR_ci_refusal_relations_effect = yes }
+		}
 	}
 }
 
@@ -345,6 +350,10 @@ country_event = {
 
 	option = {
 		name = pussr.842.a
+		custom_effect_tooltip = PUSSR_ci_refusal_tt
+		hidden_effect = {
+			FROM = { PUSSR_ci_refusal_relations_effect = yes }
+		}
 	}
 }
 
@@ -416,6 +425,10 @@ country_event = {
 
 	option = {
 		name = pussr.852.a
+		custom_effect_tooltip = PUSSR_ci_refusal_tt
+		hidden_effect = {
+			FROM = { PUSSR_ci_refusal_relations_effect = yes }
+		}
 	}
 }
 

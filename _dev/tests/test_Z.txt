@@ -415,10 +415,116 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR a people chosen on the map into the small slot 1 of covert slot 1: NOT true (c1n1 [?PUSSR_ci_c1n1^num], c1_nat [?PUSSR_ci_c1_nat^num])"
 				}
+				# one people stands in one covert slot at a time (a review of 9 December): the people of the small slot of England is not
+				# taken into the small slot of France as well
+				set_variable = { PUSSR_ci_pick_slot = 5 }
+				set_variable = { PUSSR_ci_pick_k = 1 }
+				for_each_scope_loop = {
+					array = PUSSR_ci_c1n1
+					PUSSR_ci_add_nation_effect = yes
+				}
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_c2n1^num = 0 }
+						check_variable = { PUSSR_ci_c2_nat^num = 0 }
+						check_variable = { PUSSR_ci_c1n1^num = 1 }
+					}
+					log = "PUSSRTEST Z ok: one people in one covert slot: the people of England's small slot is not taken into France's"
+				}
+				else = {
+					log = "PUSSRTEST ERROR one people in one covert slot: NOT true (c2n1 [?PUSSR_ci_c2n1^num], c2_nat [?PUSSR_ci_c2_nat^num])"
+				}
 				for_each_scope_loop = {
 					array = PUSSR_ci_c1n1
 					PUSSR_ci_nation_stats_effect = yes
 					log = "PUSSRTEST Z the people of the small slot (England): compliance [?PUSSR_ci_nat_comp]%, resistance [?PUSSR_ci_nat_res]%, slot [?PUSSR_ci_nat_slot]"
+					log = "PUSSRTEST Z text check (the eye): the country of the covert slot of the people: [THIS.PUSSR_GetCovertCountry]; the people in the genitive: [THIS.GetNameRuGen]; the adjective: [THIS.GetAdjective]"
+					# a covert decision starts on the people (the author, 9 December): the people and England, the country of its slot,
+					# stay while it runs
+					PUSSR_ci_mark_nation_busy_effect = yes
+					SOV = {
+						set_variable = { PUSSR_ci_confirm = PREV }
+						set_variable = { PUSSR_ci_confirm_kind = 4 }
+					}
+				}
+				PUSSR_ci_remove_confirmed_effect = yes
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_c1n1^num = 1 }
+						ENG = {
+							PUSSR_ci_country_busy_covert = yes
+							PUSSR_ci_country_busy_open = no
+						}
+						FRA = { PUSSR_ci_country_busy_covert = no }
+					}
+					log = "PUSSRTEST Z ok: a covert decision runs on the people: it stays in the small slot, England (its country) is busy, France in the other covert slot is not"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a covert decision runs on the people: it stays in the small slot, England is busy, France is not: NOT true"
+				}
+				set_variable = { PUSSR_ci_confirm = ENG }
+				set_variable = { PUSSR_ci_confirm_kind = 2 }
+				PUSSR_ci_remove_confirmed_effect = yes
+				if = {
+					limit = {
+						is_in_array = { array = PUSSR_ci_c1 value = ENG }
+						check_variable = { PUSSR_ci_c1n1^num = 1 }
+					}
+					log = "PUSSRTEST Z ok: England stays in the covert slot while a decision runs on its people"
+				}
+				else = {
+					log = "PUSSRTEST ERROR England stays in the covert slot while a decision runs on its people: NOT true"
+				}
+				# the decision is over: the people and England go free at once (the modifier of the states may stay)
+				for_each_scope_loop = {
+					array = PUSSR_ci_c1n1
+					PUSSR_ci_unmark_nation_busy_effect = yes
+					SOV = {
+						set_variable = { PUSSR_ci_confirm = PREV }
+						set_variable = { PUSSR_ci_confirm_kind = 4 }
+					}
+				}
+				if = {
+					limit = {
+						ENG = { PUSSR_ci_country_busy_covert = no }
+					}
+					log = "PUSSRTEST Z ok: the decision is over: England is free at once"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the decision is over: England is free at once: NOT true"
+				}
+				# an open decision does not hold the covert slot of the same country (the author, 9 December): France with the support
+				# running in the open slot leaves the covert slot, and stays in the open one
+				FRA = { set_country_flag = PUSSR_ci_busy_support }
+				set_variable = { PUSSR_ci_confirm = FRA }
+				set_variable = { PUSSR_ci_confirm_kind = 2 }
+				FRA = {
+					if = {
+						limit = { PUSSR_ci_country_busy_open = yes PUSSR_ci_country_busy_covert = no }
+						log = "PUSSRTEST Z ok: France: the open decision runs, the covert slot is free to leave"
+					}
+					else = {
+						log = "PUSSRTEST ERROR France: the open decision runs, the covert slot is free to leave: NOT true"
+					}
+				}
+				PUSSR_ci_remove_confirmed_effect = yes
+				if = {
+					limit = {
+						is_in_array = { array = PUSSR_ci_o2 value = FRA }
+						NOT = { is_in_array = { array = PUSSR_ci_covert value = FRA } }
+					}
+					log = "PUSSRTEST Z ok: France left the covert slot while the open decision runs, and stays in the open slot"
+				}
+				else = {
+					log = "PUSSRTEST ERROR France left the covert slot while the open decision runs, and stays in the open slot: NOT true"
+				}
+				FRA = {
+					clr_country_flag = PUSSR_ci_busy_support
+					PUSSR_ci_add_covert_effect = yes
+				}
+				# the question about the people again, for the change below
+				for_each_scope_loop = {
+					array = PUSSR_ci_c1n1
 					SOV = {
 						set_variable = { PUSSR_ci_confirm = PREV }
 						set_variable = { PUSSR_ci_confirm_kind = 4 }
@@ -453,7 +559,7 @@ on_actions = {
 					limit = {
 						MEX = {
 							has_dynamic_modifier = { modifier = PUSSR_ci_support_dynamic_modifier }
-							PUSSR_ci_country_busy = yes
+							PUSSR_ci_country_busy_open = yes
 							check_variable = { PUSSR_ci_support_drift > 0.1499 }
 							check_variable = { PUSSR_ci_support_drift < 0.1501 }
 						}

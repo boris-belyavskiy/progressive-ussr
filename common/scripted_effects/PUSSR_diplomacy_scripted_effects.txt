@@ -525,6 +525,7 @@ PUSSR_ci_add_nation_effect = {
 				check_variable = { PUSSR_ci_pick_k = 1 }
 				check_variable = { PUSSR_ci_c1n1^num < 1 }
 				NOT = { is_in_array = { array = PUSSR_ci_c1_nat value = PREV } }
+				NOT = { is_in_array = { array = PUSSR_ci_c2_nat value = PREV } }
 			}
 			add_to_array = { PUSSR_ci_c1n1 = PREV }
 			PREV = { set_variable = { PUSSR_ci_nat_slot = 4 } }
@@ -535,6 +536,7 @@ PUSSR_ci_add_nation_effect = {
 				check_variable = { PUSSR_ci_pick_k = 2 }
 				check_variable = { PUSSR_ci_c1n2^num < 1 }
 				NOT = { is_in_array = { array = PUSSR_ci_c1_nat value = PREV } }
+				NOT = { is_in_array = { array = PUSSR_ci_c2_nat value = PREV } }
 			}
 			add_to_array = { PUSSR_ci_c1n2 = PREV }
 			PREV = { set_variable = { PUSSR_ci_nat_slot = 4 } }
@@ -545,6 +547,7 @@ PUSSR_ci_add_nation_effect = {
 				check_variable = { PUSSR_ci_pick_k = 1 }
 				check_variable = { PUSSR_ci_c2n1^num < 1 }
 				NOT = { is_in_array = { array = PUSSR_ci_c2_nat value = PREV } }
+				NOT = { is_in_array = { array = PUSSR_ci_c1_nat value = PREV } }
 			}
 			add_to_array = { PUSSR_ci_c2n1 = PREV }
 			PREV = { set_variable = { PUSSR_ci_nat_slot = 5 } }
@@ -555,6 +558,7 @@ PUSSR_ci_add_nation_effect = {
 				check_variable = { PUSSR_ci_pick_k = 2 }
 				check_variable = { PUSSR_ci_c2n2^num < 1 }
 				NOT = { is_in_array = { array = PUSSR_ci_c2_nat value = PREV } }
+				NOT = { is_in_array = { array = PUSSR_ci_c1_nat value = PREV } }
 			}
 			add_to_array = { PUSSR_ci_c2n2 = PREV }
 			PREV = { set_variable = { PUSSR_ci_nat_slot = 5 } }
@@ -739,20 +743,28 @@ PUSSR_ci_nation_stats_effect = {
 }
 
 # the button "Yes" of "Change the target": PUSSR_ci_confirm is the country or the people, PUSSR_ci_confirm_kind the slot
-# (1 open, 2 covert, 3 security, 4 a people of a small slot). A country with a decision running on it stays, so does a
-# people that a decision runs on
+# (1 open, 2 covert, 3 security, 4 a people of a small slot). A slot is not emptied while a decision of its own kind runs in
+# it: the three kinds do not hold each other (the author, 9 December); the people stays while a decision runs on it
 PUSSR_ci_remove_confirmed_effect = {
 	if = {
 		limit = {
 			has_variable = PUSSR_ci_confirm
 			OR = {
 				AND = {
-					NOT = { check_variable = { PUSSR_ci_confirm_kind = 4 } }
-					var:PUSSR_ci_confirm = { PUSSR_ci_country_busy = no }
+					check_variable = { PUSSR_ci_confirm_kind = 1 }
+					var:PUSSR_ci_confirm = { PUSSR_ci_country_busy_open = no }
+				}
+				AND = {
+					check_variable = { PUSSR_ci_confirm_kind = 2 }
+					var:PUSSR_ci_confirm = { PUSSR_ci_country_busy_covert = no }
+				}
+				AND = {
+					check_variable = { PUSSR_ci_confirm_kind = 3 }
+					var:PUSSR_ci_confirm = { PUSSR_ci_country_busy_security = no }
 				}
 				AND = {
 					check_variable = { PUSSR_ci_confirm_kind = 4 }
-					var:PUSSR_ci_confirm = { NOT = { has_country_flag = PUSSR_ci_busy_nation } }
+					var:PUSSR_ci_confirm = { PUSSR_ci_nation_busy = no }
 				}
 			}
 		}
@@ -1077,19 +1089,35 @@ PUSSR_ci_refresh_nations_effect = {
 	every_possible_country = {
 		limit = {
 			NOT = { tag = SOV }
-			PUSSR_ci_nation_abroad = yes
+			OR = {
+				PUSSR_ci_nation_abroad = yes
+				PUSSR_ci_nation_busy = yes # a decision runs on it: the people stays in the list of targets
+			}
 		}
 		SOV = { add_to_array = { PUSSR_ci_nations = PREV } }
 	}
 }
 
-# COUNTRY scope: a people a covert decision runs on. It and the countries that hold its states are busy for the time
-# of the decision (they cannot leave the slots: the game would drop the decision)
+# COUNTRY scope: a people a covert decision starts on (complete_effect of the decision). While it runs, the people and the
+# covert country it stands in cannot leave their slots (PUSSR_ci_nation_busy, PUSSR_ci_country_busy_covert); the end of
+# the decision gives them back at once (PUSSR_ci_unmark_nation_busy_effect), even if the modifier of its states stays
+# (the author, 9 December). The variables of the people: PUSSR_ci_run - the decisions running, PUSSR_ci_run_end - the day
+# by which they surely end (62 days: a count that was never given back does not hold the slot for ever)
 PUSSR_ci_mark_nation_busy_effect = {
-	set_country_flag = { flag = PUSSR_ci_busy_nation value = 1 days = 61 }
-	every_core_state = {
-		limit = { PUSSR_ci_covert_state = yes }
-		owner = { set_country_flag = { flag = PUSSR_ci_busy_covert value = 1 days = 61 } }
+	if = {
+		limit = { NOT = { check_variable = { PUSSR_ci_run_end > global.num_days } } }
+		set_variable = { PUSSR_ci_run = 0 }
+	}
+	add_to_variable = { PUSSR_ci_run = 1 }
+	set_variable = { PUSSR_ci_run_end = global.num_days }
+	add_to_variable = { PUSSR_ci_run_end = 62 }
+}
+
+# COUNTRY scope: the people a covert decision ran on (remove_effect of the decision)
+PUSSR_ci_unmark_nation_busy_effect = {
+	if = {
+		limit = { check_variable = { PUSSR_ci_run > 0 } }
+		subtract_from_variable = { PUSSR_ci_run = 1 }
 	}
 }
 
@@ -1258,6 +1286,14 @@ PUSSR_ci_buyout_wargoal_effect = {
 PUSSR_ci_buyout_relations_effect = {
 	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_buyout_tension }
 	reverse_add_opinion_modifier = { target = SOV modifier = PUSSR_ci_buyout_tension }
+}
+
+# pussr.832, 842, 852 (the refusal of the Comintern, the Comecon, the integration; the author, 9 December: "worsen the
+# relations both ways by 25"). COUNTRY scope: the country that refused. Its opinion of the Soviet Union and the opinion of
+# the Soviet Union of it fall by 25 each
+PUSSR_ci_refusal_relations_effect = {
+	add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refusal_tension }
+	reverse_add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refusal_tension }
 }
 
 # ---------------------------------------------------------------------------

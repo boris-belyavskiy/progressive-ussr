@@ -316,7 +316,15 @@ country_event = {
 # 11. Bloodless change of power
 country_event = {
 	id = pussr.11
-	title = pussr.11.t
+	# two titles (the author, 9 December): Stalin is alive and is removed / Stalin is dead and Beria is removed
+	title = {
+		text = pussr.11.t_stalin_dead
+		trigger = { NOT = { has_character = SOV_iosif_stalin } }
+	}
+	title = {
+		text = pussr.11.t
+		trigger = { has_character = SOV_iosif_stalin }
+	}
 	desc = {
 		text = pussr.11.d_stalin_dead
 		trigger = { NOT = { has_character = SOV_iosif_stalin } }
@@ -518,23 +526,19 @@ country_event = {
 }
 
 # ---------------------------------------------------------------------------
-# 30. De-Stalinization (focus 11): copy of the vanilla NSB_soviet_civil_war_common.010
-#     with the options and texts of the Right Opposition
+# 30. De-Stalinization (focus 11): the vanilla NSB_soviet_civil_war_common.010 with our text and one answer (the author,
+#     9 December): all six cities and their regions are renamed, Kalinin is always Tver (even if Mikhail Kalinin lives);
+#     the variant "in memory of Bukharin" is gone
 # ---------------------------------------------------------------------------
 country_event = {
 	id = pussr.30
-	title = NSB_soviet_civil_war_common.010.t
-	desc = NSB_soviet_civil_war_common.010_right_opposition
+	title = pussr.30.t
+	desc = pussr.30.d
 	picture = GFX_report_event_stalin_01
 	is_triggered_only = yes
 
 	option = {
-		name = NSB_soviet_civil_war_common.010.a
-		ai_chance = {
-			base = 10
-			modifier = { add = 1000 has_country_flag = PUSSR_test_ev30_a } # test hooks
-			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev30_d }
-		}
+		name = pussr.30.a
 		set_province_name = {
 			id = 3529
 			name = SOV_Volgograd
@@ -550,57 +554,11 @@ country_event = {
 			name = SOV_Dushanbe
 		}
 		hidden_effect = { 742 = { set_state_name = SOV_Dushanbe set_state_flag = dushanbe_flag } }
-		if = {
-			limit = { NOT = { has_character = SOV_mikhail_kalinin } }
-			set_province_name = {
-				id = 6245
-				name = SOV_Tver
-			}
-			hidden_effect = { 247 = { set_state_name = SOV_Tver } }
-		}
 		set_province_name = {
-			id = 6124
-			name = SOV_Vyatka
+			id = 6245
+			name = SOV_Tver
 		}
-		hidden_effect = { 400 = { set_state_name = SOV_Vyatka } }
-		set_province_name = {
-			id = 11375
-			name = SOV_Nizhny_Novgorod
-		}
-		hidden_effect = { 252 = { set_state_name = SOV_Nizhny_Novgorod } }
-	}
-
-	option = {
-		name = NSB_soviet_civil_war_common.010.d
-		ai_chance = {
-			base = 10
-			modifier = { add = 1000 has_country_flag = PUSSR_test_ev30_d } # test hooks
-			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev30_a }
-		}
-		trigger = { NOT = { has_character = SOV_nikolay_bukharin } } # as vanilla: in his memory
-		set_province_name = {
-			id = 3529
-			name = SOV_Bukharino
-		}
-		hidden_effect = { 217 = { set_state_name = SOV_Bukharino } }
-		set_province_name = {
-			id = 6474
-			name = SOV_Donetsk
-		}
-		hidden_effect = { 227 = { set_state_name = SOV_Donetsk } }
-		set_province_name = {
-			id = 1384
-			name = SOV_Dushanbe
-		}
-		hidden_effect = { 742 = { set_state_name = SOV_Dushanbe set_state_flag = dushanbe_flag } }
-		if = {
-			limit = { NOT = { has_character = SOV_mikhail_kalinin } }
-			set_province_name = {
-				id = 6245
-				name = SOV_Rykovgrad
-			}
-			hidden_effect = { 247 = { set_state_name = SOV_Rykovgrad } }
-		}
+		hidden_effect = { 247 = { set_state_name = SOV_Tver } }
 		set_province_name = {
 			id = 6124
 			name = SOV_Vyatka

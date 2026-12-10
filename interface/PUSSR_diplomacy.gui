@@ -1,7 +1,8 @@
 # Progressive USSR - diplomacy direction: the window of the block "Comintern" (common/scripted_guis/
 # PUSSR_diplomacy_scripted_gui.txt) - the slot of the revision of the security system (the author, 9 December 2026: "for the
 # main window "Comintern" leave only the slot of the security"): a row - the button "Choose a country" or the flag and the
-# name of the country, the opinion of it of us and the number of our claims. The windows of the other slots are generated
+# name of the country, the opinion of it of us, our power against theirs and the number of our claims (three numbers, 9
+# December). The windows of the other slots are generated
 # (interface/PUSSR_diplomacy_generated.gui, _dev/src/PUSSR_diplomacy.py). The picture and the description of the block
 # are drawn by the game above this window. Below: the question "Change the target of influence", for every slot.
 guiTypes = {
@@ -80,20 +81,31 @@ guiTypes = {
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
+		# three numbers (the author, 9 December: "our power against theirs" too): the opinion, the power, the claims; the short
+		# labels of the texts PUSSR_ci_stat_*_s fit the three columns
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat1"
-			position = { x = 160 y = 3 }
-			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
+			position = { x = 152 y = 3 }
+			text = "PUSSR_ci_stat_opinion_s"
+			maxWidth = 112
 			maxHeight = 34
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat2"
-			position = { x = 330 y = 3 }
-			text = "PUSSR_ci_stat_claims"
-			maxWidth = 170
+			position = { x = 268 y = 3 }
+			text = "PUSSR_ci_stat_power_s"
+			maxWidth = 134
+			maxHeight = 34
+			font = "hoi_16mbs"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "PUSSR_ci_security_stat3"
+			position = { x = 406 y = 3 }
+			text = "PUSSR_ci_stat_claims_s"
+			maxWidth = 100
 			maxHeight = 34
 			font = "hoi_16mbs"
 			alwaystransparent = yes

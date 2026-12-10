@@ -5,7 +5,8 @@
 # The window of every slot of the tab "Comintern" (the author, slide 22 and the remarks of 9 December): a row - the
 # button "Choose a country" (an empty slot) or the flag and the name of the country, the opinion of it of us and the
 # second number; a covert slot has under the row two small slots of peoples (the button "Choose a people" or the flag,
-# the name, compliance and resistance of the people).
+# the name, compliance and resistance of the people). A covert slot with no country has the narrow window: the row of
+# the button only.
 guiTypes = {
 
 	# ---- the slot o1
@@ -131,7 +132,48 @@ guiTypes = {
 		}
 	}
 
-	# ---- the slot c1
+	# ---- the slot c1 with no country: the narrow window
+	containerWindowType = {
+		name = "PUSSR_ci_c1_empty_window"
+		position = { x = 0 y = 0 }
+		size = { width = 516 height = 44 }
+		buttonType = {
+			name = "PUSSR_ci_c1e_pick_button"
+			position = { x = 6 y = 3 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_slot_c1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_pick_covert_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "PUSSR_ci_c1e_cancel_button"
+			position = { x = 6 y = 3 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_cancel_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		instantTextboxType = {
+			name = "PUSSR_ci_c1e_hint"
+			position = { x = 164 y = 11 }
+			text = "PUSSR_ci_picking_hint"
+			maxWidth = 340
+			maxHeight = 24
+			font = "hoi_16mbs"
+			alwaystransparent = yes
+		}
+		gridBoxType = {
+			name = "PUSSR_ci_c1e_grid"
+			position = { x = 6 y = 2 }
+			size = { width = 506 height = 38 }
+			slotsize = { width = 506 height = 38 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 1
+		}
+	}
+
+	# ---- the slot c1 with a country
 	containerWindowType = {
 		name = "PUSSR_ci_c1_slot_window"
 		position = { x = 0 y = 0 }
@@ -258,7 +300,48 @@ guiTypes = {
 		}
 	}
 
-	# ---- the slot c2
+	# ---- the slot c2 with no country: the narrow window
+	containerWindowType = {
+		name = "PUSSR_ci_c2_empty_window"
+		position = { x = 0 y = 0 }
+		size = { width = 516 height = 44 }
+		buttonType = {
+			name = "PUSSR_ci_c2e_pick_button"
+			position = { x = 6 y = 3 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_slot_c2"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_pick_covert_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "PUSSR_ci_c2e_cancel_button"
+			position = { x = 6 y = 3 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_cancel_button"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		instantTextboxType = {
+			name = "PUSSR_ci_c2e_hint"
+			position = { x = 164 y = 11 }
+			text = "PUSSR_ci_picking_hint"
+			maxWidth = 340
+			maxHeight = 24
+			font = "hoi_16mbs"
+			alwaystransparent = yes
+		}
+		gridBoxType = {
+			name = "PUSSR_ci_c2e_grid"
+			position = { x = 6 y = 2 }
+			size = { width = 506 height = 38 }
+			slotsize = { width = 506 height = 38 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 1
+		}
+	}
+
+	# ---- the slot c2 with a country
 	containerWindowType = {
 		name = "PUSSR_ci_c2_slot_window"
 		position = { x = 0 y = 0 }

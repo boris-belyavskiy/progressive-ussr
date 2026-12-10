@@ -1,9 +1,8 @@
 # TEMPORARY integration test (never ships with the mod; 07.12.2026, the author's idea, plan of the architect): after the
 # change of power the AI of the USSR answers the events and takes the decisions along a fixed route, steered by the
 # test hooks of the mod. Run as LUX, speed 4, about 150 s. The start is the one of the scenario I (the hero takes
-# power, focuses 11-13). Route: De-Stalinization option a (Volgograd) by focus 11; the Politburo elections (pussr.14,
-# called by the script three times: c Trotsky, b Bukharin, a the hero); Bukharin purged, De-Stalinization once more
-# with option d (Bukharino); the four exercises, both "Diversify", the three "Loosen prohibitions" (not before 90 days
+# power, focuses 11-13). Route: De-Stalinization (the only answer, all six cities, Kalinin is Tver) by focus 11; the
+# Politburo elections (pussr.14, called by the script three times: c Trotsky, b Bukharin, a the hero); the four exercises, both "Diversify", the three "Loosen prohibitions" (not before 90 days
 # after the paranoia, then the vanilla prohibition is gone); focus 63 with option c (Superior Firepower) while a, b and
 # e are open. The names of the cities have no trigger: they are logged for the eye. "U done" at the end.
 on_actions = {
@@ -12,7 +11,6 @@ on_actions = {
 			SOV = {
 				log = "PUSSRTEST U start"
 				set_country_flag = PUSSR_test_route
-				set_country_flag = PUSSR_test_ev30_a
 				set_country_flag = PUSSR_test_ev500_c
 				set_country_flag = PUSSR_test_dec_exercise_british
 				set_country_flag = PUSSR_test_dec_exercise_american
@@ -85,17 +83,16 @@ on_actions = {
 		effect = {
 			add_to_variable = { PUSSR_t_day = 1 }
 
-			# ---- De-Stalinization option a (focus 11)
+			# ---- De-Stalinization, the only answer (focus 11; the author, 9 December)
 			if = {
 				limit = { check_variable = { PUSSR_t_day = 25 } }
 				if = {
 					limit = { 742 = { has_state_flag = dushanbe_flag } }
-					log = "PUSSRTEST U ok: pussr.30 came with focus 11 and was answered; Stalingrad is now [217.GetName] (expected Volgograd: option a by the test hook), Kalinin is now [247.GetName]"
+					log = "PUSSRTEST U ok: pussr.30 came with focus 11 and was answered; Stalingrad is now [217.GetName] (expected Volgograd), Kalinin is now [247.GetName] (expected Tver: the only answer, Kalinin is alive)"
 				}
 				else = {
 					log = "PUSSRTEST ERROR U pussr.30 came with focus 11 and was answered: NOT true (217 is [217.GetName])"
 				}
-				clr_country_flag = PUSSR_test_ev30_a
 			}
 
 			# ---- the Politburo elections: c, b, a
@@ -149,26 +146,6 @@ on_actions = {
 					log = "PUSSRTEST ERROR U pussr.14 option a by the test hook, the hero leads again: NOT true (leader [SOV.GetLeader])"
 				}
 				clr_country_flag = PUSSR_test_ev14_a
-			}
-
-			# ---- De-Stalinization option d: Bukharin is purged first (the option is "in his memory")
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 60 } }
-				SOV_nikolay_bukharin = { SOV_purge_character_effect = yes }
-				set_country_flag = PUSSR_test_ev30_d
-				country_event = { id = pussr.30 }
-				log = "PUSSRTEST U day 60: Bukharin purged, pussr.30 called (hook d)"
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 62 } }
-				if = {
-					limit = { NOT = { has_character = SOV_nikolay_bukharin } }
-					log = "PUSSRTEST U ok: Bukharin is gone, option d is open; Volgograd is now [217.GetName] (expected Bukharino: option d by the test hook), 247 is [247.GetName]"
-				}
-				else = {
-					log = "PUSSRTEST ERROR U Bukharin is gone, option d is open: NOT true (217 is [217.GetName])"
-				}
-				clr_country_flag = PUSSR_test_ev30_d
 			}
 
 			# ---- focus 63: Superior Firepower (option c) while a, b and e are open

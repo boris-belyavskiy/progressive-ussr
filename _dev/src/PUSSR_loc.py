@@ -328,8 +328,8 @@ SECTIONS = [
          'Затем выборы в Политбюро проходят каждые §Y4§! года.',
          'After that the Politburo elections take place every §Y4§! years.'),
         ('PUSSR_destalinization_tt',
-         'Запускает событие §Y$NSB_soviet_civil_war_common.010.t$§!.',
-         'Starts the event §Y$NSB_soviet_civil_war_common.010.t$§!.'),
+         'Запускает событие §Y$pussr.30.t$§!.',
+         'Starts the event §Y$pussr.30.t$§!.'),
         ('PUSSR_new_power_established_tt',
          'Сталин отстранён от власти, в стране нет гражданской войны',
          'Stalin is removed from power and there is no civil war in the country'),
@@ -376,8 +376,8 @@ SECTIONS = [
          'The chance of a bloodless change of power equals the popular support: '
          '§Y[?PUSSR_popular_support|1]%§!. Otherwise a §Rcivil war§! begins.'),
         ('PUSSR_elections_stalin_dead_tt',
-         'Сталин мёртв: глава государства без борьбы — §Y[SOV.PUSSR_GetHeroName]§!.',
-         'Stalin is dead: §Y[SOV.PUSSR_GetHeroName]§! becomes the head of state without a fight.'),
+         'Главой государства становится §Y[SOV.PUSSR_GetHeroName]§!',
+         'The head of state becomes §Y[SOV.PUSSR_GetHeroName]§!'),
     ]),
 
     ('Trigger tooltips', [
@@ -654,64 +654,187 @@ SECTIONS = [
          'Hidden event: starts the mission of Stalin\'s next focus.'),
         ('pussr.5.a', 'Понятно.', 'Understood.'),
         ('pussr.31.a', 'Понятно.', 'Understood.'),
+        ('pussr.30.t',
+         'Десталинизация',
+         'De-Stalinisation'),
+        ('pussr.30.d',
+         'По решению Верховного Совета из госучреждений будут выброшены портреты бывшего тирана. С '
+         'площадей уже начали сносить памятники, а в отделениях партии по всей стране будут '
+         'организованы кружки поддержки репрессированных. Пришло время вернуть городам названия без '
+         'идолопоклонства.',
+         'By decision of the Supreme Soviet, the portraits of the former tyrant will be thrown out of '
+         'government offices. Monuments are already being pulled down in the squares, and Party '
+         'branches across the country will organise circles in support of the repressed. The time has '
+         'come to give the cities back names free of idolatry.'),
+        ('pussr.30.a',
+         'Волгоград — вполне подходящее название.',
+         'Volgograd is a perfectly fitting name.'),
         ('pussr.10.t', 'Выборы в Политбюро', 'The Politburo Elections'),
         ('pussr.10.d',
-         'Верховный Совет, избранный по новой системе, собрался на первую сессию. В повестке один вопрос: '
-         'состав Политбюро. Впервые за многие годы зал не знает итог заранее. Кандидат депутатов, '
-         'прошедших через экзамены и рейтинги, — [SOV.PUSSR_GetHeroName]. Сталин сидит в президиуме и '
-         'молчит. Подчинится ли он решению Совета, станет ясно через несколько часов.',
-         'The Supreme Soviet, elected under the new system, has gathered for its first session. There is '
-         'one item on the agenda: the Politburo. For the first time in many years the hall does not know '
-         'the outcome in advance. The deputies who came through exams and ratings nominate '
-         '[SOV.PUSSR_GetHeroName]. Stalin sits in the presidium and keeps silent. Whether he submits to '
-         'the decision of the Soviet will be clear in a few hours.'),
+         'Верховный Совет, избранный по новой системе, собрался на первую сессию. В повестке один '
+         'вопрос: состав Политбюро. Впервые за многие годы зал не знает итог заранее.\n\nТри кандидата '
+         'прошли через жёсткий отбор партийных экзаменов, дебатов и выправления гражданского '
+         'рейтинга. Наибольшей поддержкой депутатов и народа пользуется [SOV.PUSSR_GetHeroName], чьи '
+         'речи вдохновляют собравшихся. Вероятно, этот кандидат наберёт большинство голосов.\n\nСталин '
+         'сидит в президиуме и молчит. Подчинится ли он решению Совета, станет ясно через несколько '
+         'часов.',
+         'The Supreme Soviet, elected under the new system, has convened for its first session. There '
+         'is a single item on the agenda: the composition of the Politburo. For the first time in '
+         'many years, the hall does not know the outcome in advance.\n\nThree candidates have come '
+         'through a gruelling selection of Party examinations, debates and the mending of their '
+         'public standing. The greatest support among the deputies and the people belongs to '
+         '[SOV.PUSSR_GetHeroName], whose speeches inspire the assembly. This candidate will most '
+         'likely carry a majority.\n\nStalin sits in the presidium and says nothing. Whether he will '
+         'submit to the decision of the Soviet will become clear in a few hours.'),
         ('pussr.10.d_stalin_dead',
-         'Верховный Совет, избранный по новой системе, собрался на первую сессию. В повестке один вопрос: '
-         'состав Политбюро. После смерти Сталина его преемники заняты друг другом, и никто из них не '
-         'решается выйти против зала. Кандидат депутатов, прошедших через экзамены и рейтинги, — '
-         '[SOV.PUSSR_GetHeroName].',
-         'The Supreme Soviet, elected under the new system, has gathered for its first session. There is '
-         "one item on the agenda: the Politburo. After Stalin's death his successors are busy with each "
-         'other, and none of them dares to stand against the hall. The deputies who came through exams and '
-         'ratings nominate [SOV.PUSSR_GetHeroName].'),
+         'Верховный Совет, избранный по новой системе, собрался на первую сессию. В повестке один '
+         'вопрос: состав Политбюро. Впервые за многие годы зал не знает итог заранее.\n\nПосле смерти '
+         'Сталина его ближайшие соратники так и не смогли договориться о едином кандидате на пост '
+         'руководителя страны. Последние несколько недель в Кремле непрерывно проходили закрытые '
+         'совещания, а представители Берии безуспешно пытались заручиться поддержкой делегаций '
+         'союзных республик.\n\nТем временем наибольшие симпатии депутатов завоёвывает '
+         '[SOV.PUSSR_GetHeroName]. Особенно бурными овациями зал встретил обещание сохранить всеобщие '
+         'выборы и гарантировать неприкосновенность депутатов вне зависимости от их политических '
+         'взглядов. Многие из присутствующих ещё совсем недавно не решались высказывать эти взгляды '
+         'даже в кругу собственной семьи.',
+         'The Supreme Soviet, elected under the new system, has convened for its first session. There '
+         'is a single item on the agenda: the composition of the Politburo. For the first time in '
+         "many years, the hall does not know the outcome in advance.\n\nAfter Stalin's death, his "
+         'closest associates never managed to agree on a single candidate for the leadership of the '
+         'country. For the past several weeks closed-door meetings have run ceaselessly in the '
+         "Kremlin, while Beria's envoys have tried in vain to win over the delegations of the Union "
+         'republics.\n\nMeanwhile the warmest sympathies of the deputies go to [SOV.PUSSR_GetHeroName]. '
+         'The hall greeted with particularly stormy applause the promise to keep general elections '
+         'and to guarantee the immunity of deputies whatever their political views. Many of those '
+         'present would not have dared to voice those views even among their own family only a short '
+         'time ago.'),
         ('pussr.10.a', 'Голосование начинается.', 'The vote begins.'),
         ('pussr.14.d',
-         'Срок полномочий Политбюро истёк, и Верховный Совет собрался, чтобы избрать новое. Кандидаты '
-         'выступили с программами, депутаты задали вопросы, и теперь слово за голосованием. Кто возглавит '
-         'Политбюро и страну на следующие четыре года?',
-         'The term of the Politburo is over, and the Supreme Soviet has gathered to elect a new one. The '
-         'candidates have presented their programmes, the deputies have asked their questions, and now it is '
-         'up to the vote. Who will head the Politburo and the country for the next four years?'),
+         'Истекли очередные четыре года полномочий Политбюро. Последние несколько недель кандидаты '
+         'провели в поездках по союзным республикам, выступая перед трудовыми коллективами и отвечая '
+         'на вопросы граждан. На страницах центральных газет развернулись жаркие дискуссии о '
+         'дальнейших путях развития социализма в нашей стране.\n\nСегодня Верховному Совету предстоит '
+         'подвести итоги избирательной кампании. Кандидаты выступили с заключительными речами, и '
+         'депутаты приступают к тайному голосованию. Кто возглавит Советский Союз на следующие четыре '
+         'года?',
+         "Another four years of the Politburo's mandate have expired. For the past few weeks the "
+         'candidates have travelled across the Union republics, addressing work collectives and '
+         'answering the questions of citizens. Heated debates over the further course of socialism in '
+         'our country have filled the pages of the central newspapers.\n\nToday the Supreme Soviet must '
+         'sum up the election campaign. The candidates have given their closing speeches, and the '
+         'deputies are proceeding to a secret ballot. Who will lead the Soviet Union for the next '
+         'four years?'),
         ('pussr.14.a', HERO, HERO),
         ('pussr.14.b', 'Николай Бухарин', 'Nikolai Bukharin'),
         ('pussr.14.c', 'Лев Троцкий', 'Leon Trotsky'),
-        ('pussr.11.t', 'Бескровная смена власти', 'A Bloodless Change of Power'),
+        ('pussr.11.t',
+         'Конец эпохи Сталина',
+         "The End of Stalin's Era"),
+        ('pussr.11.t_stalin_dead',
+         'Советский Союз после Сталина',
+         'The Soviet Union After Stalin'),
         ('pussr.11.d',
-         'Верховный Совет большинством обеих палат избрал новое Политбюро. Его возглавит '
-         '[SOV.PUSSR_GetHeroName]. Сталин подчинился решению Совета и ушёл в отставку. Впервые партия '
-         'сменила руководителя голосованием — без расстрелов и без войны.',
-         'By a majority of both chambers the Supreme Soviet has elected a new Politburo headed by '
-         '[SOV.PUSSR_GetHeroName]. Stalin submitted to the decision of the Soviet and resigned. For the '
-         'first time the party has changed its leader by a vote - without executions and without a war.'),
+         'После нескольких часов голосования счётная комиссия огласила результаты выборов. '
+         'Большинством голосов обеих палат Верховного Совета избран новый состав Политбюро. Его '
+         'возглавит [SOV.PUSSR_GetHeroName]. Зал встретил результаты голосования продолжительными '
+         'овациями.\n\nКогда аплодисменты стихли, к трибуне выходит [SOV.PUSSR_GetHeroName] и '
+         'предлагает депутатам решить ещё один вопрос. В наступившей тишине прозвучали обвинения в '
+         'адрес Сталина в узурпации государственной власти, организации незаконных репрессий и '
+         'физическом устранении своих политических оппонентов. На голосование было вынесено '
+         'предложение лишить Сталина всех государственных и партийных должностей и поместить под '
+         'домашний арест до окончания расследования.\n\nПодавляющее большинство депутатов проголосовало '
+         '«за». Сталин попытался взять слово, однако председательствующий объявил голосование '
+         'состоявшимся. Сотрудники НКВД разоружили личную охрану бывшего генерального секретаря и под '
+         'конвоем вывели его из зала Верховного Совета.\n\nВечером по всесоюзному радио прозвучало '
+         'обращение нового руководства страны к советскому народу. В ближайшие месяцы будут '
+         'пересмотрены тысячи уголовных дел, а родственники пропавших без вести граждан наконец '
+         'смогут узнать о судьбе своих близких.',
+         'After several hours of voting, the counting commission has announced the results. By a '
+         'majority of both chambers of the Supreme Soviet, a new Politburo has been elected. It will '
+         'be headed by [SOV.PUSSR_GetHeroName]. The hall greeted the result with prolonged '
+         'ovations.\n\nWhen the applause died down, [SOV.PUSSR_GetHeroName] came to the rostrum and '
+         'proposed that the deputies decide one more question. In the silence that followed, '
+         'accusations rang out against Stalin: usurpation of state power, organising unlawful '
+         'repressions and the physical elimination of his political opponents. A motion was put to '
+         'the vote to strip Stalin of all state and Party posts and place him under house arrest '
+         'pending an investigation.\n\nThe overwhelming majority of deputies voted in favour. Stalin '
+         'tried to take the floor, but the chairman declared the vote carried. NKVD officers disarmed '
+         "the former general secretary's personal guard and led him out of the Supreme Soviet hall "
+         "under escort.\n\nThat evening, the new leadership's address to the Soviet people was "
+         'broadcast on All-Union radio. In the coming months thousands of criminal cases will be '
+         'reviewed, and the relatives of the missing will at last be able to learn the fate of their '
+         'loved ones.'),
         ('pussr.11.d_stalin_dead',
-         'Верховный Совет большинством обеих палат избрал новое Политбюро. Его возглавит '
-         '[SOV.PUSSR_GetHeroName]. Преемники Сталина не нашли ни сил, ни сторонников, чтобы возразить. '
-         'Впервые партия сменила руководителя голосованием.',
-         'By a majority of both chambers the Supreme Soviet has elected a new Politburo headed by '
-         "[SOV.PUSSR_GetHeroName]. Stalin's successors found neither the strength nor the supporters to "
-         'object. For the first time the party has changed its leader by a vote.'),
-        ('pussr.11.a', 'Власть — Советам!', 'Power to the Soviets!'),
-        ('pussr.12.t', 'Гражданская война', 'Civil War'),
+         'После нескольких часов голосования счётная комиссия огласила результаты выборов. '
+         'Большинством голосов обеих палат Верховного Совета избран новый состав Политбюро. Его '
+         'возглавит [SOV.PUSSR_GetHeroName]. Берия одним из первых поднялся со своего места, чтобы '
+         'поздравить нового руководителя страны.\n\nОднако вскоре к трибуне вновь выходит '
+         '[SOV.PUSSR_GetHeroName] и предлагает депутатам решить ещё один вопрос. Перед Верховным '
+         'Советом были зачитаны выдержки из секретных документов НКВД, свидетельствующих о '
+         'непосредственном участии Берии в фабрикации уголовных дел, применении пыток и организации '
+         'внесудебных расправ над советскими гражданами.\n\nПредложение лишить Берию всех '
+         'государственных и партийных должностей и поместить под домашний арест до окончания '
+         'расследования было принято подавляющим большинством голосов. Личная охрана Берии была '
+         'разоружена, а самого его под конвоем вывели из зала Верховного Совета.\n\nОднако за долгие '
+         'годы в нашей стране привыкли к почитанию вождей, живых и умерших. Что теперь будет с '
+         'многочисленными памятниками Сталину? С городами, заводами, университетами и колхозами, '
+         'носящими его имя? Какую оценку его правлению дадут советские историки? И самое главное — не '
+         'появятся ли вскоре на стенах государственных учреждений портреты нового вождя?',
+         'After several hours of voting, the counting commission has announced the results. By a '
+         'majority of both chambers of the Supreme Soviet, a new Politburo has been elected. It will '
+         'be headed by [SOV.PUSSR_GetHeroName]. Beria was among the first to rise from his seat to '
+         'congratulate the new leader of the country.\n\nBut soon [SOV.PUSSR_GetHeroName] returns to '
+         'the rostrum and proposes that the deputies decide one more question. Excerpts from secret '
+         "NKVD documents were read out to the Supreme Soviet, proving Beria's direct involvement in "
+         'fabricating criminal cases, the use of torture and the organisation of extrajudicial '
+         'reprisals against Soviet citizens.\n\nThe motion to strip Beria of all state and Party posts '
+         'and place him under house arrest pending an investigation was carried by an overwhelming '
+         "majority. Beria's personal guard was disarmed, and he himself was led out of the Supreme "
+         'Soviet hall under escort.\n\nYet for many long years our country has grown used to revering '
+         'its leaders, living and dead. What will now become of the countless monuments to Stalin? Of '
+         'the cities, factories, universities and collective farms that bear his name? What verdict '
+         'will Soviet historians pass on his rule? And most important of all - will portraits of a '
+         'new leader soon appear on the walls of government offices?'),
+        ('pussr.11.a',
+         'Вся власть советам!',
+         'All power to the Soviets!'),
+        ('pussr.12.t',
+         'Вторая гражданская война',
+         'The Second Civil War'),
         ('pussr.12.d',
-         'Верховный Совет избрал новое Политбюро, его возглавит [SOV.PUSSR_GetHeroName]. Но Сталин '
-         'отказался признать итоги голосования и объявил сессию «контрреволюционным сборищем». Верные ему '
-         'части армии и НКВД подняты по тревоге. Страна раскололась: регионы, где победила оппозиция, '
-         'стоят за Совет, остальные остались за Сталиным.',
-         'The Supreme Soviet has elected a new Politburo headed by [SOV.PUSSR_GetHeroName], but Stalin '
-         'refused to recognise the vote and declared the session a "counter-revolutionary gathering". The '
-         'army and NKVD units loyal to him are on alert. The country has split: the regions won by the '
-         'opposition stand for the Soviet, the rest stay with Stalin.'),
-        ('pussr.12.a', 'Мы защитим выбор Совета.', 'We will defend the choice of the Soviet.'),
+         'После нескольких часов голосования счётная комиссия огласила результаты выборов. '
+         'Большинством голосов обеих палат Верховного Совета избран новый состав Политбюро. Его '
+         'возглавит [SOV.PUSSR_GetHeroName]. Однако место Сталина в президиуме к этому моменту уже '
+         'пустовало.\n\nСпустя несколько часов в эфире всесоюзного радио прозвучало обращение Сталина к '
+         'советскому народу. Генеральный секретарь обвинил депутатов Верховного Совета в организации '
+         'контрреволюционного переворота при поддержке иностранных разведок и призвал всех верных '
+         'идеалам Октябрьской революции граждан встать на защиту социалистического Отечества.\n\nНа '
+         'протяжении всей ночи в Москву поступали телеграммы из союзных республик и областных '
+         'центров. В регионах, где на местных выборах победили сторонники оппозиции, партийные '
+         'комитеты объявили о своей верности Верховному Совету. В остальных регионах власть перешла в '
+         'руки сторонников Сталина. Обе стороны приступили к арестам своих политических противников. '
+         'Из нескольких городов уже поступают сообщения о первых погибших.\n\nПод утро в секретариат '
+         'Верховного Совета поступила короткая телеграмма от командира одной из стрелковых дивизий '
+         'Красной армии.\n\n«Получили два взаимоисключающих приказа. Оба предписывают выступить на '
+         'защиту советской власти. Прошу разъяснить, какой из них считать подлинным».',
+         'After several hours of voting, the counting commission has announced the results. By a '
+         'majority of both chambers of the Supreme Soviet, a new Politburo has been elected. It will '
+         "be headed by [SOV.PUSSR_GetHeroName]. But by then Stalin's seat in the presidium already "
+         "stood empty.\n\nA few hours later, Stalin's address to the Soviet people came over All-Union "
+         'radio. The general secretary accused the deputies of the Supreme Soviet of organising a '
+         'counter-revolutionary coup with the backing of foreign intelligence services, and called on '
+         'every citizen loyal to the ideals of the October Revolution to rise in defence of the '
+         'socialist fatherland.\n\nAll night long, telegrams poured into Moscow from the Union '
+         'republics and regional centres. In the regions where supporters of the opposition had won '
+         'the local elections, Party committees declared their loyalty to the Supreme Soviet. In the '
+         "rest, power passed to Stalin's supporters. Both sides began arresting their political "
+         'opponents. Reports of the first dead are already coming in from several cities.\n\nTowards '
+         'dawn, a short telegram reached the secretariat of the Supreme Soviet from the commander of '
+         'a Red Army rifle division.\n\n"We have received two mutually exclusive orders. Both instruct '
+         'us to defend Soviet power. Please clarify which of them is to be considered genuine."'),
+        ('pussr.12.a',
+         'Мы защитим выбор советского народа!',
+         'We will defend the choice of the Soviet people!'),
         ('pussr.21.t', 'Первый московский процесс', 'First Moscow Trial'),
         ('pussr.21.d',
          'Расследование убийства товарища Кирова привело следователей НКВД к «зиновьевскому троцкистскому '
@@ -750,12 +873,46 @@ SECTIONS = [
          'strengthens the influence of the opposition in the party.'),
         ('pussr.23.a', 'Партия запомнит и уехавших, и оставшихся.',
          'The party will remember both those who left and those who stayed.'),
-        ('pussr.13.t', 'Победа в гражданской войне', 'Victory in the Civil War'),
+        ('pussr.13.t',
+         'Одна страна, один народ',
+         'One Country, One People'),
         ('pussr.13.d',
-         'Сталинисты разбиты. Страна снова едина, и теперь её власть держится на выборах, а не на страхе.',
-         'The Stalinists are defeated. The country is one again, and now its power rests on elections, '
-         'not on fear.'),
-        ('pussr.13.a', 'Теперь — за работу.', 'Now - to work.'),
+         'Сегодня утром последние крупные соединения сталинистов сложили оружие. По всей стране люди '
+         'собираются у репродукторов, чтобы услышать долгожданное сообщение об окончании гражданской '
+         'войны. На улицах Москвы незнакомые люди обнимают друг друга, а на железнодорожных вокзалах '
+         'уже выстраиваются очереди из желающих вернуться домой.\n\nВ последние дни войны Сталин '
+         'предпринял попытку бегства, однако был застрелен командиром собственной охраны. На допросе '
+         'тот признался, что рассчитывал таким образом заслужить помилование нового '
+         'правительства.\n\nНа чрезвычайном заседании Верховного Совета было принято решение о всеобщей '
+         'амнистии рядовых участников вооружённого противостояния. Ответственность за развязывание '
+         'гражданской войны понесут её организаторы, а также лица, причастные к совершению военных '
+         'преступлений и расправам над мирным населением. Для миллионов советских граждан, '
+         'оказавшихся по разные стороны фронта, появилась надежда вернуться к мирной жизни.\n\nВ ходе '
+         'заседания один из депутатов предложил учредить государственную награду за победу в '
+         'гражданской войне и провести торжественный парад на Красной площади. После '
+         'непродолжительного обсуждения предложение было отклонено.\n\nНа вопрос корреспондента газеты '
+         '«Правда», почему правительство отказалось от проведения парада в честь столь знаменательной '
+         'победы, один из членов Политбюро ответил:\n\n«А над кем, товарищ журналист, мы одержали '
+         'победу?»',
+         'This morning the last major Stalinist formations laid down their arms. All across the '
+         'country people are gathering around loudspeakers to hear the long-awaited announcement that '
+         'the civil war is over. On the streets of Moscow strangers embrace one another, and at the '
+         'railway stations queues are already forming of people who want to go home.\n\nIn the last '
+         'days of the war Stalin attempted to flee, but was shot by the commander of his own guard. '
+         "Under interrogation the man admitted that he had hoped to earn the new government's mercy "
+         'that way.\n\nAt an emergency session of the Supreme Soviet it was decided to grant a general '
+         'amnesty to the rank-and-file participants of the armed confrontation. Responsibility for '
+         'unleashing the civil war will be borne by its organisers, together with those implicated in '
+         'war crimes and in reprisals against the civilian population. For millions of Soviet '
+         'citizens who found themselves on opposite sides of the front, there is hope of returning to '
+         'peaceful life.\n\nDuring the session one deputy proposed establishing a state award for '
+         'victory in the civil war and holding a solemn parade on Red Square. After brief discussion, '
+         'the proposal was rejected.\n\nAsked by a correspondent of Pravda why the government had '
+         'refused to hold a parade in honour of so momentous a victory, a member of the Politburo '
+         'replied:\n\n"And over whom, comrade journalist, did we win?"'),
+        ('pussr.13.a',
+         'Пора залечивать раны нашей Родины.',
+         'It is time to heal the wounds of our Motherland.'),
     ]),
 
     ('Map mode', [

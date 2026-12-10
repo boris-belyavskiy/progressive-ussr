@@ -23,9 +23,11 @@ PUSSR_ci_security_has_room = {
 	check_variable = { PUSSR_ci_security^num < 1 }
 }
 
-# COUNTRY scope: a decision of the tab runs on the country (it cannot leave its slot: the game would drop the
-# decision). Each decision sets its own flag for its time
-PUSSR_ci_country_busy = {
+# A slot cannot be emptied while a decision of ITS OWN kind runs in it (the author, 9 December: "a country can be taken out of
+# the covert influence while the open one runs, and the other way round" - the three kinds are independent). The busy time
+# is the time of the decision: its end clears the mark
+# COUNTRY scope: an open-influence decision runs on the country. Each decision sets its own flag and clears it at its end
+PUSSR_ci_country_busy_open = {
 	OR = {
 		has_country_flag = PUSSR_ci_busy_support
 		has_country_flag = PUSSR_ci_busy_bases
@@ -34,9 +36,41 @@ PUSSR_ci_country_busy = {
 		has_country_flag = PUSSR_ci_busy_comecon
 		has_country_flag = PUSSR_ci_busy_integration
 		has_country_flag = PUSSR_ci_busy_sovietise
-		has_country_flag = PUSSR_ci_busy_covert
+	}
+}
+
+# COUNTRY scope: a decision of the revision of the security system runs on the country
+PUSSR_ci_country_busy_security = {
+	OR = {
 		has_country_flag = PUSSR_ci_busy_revision
 		has_country_flag = PUSSR_ci_busy_buyout
+	}
+}
+
+# COUNTRY scope (a people, existing or not): a covert decision runs on the people. The count of the decisions and the day
+# it surely ends by (a decision that was lost lets the people go after 62 days, as the flags did) are variables of the people
+PUSSR_ci_nation_busy = {
+	check_variable = { PUSSR_ci_run > 0 }
+	check_variable = { PUSSR_ci_run_end > global.num_days }
+}
+
+# COUNTRY scope: a covert decision runs on a people of the covert slot that the country stands in
+PUSSR_ci_country_busy_covert = {
+	OR = {
+		SOV = {
+			is_in_array = { array = PUSSR_ci_c1 value = PREV }
+			any_of_scopes = {
+				array = PUSSR_ci_c1_nat
+				PUSSR_ci_nation_busy = yes
+			}
+		}
+		SOV = {
+			is_in_array = { array = PUSSR_ci_c2 value = PREV }
+			any_of_scopes = {
+				array = PUSSR_ci_c2_nat
+				PUSSR_ci_nation_busy = yes
+			}
+		}
 	}
 }
 
