@@ -337,7 +337,7 @@ focus = {
 	}
 }
 
-# 71. Soviet Artillery (70 days) - the vanilla focus SOV_soviet_artillery, the rewards word for word; skipped if that one is done
+# 71. Soviet Artillery (35 days; the author, 10 December) - the vanilla focus SOV_soviet_artillery, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_soviet_artillery
 	icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
@@ -345,7 +345,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -2
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

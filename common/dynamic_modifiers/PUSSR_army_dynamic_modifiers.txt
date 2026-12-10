@@ -76,6 +76,18 @@ PUSSR_lessons_of_war_dynamic_modifier = {
 }
 
 ###############################################################################
+# "Army Exercises" (the author, 10 December): there while a decision "Hold exercises after the ... method" runs; every
+# running exercise adds +5% consumer goods (PUSSR_ex_cg, PUSSR_exercise_start_effect / _stop_effect).
+###############################################################################
+PUSSR_army_exercises_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_army_war_college
+
+	consumer_goods_factor = PUSSR_ex_cg
+}
+
+###############################################################################
 # The national spirit "Politicised Army" (the vanilla idea SOV_politicized_military, which the Soviet Union has at the
 # start, as a dynamic modifier: the lines pile up). PUSSR_politicized_army_takeover_effect puts it in place with the
 # vanilla values; the focuses add to the variables.

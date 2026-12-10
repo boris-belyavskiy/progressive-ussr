@@ -12,14 +12,41 @@ COPIES = [
     'expand_the_morskaya_aviatsiya', 'advanced_maneuvers', 'naval_infantry',
 ]
 
+# copies whose texts are ours (the author's md file of 10 December): the name, the description
+OWN_NAME = {'rebuild_the_far_eastern_fleet'}
+OWN_DESC = {'expand_the_red_fleet', 'rebuild_the_far_eastern_fleet'}
+
 _COPY_ROWS = []
 for _k in COPIES:
-    _COPY_ROWS.append((f'PUSSR_{_k}', f'$SOV_{_k}$', f'$SOV_{_k}$'))
-    _COPY_ROWS.append((f'PUSSR_{_k}_desc', f'$SOV_{_k}_desc$', f'$SOV_{_k}_desc$'))
+    if _k not in OWN_NAME:
+        _COPY_ROWS.append((f'PUSSR_{_k}', f'$SOV_{_k}$', f'$SOV_{_k}$'))
+    if _k not in OWN_DESC:
+        _COPY_ROWS.append((f'PUSSR_{_k}_desc', f'$SOV_{_k}_desc$', f'$SOV_{_k}_desc$'))
 
 SECTIONS = [
     ('Navy focuses', _COPY_ROWS + [
-        ('PUSSR_naval_projects_directorate', 'Главк морских проектов', 'Main Directorate of Naval Projects'),
+        ('PUSSR_expand_the_red_fleet_desc',
+         'Военно-морской флот всегда был верной опорой революции, но тяжёлые годы Гражданской войны и послевоенной '
+         'разрухи оставили нас далеко позади ведущих морских держав. Теперь, опираясь на окрепшую социалистическую '
+         'индустрию, Советский Союз приступает к масштабной судостроительной программе, призванной превратить '
+         'рабоче-крестьянский Красный флот в грозную океанскую силу, способную защитить морские рубежи Родины.',
+         'The Navy has always been a loyal pillar of the revolution, but the hard years of the Civil War and the ruin '
+         'that followed left us far behind the great sea powers. Now, leaning on a strengthened socialist industry, '
+         'the Soviet Union begins a great shipbuilding programme that will turn the Workers\' and Peasants\' Red Fleet '
+         'into a formidable ocean force able to guard the sea frontiers of the Motherland.'),
+        ('PUSSR_rebuild_the_far_eastern_fleet', 'Возродить Тихоокеанский флот', 'Rebuild the Pacific Fleet'),
+        ('PUSSR_rebuild_the_far_eastern_fleet_desc',
+         'Если Балтийский и Черноморский флоты сохранили верность революции, то костяк старого Тихоокеанского флота в '
+         'годы Гражданской войны был уведён в эмиграцию белыми адмиралами. Однако отсутствие устаревшего корабельного '
+         'состава мы обернём в наше главное преимущество: при поддержке приглашённых иностранных специалистов будут '
+         'расширены дальневосточные верфи, со стапелей которых сойдёт абсолютно новый, современный ударный флот, '
+         'построенный по передовым чертежам для господства на Тихом океане.',
+         'The Baltic and Black Sea fleets stayed true to the revolution, but the core of the old Pacific Fleet was '
+         'taken off into exile by White admirals during the Civil War. We will turn the lack of outdated ships into '
+         'our greatest advantage: with the help of invited foreign specialists the Far Eastern yards will be '
+         'enlarged, and from their slipways will come an entirely new, modern strike fleet, built to the latest '
+         'designs to rule the Pacific.'),
+        ('PUSSR_naval_projects_directorate','Главк морских проектов', 'Main Directorate of Naval Projects'),
         ('PUSSR_naval_projects_directorate_desc',
          'Корабли строятся годами, а проектируются ещё дольше, и разрозненные конструкторские бюро делают двойную '
          'работу. Мы соберём их под одну крышу и создадим в Севастополе центр, где будут испытываться новые идеи '

@@ -132,10 +132,15 @@ on_actions = {
 				complete_national_focus = PUSSR_study_american_experience
 				complete_national_focus = PUSSR_study_german_experience
 				complete_national_focus = PUSSR_study_japanese_experience
+				set_variable = { PUSSR_t_avail0 = num_of_available_civilian_factories }
+				log = "PUSSRTEST P factories before the exercises: civilian [?num_of_civilian_factories], military [?num_of_military_factories], available [?num_of_available_civilian_factories], consumer goods expected [?modifier@consumer_goods_expected_value|3], consumer goods factor [?modifier@consumer_goods_factor|3]"
+				ENG = { set_variable = { PUSSR_t_civ0 = num_of_civilian_factories } }
 				activate_decision = PUSSR_exercise_british
 				activate_decision = PUSSR_exercise_american
 				activate_decision = PUSSR_exercise_german
 				activate_decision = PUSSR_exercise_japanese
+				ENG = { set_variable = { PUSSR_t_civ1 = num_of_civilian_factories } }
+				log = "PUSSRTEST P Britain civilian factories: before [?ENG.PUSSR_t_civ0] right after the British decision [?ENG.PUSSR_t_civ1]; the partners get [?PUSSR_ex_n_british], [?PUSSR_ex_n_american], [?PUSSR_ex_n_german], [?PUSSR_ex_n_japanese]"
 				# the stockpile is measured at once: within a week the game hands it out to the divisions
 				set_variable = { PUSSR_t_inf1 = num_equipment@infantry_equipment }
 				set_variable = { PUSSR_t_sup_eq1 = num_equipment@support_equipment }
@@ -201,11 +206,11 @@ on_actions = {
 					log = "PUSSRTEST ERROR the Politicised Army in force: abilities -10%, doctrine cost -10%, the core defence unchanged: NOT true"
 				}
 				if = {
-					limit = { NOT = { has_idea = PUSSR_foreign_study_ns } has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } }
-					log = "PUSSRTEST P ok: focuses 59-62: Lessons of War is there, the debt of the study is gone"
+						limit = { has_dynamic_modifier = { modifier = PUSSR_lessons_of_war_dynamic_modifier } }
+					log = "PUSSRTEST P ok: focuses 59-62: Lessons of War is there"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focuses 59-62: Lessons of War is there, the debt of the study is gone: NOT true"
+					log = "PUSSRTEST ERROR focuses 59-62: Lessons of War is there: NOT true"
 				}
 				if = {
 					limit = {
@@ -247,6 +252,21 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the supply consumption in force -10%: NOT true"
 				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_army_exercises_dynamic_modifier } check_variable = { PUSSR_ex_cg > 0.1985 } check_variable = { PUSSR_ex_cg < 0.2015 } }
+					log = "PUSSRTEST P ok: four exercises run: Army Exercises, consumer goods +20%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR four exercises run: Army Exercises, consumer goods +20%: [?PUSSR_ex_cg|3]"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_ex_n_british > 0.5 } check_variable = { PUSSR_ex_n_american > 0.5 } check_variable = { PUSSR_ex_n_german > 0.5 } check_variable = { PUSSR_ex_n_japanese > 0.5 } }
+					log = "PUSSRTEST P ok: every partner got at least one factory"
+				}
+				else = {
+					log = "PUSSRTEST ERROR every partner got at least one factory: NOT true"
+				}
+				log = "PUSSRTEST P factories a week into the exercises: civilian [?num_of_civilian_factories], military [?num_of_military_factories], available [?num_of_available_civilian_factories] (before [?PUSSR_t_avail0]), consumer goods factor [?modifier@consumer_goods_factor|3]"
 				# the exercises took the equipment at the start
 				set_temp_variable = { t_d = PUSSR_t_inf1 }
 				subtract_from_temp_variable = { t_d = PUSSR_t_inf0 }
@@ -352,6 +372,20 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the reinforce rate in force +3%: NOT true"
 				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_army_exercises_dynamic_modifier } } check_variable = { PUSSR_ex_cg < 0.001 } check_variable = { PUSSR_ex_n_british < 0.5 } check_variable = { PUSSR_ex_n_japanese < 0.5 } }
+					log = "PUSSRTEST P ok: after the exercises Army Exercises is gone and the factories are taken back"
+				}
+				else = {
+					log = "PUSSRTEST ERROR after the exercises Army Exercises is gone and the factories are taken back: [?PUSSR_ex_cg|3]"
+				}
+				ENG = { set_variable = { PUSSR_t_civ0 = num_of_civilian_factories } }
+				PUSSR_exercise_british_start_effect = yes
+				ENG = { set_variable = { PUSSR_t_civ1 = num_of_civilian_factories } }
+				set_variable = { PUSSR_t_n = PUSSR_ex_n_british }
+				PUSSR_exercise_british_stop_effect = yes
+				ENG = { set_variable = { PUSSR_t_civ2 = num_of_civilian_factories } }
+				log = "PUSSRTEST P Britain: civilian factories [?ENG.PUSSR_t_civ0], with the exercise [?ENG.PUSSR_t_civ1], after it [?ENG.PUSSR_t_civ2]; given [?PUSSR_t_n]"
 				# focus 63 and the choice of the doctrine (the effects the event options call)
 				if = { limit = { has_doctrine = mass_assault } log = "PUSSRTEST P the doctrine before the choice: Mass Assault" }
 				else = { log = "PUSSRTEST P the doctrine before the choice is not Mass Assault" }

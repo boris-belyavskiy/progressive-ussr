@@ -102,12 +102,14 @@ SECTIONS = [
          'anti-air defences.'),
         ('PUSSR_far_east_logistics', 'Логистика Дальнего Востока', 'Logistics of the Far East'),
         ('PUSSR_far_east_logistics_desc',
-         'Дальний Восток держится на двух ниточках: Транссибе и линии к Амуру. Мы усилим обе, проведём новые '
-         'ветки к побережью, построим морскую базу и узел снабжения, чтобы армия и флот не зависели от одной '
-         'дороги.',
-         'The Far East hangs on two threads: the Trans-Siberian and the line to the Amur. We will strengthen both, '
-         'lay new branches to the coast, build a naval base and a supply hub, so that the army and the fleet no '
-         'longer depend on a single road.'),
+         'По Транссибу на восток идут эшелоны с пополнением для гарнизонов Приамурья и грузы для Тихоокеанского '
+         'флота. Мы увеличим пропускную способность магистрали, построим узел снабжения в Албазино и соединим '
+         'Хабаровск железной дорогой с новой морской базой на побережье. От сибирских станций проложим ветки к '
+         'Кызылу и Улан-Батору.',
+         'Troop trains for the garrisons of the Amur country and cargo for the Pacific Fleet roll east along the '
+         'Trans-Siberian. We will widen the main line, build a supply hub at Albazino and link Khabarovsk by rail '
+         'with a new naval base on the coast. From the Siberian stations branches will run on to Kyzyl and Ulan '
+         'Bator.'),
         ('PUSSR_central_asia_logistics', 'Логистика Центральной Азии', 'Logistics of Central Asia'),
         ('PUSSR_central_asia_logistics_desc',
          'Хлопок, нефть и руда Центральной Азии должны идти на запад быстрее, а войска на южных рубежах — получать '

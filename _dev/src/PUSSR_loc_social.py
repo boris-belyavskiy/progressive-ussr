@@ -201,9 +201,15 @@ SECTIONS = [
          'how quickly the party explains to the people what it fights for and what the peace will bring.'),
         ('PUSSR_open_sessions', 'Ввести регулярные открытые заседания', 'Introduce Regular Open Sessions'),
         ('PUSSR_open_sessions_desc',
-         'Заседания Политбюро станут открытыми: граждане будут видеть, как принимаются решения, и доверять им.',
-         'The sessions of the Politburo will be open: citizens will see how decisions are taken and will trust '
-         'them.'),
+         'Чтобы укрепить живую связь партии с трудящимися и развеять атмосферу келейности в высших эшелонах власти, '
+         'Политбюро вводит практику ежеквартальных открытых заседаний. На эти встречи по предварительной записи будут '
+         'допускаться простые рабочие, колхозники и представители прессы, что сделает выработку ключевых '
+         'государственных решений прозрачной, а самих граждан — полноправными и осведомлёнными участниками '
+         'строительства социализма.',
+         'To strengthen the living bond between the Party and the working people and to clear away the air of '
+         'closed-door dealings at the top, the Politburo will hold open sessions every quarter. Ordinary workers, '
+         'collective farmers and the press may sign up to attend, so that the great decisions of state are shaped in '
+         'plain view and citizens become informed and equal partners in building socialism.'),
         ('PUSSR_secretary_intro',
          'Черта героя §Y$PUSSR_secretary_for_political_work$§! изменится на:',
          'The trait of the hero §Y$PUSSR_secretary_for_political_work$§! changes by:'),

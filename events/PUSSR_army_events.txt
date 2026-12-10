@@ -9,7 +9,8 @@ add_namespace = pussr
 #      follows the methods studied: British or Japanese - Grand Battle Plan, German - Mobile Warfare, American -
 #      Superior Firepower; or the player keeps Mass Assault and gets one free choice of a doctrine below (the cost of
 #      the next land doctrine is -100%). Zhukov (the theorist) becomes an expert of the doctrine that is chosen.
-#      The effects of the options are in common/scripted_effects/PUSSR_army_scripted_effects.txt.
+#      The effects of the options are in common/scripted_effects/PUSSR_army_scripted_effects.txt; the player reads the
+#      author's tooltip of each button (md file, 10 December) instead of the game's lines.
 # ---------------------------------------------------------------------------
 country_event = {
 	id = pussr.500
@@ -31,7 +32,8 @@ country_event = {
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_a } # test hooks
 			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e } }
 		}
-		PUSSR_doctrine_choice_grand_battleplan_effect = yes
+		custom_effect_tooltip = PUSSR_ev500_a_tt
+		hidden_effect = { PUSSR_doctrine_choice_grand_battleplan_effect = yes }
 	}
 
 	option = {
@@ -44,7 +46,8 @@ country_event = {
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_b } # test hooks
 			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e } }
 		}
-		PUSSR_doctrine_choice_mobile_warfare_effect = yes
+		custom_effect_tooltip = PUSSR_ev500_b_tt
+		hidden_effect = { PUSSR_doctrine_choice_mobile_warfare_effect = yes }
 	}
 
 	option = {
@@ -57,7 +60,8 @@ country_event = {
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_c } # test hooks
 			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_e } }
 		}
-		PUSSR_doctrine_choice_superior_firepower_effect = yes
+		custom_effect_tooltip = PUSSR_ev500_c_tt
+		hidden_effect = { PUSSR_doctrine_choice_superior_firepower_effect = yes }
 	}
 
 	option = {
@@ -67,6 +71,86 @@ country_event = {
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_e } # test hooks
 			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c } }
 		}
-		PUSSR_doctrine_choice_keep_effect = yes
+		custom_effect_tooltip = PUSSR_ev500_e_tt
+		hidden_effect = { PUSSR_doctrine_choice_keep_effect = yes }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 501-504. The reports to the Politburo after the exercises (British, American, German, Japanese; the author's md
+#      file, 10 December): one button, one research bonus +25% tied to the conclusion of the report. The Japanese one
+#      is the support tab, as the British one (the author's answer, 10 December).
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.501
+	title = pussr.501.t
+	desc = pussr.501.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.501.a
+		add_tech_bonus = {
+			name = PUSSR_exercise_british
+			bonus = 0.25
+			uses = 1
+			category = support_tech
+		}
+	}
+}
+
+country_event = {
+	id = pussr.502
+	title = pussr.502.t
+	desc = pussr.502.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.502.a
+		add_tech_bonus = {
+			name = PUSSR_exercise_american
+			bonus = 0.25
+			uses = 1
+			category = artillery
+			category = motorized_equipment
+			category = cat_armored_cars
+		}
+	}
+}
+
+country_event = {
+	id = pussr.503
+	title = pussr.503.t
+	desc = pussr.503.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.503.a
+		add_tech_bonus = {
+			name = PUSSR_exercise_german
+			bonus = 0.25
+			uses = 1
+			category = armor
+		}
+	}
+}
+
+country_event = {
+	id = pussr.504
+	title = pussr.504.t
+	desc = pussr.504.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.504.a
+		add_tech_bonus = {
+			name = PUSSR_exercise_japanese
+			bonus = 0.25
+			uses = 1
+			category = support_tech
+		}
 	}
 }

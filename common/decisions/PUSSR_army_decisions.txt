@@ -4,6 +4,9 @@
 # end a line of the spirit "Lessons of War" (the lines pile up) and the flag PUSSR_exercise_<country>_done, which
 # focus 63 counts. The equipment is taken by the archetype, as the vanilla decisions of Bulgaria do
 # (common/decisions/BUL.txt, "Repress IMRO").
+# 10 December (the author): the partner country must exist and be at peace with us; while an exercise runs,
+# "Army Exercises" +5% consumer goods and the partner gets as many factories (PUSSR_army_scripted_effects.txt);
+# at the end a report to the Politburo (events pussr.501-504) with a research bonus.
 ###############################################################################
 PUSSR_army_exercises_category = {
 
@@ -24,6 +27,8 @@ PUSSR_army_exercises_category = {
 		}
 
 		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
 			has_equipment = { infantry_equipment > 4999 }
 			has_equipment = { support_equipment > 499 }
 		}
@@ -41,13 +46,20 @@ PUSSR_army_exercises_category = {
 				type = support_equipment
 				amount = -500
 			}
+			custom_effect_tooltip = PUSSR_exercise_british_run_tt
+			hidden_effect = { PUSSR_exercise_british_start_effect = yes }
 		}
 
 		remove_effect = {
-			set_country_flag = PUSSR_exercise_british_done
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_planning_speed = 0.1 }
-			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = PUSSR_exercise_british_low_tt
+			hidden_effect = {
+				PUSSR_exercise_british_stop_effect = yes
+				set_country_flag = PUSSR_exercise_british_done
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_planning_speed = 0.1 }
+				force_update_dynamic_modifier = yes
+				country_event = { id = pussr.501 }
+			}
 		}
 	}
 
@@ -68,6 +80,8 @@ PUSSR_army_exercises_category = {
 		}
 
 		available = {
+			country_exists = USA
+			NOT = { has_war_with = USA }
 			has_equipment = { infantry_equipment > 4999 }
 			has_equipment = { artillery_equipment > 499 }
 		}
@@ -85,13 +99,20 @@ PUSSR_army_exercises_category = {
 				type = artillery_equipment
 				amount = -500
 			}
+			custom_effect_tooltip = PUSSR_exercise_american_run_tt
+			hidden_effect = { PUSSR_exercise_american_start_effect = yes }
 		}
 
 		remove_effect = {
-			set_country_flag = PUSSR_exercise_american_done
-			PUSSR_lessons_of_war_effect = yes
-			add_ideas = PUSSR_exercise_american_ns
-			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = PUSSR_exercise_american_low_tt
+			hidden_effect = {
+				PUSSR_exercise_american_stop_effect = yes
+				set_country_flag = PUSSR_exercise_american_done
+				PUSSR_lessons_of_war_effect = yes
+				add_ideas = PUSSR_exercise_american_ns
+				force_update_dynamic_modifier = yes
+				country_event = { id = pussr.502 }
+			}
 		}
 	}
 
@@ -112,6 +133,8 @@ PUSSR_army_exercises_category = {
 		}
 
 		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
 			has_equipment = { infantry_equipment > 4999 }
 			has_equipment = { light_tank_chassis > 499 }
 		}
@@ -129,13 +152,20 @@ PUSSR_army_exercises_category = {
 				type = light_tank_chassis
 				amount = -500
 			}
+			custom_effect_tooltip = PUSSR_exercise_german_run_tt
+			hidden_effect = { PUSSR_exercise_german_start_effect = yes }
 		}
 
 		remove_effect = {
-			set_country_flag = PUSSR_exercise_german_done
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_breakthrough = 0.1 }
-			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = PUSSR_exercise_german_low_tt
+			hidden_effect = {
+				PUSSR_exercise_german_stop_effect = yes
+				set_country_flag = PUSSR_exercise_german_done
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_breakthrough = 0.1 }
+				force_update_dynamic_modifier = yes
+				country_event = { id = pussr.503 }
+			}
 		}
 	}
 
@@ -156,6 +186,8 @@ PUSSR_army_exercises_category = {
 		}
 
 		available = {
+			country_exists = JAP
+			NOT = { has_war_with = JAP }
 			has_equipment = { infantry_equipment > 7499 }
 		}
 
@@ -168,13 +200,20 @@ PUSSR_army_exercises_category = {
 				type = infantry_equipment
 				amount = -7500
 			}
+			custom_effect_tooltip = PUSSR_exercise_japanese_run_tt
+			hidden_effect = { PUSSR_exercise_japanese_start_effect = yes }
 		}
 
 		remove_effect = {
-			set_country_flag = PUSSR_exercise_japanese_done
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_reinforce = 0.03 }
-			force_update_dynamic_modifier = yes
+			custom_effect_tooltip = PUSSR_exercise_japanese_low_tt
+			hidden_effect = {
+				PUSSR_exercise_japanese_stop_effect = yes
+				set_country_flag = PUSSR_exercise_japanese_done
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_reinforce = 0.03 }
+				force_update_dynamic_modifier = yes
+				country_event = { id = pussr.504 }
+			}
 		}
 	}
 }

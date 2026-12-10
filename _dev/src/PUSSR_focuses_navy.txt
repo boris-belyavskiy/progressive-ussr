@@ -708,7 +708,7 @@ focus = {
 }
 
 
-# 96. Rebuild the Far Eastern Fleet (70 days) - the vanilla focus SOV_rebuild_the_far_eastern_fleet, the rewards word for word
+# 96. Rebuild the Pacific Fleet (35 days; the author, 10 December) - the vanilla focus SOV_rebuild_the_far_eastern_fleet, the rewards word for word
 # and the spirit "Modernize the Far Eastern Fleet" of the next vanilla focus (2 years, as in vanilla); skipped if the vanilla one is done
 focus = {
 	id = PUSSR_rebuild_the_far_eastern_fleet
@@ -717,7 +717,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 2
 	y = 19
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -803,7 +803,7 @@ focus = {
 	}
 }
 
-# 129. Pacific Expansion (70 days) - the spirit "Pacific Expansion": the lines of the vanilla SOV_an_empire_in_the_pacific_idea
+# 129. Pacific Expansion (35 days; the author, 10 December) - the spirit "Pacific Expansion": the lines of the vanilla SOV_an_empire_in_the_pacific_idea
 # (slide "Ветка флотских фокусов - 1", 8 December 2026); without the claims on China of the vanilla focus
 focus = {
 	id = PUSSR_pacific_expansion
@@ -812,7 +812,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 2
 	y = 20
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -1711,7 +1711,7 @@ focus = {
 }
 
 
-# 106. Floating Airfields Doctrine (70 days) - new (the author): needs the carrier of the third type researched; the
+# 106. Floating Airfields Doctrine (35 days; the author, 10 December) - new (the author): needs the carrier of the third type researched; the
 # spirit "Red Fleet" shows the production cost of carriers -10% and the deck +10 aircraft (the hidden idea
 # PUSSR_navy_carrier_ns)
 focus = {
@@ -1721,7 +1721,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -1
 	y = 21
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

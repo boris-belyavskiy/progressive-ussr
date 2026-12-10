@@ -109,9 +109,8 @@ focus = {
 }
 
 # 59-62. Study the British / American / German / Japanese Experience (35 days). The opinion of the country about us
-# at least +50; for the time of the focus 5% more consumer goods (as the vanilla "Military Reorganisation": a spirit
-# from the start of the focus to its end, the focus cannot be cancelled by hand); one line of "Lessons of War" and
-# the decision of the exercises. The focus goes on if the opinion falls on the way, so the spirit is never left behind.
+# at least +50; one line of "Lessons of War" and the decision of the exercises. The focus goes on if the opinion falls
+# on the way. The 5% of consumer goods moved to the exercises themselves (the author, 10 December).
 focus = {
 	id = PUSSR_study_british_experience
 	icon = GFX_focus_PUSSR_study_british_experience
@@ -129,20 +128,10 @@ focus = {
 	}
 	continue_if_invalid = yes
 
-	select_effect = {
-		add_ideas = PUSSR_foreign_study_ns
-	}
-
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 
 	completion_reward = {
-		custom_effect_tooltip = SOV_focus_select_effect_tt
-		effect_tooltip = {
-			add_ideas = PUSSR_foreign_study_ns
-		}
-		custom_effect_tooltip = SOV_focus_complete_effect_tt
 		hidden_effect = {
-			remove_ideas = PUSSR_foreign_study_ns
 			PUSSR_lessons_of_war_effect = yes
 			add_to_variable = { PUSSR_low_planning = 0.1 }
 			force_update_dynamic_modifier = yes
@@ -169,20 +158,10 @@ focus = {
 	}
 	continue_if_invalid = yes
 
-	select_effect = {
-		add_ideas = PUSSR_foreign_study_ns
-	}
-
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 
 	completion_reward = {
-		custom_effect_tooltip = SOV_focus_select_effect_tt
-		effect_tooltip = {
-			add_ideas = PUSSR_foreign_study_ns
-		}
-		custom_effect_tooltip = SOV_focus_complete_effect_tt
 		hidden_effect = {
-			remove_ideas = PUSSR_foreign_study_ns
 			PUSSR_lessons_of_war_effect = yes
 			add_to_variable = { PUSSR_low_supply = -0.1 }
 			force_update_dynamic_modifier = yes
@@ -209,20 +188,10 @@ focus = {
 	}
 	continue_if_invalid = yes
 
-	select_effect = {
-		add_ideas = PUSSR_foreign_study_ns
-	}
-
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 
 	completion_reward = {
-		custom_effect_tooltip = SOV_focus_select_effect_tt
-		effect_tooltip = {
-			add_ideas = PUSSR_foreign_study_ns
-		}
-		custom_effect_tooltip = SOV_focus_complete_effect_tt
 		hidden_effect = {
-			remove_ideas = PUSSR_foreign_study_ns
 			PUSSR_lessons_of_war_effect = yes
 			add_to_variable = { PUSSR_low_org = 0.05 }
 			force_update_dynamic_modifier = yes
@@ -249,20 +218,10 @@ focus = {
 	}
 	continue_if_invalid = yes
 
-	select_effect = {
-		add_ideas = PUSSR_foreign_study_ns
-	}
-
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 
 	completion_reward = {
-		custom_effect_tooltip = SOV_focus_select_effect_tt
-		effect_tooltip = {
-			add_ideas = PUSSR_foreign_study_ns
-		}
-		custom_effect_tooltip = SOV_focus_complete_effect_tt
 		hidden_effect = {
-			remove_ideas = PUSSR_foreign_study_ns
 			PUSSR_lessons_of_war_effect = yes
 			add_to_variable = { PUSSR_low_recovery = 0.1 }
 			force_update_dynamic_modifier = yes

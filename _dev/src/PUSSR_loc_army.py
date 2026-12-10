@@ -81,18 +81,14 @@ SECTIONS = [
         ('PUSSR_study_japanese_experience_tt',
          'Добавить или изменить §Y$PUSSR_lessons_of_war_dynamic_modifier$§! следующим образом: \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10,0%§!\n',
          'Add or modify §Y$PUSSR_lessons_of_war_dynamic_modifier$§! by \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10.0%§!\n'),
-        ('PUSSR_foreign_study_ns', 'Изучение иностранного опыта', 'Study of Foreign Experience'),
-        ('PUSSR_foreign_study_ns_desc',
-         'Наши офицеры в командировках, переводчики за работой, а часть заводов выпускает учебные пособия и '
-         'наглядные модели вместо товаров для населения.',
-         'Our officers are on missions abroad, the translators are at work, and some of the factories make textbooks '
-         'and models instead of goods for the people.'),
         ('PUSSR_new_army_doctrine', 'Разработка новой армейской доктрины', 'Development of a New Army Doctrine'),
         ('PUSSR_new_army_doctrine_desc',
-         'Мы изучили чужой опыт и провели свои учения. Пришло время свести всё в единую доктрину и выбрать, как '
-         'будет воевать Красная Армия.',
-         'We have studied the experience of others and held our own exercises. It is time to bring it together into '
-         'a single doctrine and to choose how the Red Army will fight.'),
+         'Учения по иностранным методикам показали уязвимости нашей нынешней доктрины. Зато командиры '
+         'продемонстрировали высокую эффективность зарубежных тактик и стратегий в боевых учениях. Пришло время '
+         'учесть весь накопленный опыт и утвердить новую общевойсковую доктрину.',
+         'Exercises after foreign methods have laid bare the weak points of our present doctrine, while our '
+         'commanders showed how well foreign tactics and strategy work in the field. It is time to weigh everything '
+         'we have learned and adopt a new combined-arms doctrine.'),
         ('PUSSR_exercises_two_tt', 'Проведены не менее §Y2§! военных игр по иностранной методике',
          'At least §Y2§! war games have been held after a foreign method'),
         # the condition on the soldiers in the divisions (the author, 9 December, 00-4): and how many are deployed now
@@ -110,7 +106,20 @@ SECTIONS = [
          'Land Doctrine Mastery Gain: §G+5.0%§!\n'
          'The main army doctrine will be reviewed; Georgy Zhukov becomes an expert of the chosen doctrine\n'),
         ('PUSSR_army_reorganisation', '$SOV_military_reorganization$', '$SOV_military_reorganization$'),
-        ('PUSSR_army_reorganisation_desc', '$SOV_military_reorganization_desc$', '$SOV_military_reorganization_desc$'),
+        ('PUSSR_army_reorganisation_desc',
+         'Обобщив уникальный опыт совместных учений с иностранными специалистами и утвердив на его основе новую '
+         'полевую доктрину, Наркомат обороны приступает к тотальной перестройке всей системы боевой подготовки РККА. '
+         'В военных академиях и училищах полностью переписываются учебные программы, отбрасывающие устаревшие догмы '
+         'позиционной войны прошлого в пользу современных принципов манёвра, огневого взаимодействия и тактической '
+         'гибкости. Новые уставы в обязательном порядке внедряются во всех строевых частях от западных границ до '
+         'Дальнего Востока, а непрерывная череда крупномасштабных окружных манёвров позволяет обкатать обновлённую '
+         'структуру управления в условиях, максимально приближенных к большой войне.',
+         'Having drawn together the lessons of joint exercises with foreign specialists and built a new field '
+         'doctrine on them, the People\'s Commissariat of Defence sets about remaking the whole training of the Red '
+         'Army. Academies and officer schools rewrite their courses, dropping the dogmas of the old war of positions '
+         'for manoeuvre, co-ordinated fire and tactical flexibility. The new regulations become binding in every unit '
+         'from the western border to the Far East, and one great district manoeuvre after another breaks in the new '
+         'chain of command under conditions as close to a great war as can be made.'),
         ('PUSSR_army_reorganisation_tt',
          '$SOV_modify_the_red_army_ns_intro$ \nПрирост освоения наземной доктрины: §G+5,0%§! \n'
          'Стоимость проекта пехоты: §G-10,0%§! \nСтоимость проекта артиллерии: §G-10,0%§!\n',
@@ -118,11 +127,22 @@ SECTIONS = [
          'Infantry Unit Design Cost: §G-10.0%§! \nArtillery Unit Design Cost: §G-10.0%§!\n'),
         ('PUSSR_junior_officer_courses', 'Курсы младших офицеров', "Junior Officers' Courses"),
         ('PUSSR_junior_officer_courses_desc',
-         'Армии не хватает лейтенантов, которые умеют не только выполнять приказ, но и принимать решение. Мы откроем '
-         'краткие курсы при каждом округе: командиры взводов и рот будут выходить с них быстрее и лучше '
-         'подготовленными.',
-         'The army lacks lieutenants who can not only carry out an order but take a decision. We will open short '
-         'courses in every district: platoon and company commanders will leave them sooner and better prepared.'),
+         'Новая доктрина способна побеждать лишь тогда, когда командир взвода и роты умеет самостоятельно принимать '
+         'решения в хаосе боя, не дожидаясь директивы сверху. По всей стране разворачивается сеть ускоренных курсов '
+         'для младшего командного состава, впитавшая лучший мировой опыт: германскую школу тактической инициативы на '
+         'местах, американские стандарты радиосвязи, вызова миномётного огня и организации полевого снабжения, а '
+         'также проверенную советскую практику тесного взаимодействия пехоты с приданными средствами усиления. На '
+         'полигонах лейтенантов учат мыслить нестандартно, мгновенно перестраивать боевые порядки при потере связи '
+         'со штабом и грамотно распоряжаться каждым ящиком патронов и миномётным расчётом, превращая низовое звено '
+         'РККА в главную ударную силу армии.',
+         'A new doctrine can win only if platoon and company commanders can decide for themselves in the chaos of '
+         'battle without waiting for orders from above. A network of short courses for junior commanders spreads '
+         'across the country, taking the best of the world: the German school of initiative on the spot, American '
+         'standards of radio contact, calling down mortar fire and organising supply in the field, and the tried '
+         'Soviet practice of close work between infantry and its attached weapons. On the ranges lieutenants learn to '
+         'think for themselves, to re-form at once when contact with headquarters is lost and to make every crate of '
+         'cartridges and every mortar crew count, turning the lowest link of the Red Army into its main striking '
+         'force.'),
         ('PUSSR_junior_officer_courses_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
          '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10,0%§!\n',
@@ -130,12 +150,21 @@ SECTIONS = [
          '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10.0%§!\n'),
         ('PUSSR_combined_arms', 'Взаимодействие родов войск', 'Combined Arms'),
         ('PUSSR_combined_arms_desc',
-         'Танк без пехоты слеп, пехота без артиллерии беспомощна, а ни тот ни другая без авиации не видят дальше '
-         'горизонта. Штабные игры по взаимодействию родов войск научат командиров вести бой всеми силами сразу. Для '
-         'руководства играми мы пригласим Константина Рокоссовского.',
-         'A tank without infantry is blind, infantry without artillery is helpless, and neither sees past the horizon '
-         'without aircraft. War games on the co-operation of the arms will teach commanders to fight with all their '
-         'forces at once. We will invite Konstantin Rokossovsky to lead the games.'),
+         'Победа в современной войне невозможна без слаженной работы всех звеньев армии как единого боевого '
+         'организма, где пехота, танки, артиллерия и штурмовая авиация действуют по общему замыслу и единой '
+         'радиосети. Новая программа боевой подготовки стирает прежние ведомственные барьеры между родами войск, '
+         'приучая командиров всех уровней синхронизировать огневые удары, танковые прорывы и поддержку с воздуха с '
+         'точностью до минуты. Особо на прошедших общевойсковых манёврах отличился перспективный командир '
+         'кавалерийско-механизированного корпуса Константин Рокоссовский, чьё блестящее умение координировать '
+         'разнородные силы на поле боя было высоко отмечено руководством Наркомата обороны и принесло ему '
+         'приглашение в Академию Генерального штаба для чтения курса лекций старшему командному составу.',
+         'No modern war can be won unless every part of the army works as a single fighting body, with infantry, '
+         'tanks, artillery and assault aircraft acting on one plan and one radio net. The new training programme '
+         'tears down the old walls between the arms and teaches commanders at every level to time their fire, tank '
+         'breakthroughs and air support to the minute. At the recent combined-arms manoeuvres one promising commander '
+         'of a cavalry-mechanised corps, Konstantin Rokossovsky, stood out: the Commissariat of Defence praised his '
+         'gift for co-ordinating unlike forces on the battlefield and invited him to lecture senior commanders at the '
+         'General Staff Academy.'),
         ('PUSSR_combined_arms_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25,0%§! '
          '\n$MODIFIER_ARMY_ORG_FACTOR$: §G+5,0%§!\nКонстантин Рокоссовский становится доступен в роли советника\n',
@@ -156,11 +185,20 @@ SECTIONS = [
         ('PUSSR_smersh_desc', '$SOV_smersh_desc$', '$SOV_smersh_desc$'),
         ('PUSSR_political_instructors', 'Политинструкторы боевой подготовки', 'Political Instructors of Combat Training'),
         ('PUSSR_political_instructors_desc',
-         'Беседа политрука должна быть такой же частью обучения, как стрельба и строевая. Мы подготовим политических '
-         'инструкторов, которые объяснят бойцу, за что он сражается, и научат его воевать, а не только терпеть.',
-         'A political instructor\'s talk must be as much a part of training as shooting and drill. We will train '
-         'political instructors who will explain to the soldier what he fights for and teach him to fight and not '
-         'merely to endure.'),
+         'Преодолевая прежний разрыв между политическим просвещением и реальной боевой выучкой, институт военных '
+         'комиссаров перестраивается по образцу жёстких американских строевых инструкторов. На полигонах политруки '
+         'отныне лично закаляют новобранцев изнурительной муштрой и психологическим прессингом в условиях, '
+         'максимально приближенных к боевым, одновременно внедряя в программу занятий основы критической теории. '
+         'Вместо механической зубрёжки уставов бойцов учат анализировать классовую природу войны, вскрывать слабые '
+         'места в доктринах империалистических армий и мыслить нестандартно в критической обстановке, превращая '
+         'каждую роту в спаянный, идеологически закалённый и тактически гибкий организм.',
+         'To close the old gap between political education and real combat training, the corps of military commissars '
+         'is remade on the pattern of the hard American drill instructor. On the ranges the political officers now '
+         'temper the recruits themselves, with gruelling drill and pressure in conditions as close to battle as can '
+         'be made, while working the basics of critical theory into the lessons. Instead of learning regulations by '
+         'rote, soldiers learn to analyse the class nature of war, to find the weak points in the doctrines of the '
+         'imperialist armies and to think for themselves when all is at stake, until every company is a close-knit, '
+         'ideologically steeled and tactically supple whole.'),
         ('PUSSR_political_instructors_tt',
          'Изменить §Y$SOV_politicized_military$§! следующим образом: \nСтоимость доктрин: §G-10,0%§! '
          '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15,0%§! \nПрорыв: §G+5,0%§!\n',
@@ -188,43 +226,227 @@ SECTIONS = [
     ('Army decisions and events', [
         ('PUSSR_army_exercises_category', 'Учения по иностранным методикам', 'Exercises after Foreign Methods'),
         ('PUSSR_army_exercises_category_desc',
-         'Изучив чужой опыт, мы можем проверить его на своих войсках. Каждые учения идут 60 дней и стоят политической '
-         'власти и оружия.',
-         'Having studied the experience of others, we can try it on our own troops. Each exercise lasts 60 days and '
-         'costs political power and weapons.'),
+         'Иностранные армии по-разному готовят наступление, организуют прорыв и вводят в бой резервы. На манёврах '
+         'наши командиры опробуют изученные за рубежом приёмы и сравнят их с тем, что предписывают наши уставы. Разбор '
+         'учений покажет, какие положения стоит пересмотреть и какой опыт взять за основу новой общевойсковой '
+         'доктрины.',
+         'Foreign armies each have their own way of preparing an offensive, forcing a breakthrough and bringing up the '
+         'reserves. On manoeuvres our commanders will try what they learned abroad and set it against what our own '
+         'regulations prescribe. The post-mortem will show which rules to rewrite and whose experience should be the '
+         'foundation of the new combined-arms doctrine.'),
+        # the decisions: the author's art text; the change of "Lessons of War" is a line of the consequences (md file, 10 December)
         ('PUSSR_exercise_british', 'Провести учения по британской методике', 'Hold Exercises after the British Method'),
         ('PUSSR_exercise_british_desc',
-         'Стоимость: 50 политической власти, 5000 винтовок, 500 дополнительного оснащения. По завершении «Уроки '
-         'войны»: скорость планирования +10%.',
-         'Cost: 50 political power, 5000 rifles, 500 support equipment. On completion "Lessons of War": planning '
-         'speed +10%.'),
+         'Сумеют ли три дивизии начать наступление в один час, если у каждой свой путь к исходным позициям? '
+         'Британские инструкторы попросят командиров развернуть карты и сверить часы.',
+         'Can three divisions attack at the same hour when each has its own road to the start line? The British '
+         'instructors will ask our commanders to unfold their maps and set their watches.'),
         ('PUSSR_exercise_american', 'Провести учения по американской методике', 'Hold Exercises after the American Method'),
         ('PUSSR_exercise_american_desc',
-         'Стоимость: 50 политической власти, 5000 винтовок, 500 артиллерийских орудий. По завершении «Уроки '
-         'войны»: бронебойность +10%.',
-         'Cost: 50 political power, 5000 rifles, 500 artillery pieces. On completion "Lessons of War": armour '
-         'piercing +10%.'),
+         'Чем измерить огневую мощь полка — числом его орудий или тем, какую броню они способны пробить? '
+         'Американские инструкторы предлагают отложить спор до конца стрельб и вместе осмотреть мишени.',
+         'How do you measure a regiment\'s firepower: by the number of its guns, or by the armour they can pierce? The '
+         'American instructors suggest leaving the argument until the shooting is over and then looking at the targets '
+         'together.'),
         ('PUSSR_exercise_german', 'Провести учения по германской методике', 'Hold Exercises after the German Method'),
         ('PUSSR_exercise_german_desc',
-         'Стоимость: 50 политической власти, 5000 винтовок, 500 лёгких танков. По завершении «Уроки войны»: прорыв '
-         '+10%.',
-         'Cost: 50 political power, 5000 rifles, 500 light tanks. On completion "Lessons of War": breakthrough +10%.'),
+         'Когда вводить в бой танки и как их распределить — собрать в один «кулак» или придать понемногу каждой '
+         'части? Немецкие инструкторы обещают показать ответ на манёврах.',
+         'When should the tanks go in, and how should they be shared out: massed into a single fist, or parcelled out '
+         'to every unit? The German instructors promise to show the answer on manoeuvres.'),
         ('PUSSR_exercise_japanese', 'Провести учения по японской методике', 'Hold Exercises after the Japanese Method'),
         ('PUSSR_exercise_japanese_desc',
-         'Стоимость: 50 политической власти, 7500 винтовок. По завершении «Уроки войны»: скорость пополнения +3,0%.',
-         'Cost: 50 political power, 7500 rifles. On completion "Lessons of War": reinforce rate +3.0%.'),
+         'Что станет с наступлением, если передовые роты выдохнутся на полпути? На японских учениях посредник объявит '
+         'одну из рот выбывшей и засечёт время, за которое её сменит резерв.',
+         'What becomes of an offensive if the leading companies run out of breath halfway? At the Japanese exercises '
+         'an umpire will declare one company out of action and time how long the reserve takes to replace it.'),
+        # while an exercise runs (the design document of the army, 10 December)
+        ('PUSSR_army_exercises_dynamic_modifier', 'Армейские учения', 'Army Exercises'),
+        *[(f'PUSSR_exercise_{_k}_run_tt',
+           'На время учений §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5,0%§!\n'
+           f'[{_tag}.GetName] получает на этот срок столько же фабрик (не меньше одной)\n',
+           'While the exercises run, §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: '
+           f'§R+5.0%§!\n[{_tag}.GetName] receives as many factories for that time (at least one)\n')
+          for _k, _tag in (('british', 'ENG'), ('american', 'USA'), ('german', 'GER'), ('japanese', 'JAP'))],
+        # what the end of the exercises does: one line (the author's md file, 10 December)
+        *[(f'PUSSR_exercise_{_k}_low_tt',
+           f'§Y$PUSSR_lessons_of_war_dynamic_modifier$§! изменятся на: {_ru} §G{_val_ru}§!\n',
+           f'§Y$PUSSR_lessons_of_war_dynamic_modifier$§! changes by: {_en} §G{_val_en}§!\n')
+          for _k, _ru, _val_ru, _en, _val_en in (
+              ('british', 'скорость планирования', '+10%', 'planning speed', '+10%'),
+              ('american', 'бронебойность', '+10%', 'armour piercing', '+10%'),
+              ('german', 'прорыв', '+10%', 'breakthrough', '+10%'),
+              ('japanese', 'скорость пополнения', '+3%', 'reinforce rate', '+3%'))],
         ('pussr.500.t', 'Новая армейская доктрина', 'A New Army Doctrine'),
         ('pussr.500.d',
-         'Штаб закончил работу над новой доктриной. Чужой опыт и наши учения показали, как должна воевать армия '
-         'страны, где фронт растянут на тысячи километров. Остался выбор: какой доктрине следовать, и Георгий Жуков '
-         'возглавит её разработку.',
-         'The staff has finished work on the new doctrine. The experience of others and our own exercises have shown '
-         'how the army of a country whose front runs for thousands of kilometres must fight. One choice is left: which '
-         'doctrine to follow; Georgy Zhukov will head its development.'),
-        ('pussr.500.a', 'Большой план операций.', 'Grand Battle Plan.'),
-        ('pussr.500.b', 'Молниеносная война.', 'Mobile Warfare.'),
-        ('pussr.500.c', 'Превосходство огневой мощи.', 'Superior Firepower.'),
-        ('pussr.500.e', 'Оставить массированный штурм: следующая сухопутная доктрина бесплатно.',
-         'Keep Mass Assault: the next land doctrine is free.'),
+         'Штаб закончил работу над новой доктриной и подготовил несколько альтернатив. Наша армия не может быть всем '
+         'сразу, поэтому от нашего решения зависит, на что мы сделаем основную ставку: крупномасштабное планирование '
+         'операций, ведение «молниеносной войны» при взаимодействии родов войск, акцент на наращивание огневой мощи '
+         'или проведение крупных общевойсковых операций. В ходе учений очень ярко проявился полководческий талант '
+         'генерала Жукова. Ему будет поручена разработка новой доктрины.',
+         'The staff has finished its work on the new doctrine and laid several alternatives before us. Our army cannot '
+         'be everything at once, so our decision settles where we place the main stake: planning operations on the '
+         'grand scale, waging a lightning war with all arms working together, piling up firepower, or mounting great '
+         'combined-arms offensives. The exercises revealed a real gift for command in General Zhukov. He will be '
+         'charged with working out the new doctrine.'),
+        ('pussr.500.a', 'Большой план операций', 'Grand Battle Plan'),
+        ('PUSSR_ev500_a_tt',
+         'Главная армейская доктрина будет заменена на §Y«Большой план операций»§!. Георгий Жуков становится доступен '
+         'в роли советника как эксперт по этой доктрине.\n',
+         'The main army doctrine will be replaced with §YGrand Battle Plan§!. Georgy Zhukov becomes available as an '
+         'adviser and an expert in this doctrine.\n'),
+        ('pussr.500.b', 'Молниеносная война', 'Mobile Warfare'),
+        ('PUSSR_ev500_b_tt',
+         'Главная армейская доктрина будет заменена на §Y«Молниеносную войну»§!. Георгий Жуков становится доступен в '
+         'роли советника как эксперт по этой доктрине.\n',
+         'The main army doctrine will be replaced with §YMobile Warfare§!. Georgy Zhukov becomes available as an '
+         'adviser and an expert in this doctrine.\n'),
+        ('pussr.500.c', 'Превосходство огневой мощи', 'Superior Firepower'),
+        ('PUSSR_ev500_c_tt',
+         'Главная армейская доктрина будет заменена на §Y«Превосходство огневой мощи»§!. Георгий Жуков становится '
+         'доступен в роли советника как эксперт по этой доктрине.\n',
+         'The main army doctrine will be replaced with §YSuperior Firepower§!. Georgy Zhukov becomes available as an '
+         'adviser and an expert in this doctrine.\n'),
+        ('pussr.500.e', 'Усовершенствовать массированный штурм', 'Refine Mass Assault'),
+        ('PUSSR_ev500_e_tt',
+         'Массированный штурм остаётся главной армейской доктриной. Открывается возможность выбрать одну подчинённую '
+         'доктрину. Георгий Жуков становится доступен в роли советника.\n',
+         'Mass Assault remains the main army doctrine. One doctrine beneath it may be chosen. Georgy Zhukov becomes '
+         'available as an adviser.\n'),
+    ]),
+    # the reports after the exercises (the author's md file, 10 December): 501 British, 502 American, 503 German,
+    # 504 Japanese; one title; the text is a despatch for the Politburo
+    ('Army reports from the exercises', [
+        ('PUSSR_report_title', 'Сводка с учений', 'Report from the Exercises'),
+        ('pussr.501.t', '$PUSSR_report_title$', '$PUSSR_report_title$'),
+        ('pussr.501.d',
+         'В ходе тактических манёвров под Псковом наступление группы «Красных» затормозилось перед глубоко '
+         'эшелонированной обороной «Синих», когда дневные атаки с ходу натыкались на плотный заградительный огонь и '
+         'минные поля. Применив новую методику штабной подготовки, начальник штаба стрелкового полка капитан Волков '
+         'организовал детальную разведку рубежей, составил поминутный график взаимодействия и под покровом ночи скрытно '
+         'вывел ударные батальоны через разминированные сапёрами проходы. На рассвете, строго по фазам плана, пехота при '
+         'поддержке тяжёлых танков и артиллерии стремительно заняла ключевые высоты и мгновенно закрепилась на них, '
+         'сорвав контратаку резервов «Синих» и обеспечив «Красным» полную победу.\n\n'
+         'На закрытом разборе приглашённые британские военные специалисты высоко оценили дисциплину войск и точность '
+         'выполнения штабного замысла, отметив образцовую слаженность всех родов войск. По итогам учений признано, что '
+         'прежняя практика поспешных атак без должной разведки, инженерной подготовки и координации ведёт к '
+         'неоправданным потерям и потере темпа. Отныне подготовка РККА переводится на углублённое штабное планирование '
+         'операций, отработку ночных действий, тесную увязку пехоты с сапёрами и тяжёлыми танками поддержки, а также '
+         'быстрое инженерное закрепление на захваченных рубежах. Кроме того, ночные марши и преодоление заграждений в '
+         'ходе манёвров позволили выявить ряд конструктивных недочётов и наметить доработки пехотного и инженерного '
+         'снаряжения — в частности, по улучшению приборов ночного ориентирования, средств связи в батальонном звене и '
+         'бронирования штурмовых машин.',
+         'On tactical manoeuvres near Pskov the Red force stalled before the deep defences of the Blue side: daylight '
+         'attacks off the march ran straight into heavy barrage fire and minefields. Using the new method of staff '
+         'work, Captain Volkov, chief of staff of a rifle regiment, had the lines reconnoitred in detail, drew up a '
+         'timetable of co-operation to the minute and under cover of night slipped his assault battalions through lanes '
+         'cleared by the sappers. At dawn, phase by phase according to plan, the infantry with heavy tanks and artillery '
+         'swiftly seized the key heights and dug in at once, wrecking the counterattack of the Blue reserves and giving '
+         'the Reds complete victory.\n\n'
+         'At the closed post-mortem the invited British specialists praised the discipline of the troops and the '
+         'exactness with which the staff design was carried out, and noted the model co-operation of all arms. The '
+         'exercises showed that our old habit of hasty attacks without proper reconnaissance, engineer preparation or '
+         'co-ordination costs needless losses and loses the pace. From now on the Red Army will train in thorough staff '
+         'planning, night operations, close teamwork of infantry with sappers and heavy support tanks, and quick '
+         'digging-in on captured ground. The night marches and obstacle crossings also exposed a number of design '
+         'faults and pointed to improvements in infantry and engineer equipment, above all better night navigation '
+         'aids, signals at battalion level and armour for assault vehicles.'),
+        ('pussr.501.a', 'Армия работает как часы!', 'The army runs like clockwork!'),
+        ('pussr.502.t', '$PUSSR_report_title$', '$PUSSR_report_title$'),
+        ('pussr.502.d',
+         'В ходе артиллерийско-стрелковых манёвров под Лугой наступление группы «Красных» захлебнулось перед глубоко '
+         'эшелонированным укрепрайоном «Синих», когда попытка прорвать оборону традиционным затяжным огневым валом лишь '
+         'раскрыла направление удара и позволила противнику подтянуть резервы. Действуя по новой методике, начальник '
+         'артиллерии дивизии майор Соколов по радиосвязи от передовых наблюдателей мгновенно перенацелил все дивизионы '
+         'и приданные миномётные батареи, обрушив на ключевой узел обороны «Синих» одновременный залп с разных '
+         'дистанций. Внезапный огневой шквал за несколько минут полностью подавил батареи и штаб обороняющихся, позволив '
+         'пехоте и танкам «Красных» занять позиции практически без потерь и при бесперебойном подвозе боеприпасов '
+         'автотранспортом.\n\n'
+         'На закрытом разборе приглашённые американские военные специалисты высоко оценили точность расчётов и '
+         'слаженность работы артиллеристов, отметив образцовую организацию огневого поражения. По итогам учений признано, '
+         'что прежняя практика шаблонной артподготовки по площадям и негибкой, перегруженной обозами системы снабжения '
+         'ведёт к колоссальному перерасходу снарядов и срыву темпов наступления. Отныне подготовка РККА переводится на '
+         'централизованное управление огнём по вызовам передовых корректировщиков, максимальное насыщение войск '
+         'средствами поддержки и создание моторизованных тыловых служб. Кроме того, интенсивная стрельба и марши в ходе '
+         'манёвров позволили выявить ряд технических недочётов и наметить доработки конструкции орудий и тягачей — в '
+         'частности, по повышению живучести стволов, упрощению прицельных приспособлений и унификации узлов ходовой части '
+         'для ускорения полевого ремонта.',
+         'On gunnery and infantry manoeuvres near Luga the Red attack choked before the deep fortified zone of the Blue '
+         'side: trying to break through with the old, drawn-out creeping barrage only gave away the direction of the '
+         'blow and let the enemy bring up reserves. Working the new way, Major Sokolov, the divisional artillery chief, '
+         'took calls by radio from forward observers, switched every battalion and attached mortar battery at once and '
+         'dropped a simultaneous salvo from several ranges on the key point of the Blue defence. Within minutes the '
+         'sudden storm of fire had silenced the defenders\' batteries and headquarters, and the Red infantry and tanks '
+         'took the positions almost without loss, with lorries keeping the shells coming.\n\n'
+         'At the closed post-mortem the invited American specialists praised the accuracy of the firing data and the '
+         'teamwork of the gunners, and called the organisation of fire exemplary. The exercises showed that routine '
+         'area bombardment and a stiff supply system weighed down by wagon trains waste shells on a colossal scale and '
+         'wreck the pace of an attack. From now on the Red Army will train in centralised fire control on the calls of '
+         'forward spotters, the fullest provision of support weapons and motorised rear services. The heavy firing and '
+         'marching also exposed technical faults and pointed to improvements in guns and tractors: longer barrel life, '
+         'simpler sights and common running-gear parts for faster field repairs.'),
+        ('pussr.502.a', 'Воюем металлом, а не людьми!', 'Fight with steel, not with men!'),
+        ('pussr.503.t', '$PUSSR_report_title$', '$PUSSR_report_title$'),
+        ('pussr.503.d',
+         'В ходе манёвров под Бобруйском наступающая группа «Красных» увязла под плотным огнём противотанковой обороны '
+         '«Синих», неся потери при попытке лобовой атаки в одном строю с пехотой. Вопреки прежним инструкциям командир '
+         '2-й танковой роты старший лейтенант Громов по радиосвязи собрал взводы в единый ударный клин, оторвался от '
+         'залёгших стрелковых цепей и на максимальной скорости обошёл узел сопротивления с фланга. Стремительно '
+         'прорвавшись в тыл «Синих» при поддержке пикировщиков, рота разгромила штаб дивизии и перерезала линии связи, '
+         'парализовав управление противника и обеспечив «Красным» досрочную победу.\n\n'
+         'На закрытом разборе приглашённые германские специалисты дали действиям танкистов высочайшую оценку, отметив '
+         'образцовое исполнение глубокого прорыва. По итогам манёвров признано, что прежнее распыление танков по '
+         'стрелковым частям лишает их главного козыря — скорости и ударной мощи. Отныне подготовка РККА переводится на '
+         'массированное применение танковых соединений, полную радиофикацию машин, тесное взаимодействие с мотопехотой и '
+         'авиацией, а также поощрение инициативы командиров на местах. Кроме того, жёсткая эксплуатация техники в ходе '
+         'учений позволила выявить узкие места и наметить конкретные доработки конструкции самих танков — в частности, '
+         'по улучшению обзорности, эргономики башни и надёжности ходовой части на высоких скоростях.',
+         'On manoeuvres near Bobruisk the attacking Red force bogged down under the heavy fire of the Blue anti-tank '
+         'defence, losing machines in a frontal attack made in one line with the infantry. Against the old '
+         'instructions, Senior Lieutenant Gromov, commanding the 2nd Tank Company, gathered his platoons by radio into '
+         'a single wedge, left the pinned riflemen behind and swept round the strongpoint on its flank at full speed. '
+         'Bursting into the Blue rear with dive-bombers overhead, the company smashed a divisional headquarters and cut '
+         'the signal lines, paralysing the enemy\'s command and winning the Reds an early victory.\n\n'
+         'At the closed post-mortem the invited German specialists gave the tank crews the highest marks and called the '
+         'deep breakthrough exemplary. The manoeuvres showed that scattering tanks among rifle units throws away their '
+         'chief trump: speed and striking power. From now on the Red Army will train in the massed use of tank '
+         'formations, a radio in every machine, close work with motorised infantry and aircraft, and initiative by '
+         'commanders on the spot. Hard use of the machines also exposed weak points and pointed to changes in the tanks '
+         'themselves, above all better vision, a roomier turret layout and running gear that holds up at high speed.'),
+        ('pussr.503.a', 'Собираем танки в «кулаки»!', 'Mass the tanks into fists!'),
+        ('pussr.504.t', '$PUSSR_report_title$', '$PUSSR_report_title$'),
+        ('pussr.504.d',
+         'В ходе полевых манёвров в Приморье наступление группы «Красных» оказалось под угрозой срыва: из-за распутицы и '
+         'условных ударов авиации «Синих» колонны снабжения отстали, а войска остались без горячего питания и '
+         'боеприпасов для тяжёлой артиллерии. Действуя по новой методике, командир стрелкового батальона капитан Морозов '
+         'перевёл подразделения на строжайшую экономию патронов, организовал скрытный ночной марш-бросок по сопкам без '
+         'обозов и силами штурмовых групп просочился в стыки обороны «Синих». На рассвете батальон стремительно '
+         'перегруппировался и внезапным рукопашно-гранатным ударом захватил господствующие высоты и склады противника, '
+         'обеспечив «Красным» полную победу.\n\n'
+         'На закрытом разборе приглашённые японские военные инструкторы высоко оценили выносливость, стойкость и '
+         'наступательный порыв бойцов, отметив образцовую скорость перегруппировки в сложных условиях. По итогам учений '
+         'признано, что чрезмерная зависимость частей от громоздких тылов и ожидание подвоза припасов сковывают '
+         'инициативу и лишают войска подвижности. Отныне подготовка РККА дополняется усиленной физической закалкой '
+         'личного состава, обучением действиям в полном отрыве от баз снабжения, отработкой ночных штурмов и воспитанием '
+         'высочайшего боевого духа, позволяющего бойцам переламывать ход боя даже при остром дефиците ресурсов. Кроме '
+         'того, многодневный переход по пересечённой местности в ходе манёвров позволил выявить ряд конструктивных '
+         'недочётов и наметить доработки пехотного вооружения и экипировки — в частности, по снижению веса носимого '
+         'боекомплекта, повышению надёжности ручных гранат в сырости и улучшению эргономики походного снаряжения бойца.',
+         'On field manoeuvres in the Maritime Province the Red offensive came close to failing: thaw mud and the '
+         'notional air strikes of the Blue side left the supply columns far behind, and the troops had neither hot food '
+         'nor shells for the heavy guns. Working the new way, Captain Morozov, commanding a rifle battalion, put his men '
+         'on the strictest ration of cartridges, led them on a covert night march over the hills without their wagons '
+         'and slipped assault groups through the seams of the Blue defence. At dawn the battalion regrouped swiftly and '
+         'with a sudden charge of bayonets and grenades took the commanding heights and the enemy\'s stores, giving the '
+         'Reds complete victory.\n\n'
+         'At the closed post-mortem the invited Japanese instructors praised the endurance, steadiness and attacking '
+         'spirit of the soldiers and called the speed of regrouping in hard conditions exemplary. The exercises showed '
+         'that leaning too heavily on a cumbersome rear and waiting for supplies fetters initiative and robs troops of '
+         'mobility. From now on Red Army training adds harder physical conditioning, action far from supply bases, night '
+         'assaults and the fostering of a fighting spirit that lets soldiers turn a battle even when everything runs '
+         'short. The long march over broken country also exposed design faults and pointed to changes in infantry '
+         'weapons and kit, above all a lighter load of ammunition, hand grenades that stay reliable in the damp and more '
+         'comfortable field gear.'),
+        ('pussr.504.a', 'Дух красноармейца не сломить!', 'The Red Army man\'s spirit cannot be broken!'),
     ]),
 ]

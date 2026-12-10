@@ -94,6 +94,98 @@ PUSSR_lessons_of_war_effect = {
 }
 
 ###############################################################################
+# The exercises after the foreign methods (the author, 10 December): while one runs, "Army Exercises" adds +5% consumer
+# goods, and the partner gets as many civilian factories as that 5% takes from us - at least one (the author's answer).
+# The factories are the vanilla off-site ones, given and taken back as in common/decisions/BUL.txt (arms purchase).
+# The game takes consumer goods as "expected value of the law x modifiers" of the civilian and military factories.
+###############################################################################
+PUSSR_exercise_start_effect = {
+	if = {
+		limit = { NOT = { has_variable = PUSSR_ex_cg } }
+		set_variable = { PUSSR_ex_cg = 0 }
+	}
+	add_to_variable = { PUSSR_ex_cg = 0.05 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_army_exercises_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = PUSSR_army_exercises_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+	# PUSSR_ex_n: how many factories the 5% takes now
+	set_variable = { PUSSR_ex_n = num_of_civilian_factories }
+	add_to_variable = { PUSSR_ex_n = num_of_military_factories }
+	multiply_variable = { PUSSR_ex_n = modifier@consumer_goods_expected_value }
+	multiply_variable = { PUSSR_ex_n = 0.05 }
+	round_variable = PUSSR_ex_n
+	clamp_variable = { var = PUSSR_ex_n min = 1 }
+}
+
+PUSSR_exercise_stop_effect = {
+	add_to_variable = { PUSSR_ex_cg = -0.05 }
+	if = {
+		limit = { check_variable = { PUSSR_ex_cg < 0.01 } }
+		set_variable = { PUSSR_ex_cg = 0 }
+		remove_dynamic_modifier = { modifier = PUSSR_army_exercises_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+PUSSR_exercise_british_start_effect = {
+	PUSSR_exercise_start_effect = yes
+	set_variable = { PUSSR_ex_n_british = PUSSR_ex_n }
+	ENG = { for_loop_effect = { end = SOV.PUSSR_ex_n_british add_offsite_building = { type = industrial_complex level = 1 } } }
+}
+PUSSR_exercise_british_stop_effect = {
+	PUSSR_exercise_stop_effect = yes
+	if = {
+		limit = { country_exists = ENG }
+		ENG = { for_loop_effect = { end = SOV.PUSSR_ex_n_british add_offsite_building = { type = industrial_complex level = -1 } } }
+	}
+	set_variable = { PUSSR_ex_n_british = 0 }
+}
+
+PUSSR_exercise_american_start_effect = {
+	PUSSR_exercise_start_effect = yes
+	set_variable = { PUSSR_ex_n_american = PUSSR_ex_n }
+	USA = { for_loop_effect = { end = SOV.PUSSR_ex_n_american add_offsite_building = { type = industrial_complex level = 1 } } }
+}
+PUSSR_exercise_american_stop_effect = {
+	PUSSR_exercise_stop_effect = yes
+	if = {
+		limit = { country_exists = USA }
+		USA = { for_loop_effect = { end = SOV.PUSSR_ex_n_american add_offsite_building = { type = industrial_complex level = -1 } } }
+	}
+	set_variable = { PUSSR_ex_n_american = 0 }
+}
+
+PUSSR_exercise_german_start_effect = {
+	PUSSR_exercise_start_effect = yes
+	set_variable = { PUSSR_ex_n_german = PUSSR_ex_n }
+	GER = { for_loop_effect = { end = SOV.PUSSR_ex_n_german add_offsite_building = { type = industrial_complex level = 1 } } }
+}
+PUSSR_exercise_german_stop_effect = {
+	PUSSR_exercise_stop_effect = yes
+	if = {
+		limit = { country_exists = GER }
+		GER = { for_loop_effect = { end = SOV.PUSSR_ex_n_german add_offsite_building = { type = industrial_complex level = -1 } } }
+	}
+	set_variable = { PUSSR_ex_n_german = 0 }
+}
+
+PUSSR_exercise_japanese_start_effect = {
+	PUSSR_exercise_start_effect = yes
+	set_variable = { PUSSR_ex_n_japanese = PUSSR_ex_n }
+	JAP = { for_loop_effect = { end = SOV.PUSSR_ex_n_japanese add_offsite_building = { type = industrial_complex level = 1 } } }
+}
+PUSSR_exercise_japanese_stop_effect = {
+	PUSSR_exercise_stop_effect = yes
+	if = {
+		limit = { country_exists = JAP }
+		JAP = { for_loop_effect = { end = SOV.PUSSR_ex_n_japanese add_offsite_building = { type = industrial_complex level = -1 } } }
+	}
+	set_variable = { PUSSR_ex_n_japanese = 0 }
+}
+
+###############################################################################
 # Focus 63: the choice of the main army doctrine (the event pussr.500 calls these; the tests call them directly).
 # set_grand_doctrine changes the doctrine at once, without the experience it costs in the normal way. Zhukov (the
 # theorist) is an expert of Mass Assault in vanilla; he becomes an expert of the doctrine that is chosen.

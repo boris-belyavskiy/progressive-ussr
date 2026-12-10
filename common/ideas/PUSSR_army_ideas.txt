@@ -1,31 +1,9 @@
 ###############################################################################
 # Progressive USSR - army direction: spirits.
-#   PUSSR_foreign_study_ns        the debt of studying a foreign experience (focuses 59-62): +5% consumer goods while
-#                                 the focus lasts, as the vanilla SOV_military_reorganization_ns
-#   PUSSR_exercise_american_ns    hidden: armour piercing +10% (the American exercises), shown as text in the
+#   PUSSR_exercise_american_ns   hidden: armour piercing +10% (the American exercises), shown as text in the
 #                                 spirit "Lessons of War" (PUSSR_GetLessonsEquipmentLines)
 ###############################################################################
 ideas = {
-	country = {
-		# focuses 59-62: from the start of the focus to its end
-		PUSSR_foreign_study_ns = {
-			picture = generic_army_problems
-			removal_cost = -1
-
-			allowed = {
-				always = no # added by the focus
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				consumer_goods_factor = 0.05
-			}
-		}
-	}
-
 	hidden_ideas = {
 		PUSSR_exercise_american_ns = {
 			removal_cost = -1

@@ -11,16 +11,29 @@ COPIES = [
     ('PUSSR_annex_tannu_tuva', 'SOV_annex_tannu_tuva'),
 ]
 
+# copies whose description is ours (the author's text in SECTIONS below)
+OWN_DESC = {'PUSSR_annex_tannu_tuva'}
+
 _COPY_ROWS = []
 for _ours, _van in COPIES:
     _COPY_ROWS.append((_ours, f'${_van}$', f'${_van}$'))
-    _COPY_ROWS.append((f'{_ours}_desc', f'${_van}_desc$', f'${_van}_desc$'))
+    if _ours not in OWN_DESC:
+        _COPY_ROWS.append((f'{_ours}_desc', f'${_van}_desc$', f'${_van}_desc$'))
 
 _INTRO = ('$PUSSR_comintern_intro$\n', '$PUSSR_comintern_intro$\n')
 
 SECTIONS = [
     ('Diplomacy focuses', _COPY_ROWS + [
-        ('PUSSR_civilian_attache_corps', 'Расширить корпус гражданских атташе', 'Expand the Corps of Civilian Attachés'),
+        ('PUSSR_annex_tannu_tuva_desc',
+         'Братский тувинский народ доказал свою преданность делу социализма, и пришло время закрепить наш нерушимый '
+         'союз на государственном уровне, приняв Танну-Туву в состав Советского Союза. Её жители станут полноправными '
+         'гражданами СССР и получат широкий доступ к современной системе образования и здравоохранения, а масштабные '
+         'союзные инвестиции уже запланированы для ускоренного промышленного и культурного развития региона.',
+         'The brotherly Tuvan people have proved their devotion to the cause of socialism, and the time has come to '
+         'seal our unbreakable union in law by receiving Tannu Tuva into the Soviet Union. Its people will become '
+         'full citizens of the USSR with wide access to modern schools and medicine, and large Union investments are '
+         'already planned to speed up the industry and culture of the region.'),
+        ('PUSSR_civilian_attache_corps','Расширить корпус гражданских атташе', 'Expand the Corps of Civilian Attachés'),
         ('PUSSR_civilian_attache_corps_desc',
          'Военный атташе видит казармы и полигоны, а гражданский — заводы, университеты и газеты. Мы откроем при '
          'посольствах отделы по науке, культуре и торговле: они будут знать страну изнутри и находить в ней друзей.',
