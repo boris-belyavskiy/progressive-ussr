@@ -374,6 +374,8 @@ APPROVED_ART = (
      'gfx/interface/goals/focus_PUSSR_central_asia_logistics.dds', (100, 88)),
     ('Блок решений — Коминтерн.png',
      'gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds', (114, 101)),
+    ('Эмблема КБ — ЦКБ-4.png',
+     'gfx/interface/ideas/PUSSR_tskb4.dds', (64, 64)),
     ('Гарнизон — Советская культурная интеграция.png',
      'gfx/interface/occupation/PUSSR_cultural_integration.dds', (30, 30)),
     ('Модификатор — План социалистического развития.png',

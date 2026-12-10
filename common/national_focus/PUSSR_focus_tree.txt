@@ -5670,7 +5670,7 @@ focus = {
 }
 
 
-# 99. Offensive Maritime Strategy (35 days) - the vanilla focus SOV_offensive_maritime_strategy, the rewards word for word, then our spirit; skipped if the vanilla one is done
+# 99. Offensive Maritime Strategy (35 days) - the vanilla focus SOV_offensive_maritime_strategy, the rewards word for word (the Kronshtadt replaced by the "Vladimir Lenin" class, 10 December), then our spirit; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_offensive_maritime_strategy
 	icon = GFX_SOV_offensive_maritime_strategy_ccp_2d_sov_compatibility
@@ -5731,51 +5731,9 @@ focus = {
 					category = bc_tech	
 				}
 			}
-			else = {
-				create_equipment_variant = {
-					name = "Kronshtadt Class"		
-					type = ship_hull_heavy_2
-					name_group = SOV_BC_HISTORICAL
-					parent_version = 0
-					allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-					modules = {
-						fixed_ship_battery_slot = ship_heavy_battery_1
-						fixed_ship_anti_air_slot = ship_anti_air_1
-						fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = heavy_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_1
-						fixed_ship_armor_slot = ship_armor_bc_2
-						front_1_custom_slot = ship_heavy_battery_1
-						mid_1_custom_slot = ship_secondaries_1
-						mid_2_custom_slot = ship_anti_air_1
-						rear_1_custom_slot = ship_airplane_launcher_1
-					}
-				}
-
-				#Line Production
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_heavy_2
-						creator = "SOV"
-						version_name = "Kronshtadt Class"
-					}
-					requested_factories = 1
-					progress = 0.50
-					amount = 1 #Tooltip purposes
-				}
-
-				#Line Production
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_heavy_2
-						creator = "SOV"
-						version_name = "Kronshtadt Class"
-					}
-					requested_factories = 1
-					progress = 0.35
-					amount = 1
-				}
+			else = { # instead of the Kronshtadt: four "Vladimir Lenin" at 65% (the author's md file, 10 December)
+				custom_effect_tooltip = PUSSR_vladimir_lenin_tt
+				hidden_effect = { PUSSR_vladimir_lenin_effect = yes }
 			}
 		}
 		hidden_effect = {
@@ -6360,6 +6318,20 @@ focus = {
 		custom_effect_tooltip = PUSSR_floating_airfields_tt
 		hidden_effect = {
 			PUSSR_navy_carrier_effect = yes
+		}
+		# four "Karl Marx" carriers of TsKB-4 at 65% (the author's md file, 10 December)
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			custom_effect_tooltip = PUSSR_karl_marx_tt
+			hidden_effect = { PUSSR_karl_marx_effect = yes }
+		}
+		else = {
+			add_tech_bonus = {
+				name = PUSSR_floating_airfields_doctrine
+				bonus = 1.0
+				uses = 1
+				category = cv_tech
+			}
 		}
 	}
 }

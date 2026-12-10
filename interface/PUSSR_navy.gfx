@@ -1,0 +1,7 @@
+spriteTypes = {
+	# the emblem of TsKB-4 (approved artwork G-145; make_icons.py), the size of the vanilla emblems of design bureaus
+	spriteType = {
+		name = "GFX_idea_PUSSR_tskb4"
+		texturefile = "gfx/interface/ideas/PUSSR_tskb4.dds"
+	}
+}

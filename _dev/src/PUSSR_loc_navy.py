@@ -69,11 +69,41 @@ SECTIONS = [
          'The carrier ceases to be an auxiliary ship of the battle fleet: it becomes an airfield that can be sent '
          'where there is no airstrip at all. We need roomier decks, and the yards have to learn to build such ships '
          'faster and cheaper.'),
+        ('PUSSR_vladimir_lenin_tt',
+         'На верфях закладываются §Y4§! тяжёлых корабля типа §YVladimir Lenin§! (готовность §Y65%§!) по лучшим '
+         'изученным технологиям\n',
+         '§Y4§! heavy ships of the §YVladimir Lenin§! class are laid down (§Y65%§! complete), designed with the best '
+         'technology we have\n'),
+        ('PUSSR_karl_marx_tt',
+         'На верфях закладываются §Y4§! авианосца типа §YKarl Marx§! (готовность §Y65%§!) по проекту §YЦКБ-4§!\n',
+         '§Y4§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n'),
         ('PUSSR_floating_airfields_tt',
          'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \n§YАвианосец§!: £GFX_production_cost '
          'стоимость производства: §G-10%§! \nВместимость палубы авианосца: §G+10§!\n',
          'Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \n§YCarrier§!: £GFX_production_cost Production Cost: '
          '§G-10%§! \nCarrier Deck Capacity: §G+10§!\n'),
+    ]),
+
+    # ids of the game read back by meta_effect (common/scripted_localisation/PUSSR_navy_scripted_loc.txt): the same in
+    # both languages, never shown to the player
+    ('Navy: module ids for the ship classes', [
+        (f'PUSSR_mod_{_k}', _v, _v) for _k, _v in (
+            ('empty', 'empty'),
+            ('radar_1', 'ship_radar_1'), ('radar_2', 'ship_radar_2'), ('radar_3', 'ship_radar_3'),
+            ('radar_4', 'ship_radar_4'),
+            ('secondaries_1', 'ship_secondaries_1'), ('secondaries_2', 'ship_secondaries_2'),
+            ('dp_2', 'dp_ship_secondaries_2'), ('dp_3', 'dp_ship_secondaries_3'), ('dp_4', 'dp_ship_secondaries_4'),
+            ('hull_2', '2'), ('hull_3', '3'), ('hull_modern', 'modern'),
+            ('cv_engine_3', 'carrier_ship_engine_3'), ('cv_engine_4', 'carrier_ship_engine_4'),
+            ('cv_engine_nuclear', 'carrier_ship_nuclear_engine_1'),
+        )
+    ]),
+
+    ('Navy: design bureaus', [
+        # TsKB-4 (the author's md file, 10 December)
+        ('PUSSR_tskb4_organization', 'ЦКБ-4', 'TsKB-4'),
+        ('PUSSR_mio_trait_carrier_specialists', 'Специалисты по авианосцам', 'Carrier Specialists'),
+        ('PUSSR_mio_trait_escort_series', 'Серийная постройка кораблей охранения', 'Series Production of Escorts'),
     ]),
 
     ('Navy: the spirit and the conditions', [

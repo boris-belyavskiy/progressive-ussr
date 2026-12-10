@@ -1269,7 +1269,32 @@
  PUSSR_navy_facility_sevastopol_tt:0 "An §Yexperimental naval facility§! is built in Sevastopol, unless another facility stands there\n"
  PUSSR_floating_airfields_doctrine:0 "Floating Airfields Doctrine"
  PUSSR_floating_airfields_doctrine_desc:0 "The carrier ceases to be an auxiliary ship of the battle fleet: it becomes an airfield that can be sent where there is no airstrip at all. We need roomier decks, and the yards have to learn to build such ships faster and cheaper."
+ PUSSR_vladimir_lenin_tt:0 "§Y4§! heavy ships of the §YVladimir Lenin§! class are laid down (§Y65%§! complete), designed with the best technology we have\n"
+ PUSSR_karl_marx_tt:0 "§Y4§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n"
  PUSSR_floating_airfields_tt:0 "Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \n§YCarrier§!: £GFX_production_cost Production Cost: §G-10%§! \nCarrier Deck Capacity: §G+10§!\n"
+
+ # Navy: module ids for the ship classes
+ PUSSR_mod_empty:0 "empty"
+ PUSSR_mod_radar_1:0 "ship_radar_1"
+ PUSSR_mod_radar_2:0 "ship_radar_2"
+ PUSSR_mod_radar_3:0 "ship_radar_3"
+ PUSSR_mod_radar_4:0 "ship_radar_4"
+ PUSSR_mod_secondaries_1:0 "ship_secondaries_1"
+ PUSSR_mod_secondaries_2:0 "ship_secondaries_2"
+ PUSSR_mod_dp_2:0 "dp_ship_secondaries_2"
+ PUSSR_mod_dp_3:0 "dp_ship_secondaries_3"
+ PUSSR_mod_dp_4:0 "dp_ship_secondaries_4"
+ PUSSR_mod_hull_2:0 "2"
+ PUSSR_mod_hull_3:0 "3"
+ PUSSR_mod_hull_modern:0 "modern"
+ PUSSR_mod_cv_engine_3:0 "carrier_ship_engine_3"
+ PUSSR_mod_cv_engine_4:0 "carrier_ship_engine_4"
+ PUSSR_mod_cv_engine_nuclear:0 "carrier_ship_nuclear_engine_1"
+
+ # Navy: design bureaus
+ PUSSR_tskb4_organization:0 "TsKB-4"
+ PUSSR_mio_trait_carrier_specialists:0 "Carrier Specialists"
+ PUSSR_mio_trait_escort_series:0 "Series Production of Escorts"
 
  # Navy: the spirit and the conditions
  PUSSR_red_fleet_dynamic_modifier:0 "$SOV_the_red_fleet_dynamic_modifier$"

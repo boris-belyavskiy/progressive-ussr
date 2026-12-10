@@ -315,6 +315,45 @@ def check_slot_copies(ours):
                     err(f'{rel(p)}: {name} belongs to the template _dev/src/PUSSR_decisions_diplomacy.txt')
 
 
+def check_meta_effects(own):
+    """meta_effect (10.12.2026, the ship classes): every [X] of its text is given as a parameter, and debug = yes (for
+    a test run only) is not left in the mod."""
+    for p, tree in own.items():
+        for k, o, v, l in walk(tree):
+            if k != 'meta_effect' or not isinstance(v, list):
+                continue
+            params = {kk for kk, _o, _v, _l in v if kk not in ('text', 'debug')}
+            used = set()
+            for kk, _o, vv, _l in walk(first(v, 'text', [])):
+                for s in (kk, vv):
+                    if isinstance(s, str):
+                        used.update(re.findall(r'\[(\w+)\]', s))
+            for x in sorted(used - params):
+                err(f'{rel(p)}:{l}: meta_effect uses [{x}] but does not give it')
+            if first(v, 'debug') == 'yes':
+                err(f'{rel(p)}:{l}: meta_effect with debug = yes is left in')
+
+
+def check_organisations(own, game):
+    """Every design bureau named by script (mio:...) exists in the mod or in the game (10.12.2026, TsKB-4)."""
+    names = db_names(game, os.path.join('military_industrial_organization', 'organizations'), '')
+    for p, tree in own.items():
+        if rel(p).startswith('common/military_industrial_organization/'):
+            names.update(k for k, o, v, l in tree if isinstance(v, list))
+    for p, tree in own.items():
+        for k, o, v, l in walk(tree):
+            if isinstance(v, str) and v.startswith('mio:') and v[4:] not in names:
+                err(f'{rel(p)}:{l}: unknown design bureau {v}')
+
+
+def check_offsite_factories(own):
+    """Factories lent for a time (the exercises, 10.12.2026) are taken back: as many -1 as +1 per file."""
+    for p, tree in own.items():
+        levels = [first(v, 'level') for k, o, v, l in walk(tree) if k == 'add_offsite_building' and isinstance(v, list)]
+        if levels and 'on_actions' not in rel(p) and levels.count('1') != levels.count('-1'):
+            err(f'{rel(p)}: {levels.count("1")} add_offsite_building +1 but {levels.count("-1")} that take them back')
+
+
 def check_test_hooks(ours):
     """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
     by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
@@ -851,6 +890,9 @@ def main():
     check_raw_conditions(ours, game)
     check_scripted_guis(ours)
     check_slot_copies(ours)
+    check_meta_effects(own)
+    check_organisations(own, game)
+    check_offsite_factories(own)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()
@@ -1190,6 +1232,13 @@ def main():
                         err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
     if ('NSB_Soviet.txt', 'GetPUSSRParanoiaPicture') not in picture_calls:
         err('events/NSB_Soviet.txt: our picture of the start of the paranoia is gone (run build.py)')
+    # design bureaus: the name of the bureau and of every trait of its own is a text of ours
+    for p, tree in ours('common/military_industrial_organization').items():
+        for org, o, body, l in tree:
+            need.add(org)
+            for k, o2, v, l2 in walk(body):
+                if k in ('initial_trait', 'add_trait') and first(v, 'name'):
+                    need.add(first(v, 'name'))
     for p, tree in ours('common/map_modes').items():
         for name, o, v, l in first(tree, 'scripted_map_modes', []):
             up = 'MAPMODE_' + name.upper()

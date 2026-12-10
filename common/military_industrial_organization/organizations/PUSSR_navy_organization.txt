@@ -1,0 +1,49 @@
+###############################################################################
+# Progressive USSR - navy direction: design bureaus (military industrial organisations).
+#
+# TsKB-4 (the author's md file, 10 December 2026): the Soviet bureau of carriers, there from the first day. Built on the
+# same template as the American Newport News Shipbuilding (generic_task_force_ship_organization: carriers, cruisers,
+# destroyers, its two branches of upgrades) with the same two additions of its own as in
+# USA_organization.txt (USA_newport_news_shipbuilding_organization): carrier specialists from the start and the series
+# production of escorts in the top row. Focus 106 "Floating Airfields" gives it the Karl Marx class
+# (PUSSR_karl_marx_effect). The icon: the approved emblem G-145 (make_icons.py), interface/PUSSR_navy.gfx.
+###############################################################################
+PUSSR_tskb4_organization = {
+	include = generic_task_force_ship_organization
+	icon = GFX_idea_PUSSR_tskb4
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	initial_trait = {
+		name = PUSSR_mio_trait_carrier_specialists
+
+		limit_to_equipment_type = {
+			carrier
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+
+	add_trait = {
+		token = PUSSR_mio_trait_escort_series
+		name = PUSSR_mio_trait_escort_series
+		icon = GFX_generic_mio_department_icon_ship_screen_ship_production
+		special_trait_background = yes
+
+		limit_to_equipment_type = {
+			screen_ship
+		}
+
+		all_parents = { }
+
+		position = { x = 3 y = 0 }
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+}

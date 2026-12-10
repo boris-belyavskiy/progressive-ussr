@@ -1269,7 +1269,32 @@
  PUSSR_navy_facility_sevastopol_tt:0 "В Севастополе строится §Yэкспериментальный морской комплекс§!, если там нет другого комплекса\n"
  PUSSR_floating_airfields_doctrine:0 "Доктрина плавучих аэродромов"
  PUSSR_floating_airfields_doctrine_desc:0 "Авианосец перестаёт быть вспомогательным кораблём при линейном флоте: он сам становится аэродромом, который можно отправить туда, где нет ни одной полосы. Нужны более просторные палубы, а верфи должны научиться строить такие корабли быстрее и дешевле."
+ PUSSR_vladimir_lenin_tt:0 "На верфях закладываются §Y4§! тяжёлых корабля типа §YVladimir Lenin§! (готовность §Y65%§!) по лучшим изученным технологиям\n"
+ PUSSR_karl_marx_tt:0 "На верфях закладываются §Y4§! авианосца типа §YKarl Marx§! (готовность §Y65%§!) по проекту §YЦКБ-4§!\n"
  PUSSR_floating_airfields_tt:0 "Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \n§YАвианосец§!: £GFX_production_cost стоимость производства: §G-10%§! \nВместимость палубы авианосца: §G+10§!\n"
+
+ # Navy: module ids for the ship classes
+ PUSSR_mod_empty:0 "empty"
+ PUSSR_mod_radar_1:0 "ship_radar_1"
+ PUSSR_mod_radar_2:0 "ship_radar_2"
+ PUSSR_mod_radar_3:0 "ship_radar_3"
+ PUSSR_mod_radar_4:0 "ship_radar_4"
+ PUSSR_mod_secondaries_1:0 "ship_secondaries_1"
+ PUSSR_mod_secondaries_2:0 "ship_secondaries_2"
+ PUSSR_mod_dp_2:0 "dp_ship_secondaries_2"
+ PUSSR_mod_dp_3:0 "dp_ship_secondaries_3"
+ PUSSR_mod_dp_4:0 "dp_ship_secondaries_4"
+ PUSSR_mod_hull_2:0 "2"
+ PUSSR_mod_hull_3:0 "3"
+ PUSSR_mod_hull_modern:0 "modern"
+ PUSSR_mod_cv_engine_3:0 "carrier_ship_engine_3"
+ PUSSR_mod_cv_engine_4:0 "carrier_ship_engine_4"
+ PUSSR_mod_cv_engine_nuclear:0 "carrier_ship_nuclear_engine_1"
+
+ # Navy: design bureaus
+ PUSSR_tskb4_organization:0 "ЦКБ-4"
+ PUSSR_mio_trait_carrier_specialists:0 "Специалисты по авианосцам"
+ PUSSR_mio_trait_escort_series:0 "Серийная постройка кораблей охранения"
 
  # Navy: the spirit and the conditions
  PUSSR_red_fleet_dynamic_modifier:0 "$SOV_the_red_fleet_dynamic_modifier$"

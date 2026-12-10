@@ -272,6 +272,14 @@ on_actions = {
 			# ---- step 21: 99 and 102 swap the hidden ideas; 104, 105 and 103
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 21 } }
+				log = "PUSSRTEST R Lenin with the technologies of focus time: hull [?PUSSR_sh_hull], battery [?PUSSR_sh_battery], anti-air [?PUSSR_sh_aa], fire control [?PUSSR_sh_fcs], radar [?PUSSR_sh_radar], secondary [?PUSSR_sh_sec], armour [?PUSSR_sh_armor]"
+				if = {
+					limit = { check_variable = { PUSSR_sh_hull = 2 } }
+					log = "PUSSRTEST R ok: focus 99: the Vladimir Lenin is built on the 1936 hull"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 99: the Vladimir Lenin is built on the 1936 hull: hull [?PUSSR_sh_hull], battery [?PUSSR_sh_battery], anti-air [?PUSSR_sh_aa], fire control [?PUSSR_sh_fcs], radar [?PUSSR_sh_radar], secondary [?PUSSR_sh_sec], armour [?PUSSR_sh_armor]"
+				}
 				if = {
 					limit = {
 						has_idea = SOV_red_fleet_surface_bonus_2
@@ -384,6 +392,27 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focus 129: the spirit Pacific Expansion: NOT true"
+				}
+				log = "PUSSRTEST R Karl Marx at focus 106: hull [?PUSSR_cv_hull], engine [?PUSSR_cv_engine], anti-air [?PUSSR_sh_aa], radar [?PUSSR_sh_radar]"
+				set_technology = { improved_ship_hull_heavy = 1 basic_heavy_battery = 1 basic_heavy_armor_scheme = 1 basic_fire_control_system = 1 popup = no }
+				set_technology = { basic_dp_light_battery = 1 antiair2 = 1 cavity_magnatron = 1 advanced_ship_hull_carrier = 1 popup = no }
+				log = "PUSSRTEST R second call of both ship effects"
+				PUSSR_vladimir_lenin_effect = yes
+				log = "PUSSRTEST R Lenin with the richer technologies: hull [?PUSSR_sh_hull], battery [?PUSSR_sh_battery], anti-air [?PUSSR_sh_aa], fire control [?PUSSR_sh_fcs], radar [?PUSSR_sh_radar], secondary [?PUSSR_sh_sec], armour [?PUSSR_sh_armor]"
+				if = {
+					limit = { check_variable = { PUSSR_sh_hull = 3 } check_variable = { PUSSR_sh_battery = 2 } check_variable = { PUSSR_sh_aa = 3 } check_variable = { PUSSR_sh_fcs = 1 } check_variable = { PUSSR_sh_radar = 2 } check_variable = { PUSSR_sh_sec = 12 } check_variable = { PUSSR_sh_armor = 2 } }
+					log = "PUSSRTEST R ok: the Vladimir Lenin takes the best researched modules"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Vladimir Lenin takes the best researched modules: hull [?PUSSR_sh_hull], battery [?PUSSR_sh_battery], anti-air [?PUSSR_sh_aa], fire control [?PUSSR_sh_fcs], radar [?PUSSR_sh_radar], secondary [?PUSSR_sh_sec], armour [?PUSSR_sh_armor]"
+				}
+				PUSSR_karl_marx_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_cv_hull = 3 } check_variable = { PUSSR_cv_engine = 4 } }
+					log = "PUSSRTEST R ok: the Karl Marx takes the 1944 hull and its engine"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Karl Marx takes the 1944 hull and its engine: hull [?PUSSR_cv_hull], engine [?PUSSR_cv_engine]"
 				}
 				log = "PUSSRTEST R done"
 			}

@@ -6,6 +6,91 @@
 # cannot hold them). The texts are in _dev/src/PUSSR_loc_navy.py; the lines of the vanilla ideas are the vanilla texts.
 ###############################################################################
 
+###############################################################################
+# Module names for the ship classes "Vladimir Lenin" and "Karl Marx" (PUSSR_vladimir_lenin_effect,
+# PUSSR_karl_marx_effect): meta_effect puts the text into the script, so the "texts" are ids of the game and are the
+# same in both languages. The levels are set by the effects.
+###############################################################################
+defined_text = {
+	name = PUSSR_GetShipRadar
+	text = {
+		trigger = { check_variable = { PUSSR_sh_radar = 4 } }
+		localization_key = PUSSR_mod_radar_4
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_radar = 3 } }
+		localization_key = PUSSR_mod_radar_3
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_radar = 2 } }
+		localization_key = PUSSR_mod_radar_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_radar = 1 } }
+		localization_key = PUSSR_mod_radar_1
+	}
+	text = {
+		localization_key = PUSSR_mod_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetShipSecondary
+	text = {
+		trigger = { check_variable = { PUSSR_sh_sec = 14 } }
+		localization_key = PUSSR_mod_dp_4
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_sec = 13 } }
+		localization_key = PUSSR_mod_dp_3
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_sec = 12 } }
+		localization_key = PUSSR_mod_dp_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_sec = 2 } }
+		localization_key = PUSSR_mod_secondaries_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_sh_sec = 1 } }
+		localization_key = PUSSR_mod_secondaries_1
+	}
+	text = {
+		localization_key = PUSSR_mod_empty
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetCvHull
+	text = {
+		trigger = { check_variable = { PUSSR_cv_hull = 4 } }
+		localization_key = PUSSR_mod_hull_modern
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_cv_hull = 3 } }
+		localization_key = PUSSR_mod_hull_3
+	}
+	text = {
+		localization_key = PUSSR_mod_hull_2
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetCvEngine
+	text = {
+		trigger = { check_variable = { PUSSR_cv_engine = 5 } }
+		localization_key = PUSSR_mod_cv_engine_nuclear
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_cv_engine = 4 } }
+		localization_key = PUSSR_mod_cv_engine_4
+	}
+	text = {
+		localization_key = PUSSR_mod_cv_engine_3
+	}
+}
+
 defined_text = {
 	name = PUSSR_GetRfSurfaceLine
 	text = {

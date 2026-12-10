@@ -104,6 +104,278 @@ PUSSR_navy_projects_effect = {
 	force_update_dynamic_modifier = yes
 }
 
+###############################################################################
+# The ship classes of the author (md file, 10 December 2026): "Vladimir Lenin" (focus 99, instead of the Kronshtadt) and
+# "Karl Marx" (focus 106). Every module is the best one researched when the focus is done. create_equipment_variant
+# takes no variables, so the levels are put into variables and meta_effect builds the text of the effect from them
+# (as the vanilla CZE_scripted_effects.txt does with "[?skoda_optimization_tier]"). Module names that are not a number
+# (no radar, the kind of secondary battery, the hull of the modern carrier, the nuclear engine) come from the scripted
+# texts PUSSR_GetShip* / PUSSR_GetCv* (common/scripted_localisation/PUSSR_navy_scripted_loc.txt). Four separate lines
+# of one ship each, 65% ready. Both effects need the DLC Man the Guns (the focuses keep the vanilla rewards without it).
+###############################################################################
+
+# anti-air, radar: both classes
+PUSSR_ship_common_levels_effect = {
+	set_variable = { PUSSR_sh_aa = 1 }
+	if = { limit = { has_tech = antiair5 } set_variable = { PUSSR_sh_aa = 4 } }
+	else_if = { limit = { has_tech = antiair2 } set_variable = { PUSSR_sh_aa = 3 } }
+	else_if = { limit = { has_tech = interwar_antiair } set_variable = { PUSSR_sh_aa = 2 } }
+
+	set_variable = { PUSSR_sh_radar = 0 }
+	if = { limit = { has_tech = monopulse_radar } set_variable = { PUSSR_sh_radar = 4 } }
+	else_if = { limit = { has_tech = phased_array } set_variable = { PUSSR_sh_radar = 3 } }
+	else_if = { limit = { has_tech = cavity_magnatron } set_variable = { PUSSR_sh_radar = 2 } }
+	else_if = { limit = { is_special_project_completed = sp:sp_air_radar } set_variable = { PUSSR_sh_radar = 1 } }
+}
+
+PUSSR_vladimir_lenin_effect = {
+	PUSSR_ship_common_levels_effect = yes
+
+	# the hull and its engine come with the same technology
+	set_variable = { PUSSR_sh_hull = 2 }
+	if = { limit = { has_tech = advanced_ship_hull_heavy } set_variable = { PUSSR_sh_hull = 4 } }
+	else_if = { limit = { has_tech = improved_ship_hull_heavy } set_variable = { PUSSR_sh_hull = 3 } }
+
+	set_variable = { PUSSR_sh_battery = 1 }
+	if = { limit = { has_tech = advanced_heavy_battery } set_variable = { PUSSR_sh_battery = 4 } }
+	else_if = { limit = { has_tech = improved_heavy_battery } set_variable = { PUSSR_sh_battery = 3 } }
+	else_if = { limit = { has_tech = basic_heavy_battery } set_variable = { PUSSR_sh_battery = 2 } }
+
+	set_variable = { PUSSR_sh_fcs = 0 }
+	if = { limit = { has_tech = advanced_fire_control_system } set_variable = { PUSSR_sh_fcs = 3 } }
+	else_if = { limit = { has_tech = improved_fire_control_system } set_variable = { PUSSR_sh_fcs = 2 } }
+	else_if = { limit = { has_tech = basic_fire_control_system } set_variable = { PUSSR_sh_fcs = 1 } }
+
+	set_variable = { PUSSR_sh_armor = 1 }
+	if = { limit = { has_tech = improved_heavy_armor_scheme } set_variable = { PUSSR_sh_armor = 3 } }
+	else_if = { limit = { has_tech = basic_heavy_armor_scheme } set_variable = { PUSSR_sh_armor = 2 } }
+
+	# the secondary battery: a dual-purpose one if any is researched (12-14), otherwise a secondary one (1-2)
+	set_variable = { PUSSR_sh_sec = 0 }
+	if = { limit = { has_tech = advanced_dp_light_battery } set_variable = { PUSSR_sh_sec = 14 } }
+	else_if = { limit = { has_tech = improved_dp_light_battery } set_variable = { PUSSR_sh_sec = 13 } }
+	else_if = { limit = { has_tech = basic_dp_light_battery } set_variable = { PUSSR_sh_sec = 12 } }
+	else_if = { limit = { has_tech = basic_light_battery } set_variable = { PUSSR_sh_sec = 2 } }
+	else_if = { limit = { has_tech = basic_battery } set_variable = { PUSSR_sh_sec = 1 } }
+
+	# the 1936 hull has four upper slots (batteries in the 1st and 4th, anti-air in the 3rd); the later ones five
+	# (batteries in the 1st and 5th, anti-air in the 4th, as in the author's picture)
+	if = {
+		limit = { check_variable = { PUSSR_sh_hull = 2 } }
+		meta_effect = {
+			text = {
+				create_equipment_variant = {
+					name = "Vladimir Lenin Class"
+					type = ship_hull_heavy_2
+					name_group = SOV_BB_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_battery_slot = ship_heavy_battery_[BATTERY]
+						fixed_ship_anti_air_slot = ship_anti_air_[AA]
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_[FCS]
+						fixed_ship_radar_slot = [RADAR]
+						fixed_ship_engine_slot = heavy_ship_engine_2
+						fixed_ship_secondaries_slot = [SECOND]
+						fixed_ship_armor_slot = ship_armor_bb_[ARMOR]
+						front_1_custom_slot = ship_heavy_battery_[BATTERY]
+						mid_1_custom_slot = empty
+						mid_2_custom_slot = ship_anti_air_[AA]
+						rear_1_custom_slot = ship_heavy_battery_[BATTERY]
+					}
+					design_team = mio:SOV_nevskoye_design_bureau_organization
+				}
+			}
+			BATTERY = "[?PUSSR_sh_battery]"
+			AA = "[?PUSSR_sh_aa]"
+			FCS = "[?PUSSR_sh_fcs]"
+			ARMOR = "[?PUSSR_sh_armor]"
+			RADAR = "[SOV.PUSSR_GetShipRadar]"
+			SECOND = "[SOV.PUSSR_GetShipSecondary]"
+		}
+	}
+	else = {
+		meta_effect = {
+			text = {
+				create_equipment_variant = {
+					name = "Vladimir Lenin Class"
+					type = ship_hull_heavy_[HULL]
+					name_group = SOV_BB_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_battery_slot = ship_heavy_battery_[BATTERY]
+						fixed_ship_anti_air_slot = ship_anti_air_[AA]
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_[FCS]
+						fixed_ship_radar_slot = [RADAR]
+						fixed_ship_engine_slot = heavy_ship_engine_[HULL]
+						fixed_ship_secondaries_slot = [SECOND]
+						fixed_ship_armor_slot = ship_armor_bb_[ARMOR]
+						front_1_custom_slot = ship_heavy_battery_[BATTERY]
+						mid_1_custom_slot = empty
+						mid_2_custom_slot = empty
+						mid_3_custom_slot = ship_anti_air_[AA]
+						rear_1_custom_slot = ship_heavy_battery_[BATTERY]
+					}
+					design_team = mio:SOV_nevskoye_design_bureau_organization
+				}
+			}
+			HULL = "[?PUSSR_sh_hull]"
+			BATTERY = "[?PUSSR_sh_battery]"
+			AA = "[?PUSSR_sh_aa]"
+			FCS = "[?PUSSR_sh_fcs]"
+			ARMOR = "[?PUSSR_sh_armor]"
+			RADAR = "[SOV.PUSSR_GetShipRadar]"
+			SECOND = "[SOV.PUSSR_GetShipSecondary]"
+		}
+	}
+
+	meta_effect = {
+		text = {
+			add_equipment_production = {
+				equipment = { type = ship_hull_heavy_[HULL] creator = "SOV" version_name = "Vladimir Lenin Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
+			}
+			add_equipment_production = {
+				equipment = { type = ship_hull_heavy_[HULL] creator = "SOV" version_name = "Vladimir Lenin Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
+			}
+			add_equipment_production = {
+				equipment = { type = ship_hull_heavy_[HULL] creator = "SOV" version_name = "Vladimir Lenin Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
+			}
+			add_equipment_production = {
+				equipment = { type = ship_hull_heavy_[HULL] creator = "SOV" version_name = "Vladimir Lenin Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:SOV_nevskoye_design_bureau_organization
+			}
+		}
+		HULL = "[?PUSSR_sh_hull]"
+	}
+}
+
+PUSSR_karl_marx_effect = {
+	PUSSR_ship_common_levels_effect = yes
+
+	# the best carrier hull: 2 (1940), 3 (1944) or 4 = the modern carrier of the special project
+	set_variable = { PUSSR_cv_hull = 2 }
+	if = { limit = { is_special_project_completed = sp:sp_naval_modern_carrier } set_variable = { PUSSR_cv_hull = 4 } }
+	else_if = { limit = { has_tech = advanced_ship_hull_carrier } set_variable = { PUSSR_cv_hull = 3 } }
+	# the engine comes with the hull technology; the nuclear one only fits the modern hull
+	set_variable = { PUSSR_cv_engine = 3 }
+	if = { limit = { has_tech = advanced_ship_hull_carrier } set_variable = { PUSSR_cv_engine = 4 } }
+	if = {
+		limit = { check_variable = { PUSSR_cv_hull = 4 } is_special_project_completed = sp:sp_nuclear_engines }
+		set_variable = { PUSSR_cv_engine = 5 }
+	}
+
+	# hangars in every slot that takes one: five on the 1940 hull, six on the later ones
+	if = {
+		limit = { check_variable = { PUSSR_cv_hull = 2 } }
+		meta_effect = {
+			text = {
+				create_equipment_variant = {
+					name = "Karl Marx Class"
+					type = ship_hull_carrier_2
+					name_group = SOV_CV_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_[AA]
+						fixed_ship_radar_slot = [RADAR]
+						fixed_ship_engine_slot = [ENGINE]
+						fixed_ship_secondaries_slot = empty
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_deck_space
+						mid_2_custom_slot = ship_deck_space
+					}
+					design_team = mio:PUSSR_tskb4_organization
+				}
+			}
+			AA = "[?PUSSR_sh_aa]"
+			RADAR = "[SOV.PUSSR_GetShipRadar]"
+			ENGINE = "[SOV.PUSSR_GetCvEngine]"
+		}
+	}
+	else = {
+		meta_effect = {
+			text = {
+				create_equipment_variant = {
+					name = "Karl Marx Class"
+					type = ship_hull_carrier_[HULL]
+					name_group = SOV_CV_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_[AA]
+						fixed_ship_radar_slot = [RADAR]
+						fixed_ship_engine_slot = [ENGINE]
+						fixed_ship_secondaries_slot = empty
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_deck_space
+						mid_2_custom_slot = ship_deck_space
+						rear_1_custom_slot = ship_deck_space
+					}
+					design_team = mio:PUSSR_tskb4_organization
+				}
+			}
+			HULL = "[SOV.PUSSR_GetCvHull]"
+			AA = "[?PUSSR_sh_aa]"
+			RADAR = "[SOV.PUSSR_GetShipRadar]"
+			ENGINE = "[SOV.PUSSR_GetCvEngine]"
+		}
+	}
+
+	meta_effect = {
+		text = {
+			add_equipment_production = {
+				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:PUSSR_tskb4_organization
+			}
+			add_equipment_production = {
+				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:PUSSR_tskb4_organization
+			}
+			add_equipment_production = {
+				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:PUSSR_tskb4_organization
+			}
+			add_equipment_production = {
+				equipment = { type = ship_hull_carrier_[HULL] creator = "SOV" version_name = "Karl Marx Class" }
+				requested_factories = 1
+				progress = 0.65
+				amount = 1
+				industrial_manufacturer = mio:PUSSR_tskb4_organization
+			}
+		}
+		HULL = "[SOV.PUSSR_GetCvHull]"
+	}
+}
+
 # Focus 106 "Floating Airfields Doctrine": the hidden idea of the carrier bonuses (production cost -10%, the deck
 # +10 aircraft) shown as a line of the spirit "Red Fleet"
 PUSSR_navy_carrier_effect = {
