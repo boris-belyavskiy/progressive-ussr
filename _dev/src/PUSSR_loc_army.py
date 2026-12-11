@@ -5,6 +5,14 @@ Focuses that copy a vanilla one take its name and description ($KEY$); the texts
 """
 
 SECTIONS = [
+    # the scientist of land warfare (design document, 10 December)
+    ('Army scientist', [
+        ('SOV_PUSSR_nikolay_barykov', 'Николай Барыков', 'Nikolai Barykov'),
+        ('PUSSR_scientist_trait_superheavy_designer', 'Конструктор сверхтяжёлых танков', 'Super-Heavy Tank Designer'),
+        ('PUSSR_scientist_trait_superheavy_designer_desc',
+         'Проектирует машины, для которых тесны заводские ворота и слабы обычные мосты.',
+         'Designs machines too big for the factory gates and too heavy for ordinary bridges.'),
+    ]),
     ('Army focuses', [
         ('PUSSR_officer_amnesty', 'Амнистия репрессированных офицеров', 'Amnesty for Repressed Officers'),
         ('PUSSR_officer_amnesty_desc',

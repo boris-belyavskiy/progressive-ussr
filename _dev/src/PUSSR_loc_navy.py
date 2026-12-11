@@ -165,4 +165,8 @@ SECTIONS = [
         ('PUSSR_pacific_expansion_idea', '$PUSSR_pacific_expansion$', '$PUSSR_pacific_expansion$'),
         ('PUSSR_pacific_expansion_idea_desc', '$PUSSR_pacific_expansion_desc$', '$PUSSR_pacific_expansion_desc$'),
     ]),
+    # the scientist of naval projects (design document, 10 December); his traits are vanilla
+    ('Navy scientist', [
+        ('SOV_PUSSR_alexey_krylov', 'Алексей Крылов', 'Alexei Krylov'),
+    ]),
 ]

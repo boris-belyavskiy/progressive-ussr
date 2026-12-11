@@ -1,0 +1,23 @@
+###############################################################################
+# Progressive USSR - army direction: the scientist of land warfare (the design
+# document "Армейские фокусы и решения", 10 December). Hired at game start
+# (history, _dev/build.py). His approved portrait is exported by make_icons.py.
+###############################################################################
+characters = {
+
+	SOV_PUSSR_nikolay_barykov = {
+		name = SOV_PUSSR_nikolay_barykov
+		portraits = {
+			army = {
+				large = GFX_portrait_PUSSR_nikolay_barykov
+			}
+		}
+
+		scientist = {
+			traits = { PUSSR_scientist_trait_superheavy_designer }
+			skills = {
+				specialization_land = 1
+			}
+		}
+	}
+}

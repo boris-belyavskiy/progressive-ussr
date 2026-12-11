@@ -612,6 +612,11 @@
  PUSSR_cost_air_xp_50_pp_50_blocked:0 "£pol_power  §R50§! £air_experience  §R50§!"
  PUSSR_cost_air_xp_50_pp_50_tooltip:0 "It costs £pol_power  §Y50§! £air_experience  §Y50§! to take the decision"
 
+ # Army scientist
+ SOV_PUSSR_nikolay_barykov:0 "Nikolai Barykov"
+ PUSSR_scientist_trait_superheavy_designer:0 "Super-Heavy Tank Designer"
+ PUSSR_scientist_trait_superheavy_designer_desc:0 "Designs machines too big for the factory gates and too heavy for ordinary bridges."
+
  # Army focuses
  PUSSR_officer_amnesty:0 "Amnesty for Repressed Officers"
  PUSSR_officer_amnesty_desc:0 "Thousands of commanders have been shot or sit in the camps, and those who remain free are afraid to take any decision: a failed order can cost a life. An army whose commanders dare not command cannot fight. We will free those convicted without guilt and give them back their ranks and their places in the line, and we will tell the rest plainly: a commander who errs in battle will be judged by his comrades in arms, not by the NKVD."
@@ -1331,6 +1336,9 @@
  PUSSR_pacific_expansion_desc:0 "The reborn Pacific Fleet must be able to sail far from its bases. We will teach it to sail faster and farther, so that the Soviet flag is seen in all the waters of the Pacific."
  PUSSR_pacific_expansion_idea:0 "$PUSSR_pacific_expansion$"
  PUSSR_pacific_expansion_idea_desc:0 "$PUSSR_pacific_expansion_desc$"
+
+ # Navy scientist
+ SOV_PUSSR_alexey_krylov:0 "Alexei Krylov"
 
  # Technology park (focus 31, source: PUSSR_focuses_economy.txt)
  PUSSR_leningrad_technopark:0 "Open the \"Leningrad\" Technology Park"

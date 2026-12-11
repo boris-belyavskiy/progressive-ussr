@@ -513,7 +513,10 @@ def patch_history(text, ver):
             '# PUSSR: science direction: only the USSR may build the experimental complex of Socio-Economic\n'
             '# Development; the new scientist of the area\n'
             f'set_technology = {{ {SOCIO_FACILITY_TECH} = 1 }}\n'
-            f'recruit_character = {LEBEDEV} # PUSSR\n')
+            f'recruit_character = {LEBEDEV} # PUSSR\n'
+            '# PUSSR: the scientists of land warfare and of naval projects (design documents, 10 December)\n'
+            f'recruit_character = {BARYKOV} # PUSSR\n'
+            f'recruit_character = {KRYLOV} # PUSSR\n')
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
 
 
@@ -542,6 +545,8 @@ RAILWAYS = ('SOV_improve_railway_network', 'PUSSR_modernise_railways')
 SOCIO_SPEC = 'PUSSR_specialization_socioeconomic'  # common/special_projects/specialization
 SOCIO_FACILITY_TECH = 'PUSSR_socioeconomic_facility_tech'  # only the USSR gets it: the experimental complex
 LEBEDEV = 'SOV_PUSSR_sergey_lebedev'  # common/characters/PUSSR_science_characters.txt
+BARYKOV = 'SOV_PUSSR_nikolay_barykov'  # common/characters/PUSSR_army_characters.txt
+KRYLOV = 'SOV_PUSSR_alexey_krylov'  # common/characters/PUSSR_navy_characters.txt
 IOFFE = 'SOV_abram_ioffe'  # vanilla scientist; in our area level 2 and "Genius" (design, 4 December)
 IOFFE_LEVEL, IOFFE_TRAIT = 2, 'scientist_trait_genius'
 # vanilla file -> (research tab, its technologies in vanilla, of them with a list of areas already, of those with

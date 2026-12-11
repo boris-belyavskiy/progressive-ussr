@@ -1,0 +1,24 @@
+###############################################################################
+# Progressive USSR - navy direction: the scientist of naval projects (the design
+# document "Авиационные и морские фокусы и решения", 10 December). Hired at game
+# start (history, _dev/build.py). His approved portrait is exported by
+# make_icons.py. Both traits are vanilla.
+###############################################################################
+characters = {
+
+	SOV_PUSSR_alexey_krylov = {
+		name = SOV_PUSSR_alexey_krylov
+		portraits = {
+			army = {
+				large = GFX_portrait_PUSSR_alexey_krylov
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_brilliant_theorist scientist_trait_surface_ship_specialist }
+			skills = {
+				specialization_naval = 2
+			}
+		}
+	}
+}

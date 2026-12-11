@@ -1,0 +1,13 @@
+###############################################################################
+# Progressive USSR - army direction: the trait of Nikolay Barykov. The game has
+# no tag for super-heavy tanks alone, so it speeds up every tank project, the
+# Land Cruiser among them (the author's answer, 10 December). +15% as the
+# vanilla "Helicopter Expert", the strongest of the narrow vanilla traits.
+###############################################################################
+PUSSR_scientist_trait_superheavy_designer = {
+	icon = GFX_scientist_trait_armored_specialist
+	specialization = { specialization_land }
+	modifier = {
+		sp_tag_tank_speed_factor = 0.15
+	}
+}

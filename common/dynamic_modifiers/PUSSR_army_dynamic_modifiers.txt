@@ -61,7 +61,7 @@ PUSSR_red_army_dynamic_modifier = {
 PUSSR_lessons_of_war_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_rehabilitated_military_ns_nsb_ccp_sov_compatibility
+	icon = GFX_idea_PUSSR_lessons_of_war
 
 	max_planning_factor = PUSSR_low_planning
 	supply_consumption_factor = PUSSR_low_supply
@@ -77,7 +77,7 @@ PUSSR_lessons_of_war_dynamic_modifier = {
 PUSSR_lessons_of_war_ap_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_rehabilitated_military_ns_nsb_ccp_sov_compatibility
+	icon = GFX_idea_PUSSR_lessons_of_war
 
 	# the equipment bonus of the American exercises (a hidden idea) shown as text
 	custom_modifier_tooltip = PUSSR_lessons_line_ap

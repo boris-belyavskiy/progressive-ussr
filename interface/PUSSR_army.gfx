@@ -1,0 +1,12 @@
+spriteTypes = {
+	# approved artwork of the army direction (make_icons.py): the scientist Barykov (G-163) and the star of "Lessons of
+	# War" (G-162), in the cell of a vanilla national spirit
+	spriteType = {
+		name = "GFX_portrait_PUSSR_nikolay_barykov"
+		texturefile = "gfx/leaders/SOV/Portrait_PUSSR_nikolay_barykov.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_lessons_of_war"
+		texturefile = "gfx/interface/ideas/PUSSR_lessons_of_war.dds"
+	}
+}

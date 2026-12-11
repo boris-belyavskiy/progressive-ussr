@@ -30,6 +30,9 @@ SOV_PUSSR_traveller = { set_character_flag = SOV_safe_from_purge_flag }
 # Development; the new scientist of the area
 set_technology = { PUSSR_socioeconomic_facility_tech = 1 }
 recruit_character = SOV_PUSSR_sergey_lebedev # PUSSR
+# PUSSR: the scientists of land warfare and of naval projects (design documents, 10 December)
+recruit_character = SOV_PUSSR_nikolay_barykov # PUSSR
+recruit_character = SOV_PUSSR_alexey_krylov # PUSSR
 if = {
 	limit = {
 		has_dlc = "No Step Back"

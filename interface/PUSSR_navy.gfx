@@ -4,4 +4,9 @@ spriteTypes = {
 		name = "GFX_idea_PUSSR_tskb4"
 		texturefile = "gfx/interface/ideas/PUSSR_tskb4.dds"
 	}
+	# the scientist Krylov (approved artwork G-147; make_icons.py)
+	spriteType = {
+		name = "GFX_portrait_PUSSR_alexey_krylov"
+		texturefile = "gfx/leaders/SOV/Portrait_PUSSR_alexey_krylov.dds"
+	}
 }

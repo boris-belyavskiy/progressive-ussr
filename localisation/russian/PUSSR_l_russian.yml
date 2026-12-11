@@ -612,6 +612,11 @@
  PUSSR_cost_air_xp_50_pp_50_blocked:0 "£pol_power  §R50§! £air_experience  §R50§!"
  PUSSR_cost_air_xp_50_pp_50_tooltip:0 "Стоимость принятия решения: £pol_power  §Y50§! £air_experience  §Y50§!"
 
+ # Army scientist
+ SOV_PUSSR_nikolay_barykov:0 "Николай Барыков"
+ PUSSR_scientist_trait_superheavy_designer:0 "Конструктор сверхтяжёлых танков"
+ PUSSR_scientist_trait_superheavy_designer_desc:0 "Проектирует машины, для которых тесны заводские ворота и слабы обычные мосты."
+
  # Army focuses
  PUSSR_officer_amnesty:0 "Амнистия репрессированных офицеров"
  PUSSR_officer_amnesty_desc:0 "Тысячи командиров расстреляны или сидят в лагерях, а те, кто остался на свободе, боятся принять любое решение: за неудачу в приказе можно ответить жизнью. Армия, в которой командир не смеет командовать, воевать не сможет. Мы освободим осуждённых без вины, вернём им звания и места в строю, а оставшимся скажем прямо: за ошибку в бою командира будут судить товарищи по оружию, а не НКВД."
@@ -1331,6 +1336,9 @@
  PUSSR_pacific_expansion_desc:0 "Возрождённый Тихоокеанский флот должен уметь уходить далеко от своих баз. Мы научим его ходить быстрее и дальше, чтобы советский флаг видели во всех водах Тихого океана."
  PUSSR_pacific_expansion_idea:0 "$PUSSR_pacific_expansion$"
  PUSSR_pacific_expansion_idea_desc:0 "$PUSSR_pacific_expansion_desc$"
+
+ # Navy scientist
+ SOV_PUSSR_alexey_krylov:0 "Алексей Крылов"
 
  # Technology park (focus 31, source: PUSSR_focuses_economy.txt)
  PUSSR_leningrad_technopark:0 "Открыть технопарк «Ленинград»"
