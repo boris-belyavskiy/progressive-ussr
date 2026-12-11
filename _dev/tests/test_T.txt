@@ -372,6 +372,10 @@ on_actions = {
 						limit = { NOT = { any_character = { PUSSR_is_zinovyevite_group = yes PUSSR_can_be_exiled = yes } } }
 						log = "PUSSRTEST T the Zinovyevites: nobody is left to exile (Stalin's trial came first): not a fault of the hooks"
 					}
+					else_if = {
+						limit = { NOT = { PUSSR_has_recruited_nkvd_head = yes } }
+						log = "PUSSRTEST T the Zinovyevites: the recruited head of the NKVD is gone (a vanilla purge), the exile is closed: not a fault of the hooks"
+					}
 					else = {
 						log = "PUSSRTEST ERROR T the AI has not exiled the Zinovyevites in 200 days (pp [?political_power])"
 					}
@@ -382,6 +386,10 @@ on_actions = {
 						limit = { NOT = { any_character = { PUSSR_is_left_group = yes PUSSR_can_be_exiled = yes } } }
 						log = "PUSSRTEST T the Left: nobody is left to exile (Stalin's trial came first): not a fault of the hooks"
 					}
+					else_if = {
+						limit = { NOT = { PUSSR_has_recruited_nkvd_head = yes } }
+						log = "PUSSRTEST T the Left: the recruited head of the NKVD is gone (a vanilla purge), the exile is closed: not a fault of the hooks"
+					}
 					else = {
 						log = "PUSSRTEST ERROR T the AI has not exiled the Left in 200 days (pp [?political_power])"
 					}
@@ -391,6 +399,10 @@ on_actions = {
 					if = {
 						limit = { NOT = { any_character = { PUSSR_is_right_group = yes PUSSR_can_be_exiled = yes } } }
 						log = "PUSSRTEST T the Right: nobody is left to exile (Stalin's trial came first): not a fault of the hooks"
+					}
+					else_if = {
+						limit = { NOT = { PUSSR_has_recruited_nkvd_head = yes } }
+						log = "PUSSRTEST T the Right: the recruited head of the NKVD is gone (a vanilla purge), the exile is closed: not a fault of the hooks"
 					}
 					else = {
 						log = "PUSSRTEST ERROR T the AI has not exiled the Right in 200 days (pp [?political_power])"
