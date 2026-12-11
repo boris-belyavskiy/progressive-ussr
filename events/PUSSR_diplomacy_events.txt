@@ -1,7 +1,8 @@
 ###############################################################################
 # Progressive USSR - diplomacy direction: events (pussr.800-899)
 # Ten numbers a story: N0 the event of the other country, N1 the answer to the Soviet Union "accepted", N2 "refused".
-# 800 Mongolia, 810 bases, 820 referendum, 830 Comintern, 840 Comecon, 850 integration, 860 buy-out.
+# 800 Mongolia, 810 bases, 820 referendum, 830 Comintern, 840 Comecon, 850 integration, 860 buy-out,
+# 870 Tannu Tuva.
 # The AI of the other country answers by a lot drawn in `immediate` (the flag PUSSR_ci_yes for 30 days); a human
 # player chooses. Test hooks of the AI on every option (_dev/README.md).
 ###############################################################################
@@ -76,7 +77,7 @@ country_event = {
 	}
 }
 
-# 802. Mongolia refused
+# 802. Mongolia refused: two answers, as after a refused buy-out (the design document, 10 December)
 country_event = {
 	id = pussr.802
 	title = pussr.802.t
@@ -85,7 +86,33 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		name = pussr.802.a
+		name = pussr.862.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_test_route } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev802_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev802_b }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_crush_tt
+		hidden_effect = {
+			FROM = {
+				PUSSR_ci_mongolia_wargoal_effect = yes
+				PUSSR_ci_refusal_relations_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = pussr.862.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev802_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev802_a }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_calm_tt
+		hidden_effect = {
+			FROM = { PUSSR_ci_refusal_relations_effect = yes }
+		}
 	}
 }
 
@@ -535,6 +562,101 @@ country_event = {
 		custom_effect_tooltip = PUSSR_ci_buyout_calm_tt
 		hidden_effect = {
 			FROM = { PUSSR_ci_buyout_relations_effect = yes }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 870-872. Focus 113 "Annex Tannu Tuva": our copies of the vanilla soviet.14 (the offer), soviet.16 (accepted) and
+#      soviet.15 (refused) with the vanilla texts and weights, so that the vanilla file of the events stays as it is.
+#      Ours: the photo of the accepted offer; two answers after a refusal (the design document, 10 December); no
+#      portraits of Stalin (on our path he is gone).
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.870
+	title = soviet.14.t
+	desc = soviet.14.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = soviet.14.a
+		ai_chance = {
+			base = 100
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev870_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev870_b }
+		}
+		SOV = {
+			country_event = { id = pussr.871 }
+		}
+		custom_effect_tooltip = GAME_OVER_TT
+	}
+
+	option = {
+		name = soviet.14.b
+		ai_chance = {
+			base = 1
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev870_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev870_a }
+		}
+		SOV = {
+			country_event = { id = pussr.872 }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.871
+	title = soviet.16.t
+	desc = soviet.16.d
+	picture = GFX_report_event_PUSSR_tuva_accepts
+	is_triggered_only = yes
+
+	option = {
+		name = soviet.16.a
+		annex_country = { target = TAN }
+		hidden_effect = {
+			SOV = {
+				country_event = { days = 1 id = news.14 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = pussr.872
+	title = soviet.15.t
+	desc = soviet.15.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.862.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_test_route } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev872_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev872_b }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_crush_tt
+		hidden_effect = {
+			FROM = {
+				PUSSR_ci_tuva_wargoal_effect = yes
+				PUSSR_ci_refusal_relations_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = pussr.862.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev872_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev872_a }
+		}
+		custom_effect_tooltip = PUSSR_ci_buyout_calm_tt
+		hidden_effect = {
+			FROM = { PUSSR_ci_refusal_relations_effect = yes }
 		}
 	}
 }

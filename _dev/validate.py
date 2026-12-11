@@ -1244,6 +1244,17 @@ def main():
                     picture_calls.add((os.path.basename(p), call[1]))
                     if call[1] not in scripted_loc:
                         err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
+    # focus 113 offers Tannu Tuva our copy of the events (pussr.870-872): the vanilla ones have one button after a refusal
+    for p in glob.glob(os.path.join(MOD, '_dev', 'src', 'PUSSR_focuses*.txt')):
+        for n, line in enumerate(read(p).splitlines(), 1):
+            if re.search(r'\bsoviet\.1[456]\b', line.split('#')[0]):
+                err(f'{rel(p)}:{n}: the vanilla Tannu Tuva event; our focus uses pussr.870-872')
+    # every scientist of ours is hired at game start (history, build.py)
+    history = read(os.path.join(MOD, 'history', 'countries', 'SOV - Soviet union.txt'))
+    for p, tree in ours('common/characters').items():
+        for who, o, body, l in first(tree, 'characters', []):
+            if get(body, 'scientist') and who.startswith('SOV_PUSSR_') and f'recruit_character = {who} ' not in history:
+                err(f'{who} ({rel(p)}:{l}): the scientist is not hired in the history of the USSR (build.py)')
     for name in ('GetPUSSRParanoiaPicture', 'GetPUSSRFiveYearPlanPicture'):
         if ('NSB_Soviet.txt', name) not in picture_calls:
             err(f'events/NSB_Soviet.txt: our picture {name} is gone (run build.py)')

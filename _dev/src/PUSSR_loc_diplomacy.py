@@ -822,7 +822,6 @@ SECTIONS = [
         ('pussr.802.d',
          'Правительство в Улан-Баторе отклонило наше предложение. Отношения с Монголией заметно охладели.',
          'The government in Ulaanbaatar has turned down our offer. Our relations with Mongolia have cooled.'),
-        ('pussr.802.a', 'Жаль', 'A pity'),
         ('PUSSR_comintern_opinion', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_ci_refused_opinion', 'Отказ от предложения СССР', 'Refused an offer of the USSR'),
     ]),

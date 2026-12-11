@@ -3233,7 +3233,8 @@ focus = {
 	search_filters = { FOCUS_FILTER_POLITICAL }
 }
 
-# 113. Annex Tannu Tuva (35 days) - the vanilla focus SOV_annex_tannu_tuva, the conditions and rewards word for word;
+# 113. Annex Tannu Tuva (35 days) - the vanilla focus SOV_annex_tannu_tuva, the conditions and rewards word for word
+# (the offer is our copy of the vanilla event, pussr.870: two answers after a refusal, the design, 10 December);
 # after 108 (in vanilla after "War Measures in the East")
 focus = {
 	id = PUSSR_annex_tannu_tuva
@@ -3259,7 +3260,7 @@ focus = {
 	completion_reward = {
 		TAN = {	
 			country_event = { 
-				id = soviet.14 
+				id = pussr.870 
 				hours = 6
 			} 
 		}

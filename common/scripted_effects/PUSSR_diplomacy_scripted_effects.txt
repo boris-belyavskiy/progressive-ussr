@@ -1296,6 +1296,30 @@ PUSSR_ci_refusal_relations_effect = {
 	reverse_add_opinion_modifier = { target = SOV modifier = PUSSR_ci_refusal_tension }
 }
 
+# "They have chosen an unenviable fate" after Mongolia (pussr.802) or Tannu Tuva (pussr.872) refused, as after a refused
+# buy-out: a war goal for 180 days. The offer sets the goal: Mongolia was to be our subject, Tuva a part of the Union.
+# The country stays in the alliance; the player takes it out himself when he chooses to attack (his answer, 10 December).
+# COUNTRY scope: the country that refused.
+PUSSR_ci_mongolia_wargoal_effect = {
+	SOV = {
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = PREV
+			expire = 180
+		}
+	}
+}
+
+PUSSR_ci_tuva_wargoal_effect = {
+	SOV = {
+		create_wargoal = {
+			type = annex_everything
+			target = PREV
+			expire = 180
+		}
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Focus 130 "One Family of Peoples": the decisions "Integration of the People" (the design document "Дипломатические
 # фокусы и решения", 8 December 2026, 1; plan of architect)
