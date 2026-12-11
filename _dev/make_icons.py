@@ -401,9 +401,9 @@ APPROVED_ART = (
      'gfx/interface/ideas/PUSSR_lessons_of_war.dds', (60, 68), (58, 58)),
     ('Модификатор — Экспансия на Тихом океане.png',
      'gfx/interface/ideas/PUSSR_pacific_expansion.dds', (60, 68), (58, 58)),
-    # in a game, the button of achievements of the top bar, as large as the vanilla one (the author, 11 December, G-165);
-    # build.py points the sprite GFX_achievements_button here
-    ('Индикатор достижений — Золотая звезда на серебре.png',
+    # in a game, the button of achievements of the top bar, as large as the vanilla one, in the colours of the bar (the
+    # author, 11 December, G-166); build.py points the sprite GFX_achievements_button here
+    ('Индикатор достижений — Звезда в цветах верхней панели.png',
      'gfx/interface/topbar/PUSSR_achievements_button.dds', (24, 24)),
 )
 
