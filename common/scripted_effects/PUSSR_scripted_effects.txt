@@ -693,56 +693,6 @@ PUSSR_set_soviet_politics_effect = {
 	}
 }
 
-# The template of the NKVD divisions (the author, 10 December): from focus 3, or when the hero takes power, the player
-# may change and delete it. Vanilla locks it (history/units: is_locked = yes) and opens it the same way.
-PUSSR_nkvd_template_unlock_effect = {
-	if = {
-		limit = { has_template = "NKVD Pogranichnaya Diviziya" }
-		set_division_template_lock = {
-			division_template = "NKVD Pogranichnaya Diviziya"
-			is_locked = no
-		}
-	}
-}
-
-# A deleted (or renamed) template would leave create_unit without divisions, so it is made again before every
-# create_unit of ours, as vanilla does for its guards (common/decisions/ETH.txt): the template of
-# history/units/SOV_1936_nsb.txt, but open. validate.py compares the two
-PUSSR_nkvd_template_ensure_effect = {
-	if = {
-		limit = { NOT = { has_template = "NKVD Pogranichnaya Diviziya" } }
-		division_template = {
-			name = "NKVD Pogranichnaya Diviziya"
-			division_names_group = SOV_GAR_01
-			template_counter = 104
-			regiments = {
-				infantry = { x = 0 y = 0 }
-				infantry = { x = 0 y = 1 }
-				infantry = { x = 0 y = 2 }
-				infantry = { x = 1 y = 0 }
-				infantry = { x = 1 y = 1 }
-				infantry = { x = 1 y = 2 }
-			}
-			support = {
-				military_police = { x = 0 y = 0 }
-			}
-			priority = 0
-		}
-	}
-}
-
-# "Expand the military units of the NKVD" (focus 3): five divisions in one of our states
-PUSSR_expand_nkvd_units_effect = {
-	PUSSR_nkvd_template_ensure_effect = yes
-	random_owned_controlled_state = {
-		create_unit = {
-			division = "division_template = \"NKVD Pogranichnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = PREV
-			count = 5
-		}
-	}
-}
-
 # The hero becomes the head of state (both outcomes of the Politburo elections)
 PUSSR_hero_takes_power_effect = {
 	hidden_effect = {
@@ -752,11 +702,18 @@ PUSSR_hero_takes_power_effect = {
 	}
 	PUSSR_hero_becomes_leader_effect = yes
 
-	if = { # focus 3 has already said it
-		limit = { NOT = { has_completed_focus = PUSSR_infiltrate_the_nkvd } }
-		custom_effect_tooltip = PUSSR_nkvd_template_unlocked_tt
+	# The template of the NKVD divisions: from now on the player may change and delete it (the author, 11 December;
+	# not earlier, so no create_unit of ours can meet a deleted template). Vanilla locks it in history/units
+	custom_effect_tooltip = PUSSR_nkvd_template_unlocked_tt
+	hidden_effect = {
+		if = {
+			limit = { has_template = "NKVD Pogranichnaya Diviziya" }
+			set_division_template_lock = {
+				division_template = "NKVD Pogranichnaya Diviziya"
+				is_locked = no
+			}
+		}
 	}
-	hidden_effect = { PUSSR_nkvd_template_unlock_effect = yes }
 
 	# Stalin's paranoia ends with his rule (vanilla effect)
 	SOV_remove_paranoia_effect = yes
@@ -859,16 +816,10 @@ PUSSR_start_civil_war_effect = {
 
 		# as vanilla (SOV_initiate_civil_war): the NKVD divisions are disbanded before the split
 		# and raised again afterwards - ours stay with us, Stalin gets his own
-		if = {
-			limit = { has_template = "NKVD Pogranichnaya Diviziya" } # the player may have deleted it
-			delete_units = {
-				division_template = "NKVD Pogranichnaya Diviziya"
-				disband = no
-			}
+		delete_units = {
+			division_template = "NKVD Pogranichnaya Diviziya"
+			disband = no
 		}
-		# before the split, so that both sides have the template: the vanilla focus "The Centre", completed below for
-		# the Stalinists, opens it without asking whether it is there (run B, 11.12.2026)
-		PUSSR_nkvd_template_ensure_effect = yes
 
 		# Unlike vanilla (SOV_initiate_civil_war dismantles the Comintern): the leadership of the faction and the
 		# allies stay with the opposition, that is with SOV (the author, slide "Diplomatic focuses - 1", focus 107,
@@ -1013,7 +964,6 @@ PUSSR_start_civil_war_effect = {
 		# then only four divisions.
 		if = {
 			limit = { check_variable = { PUSSR_nkvd_divisions > 0 } }
-			PUSSR_nkvd_template_ensure_effect = yes
 			random_owned_controlled_state = {
 				limit = { is_capital = yes }
 				for_loop_effect = {
@@ -1026,7 +976,6 @@ PUSSR_start_civil_war_effect = {
 			}
 		}
 		event_target:PUSSR_stalinist_ussr = {
-			PUSSR_nkvd_template_ensure_effect = yes
 			if = {
 				limit = { SOV = { NOT = { has_completed_focus = PUSSR_infiltrate_the_nkvd } } }
 				SOV_set_up_nkvd = yes

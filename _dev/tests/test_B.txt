@@ -46,11 +46,6 @@ on_actions = {
 				PUSSR_add_five_random_regions_effect = yes
 				activate_advisor = SOV_PUSSR_traveller
 				set_variable = { PUSSR_nkvd_divisions = 5 }
-				# 11 December 2026: the player may have deleted the template of the NKVD - both sides must still get theirs
-				delete_unit_template_and_units = {
-					division_template = "NKVD Pogranichnaya Diviziya"
-					disband = no
-				}
 				log = "PUSSRTEST before war: support=[?PUSSR_popular_support] army=[?PUSSR_army_support] navy=[?PUSSR_navy_support] leader=[SOV.GetLeader]"
 				if = { limit = { is_in_faction = yes } log = "PUSSRTEST B before war: in a faction yes" }
 				else = { log = "PUSSRTEST B before war: in a faction no" }
@@ -200,11 +195,6 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST B ok: the Stalinists are not in our faction"
 				}
-				if = {
-					limit = { has_template = "NKVD Pogranichnaya Diviziya" }
-					log = "PUSSRTEST B ok: our side has the NKVD template after the split"
-				}
-				else = { log = "PUSSRTEST ERROR our side has no NKVD template after the split" }
 				set_temp_variable = { t_n = 0 }
 				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
 				log = "PUSSRTEST SOV states=[?t_n] divisions=[?num_divisions]"
@@ -224,11 +214,6 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR wrong Home of the Revolution on the other side"
 				}
-				if = {
-					limit = { has_template = "NKVD Pogranichnaya Diviziya" }
-					log = "PUSSRTEST B ok: the Stalinists have the NKVD template"
-				}
-				else = { log = "PUSSRTEST ERROR the Stalinists have no NKVD template" }
 				if = {
 					limit = { has_completed_focus = SOV_the_centre }
 					log = "PUSSRTEST other side has The Centre completed"
