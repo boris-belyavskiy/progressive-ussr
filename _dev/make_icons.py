@@ -512,6 +512,27 @@ def approved_art():
         pictures.append((picture, os.path.join(MOD, texture)))
     for picture, destination in pictures:
         save_dds(picture, destination)
+    achievement_icons()
+
+
+# The indicator of achievements on the screen of the setup of a game (interface/frontendgamesetupview: the sprite
+# GFX_enabled_achievement_icons, a strip of four frames of 84x86 - the cup with a tick, "!", a cross, tools). The
+# author's star (G-165, 11 December) stands in all four: the file takes the place of the vanilla one by its path.
+# It is as large as the vanilla cup with its wreath (about 60 points) and stands where the cup stands.
+ACHIEVEMENT_STAR = 'Индикатор достижений — Золотая звезда на серебре.png'
+ACHIEVEMENT_FRAMES, ACHIEVEMENT_CELL = 4, (84, 86)
+ACHIEVEMENT_SIZE, ACHIEVEMENT_CENTRE = 62, (42, 46)  # the picture has a thin transparent edge: the disc is 60 points
+
+
+def achievement_icons():
+    with Image.open(find_file(ACHIEVEMENT_STAR)) as source:
+        star = source.convert('RGBA').resize((ACHIEVEMENT_SIZE, ACHIEVEMENT_SIZE), Image.Resampling.LANCZOS)
+    w, h = ACHIEVEMENT_CELL
+    strip = Image.new('RGBA', (w * ACHIEVEMENT_FRAMES, h), (0, 0, 0, 0))
+    for f in range(ACHIEVEMENT_FRAMES):
+        strip.paste(star, (f * w + ACHIEVEMENT_CENTRE[0] - ACHIEVEMENT_SIZE // 2,
+                           ACHIEVEMENT_CENTRE[1] - ACHIEVEMENT_SIZE // 2))
+    save_dds(strip, os.path.join(MOD, 'gfx', 'interface', 'enabled_achievement_icons.dds'))
 
 
 BAND_TOP, BAND_PITCH, BAND_ROWS = 46, 36, 4  # the vanilla picture sp_top_bg: header, four coloured bands, the rest
