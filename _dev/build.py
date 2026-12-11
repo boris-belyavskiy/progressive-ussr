@@ -7,7 +7,8 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
 (vanilla itself is never touched; pristine copies are kept in _dev/vanilla/<game version>/):
 
   events/NSB_Soviet.txt
-      vanilla + the picture of the event of the start of Stalin's paranoia is the author's photo on our path
+      vanilla + the pictures of the start of Stalin's paranoia and of the cancelled third five-year plan are the
+      author's photos on our path
   localisation/russian/replace/PUSSR_vanilla_fixes_l_russian.yml
       not a whole file: the Russian texts of the game that say "Средняя Азия", with "Центральная" instead
   common/national_focus/soviet.txt
@@ -827,16 +828,24 @@ def patch_nsb_soviet_scripted_loc(text, ver):
     return VANILLA_HEADER.format(ver=ver) + text
 
 
+# vanilla event of NSB_Soviet.txt -> the scripted localisation that picks its picture: the author's photo on our path,
+# the vanilla portrait of Stalin otherwise
+NSB_PICTURES = (
+    ('NSB_soviet_paranoia_system_events.01', 'GetPUSSRParanoiaPicture'),  # the start of Stalin's paranoia
+    ('NSB_soviet_five_year_plan.01', 'GetPUSSRFiveYearPlanPicture'),  # the third five-year plan is cancelled
+)
+
+
 def patch_nsb_soviet_events(text, ver):
-    """The event of the start of Stalin's paranoia takes its picture from GetPUSSRParanoiaPicture (our scripted
-    localisation): the author's photo on our path, the vanilla portrait otherwise. Nothing else changes."""
-    found = list(re.finditer(r'(?ms)^\tid = NSB_soviet_paranoia_system_events\.01\b(?:(?!^\}).)*?'
-                             r'(^\tpicture = GFX_report_event_stalin_01)\b', text))
-    if len(found) != 1:
-        raise SystemExit(f'NSB_Soviet.txt: the picture of the start of the paranoia found {len(found)} times - '
-                         f'vanilla changed?')
-    start, end = found[0].span(1)
-    return VANILLA_HEADER.format(ver=ver) + text[:start] + '\tpicture = [GetPUSSRParanoiaPicture]' + text[end:]
+    """The events of NSB_PICTURES take their pictures from our scripted localisation. Nothing else changes."""
+    for event, loc in NSB_PICTURES:
+        found = list(re.finditer(r'(?ms)^\tid = %s\b(?:(?!^\}).)*?(^\tpicture = GFX_report_event_stalin_01)\b'
+                                 % re.escape(event), text))
+        if len(found) != 1:
+            raise SystemExit(f'NSB_Soviet.txt: the picture of {event} found {len(found)} times - vanilla changed?')
+        start, end = found[0].span(1)
+        text = text[:start] + f'\tpicture = [{loc}]' + text[end:]
+    return VANILLA_HEADER.format(ver=ver) + text
 
 
 # ---------------------------------------------------------------- focus view

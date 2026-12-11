@@ -1244,8 +1244,9 @@ def main():
                     picture_calls.add((os.path.basename(p), call[1]))
                     if call[1] not in scripted_loc:
                         err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
-    if ('NSB_Soviet.txt', 'GetPUSSRParanoiaPicture') not in picture_calls:
-        err('events/NSB_Soviet.txt: our picture of the start of the paranoia is gone (run build.py)')
+    for name in ('GetPUSSRParanoiaPicture', 'GetPUSSRFiveYearPlanPicture'):
+        if ('NSB_Soviet.txt', name) not in picture_calls:
+            err(f'events/NSB_Soviet.txt: our picture {name} is gone (run build.py)')
     # design bureaus: the name of the bureau and of every trait of its own is a text of ours
     for p, tree in ours('common/military_industrial_organization').items():
         for org, o, body, l in tree:

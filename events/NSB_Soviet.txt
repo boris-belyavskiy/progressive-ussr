@@ -7814,7 +7814,7 @@ country_event = {
 	id = NSB_soviet_five_year_plan.01
 	title = NSB_soviet_five_year_plan.01.t
 	desc = NSB_soviet_five_year_plan.01.desc
-	picture = GFX_report_event_stalin_01
+	picture = [GetPUSSRFiveYearPlanPicture]
 	
 	is_triggered_only = yes
 

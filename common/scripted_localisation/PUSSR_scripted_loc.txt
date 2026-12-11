@@ -145,6 +145,18 @@ defined_text = {
 	}
 }
 
+# The picture of the vanilla event "the third five-year plan is cancelled" (events/NSB_Soviet.txt, patched the same way).
+defined_text = {
+	name = GetPUSSRFiveYearPlanPicture
+	text = {
+		trigger = { has_completed_focus = PUSSR_critical_theory }
+		localization_key = GFX_report_event_PUSSR_five_year_plan_canceled
+	}
+	text = {
+		localization_key = GFX_report_event_stalin_01
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The support of the opposition: without ",0" when the number is whole. COUNTRY scope: [SOV.PUSSR_Get...Support]
 # ---------------------------------------------------------------------------
