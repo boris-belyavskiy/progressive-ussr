@@ -1,5 +1,5 @@
 # Progressive USSR - the photos of our events (made by _dev/make_icons.py from the pictures the author approved on
-# 9 December 2026, G-138..143)
+# 9 December 2026, G-138..143, and on 10 December, G-144..161)
 spriteTypes = {
 	spriteType = {
 		name = "GFX_report_event_PUSSR_politburo_elections"
@@ -28,5 +28,61 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_report_event_PUSSR_paranoia_meeting"
 		texturefile = "gfx/event_pictures/report_event_PUSSR_paranoia_meeting.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_five_year_plan_canceled"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_five_year_plan_canceled.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_soviet_column"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_soviet_column.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_bombers_ready"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_bombers_ready.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_kremlin_handshake"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_kremlin_handshake.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_avenue_demonstration"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_avenue_demonstration.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_bases_refused"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_bases_refused.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_portraits_march"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_portraits_march.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_mongolia_accepts"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_mongolia_accepts.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_tuva_accepts"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_tuva_accepts.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_exercise_german"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_exercise_german.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_exercise_american"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_exercise_american.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_exercise_british"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_exercise_british.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_exercise_japanese"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_exercise_japanese.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_new_army_doctrine"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_new_army_doctrine.dds"
 	}
 }

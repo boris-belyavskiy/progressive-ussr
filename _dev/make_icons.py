@@ -392,6 +392,13 @@ APPROVED_ART = (
      'gfx/interface/special_project/project_icons/PUSSR_sp_urban_complex.dds', (161, 98)),
     ('Чертёж — Кластер здравоохранения.png',
      'gfx/interface/special_project/project_icons/PUSSR_sp_health_cluster.dds', (161, 98)),
+    ('Портрет учёного — Николай Барыков.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_nikolay_barykov.dds', (156, 210)),
+    ('Портрет учёного — Алексей Крылов.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_alexey_krylov.dds', (156, 210)),
+    # a square star in the cell of a vanilla spirit (60x68), at the size the author checked it
+    ('Модификатор — Уроки войны.png',
+     'gfx/interface/ideas/PUSSR_lessons_of_war.dds', (60, 68), (58, 58)),
 )
 
 
@@ -419,6 +426,21 @@ EVENT_PHOTOS = (
     ('Событие — Десталинизация.png', 'report_event_PUSSR_destalinization.dds'),
     # G-144, 10 December: the frames of the portraits stand at the very top, so the excess is cut off the table below
     ('Событие — Паранойя Сталина (совещание).png', 'report_event_PUSSR_paranoia_meeting.dds', 0.0),
+    # G-148..161, 10 December: the third five-year plan, the Comintern, Mongolia and Tuva, the army
+    ('Событие — Третья пятилетка сорвана.png', 'report_event_PUSSR_five_year_plan_canceled.dds'),
+    ('Событие — Коминтерн встречает советскую колонну.png', 'report_event_PUSSR_soviet_column.dds'),
+    ('Событие — Коминтерн готовит бомбардировщики к вылету.png', 'report_event_PUSSR_bombers_ready.dds'),
+    ('Событие — Рукопожатие в Большом Кремлёвском дворце.png', 'report_event_PUSSR_kremlin_handshake.dds'),
+    ('Событие — Демонстрация на главном проспекте.png', 'report_event_PUSSR_avenue_demonstration.dds'),
+    ('Событие — Совещание об отказе в размещении военных баз.png', 'report_event_PUSSR_bases_refused.dds'),
+    ('Событие — Шествие с портретами на проспекте столицы.png', 'report_event_PUSSR_portraits_march.dds'),
+    ('Событие — Монголия приняла предложение.png', 'report_event_PUSSR_mongolia_accepts.dds'),
+    ('Событие — Вступление Танну-Тувы в СССР.png', 'report_event_PUSSR_tuva_accepts.dds'),
+    ('Событие — Учения по германской методике.png', 'report_event_PUSSR_exercise_german.dds'),
+    ('Событие — Учения по американской методике.png', 'report_event_PUSSR_exercise_american.dds'),
+    ('Событие — Учения по британской методике.png', 'report_event_PUSSR_exercise_british.dds'),
+    ('Событие — Учения по японской методике.png', 'report_event_PUSSR_exercise_japanese.dds'),
+    ('Событие — Новая армейская доктрина.png', 'report_event_PUSSR_new_army_doctrine.dds'),
 )
 EVENT_DONOR = 'report_event_stalin_01.dds'  # the sample the author named: its shape, shadow, tone and stains
 EVENT_SIZE = (210, 176)
@@ -475,9 +497,10 @@ def event_photos(game):
 def approved_art():
     pictures = []
     for filename, texture, size, *scale in APPROVED_ART:
-        # an optional fourth value: the picture is that part of the cell, centred on a transparent canvas
+        # an optional fourth value: the picture is that part of the cell (a number) or that many points of it (a pair),
+        # centred on a transparent canvas
         k = scale[0] if scale else 1.0
-        inner = (round(size[0] * k), round(size[1] * k))
+        inner = k if isinstance(k, tuple) else (round(size[0] * k), round(size[1] * k))
         with Image.open(find_file(filename)) as source:
             picture = source.convert('RGBA').resize(inner, Image.Resampling.LANCZOS)
         if inner != tuple(size):

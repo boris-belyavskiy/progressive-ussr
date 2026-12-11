@@ -67,7 +67,7 @@ country_event = {
 	id = pussr.801
 	title = pussr.801.t
 	desc = pussr.801.d
-	picture = GFX_report_event_SOV_mongolia_cavalry
+	picture = GFX_report_event_PUSSR_mongolia_accepts
 	is_triggered_only = yes
 
 	option = {
@@ -143,7 +143,7 @@ country_event = {
 	id = pussr.811
 	title = pussr.811.t
 	desc = pussr.811.d
-	picture = GFX_report_event_soviet_army_greeted
+	picture = GFX_report_event_PUSSR_soviet_column
 	is_triggered_only = yes
 
 	option = {
@@ -156,7 +156,7 @@ country_event = {
 	id = pussr.812
 	title = pussr.812.t
 	desc = pussr.812.d
-	picture = GFX_report_event_soviet_army_greeted
+	picture = GFX_report_event_PUSSR_bases_refused
 	is_triggered_only = yes
 
 	option = {
@@ -193,7 +193,7 @@ country_event = {
 	id = pussr.821
 	title = pussr.821.t
 	desc = pussr.821.d
-	picture = GFX_report_event_generic_rally
+	picture = GFX_report_event_PUSSR_portraits_march
 	is_triggered_only = yes
 
 	option = {
@@ -255,7 +255,7 @@ country_event = {
 	id = pussr.831
 	title = pussr.831.t
 	desc = pussr.831.d
-	picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_report_event_PUSSR_kremlin_handshake
 	is_triggered_only = yes
 
 	option = {
@@ -267,7 +267,7 @@ country_event = {
 	id = pussr.832
 	title = pussr.832.t
 	desc = pussr.832.d
-	picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_report_event_PUSSR_avenue_demonstration
 	is_triggered_only = yes
 
 	# the refusal spoils the relations both ways, -25 (the author, 9 December)
@@ -333,7 +333,7 @@ country_event = {
 	id = pussr.841
 	title = pussr.841.t
 	desc = pussr.841.d
-	picture = GFX_report_event_generic_factory
+	picture = GFX_report_event_PUSSR_kremlin_handshake
 	is_triggered_only = yes
 
 	option = {
@@ -345,7 +345,7 @@ country_event = {
 	id = pussr.842
 	title = pussr.842.t
 	desc = pussr.842.d
-	picture = GFX_report_event_generic_factory
+	picture = GFX_report_event_PUSSR_avenue_demonstration
 	is_triggered_only = yes
 
 	option = {
@@ -408,7 +408,7 @@ country_event = {
 	id = pussr.851
 	title = pussr.851.t
 	desc = pussr.851.d
-	picture = GFX_report_event_generic_sign_treaty2
+	picture = GFX_report_event_PUSSR_kremlin_handshake
 	is_triggered_only = yes
 
 	option = {
@@ -420,7 +420,7 @@ country_event = {
 	id = pussr.852
 	title = pussr.852.t
 	desc = pussr.852.d
-	picture = GFX_report_event_generic_sign_treaty2
+	picture = GFX_report_event_PUSSR_avenue_demonstration
 	is_triggered_only = yes
 
 	option = {
@@ -492,7 +492,7 @@ country_event = {
 	id = pussr.861
 	title = pussr.861.t
 	desc = pussr.861.d
-	picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_report_event_PUSSR_soviet_column
 	is_triggered_only = yes
 
 	option = {
@@ -504,7 +504,7 @@ country_event = {
 	id = pussr.862
 	title = pussr.862.t
 	desc = pussr.862.d
-	picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_report_event_PUSSR_bombers_ready
 	is_triggered_only = yes
 
 	# two answers of the player (the author, 9 December, 8-9): a war goal or no war goal; relations -25 either way

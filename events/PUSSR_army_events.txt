@@ -16,7 +16,7 @@ country_event = {
 	id = pussr.500
 	title = pussr.500.t
 	desc = pussr.500.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_PUSSR_new_army_doctrine
 	is_triggered_only = yes
 
 	option = {
@@ -85,7 +85,7 @@ country_event = {
 	id = pussr.501
 	title = pussr.501.t
 	desc = pussr.501.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_PUSSR_exercise_british
 	is_triggered_only = yes
 
 	option = {
@@ -103,7 +103,7 @@ country_event = {
 	id = pussr.502
 	title = pussr.502.t
 	desc = pussr.502.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_PUSSR_exercise_american
 	is_triggered_only = yes
 
 	option = {
@@ -123,7 +123,7 @@ country_event = {
 	id = pussr.503
 	title = pussr.503.t
 	desc = pussr.503.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_PUSSR_exercise_german
 	is_triggered_only = yes
 
 	option = {
@@ -141,7 +141,7 @@ country_event = {
 	id = pussr.504
 	title = pussr.504.t
 	desc = pussr.504.d
-	picture = GFX_report_event_generic_army
+	picture = GFX_report_event_PUSSR_exercise_japanese
 	is_triggered_only = yes
 
 	option = {
