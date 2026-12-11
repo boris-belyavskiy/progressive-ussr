@@ -263,12 +263,22 @@ PUSSR_doctrine_choice_superior_firepower_effect = {
 	}
 }
 
-# Mass Assault stays; the next land doctrine (below the grand one) costs nothing
+# Mass Assault stays; the next land doctrine (below the grand one) costs nothing. The game adds the discount to the
+# penalties of the price ("Politicized Army" starts with +20%), so a discount of 100% showed as 80% (the author,
+# 10 December): the discount is 100% plus the penalty of this day.
 PUSSR_doctrine_choice_keep_effect = {
-	add_doctrine_cost_reduction = {
-		name = PUSSR_new_army_doctrine
-		cost_reduction = 1
-		uses = 1
-		category = land_doctrine
+	set_temp_variable = { t_free = modifier@land_doctrine_cost_factor }
+	clamp_temp_variable = { var = t_free min = 0 }
+	add_to_temp_variable = { t_free = 1 }
+	meta_effect = {
+		text = {
+			add_doctrine_cost_reduction = {
+				name = PUSSR_new_army_doctrine
+				cost_reduction = [COST]
+				uses = 1
+				category = land_doctrine
+			}
+		}
+		COST = "[?t_free]"
 	}
 }
