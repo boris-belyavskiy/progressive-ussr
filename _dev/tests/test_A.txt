@@ -94,6 +94,45 @@ on_actions = {
 					log = "PUSSRTEST exiled [THIS.GetName]"
 				}
 				country_event = { id = pussr.1 days = 95 }
+				# 11 December 2026: the player may delete the template of the NKVD (open since focus 3); the divisions of
+				# "Expand the military units of the NKVD" must still come (on_daily_SOV below)
+				delete_unit_template_and_units = {
+					division_template = "NKVD Pogranichnaya Diviziya"
+					disband = no
+				}
+				set_variable = { t_nkvd_day = 0 }
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { check_variable = { t_nkvd_day < 2 } }
+				add_to_variable = { t_nkvd_day = 1 }
+				if = {
+					limit = { check_variable = { t_nkvd_day = 1 } }
+					if = {
+						limit = { has_template = "NKVD Pogranichnaya Diviziya" }
+						log = "PUSSRTEST ERROR A the NKVD template is still there after the deletion"
+					}
+					else = { log = "PUSSRTEST A ok: the NKVD template is deleted" }
+					set_variable = { t_nkvd_before = num_divisions }
+					PUSSR_expand_nkvd_units_effect = yes
+				}
+				else = {
+					set_temp_variable = { t_nkvd_new = num_divisions }
+					subtract_from_temp_variable = { t_nkvd_new = t_nkvd_before }
+					log = "PUSSRTEST A NKVD divisions a day after Expand: +[?t_nkvd_new] (5 expected)"
+					if = {
+						limit = {
+							has_template = "NKVD Pogranichnaya Diviziya"
+							check_variable = { t_nkvd_new = 5 }
+						}
+						log = "PUSSRTEST A ok: the template is made again and five divisions came"
+					}
+					else = { log = "PUSSRTEST ERROR A the template made again and five divisions: NOT true" }
+				}
 			}
 		}
 	}

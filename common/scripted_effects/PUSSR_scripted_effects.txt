@@ -866,6 +866,9 @@ PUSSR_start_civil_war_effect = {
 				disband = no
 			}
 		}
+		# before the split, so that both sides have the template: the vanilla focus "The Centre", completed below for
+		# the Stalinists, opens it without asking whether it is there (run B, 11.12.2026)
+		PUSSR_nkvd_template_ensure_effect = yes
 
 		# Unlike vanilla (SOV_initiate_civil_war dismantles the Comintern): the leadership of the faction and the
 		# allies stay with the opposition, that is with SOV (the author, slide "Diplomatic focuses - 1", focus 107,
