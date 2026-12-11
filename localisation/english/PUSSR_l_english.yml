@@ -311,6 +311,7 @@
  PUSSR_nkvd_recruitment_unlocked_tt:0 "Unlocks the decision §YRecruit the head of the NKVD§! and the decisions to secretly send Stalin's opponents into exile."
  PUSSR_expand_nkvd_unlocked_tt:0 "Unlocks the decision §Y$SOV_expand_nkvd_opposition$§!."
  PUSSR_nkvd_heads_civil_war_tt:0 "The head of the NKVD sides with the opposition in case of a civil war."
+ PUSSR_nkvd_template_unlocked_tt:0 "The NKVD division template can be §Yedited and deleted§!."
  PUSSR_recruitment_unlocked_tt:0 "Unlocks the §Yrecruitment of regions§!."
  PUSSR_inspections_unlocked_tt:0 "Unlocks the decisions §YInspection in the Administration§!, §YInspection in the Army§!, §YInspection in the Navy§! and §YInspection in the Air Force§!."
  PUSSR_add_five_random_regions_tt:0 "§Y5§! random regions bordering the opposition territory come under its control."

@@ -354,6 +354,57 @@ def check_offsite_factories(own):
             err(f'{rel(p)}: {levels.count("1")} add_offsite_building +1 but {levels.count("-1")} that take them back')
 
 
+NKVD_TEMPLATE = 'NKVD Pogranichnaya Diviziya'
+NKVD_ENSURE = 'PUSSR_nkvd_template_ensure_effect'
+
+
+def _template_shape(block):
+    """A block of a division template as data to compare: without the lock and the order of the lines."""
+    return sorted((k, str(_template_shape(v)) if isinstance(v, list) else str(v).strip('"'))
+                  for k, o, v, l in block if k != 'is_locked')
+
+
+def check_nkvd_template(own, game):
+    """The player may delete the template of the NKVD divisions (10.12.2026): before every create_unit of it our
+    script makes sure it is there, delete_units of it stands under has_template, and the template we make is the
+    game's (history/units), only open."""
+    def named(block, key):
+        return any(isinstance(v, str) and v.strip('"') == NKVD_TEMPLATE for v in get(block, key))
+
+    made = []
+
+    def scan(p, block, ensured, checked):
+        for k, o, v, l in block:
+            if k == NKVD_ENSURE and v == 'yes':
+                ensured = True  # for what follows in this block and inside it
+            elif k == 'SOV_set_up_nkvd' and v == 'yes' and not ensured:
+                err(f'{rel(p)}:{l}: SOV_set_up_nkvd without {NKVD_ENSURE} before it')
+            elif isinstance(v, list):
+                if k == 'create_unit' and NKVD_TEMPLATE in str(first(v, 'division', '')) and not ensured:
+                    err(f'{rel(p)}:{l}: create_unit of the NKVD without {NKVD_ENSURE} before it')
+                if k == 'delete_units' and named(v, 'division_template') and not checked:
+                    err(f'{rel(p)}:{l}: delete_units of the NKVD outside an if with has_template')
+                if k == 'division_template' and named(v, 'name'):
+                    made.append(v)
+                inside = checked or (k in ('if', 'else_if') and named(first(v, 'limit', []), 'has_template'))
+                scan(p, v, ensured, inside)
+
+    for p, tree in own.items():
+        scan(p, tree, False, False)
+    history = parse(read(os.path.join(game, 'history', 'units', 'SOV_1936_nsb.txt')))
+    theirs = [v for v in get(history, 'division_template') if named(v, 'name')]
+    if len(made) != 1 or len(theirs) != 1 or _template_shape(made[0]) != _template_shape(theirs[0]):
+        err(f'the NKVD template of {NKVD_ENSURE} differs from history/units/SOV_1936_nsb.txt of the game')
+
+
+def check_bookmark(parsed, ours_f):
+    """The screen of 1936 shows three focuses of ours for the Soviet Union (build.py patch_bookmark_1936)."""
+    tree = parsed.get(os.path.join(MOD, 'common', 'bookmarks', 'the_gathering_storm.txt'), [])
+    shown = [[k for k, o, v, l in first(v, 'focuses', [])] for k, o, v, l in walk(tree) if k == '"SOV"']
+    if len(shown) != 2 or any(len(s) != 3 or set(s) - set(ours_f) for s in shown):
+        err(f'bookmark of 1936: the entries of "SOV" show {shown}, three focuses of ours expected in both')
+
+
 def check_test_hooks(ours):
     """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
     by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
@@ -893,6 +944,8 @@ def main():
     check_meta_effects(own)
     check_organisations(own, game)
     check_offsite_factories(own)
+    check_nkvd_template(own, game)
+    check_bookmark(parsed, ours_f)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()

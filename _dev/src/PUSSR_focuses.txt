@@ -104,6 +104,8 @@
 			custom_effect_tooltip = PUSSR_nkvd_recruitment_unlocked_tt
 			custom_effect_tooltip = PUSSR_expand_nkvd_unlocked_tt
 			custom_effect_tooltip = PUSSR_nkvd_heads_civil_war_tt
+			custom_effect_tooltip = PUSSR_nkvd_template_unlocked_tt
+			hidden_effect = { PUSSR_nkvd_template_unlock_effect = yes }
 		}
 	}
 
