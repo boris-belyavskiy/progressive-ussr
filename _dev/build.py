@@ -848,6 +848,21 @@ def patch_nsb_soviet_events(text, ver):
     return VANILLA_HEADER.format(ver=ver) + text
 
 
+# ---------------------------------------------------------------- the screen of the choice of a country
+# the three focuses of the Soviet Union on the screen of 1936, left to right (the author, 10 December)
+BOOKMARK_FOCUSES = ('PUSSR_society_of_solidarity', 'PUSSR_new_constitution_draft', 'PUSSR_new_economic_theory')
+
+
+def patch_bookmark_1936(text, ver):
+    """Both entries of the Soviet Union (with and without No Step Back) show our focuses. Nothing else changes."""
+    block = r'(?ms)(^\t\t"SOV"=\{(?:(?!^\t\t\}).)*?^\t\t\tfocuses = \{\n)(?:^\t\t\t\t\w+\n)+'
+    new = ''.join(f'\t\t\t\t{focus}\n' for focus in BOOKMARK_FOCUSES)
+    text, found = re.subn(block, lambda m: m.group(1) + new, text)
+    if found != 2:
+        raise SystemExit(f'the_gathering_storm.txt: focuses of "SOV" found {found} times, 2 expected - vanilla changed?')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
 # ---------------------------------------------------------------- focus view
 FOCUS_DESC_HEIGHT = 108   # px: the description box of the focus details window (vanilla 70)
 # With a scroll bar the visible width is smaller than the width the lines are wrapped to by twice the border, so
@@ -1539,6 +1554,7 @@ def main():
          lambda t: patch_technologies(t, ver, 'electronic_mechanical_engineering.txt')),
         ('interface/countrystateview.gfx', lambda t: patch_state_view_gfx(t, ver)),
         ('events/NSB_Soviet.txt', lambda t: patch_nsb_soviet_events(t, ver)),
+        ('common/bookmarks/the_gathering_storm.txt', lambda t: patch_bookmark_1936(t, ver)),
     ]
     hidden = set()
     for rel, patch in patches:
