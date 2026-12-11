@@ -22,7 +22,7 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
                 change the army / navy support of our opposition "as in vanilla"
   history/countries/SOV - Soviet union.txt
       vanilla + the hero (the Traveller) is recruited at game start (advisor role: the character file); on our
-                path Stalin's paranoia starts on day 71 (vanilla: day 90-100)
+                path Stalin's paranoia starts on day 71 on every path (vanilla: day 90-100)
   common/characters/SOV.txt
       vanilla + our focus 12 makes Stalin's opponents (the exile groups and Trotsky) available as advisors,
                 and our "Plan of Socialist Development" makes Kaganovich available
@@ -505,8 +505,9 @@ def patch_history(text, ver):
     paranoia = re.search(r'(?m)^country_event = \{ id = NSB_soviet_paranoia_system_events\.01[^\n]*\n', text)
     if not paranoia or paranoia.start() < anchor.end():
         raise SystemExit('history: the vanilla start of the paranoia not found after the anchor - vanilla changed?')
-    # the vanilla start (day 90-100) is replaced by ours: pussr.31 on day 71, only with our root and only while
-    # Stalin rules (the author, 11 December). The vanilla focuses of Stalin's path still call the event themselves.
+    # the vanilla start (day 90-100) is replaced by ours: pussr.31 on day 71 on every path (with our root or
+    # without it), only while Stalin rules (the author, 11 December). The vanilla focuses of Stalin's path still
+    # call the event themselves.
     text = (text[:paranoia.start()]
             + '# PUSSR: the vanilla start of the paranoia (day 90-100) is replaced by pussr.31 on day 71\n'
             + 'country_event = { id = pussr.31 days = 70 }\n'

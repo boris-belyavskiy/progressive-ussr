@@ -573,9 +573,9 @@ country_event = {
 }
 
 # ---------------------------------------------------------------------------
-# Day 71 of the game (set in the history file by build.py): on our path Stalin's paranoia starts exactly then
-# (the author, 4 December), and only while Stalin rules (11 December). The vanilla start on day 90-100 is gone from
-# the history file: this event replaces it. A root focus taken after day 71 does not start the paranoia.
+# Day 71 of the game (set in the history file by build.py): Stalin's paranoia starts exactly then (the author,
+# 4 December), on every path - ours (the root focus or not) and the main one - and only while Stalin rules
+# (11 December). The vanilla start on day 90-100 is gone from the history file: this event replaces it.
 # ---------------------------------------------------------------------------
 country_event = {
 	id = pussr.31
@@ -585,7 +585,6 @@ country_event = {
 	trigger = {
 		original_tag = SOV
 		has_government = communism
-		has_completed_focus = PUSSR_critical_theory
 		NOT = { has_country_flag = SOV_paranoia_system_active_flag }
 		NOT = { has_country_flag = PUSSR_stalin_removed_flag }
 		PUSSR_stalin_is_leader = yes # the leader may have been changed by hand before day 71
