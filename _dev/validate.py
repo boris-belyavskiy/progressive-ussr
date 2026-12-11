@@ -1287,6 +1287,17 @@ def main():
     for name in ('GetPUSSRParanoiaPicture', 'GetPUSSRFiveYearPlanPicture'):
         if ('NSB_Soviet.txt', name) not in picture_calls:
             err(f'events/NSB_Soviet.txt: our picture {name} is gone (run build.py)')
+    # Stalin's paranoia starts once, by pussr.31 on day 71, and only while Stalin rules (the author, 11 December):
+    # the vanilla start (day 90-100) is gone from the history file (build.py)
+    if re.search(r'(?m)^country_event = \{ id = NSB_soviet_paranoia_system_events\.01\b', history):
+        err('history of the USSR: the vanilla start of the paranoia (day 90-100) is back (run build.py)')
+    if not re.search(r'(?m)^country_event = \{ id = pussr\.31 days = 70 \}', history):
+        err('history of the USSR: our start of the paranoia (pussr.31, day 71) is missing (run build.py)')
+    paranoia_events_text = read(os.path.join(MOD, 'events', 'PUSSR_events.txt'))
+    paranoia_trigger = re.search(r'(?s)\n\tid = pussr\.31\b.*?\n\ttrigger = \{\n(.*?)\n\t\}',
+                                 paranoia_events_text)
+    if not paranoia_trigger or 'PUSSR_stalin_is_leader = yes' not in paranoia_trigger[1]:
+        err('events/PUSSR_events.txt: the trigger of pussr.31 (the start of the paranoia) does not ask PUSSR_stalin_is_leader')
     # design bureaus: the name of the bureau and of every trait of its own is a text of ours
     for p, tree in ours('common/military_industrial_organization').items():
         for org, o, body, l in tree:

@@ -1,0 +1,108 @@
+# TEMPORARY scenario (never ships with the mod): the two bugs of 11 December.
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZA LUX 4 300
+#
+# 1. Stalin's paranoia. Our root is done and Stalin is taken out of the leader's seat by hand before day 71 (as with
+#    the author's console commands). pussr.31 on day 71 must stay silent, and the vanilla call of day 90-100 is gone
+#    from the history file: "paranoia not started" on every line until "ZA done". The positive control is scenario A
+#    (Stalin rules: the paranoia value starts to grow after day 71).
+# 2. The vote of the Politburo (pussr.10): the same roll as in the event (set_temp_variable_to_random 0..100,
+#    "roll < support") 2000 times at the support of 25 - about 500 hits and a mean near 50 mean a fair roll, so
+#    two bloodless changes in a row at 25% are luck or a reloaded save. And the condition of the third way
+#    ("nobody is left to rebel") copied from the event: false at the start, when loyal regions exist.
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_za_init } }
+				set_global_flag = PUSSR_za_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				retire_character = SOV_iosif_stalin
+				set_variable = { PUSSR_za_n = 0 }
+				set_variable = { PUSSR_za_hit = 0 }
+				set_variable = { PUSSR_za_sum = 0 }
+				set_variable = { PUSSR_za_support = 25 }
+				log = "PUSSRTEST ZA init [GetDateText]: the root is done, Stalin is retired"
+				if = {
+					limit = { has_country_leader = { character = SOV_iosif_stalin ruling_only = yes } }
+					log = "PUSSRTEST ZA ERROR: Stalin still leads after retire_character, the setup is not what the test needs"
+				}
+				else = {
+					log = "PUSSRTEST ZA setup: Stalin does not lead (PUSSR_stalin_is_leader is false)"
+				}
+			}
+
+			# the roll of pussr.10, 250 per week until 2000
+			if = {
+				limit = { check_variable = { PUSSR_za_n < 2000 } }
+				set_temp_variable = { t_i = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { t_i < 250 } }
+					set_temp_variable_to_random = {
+						var = pussr_roll
+						min = 0
+						max = 100
+					}
+					add_to_variable = { PUSSR_za_sum = pussr_roll }
+					if = {
+						limit = { check_variable = { pussr_roll < PUSSR_za_support } }
+						add_to_variable = { PUSSR_za_hit = 1 }
+					}
+					add_to_variable = { PUSSR_za_n = 1 }
+					add_to_temp_variable = { t_i = 1 }
+				}
+				if = {
+					limit = { check_variable = { PUSSR_za_n = 2000 } }
+					set_variable = { PUSSR_za_mean = PUSSR_za_sum }
+					divide_variable = { PUSSR_za_mean = PUSSR_za_n }
+					log = "PUSSRTEST ZA roll: [?PUSSR_za_n] rolls at support 25: [?PUSSR_za_hit] below it (about 500 expected), mean [?PUSSR_za_mean|1] (about 50 expected)"
+				}
+			}
+
+			# the third way of pussr.10, as in the event: ROOT is the USSR here too
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_za_branch } }
+				set_global_flag = PUSSR_za_branch
+				if = {
+					limit = {
+						NOT = {
+							any_owned_state = {
+								is_fully_controlled_by = ROOT
+								NOT = { has_state_flag = PUSSR_opposition_state }
+							}
+						}
+					}
+					log = "PUSSRTEST ZA ERROR: 'nobody is left to rebel' is true at the start"
+				}
+				else = {
+					log = "PUSSRTEST ZA branch 3 ('nobody is left to rebel'): false, loyal regions are found (expected)"
+				}
+			}
+
+			# the paranoia
+			if = {
+				limit = { date > 1936.3.1 } # global.num_days counts from year 0, not from the start of the game
+				if = {
+					limit = { has_country_flag = SOV_paranoia_system_active_flag }
+					log = "PUSSRTEST ZA [GetDateText]: paranoia ACTIVE"
+				}
+				else = {
+					log = "PUSSRTEST ZA [GetDateText]: paranoia not started"
+				}
+			}
+			if = {
+				limit = {
+					date > 1936.4.20 # after day 71 (11 March) and after the vanilla days 90-100 (31 March - 10 April)
+					NOT = { has_global_flag = PUSSR_za_done }
+				}
+				set_global_flag = PUSSR_za_done
+				if = {
+					limit = { has_country_flag = SOV_paranoia_system_active_flag }
+					log = "PUSSRTEST ZA ERROR: the paranoia started without Stalin"
+				}
+				log = "PUSSRTEST ZA done"
+			}
+		}
+	}
+}

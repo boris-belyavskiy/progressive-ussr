@@ -1,0 +1,48 @@
+# TEMPORARY scenario (never ships with the mod): the positive control of ZA (11 December).
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZB LUX 4 150
+# The root of our path is done and Stalin rules: pussr.31 starts the paranoia on day 71 (11 March) - between the
+# lines of 4 March and 18 March the state changes from "not started" to "ACTIVE" and stays so. The vanilla call of
+# day 90-100 is gone, so nothing else starts it.
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zb_init } }
+				set_global_flag = PUSSR_zb_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				log = "PUSSRTEST ZB init [GetDateText]: the root is done, Stalin rules"
+				if = {
+					limit = { has_country_leader = { character = SOV_iosif_stalin ruling_only = yes } }
+					log = "PUSSRTEST ZB setup: Stalin leads (PUSSR_stalin_is_leader is true)"
+				}
+				else = {
+					log = "PUSSRTEST ZB ERROR: Stalin does not lead at the start"
+				}
+			}
+			if = {
+				limit = { date > 1936.2.20 }
+				if = {
+					limit = { has_country_flag = SOV_paranoia_system_active_flag }
+					log = "PUSSRTEST ZB [GetDateText]: paranoia ACTIVE"
+				}
+				else = {
+					log = "PUSSRTEST ZB [GetDateText]: paranoia not started"
+				}
+			}
+			if = {
+				limit = {
+					date > 1936.4.20
+					NOT = { has_global_flag = PUSSR_zb_done }
+				}
+				set_global_flag = PUSSR_zb_done
+				if = {
+					limit = { NOT = { has_country_flag = SOV_paranoia_system_active_flag } }
+					log = "PUSSRTEST ZB ERROR: the paranoia did not start while Stalin rules"
+				}
+				log = "PUSSRTEST ZB done"
+			}
+		}
+	}
+}

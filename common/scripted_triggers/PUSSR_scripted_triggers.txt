@@ -35,6 +35,12 @@ PUSSR_hero_is_leader = {
 	has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes }
 }
 
+# COUNTRY scope. Stalin leads the country right now. The paranoia is his: it starts only while he rules, even if the
+# leader was changed before the day of its start (console commands, 11 December).
+PUSSR_stalin_is_leader = {
+	has_country_leader = { character = SOV_iosif_stalin ruling_only = yes }
+}
+
 # COUNTRY scope. Rivals at the repeated Politburo elections: alive and not purged
 # (the vanilla purge retires the character).
 PUSSR_bukharin_can_stand = {

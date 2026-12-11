@@ -505,8 +505,11 @@ def patch_history(text, ver):
     paranoia = re.search(r'(?m)^country_event = \{ id = NSB_soviet_paranoia_system_events\.01[^\n]*\n', text)
     if not paranoia or paranoia.start() < anchor.end():
         raise SystemExit('history: the vanilla start of the paranoia not found after the anchor - vanilla changed?')
-    text = (text[:paranoia.end()]
-            + 'country_event = { id = pussr.31 days = 70 } # PUSSR: on our path the paranoia starts on day 71\n'
+    # the vanilla start (day 90-100) is replaced by ours: pussr.31 on day 71, only with our root and only while
+    # Stalin rules (the author, 11 December). The vanilla focuses of Stalin's path still call the event themselves.
+    text = (text[:paranoia.start()]
+            + '# PUSSR: the vanilla start of the paranoia (day 90-100) is replaced by pussr.31 on day 71\n'
+            + 'country_event = { id = pussr.31 days = 70 }\n'
             + text[paranoia.end():])
     line = ('recruit_character = SOV_PUSSR_traveller # PUSSR\n'
             '# PUSSR: the vanilla random purges must never pick him (he has his own event, pussr.1)\n'
