@@ -82,7 +82,7 @@ country_event = {
 	id = pussr.802
 	title = pussr.802.t
 	desc = pussr.802.d
-	picture = GFX_report_event_SOV_mongolia_cavalry
+	picture = GFX_report_event_PUSSR_bombers_ready
 	is_triggered_only = yes
 
 	option = {
@@ -569,7 +569,7 @@ country_event = {
 # ---------------------------------------------------------------------------
 # 870-872. Focus 113 "Annex Tannu Tuva": our copies of the vanilla soviet.14 (the offer), soviet.16 (accepted) and
 #      soviet.15 (refused) with the vanilla texts and weights, so that the vanilla file of the events stays as it is.
-#      Ours: the photo of the accepted offer; two answers after a refusal (the design document, 10 December); no
+#      Ours: the photos of the author; two answers after a refusal (the design document, 10 December); no
 #      portraits of Stalin (on our path he is gone).
 # ---------------------------------------------------------------------------
 country_event = {
@@ -627,7 +627,7 @@ country_event = {
 	id = pussr.872
 	title = soviet.15.t
 	desc = soviet.15.d
-	picture = GFX_report_event_generic_sign_treaty2
+	picture = GFX_report_event_PUSSR_bombers_ready
 	is_triggered_only = yes
 
 	option = {

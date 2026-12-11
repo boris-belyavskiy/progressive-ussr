@@ -1244,6 +1244,13 @@ def main():
                     picture_calls.add((os.path.basename(p), call[1]))
                     if call[1] not in scripted_loc:
                         err(f'scripted localisation {call[1]} of a picture is not defined ({rel(p)}:{l})')
+    # the window of an event is light paper: a coloured insert cannot be read there (the author, 10 December)
+    event_keys = {v for p, tree in ours('events').items() for k, o, v, l in walk(tree)
+                  if k in ('title', 'desc', 'text', 'name') and isinstance(v, str)}
+    for p in glob.glob(os.path.join(MOD, 'localisation', '*', 'PUSSR_l_*.yml')):
+        for key, value in re.findall(r'(?m)^\s*([\w.]+):\d*\s+"(.*)"\s*$', read(p)):
+            if key in event_keys and '§' in value:
+                err(f'{rel(p)}: {key} is a text of an event window and has a colour code')
     # focus 113 offers Tannu Tuva our copy of the events (pussr.870-872): the vanilla ones have one button after a refusal
     for p in glob.glob(os.path.join(MOD, '_dev', 'src', 'PUSSR_focuses*.txt')):
         for n, line in enumerate(read(p).splitlines(), 1):

@@ -420,26 +420,26 @@ SECTIONS = [
          'Советские военные базы',
          'Soviet Military Bases'),
         ('pussr.811.d',
-         'Из нашего посольства в стране §Y[FROM.GetNameDef]§! поступили хорошие известия. После '
+         'Из нашего посольства в стране [FROM.GetNameDef] поступили хорошие известия. После '
          'продолжительных переговоров местное правительство согласилось на размещение советских '
          'военных баз на своей территории и заключение пакта о ненападении с СССР.\n\nНовый договор '
          'послужит надёжной гарантией безопасности для обеих стран. Новости о прибытии советских '
          'войск появятся в газетах только утром, но первые дивизии уже обустраивают временные места '
-         'расположения в окрестностях §Y[FROM.Capital.GetName]§!, а военный транспорт доставил из '
+         'расположения в окрестностях [FROM.Capital.GetName], а военный транспорт доставил из '
          'Москвы штабных офицеров, которые принимают командование местными воинскими частями. Местные '
          'коммунисты поделились списками саботажников и вредителей, которые устраивали облавы и '
-         'погромы в рабочих кварталах. Теперь в §Y[FROM.GetNameRuPrep]§! воцарятся долгожданные мир и '
+         'погромы в рабочих кварталах. Теперь в [FROM.GetNameRuPrep] воцарятся долгожданные мир и '
          'порядок.',
-         'Good news has reached us from our embassy in §Y[FROM.GetNameDef]§!. After lengthy '
+         'Good news has reached us from our embassy in [FROM.GetNameDef]. After lengthy '
          'negotiations, the local government has agreed to the stationing of Soviet military bases on '
          'its territory and to a non-aggression pact with the USSR.\n\nThe new treaty will serve as a '
          'firm guarantee of security for both countries. The newspapers will not report the arrival '
          'of Soviet troops until morning, but the first divisions are already settling into temporary '
-         'quarters on the outskirts of §Y[FROM.Capital.GetName]§!, and a military transport has flown '
+         'quarters on the outskirts of [FROM.Capital.GetName], and a military transport has flown '
          'in staff officers from Moscow, who are taking command of the local units. The local '
          'communists have shared their lists of saboteurs and wreckers - the very people who staged '
          "raids and pogroms in the workers' districts. Long-awaited peace and order will now reign in "
-         '§Y[FROM.GetNameDef]§!.'),
+         '[FROM.GetNameDef].'),
         ('pussr.811.a',
          'Всё ради безопасности наших народов!',
          'Everything for the security of our peoples!'),
@@ -447,18 +447,18 @@ SECTIONS = [
          'Переговоры о военных базах провалились',
          'The Talks on Military Bases Have Collapsed'),
         ('pussr.812.d',
-         'Несмотря на все усилия наших дипломатов, правительство страны §Y[FROM.GetNameDef]§! '
+         'Несмотря на все усилия наших дипломатов, правительство страны [FROM.GetNameDef] '
          'отвергло предложение о размещении советских военных баз на своей территории. По их мнению, '
          'присутствие Красной армии может поставить под угрозу суверенитет страны.\n\nНесмотря на '
          'заверения министра иностранных дел в намерениях дружбы и сотрудничества, наш посол заметил, '
-         'что §Y[FROM.GetNameDef]§! ведёт тайные переговоры с атташе из капиталистических и '
+         'что [FROM.GetNameDef] ведёт тайные переговоры с атташе из капиталистических и '
          'фашистских стран. Нам придётся усилить бдительность и подготовиться на случай возможного '
          'удара в спину.',
-         'Despite every effort of our diplomats, the government of §Y[FROM.GetNameDef]§! has rejected '
+         'Despite every effort of our diplomats, the government of [FROM.GetNameDef] has rejected '
          'the proposal to host Soviet military bases on its territory. In its view, the presence of '
          'the Red Army could threaten the sovereignty of the country.\n\nThe foreign minister assured '
          'us of his friendship and goodwill, yet our ambassador has noticed that '
-         '§Y[FROM.GetNameDef]§! is holding secret talks with attachés from the capitalist and fascist '
+         '[FROM.GetNameDef] is holding secret talks with attachés from the capitalist and fascist '
          'powers. We shall have to redouble our vigilance and prepare for a possible stab in the back.'),
         ('pussr.812.a',
          'Им не стоило отклонять наше предложение',
@@ -474,7 +474,7 @@ SECTIONS = [
          'Народ сделал свой выбор',
          'The People Have Chosen'),
         ('pussr.821.d',
-         'В стране §Y[FROM.GetNameDef]§! завершился всенародный референдум. Большинство граждан '
+         'В стране [FROM.GetNameDef] завершился всенародный референдум. Большинство граждан '
          'высказалось за передачу власти коммунистической партии. В своём первом обращении к народу '
          'новое правительство гарантировало свободу печати, неприкосновенность частной собственности '
          'и проведение всеобщих выборов каждые четыре года. Уже в ближайшие дни парламент рассмотрит '
@@ -484,7 +484,7 @@ SECTIONS = [
          'им предстояло согласовать состав временного военного правительства. Как доложили нам '
          'товарищи из НКВД, из всех присутствовавших на ужине к утру домой вернулся только наш '
          'человек.',
-         'The national referendum in §Y[FROM.GetNameDef]§! is over. A majority of citizens voted to '
+         'The national referendum in [FROM.GetNameDef] is over. A majority of citizens voted to '
          'hand power to the Communist Party. In its first address to the nation, the new government '
          'pledged freedom of the press, the inviolability of private property and general elections '
          'every four years. In the coming days, parliament will consider a bill on state social '
@@ -507,7 +507,7 @@ SECTIONS = [
          'Новый член Коминтерна',
          'A New Member of the Comintern'),
         ('pussr.831.d',
-         'Сегодня страна §Y[FROM.GetNameDef]§! официально вступила в Коминтерн. Выступая с трибуны '
+         'Сегодня страна [FROM.GetNameDef] официально вступила в Коминтерн. Выступая с трибуны '
          'перед делегатами, глава правительства вспомнил, как ещё несколько лет назад вместе с '
          'товарищами собирал последние деньги на издание подпольной рабочей газеты. Сегодня же от '
          'имени своего народа он подписывает договор о взаимной помощи с крупнейшей социалистической '
@@ -515,7 +515,7 @@ SECTIONS = [
          'решил познакомить местного министра иностранных дел с советским военным атташе. К '
          'некоторому смущению посла, оба рассмеялись. Как оказалось, последние пятнадцать лет они '
          'были прекрасно знакомы, хотя и под другими именами.',
-         'Today §Y[FROM.GetNameDef]§! formally joined the Comintern. Speaking from the rostrum before '
+         'Today [FROM.GetNameDef] formally joined the Comintern. Speaking from the rostrum before '
          'the delegates, the head of government recalled how, only a few years ago, he and his '
          "comrades had scraped together their last coins to print an underground workers' newspaper. "
          'Today, in the name of his people, he signs a treaty of mutual assistance with the greatest '
@@ -531,7 +531,7 @@ SECTIONS = [
          'У каждого свой путь к социализму',
          'Every Nation Has Its Own Road to Socialism'),
         ('pussr.832.d',
-         'Правительство страны §Y[FROM.GetNameDef]§! отклонило наше приглашение вступить в Коминтерн, '
+         'Правительство страны [FROM.GetNameDef] отклонило наше приглашение вступить в Коминтерн, '
          'сославшись на необходимость проведения самостоятельной внешней политики. В своём обращении '
          'к гражданам глава правительства подчеркнул, что каждая нация вправе самостоятельно '
          'определять свой путь к социализму.\n\nВ личном письме в Москву генеральный секретарь местной '
@@ -539,7 +539,7 @@ SECTIONS = [
          'уступил перед угрозой раскола партии. По всей видимости, товарищ генеральный секретарь не '
          'знал, что в Москве уже успели ознакомиться со стенограммой заседания политбюро. Предложение '
          'отклонить наше приглашение внёс он сам.',
-         'The government of §Y[FROM.GetNameDef]§! has declined our invitation to join the Comintern, '
+         'The government of [FROM.GetNameDef] has declined our invitation to join the Comintern, '
          'citing the need for an independent foreign policy. In his address to the citizens, the head '
          'of government stressed that every nation has the right to choose its own road to '
          'socialism.\n\nIn a personal letter to Moscow, the general secretary of the local Communist '
@@ -562,21 +562,21 @@ SECTIONS = [
          'Совет экономической взаимопомощи расширяет границы',
          'The Comecon Widens Its Borders'),
         ('pussr.841.d',
-         'Страна §Y[FROM.GetNameDef]§! приняла наше приглашение вступить в Совет экономической '
+         'Страна [FROM.GetNameDef] приняла наше приглашение вступить в Совет экономической '
          'взаимопомощи. Уже в следующем году на прилавках советских магазинов появятся новые товары '
          'из дружественной республики, а наши специалисты отправятся за рубеж помогать в '
          'строительстве электростанций, заводов и жилых кварталов для рабочих.\n\nГоспланы обеих стран '
          'уже приступили к совместной корректировке планов экономического развития. Советские '
          'субсидии на развитие тяжёлой промышленности распространятся и на предприятия страны '
-         '§Y[FROM.GetNameDef]§!. В совместном заявлении главы обоих государств заверили '
-         'общественность, что в §Y[FROM.GetNameRuPrep]§! сохранится частная собственность, а на '
+         '[FROM.GetNameDef]. В совместном заявлении главы обоих государств заверили '
+         'общественность, что в [FROM.GetNameRuPrep] сохранится частная собственность, а на '
          'предприятиях появятся фабричные комитеты по советскому образцу.',
-         '§Y[FROM.GetNameDef]§! has accepted our invitation to join the Council for Mutual Economic '
+         '[FROM.GetNameDef] has accepted our invitation to join the Council for Mutual Economic '
          'Assistance. As early as next year, new goods from the friendly republic will appear on the '
          'shelves of Soviet shops, while our specialists will travel abroad to help build power '
          'stations, factories and housing for workers.\n\nThe state planning commissions of both '
          'countries have already begun jointly adjusting their plans for economic development. Soviet '
-         'subsidies for heavy industry will extend to the enterprises of §Y[FROM.GetNameDef]§! as '
+         'subsidies for heavy industry will extend to the enterprises of [FROM.GetNameDef] as '
          'well. In a joint statement, the leaders of both states assured the public that private '
          'property will be preserved, while factory committees on the Soviet model will appear in its '
          'enterprises.'),
@@ -587,7 +587,7 @@ SECTIONS = [
          'Отказ от вступления в СЭВ',
          'Membership of the Comecon Refused'),
         ('pussr.842.d',
-         'Страна §Y[FROM.GetNameDef]§! отказалась от вступления в Совет экономической взаимопомощи. '
+         'Страна [FROM.GetNameDef] отказалась от вступления в Совет экономической взаимопомощи. '
          'По мнению местного министра экономики, предложенные Москвой условия сотрудничества могут '
          'поставить национальную промышленность в чрезмерную зависимость от советского сырья и '
          'оборудования. Правительство намерено сохранить сложившиеся торговые отношения с западными '
@@ -596,7 +596,7 @@ SECTIONS = [
          'банков, свидетельствующие о том, что за каждый заключённый с иностранными промышленниками '
          'контракт господин министр получал весьма щедрое вознаграждение. Завтра утром с этими '
          'документами смогут ознакомиться и читатели местных газет.',
-         '§Y[FROM.GetNameDef]§! has refused to join the Council for Mutual Economic Assistance. '
+         '[FROM.GetNameDef] has refused to join the Council for Mutual Economic Assistance. '
          'According to the local minister of the economy, the terms of cooperation proposed by Moscow '
          'could make the national industry excessively dependent on Soviet raw materials and '
          'equipment. The government intends to preserve its established trade relations with the '
@@ -621,22 +621,22 @@ SECTIONS = [
          'A New Fraternal Republic'),
         ('pussr.851.d',
          'Сегодня в Большом Кремлёвском дворце состоялось торжественное подписание договора, по '
-         'которому §Y[FROM.GetNameDef]§! входит в состав Советского Союза на правах ассоциированного '
+         'которому [FROM.GetNameDef] входит в состав Советского Союза на правах ассоциированного '
          'члена. Тысячи людей вышли на улицы столицы нового члена Союза с красными знамёнами и '
          'портретами руководителей обеих стран. Вечером по всему Советскому Союзу пройдут праздничные '
          'концерты, посвящённые дружбе наших народов.\n\nСогласно положениям договора, вопросы внешней '
-         'политики и обороны §Y[FROM.GetNameRuGen]§! переходят в ведение Политбюро СССР. За местным '
+         'политики и обороны [FROM.GetNameRuGen] переходят в ведение Политбюро СССР. За местным '
          'правительством сохраняются широкие полномочия в области экономической политики, '
          'налогообложения, образования, здравоохранения и охраны общественного порядка. Граждане '
          'нового члена Союза получат право свободно перемещаться по территории СССР, поступать в '
          'советские университеты и пользоваться всеми преимуществами общесоюзной системы социального '
          'обеспечения.',
          'Today, in the Grand Kremlin Palace, the treaty was solemnly signed under which '
-         '§Y[FROM.GetNameDef]§! joins the Soviet Union as an associate member. Thousands of people '
+         '[FROM.GetNameDef] joins the Soviet Union as an associate member. Thousands of people '
          "have poured into the streets of the new member's capital with red banners and portraits of "
          'the leaders of both countries. This evening, festive concerts celebrating the friendship of '
          'our peoples will be held across the Soviet Union.\n\nUnder the terms of the treaty, the '
-         'foreign policy and defence of §Y[FROM.GetNameDef]§! pass to the jurisdiction of the '
+         'foreign policy and defence of [FROM.GetNameDef] pass to the jurisdiction of the '
          'Politburo of the USSR. The local government retains broad powers over economic policy, '
          'taxation, education, healthcare and public order. Citizens of the new member will be free '
          'to travel across the territory of the USSR, enter Soviet universities and enjoy all the '
@@ -648,7 +648,7 @@ SECTIONS = [
          'Отказ от членства',
          'Membership Refused'),
         ('pussr.852.d',
-         'После продолжительных парламентских дебатов страна §Y[FROM.GetNameDef]§! отклонила наше '
+         'После продолжительных парламентских дебатов страна [FROM.GetNameDef] отклонила наше '
          'предложение о вступлении в состав СССР на правах ассоциированного члена. В своей '
          'заключительной речи председатель правительства заявил, что никакие экономические выгоды не '
          'стоят утраты национального суверенитета, а местные трудящиеся вполне способны '
@@ -658,7 +658,7 @@ SECTIONS = [
          'предприятий. Поздним вечером председатель правительства лично позвонил в советское '
          'посольство с настоятельной просьбой воспользоваться нашим влиянием на руководство '
          'профсоюзов.',
-         'After lengthy parliamentary debate, §Y[FROM.GetNameDef]§! has rejected our proposal to join '
+         'After lengthy parliamentary debate, [FROM.GetNameDef] has rejected our proposal to join '
          'the USSR as an associate member. In his closing speech, the head of government declared '
          'that no economic advantage is worth the loss of national sovereignty, and that the local '
          'working people are perfectly capable of deciding their own fate.\n\nBy the very next morning, '
@@ -725,7 +725,7 @@ SECTIONS = [
          'Новые рубежи Советского Союза',
          'New Frontiers of the Soviet Union'),
         ('pussr.861.d',
-         'После продолжительных переговоров страна §Y[FROM.GetNameDef]§! согласилась уступить '
+         'После продолжительных переговоров страна [FROM.GetNameDef] согласилась уступить '
          'Советскому Союзу территории, имеющие стратегическое значение для обороны нашей страны. В '
          'обмен на территориальные уступки СССР в течение ближайших трёх месяцев будет обеспечивать '
          'население соседнего государства товарами народного потребления на весьма выгодных '
@@ -735,7 +735,7 @@ SECTIONS = [
          'ближайшее время в новых регионах начнётся строительство школ, больниц и объектов '
          'транспортной инфраструктуры. Генеральный штаб уже представил свои пожелания относительно '
          'ширины и направления будущих автомобильных дорог.',
-         'After lengthy negotiations, §Y[FROM.GetNameDef]§! has agreed to cede to the Soviet Union '
+         'After lengthy negotiations, [FROM.GetNameDef] has agreed to cede to the Soviet Union '
          'territories of strategic importance to the defence of our country. In exchange for the '
          'territorial concessions, over the next three months the USSR will supply the population of '
          'the neighbouring state with consumer goods on highly favourable terms.\n\nThe first units of '
@@ -752,7 +752,7 @@ SECTIONS = [
          'Отказ от продажи региона',
          'The Region Is Not for Sale'),
         ('pussr.862.d',
-         'Страна §Y[FROM.GetNameDef]§! категорически отвергла наше предложение о продаже '
+         'Страна [FROM.GetNameDef] категорически отвергла наше предложение о продаже '
          'стратегически важных для Советского Союза территорий. Несмотря на неоднократные попытки '
          'советской делегации улучшить условия сделки, представители соседнего государства отказались '
          'даже обсуждать размеры возможной компенсации.\n\nНа последнем заседании глава иностранной '
@@ -761,7 +761,7 @@ SECTIONS = [
          'переводчика уточнить, правильно ли он расслышал слова своего собеседника, после чего '
          'распорядился дословно занести их в протокол встречи. Уже через час в советское посольство '
          'поступила настоятельная просьба не воспринимать последнее заявление буквально.',
-         '§Y[FROM.GetNameDef]§! has flatly rejected our proposal to sell the territories of strategic '
+         '[FROM.GetNameDef] has flatly rejected our proposal to sell the territories of strategic '
          'importance to the Soviet Union. Despite repeated attempts by the Soviet delegation to '
          'improve the terms of the deal, the representatives of the neighbouring state refused even '
          'to discuss the size of possible compensation.\n\nAt the final session, the head of the '
