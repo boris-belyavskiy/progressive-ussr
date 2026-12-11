@@ -4,6 +4,11 @@ spriteTypes = {
 		name = "GFX_idea_PUSSR_tskb4"
 		texturefile = "gfx/interface/ideas/PUSSR_tskb4.dds"
 	}
+	# the national spirit "Pacific Expansion" (approved artwork G-164; make_icons.py)
+	spriteType = {
+		name = "GFX_idea_PUSSR_pacific_expansion"
+		texturefile = "gfx/interface/ideas/PUSSR_pacific_expansion.dds"
+	}
 	# the scientist Krylov (approved artwork G-147; make_icons.py)
 	spriteType = {
 		name = "GFX_portrait_PUSSR_alexey_krylov"

@@ -375,7 +375,7 @@ APPROVED_ART = (
     ('Блок решений — Коминтерн.png',
      'gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds', (114, 101)),
     ('Эмблема КБ — ЦКБ-4.png',
-     'gfx/interface/ideas/PUSSR_tskb4.dds', (64, 64)),
+     'gfx/interface/ideas/PUSSR_tskb4.dds', (64, 64), 0.85),  # 15% smaller than the cell (the author, 10 December)
     ('Гарнизон — Советская культурная интеграция.png',
      'gfx/interface/occupation/PUSSR_cultural_integration.dds', (30, 30)),
     ('Модификатор — План социалистического развития.png',
@@ -396,9 +396,11 @@ APPROVED_ART = (
      'gfx/leaders/SOV/Portrait_PUSSR_nikolay_barykov.dds', (156, 210)),
     ('Портрет учёного — Алексей Крылов.png',
      'gfx/leaders/SOV/Portrait_PUSSR_alexey_krylov.dds', (156, 210)),
-    # a square star in the cell of a vanilla spirit (60x68), at the size the author checked it
-    ('Модификатор — Уроки войны.png',
+    # square pictures in the cell of a vanilla spirit (60x68), at the size the author checked them
+    ('Модификатор — Уроки войны (винтовки и Золотая Звезда).png',
      'gfx/interface/ideas/PUSSR_lessons_of_war.dds', (60, 68), (58, 58)),
+    ('Модификатор — Экспансия на Тихом океане.png',
+     'gfx/interface/ideas/PUSSR_pacific_expansion.dds', (60, 68), (58, 58)),
 )
 
 

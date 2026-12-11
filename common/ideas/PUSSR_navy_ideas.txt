@@ -35,7 +35,7 @@ ideas = {
 		# focus 129 "Pacific Expansion": the lines of the vanilla SOV_an_empire_in_the_pacific_idea (an idea: a bonus to
 		# equipment cannot be a dynamic modifier)
 		PUSSR_pacific_expansion_idea = {
-			picture = SOV_an_empire_in_the_pacific_idea_ccp_sov_compatibility
+			picture = PUSSR_pacific_expansion # approved artwork G-164 (make_icons.py)
 
 			removal_cost = -1
 
