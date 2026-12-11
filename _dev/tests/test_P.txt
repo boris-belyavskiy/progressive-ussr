@@ -434,6 +434,18 @@ on_actions = {
 					log = "PUSSRTEST ERROR focus 63: Zhukov is an expert of Mobile Warfare: NOT true"
 				}
 				log = "PUSSRTEST P partners' civilian factories a week after the end: ENG [?ENG.num_of_civilian_factories], USA [?USA.num_of_civilian_factories], GER [?GER.num_of_civilian_factories], JAP [?JAP.num_of_civilian_factories] (before the exercises [?ENG.PUSSR_t_c0], [?USA.PUSSR_t_c0], [?GER.PUSSR_t_c0], [?JAP.PUSSR_t_c0])"
+				# the answer "keep Mass Assault" of pussr.500: the discount covers the penalty of the price too (10.12.2026)
+				set_temp_variable = { t_pen = modifier@land_doctrine_cost_factor }
+				PUSSR_doctrine_choice_keep_effect = yes
+				set_temp_variable = { t_over = t_free }
+				subtract_from_temp_variable = { t_over = t_pen }
+				if = {
+					limit = { check_variable = { t_pen > 0.05 } check_variable = { t_over > 0.999 } check_variable = { t_over < 1.001 } }
+					log = "PUSSRTEST P ok: keep Mass Assault: the discount [?t_free] is 100% plus the penalty [?t_pen]"
+				}
+				else = {
+					log = "PUSSRTEST ERROR P keep Mass Assault: the discount is 100% plus the penalty: [?t_free], penalty [?t_pen]"
+				}
 				# ---- stage 4: focuses 64-70
 				set_variable = { PUSSR_t_cp0 = modifier@max_command_power }
 				set_variable = { PUSSR_t_init0 = modifier@initiative_factor }

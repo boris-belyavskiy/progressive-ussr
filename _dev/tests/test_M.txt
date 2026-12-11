@@ -27,6 +27,13 @@ on_actions = {
 					log = "PUSSRTEST ERROR M only the USSR has the facility technology (not Germany): NOT true"
 				}
 				if = {
+					limit = { has_character = SOV_PUSSR_nikolay_barykov SOV_PUSSR_nikolay_barykov = { has_scientist_level = { level > 0 specialization = specialization_land } } has_character = SOV_PUSSR_alexey_krylov SOV_PUSSR_alexey_krylov = { has_scientist_level = { level > 1 specialization = specialization_naval } } }
+					log = "PUSSRTEST M ok: Barykov (land warfare) and Krylov (naval, level 2) are hired"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M Barykov (land warfare) and Krylov (naval, level 2) are hired: NOT true"
+				}
+				if = {
 					limit = { has_character = SOV_PUSSR_sergey_lebedev }
 					log = "PUSSRTEST M ok: Lebedev is hired"
 				}

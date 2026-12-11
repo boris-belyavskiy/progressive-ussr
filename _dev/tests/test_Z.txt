@@ -14,6 +14,8 @@
 # what each decision does at its end.
 # Stage 4: the people of Algeria (France in a covert slot): resistance, weapons kept and given when Algeria is
 # released; Finland in the revision slot: a claim on state 146 and the buy-out; Poland refuses a buy-out.
+# Stage 5 (10.12.2026): Mongolia and Tannu Tuva refuse (pussr.802, pussr.872: war goal, relations), then Tannu
+# Tuva accepts (pussr.870, 871).
 # One step a week: sums of modifiers are not recalculated at once.
 on_actions = {
 	on_startup = {
@@ -857,6 +859,56 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR buy-out: relations of the two countries -25 both ways: NOT true"
+				}
+				log = "PUSSRTEST Z stage 4 done"
+				# ---- stage 5 (10.12.2026): Mongolia and Tannu Tuva refuse; our events pussr.802 and pussr.872 close by
+				# timeout (13 days) with the first answer
+				end_puppet = MON
+				MON = { clr_country_flag = PUSSR_test_ev800_a set_country_flag = PUSSR_test_ev800_b }
+				TAN = { set_country_flag = PUSSR_test_ev870_b }
+				MON = { country_event = { id = pussr.800 hours = 1 } }
+				TAN = { country_event = { id = pussr.870 hours = 1 } }
+			}
+
+			# ---- step 23: both refused: war goals and relations; both stay in the alliance; Tannu Tuva is asked again
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 23 } }
+				if = {
+					limit = { has_wargoal_against = { target = MON type = puppet_wargoal_focus } }
+					log = "PUSSRTEST Z ok: Mongolia refused, answer a: a war goal to make it our subject"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Mongolia refused, answer a: a war goal to make it our subject: NOT true"
+				}
+				if = {
+					limit = { has_wargoal_against = { target = TAN type = annex_everything } }
+					log = "PUSSRTEST Z ok: Tannu Tuva refused, answer a: a war goal to annex it"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Tannu Tuva refused, answer a: a war goal to annex it: NOT true"
+				}
+				if = {
+					limit = { MON = { has_opinion_modifier = PUSSR_ci_refusal_tension } TAN = { has_opinion_modifier = PUSSR_ci_refusal_tension } }
+					log = "PUSSRTEST Z ok: the refusals: relations -25"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the refusals: relations -25: NOT true"
+				}
+				if = { limit = { MON = { is_in_faction_with = SOV } } log = "PUSSRTEST Z Mongolia stays in the alliance" }
+				if = { limit = { TAN = { is_in_faction_with = SOV } } log = "PUSSRTEST Z Tannu Tuva stays in the alliance" }
+				TAN = { clr_country_flag = PUSSR_test_ev870_b set_country_flag = PUSSR_test_ev870_a }
+				TAN = { country_event = { id = pussr.870 hours = 1 } }
+			}
+
+			# ---- step 26: Tannu Tuva accepted (pussr.871 closes by timeout and annexes it)
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 26 } }
+				if = {
+					limit = { NOT = { country_exists = TAN } }
+					log = "PUSSRTEST Z ok: Tannu Tuva accepted: it is part of the Union"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Tannu Tuva accepted: it is part of the Union: NOT true"
 				}
 				log = "PUSSRTEST Z done"
 			}
