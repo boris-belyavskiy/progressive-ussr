@@ -42,6 +42,178 @@ on_actions = {
 		}
 	}
 
+	# The civil war: the vanilla events of the key points (07_nsb_on_actions.txt, "SOVIET CIVIL WAR"), copied on our flag
+	# and our counter of the months (the vanilla ones wait for the global flag SOV_soviet_civil_war, which would also
+	# start the vanilla end of the war - the victory of "not the Stalinists" - and the vanilla decisions and focuses;
+	# 11 December). Taking a state of the old USSR from the Stalinists for the first time: the defection of the army
+	# (NSB_soviet_civil_war_common.125), the capture of a stockpile (.126), the defection of the fleet (.127, a port is
+	# needed), the unrest in the rear (.128) or nothing. ROOT is the new controller, FROM is the old one, FROM.FROM is
+	# the state. The player is SOV, the Stalinists are SOS (the cosmetic tag stalinist_soviet_union), as in vanilla.
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = PUSSR_civil_war_flag
+					check_variable = { SOV.PUSSR_civil_war_months > 1 }
+					SOS = { surrender_progress < 0.85 }
+					ROOT = { tag = SOV }
+					FROM = { tag = SOS }
+					FROM.FROM = {
+						NOT = { has_state_flag = captured_by_opposition_flag }
+						is_core_of = SOV
+					}
+				}
+				FROM.FROM = { set_state_flag = captured_by_opposition_flag } # only the first capture
+				random_list = {
+					# the defection of the army
+					10 = {
+						modifier = {
+							factor = 0
+							SOV = { has_country_flag = SOV_defections_army_flag }
+						}
+						modifier = {
+							factor = 2
+							FROM.FROM = { check_variable = { state_strategic_value > 19 } }
+						}
+						SOV = {
+							set_country_flag = SOV_defections_army_flag
+							FROM.FROM = {
+								set_variable = { SOV.SOV_defections_army_state = THIS.id }
+							}
+							country_event = {
+								id = NSB_soviet_civil_war_common.125
+								hours = 1
+							}
+						}
+					}
+					# the capture of a stockpile
+					10 = {
+						modifier = {
+							factor = 0
+							SOV = { has_country_flag = SOV_stockpiles_flag }
+						}
+						SOV = {
+							set_country_flag = SOV_stockpiles_flag
+							FROM.FROM = {
+								set_variable = { SOV.SOV_captured_stockpile_state = THIS.id }
+							}
+							country_event = {
+								id = NSB_soviet_civil_war_common.126
+								hours = 1
+							}
+						}
+					}
+					# the defection of the fleet
+					10 = {
+						modifier = {
+							factor = 0
+							SOV = { has_country_flag = SOV_defections_navy_flag }
+						}
+						modifier = {
+							factor = 0
+							check_variable = { SOS.num_ships < 10 } # no point if there are too few ships
+						}
+						modifier = {
+							factor = 0
+							FROM.FROM = { naval_base < 1 } # only when a port area is taken
+						}
+						modifier = {
+							factor = 4
+							FROM.FROM = { naval_base > 4 } # very likely when a major port is taken
+						}
+						SOV = {
+							set_country_flag = SOV_defections_navy_flag
+							FROM.FROM = {
+								set_variable = { SOV.SOV_defections_navy_state = THIS.id }
+							}
+							country_event = {
+								id = NSB_soviet_civil_war_common.127
+								hours = 1
+							}
+						}
+					}
+					# the unrest in the rear
+					5 = {
+						modifier = {
+							factor = 0
+							SOV = { has_country_flag = SOV_civilian_unrest_flag }
+						}
+						modifier = {
+							factor = 0
+							check_variable = { SOS.SOV_surrender_modifier < -0.8 } # do not win this way
+						}
+						SOV = {
+							set_country_flag = SOV_civilian_unrest_flag
+							FROM.FROM = {
+								set_variable = { SOV.SOV_civilian_unrest_state = THIS.id }
+							}
+							country_event = {
+								id = NSB_soviet_civil_war_common.128
+								hours = 1
+							}
+						}
+					}
+					# no effect this time
+					20 = {
+						modifier = {
+							factor = 0
+							FROM.FROM = { check_variable = { state_strategic_value > 80 } }
+						}
+						modifier = {
+							factor = 1.5
+							FROM.FROM = { check_variable = { state_strategic_value < 10 } }
+						}
+						modifier = {
+							factor = 2 # as the vanilla non-exile branches
+							SOV = { SOV_is_exiles = no }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# The civil war: the counter of its months and the desertion of the generals of Stalin (the vanilla on_monthly_SOV,
+	# 07_nsb_on_actions.txt, copied on our flag and our counter; 11 December)
+	on_monthly_SOV = {
+		effect = {
+			if = {
+				limit = { has_global_flag = PUSSR_civil_war_flag }
+				add_to_variable = { SOV.PUSSR_civil_war_months = 1 }
+			}
+			# a general of Stalin who is "cowed by the army of Stalin" and is not a Stalinist may go over to the opposition
+			if = {
+				limit = {
+					ROOT = { has_global_flag = PUSSR_civil_war_flag }
+					SOS = {
+						any_unit_leader = {
+							has_trait = trait_SOV_cowed_by_stalin_army
+							NOT = { has_trait = trait_SOV_stalinist }
+						}
+					}
+				}
+				SOS = {
+					random_unit_leader = {
+						limit = {
+							has_trait = trait_SOV_cowed_by_stalin_army
+							NOT = { has_trait = trait_SOV_stalinist }
+						}
+						set_variable = { SOS.SOV_general_to_desert = THIS }
+					}
+				}
+				random_list = {
+					25 = {
+						country_event = {
+							id = NSB_soviet_communist_civil_war.010
+							hours = 1
+						}
+					}
+					75 = { }
+				}
+			}
+		}
+	}
+
 	# ROOT is the winner, FROM is annexed
 	on_civil_war_end = {
 		effect = {

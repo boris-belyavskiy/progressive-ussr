@@ -282,32 +282,56 @@ country_event = {
 		}
 		hidden_effect = {
 			set_country_flag = PUSSR_coup_started_flag
-			set_temp_variable_to_random = {
-				var = pussr_roll
-				min = 0
-				max = 100
-			}
+			# The roll of set_temp_variable_to_random inside an event takes its seed from the country: the same number in
+			# every game (scenario ZD, 11 December: 10.52 in both runs), so the vote ended the same way every time.
+			# As in the vanilla events (GOE_Raj.txt): random_list with seed = random, the weights are variables.
+			# The trace stays in game.log: the support, the weights, the dice (log = yes) and the branch.
 			if = { # Stalin is dead: nobody stands in the way
 				limit = { NOT = { has_character = SOV_iosif_stalin } }
-				country_event = { id = pussr.11 hours = 12 }
-			}
-			else_if = { # bloodless change of power: the chance equals the popular support
-				limit = { check_variable = { pussr_roll < PUSSR_popular_support } }
-				country_event = { id = pussr.11 hours = 12 }
-			}
-			else_if = { # nobody is left to rebel
-				limit = {
-					NOT = {
-						any_owned_state = {
-							is_fully_controlled_by = ROOT
-							NOT = { has_state_flag = PUSSR_opposition_state }
-						}
-					}
-				}
+				log = "PUSSR pussr.10 [GetDateText]: branch 1 (Stalin is not a character of the country)"
 				country_event = { id = pussr.11 hours = 12 }
 			}
 			else = {
-				country_event = { id = pussr.12 hours = 12 }
+				# bloodless change of power: the chance equals the popular support (the weights are in tenths of a percent)
+				set_variable = { PUSSR_vote_peace_weight = PUSSR_popular_support }
+				multiply_variable = { PUSSR_vote_peace_weight = 10 }
+				round_variable = PUSSR_vote_peace_weight
+				set_variable = { PUSSR_vote_war_weight = 1000 }
+				subtract_from_variable = { PUSSR_vote_war_weight = PUSSR_vote_peace_weight }
+				# the seed is made of the state of the game (the day, the support, the army, the navy): "seed = random"
+				# gives the same dice in every game (935.65 in two games of the author, scenario ZG)
+				set_temp_variable = { t_seed_days = global.num_days }
+				set_temp_variable = { t_seed_a = PUSSR_popular_support }
+				set_temp_variable = { t_seed_b = PUSSR_army_support }
+				set_temp_variable = { t_seed_c = PUSSR_navy_support }
+				PUSSR_lot_seed_effect = yes
+				log = "PUSSR pussr.10 [GetDateText]: support [?PUSSR_popular_support|1], weights peace [?PUSSR_vote_peace_weight|0] war [?PUSSR_vote_war_weight|0], seed [?PUSSR_lot_seed|0]"
+				random_list = {
+					log = yes
+					seed = PUSSR_lot_seed
+					var:PUSSR_vote_peace_weight = {
+						log = "PUSSR pussr.10: branch 2 (the lot fell on the bloodless way)"
+						country_event = { id = pussr.11 hours = 12 }
+					}
+					var:PUSSR_vote_war_weight = {
+						if = { # nobody is left to rebel
+							limit = {
+								NOT = {
+									any_owned_state = {
+										is_fully_controlled_by = ROOT
+										NOT = { has_state_flag = PUSSR_opposition_state }
+									}
+								}
+							}
+							log = "PUSSR pussr.10: branch 3 (nobody is left to rebel)"
+							country_event = { id = pussr.11 hours = 12 }
+						}
+						else = {
+							log = "PUSSR pussr.10: branch 4 (civil war)"
+							country_event = { id = pussr.12 hours = 12 }
+						}
+					}
+				}
 			}
 		}
 	}

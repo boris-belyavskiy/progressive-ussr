@@ -1,0 +1,107 @@
+# TEMPORARY scenario (never ships with the mod): ZJ without the return of the allies to our faction (the author's
+# guess, 11 December: the script that brings Mongolia and Tannu-Tuva back to the Comintern may end the war).
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZL LUX 4 100
+# Why: in ZI the civil war was over on the 4th of January, three days after the start, while the line of the same hour
+# showed "progress=0.00" and no capitulation was written (the rule of 7 days of war before a surrender did not hold it).
+# Every day the state of the two sides is written, and every hook that could end a war (capitulation, annexation, peace
+# conference, end of a civil war, a declaration of war) writes who and when. ZK is the same scenario with the dynamic
+# modifier "SOV_opposition_popular_support" (the lowered surrender limit) taken off the Stalinists right after the start.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST ZL start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				PUSSR_hero_takes_power_effect = yes
+				log = "PUSSRTEST ZL war started [GetDateText]; support before=[?PUSSR_popular_support|1]"
+				clr_country_flag = PUSSR_ci_allies_pending
+				clear_array = PUSSR_ci_allies_before
+				log = "PUSSRTEST ZL the return of the allies to our faction is switched off (flag and array cleared)"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_global_flag = PUSSR_civil_war_flag }
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
+				log = "PUSSRTEST ZL [GetDateText] SOS progress=[?SOS.surrender_progress|3] SOV progress=[?surrender_progress|3] states SOV=[?t_n|0] SOS=[?SOS.num_owned_states|0] divisions SOV=[?num_divisions|0] SOS=[?SOS.num_divisions|0]"
+				if = {
+					limit = { has_war_with = SOS }
+					log = "PUSSRTEST ZL    the war with SOS goes on"
+				}
+				else = {
+					log = "PUSSRTEST ZL    NO war with SOS any more"
+				}
+			}
+		}
+	}
+
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZL declare war [GetDateText]: [THIS.GetTag] on [FROM.GetTag]"
+			}
+		}
+	}
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZL capitulation [GetDateText]: [THIS.GetTag] to [FROM.GetTag]"
+			}
+		}
+	}
+	on_annex = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZL annex [GetDateText]: [THIS.GetTag] annexes [FROM.GetTag]"
+			}
+		}
+	}
+	on_peaceconference_started = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZL peace conference started [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZL peace conference ended [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_civil_war_end = {
+		effect = {
+			log = "PUSSRTEST ZL the civil war is over [GetDateText]: the winner [THIS.GetTag], annexed [FROM.GetTag]"
+		}
+	}
+}

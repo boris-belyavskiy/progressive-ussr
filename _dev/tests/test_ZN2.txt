@@ -1,0 +1,230 @@
+# TEMPORARY scenario (never ships with the mod): how the civil war ENDS, variant "no PUSSR_hero_takes_power_effect (no elections during the war)" (11 December).
+# Run: bash _dev/tests/run_test.sh ZN2 LUX 4 120   (the four variants ZN1-ZN4 go one after the other in one batch)
+# The war ends in the hour 01 after 2.5-12 days with the progress of surrender near zero and no capitulation (ZJ-ZM).
+# Hypotheses of the architect: the elections after the split (H6), the faction (H3), a hidden capitulation (H5). A control
+# civil war in Brazil (BRA) shows whether the end is a rule of the engine. Read: grep "PUSSRTEST ZN2".
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST ZN2 start: no PUSSR_hero_takes_power_effect (no elections during the war)"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				log = "PUSSRTEST ZN2 PUSSR_hero_takes_power_effect is NOT called (no elections during the war)"
+				set_variable = { PUSSR_zn_day = 0 }
+				log = "PUSSRTEST ZN2 war started [GetDateText]; support before=[?PUSSR_popular_support|1]"
+			}
+			# the control: an ordinary civil war in Brazil (AI), no code of ours in it
+			BRA = {
+				start_civil_war = {
+					ideology = communism
+					ruling_party = neutrality
+					size = 0.5
+				}
+				log = "PUSSRTEST ZN2 control: the civil war in BRA started [GetDateText]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_global_flag = PUSSR_civil_war_flag }
+				add_to_variable = { PUSSR_zn_day = 1 }
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
+				log = "PUSSRTEST ZN2 [GetDateText] day [?PUSSR_zn_day|0] SOS progress=[?SOS.surrender_progress|3] states SOV=[?t_n|0] SOS=[?SOS.num_owned_states|0] divisions SOV=[?num_divisions|0] SOS=[?SOS.num_divisions|0]"
+				set_temp_variable = { t_pc = party_popularity_100@communism }
+				set_temp_variable = { t_pd = party_popularity_100@democratic }
+				set_temp_variable = { t_pf = party_popularity_100@fascism }
+				set_temp_variable = { t_pn = party_popularity_100@neutrality }
+				log = "PUSSRTEST ZN2    SOV parties: communism [?t_pc|1] democratic [?t_pd|1] fascism [?t_pf|1] neutrality [?t_pn|1]"
+				if = { limit = { has_government = communism } log = "PUSSRTEST ZN2    SOV government: communism" }
+				else_if = { limit = { has_government = democratic } log = "PUSSRTEST ZN2    SOV government: democratic" }
+				else_if = { limit = { has_government = fascism } log = "PUSSRTEST ZN2    SOV government: fascism" }
+				else = { log = "PUSSRTEST ZN2    SOV government: neutrality" }
+				if = { limit = { is_in_faction = yes } log = "PUSSRTEST ZN2    SOV is in a faction" }
+				else = { log = "PUSSRTEST ZN2    SOV is in no faction" }
+				if = { limit = { is_faction_leader = yes } log = "PUSSRTEST ZN2    SOV leads its faction" }
+				if = { limit = { has_war_with = SOS } log = "PUSSRTEST ZN2    SOV is at war with SOS" }
+				else = { log = "PUSSRTEST ZN2    SOV is NOT at war with SOS" }
+				if = { limit = { SOS = { has_capitulated = yes } } log = "PUSSRTEST ZN2    SOS has capitulated" }
+				if = { limit = { SOS = { is_in_faction_with = SOV } } log = "PUSSRTEST ZN2    SOS is in the faction of SOV" }
+				SOS = {
+					set_temp_variable = { t_pc = party_popularity_100@communism }
+					set_temp_variable = { t_pd = party_popularity_100@democratic }
+					set_temp_variable = { t_pf = party_popularity_100@fascism }
+					set_temp_variable = { t_pn = party_popularity_100@neutrality }
+					log = "PUSSRTEST ZN2    SOS parties: communism [?t_pc|1] democratic [?t_pd|1] fascism [?t_pf|1] neutrality [?t_pn|1]"
+					if = { limit = { has_government = communism } log = "PUSSRTEST ZN2    SOS government: communism" }
+					else = { log = "PUSSRTEST ZN2    SOS government: not communism" }
+					if = { limit = { is_in_faction = yes } log = "PUSSRTEST ZN2    SOS is in a faction" }
+				}
+				if = {
+					limit = { check_variable = { PUSSR_zn_day = 30 } }
+					log = "PUSSRTEST ZN2 HELD: the war goes on after 30 days"
+				}
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = { tag = BRA }
+				if = {
+					limit = { has_civil_war = yes }
+					log = "PUSSRTEST ZN2 control [GetDateText]: BRA is still in the civil war"
+				}
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_capitulation [GetDateText]: [THIS.GetTag] [FROM.GetTag]"
+			}
+		}
+	}
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_capitulation_immediate [GetDateText]: [THIS.GetTag] [FROM.GetTag]"
+			}
+		}
+	}
+	on_annex = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_annex [GetDateText]: [THIS.GetTag] [FROM.GetTag]"
+			}
+		}
+	}
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_civil_war_end [GetDateText]: [THIS.GetTag] [FROM.GetTag]"
+			}
+		}
+	}
+	on_peaceconference_started = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_peaceconference_started [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_peaceconference_ended [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_war_relation_added [GetDateText]: [THIS.GetTag] [FROM.GetTag]"
+			}
+		}
+	}
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_declare_war [GetDateText]: [THIS.GetTag] [FROM.GetTag]"
+			}
+		}
+	}
+	on_leave_faction = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_leave_faction [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_join_faction [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_create_faction = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_create_faction [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_faction_formed = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_faction_formed [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_government_change = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_government_change [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_ruling_party_change = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_ruling_party_change [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_new_term_election [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+	on_puppet = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = SOV original_tag = BRA } }
+				log = "PUSSRTEST ZN2 hook on_puppet [GetDateText]: [THIS.GetTag]"
+			}
+		}
+	}
+}

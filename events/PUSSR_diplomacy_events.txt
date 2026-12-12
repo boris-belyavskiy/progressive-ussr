@@ -25,11 +25,7 @@ country_event = {
 		hidden_effect = {
 			set_temp_variable = { t_chance = opinion@SOV }
 			divide_temp_variable = { t_chance = 100 }
-			set_temp_variable_to_random = t_roll
-			if = {
-				limit = { check_variable = { t_roll < t_chance } }
-				set_country_flag = { flag = PUSSR_ci_yes value = 1 days = 30 }
-			}
+			PUSSR_ci_draw_lot_effect = yes # the lot by random_list with seed = random (the roll of an event repeats from game to game)
 		}
 	}
 

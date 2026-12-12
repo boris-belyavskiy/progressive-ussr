@@ -1,0 +1,83 @@
+# TEMPORARY scenario (never ships with the mod): which civil wars end by themselves in 61 hours (11 December).
+# Run (the AI plays everything, the game closes itself): bash _dev/tests/run_test.sh ZP LUX 4 110
+# After ZN1-ZN4 (every variant of OUR split ends in the hour 01 of the 4th of January, the control civil war in Brazil -
+# different ideologies of the two sides - goes on for more than 18 days) the engine start_civil_war is called here directly,
+# with no code of ours around it, in four countries at the same moment (the 1st of January, 12:00):
+#   SOV  communism against communism (the same ideology on both sides), size 0.5, nothing else
+#   ARG  communism against communism, size 0.5 (the same ideology, a country that has nothing to do with the mod)
+#   BRA  communism against neutrality (the control of ZN1-ZN4)
+#   ITA  communism against fascism (different ideologies, another country)
+# If SOV and ARG end in 61 hours and BRA and ITA do not, the rule of the engine is "the same ideology on both sides ends the war".
+# If only SOV ends - a script of the game that looks at the Soviet Union. If none of them ends - the cause is in our split.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				start_civil_war = {
+					ideology = communism
+					ruling_party = communism
+					size = 0.5
+				}
+				log = "PUSSRTEST ZP SOV: communism against communism, started [GetDateText]"
+			}
+			ARG = {
+				start_civil_war = {
+					ideology = communism
+					ruling_party = communism
+					size = 0.5
+				}
+				log = "PUSSRTEST ZP ARG: communism against communism, started [GetDateText]"
+			}
+			BRA = {
+				start_civil_war = {
+					ideology = communism
+					ruling_party = neutrality
+					size = 0.5
+				}
+				log = "PUSSRTEST ZP BRA: communism against neutrality, started [GetDateText]"
+			}
+			ITA = {
+				start_civil_war = {
+					ideology = communism
+					ruling_party = fascism
+					size = 0.5
+				}
+				log = "PUSSRTEST ZP ITA: communism against fascism, started [GetDateText]"
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = SOV
+						original_tag = ARG
+						original_tag = BRA
+						original_tag = ITA
+					}
+					has_civil_war = yes
+					NOT = { has_country_flag = PUSSR_zp_dummy }
+				}
+				log = "PUSSRTEST ZP [GetDateText]: [THIS.GetTag] is still in the civil war"
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			log = "PUSSRTEST ZP the civil war is over [GetDateText]: the winner [THIS.GetTag], annexed [FROM.GetTag]"
+		}
+	}
+	on_annex = {
+		effect = {
+			log = "PUSSRTEST ZP annex [GetDateText]: [THIS.GetTag] annexes [FROM.GetTag]"
+		}
+	}
+	on_capitulation = {
+		effect = {
+			log = "PUSSRTEST ZP capitulation [GetDateText]: [THIS.GetTag] to [FROM.GetTag]"
+		}
+	}
+}

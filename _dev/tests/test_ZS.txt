@@ -1,0 +1,51 @@
+# TEMPORARY scenario (never ships with the mod): the VANILLA civil war of the right opposition (11 December).
+# Run (SOV is the player, nobody clicks): bash _dev/tests/run_test.sh ZS SOV 4 150
+# Why: with a player at SOV (ZR) our war lasted 8 days and the Stalinists (D04) annexed SOV in the hour 01 of the 9th day;
+# with the AI at SOV (ZJ-ZQ) 2.5 days; the bare engine split of communism against communism (ZQ) ends the same way.
+# Here the war is started by the game's own scripts, exactly as the vanilla event NSB_soviet_communist_civil_war.002 does
+# for the right opposition (Bukharin): SOV_initiate_civil_war, the capital, the army fractions, the leader, SOV_start_civil_war,
+# SOV_right_opposition_civil_war_start. Nothing of ours is in it. If this war ends in a week too, it is how the game itself
+# behaves with a player who does not fight (and the key-point events of the vanilla war would not come either).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				log = "PUSSRTEST ZS start: the vanilla civil war of the right opposition"
+				complete_national_focus = SOV_the_right_opposition
+				SOV_initiate_civil_war = yes
+				SOV_set_up_civil_war_capital = yes
+				SOV_set_up_civil_war_army_fractions = yes
+				SOV_promote_to_country_leader_bukharin = yes
+				hidden_effect = {
+					SOV_start_civil_war = yes
+					SOV_right_opposition_civil_war_start = yes
+				}
+				set_variable = { PUSSR_zs_day = 0 }
+				log = "PUSSRTEST ZS the vanilla war started [GetDateText]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_civil_war = yes }
+				add_to_variable = { PUSSR_zs_day = 1 }
+				set_temp_variable = { t_n = 0 }
+				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
+				log = "PUSSRTEST ZS [GetDateText] day [?PUSSR_zs_day|0] SOS progress=[?SOS.surrender_progress|3] SOV progress=[?surrender_progress|3] states SOV=[?t_n|0] SOS=[?SOS.num_owned_states|0] divisions SOV=[?num_divisions|0] SOS=[?SOS.num_divisions|0]"
+				if = {
+					limit = { check_variable = { PUSSR_zs_day = 30 } }
+					log = "PUSSRTEST ZS HELD: the vanilla war goes on after 30 days"
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = { effect = { log = "PUSSRTEST ZS hook on_civil_war_end [GetDateText]: winner [THIS.GetTag], annexed [FROM.GetTag]" } }
+	on_annex = { effect = { log = "PUSSRTEST ZS hook on_annex [GetDateText]: [THIS.GetTag] annexes [FROM.GetTag]" } }
+	on_capitulation = { effect = { log = "PUSSRTEST ZS hook on_capitulation [GetDateText]: [THIS.GetTag] to [FROM.GetTag]" } }
+	on_capitulation_immediate = { effect = { log = "PUSSRTEST ZS hook on_capitulation_immediate [GetDateText]: [THIS.GetTag] to [FROM.GetTag]" } }
+}

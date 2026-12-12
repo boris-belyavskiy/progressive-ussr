@@ -1,0 +1,203 @@
+# TEMPORARY scenario (never ships with the mod): ZQ - the ladder of civil wars (11 December), the plan of the architect.
+# Run: bash _dev/tests/run_test.sh ZQ LUX 4 240
+# SOV rungs one after another (each up to 20 days, then reset by annexation): 1 bare engine split,
+# 2 our parameters, 3 + our block on the Stalinist side, 4 our whole PUSSR_start_civil_war_effect.
+# At the same time on the 1st of January: ARG communism/communism, CHL the same with our parameters,
+# MEX neutrality/neutrality, BRA communism/neutrality (control).
+# Read: grep -E "PUSSRTEST ZQ (START|RESULT|ON|OFF|hook)"
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				set_country_flag = PUSSR_coup_started_flag
+				set_variable = { PUSSR_zq_rung = 1 }
+				set_variable = { PUSSR_zq_day = 0 }
+				set_country_flag = PUSSR_zq_running
+				start_civil_war = {
+					ideology = communism
+					ruling_party = communism
+					size = 0.5
+				}
+				log = "PUSSRTEST ZQ START rung 1 SOV bare engine split [GetDateText]"
+			}
+			ARG = {
+				start_civil_war = { ideology = communism ruling_party = communism size = 0.5 }
+				log = "PUSSRTEST ZQ START ARG communism/communism 0.5 [GetDateText]"
+			}
+			CHL = {
+				start_civil_war = {
+					ideology = communism
+					ruling_party = communism
+					size = 0.75
+					army_ratio = 0.58
+					navy_ratio = 0.6
+					air_ratio = 0.58
+					keep_political_leader = yes
+					keep_scientists_trigger = { always = yes }
+				}
+				log = "PUSSRTEST ZQ START CHL communism/communism with our parameters [GetDateText]"
+			}
+			MEX = {
+				start_civil_war = { ideology = neutrality ruling_party = neutrality size = 0.5 }
+				log = "PUSSRTEST ZQ START MEX neutrality/neutrality 0.5 [GetDateText]"
+			}
+			BRA = {
+				start_civil_war = { ideology = communism ruling_party = neutrality size = 0.5 }
+				log = "PUSSRTEST ZQ START BRA communism/neutrality (control) [GetDateText]"
+			}
+		}
+	}
+
+	# the SOV ladder: result of a rung, reset, next rung (SOV ticks at 22:00)
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = PUSSR_zq_running }
+				add_to_variable = { PUSSR_zq_day = 1 }
+				if = {
+					limit = { has_civil_war = no }
+					log = "PUSSRTEST ZQ RESULT rung [?PUSSR_zq_rung|0]: ENDED BY ITSELF, war day [?PUSSR_zq_day|0], seen [GetDateText]"
+					clr_country_flag = PUSSR_zq_running
+					set_variable = { PUSSR_zq_wait = 0 }
+				}
+				else_if = {
+					limit = { check_variable = { PUSSR_zq_day > 19 } }
+					log = "PUSSRTEST ZQ RESULT rung [?PUSSR_zq_rung|0]: HELD 20 days, reset [GetDateText]"
+					every_other_country = {
+						limit = {
+							original_tag = SOV
+							has_war_with = SOV
+						}
+						SOV = { annex_country = { target = PREV transfer_troops = yes } }
+					}
+					clr_country_flag = PUSSR_zq_running
+					set_variable = { PUSSR_zq_wait = 0 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_zq_rung < 4 } }
+				add_to_variable = { PUSSR_zq_wait = 1 }
+				if = {
+					limit = { check_variable = { PUSSR_zq_wait > 2 } }
+					add_to_variable = { PUSSR_zq_rung = 1 }
+					set_variable = { PUSSR_zq_day = 0 }
+					set_country_flag = PUSSR_zq_running
+					if = {
+						limit = { check_variable = { PUSSR_zq_rung = 2 } }
+						set_capital = { state = 195 remember_old_capital = no }
+						start_civil_war = {
+							ideology = communism
+							ruling_party = communism
+							capital = 219
+							states = all
+							states_filter = {
+								NOT = { has_state_flag = PUSSR_opposition_state }
+								is_fully_controlled_by = SOV
+							}
+							size = 0.75
+							army_ratio = 0.58
+							navy_ratio = 0.6
+							air_ratio = 0.58
+							keep_political_leader = yes
+							keep_scientists_trigger = { always = yes }
+						}
+						log = "PUSSRTEST ZQ START rung 2 SOV our parameters only [GetDateText]"
+					}
+					else_if = {
+						limit = { check_variable = { PUSSR_zq_rung = 3 } }
+						set_capital = { state = 195 remember_old_capital = no }
+						start_civil_war = {
+							ideology = communism
+							ruling_party = communism
+							capital = 219
+							states = all
+							states_filter = {
+								NOT = { has_state_flag = PUSSR_opposition_state }
+								is_fully_controlled_by = SOV
+							}
+							size = 0.75
+							army_ratio = 0.58
+							navy_ratio = 0.6
+							air_ratio = 0.58
+							keep_political_leader = yes
+							keep_scientists_trigger = { always = yes }
+							set_cosmetic_tag = stalinist_soviet_union
+							save_event_target_as = PUSSR_stalinist_ussr
+							set_capital = { state = 219 remember_old_capital = no }
+							set_popularities = { communism = 88 democratic = 10 fascism = 2 neutrality = 0 }
+							set_variable = { SOV_surrender_modifier = -0.42 }
+							add_dynamic_modifier = { modifier = SOV_opposition_popular_support }
+							load_focus_tree = { tree = soviet_focus keep_completed = yes }
+							uncomplete_national_focus = { focus = PUSSR_critical_theory uncomplete_children = yes }
+							clr_country_flag = PUSSR_stalin_removed_flag
+							clr_country_flag = PUSSR_hero_in_power_flag
+							if = {
+								limit = { NOT = { has_idea = home_of_revolution } }
+								add_ideas = home_of_revolution
+							}
+							complete_national_focus = SOV_the_path_of_marxism_leninism
+							complete_national_focus = SOV_the_centre
+						}
+						log = "PUSSRTEST ZQ START rung 3 SOV our parameters + the Stalinist block [GetDateText]"
+					}
+					else = {
+						PUSSR_start_civil_war_effect = yes
+						log = "PUSSRTEST ZQ START rung 4 SOV whole PUSSR_start_civil_war_effect [GetDateText]"
+					}
+				}
+			}
+		}
+	}
+
+	# every watched country: the day its civil war starts and the day it is over
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = SOV tag = ARG tag = CHL tag = MEX tag = BRA }
+				}
+				if = {
+					limit = {
+						has_civil_war = yes
+						NOT = { has_country_flag = PUSSR_zq_cw }
+					}
+					set_country_flag = PUSSR_zq_cw
+					log = "PUSSRTEST ZQ ON  [GetDateText]: [THIS.GetTag] is in a civil war"
+				}
+				else_if = {
+					limit = {
+						has_civil_war = no
+						has_country_flag = PUSSR_zq_cw
+					}
+					clr_country_flag = PUSSR_zq_cw
+					log = "PUSSRTEST ZQ OFF [GetDateText]: [THIS.GetTag] - the civil war is over"
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = { effect = { log = "PUSSRTEST ZQ hook on_civil_war_end [GetDateText]: winner [THIS.GetTag], annexed [FROM.GetTag]" } }
+	on_annex = { effect = { log = "PUSSRTEST ZQ hook on_annex [GetDateText]: [THIS.GetTag] annexes [FROM.GetTag]" } }
+	on_capitulation = { effect = { log = "PUSSRTEST ZQ hook on_capitulation [GetDateText]: [THIS.GetTag] to [FROM.GetTag]" } }
+	on_capitulation_immediate = { effect = { log = "PUSSRTEST ZQ hook on_capitulation_immediate [GetDateText]: [THIS.GetTag] to [FROM.GetTag]" } }
+	on_peaceconference_started = { effect = { log = "PUSSRTEST ZQ hook on_peaceconference_started [GetDateText]: [THIS.GetTag]" } }
+}

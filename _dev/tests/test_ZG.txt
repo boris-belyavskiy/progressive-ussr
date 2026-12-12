@@ -1,0 +1,87 @@
+# TEMPORARY scenario (never ships with the mod): what the dice of random_list depend on (11 December).
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZG LUX 4 200
+# Why: the log of the author's own two games (menu, one process) showed the SAME "Rolled=935.65" of our vote at two
+# DIFFERENT dates (27 March and 28 April, both at 5:00) and in the harness "Rolled=701.05" at 1:00 of 4 January in both
+# runs. Seed "random" is therefore NOT random between games. Every Monday (the weekly action, always at the same hour)
+# the same lot of 500/500 is thrown four ways, the dice are read from the lines "random_list: Rolled=" of game.log
+# (the line number of this file tells which way it was):
+#   A  seed = random                      (does the value repeat from week to week at the same hour?)
+#   B  no seed (the scope seed)           (the same question)
+#   C  seed = a variable holding the day number (global.num_days)       (must differ every week)
+#   D  seed = day number x 1000 + the popular support in tenths          (must differ with the support too)
+# The weekly lines "PUSSRTEST ZG [date] seed C ..., seed D ..." give the variables.
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zg_init } }
+				set_global_flag = PUSSR_zg_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				set_variable = { PUSSR_popular_support_bonus = 25 }
+				PUSSR_recalculate_support_effect = yes
+				set_variable = { PUSSR_zg_weeks = 0 }
+				log = "PUSSRTEST ZG init [GetDateText]: support [?PUSSR_popular_support|1]"
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_zg_weeks < 20 } }
+				add_to_variable = { PUSSR_zg_weeks = 1 }
+
+				# the second support: every 5th week 4 more points, so that D differs by the support too
+				if = {
+					limit = { check_variable = { PUSSR_zg_weeks = 6 } }
+					set_variable = { PUSSR_popular_support_bonus = 29 }
+					PUSSR_recalculate_support_effect = yes
+				}
+
+				set_variable = { PUSSR_zg_seed_c = global.num_days }
+				set_variable = { PUSSR_zg_seed_d = global.num_days }
+				multiply_variable = { PUSSR_zg_seed_d = 1000 }
+				set_variable = { PUSSR_zg_tenths = PUSSR_popular_support }
+				multiply_variable = { PUSSR_zg_tenths = 10 }
+				round_variable = PUSSR_zg_tenths
+				add_to_variable = { PUSSR_zg_seed_d = PUSSR_zg_tenths }
+				log = "PUSSRTEST ZG [GetDateText] week [?PUSSR_zg_weeks|0]: seed C [?PUSSR_zg_seed_c|0], seed D [?PUSSR_zg_seed_d|0], support [?PUSSR_popular_support|1]"
+
+				log = "PUSSRTEST ZG A (seed = random) below:"
+				random_list = {
+					log = yes
+					seed = random
+					500 = { }
+					500 = { }
+				}
+				log = "PUSSRTEST ZG B (no seed) below:"
+				random_list = {
+					log = yes
+					500 = { }
+					500 = { }
+				}
+				log = "PUSSRTEST ZG C (seed = the day number) below:"
+				random_list = {
+					log = yes
+					seed = PUSSR_zg_seed_c
+					500 = { }
+					500 = { }
+				}
+				log = "PUSSRTEST ZG D (seed = day x 1000 + support tenths) below:"
+				random_list = {
+					log = yes
+					seed = PUSSR_zg_seed_d
+					500 = { }
+					500 = { }
+				}
+			}
+
+			if = {
+				limit = {
+					check_variable = { PUSSR_zg_weeks = 20 }
+					NOT = { has_global_flag = PUSSR_zg_done }
+				}
+				set_global_flag = PUSSR_zg_done
+				log = "PUSSRTEST ZG done"
+			}
+		}
+	}
+}

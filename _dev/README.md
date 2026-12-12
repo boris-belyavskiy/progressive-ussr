@@ -45,6 +45,7 @@
 | `common/ideas/PUSSR_ideas.txt` | ступени «Родины революции» |
 | `common/characters/PUSSR_characters.txt`, `common/country_leader/PUSSR_traits.txt`, `common/map_modes/PUSSR_map_modes.txt` | персонаж героя, черты, режим карты |
 | `PUSSR_social_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, country_leader, occupation_laws, opinion_modifiers ; `common/decisions/PUSSR_social_decisions.txt` (кампании Политбюро в ванильной категории агитпропа), `common/peace_conference/cost_modifiers/PUSSR_social_peace.txt`, `interface/PUSSR_social.gfx` и `gfx/interface/propaganda/PUSSR_propaganda_strip*.dds` (`make_icons.py`) | социальное направление: «Советская солидарность», профсоюзы, гарнизон, мнение держав |
+| `common/frontend/backgrounds/PUSSR_backgrounds.txt`, `interface/PUSSR_backgrounds.gfx`, `gfx/loadingscreens/load_PUSSR_union*.dds` (`make_icons.py`, список `_dev/src/PUSSR_art.py`) | загрузочная заставка «За общий Союз» (Г-167): запись фона, значок в списке «Сменить фон», сами картины |
 | `PUSSR_economy_*.txt` в папках `common`: ideas, dynamic_modifiers, scripted_effects, scripted_triggers, scripted_localisation, on_actions, decisions (решение «Пригласить в группу совместных исследований» в ванильной категории академий; 09.12.2026) | экономическое направление: закон «Социалистическая экономика», «План социалистического развития», развитие регионов; регионы, в которых фокусы строят, выбираются заранее, и подсказки называют их |
 | `PUSSR_science_*.txt` в папках `common`: special_projects (specialization, projects), buildings, technologies, state_category, scientist_traits, characters, scripted_effects, scripted_triggers, dynamic_modifiers, ideas, on_actions; `events/PUSSR_science_events.txt`; `interface/PUSSR_science.gfx`, `gfx/entities/PUSSR_science_buildings.asset` | наука «Социо-экономическое развитие»: область, комплекс и четыре здания, шесть проектов с сюжетными этапами (07.12.2026: пять циклов, этапы — награды в самих проектах, финалы — события pussr.3x3, временные духи), учёные, ежедневный пересчёт |
 | `PUSSR_defence_*.txt` в папках `common`: dynamic_modifiers, scripted_effects, ideas, scripted_localisation; `_dev/src/PUSSR_focuses_defence.txt`, `PUSSR_loc_defence.py`, `interface/PUSSR_defence.gfx` | оборонпром (06.12.2026): наш дух «Оборонная промышленность» вместо ванильного (копия на тех же переменных `SOV_defense_industry_*` и свои строки `PUSSR_di_*`), скрытые духи с бонусами техники, фокусы 41–51 и 71; в именах файлов `defence`, не `defense` |
@@ -117,14 +118,22 @@
 Картинки рисуются и сдаются по сценарию `mod-design` (папка замысла, `.claude\skills\`): там размеры, имена
 файлов и шаги одобрения. В мод идёт только картинка со статусом «одобрено» в «Перечне графики». Скрипты ниже
 делают из исходника в папке картинок файлы игры; исходник ищется по имени (`find_file` и `pictures` в
-`_dev/tools/project.py`). Новый вид графики — один общий скрипт вставки со списком «картинка → файл игры», а не
-скрипт на картинку.
+`_dev/tools/project.py`). Одобренный рисунок, которому нужно только изменить размер, — строка в `APPROVED_ART`
+(`_dev/src/PUSSR_art.py`, только данные): имя в папке картинок, файл игры, размер; так вставляются и загрузочные
+заставки, и файлы, уже сохранённые в формате игры (11.12.2026). Картинки из списка руками не править и не копировать:
+пометки GENERATED у dds нет, файл сверяет `validate.py` (`check_approved_art`: заголовок, размер и пиксели того же
+размера). Скрипт на картинку не заводить.
 
 - `python -I -X utf8 _dev/make_portraits.py --preview лист.png` — из трёх портретов автора делает для каждого образа
   портрет лидера, карточку советника, значок корневого фокуса и значки на карте.
 - `python -I -X utf8 _dev/make_icons.py --approved-only` — портрет Лебедева, значки фокусов, картинка и значок блока «Коминтерн», значок гарнизона, значки духов, эмблема КБ, значок достижений на верхней панели в партии, шесть чертежей проектов и фотографии событий из одобренных PNG.
 - Выключенную кнопку (кубок достижений с модом выключен всегда) шейдер `buttonstate.lua` рисует серой; чтобы своя картинка осталась цветной, у спрайта `effectFile = "gfx/FX/buttonstate_nodownordisableeffect.lua"` (11.12.2026).
 - Фотографии событий (`EVENT_PHOTOS` в `make_icons.py`): из чёрно-белого снимка делается ванильная «фотография» 210×176 — форма, тень, тон бумаги и пятна берутся из ванильной фотографии `GFX_report_event_stalin_01`; файлы — `gfx/event_pictures/`, спрайты — `interface/PUSSR_events.gfx`. Новая — строка в списке, спрайт и `picture` события. Картинка по условию — как в ванили: `picture = [GetPUSSR…Picture]` и `defined_text`, где `localization_key` — имя спрайта.
+- Загрузочные заставки и фоны главного меню (11.12.2026): имя записи в `common/frontend/backgrounds/*.txt` равно имени
+  файла `gfx/loadingscreens/<имя>.dds` (1920×1440, 32 бита), значок списка — спрайт `GFX_<имя>_small` (192×144,
+  `corneredTileSpriteType` с `buttonstate.shader`, как у ванильных дополнений) в `interface/*.gfx`; без `dlc_allowed`
+  запись видят все. Ключа «фон по умолчанию» у записи нет: игра ставит картину последнего дополнения, выбор игрока лежит
+  в его `settings.txt` (`background={ … }`) — мод это не меняет. `validate.py` (`check_backgrounds`) сверяет файл и спрайт.
 - `python -I -X utf8 _dev/make_icons.py` также собирает значок режима карты, детали окон героя, полосу зданий и значки научной области. Повторить после обновления игры.
 - `python -I -X utf8 _dev/make_thumbnail.py` — миниатюра мода из постера автора (16:9, меньше 1 МБ).
 - `_dev/make_emblem.py` — рисованный герб, прежняя миниатюра.
@@ -209,6 +218,26 @@
   квадраты 34–37 и 59–62) перечислены в проверке (08.12.2026).
 
 Социальные механики
+- Жребий (11.12.2026): бросок `set_temp_variable_to_random` и `seed = random` в новой партии повторяются — первая кость
+  «random» одинакова во всех партиях (935,65 у автора в двух партиях), бросок без зерна зависит от даты (сценарий ZG).
+  Жребий, который должен различаться от партии к партии, — `random_list` с `seed = PUSSR_lot_seed`: зерно собирает
+  `PUSSR_lot_seed_effect` из дня (`global.num_days`), поддержки, армии и флота; веса — переменные (поддержка × 10 и
+  1000 − это): выборы в Политбюро `pussr.10`, покушение на Сталина, жребий дипломатии `PUSSR_ci_draw_lot_effect`.
+  Частоты по поддержке сверены (ZF, ZH: 25 → 493 из 2000, 70 → 1403, 5 → 98). В `pussr.10` в журнал игры пишутся
+  поддержка, веса, зерно, кость и ветка (`PUSSR pussr.10 …`). Ванильные `random_list` в решениях копируют ваниль.
+- Гражданская война (11.12.2026): своего скрипта, который кончал бы войну, у нас нет (поиск по файлам мода). В стенде
+  (`run_test.sh`, ИИ вместо игрока, бои не идут) война «коммунисты против коммунистов» кончается за 2,5–12 суток в
+  час 01 без капитуляции и без шкалы сдачи, а присоединение вызывает сама игра (`on_civil_war_end`, `on_annex`) — это видно
+  и у голой команды `start_civil_war` без нашего кода, и у Аргентины и Чили (ZQ), и при СССР под игроком (ZR: победили
+  сталинисты на 8-е сутки). Не помогли: отключение выборов, возврат довоенной популярности, роспуск фракции, снятие
+  порога сдачи, выключение возврата Монголии и Тувы (ZK, ZL, ZN1–ZN4). Причина в игре не найдена; сравнение с ванильной
+  войной в стенде не вышло (ZS собран вырожденно). Проверять в настоящей партии Бориса, где идут бои.
+  Ванильные события за ключевые точки (армия, склад, флот,
+  беспорядки; `NSB_soviet_civil_war_common.125–128`) и дезертирство генералов (`NSB_soviet_communist_civil_war.010`)
+  работают на нашем флаге `PUSSR_civil_war_flag` и счётчике `SOV.PUSSR_civil_war_months` (копии обработчиков в
+  `PUSSR_on_actions.txt`: `on_state_control_changed`, `on_monthly_SOV`); ванильный флаг `SOV_soviet_civil_war` не
+  ставить (он запускает ванильный конец войны и чужие решения). Порог сдачи сталинистов, как в ваниле, снижает
+  поддержка оппозиции (`SOV_surrender_modifier` и динамический модификатор `SOV_opposition_popular_support`).
 - Паранойю Сталина запускает `pussr.31` на 71-й день, при любом пути — нашем (корень взят или нет) и основном, —
   и только пока Сталин у власти (`PUSSR_stalin_is_leader`; 11.12.2026). Ванильный вызов на 90–100-й день
   `build.py` убирает из истории СССР; вводное событие ванили остаётся, его зовут ещё ванильные фокусы пути

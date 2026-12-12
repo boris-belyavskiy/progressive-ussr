@@ -1,0 +1,5 @@
+# The loading screens and the backgrounds of the main menu of the mod (the list of the vanilla game:
+# common/frontend/backgrounds/base_backgrounds.txt). The name is the name of the picture in gfx/loadingscreens;
+# the small picture of the list "change background" is the sprite GFX_<name>_small (interface/PUSSR_backgrounds.gfx).
+# No dlc_allowed: every player sees it. The pictures are made by _dev/make_icons.py (_dev/src/PUSSR_art.py).
+load_PUSSR_union = {}

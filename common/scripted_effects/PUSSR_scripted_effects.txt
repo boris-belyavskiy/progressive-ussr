@@ -16,6 +16,34 @@
 # Zone weights: red 5, yellow 3, green 2, blue 1 (_dev/src/PUSSR_zones.py).
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# The seed of the lots (11 December). The dice of random_list with "seed = random" and the roll of
+# set_temp_variable_to_random are NOT different from game to game: the first draw of a new game is the same in every
+# game (935.65 in two games of the author), the scope seed repeats on the same date (scenario ZG). A lot that must
+# differ between the games is seeded by a number made of the state of the game: the day, the supports, the army and the
+# navy (everything the play changes). COUNTRY scope.
+#   input (temp variables):  t_seed_days  the day number (global.num_days)
+#                            t_seed_a     a percent or any value 0..100 (the support, the chance)
+#                            t_seed_b, t_seed_c   any value 0..1 or a small number (army, navy, factories)
+#   output: the country variable PUSSR_lot_seed (use: random_list = { seed = PUSSR_lot_seed ... })
+# ---------------------------------------------------------------------------
+PUSSR_lot_seed_effect = {
+	set_variable = { PUSSR_lot_seed = t_seed_days }
+	multiply_variable = { PUSSR_lot_seed = 1000 }
+	set_temp_variable = { t_seed_k = t_seed_a }
+	multiply_temp_variable = { t_seed_k = 1000 }
+	round_temp_variable = t_seed_k
+	add_to_variable = { PUSSR_lot_seed = t_seed_k }
+	set_temp_variable = { t_seed_k = t_seed_b }
+	multiply_temp_variable = { t_seed_k = 3000 }
+	round_temp_variable = t_seed_k
+	add_to_variable = { PUSSR_lot_seed = t_seed_k }
+	set_temp_variable = { t_seed_k = t_seed_c }
+	multiply_temp_variable = { t_seed_k = 7000 }
+	round_temp_variable = t_seed_k
+	add_to_variable = { PUSSR_lot_seed = t_seed_k }
+}
+
 # Root focus: start values
 PUSSR_init_opposition_effect = {
 	set_variable = { PUSSR_popular_support = 0 }
@@ -826,6 +854,10 @@ PUSSR_start_civil_war_effect = {
 		# 7 December 2026); the Stalinists are the new country. The allies are remembered here and put back after
 		# the split (PUSSR_civil_war_keep_faction_effect): the first run of test B showed SOV without its faction
 		PUSSR_civil_war_remember_faction_effect = yes
+
+		# the counter of the months of the war: the events of the key points start from the third month, as in vanilla
+		# (on_monthly_SOV and on_state_control_changed in PUSSR_on_actions.txt)
+		set_variable = { PUSSR_civil_war_months = 0 }
 	}
 
 	start_civil_war = {
@@ -858,6 +890,14 @@ PUSSR_start_civil_war_effect = {
 			fascism = SOV.PUSSR_fascist_support_before_civil_war
 			neutrality = SOV.PUSSR_neutrality_support_before_civil_war
 		}
+		# as vanilla (SOV_start_civil_war): the surrender limit of the Stalinists is lowered by the support of the
+		# opposition (support 35% - the limit 0.8 becomes 0.45; the dynamic modifier SOV_opposition_popular_support
+		# reads the variable SOV_surrender_modifier, the vanilla event .128 changes it as well)
+		set_variable = { SOV_surrender_modifier = SOV.PUSSR_popular_support }
+		divide_variable = { SOV_surrender_modifier = 100 }
+		clamp_variable = { var = SOV_surrender_modifier min = 0 max = 0.9 }
+		multiply_variable = { SOV_surrender_modifier = -1 }
+		add_dynamic_modifier = { modifier = SOV_opposition_popular_support }
 		# the Stalinists go on with Stalin's own branch of the tree
 		load_focus_tree = { tree = soviet_focus keep_completed = yes }
 		uncomplete_national_focus = {

@@ -1,0 +1,102 @@
+# TEMPORARY scenario (never ships with the mod): the civil war after the changes of 11 December.
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZI LUX 4 300
+# The author: the war ended by itself in a week with his victory (he had removed the armies of Stalin by the console), and
+# the vanilla events of the key points (desertion, unrest, captured stockpiles, the fleet and the generals going over)
+# never came. What is checked here:
+#  1. the surrender threshold of the Stalinists is lowered by the support (the variable SOV_surrender_modifier on SOS and the
+#     dynamic modifier SOV_opposition_popular_support) - the weekly line shows both;
+#  2. the counter PUSSR_civil_war_months grows by one a month (the events of the key points start when it is above 1);
+#  3. from the 12th week one state of the old USSR a week is taken from SOS by hand (set_state_controller_to): our copy of the
+#     vanilla handler (PUSSR_on_actions.txt, on_state_control_changed) then throws its lot; the flags
+#     SOV_defections_army_flag / SOV_stockpiles_flag / SOV_defections_navy_flag / SOV_civilian_unrest_flag and the variables
+#     with the state numbers show which event came; the state flag captured_by_opposition_flag shows that the state was counted;
+#  4. the capitulation and the end of the war are written when they come (on_capitulation, on_civil_war_end).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST ZI start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				log = "PUSSRTEST ZI before war: support=[?PUSSR_popular_support|1] army=[?PUSSR_army_support|2] navy=[?PUSSR_navy_support|2]"
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				PUSSR_hero_takes_power_effect = yes
+				set_variable = { PUSSR_zi_weeks = 0 }
+				log = "PUSSRTEST ZI war started; months=[?PUSSR_civil_war_months|0]"
+				if = {
+					limit = { SOS = { has_dynamic_modifier = { modifier = SOV_opposition_popular_support } } }
+					log = "PUSSRTEST ZI ok: the dynamic modifier SOV_opposition_popular_support is on the Stalinists, SOV_surrender_modifier=[?SOS.SOV_surrender_modifier|2]"
+				}
+				else = {
+					log = "PUSSRTEST ZI ERROR: the dynamic modifier SOV_opposition_popular_support is NOT on the Stalinists"
+				}
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { has_global_flag = PUSSR_civil_war_flag }
+				add_to_variable = { PUSSR_zi_weeks = 1 }
+				log = "PUSSRTEST ZI [GetDateText] week [?PUSSR_zi_weeks|0] months=[?PUSSR_civil_war_months|0] progress=[?SOS.surrender_progress|2] mod=[?SOS.SOV_surrender_modifier|2] divisions SOV=[?num_divisions|0] SOS=[?SOS.num_divisions|0] ships SOS=[?SOS.num_ships|0]"
+				log = "PUSSRTEST ZI flags: army [?SOV_defections_army_state|0] stock [?SOV_captured_stockpile_state|0] navy [?SOV_defections_navy_state|0] unrest [?SOV_civilian_unrest_state|0]"
+				# from the 12th week one state a week is taken from the Stalinists by hand
+				if = {
+					limit = {
+						check_variable = { PUSSR_zi_weeks > 11 }
+						check_variable = { PUSSR_zi_weeks < 20 }
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = SOS
+							is_core_of = SOV
+							NOT = { has_state_flag = captured_by_opposition_flag }
+						}
+						log = "PUSSRTEST ZI the state [THIS.GetName] is taken from the Stalinists by hand"
+						set_state_controller_to = SOV
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { PUSSR_zi_weeks = 30 }
+					NOT = { has_global_flag = PUSSR_zi_done }
+				}
+				set_global_flag = PUSSR_zi_done
+				log = "PUSSRTEST ZI done"
+			}
+		}
+	}
+
+	# ROOT is the capitulated country, FROM is the winner
+	on_capitulation = {
+		effect = {
+			log = "PUSSRTEST ZI capitulation [GetDateText]: [THIS.GetTag] to [FROM.GetTag]"
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			log = "PUSSRTEST ZI the war is over [GetDateText]: the winner [THIS.GetTag], annexed [FROM.GetTag]"
+		}
+	}
+}

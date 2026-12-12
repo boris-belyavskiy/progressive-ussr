@@ -1,0 +1,58 @@
+# TEMPORARY scenario (never ships with the mod): why the vote of the Politburo ends bloodlessly every time (11 December).
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZD LUX 4 120
+# THE SAME SCENARIO MUST BE RUN TWICE AND THE RUNS COMPARED. The real event pussr.10 is fired at the first week with the
+# popular support near 25 (the bonus is set by hand); the AI picks its only option. In game.log the lines
+#   "PUSSR pussr.10 ...: roll X support Y" and "PUSSR pussr.10: branch N"
+# show the roll, the support and the branch taken.
+#   - the same roll in both runs (to the hundredth)   -> the roll of set_temp_variable_to_random in an event is NOT random
+#     between games (the seed comes from the country), so the vote gives one and the same result in every game
+#   - different rolls, about a quarter of the runs go to branch 2  -> the roll is fine, look elsewhere
+#   - the support is far from 25                      -> the support is counted otherwise than we think
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zd_init } }
+				set_global_flag = PUSSR_zd_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				set_variable = { PUSSR_popular_support_bonus = 25 }
+				PUSSR_recalculate_support_effect = yes
+				log = "PUSSRTEST ZD init [GetDateText]: the root is done, support [?PUSSR_popular_support|1], bonus [?PUSSR_popular_support_bonus|1], share [?PUSSR_region_share|3]"
+				if = {
+					limit = { has_character = SOV_iosif_stalin }
+					log = "PUSSRTEST ZD setup: has_character = SOV_iosif_stalin is TRUE"
+				}
+				else = {
+					log = "PUSSRTEST ZD setup: has_character = SOV_iosif_stalin is FALSE"
+				}
+				if = {
+					limit = { has_country_leader = { character = SOV_iosif_stalin ruling_only = yes } }
+					log = "PUSSRTEST ZD setup: Stalin leads"
+				}
+				else = {
+					log = "PUSSRTEST ZD setup: Stalin does NOT lead"
+				}
+				country_event = { id = pussr.10 }
+			}
+			else = {
+				if = {
+					limit = { has_country_leader = { character = SOV_iosif_stalin ruling_only = yes } }
+					log = "PUSSRTEST ZD [GetDateText]: Stalin still leads"
+				}
+				else = {
+					log = "PUSSRTEST ZD [GetDateText]: Stalin does not lead"
+				}
+			}
+			if = {
+				limit = {
+					date > 1936.2.20
+					NOT = { has_global_flag = PUSSR_zd_done }
+				}
+				set_global_flag = PUSSR_zd_done
+				log = "PUSSRTEST ZD done"
+			}
+		}
+	}
+}

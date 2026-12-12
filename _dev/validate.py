@@ -13,6 +13,7 @@ import argparse
 import glob
 import os
 import re
+import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,8 @@ sys.path.insert(0, os.path.join(HERE, 'tools'))
 sys.path.insert(0, os.path.join(HERE, 'src'))
 from pdx import parse, get, first, walk  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
+import PUSSR_art  # noqa: E402
+import project  # noqa: E402
 from PIL import Image  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
@@ -352,6 +355,42 @@ def check_offsite_factories(own):
         levels = [first(v, 'level') for k, o, v, l in walk(tree) if k == 'add_offsite_building' and isinstance(v, list)]
         if levels and 'on_actions' not in rel(p) and levels.count('1') != levels.count('-1'):
             err(f'{rel(p)}: {levels.count("1")} add_offsite_building +1 but {levels.count("-1")} that take them back')
+
+
+def check_approved_art():
+    """The pictures of PUSSR_art.APPROVED_ART stand in the mod as make_icons.py writes them: 32-bit BGRA without
+    compression and mip levels, at the size of the row; a source of that very size (the loading screen) - pixel for
+    pixel. Never edited or copied by hand."""
+    for filename, texture, size, *_ in PUSSR_art.APPROVED_ART:
+        path, (w, h) = os.path.join(MOD, texture), size
+        raw = open(path, 'rb').read() if os.path.isfile(path) else b''
+        if (len(raw) != 128 + w * h * 4 or raw[:4] != b'DDS ' or struct.unpack_from('<II', raw, 12) != (h, w)
+                or raw[84:88] != b'\0\0\0\0'):
+            err(f'{texture}: missing or not the {w}x{h} file of make_icons.py - never edit or copy it by hand, '
+                'run make_icons.py --approved-only')
+            continue
+        try:
+            with Image.open(project.find_file(filename)) as src:
+                if src.size != (w, h):
+                    continue  # resampled: the pixels depend on the version of the library
+                r, g, b, a = src.convert('RGBA').split()
+        except (SystemExit, OSError):
+            warn(f'{texture}: the source "{filename}" is not readable in the pictures folder - renamed? '
+                 'fix _dev/src/PUSSR_art.py')
+            continue
+        if Image.merge('RGBA', (b, g, r, a)).tobytes() != raw[128:]:
+            err(f'{texture}: differs from "{filename}" - run make_icons.py --approved-only')
+
+
+def check_backgrounds(sprites):
+    """Every background of common/frontend/backgrounds has its picture in gfx/loadingscreens and the sprite of its
+    small picture GFX_<name>_small (the list "change background" of the main menu)."""
+    for p in glob.glob(os.path.join(MOD, 'common', 'frontend', 'backgrounds', '*.txt')):
+        for name in re.findall(r'(?m)^(load_[A-Za-z0-9_]+)\s*=', read(p)):
+            if not os.path.isfile(os.path.join(MOD, 'gfx', 'loadingscreens', name + '.dds')):
+                err(f'{rel(p)}: the background {name} has no gfx/loadingscreens/{name}.dds')
+            if f'GFX_{name}_small' not in sprites:
+                err(f'{rel(p)}: the background {name} has no sprite GFX_{name}_small (interface/*.gfx)')
 
 
 def check_topbar_button(parsed):
@@ -915,6 +954,8 @@ def main():
     check_offsite_factories(own)
     check_topbar_button(parsed)
     check_bookmark(parsed, ours_f)
+    check_approved_art()
+    check_backgrounds(sprites)
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()

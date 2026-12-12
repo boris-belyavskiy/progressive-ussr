@@ -1,0 +1,126 @@
+# TEMPORARY scenario (never ships with the mod): the lots with the seed made of the state of the game (11 December).
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZH LUX 4 200
+# After ZG ("seed = random" gives the same dice in every game) the vote of the Politburo, the plot against Stalin and
+# the lot of the diplomacy are seeded by PUSSR_lot_seed_effect (the day, the support, the army, the navy). Here the
+# same effect and the same shape of the lot (weights = support x 10 and 1000 - that) are thrown 2000 times with
+# DIFFERENT seeds (the day changes, or the support changes), and the frequencies are compared with the support:
+#   A  support 25, the day changes:        about 500 of "peace" of 2000
+#   E  support 70, the day changes:        about 1400
+#   F  support 5,  the day changes:        about 100
+#   B  the day is fixed, the support goes from 20 to 30 by 0.005:   about 500 (the mean support is 25)
+#   C  the real lot of the diplomacy (PUSSR_ci_draw_lot_effect) at the chance n/1000, n = 0..999: about 500 "yes" of 1000
+# A fifty-fifty lot would give about 1000 everywhere. 400 throws of each kind per week.
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zh_init } }
+				set_global_flag = PUSSR_zh_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				set_variable = { PUSSR_zh_n = 0 }
+				set_variable = { PUSSR_zh_hitA = 0 }
+				set_variable = { PUSSR_zh_hitB = 0 }
+				set_variable = { PUSSR_zh_hitC = 0 }
+				set_variable = { PUSSR_zh_hitE = 0 }
+				set_variable = { PUSSR_zh_hitF = 0 }
+				log = "PUSSRTEST ZH init [GetDateText]"
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_zh_n < 2000 } }
+				set_temp_variable = { t_i = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { t_i < 400 } }
+
+					# A: support 25, the day changes
+					set_temp_variable = { t_seed_days = 706643 }
+					add_to_temp_variable = { t_seed_days = PUSSR_zh_n }
+					set_temp_variable = { t_seed_a = 25 }
+					set_temp_variable = { t_seed_b = 0.5 }
+					set_temp_variable = { t_seed_c = 0.3 }
+					PUSSR_lot_seed_effect = yes
+					set_variable = { PUSSR_zh_peace = 250 }
+					set_variable = { PUSSR_zh_war = 750 }
+					random_list = {
+						seed = PUSSR_lot_seed
+						var:PUSSR_zh_peace = { add_to_variable = { PUSSR_zh_hitA = 1 } }
+						var:PUSSR_zh_war = { }
+					}
+
+					# E: support 70, the day changes
+					set_temp_variable = { t_seed_a = 70 }
+					PUSSR_lot_seed_effect = yes
+					set_variable = { PUSSR_zh_peace = 700 }
+					set_variable = { PUSSR_zh_war = 300 }
+					random_list = {
+						seed = PUSSR_lot_seed
+						var:PUSSR_zh_peace = { add_to_variable = { PUSSR_zh_hitE = 1 } }
+						var:PUSSR_zh_war = { }
+					}
+
+					# F: support 5, the day changes
+					set_temp_variable = { t_seed_a = 5 }
+					PUSSR_lot_seed_effect = yes
+					set_variable = { PUSSR_zh_peace = 50 }
+					set_variable = { PUSSR_zh_war = 950 }
+					random_list = {
+						seed = PUSSR_lot_seed
+						var:PUSSR_zh_peace = { add_to_variable = { PUSSR_zh_hitF = 1 } }
+						var:PUSSR_zh_war = { }
+					}
+
+					# B: the day is fixed, the support changes (20 .. 30)
+					set_temp_variable = { t_seed_days = 706700 }
+					set_temp_variable = { t_x = PUSSR_zh_n }
+					multiply_temp_variable = { t_x = 0.005 }
+					set_temp_variable = { t_seed_a = 20 }
+					add_to_temp_variable = { t_seed_a = t_x }
+					PUSSR_lot_seed_effect = yes
+					set_variable = { PUSSR_zh_peace = t_seed_a }
+					multiply_variable = { PUSSR_zh_peace = 10 }
+					round_variable = PUSSR_zh_peace
+					set_variable = { PUSSR_zh_war = 1000 }
+					subtract_from_variable = { PUSSR_zh_war = PUSSR_zh_peace }
+					random_list = {
+						seed = PUSSR_lot_seed
+						var:PUSSR_zh_peace = { add_to_variable = { PUSSR_zh_hitB = 1 } }
+						var:PUSSR_zh_war = { }
+					}
+
+					# C: the real lot of the diplomacy, the chance n/1000 (the first 1000 throws)
+					if = {
+						limit = { check_variable = { PUSSR_zh_n < 1000 } }
+						set_temp_variable = { t_chance = PUSSR_zh_n }
+						divide_temp_variable = { t_chance = 1000 }
+						PUSSR_ci_draw_lot_effect = yes
+						if = {
+							limit = { has_country_flag = PUSSR_ci_yes }
+							add_to_variable = { PUSSR_zh_hitC = 1 }
+						}
+					}
+
+					add_to_variable = { PUSSR_zh_n = 1 }
+					add_to_temp_variable = { t_i = 1 }
+				}
+				if = {
+					limit = { check_variable = { PUSSR_zh_n = 2000 } }
+					log = "PUSSRTEST ZH A support 25, the day changes: [?PUSSR_zh_hitA] peace of [?PUSSR_zh_n] (about 500 expected)"
+					log = "PUSSRTEST ZH E support 70, the day changes: [?PUSSR_zh_hitE] peace of [?PUSSR_zh_n] (about 1400 expected)"
+					log = "PUSSRTEST ZH F support 5, the day changes: [?PUSSR_zh_hitF] peace of [?PUSSR_zh_n] (about 100 expected)"
+					log = "PUSSRTEST ZH B support 20..30 by 0.005, the day is fixed: [?PUSSR_zh_hitB] peace of [?PUSSR_zh_n] (about 500 expected)"
+					log = "PUSSRTEST ZH C lot of the diplomacy at the chance n/1000: [?PUSSR_zh_hitC] yes of 1000 (about 500 expected)"
+				}
+			}
+
+			if = {
+				limit = {
+					date > 1936.3.1
+					NOT = { has_global_flag = PUSSR_zh_done }
+				}
+				set_global_flag = PUSSR_zh_done
+				log = "PUSSRTEST ZH done"
+			}
+		}
+	}
+}

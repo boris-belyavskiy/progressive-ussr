@@ -1,0 +1,12 @@
+# The small picture of the loading screen "For the common Union" in the list of the backgrounds, as the vanilla DLC
+# backgrounds do it (dlc052 taog_small_backgrounds.gfx). The picture itself is made by _dev/make_icons.py.
+spriteTypes = {
+	corneredTileSpriteType = {
+		name = "GFX_load_PUSSR_union_small"
+		texturefile = "gfx/loadingscreens/load_PUSSR_union_small.dds"
+		borderSize = { x=0 y=0 }
+		size = { x=192 y=144 }
+		tilingCenter = no
+		effectFile = "gfx/FX/buttonstate.shader"
+	}
+}

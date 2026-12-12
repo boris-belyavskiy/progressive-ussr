@@ -1,0 +1,100 @@
+# TEMPORARY scenario (never ships with the mod): the lot after the fix of 11 December - random_list with seed = random.
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZE LUX 4 200   - TWICE, and compare.
+#
+# 1. The real event pussr.10 is fired at the first week at the support 25 (the bonus is set by hand). In game.log:
+#    "PUSSR pussr.10 ...: support 25.0, weights peace 250 war 750", then the dice of random_list ("random_list ... roll")
+#    and "branch N". The dice must DIFFER between the two runs (before the fix: the roll was 10.52 in both runs, ZD).
+# 2. The frequencies (the author, 11 December: "not 50/50, but by the support"). The same shape of the lot as in the
+#    event (weights = support x 10 and 1000 - that), 2000 draws each, at the support 25, 70 and 5: about 500, 1400 and
+#    100 of "peace" are expected (a fifty-fifty lot would give 1000 each time). The lot of the diplomacy
+#    (PUSSR_ci_draw_lot_effect, the chance 0.25) is drawn 2000 times too: about 500 of "yes" are expected.
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ze_init } }
+				set_global_flag = PUSSR_ze_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				set_variable = { PUSSR_popular_support_bonus = 25 }
+				PUSSR_recalculate_support_effect = yes
+				set_variable = { PUSSR_ze_n = 0 }
+				set_variable = { PUSSR_ze_hit25 = 0 }
+				set_variable = { PUSSR_ze_hit70 = 0 }
+				set_variable = { PUSSR_ze_hit5 = 0 }
+				set_variable = { PUSSR_ze_hit_ci = 0 }
+				log = "PUSSRTEST ZE init [GetDateText]: support [?PUSSR_popular_support|1]"
+				country_event = { id = pussr.10 }
+			}
+
+			# 2000 draws of every kind, 400 per week
+			if = {
+				limit = { check_variable = { PUSSR_ze_n < 2000 } }
+				set_temp_variable = { t_i = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { t_i < 400 } }
+
+					set_variable = { PUSSR_ze_peace = 25 }
+					multiply_variable = { PUSSR_ze_peace = 10 }
+					round_variable = PUSSR_ze_peace
+					set_variable = { PUSSR_ze_war = 1000 }
+					subtract_from_variable = { PUSSR_ze_war = PUSSR_ze_peace }
+					random_list = {
+						seed = random
+						var:PUSSR_ze_peace = { add_to_variable = { PUSSR_ze_hit25 = 1 } }
+						var:PUSSR_ze_war = { }
+					}
+
+					set_variable = { PUSSR_ze_peace = 70 }
+					multiply_variable = { PUSSR_ze_peace = 10 }
+					round_variable = PUSSR_ze_peace
+					set_variable = { PUSSR_ze_war = 1000 }
+					subtract_from_variable = { PUSSR_ze_war = PUSSR_ze_peace }
+					random_list = {
+						seed = random
+						var:PUSSR_ze_peace = { add_to_variable = { PUSSR_ze_hit70 = 1 } }
+						var:PUSSR_ze_war = { }
+					}
+
+					set_variable = { PUSSR_ze_peace = 5 }
+					multiply_variable = { PUSSR_ze_peace = 10 }
+					round_variable = PUSSR_ze_peace
+					set_variable = { PUSSR_ze_war = 1000 }
+					subtract_from_variable = { PUSSR_ze_war = PUSSR_ze_peace }
+					random_list = {
+						seed = random
+						var:PUSSR_ze_peace = { add_to_variable = { PUSSR_ze_hit5 = 1 } }
+						var:PUSSR_ze_war = { }
+					}
+
+					set_temp_variable = { t_chance = 0.25 }
+					PUSSR_ci_draw_lot_effect = yes
+					if = {
+						limit = { has_country_flag = PUSSR_ci_yes }
+						add_to_variable = { PUSSR_ze_hit_ci = 1 }
+					}
+
+					add_to_variable = { PUSSR_ze_n = 1 }
+					add_to_temp_variable = { t_i = 1 }
+				}
+				if = {
+					limit = { check_variable = { PUSSR_ze_n = 2000 } }
+					log = "PUSSRTEST ZE support 25: [?PUSSR_ze_hit25] peace of [?PUSSR_ze_n] (about 500 expected)"
+					log = "PUSSRTEST ZE support 70: [?PUSSR_ze_hit70] peace of [?PUSSR_ze_n] (about 1400 expected)"
+					log = "PUSSRTEST ZE support 5: [?PUSSR_ze_hit5] peace of [?PUSSR_ze_n] (about 100 expected)"
+					log = "PUSSRTEST ZE diplomacy lot 0.25: [?PUSSR_ze_hit_ci] yes of [?PUSSR_ze_n] (about 500 expected)"
+				}
+			}
+
+			if = {
+				limit = {
+					date > 1936.3.1
+					NOT = { has_global_flag = PUSSR_ze_done }
+				}
+				set_global_flag = PUSSR_ze_done
+				log = "PUSSRTEST ZE done"
+			}
+		}
+	}
+}

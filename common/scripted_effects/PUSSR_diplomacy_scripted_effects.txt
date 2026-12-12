@@ -926,10 +926,27 @@ PUSSR_ci_opinion_chance_effect = {
 # COUNTRY scope: the lot of the country asked by the chance t_chance: yes - the flag PUSSR_ci_yes for 30 days
 PUSSR_ci_draw_lot_effect = {
 	clr_country_flag = PUSSR_ci_yes
-	set_temp_variable_to_random = t_roll
-	if = {
-		limit = { check_variable = { t_roll < t_chance } }
-		set_country_flag = { flag = PUSSR_ci_yes value = 1 days = 30 }
+	# A roll of set_temp_variable_to_random takes its seed from the country: the same lot in every game (scenario ZD,
+	# 11 December). As in vanilla (GOE_Raj.txt): random_list with seed = random, the weights are variables (tenths of a percent).
+	clamp_temp_variable = { var = t_chance min = 0 max = 1 }
+	set_variable = { PUSSR_ci_yes_weight = t_chance }
+	multiply_variable = { PUSSR_ci_yes_weight = 1000 }
+	round_variable = PUSSR_ci_yes_weight
+	set_variable = { PUSSR_ci_no_weight = 1000 }
+	subtract_from_variable = { PUSSR_ci_no_weight = PUSSR_ci_yes_weight }
+	# the seed: the day, the chance and the factories of the country asked (the same lot would repeat in every game
+	# with "seed = random": scenario ZG)
+	set_temp_variable = { t_seed_days = global.num_days }
+	set_temp_variable = { t_seed_a = t_chance }
+	multiply_temp_variable = { t_seed_a = 100 }
+	set_temp_variable = { t_seed_b = num_of_controlled_factories }
+	set_temp_variable = { t_seed_c = 0 }
+	PUSSR_lot_seed_effect = yes
+	random_list = {
+		log = yes
+		seed = PUSSR_lot_seed
+		var:PUSSR_ci_yes_weight = { set_country_flag = { flag = PUSSR_ci_yes value = 1 days = 30 } }
+		var:PUSSR_ci_no_weight = { }
 	}
 }
 

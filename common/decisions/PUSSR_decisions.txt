@@ -645,30 +645,43 @@ PUSSR_opposition_category = {
 		remove_effect = {
 			custom_effect_tooltip = PUSSR_assassinate_stalin_outcome_tt
 			hidden_effect = {
-				set_temp_variable_to_random = {
-					var = pussr_roll
-					min = 0
-					max = 100
-				}
-				if = {
-					limit = { check_variable = { pussr_roll < PUSSR_assassination_chance } }
-					# success: what the vanilla decision does
-					retire_character = SOV_iosif_stalin
-					SOV_promote_to_country_leader_beriya = yes
-					news_event = {
-						id = NSB_soviet_communist_civil_war.009
+				# The chance of the success equals the popular support at the start of the plot. A roll of
+				# set_temp_variable_to_random takes its seed from the country (scenario ZD, 11 December); the lot is drawn as in
+				# vanilla - random_list (fixed_random_seed = no above, seed = random here), the weights are variables.
+				set_variable = { PUSSR_assassination_win_weight = PUSSR_assassination_chance }
+				multiply_variable = { PUSSR_assassination_win_weight = 10 }
+				round_variable = PUSSR_assassination_win_weight
+				set_variable = { PUSSR_assassination_fail_weight = 1000 }
+				subtract_from_variable = { PUSSR_assassination_fail_weight = PUSSR_assassination_win_weight }
+				# the seed is made of the state of the game: "seed = random" gives the same dice in every game (scenario ZG)
+				set_temp_variable = { t_seed_days = global.num_days }
+				set_temp_variable = { t_seed_a = PUSSR_assassination_chance }
+				set_temp_variable = { t_seed_b = PUSSR_army_support }
+				set_temp_variable = { t_seed_c = PUSSR_navy_support }
+				PUSSR_lot_seed_effect = yes
+				log = "PUSSR assassination of Stalin [GetDateText]: chance [?PUSSR_assassination_chance|1], seed [?PUSSR_lot_seed|0]"
+				random_list = {
+					log = yes
+					seed = PUSSR_lot_seed
+					var:PUSSR_assassination_win_weight = {
+						# success: what the vanilla decision does
+						retire_character = SOV_iosif_stalin
+						SOV_promote_to_country_leader_beriya = yes
+						news_event = {
+							id = NSB_soviet_communist_civil_war.009
+						}
+						subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 2 }
+						SOV_paranoia_modifier_update_gui_tooltip = yes
+						# SOV_assassinated_stalin_flag is not set on purpose: in vanilla it only unlocks the
+						# vanilla "Loosen prohibitions in military academies" (our path has its own three
+						# decisions, PUSSR_loosen_prohibitions_*) and the two officer rank decisions
+						set_country_flag = PUSSR_assassinated_stalin_flag
 					}
-					subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 2 }
-					SOV_paranoia_modifier_update_gui_tooltip = yes
-					# SOV_assassinated_stalin_flag is not set on purpose: in vanilla it only unlocks the
-					# vanilla "Loosen prohibitions in military academies" (our path has its own three
-					# decisions, PUSSR_loosen_prohibitions_*) and the two officer rank decisions
-					set_country_flag = PUSSR_assassinated_stalin_flag
-				}
-				else = {
-					SOV_paranoia_very_high_increase_effect = yes
-					news_event = {
-						id = NSB_soviet_communist_civil_war.008
+					var:PUSSR_assassination_fail_weight = {
+						SOV_paranoia_very_high_increase_effect = yes
+						news_event = {
+							id = NSB_soviet_communist_civil_war.008
+						}
 					}
 				}
 			}
