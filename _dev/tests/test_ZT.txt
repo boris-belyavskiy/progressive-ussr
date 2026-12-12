@@ -1,0 +1,71 @@
+# TEMPORARY scenario (never ships with the mod): the civil war with a PLAYER at SOV (-start_tag=SOV, nobody clicks), after the fix
+# of the vanilla event political.28 ("Country has same ideology as revolter", MTTH 2 days; 11 December). Without the fix the war
+# ended on the 3rd-12th day (ZI-ZR, the author's own game: "the Soviet republic is reunited" or the defeat screen).
+# Run: bash _dev/tests/run_test.sh ZT SOV 4 160
+# Expected: the line "PUSSRTEST ZT HELD: the war goes on after 40 days" and no on_civil_war_end; both sides carry the flag
+# ENG_communist_civil_war. The real order of the author's game: the split, then PUSSR_hero_takes_power_effect.
+# Read: grep "PUSSRTEST ZT" (the daily lines are many: the first and the last are enough).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST ZT start"
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				PUSSR_hero_takes_power_effect = yes
+				set_variable = { PUSSR_zt_day = 0 }
+				log = "PUSSRTEST ZT war started [GetDateText]; support before=[?PUSSR_popular_support|1]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_global_flag = PUSSR_civil_war_flag }
+				add_to_variable = { PUSSR_zt_day = 1 }
+				log = "PUSSRTEST ZT [GetDateText] day [?PUSSR_zt_day|0] SOS progress=[?SOS.surrender_progress|3] SOV progress=[?surrender_progress|3] divisions SOV=[?num_divisions|0] SOS=[?SOS.num_divisions|0]"
+				if = { limit = { has_country_flag = ENG_communist_civil_war } log = "PUSSRTEST ZT    SOV has the flag against political.28" }
+				else = { log = "PUSSRTEST ZT    ERROR SOV has NO flag against political.28" }
+				if = { limit = { SOS = { has_country_flag = ENG_communist_civil_war } } log = "PUSSRTEST ZT    SOS has the flag against political.28" }
+				else = { log = "PUSSRTEST ZT    ERROR SOS has NO flag against political.28" }
+				if = { limit = { has_war_with = SOS } log = "PUSSRTEST ZT    SOV is at war with SOS" }
+				else = { log = "PUSSRTEST ZT    ERROR SOV is NOT at war with SOS" }
+				if = {
+					limit = { check_variable = { PUSSR_zt_day = 40 } }
+					log = "PUSSRTEST ZT HELD: the war goes on after 40 days"
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZT ERROR hook on_civil_war_end [GetDateText]: winner [THIS.GetTag], annexed [FROM.GetTag]"
+			}
+		}
+	}
+}

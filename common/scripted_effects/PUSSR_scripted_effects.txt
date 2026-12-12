@@ -782,6 +782,13 @@ PUSSR_hero_takes_power_effect = {
 # (cosmetic tag stalinist_soviet_union = vanilla alias SOS), the armed forces split by support.
 PUSSR_start_civil_war_effect = {
 	set_global_flag = PUSSR_civil_war_flag
+	# The vanilla event political.28 ("Country has same ideology as revolter", MTTH 2 days) makes one of two sides of a civil
+	# war with the same government "reconcile": it annexes the other (our war ended on the 3rd-8th day with the Stalinists
+	# annexed or, as the author saw it on 11 December, with the defeat screen). The vanilla Soviet war is protected by the global
+	# flag SOV_soviet_civil_war, which we must not set (see "Гражданская война" in README); the event has one more way out:
+	# the country flag ENG_communist_civil_war (it is used by vanilla only for the British communist war and only on ENG).
+	# It is set on both sides and cleared by the end of the war (on_civil_war_end in PUSSR_on_actions.txt).
+	set_country_flag = ENG_communist_civil_war
 	hidden_effect = {
 		PUSSR_recalculate_support_effect = yes
 		set_variable = { PUSSR_communist_support_before_civil_war = party_popularity_100@communism }
@@ -878,6 +885,7 @@ PUSSR_start_civil_war_effect = {
 		keep_scientists_trigger = { always = yes }
 
 		# --- runs on the Stalinist side ---
+		set_country_flag = ENG_communist_civil_war # no vanilla "reconciliation" (political.28), see above
 		set_cosmetic_tag = stalinist_soviet_union
 		save_event_target_as = PUSSR_stalinist_ussr
 		set_capital = { # the engine does not always honour "capital" above
