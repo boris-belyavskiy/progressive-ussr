@@ -434,10 +434,11 @@ focus_tree = {
 	}
 
 	# 131. Investments of the International (35 days): the effect of the vanilla Aristocratic Investments
-	# (SOV_aristocratic_investments, soviet.txt), the spirit has our name; always available (the author, 12 December)
+	# (SOV_aristocratic_investments, soviet.txt), the spirit has our name; always available (the author, 12 December).
+	# The icon is the one of the vanilla "Funds for the Cause" of the Left Opposition (SOV_funds_for_the_cause; the author, 12 December)
 	focus = {
 		id = PUSSR_international_investments
-		icon = GFX_SOV_aristocratic_investments_ccp_2d_sov_compatibility
+		icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
