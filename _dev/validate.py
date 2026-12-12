@@ -1,6 +1,6 @@
 """Static checks for the Progressive USSR mod (no game launch needed).
 
-    python -I -X utf8 _dev/validate.py [--game "<path to Hearts of Iron IV>"]
+    py -I -X utf8 _dev/validate.py [--game "<path to Hearts of Iron IV>"]
 
 Checks: script syntax, focus references and grid collisions (the vanilla tree and our own tree, the window of
 continuous focuses),

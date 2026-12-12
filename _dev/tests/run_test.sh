@@ -24,6 +24,18 @@ if [ ! -f "$D/dlc_load.json" ] || [ ! -d "$D/save games" ]; then
 fi
 G="/c/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV"
 T="$1"; TAG="${2:-SOV}"; SPEED="${3:-4}"; MAXT="${4:-240}"
+[ -f "$HERE/test_$T.txt" ] || { echo "ERROR: no scenario file test_$T.txt - nothing was started."; exit 1; }
+if tasklist 2>/dev/null | grep -qi "hoi4.exe"; then
+  echo "ERROR: the game is already running - nothing was started."; exit 1
+fi
+# The mode -debug makes the game open its error.log in Notepad at the start. The path is garbled there, so Notepad shows
+# "the system cannot find the path" and stays after the game is killed (one box per run), and Steam counts the game as
+# running while this child of the game is alive. close_log_notepad.ps1 closes only that Notepad (case 30 in the error file).
+# (the script is read as text and run as a block: "-Command - < file" did not work from Git Bash, 11 December)
+close_log_notepad() {
+  powershell.exe -NoProfile -NonInteractive -Command "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath '$(cygpath -w "$HERE/close_log_notepad.ps1")')))" > /dev/null 2>&1
+}
+close_log_notepad   # boxes left by earlier runs
 OUT="$HERE/logs/$T"; KEEP="$HERE/logs/_keep"
 mkdir -p "$OUT" "$KEEP"; rm -f "$KEEP"/* "$OUT"/*
 
@@ -35,12 +47,16 @@ grep -q "mod/progressive_ussr.mod" "$D/dlc_load.json" || \
   printf '{"enabled_mods":["mod/progressive_ussr.mod"],"disabled_dlcs":[]}' > "$D/dlc_load.json"
 
 cp "$HERE/test_$T.txt" "$MOD/common/on_actions/zz_PUSSR_test.txt"
-( cd "$G" && ./hoi4.exe -debug -start_tag="$TAG" -start_speed="$SPEED" ) &
+# the output of the game goes nowhere: a game or a Notepad that inherited the pipe of this script kept a pipeline
+# ("... | tail") open after the run was over
+( cd "$G" && ./hoi4.exe -debug -start_tag="$TAG" -start_speed="$SPEED" ) > /dev/null 2>&1 &
 # wait until the time is up or the game is closed (so a manual session can end early)
-sleep 25; WAITED=25
-while [ "$WAITED" -lt "$MAXT" ] && tasklist 2>/dev/null | grep -qi "hoi4.exe"; do sleep 5; WAITED=$((WAITED+5)); done
+SECONDS=0; sleep 25   # SECONDS is the clock of bash: the time of close_log_notepad is counted too
+while [ "$SECONDS" -lt "$MAXT" ] && tasklist 2>/dev/null | grep -qi "hoi4.exe"; do close_log_notepad; sleep 5; done
 cp "$D/logs/error.log" "$D/logs/game.log" "$D/logs/system.log" "$OUT/" 2>/dev/null
-taskkill //IM hoi4.exe //F > /dev/null 2>&1
+taskkill //IM hoi4.exe //T //F > /dev/null 2>&1
+close_log_notepad
+for i in 1 2 3 4 5 6 7 8 9 10; do tasklist 2>/dev/null | grep -qi "hoi4.exe" || break; sleep 3; done
 sleep 3
 rm -f "$MOD/common/on_actions/zz_PUSSR_test.txt"
 

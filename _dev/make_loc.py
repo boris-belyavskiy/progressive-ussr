@@ -1,6 +1,6 @@
 """Write the localisation files from _dev/src/PUSSR_loc*.py (UTF-8 with BOM, as the game requires).
 
-    python -I -X utf8 _dev/make_loc.py
+    py -I -X utf8 _dev/make_loc.py
 """
 import glob
 import importlib

@@ -1,6 +1,6 @@
 """Thumbnail of the mod (thumbnail.png: the launcher and the Paradox Mods page) from the author's poster.
 
-    python -I -X utf8 _dev/make_thumbnail.py [poster.png]
+    py -I -X utf8 _dev/make_thumbnail.py [poster.png]
 
 Source: the newest picture named like "Миниатюра ..." / "thumbnail" / "poster" in the pictures folder of the
 design folder (found by _dev/tools/project.py), or the file given on the command line.   (16:9)

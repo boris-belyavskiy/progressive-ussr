@@ -1,6 +1,6 @@
 """Build interface textures from vanilla and approved project artwork.
 
-    python -I -X utf8 _dev/make_icons.py [--game "<path to Hearts of Iron IV>"]
+    py -I -X utf8 _dev/make_icons.py [--game "<path to Hearts of Iron IV>"]
 
 1. Map mode button: the vanilla strips gfx/interface/mapmode/mapmode_buttons_(de)selected_small.dds hold
    18 frames of 20x18 px; frame 10 is a star.

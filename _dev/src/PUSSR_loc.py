@@ -1,6 +1,6 @@
 """Localisation source of the mod: every key with its Russian and English text side by side.
 
-    python -I -X utf8 _dev/make_loc.py   ->  localisation/russian/PUSSR_l_russian.yml
+    py -I -X utf8 _dev/make_loc.py   ->  localisation/russian/PUSSR_l_russian.yml
                                              localisation/english/PUSSR_l_english.yml
 
 Sections are (title, [(key, russian, english), ...]). A line break inside a text is a real line break

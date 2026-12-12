@@ -1,6 +1,6 @@
 """Build the generated files of the Progressive USSR mod (v0.7+).
 
-    python -I -X utf8 _dev/build.py            (then: python -I -X utf8 _dev/validate.py)
+    py -I -X utf8 _dev/build.py            (then: py -I -X utf8 _dev/validate.py)
     Optional: --game "<path to Hearts of Iron IV>"
 
 HOI4 can only override whole files, so these vanilla files are regenerated from the installed game

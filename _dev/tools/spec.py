@@ -1,12 +1,12 @@
 """What is new in the author's design since the state that was last accepted as implemented.
 
-    python -I -X utf8 _dev/tools/spec.py status                  one line per design document
-    python -I -X utf8 _dev/tools/spec.py diff [filter] [--art]   only what was added, removed or changed
-    python -I -X utf8 _dev/tools/spec.py show <filter> [--slide N] [--pictures DIR]
+    py -I -X utf8 _dev/tools/spec.py status                  one line per design document
+    py -I -X utf8 _dev/tools/spec.py diff [filter] [--art]   only what was added, removed or changed
+    py -I -X utf8 _dev/tools/spec.py show <filter> [--slide N] [--pictures DIR]
                                                                   the full current text of one document
-    python -I -X utf8 _dev/tools/spec.py accept [filter] [--from FILE]
+    py -I -X utf8 _dev/tools/spec.py accept [filter] [--from FILE]
                                                                   remember the current state as implemented
-    python -I -X utf8 _dev/tools/spec.py accept --art            the same for the graphics alone
+    py -I -X utf8 _dev/tools/spec.py accept --art            the same for the graphics alone
 
 Two kinds of design are accepted apart, because different sessions (and different programs) work on them:
   mechanics  every document but the one with the tasks for the graphics: plain `accept`

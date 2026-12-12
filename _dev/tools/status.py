@@ -1,6 +1,6 @@
 """One screen about the project - run it first in every session.
 
-    python -I -X utf8 _dev/tools/status.py
+    py -I -X utf8 _dev/tools/status.py
 
 Prints: versions (the mod, the installed game, the game version the overridden files were built from),
 the state of the code (git), what is new in the design (see spec.py), the register of questions and
@@ -228,7 +228,7 @@ def looks_like_path(s):
     """Is this `code span` a reference to a file or folder of the project that must exist?"""
     if not s or len(s) > 200 or any(c in s for c in '*<>|…{}$=[]') or '...' in s or '://' in s:
         return False  # patterns, placeholders, script, shortened paths, links
-    if s.startswith(('-', '/mod-', 'http', 'python ', 'bash ', 'git ', 'gh ')):
+    if s.startswith(('-', '/mod-', 'http', 'python ', 'py ', 'bash ', 'git ', 'gh ')):
         return False  # commands
     is_dir = s.endswith(('\\', '/'))
     has_sep = '\\' in s or '/' in s
@@ -297,7 +297,7 @@ def main():
         lines.append(f"Замысел относительно принятого снимка ({man.get('accepted') or 'снимка нет'}):")
         lines += S.status_lines()
         if S.has_changes():
-            lines.append('  подробно: python -I -X utf8 _dev/tools/spec.py diff')
+            lines.append('  подробно: py -I -X utf8 _dev/tools/spec.py diff')
         a, b = bridge(design)
         lines += a
         warn += b

@@ -1,7 +1,7 @@
 """The emblem poster that was the thumbnail of the mod up to v0.7 (kept as the source of the emblem):
 wheat wreath, rising sun, globe and red star around a torch of freedom and an open book.
 
-    python -I -X utf8 make_emblem.py <out.png> [size]
+    py -I -X utf8 make_emblem.py <out.png> [size]
 
 Everything is drawn with Pillow (no source images); fonts: Bahnschrift, Segoe UI Symbol.
 """

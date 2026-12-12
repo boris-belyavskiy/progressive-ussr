@@ -1,6 +1,6 @@
 """Make every in-game picture of the hero (the Traveller) from the three "dark leader" portraits.
 
-    python -I -X utf8 _dev/make_portraits.py [--game "<path to Hearts of Iron IV>"] [--preview sheet.png]
+    py -I -X utf8 _dev/make_portraits.py [--game "<path to Hearts of Iron IV>"] [--preview sheet.png]
 
 Sources: Dark_leader_male.png, Dark_leader_female.png, Dark_leader_robot.png in the pictures folder of the
 design folder (found by _dev/tools/project.py; the design folder is not part of this repository).
