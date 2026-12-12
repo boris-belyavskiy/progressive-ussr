@@ -890,14 +890,9 @@ PUSSR_start_civil_war_effect = {
 			fascism = SOV.PUSSR_fascist_support_before_civil_war
 			neutrality = SOV.PUSSR_neutrality_support_before_civil_war
 		}
-		# as vanilla (SOV_start_civil_war): the surrender limit of the Stalinists is lowered by the support of the
-		# opposition (support 35% - the limit 0.8 becomes 0.45; the dynamic modifier SOV_opposition_popular_support
-		# reads the variable SOV_surrender_modifier, the vanilla event .128 changes it as well)
-		set_variable = { SOV_surrender_modifier = SOV.PUSSR_popular_support }
-		divide_variable = { SOV_surrender_modifier = 100 }
-		clamp_variable = { var = SOV_surrender_modifier min = 0 max = 0.9 }
-		multiply_variable = { SOV_surrender_modifier = -1 }
-		add_dynamic_modifier = { modifier = SOV_opposition_popular_support }
+		# NOT as vanilla (the author, 11 December, D-312): the surrender limit of the Stalinists is NOT lowered by the support
+		# of the opposition (vanilla SOV_start_civil_war sets SOV_surrender_modifier and the dynamic modifier
+		# SOV_opposition_popular_support here): the war must not get shorter
 		# the Stalinists go on with Stalin's own branch of the tree
 		load_focus_tree = { tree = soviet_focus keep_completed = yes }
 		uncomplete_national_focus = {
