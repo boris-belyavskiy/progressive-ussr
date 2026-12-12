@@ -255,6 +255,24 @@ SECTIONS = [
          'session of the Supreme Soviet and head the Council of Ministers. The Supreme Soviet has the right to '
          'impeach the Politburo. The Chairman of the Politburo becomes the head of the Party. The Party keeps '
          'the role of setting the ideological course, political education and the system of the civic rating.'),
+        ('PUSSR_international_investments', 'Инвестиции Интернационала', 'Investments of the International'),
+        ('PUSSR_international_investments_desc',
+         'Коммунисты и сочувствующие рабочие всего мира готовы поддержать первое государство рабочих не '
+         'только словом. Собранные ими средства пойдут на оружие и новые заводы.',
+         'Communists and sympathetic workers the world over are ready to back the first workers\' state with '
+         'more than words. The money they raise will buy weapons and build new factories.'),
+        ('PUSSR_international_investments_idea', 'Инвестиции Интернационала', 'Investments of the International'),
+        ('PUSSR_international_investments_idea_desc',
+         'Средства братских партий идут на нашу промышленность.',
+         'Funds from our sister parties are flowing into our industry.'),
+        ('PUSSR_restoration_and_development_idea',
+         '$SOV_restoration_and_development_idea$', '$SOV_restoration_and_development_idea$'),
+        ('PUSSR_restoration_and_development_idea_desc',
+         '$SOV_restoration_and_development_desc$', '$SOV_restoration_and_development_desc$'),
+        ('PUSSR_vanguard_of_the_true_revolution',
+         '$SOV_the_vanguard_of_the_true_revolution$', '$SOV_the_vanguard_of_the_true_revolution$'),
+        ('PUSSR_vanguard_of_the_true_revolution_desc',
+         '$SOV_the_vanguard_of_the_true_revolution_desc$', '$SOV_the_vanguard_of_the_true_revolution_desc$'),
     ]),
 
     ('National spirits: steps of the vanilla Home of the Revolution', [
@@ -325,14 +343,20 @@ SECTIONS = [
          'Открывает решение §YУбить Сталина§!.',
          'Unlocks the decision §YAssassinate Stalin§!.'),
         ('PUSSR_politburo_elections_unlocked_tt',
-         'Через §Y5§! дней пройдут §Yвыборы в Политбюро§!.',
-         'In §Y5§! days the §YPolitburo elections§! take place.'),
+         'Через §Y3§! дня пройдут §Yвыборы в Политбюро§!.',
+         'In §Y3§! days the §YPolitburo elections§! take place.'),
         ('PUSSR_elections_every_4_years_tt',
          'Затем выборы в Политбюро проходят каждые §Y4§! года.',
          'After that the Politburo elections take place every §Y4§! years.'),
         ('PUSSR_destalinization_tt',
          'Запускает событие §Y$pussr.30.t$§!.',
          'Starts the event §Y$pussr.30.t$§!.'),
+        ('PUSSR_stalin_removed_tt',
+         'Сталин отстранён от власти',
+         'Stalin is removed from power'),
+        ('PUSSR_brigades_disbanded_tt',
+         'Международные бригады будут распущены по окончании гражданской войны.',
+         'The International Brigades will be disbanded when the civil war ends.'),
         ('PUSSR_new_power_established_tt',
          'Сталин отстранён от власти, в стране нет гражданской войны',
          'Stalin is removed from power and there is no civil war in the country'),
@@ -924,6 +948,25 @@ SECTIONS = [
         ('pussr.13.a',
          'Пора залечивать раны нашей Родины.',
          'It is time to heal the wounds of our Motherland.'),
+        ('pussr.16.t',
+         'Воззвание к международным революционным бригадам',
+         'A Call for International Revolutionary Brigades'),
+        ('pussr.16.d',
+         '[SOV.PUSSR_GetHeroName] зовёт добровольцев на борьбу со сталинской диктатурой. На зов откликнулись '
+         'различные группировки, началось формирование международных бригад.',
+         '[SOV.PUSSR_GetHeroName] has made a call for volunteers in the struggle against the dictatorship of '
+         'Stalin. The call has been answered by various groups, and international brigades are forming.'),
+        ('pussr.16.a', 'Это следует поощрять.', 'This should be encouraged'),
+        ('pussr.16.b', 'Это нужно прекратить!', 'This must be stopped!'),
+        ('pussr.16.c', 'Вот как.', 'Oh'),
+        ('pussr.17.t', 'Международные бригады прибывают', 'The International Brigades Arrive'),
+        ('pussr.17.d',
+         'Революционеры со всего мира прибыли, чтобы сражаться с врагами истинной революции. Добровольцы '
+         'организуются в международные бригады, которые скоро пойдут войной на врагов [ROOT.GetNameRuGen].',
+         'Revolutionaries from all around the world have arrived to fight against the enemies of the true '
+         'revolution. The volunteers are being formed into international brigades that can soon be unleashed '
+         'on the enemies of [ROOT.GetNameDef].'),
+        ('pussr.17.a', 'Добро пожаловать', 'A welcome addition'),
     ]),
 
     ('Map mode', [

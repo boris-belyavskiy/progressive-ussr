@@ -217,6 +217,14 @@ on_actions = {
 	# ROOT is the winner, FROM is annexed
 	on_civil_war_end = {
 		effect = {
+			# the international brigades of focus 132 go home, as vanilla (07_nsb_on_actions.txt: delete_unit_template_and_units)
+			if = {
+				limit = { has_template = "International Brigades" }
+				delete_unit_template_and_units = {
+					division_template = "International Brigades"
+					disband = no
+				}
+			}
 			if = {
 				limit = {
 					has_global_flag = PUSSR_civil_war_flag

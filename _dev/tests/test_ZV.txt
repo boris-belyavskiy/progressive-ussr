@@ -1,0 +1,113 @@
+# TEMPORARY scenario (never ships with the mod): ZV - focus 132, the war ends BEFORE the brigades arrive: the call
+# pussr.16 and the brigades pussr.17 do not come (their trigger is "the civil war goes on"), no template, no divisions.
+# Run: bash _dev/tests/run_test.sh ZV LUX 4 170
+# SOV days (on_daily_SOV): 2 focus 132; 3 the war is ended by annexation (the focus was taken one day ago);
+# 26 no volunteers, no template, no new divisions.
+# Read: grep "PUSSRTEST ZV" (lines ok: / ERROR)
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST ZV start"
+				every_other_country = { set_country_flag = PUSSR_test_ev16_c }
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				PUSSR_hero_takes_power_effect = yes
+				set_variable = { PUSSR_zv_day = 0 }
+				set_country_flag = PUSSR_zv_running
+				log = "PUSSRTEST ZV war started [GetDateText]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = PUSSR_zv_running }
+				add_to_variable = { PUSSR_zv_day = 1 }
+				log = "PUSSRTEST ZV day [?PUSSR_zv_day|0] [GetDateText] divisions=[?num_divisions|0] volunteers=[?PUSSR_international_brigades_mp|0]"
+
+				if = {
+					limit = { check_variable = { PUSSR_zv_day = 2 } }
+					set_variable = { PUSSR_zv_divisions = num_divisions }
+					complete_national_focus = PUSSR_vanguard_of_the_true_revolution
+					log = "PUSSRTEST ZV focus 132 taken in the war"
+				}
+
+				# the factory repair: before the end of the war, after pussr.13 (the idea of 365 days) and later (the idea gives 0.10)
+				if = {
+					limit = { OR = { check_variable = { PUSSR_zv_day = 3 } check_variable = { PUSSR_zv_day = 5 } check_variable = { PUSSR_zv_day = 10 } } }
+					log = "PUSSRTEST ZV day [?PUSSR_zv_day|0] factory repair [?modifier@industry_repair_factor] idea=[?PUSSR_zv_idea_seen|0]"
+				}
+				if = {
+					limit = { has_idea = PUSSR_restoration_and_development_idea }
+					set_variable = { PUSSR_zv_idea_seen = 1 }
+				}
+
+				if = {
+					limit = { check_variable = { PUSSR_zv_day = 3 } }
+					every_other_country = {
+						limit = {
+							original_tag = SOV
+							has_war_with = SOV
+						}
+						SOV = { annex_country = { target = PREV transfer_troops = yes } }
+					}
+					log = "PUSSRTEST ZV the Stalinists are annexed [GetDateText]"
+				}
+
+				if = {
+					limit = { check_variable = { PUSSR_zv_day = 26 } }
+					if = {
+						limit = { has_civil_war = no }
+						log = "PUSSRTEST ZV ok: the civil war is over"
+					}
+					else = { log = "PUSSRTEST ZV ERROR the civil war goes on" }
+					if = {
+						limit = { has_template = "International Brigades" }
+						log = "PUSSRTEST ZV ERROR the brigades came after the war"
+					}
+					else = { log = "PUSSRTEST ZV ok: no brigades after the war" }
+					if = {
+						limit = { check_variable = { PUSSR_international_brigades_mp > 0 } }
+						log = "PUSSRTEST ZV ERROR volunteers were counted after the war: [?PUSSR_international_brigades_mp|0]"
+					}
+					else = { log = "PUSSRTEST ZV ok: no volunteers after the war" }
+					log = "PUSSRTEST ZV divisions: before [?PUSSR_zv_divisions|0], after [?num_divisions|0]"
+					clr_country_flag = PUSSR_zv_running
+					log = "PUSSRTEST ZV DONE"
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZV hook on_civil_war_end [GetDateText]: winner [THIS.GetTag], annexed [FROM.GetTag]"
+			}
+		}
+	}
+}

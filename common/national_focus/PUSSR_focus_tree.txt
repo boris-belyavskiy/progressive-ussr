@@ -425,9 +425,96 @@ focus_tree = {
 			hidden_effect = {
 				PUSSR_recalculate_support_effect = yes
 				activate_mission = PUSSR_politburo_elections_mission
-				country_event = { # removes the mission just before it runs out
+				country_event = { # removes the mission just before it runs out (the mission lasts 72 hours: 3 days, the author, 12 December)
 					id = pussr.10
-					hours = 108
+					hours = 60
+				}
+			}
+		}
+	}
+
+	# 131. Investments of the International (35 days): the effect of the vanilla Aristocratic Investments
+	# (SOV_aristocratic_investments, soviet.txt), the spirit has our name; always available (the author, 12 December)
+	focus = {
+		id = PUSSR_international_investments
+		icon = GFX_SOV_aristocratic_investments_ccp_2d_sov_compatibility
+		prerequisite = { focus = PUSSR_supreme_soviet_elections }
+		relative_position_id = PUSSR_critical_theory
+		x = 0
+		y = 7
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = PUSSR_international_investments_idea
+				days = 730
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				set_state_flag = PUSSR_international_investments_state_flag
+			}
+			random_owned_controlled_state = {
+				limit = {
+					NOT = { has_state_flag = PUSSR_international_investments_state_flag }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 132. The Vanguard of the True Revolution (35 days; 70 in vanilla): as the vanilla focus of the Left Opposition
+	# (SOV_the_vanguard_of_the_true_revolution, soviet.txt), the name is vanilla's too (the author, 12 December).
+	# Only during the civil war; the brigades are disbanded when it ends (on_civil_war_end, PUSSR_on_actions.txt).
+	# The events are our copies of the vanilla ones: pussr.16 to the other countries, pussr.17 to us (PUSSR_events.txt)
+	focus = {
+		id = PUSSR_vanguard_of_the_true_revolution
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		prerequisite = { focus = PUSSR_supreme_soviet_elections }
+		relative_position_id = PUSSR_critical_theory
+		x = -4
+		y = 7
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+
+		available = {
+			has_civil_war = yes
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					NOT = { has_war_with = SOV }
+					communism > 0.05
+				}
+				country_event = {
+					id = pussr.16
+					days = 2
+				}
+			}
+			custom_effect_tooltip = PUSSR_brigades_disbanded_tt
+			hidden_effect = {
+				country_event = { # the brigades arrive at least 13 days after the call (as vanilla)
+					id = pussr.17
+					days = 18
 				}
 			}
 		}
@@ -445,8 +532,8 @@ focus_tree = {
 
 		ai_will_do = { factor = 0 }
 
-		available = {
-			PUSSR_new_power_established = yes
+		available = { # also during the civil war (the author, 12 December)
+			PUSSR_stalin_removed = yes
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -476,8 +563,8 @@ focus_tree = {
 
 		ai_will_do = { factor = 0 }
 
-		available = {
-			PUSSR_new_power_established = yes
+		available = { # also during the civil war (the author, 12 December)
+			PUSSR_stalin_removed = yes
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -511,7 +598,8 @@ focus_tree = {
 
 		ai_will_do = { factor = 0 }
 
-		available = { # focuses 11 and 12 already require the new power
+		available = { # only when the civil war is over or there was none (the author, 12 December)
+			PUSSR_new_power_established = yes
 		}
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1208,7 +1296,7 @@ focus = {
 focus = {
 	id = PUSSR_officer_amnesty
 	icon = GFX_focus_SOV_restore_cossack_units
-	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	prerequisite = { focus = PUSSR_supreme_soviet_elections } # the author, 12 December: after 10, not after 13
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 9

@@ -240,7 +240,7 @@ country_event = {
 }
 
 # ---------------------------------------------------------------------------
-# 10. The Politburo elections (5 days after the elections to the Supreme Soviet)
+# 10. The Politburo elections (3 days after the elections to the Supreme Soviet)
 # ---------------------------------------------------------------------------
 country_event = {
 	id = pussr.10
@@ -396,8 +396,176 @@ country_event = {
 
 	option = {
 		name = pussr.13.a
-		add_stability = 0.10
-		add_war_support = 0.05
+		# instead of +10% stability and +5% war support (the author, 12 December): the factories are repaired faster for a year
+		add_timed_idea = {
+			idea = PUSSR_restoration_and_development_idea
+			days = 365
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 16-17. Focus 132, the Vanguard of the True Revolution (the author, 12 December): copies of the vanilla events
+#     NSB_soviet_communist_civil_war.004 (the call, to the other countries) and .005 (the brigades arrive, to us)
+#     (events/NSB_Soviet.txt). The vanilla ones read what our mod does not set: the variable SOV_civil_war_start_state,
+#     the idea of Litvinov (our focus 112 changes his role) and the Stalinist tag SOS. The volunteers are counted in
+#     SOV.PUSSR_international_brigades_mp; the brigades are disbanded when the civil war ends (PUSSR_on_actions.txt).
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.16
+	title = pussr.16.t
+	desc = pussr.16.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { has_civil_war = yes } # the call arrives two days after the focus: the war may be over by then
+	}
+
+	immediate = {
+		set_temp_variable = { temp_support = party_popularity@communism }
+		set_variable = { volunteer_mp = max_available_manpower_k }
+		multiply_variable = { volunteer_mp = temp_support }
+		round_variable = volunteer_mp
+		set_variable = { volunteer_mp_org = volunteer_mp }
+
+		multiply_variable = { volunteer_mp_org = -50 }
+		multiply_variable = { volunteer_mp = -10 }
+	}
+
+	# Communist only - we sponsor the volunteers
+	option = {
+		name = pussr.16.a
+		trigger = {
+			has_government = communism
+			NOT = { has_war_with = SOV }
+		}
+		ai_chance = {
+			base = 10
+			modifier = { # as vanilla: the foreign affairs of the Soviet Union are in good hands
+				factor = 2
+				FROM = {
+					has_character = SOV_maksim_litvinov
+					SOV_maksim_litvinov = { is_hired_as_advisor = yes }
+				}
+			}
+			modifier = {
+				factor = 1.2
+				FROM = {
+					has_character = SOV_vyacheslav_molotov
+					SOV_vyacheslav_molotov = { is_hired_as_advisor = yes }
+				}
+			}
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev16_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev16_b has_country_flag = PUSSR_test_ev16_c } }
+		}
+		add_manpower = var:volunteer_mp_org
+		multiply_variable = { volunteer_mp_org = -1 }
+		add_to_variable = { SOV.PUSSR_international_brigades_mp = volunteer_mp_org }
+		clear_variable = volunteer_mp_org
+		clear_variable = volunteer_mp
+	}
+
+	# Communist only - we would never betray our friend Stalin
+	option = {
+		name = pussr.16.b
+		trigger = {
+			has_government = communism
+		}
+		ai_chance = {
+			base = 10
+			modifier = { # in a faction with the Stalinists: whoever fights the Soviet Union and sits in our faction
+				factor = 10
+				any_other_country = {
+					has_war_with = SOV
+					is_in_faction_with = ROOT
+				}
+			}
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev16_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev16_a has_country_flag = PUSSR_test_ev16_c } }
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = -0.05
+		}
+	}
+
+	# Anyone - the volunteers go anyway
+	option = {
+		name = pussr.16.c
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev16_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev16_a has_country_flag = PUSSR_test_ev16_b } }
+		}
+		add_manpower = var:volunteer_mp
+		multiply_variable = { volunteer_mp = -1 }
+		add_to_variable = { SOV.PUSSR_international_brigades_mp = volunteer_mp }
+		clear_variable = volunteer_mp_org
+		clear_variable = volunteer_mp
+	}
+}
+
+country_event = {
+	id = pussr.17
+	title = pussr.17.t
+	desc = pussr.17.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	trigger = {
+		has_civil_war = yes # the brigades do not come after the war: they are disbanded when it ends
+	}
+
+	immediate = {
+		# one division per 4000 volunteers, from one to forty (as vanilla)
+		divide_variable = { SOV.PUSSR_international_brigades_mp = 4000 }
+		round_variable = SOV.PUSSR_international_brigades_mp
+		clamp_variable = {
+			var = SOV.PUSSR_international_brigades_mp
+			min = 1
+			max = 40
+		}
+	}
+
+	option = {
+		name = pussr.17.a
+		ai_chance = { base = 10 }
+		division_template = {
+			name = "International Brigades"
+			is_locked = yes
+			priority = 1
+			template_counter = 3
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+		}
+		# where vanilla uses the state where the rebellion began, we use the headquarters of the opposition
+		if = {
+			limit = {
+				has_variable = PUSSR_hq_state
+				var:PUSSR_hq_state = { is_controlled_by = SOV }
+			}
+			var:PUSSR_hq_state = {
+				create_unit = {
+					division = "name = \"International Brigade\" division_template = \"International Brigades\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = SOV
+					count = var:SOV.PUSSR_international_brigades_mp
+				}
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"International Brigade\" division_template = \"International Brigades\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = SOV
+					count = var:SOV.PUSSR_international_brigades_mp
+				}
+			}
+		}
 	}
 }
 

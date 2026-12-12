@@ -1,0 +1,199 @@
+# TEMPORARY scenario (never ships with the mod): ZU - the political pack of 12 December: focuses 11-13 in the civil war,
+# focus 131 (Investments of the International), focus 132 (Vanguard of the True Revolution: the volunteers and the
+# International Brigades), the end of the war (the brigades are disbanded, the event pussr.13 gives the idea).
+# Run: bash _dev/tests/run_test.sh ZU LUX 4 200       (AI plays the USSR: it answers pussr.17 and pussr.13 itself)
+# Every country gets the flag PUSSR_test_ev16_c (the answer "Oh" of the call pussr.16: the volunteers go anyway).
+# SOV days (on_daily_SOV): 1 triggers in the war; 2 focus 131 and focus 132; 6 the volunteers are counted; 19 no brigades yet;
+# 22 the brigades have arrived, the war is ended by annexation; 24 the brigades are gone, focus 13 is open, the idea of the end.
+# Read: grep "PUSSRTEST ZU" (lines ok: / ERROR)
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST ZU start"
+				every_other_country = { set_country_flag = PUSSR_test_ev16_c }
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				PUSSR_add_five_random_regions_effect = yes
+				activate_advisor = SOV_PUSSR_traveller
+				set_variable = { PUSSR_nkvd_divisions = 5 }
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_start_civil_war_effect = yes
+				PUSSR_hero_takes_power_effect = yes
+				set_variable = { PUSSR_zu_day = 0 }
+				set_country_flag = PUSSR_zu_running
+				log = "PUSSRTEST ZU war started [GetDateText]"
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = PUSSR_zu_running }
+				add_to_variable = { PUSSR_zu_day = 1 }
+				log = "PUSSRTEST ZU day [?PUSSR_zu_day|0] [GetDateText] war=[?num_divisions|0] divisions, volunteers=[?PUSSR_international_brigades_mp|0], repair=[?modifier@industry_repair_factor], stability=[?stability|3]"
+
+				# day 1: the triggers of the focuses in the war
+				if = {
+					limit = { check_variable = { PUSSR_zu_day = 1 } }
+					if = {
+						limit = { has_civil_war = yes }
+						log = "PUSSRTEST ZU ok: SOV is in the civil war"
+					}
+					else = { log = "PUSSRTEST ZU ERROR SOV is not in the civil war" }
+					if = {
+						limit = { PUSSR_stalin_removed = yes }
+						log = "PUSSRTEST ZU ok: focuses 11 and 12 are open in the war (Stalin is removed)"
+					}
+					else = { log = "PUSSRTEST ZU ERROR focuses 11 and 12 are locked in the war" }
+					if = {
+						limit = { PUSSR_new_power_established = yes }
+						log = "PUSSRTEST ZU ERROR focus 13 is open in the war"
+					}
+					else = { log = "PUSSRTEST ZU ok: focus 13 is locked in the war" }
+					set_variable = { PUSSR_zu_factories = num_of_military_factories }
+					set_variable = { PUSSR_zu_divisions = num_divisions }
+					log = "PUSSRTEST ZU factory repair before pussr.13: [?modifier@industry_repair_factor]"
+					complete_national_focus = PUSSR_denounce_personality_cult
+					complete_national_focus = PUSSR_civilian_control_of_nkvd
+					complete_national_focus = PUSSR_international_investments
+				}
+
+				# day 2: the results of 11, 12 and 131; focus 132
+				if = {
+					limit = { check_variable = { PUSSR_zu_day = 2 } }
+					if = {
+						limit = { has_idea = PUSSR_international_investments_idea }
+						log = "PUSSRTEST ZU ok: the spirit of focus 131 is there"
+					}
+					else = { log = "PUSSRTEST ZU ERROR no spirit of focus 131" }
+					subtract_from_variable = { PUSSR_zu_factories = num_of_military_factories }
+					multiply_variable = { PUSSR_zu_factories = -1 }
+					log = "PUSSRTEST ZU factories added by focus 131: [?PUSSR_zu_factories|0] (4 expected)"
+					if = {
+						limit = { NOT = { check_variable = { PUSSR_zu_factories > 0 } } }
+						log = "PUSSRTEST ZU ERROR focus 131 built no factories"
+					}
+					if = {
+						limit = { NOT = { has_idea = trotskyite_plot_nsb } NOT = { has_idea = trotskyite_plot_purged } }
+						log = "PUSSRTEST ZU ok: focus 12 in the war, no Trotskyite Plot"
+					}
+					else = { log = "PUSSRTEST ZU ERROR the Trotskyite Plot is still there after focus 12" }
+					complete_national_focus = PUSSR_vanguard_of_the_true_revolution
+					set_variable = { PUSSR_zu_divisions = num_divisions }
+					log = "PUSSRTEST ZU focus 132 taken: divisions [?num_divisions|0]"
+				}
+
+				# day 6: the call of focus 132 has gone to the world (two days after the focus)
+				if = {
+					limit = { check_variable = { PUSSR_zu_day = 6 } }
+					if = {
+						limit = { check_variable = { PUSSR_international_brigades_mp > 0 } }
+						log = "PUSSRTEST ZU ok: volunteers counted [?PUSSR_international_brigades_mp|0]"
+					}
+					else = { log = "PUSSRTEST ZU ERROR no volunteers counted by the call pussr.16" }
+				}
+
+				# day 19: the brigades are not here yet (18 days after the focus)
+				if = {
+					limit = { check_variable = { PUSSR_zu_day = 19 } }
+					if = {
+						limit = { has_template = "International Brigades" }
+						log = "PUSSRTEST ZU ERROR the brigades have arrived too early"
+					}
+					else = { log = "PUSSRTEST ZU ok: no brigades yet on day 19" }
+				}
+
+				# day 22: the brigades have arrived; the war is ended by annexation
+				if = {
+					limit = { check_variable = { PUSSR_zu_day = 22 } }
+					if = {
+						limit = { has_template = "International Brigades" }
+						log = "PUSSRTEST ZU ok: the template International Brigades exists"
+					}
+					else = { log = "PUSSRTEST ZU ERROR the brigades did not arrive (pussr.17)" }
+					set_variable = { PUSSR_zu_new_divisions = num_divisions }
+					subtract_from_variable = { PUSSR_zu_new_divisions = PUSSR_zu_divisions }
+					log = "PUSSRTEST ZU divisions arrived: [?PUSSR_zu_new_divisions|0] (1-40 expected), volunteers [?PUSSR_international_brigades_mp|0]"
+					if = {
+						limit = { check_variable = { PUSSR_zu_new_divisions > 0 } }
+						log = "PUSSRTEST ZU ok: divisions were created"
+					}
+					else = { log = "PUSSRTEST ZU ERROR no divisions created" }
+					set_variable = { PUSSR_zu_divisions = num_divisions }
+					every_other_country = {
+						limit = {
+							original_tag = SOV
+							has_war_with = SOV
+						}
+						# the troops of the Stalinists come to us with the annexation: their number is needed to tell the brigades gone
+						log = "PUSSRTEST ZU Stalinist divisions before the annexation: [?num_divisions|0]"
+						SOV = { annex_country = { target = PREV transfer_troops = yes } }
+					}
+					log = "PUSSRTEST ZU the Stalinists are annexed [GetDateText]; expected after the war: our [?PUSSR_zu_divisions|0] + Stalinist - 4 brigades"
+				}
+
+				# day 24: after the war
+				if = {
+					limit = { check_variable = { PUSSR_zu_day = 24 } }
+					if = {
+						limit = { has_civil_war = no }
+						log = "PUSSRTEST ZU ok: the civil war is over"
+					}
+					else = { log = "PUSSRTEST ZU ERROR the civil war goes on" }
+					if = {
+						limit = { has_template = "International Brigades" }
+						log = "PUSSRTEST ZU ERROR the brigades are not disbanded"
+					}
+					else = { log = "PUSSRTEST ZU ok: the brigades are disbanded" }
+					set_variable = { PUSSR_zu_divisions_after = num_divisions }
+					log = "PUSSRTEST ZU divisions: ours before the end [?PUSSR_zu_divisions|0] (4 of them brigades), all after the annexation [?PUSSR_zu_divisions_after|0]"
+					if = {
+						limit = { PUSSR_new_power_established = yes }
+						log = "PUSSRTEST ZU ok: focus 13 is open after the war"
+					}
+					else = { log = "PUSSRTEST ZU ERROR focus 13 is locked after the war" }
+					if = {
+						limit = { has_idea = PUSSR_restoration_and_development_idea }
+						log = "PUSSRTEST ZU ok: pussr.13 gave the idea Restoration and Development, factory repair [?modifier@industry_repair_factor]"
+					}
+					else = { log = "PUSSRTEST ZU ERROR no idea from pussr.13" }
+					if = {
+						limit = { has_idea = PUSSR_international_investments_idea }
+						log = "PUSSRTEST ZU ok: the spirit of focus 131 stays after the war"
+					}
+					else = { log = "PUSSRTEST ZU ERROR the spirit of focus 131 is gone" }
+					complete_national_focus = PUSSR_adopt_new_constitution
+					clr_country_flag = PUSSR_zu_running
+					log = "PUSSRTEST ZU DONE"
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = { original_tag = SOV }
+				log = "PUSSRTEST ZU hook on_civil_war_end [GetDateText]: winner [THIS.GetTag], annexed [FROM.GetTag]"
+			}
+		}
+	}
+}

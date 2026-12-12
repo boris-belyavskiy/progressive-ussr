@@ -16,7 +16,7 @@
 focus = {
 	id = PUSSR_officer_amnesty
 	icon = GFX_focus_SOV_restore_cossack_units
-	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	prerequisite = { focus = PUSSR_supreme_soviet_elections } # the author, 12 December: after 10, not after 13
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 9

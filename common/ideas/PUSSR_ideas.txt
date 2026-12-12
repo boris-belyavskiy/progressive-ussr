@@ -147,5 +147,43 @@ ideas = {
 				can_create_factions = yes
 			}
 		}
+
+		# Focus 131: the vanilla SOV_aristocratic_investments_idea (common/ideas/SOV.txt), the name is ours; given for 2 years
+		PUSSR_international_investments_idea = {
+			picture = generic_foreign_capital
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				tag = SOV
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+			}
+		}
+
+		# Event pussr.13 (the end of the civil war): the name, the picture and the description of the vanilla
+		# SOV_restoration_and_development_idea (common/ideas/SOV.txt), but only the repair of the factories (the author, 12 December)
+		PUSSR_restoration_and_development_idea = {
+			picture = SOV_restoration_and_development_idea_ccp_sov_compatibility
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the event
+			}
+
+			allowed_civil_war = {
+				tag = SOV
+			}
+
+			modifier = {
+				industry_repair_factor = 0.10
+			}
+		}
 	}
 }

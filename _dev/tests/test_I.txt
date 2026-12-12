@@ -56,7 +56,7 @@ on_actions = {
 					log = "PUSSRTEST ERROR no elections"
 				}
 				if = {
-					limit = { PUSSR_new_power_established = yes }
+					limit = { PUSSR_new_power_established = yes PUSSR_stalin_removed = yes }
 					log = "PUSSRTEST I ok: focuses 11-13 are open"
 				}
 				else = {

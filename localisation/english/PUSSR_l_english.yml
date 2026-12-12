@@ -289,6 +289,14 @@
  PUSSR_civilian_control_of_nkvd_desc:0 "The security organs now report to a commission of the Supreme Soviet, and the cases of the \"Trotskyite plot\" are reviewed and closed. Those who were exiled or forced into silence may return to work."
  PUSSR_adopt_new_constitution:0 "Adopt the New Constitution of the Union"
  PUSSR_adopt_new_constitution_desc:0 "The Supreme Soviet has approved the whole package of political reforms. The right to stand for election is determined by the civic rating. The Politburo and its Chairman are elected at the first session of the Supreme Soviet and head the Council of Ministers. The Supreme Soviet has the right to impeach the Politburo. The Chairman of the Politburo becomes the head of the Party. The Party keeps the role of setting the ideological course, political education and the system of the civic rating."
+ PUSSR_international_investments:0 "Investments of the International"
+ PUSSR_international_investments_desc:0 "Communists and sympathetic workers the world over are ready to back the first workers' state with more than words. The money they raise will buy weapons and build new factories."
+ PUSSR_international_investments_idea:0 "Investments of the International"
+ PUSSR_international_investments_idea_desc:0 "Funds from our sister parties are flowing into our industry."
+ PUSSR_restoration_and_development_idea:0 "$SOV_restoration_and_development_idea$"
+ PUSSR_restoration_and_development_idea_desc:0 "$SOV_restoration_and_development_desc$"
+ PUSSR_vanguard_of_the_true_revolution:0 "$SOV_the_vanguard_of_the_true_revolution$"
+ PUSSR_vanguard_of_the_true_revolution_desc:0 "$SOV_the_vanguard_of_the_true_revolution_desc$"
 
  # National spirits: steps of the vanilla Home of the Revolution
  PUSSR_home_of_revolution_exam:0 "$home_of_revolution$"
@@ -318,9 +326,11 @@
  PUSSR_add_ten_random_regions_tt:0 "§Y10§! random regions bordering the opposition territory come under its control."
  PUSSR_centre_advisors_civil_war_tt:0 "The political advisors of the Centre side with the opposition in case of a civil war."
  PUSSR_assassination_unlocked_tt:0 "Unlocks the decision §YAssassinate Stalin§!."
- PUSSR_politburo_elections_unlocked_tt:0 "In §Y5§! days the §YPolitburo elections§! take place."
+ PUSSR_politburo_elections_unlocked_tt:0 "In §Y3§! days the §YPolitburo elections§! take place."
  PUSSR_elections_every_4_years_tt:0 "After that the Politburo elections take place every §Y4§! years."
  PUSSR_destalinization_tt:0 "Starts the event §Y$pussr.30.t$§!."
+ PUSSR_stalin_removed_tt:0 "Stalin is removed from power"
+ PUSSR_brigades_disbanded_tt:0 "The International Brigades will be disbanded when the civil war ends."
  PUSSR_new_power_established_tt:0 "Stalin is removed from power and there is no civil war in the country"
  PUSSR_leader_stays_tt:0 "The head of state stays the same."
 
@@ -554,6 +564,14 @@
  pussr.13.t:0 "One Country, One People"
  pussr.13.d:0 "This morning the last major Stalinist formations laid down their arms. All across the country people are gathering around loudspeakers to hear the long-awaited announcement that the civil war is over. On the streets of Moscow strangers embrace one another, and at the railway stations queues are already forming of people who want to go home.\n\nIn the last days of the war Stalin attempted to flee, but was shot by the commander of his own guard. Under interrogation the man admitted that he had hoped to earn the new government's mercy that way.\n\nAt an emergency session of the Supreme Soviet it was decided to grant a general amnesty to the rank-and-file participants of the armed confrontation. Responsibility for unleashing the civil war will be borne by its organisers, together with those implicated in war crimes and in reprisals against the civilian population. For millions of Soviet citizens who found themselves on opposite sides of the front, there is hope of returning to peaceful life.\n\nDuring the session one deputy proposed establishing a state award for victory in the civil war and holding a solemn parade on Red Square. After brief discussion, the proposal was rejected.\n\nAsked by a correspondent of Pravda why the government had refused to hold a parade in honour of so momentous a victory, a member of the Politburo replied:\n\n\"And over whom, comrade journalist, did we win?\""
  pussr.13.a:0 "It is time to heal the wounds of our Motherland."
+ pussr.16.t:0 "A Call for International Revolutionary Brigades"
+ pussr.16.d:0 "[SOV.PUSSR_GetHeroName] has made a call for volunteers in the struggle against the dictatorship of Stalin. The call has been answered by various groups, and international brigades are forming."
+ pussr.16.a:0 "This should be encouraged"
+ pussr.16.b:0 "This must be stopped!"
+ pussr.16.c:0 "Oh"
+ pussr.17.t:0 "The International Brigades Arrive"
+ pussr.17.d:0 "Revolutionaries from all around the world have arrived to fight against the enemies of the true revolution. The volunteers are being formed into international brigades that can soon be unleashed on the enemies of [ROOT.GetNameDef]."
+ pussr.17.a:0 "A welcome addition"
 
  # Map mode
  MAPMODE_PUSSR_OPPOSITION_MAP_MODE:0 "Opposition"

@@ -20,7 +20,16 @@ PUSSR_coup_not_started = {
 	}
 }
 
-# COUNTRY scope. Stalin is out and the country is not split (focuses 11-13).
+# COUNTRY scope. Stalin is out; the civil war may still go on (focuses 11 and 12: the author, 12 December).
+# The flag is on the player's side only: the Stalinists lose it at the split (PUSSR_start_civil_war_effect).
+PUSSR_stalin_removed = {
+	custom_trigger_tooltip = {
+		tooltip = PUSSR_stalin_removed_tt
+		has_country_flag = PUSSR_stalin_removed_flag
+	}
+}
+
+# COUNTRY scope. Stalin is out and the country is not split: there was no civil war or it is over (focus 13).
 # PUSSR_hero_in_power_flag / PUSSR_stalin_removed_flag mean "the regime has changed" and stay for good;
 # whether the hero leads the country right now: PUSSR_hero_is_leader.
 PUSSR_new_power_established = {
