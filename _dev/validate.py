@@ -424,6 +424,8 @@ def check_bookmark(parsed, ours_f):
     focuses = tuple(k for k, o, v, l in first(entries[0], 'focuses', []))
     if ideas != tuple(ST.SCREEN_1939_IDEAS) or focuses != tuple(ST.SCREEN_1939_FOCUSES) or set(focuses) - set(ours_f):
         err(f'bookmark of 1939: the entry of SOV shows ideas {ideas} and focuses {focuses}, those of PUSSR_start.py expected')
+    if first(entries[0], 'override_leader_portrait') != ST.SCREEN_1939_PORTRAIT:
+        err(f'bookmark of 1939: the entry of SOV must show the portrait {ST.SCREEN_1939_PORTRAIT} (override_leader_portrait)')
     spr = [v for k, o, v, l in walk(tree) if k == '"SPR"']
     if len(spr) != 1 or first(spr[0], 'ideology') != ST.SCREEN_1939_SPAIN_IDEOLOGY or \
             tuple(k for k, o, v, l in first(spr[0], 'ideas', [])) != tuple(ST.SCREEN_1939_SPAIN_IDEAS) or \
@@ -517,11 +519,12 @@ def check_identity(own_text):
             if any(ch.upper() not in ID.CODE_OF for ch in word):
                 err(f'identity: "{word}" has a letter the keyboard does not have')
     init = own_text.split('PUSSR_init_identity_effect = {')[-1].split('\n}\n')[0] if 'PUSSR_init_identity_effect = {' in own_text else ''
-    order = [init.find(s) for s in ('is_ai = yes', 'PUSSR_identity_random_preset_effect', 'has_start_date > 1939.1.1',
-                                    'PUSSR_identity_preset_%d_effect' % ID.START_1939_PRESET, 'else = {', 'PUSSR_look_window_open')]
-    if min(order) < 0 or order != sorted(order):
-        err('identity: PUSSR_init_identity_effect must be: the AI - a draw; a start after 1939.1.1 - the preset of the save; '
-            'else (1936, a human) - the windows')
+    init = '\n'.join(ln.split('#')[0] for ln in init.splitlines())  # the code, not the comments
+    order = [init.find(s) for s in ('is_ai = yes', 'PUSSR_identity_preset_%d_effect' % ID.START_1939_PRESET, 'pussr.900',
+                                    'has_start_date > 1939.1.1', 'else = {', 'PUSSR_look_window_open')]
+    if min(order) < 0 or order != sorted(order) or init.count('PUSSR_identity_preset_%d_effect' % ID.START_1939_PRESET) != 2:
+        err('identity: PUSSR_init_identity_effect must be: the AI - Alla and the draw on the second day (pussr.900); a start after '
+            '1939.1.1 - Alla; else (1936, a human) - the windows')
     for decision in ('PUSSR_change_alias', 'PUSSR_change_look'):
         m = re.search(r'\t%s = \{.*?\n\t\}' % decision, read(os.path.join(MOD, 'common', 'decisions', 'PUSSR_decisions.txt')), re.S)
         if not m or 'visible = {\n\t\t\tis_ai = no' not in m.group(0).replace('\r\n', '\n') or 'cost = 0' not in m.group(0):

@@ -4,8 +4,9 @@
 on_actions = {
 
 	# New game: the hero has the default look and no alias yet; a human player of the USSR is asked for both before
-	# unpausing in the scenario of 1936 (the windows are scripted GUIs of the player); the USSR of the AI gets a hero of
-	# the pack by a draw, the USSR of a human in the scenario of 1939 - the hero of the author (PUSSR_init_identity_effect)
+	# unpausing in the scenario of 1936 (the windows are scripted GUIs of the player); the USSR of the AI gets Alla on
+	# the first day and a draw of the pack on the second, the USSR of a human in the scenario of 1939 - the hero of the author
+	# (PUSSR_init_identity_effect)
 	on_startup = {
 		effect = {
 			SOV = { PUSSR_init_identity_effect = yes }

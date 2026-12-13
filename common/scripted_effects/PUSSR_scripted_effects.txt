@@ -1151,12 +1151,14 @@ PUSSR_init_identity_effect = {
 	set_variable = { PUSSR_kb_caps = 1 }
 	set_variable = { PUSSR_kb_boundary = 1 }
 	# Who is asked (the author, 13 December 2026): only a human who plays the Soviet Union, and in the scenario of 1936 only.
-	# The Soviet Union of the AI (a human plays another country): one of the three heroes of the pack, by a draw. In the
-	# scenario of 1939 a human of the Soviet Union plays the hero of the author (Alla); the alias and the look
-	# are changed later, by the decisions of the hero (the category "Traveller").
+	# The Soviet Union of the AI (a human plays another country): Alla Pervomayskaya on the first day, and on the second a
+	# draw (the event pussr.900): she stays, or one of the other two heroes of the pack takes her place. In the scenario of
+	# 1939 a human of the Soviet Union plays the hero of the author (Alla); the alias and the look are changed later, by the
+	# decisions of the hero (the category "Traveller").
 	if = {
 		limit = { is_ai = yes }
-		PUSSR_identity_random_preset_effect = yes
+		PUSSR_identity_preset_2_effect = yes
+		country_event = { id = pussr.900 days = 1 }
 	}
 	else_if = {
 		limit = { has_start_date > 1939.1.1 }

@@ -4,8 +4,9 @@
 # =====================================================================
 
 # The pack of the author (13 December 2026): Веньямин Победоносцев (look 1), Алла Первомайская (look 2), Клод Дымов (look 3).
-# Used: the Soviet Union of the AI at the start of any scenario (the draw), the Soviet Union of a human in the
-# scenario of 1939 (the preset 2). Call: PUSSR_init_identity_effect.
+# Used: the Soviet Union of the AI at the start of any scenario (the preset 2 on the first day, the draw by the event
+# pussr.900 on the second), the Soviet Union of a human in the scenario of 1939 (the preset 2).
+# Call: PUSSR_init_identity_effect.
 
 PUSSR_identity_preset_1_effect = {
 	clear_array = PUSSR_first

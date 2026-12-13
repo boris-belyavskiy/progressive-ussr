@@ -1,0 +1,20 @@
+###############################################################################
+# Progressive USSR - start direction: events (pussr.900-999).
+# 900. The hero of the Soviet Union under the AI (a human plays another country): on the first day it is Alla Pervomayskaya
+# (PUSSR_init_identity_effect), on the second the draw: she stays or one of the other two of the pack comes in her place
+# (the author, 13 December 2026). The draw: PUSSR_identity_random_preset_effect (common/scripted_effects/
+# PUSSR_identity_generated_effects.txt). A hidden event: the player sees nothing.
+###############################################################################
+add_namespace = pussr
+
+country_event = {
+	id = pussr.900
+	title = pussr.900.t
+	desc = pussr.900.d
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		PUSSR_identity_random_preset_effect = yes
+	}
+}

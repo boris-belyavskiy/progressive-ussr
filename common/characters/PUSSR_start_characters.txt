@@ -1,0 +1,20 @@
+###############################################################################
+# Progressive USSR - start direction: the portrait of the Soviet Union on the screen of the choice of a country of 1939
+# (the author, 13 December 2026: "the portrait of the start of 1939 is the same Alla Pervomayskaya"). The entry of the
+# bookmark takes it through override_leader_portrait (the way vanilla shows the Emperor for Japan). A character with no
+# roles: it exists for the picture only. The hero himself (SOV_PUSSR_traveller) changes his look by flags in the game.
+###############################################################################
+characters = {
+	SOV_PUSSR_hero_screen = {
+		name = SOV_PUSSR_hero_screen
+		portraits = {
+			civilian = {
+				large = GFX_portrait_PUSSR_hero_female
+				small = GFX_idea_PUSSR_hero_female
+			}
+			army = {
+				small = GFX_idea_PUSSR_hero_female
+			}
+		}
+	}
+}

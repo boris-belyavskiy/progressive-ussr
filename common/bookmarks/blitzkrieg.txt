@@ -111,6 +111,7 @@ bookmarks = {
 			history = SOV_BLITZKRIEG_DESC
 			ideology = communism
 			version = base_game
+			override_leader_portrait = SOV_PUSSR_hero_screen
 			ideas = {
 				SOV_politicized_military
 				PUSSR_start_1939_development_plan

@@ -28,6 +28,12 @@ REPLACE_VANILLA = {
 }
 
 SECTIONS = [
+    ('Start: hero of the pack and the portrait of the screen of 1939', [
+        ('pussr.900.t', 'Герой СССР: жребий', 'Hero of the Soviet Union: the draw'),
+        ('pussr.900.d', 'Скрытое событие: на вторые сутки при СССР под управлением ИИ герой остаётся прежним или меняется на одного из пака.',
+         'A hidden event: on the second day, with the Soviet Union under the AI, the hero stays or is replaced by one of the pack.'),
+        ('SOV_PUSSR_hero_screen', 'Алла Первомайская', 'Alla Pervomayskaya'),
+    ]),
     ('Start: screen of 1939', [
         ('PUSSR_start_1939_development_plan_desc', '$PUSSR_development_plan_desc$', '$PUSSR_development_plan_desc$'),
         ('PUSSR_start_1939_soviet_solidarity_desc', '$PUSSR_soviet_solidarity_desc$', '$PUSSR_soviet_solidarity_desc$'),

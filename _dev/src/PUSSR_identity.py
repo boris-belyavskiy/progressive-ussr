@@ -41,12 +41,19 @@ HEADER = (
 
 
 # ---------------------------------------------------------------- localisation rows
+# The English game writes a Cyrillic letter of the alias in Latin (the author, 13 December 2026: "in English the name of the
+# hero is in Latin"): Alla Pervomayskaya, Venyamin Pobedonostsev, Klod Dymov. The keys of the keyboard keep their own letters.
+TRANSLIT = dict(zip(CYRILLIC, ('A', 'B', 'V', 'G', 'D', 'E', 'Yo', 'Zh', 'Z', 'I', 'Y', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S',
+                               'T', 'U', 'F', 'Kh', 'Ts', 'Ch', 'Sh', 'Shch', '', 'Y', '', 'E', 'Yu', 'Ya')))
+
+
 def name_loc_rows():
     """(key, russian, english) rows: the letters and the formats that glue them into a name."""
     rows = [('PUSSR_ch_none', '', '')]
     for code, ch in sorted(LETTERS.items()):
-        rows.append(('PUSSR_ch_%d' % code, ch.lower(), ch.lower()))
-        rows.append(('PUSSR_ch_%d' % (code + CAPITAL), ch, ch))
+        latin = TRANSLIT.get(ch, ch)                            # a Latin letter stays itself
+        rows.append(('PUSSR_ch_%d' % code, ch.lower(), latin.lower()))
+        rows.append(('PUSSR_ch_%d' % (code + CAPITAL), ch, latin))
         rows.append(('PUSSR_key_%d' % code, ch, ch))            # the label of the key
     for code, ch in SPECIALS.items():
         rows.append(('PUSSR_ch_%d' % code, ch, ch))
@@ -84,8 +91,9 @@ def gen_identity_effects():
     if sorted(p[0] for p in PRESETS) != [1, 2, 3] or START_1939_PRESET not in (p[0] for p in PRESETS):
         raise SystemExit('PUSSR_identity.py: PRESETS must have the looks 1, 2 and 3, and START_1939_PRESET one of them')
     out = [HEADER, '# The pack of the author (13 December 2026): ' + ', '.join(f'{p[1]} {p[2]} (look {p[0]})' for p in PRESETS) + '.',
-           '# Used: the Soviet Union of the AI at the start of any scenario (the draw), the Soviet Union of a human in the',
-           '# scenario of 1939 (the preset %d). Call: PUSSR_init_identity_effect.' % START_1939_PRESET, '']
+           '# Used: the Soviet Union of the AI at the start of any scenario (the preset %d on the first day, the draw by the event' % START_1939_PRESET,
+           '# pussr.900 on the second), the Soviet Union of a human in the scenario of 1939 (the preset %d).' % START_1939_PRESET,
+           '# Call: PUSSR_init_identity_effect.', '']
     for look, first, last in PRESETS:
         for word, size, label in ((first, MAX_FIRST, 'first name'), (last, MAX_LAST, 'surname')):
             if len(word) > size:
@@ -152,7 +160,8 @@ CODE_OF = {ch: code for code, ch in LETTERS.items()}
 
 # ---------------------------------------------------------------- the three heroes of the author (13 December 2026)
 # The pack the game picks from when nobody types an alias: a human plays another country than the Soviet Union (the
-# Soviet Union is the AI's), and the default hero of the scenario of 1939 for a human who plays the Soviet Union. The
+# Soviet Union is the AI's: Alla on the first day, the draw on the second), and the default hero of the scenario of 1939
+# for a human who plays the Soviet Union. The
 # number of a preset is the number of its look (PUSSR_look_<n>): 1 male, 2 female, 3 robot.
 PRESETS = ((1, 'Веньямин', 'Победоносцев'), (2, 'Алла', 'Первомайская'), (3, 'Клод', 'Дымов'))
 START_1939_PRESET = 2             # Alla Pervomayskaya: the hero of the save of the author
