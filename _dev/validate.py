@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(HERE, 'src'))
 from pdx import parse, get, first, walk  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
 import PUSSR_art  # noqa: E402
+import PUSSR_start as ST  # noqa: E402
 import project  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -406,11 +407,94 @@ def check_topbar_button(parsed):
 
 
 def check_bookmark(parsed, ours_f):
-    """The screen of 1936 shows three focuses of ours for the Soviet Union (build.py patch_bookmark_1936)."""
+    """The screens of the choice of a country show things of ours for the Soviet Union: the screen of 1936 three
+    focuses (build.py patch_bookmark_1936), the screen of 1939 three fake ideas and three focuses
+    (patch_bookmark_1939); the data of both is src/PUSSR_start.py (13.12.2026)."""
     tree = parsed.get(os.path.join(MOD, 'common', 'bookmarks', 'the_gathering_storm.txt'), [])
     shown = [[k for k, o, v, l in first(v, 'focuses', [])] for k, o, v, l in walk(tree) if k == '"SOV"']
-    if len(shown) != 2 or any(len(s) != 3 or set(s) - set(ours_f) for s in shown):
-        err(f'bookmark of 1936: the entries of "SOV" show {shown}, three focuses of ours expected in both')
+    if len(shown) != 2 or any(tuple(s) != tuple(ST.SCREEN_1936_FOCUSES) or set(s) - set(ours_f) for s in shown):
+        err(f'bookmark of 1936: the entries of "SOV" show {shown}, the three focuses of PUSSR_start.py expected in both')
+    tree = parsed.get(os.path.join(MOD, 'common', 'bookmarks', 'blitzkrieg.txt'), [])
+    entries = [v for k, o, v, l in walk(tree) if k == 'SOV']
+    if len(entries) != 1:
+        err(f'bookmark of 1939: {len(entries)} entries of SOV, one expected')
+        return
+    ideas = tuple(k for k, o, v, l in first(entries[0], 'ideas', []))
+    focuses = tuple(k for k, o, v, l in first(entries[0], 'focuses', []))
+    if ideas != tuple(ST.SCREEN_1939_IDEAS) or focuses != tuple(ST.SCREEN_1939_FOCUSES) or set(focuses) - set(ours_f):
+        err(f'bookmark of 1939: the entry of SOV shows ideas {ideas} and focuses {focuses}, those of PUSSR_start.py expected')
+    defined = set()
+    for p, t in parsed.items():
+        if rel(p) == 'common/ideas/PUSSR_start_ideas.txt':
+            for cat, o, body, l in first(t, 'ideas', []):
+                defined |= {idea for idea, o2, b2, l2 in body}
+    for idea in ST.SCREEN_1939_IDEAS:
+        if idea.startswith('PUSSR_') and idea not in defined:
+            err(f'bookmark of 1939: the fake idea {idea} is not defined in common/ideas/PUSSR_start_ideas.txt')
+
+
+def check_start(mine, parsed):
+    """The scenario of 1939 (13.12.2026; the data: src/PUSSR_start.py, the effects: build.py gen_start_effects).
+    - the focuses done at the start are in our tree, each stands after its prerequisites and no two exclude each other;
+    - nothing about the name or the look of the hero is in the data or in the generated effects;
+    - the effects are called once, on a start date after 1939.1.1, and the political power is the last line of the
+      Soviet effect (the author, 13 December: 250);
+    - the vanilla block of Stalin is cut out of the history of the Soviet Union (build.py CUT_1939), and the Spanish
+      history has the Republic (patch_history_spr)."""
+    done = []
+    for fid in ST.START_1939_FOCUSES:
+        f = mine.get(fid)
+        if f is None:
+            err(f'start 1939: the focus {fid} is not in our tree')
+            continue
+        for block in get(f, 'prerequisite'):
+            options = get(block, 'focus')
+            if options and not any(o in done for o in options):
+                err(f'start 1939: the focus {fid} stands before its prerequisite {options}')
+        for m in get(f, 'mutually_exclusive'):
+            for other in get(m, 'focus'):
+                if other in ST.START_1939_FOCUSES:
+                    err(f'start 1939: the focuses {fid} and {other} exclude each other')
+        done.append(fid)
+    if len(set(ST.START_1939_FOCUSES)) != len(ST.START_1939_FOCUSES):
+        err('start 1939: a focus is twice in START_1939_FOCUSES')
+    effects = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_start_generated_effects.txt')
+    text = read(effects) if os.path.isfile(effects) else ''
+    if not text:
+        err('start 1939: common/scripted_effects/PUSSR_start_generated_effects.txt is missing')
+    hero = re.compile(r'PUSSR_(first|last|look)|Bel' r'yav|Бел' r'явск', re.I)  # the old name of the hero, written in two pieces: it stays out of the files
+    for name, source in (('PUSSR_start.py', read(os.path.join(HERE, 'src', 'PUSSR_start.py'))), ('the generated effects', text)):
+        if hero.search(source):
+            err(f'start 1939: {name} holds the name or the look of the hero ({hero.search(source).group(0)})')
+    sov = text.split('PUSSR_start_1939_sov_effect = {')[-1].rstrip()
+    tail = [ln.strip() for ln in sov.splitlines() if ln.strip()]
+    if len(tail) < 2 or tail[-1] != '}' or tail[-2] != f'set_political_power = {ST.START_1939_POLITICAL_POWER}':
+        err('start 1939: set_political_power is not the last line of PUSSR_start_1939_sov_effect')
+    if ST.START_1939_POLITICAL_POWER != 250:
+        err('start 1939: the political power at the start is 250 (the author, 13 December)')
+    onact = os.path.join(MOD, 'common', 'on_actions', 'PUSSR_start_on_actions.txt')
+    body = read(onact) if os.path.isfile(onact) else ''
+    for need in ('has_start_date > 1939.1.1', 'PUSSR_start_1939_done', 'PUSSR_start_1939_world_effect', 'PUSSR_start_1939_sov_effect'):
+        if need not in body:
+            err(f'start 1939: on_startup of PUSSR_start_on_actions.txt lacks {need}')
+    # the history of the Soviet Union: the block of Stalin is cut, what stays is the pact, the claims, the arms
+    hist = read(os.path.join(MOD, 'history', 'countries', 'SOV - Soviet union.txt'))
+    block = hist[hist.find('\n1939.1.1 = {'):]
+    for bad in ('add_political_power = 1198', 'SOV_the_path_of_marxism_leninism', 'complete_national_focus = SOV_',
+                'SOV_purge_character_effect', 'add_ideas = SOV_lavrenty_beriya', 'SOV_second_five_year_plan_fake_1939_ns'):
+        if bad in block:
+            err(f'start 1939: the history of the Soviet Union still has "{bad}" in the block of 1939')
+    if 'sov_yes_pact' not in block or 'add_state_claim = 146' not in block:
+        err('start 1939: the pact with Germany and the claims must stay in the history of the Soviet Union')
+    spr = read(os.path.join(MOD, 'history', 'countries', 'SPR - Spain.txt'))
+    spr = spr[spr.find('\n1939.1.1 = {'):]  # the reserved dynamic countries of the start of 1936 keep their own tags
+    if spr.count('SPR_republican_spain') < 2 or 'SPR_nationalist_spain' in spr or 'set_global_flag = SPR_democrats_won' not in spr:
+        err('start 1939: the history of Spain does not make the Republic the winner (build.py patch_history_spr)')
+    for tag, pop in ST.START_1939_POPULARITY.items():
+        if sum(pop.values()) != 100:
+            err(f'start 1939: the popularity of {tag} adds to {sum(pop.values())}, 100 expected')
+    if sum(v for k, v in ST.SPAIN_REPUBLIC_POPULARITY) != 100:
+        err('start 1939: the popularity of the Spanish Republic does not add to 100')
 
 
 def check_test_hooks(ours):
@@ -954,6 +1038,7 @@ def main():
     check_offsite_factories(own)
     check_topbar_button(parsed)
     check_bookmark(parsed, ours_f)
+    check_start(mine, parsed)
     check_approved_art()
     check_backgrounds(sprites)
 

@@ -100,12 +100,13 @@ SECTIONS = [
         ('PUSSR_exercises_two_tt', 'Проведены не менее §Y2§! военных игр по иностранной методике',
          'At least §Y2§! war games have been held after a foreign method'),
         # the condition on the soldiers in the divisions (the author, 9 December, 00-4): and how many are deployed now
+        # the same unit as the condition (the author, 13 December, 00-1): millions, [SOV.PUSSR_GetArmyManpowerMln]
         ('PUSSR_need_manpower_1200_tt',
-         'В дивизиях размещено не менее §Y1,2 млн§! солдат (сейчас §Y[?SOV.deployed_army_manpower_k|0]§! тыс.)',
-         'At least §Y1.2 million§! soldiers are deployed in divisions (now §Y[?SOV.deployed_army_manpower_k|0]§! thousand)'),
+         'В дивизиях размещено не менее §Y1,2 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
+         'At least §Y1.2 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
         ('PUSSR_need_manpower_1500_tt',
-         'В дивизиях размещено не менее §Y1,5 млн§! солдат (сейчас §Y[?SOV.deployed_army_manpower_k|0]§! тыс.)',
-         'At least §Y1.5 million§! soldiers are deployed in divisions (now §Y[?SOV.deployed_army_manpower_k|0]§! thousand)'),
+         'В дивизиях размещено не менее §Y1,5 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
+         'At least §Y1.5 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
         ('PUSSR_new_army_doctrine_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\n'
          'Прирост освоения наземной доктрины: §G+5%§!\n'
@@ -456,5 +457,9 @@ SECTIONS = [
          'weapons and kit, above all a lighter load of ammunition, hand grenades that stay reliable in the damp and more '
          'comfortable field gear.'),
         ('pussr.504.a', 'Дух красноармейца не сломить!', 'The Red Army man\'s spirit cannot be broken!'),
+    ]),
+    # millions of soldiers in tenths, the lines of the scripted text PUSSR_GetArmyManpowerMln (13 December, 00-1)
+    ('Army manpower in millions', [
+        ('PUSSR_mln_%d' % n, '%d,%d' % (n // 10, n % 10), '%d.%d' % (n // 10, n % 10)) for n in range(0, 61)
     ]),
 ]

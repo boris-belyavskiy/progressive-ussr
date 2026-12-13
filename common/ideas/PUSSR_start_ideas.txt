@@ -1,0 +1,57 @@
+###############################################################################
+# Progressive USSR - start direction: the fake ideas of the screen of the choice of a country of 1939 (the author,
+# 13 December 2026). A dynamic modifier does not show on that screen, so the two modifiers of the hero's path stand
+# here as ideas that nobody ever gets (the way vanilla does it: SOV_second_five_year_plan_fake_1939_ns); the third
+# modifier of the screen, "Politicised Army", is the vanilla idea SOV_politicized_military itself. The names and
+# descriptions are those of the dynamic modifiers, the lines are their values at the start of the scenario of 1939
+# (the save of the author: PUSSR_development_plan 24 August 1939, PUSSR_soviet_solidarity). REMINDER: update the lines
+# here when the values of the start change (_dev/src/PUSSR_start.py).
+###############################################################################
+ideas = {
+
+	country = {
+
+		# "Plan of Socialist Development": the variables SOV_fyp_* and PUSSR_sdp_* of the start
+		PUSSR_start_1939_development_plan = {
+			name = PUSSR_development_plan
+			picture = PUSSR_development_plan
+
+			allowed = {
+				always = no
+			}
+			available = {
+				always = no
+			}
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = -0.15
+				production_factory_max_efficiency_factor = 0.05
+				consumer_goods_factor = 0.05
+				production_speed_industrial_complex_factor = 0.05
+				industrial_concern_cost_factor = -0.15
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		# "Soviet Solidarity": the variables PUSSR_sol_* of the start
+		PUSSR_start_1939_soviet_solidarity = {
+			name = PUSSR_soviet_solidarity
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+			available = {
+				always = no
+			}
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.01
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+	}
+}

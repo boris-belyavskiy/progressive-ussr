@@ -1,0 +1,254 @@
+###############################################################################
+# Progressive USSR - army direction: scripted localisation. COUNTRY scope, called with the tag:
+# [SOV.PUSSR_GetArmyManpowerMln] - the soldiers deployed in divisions, in millions, rounded down to 0.1 (the game
+# gives the number in thousands: deployed_army_manpower_k). The tooltips of the focuses 57 and 64 write the condition
+# in millions, and the number "now" stands in the same unit (the author, 13 December, 00-1). The texts are
+# PUSSR_mln_<tenths> in _dev/src/PUSSR_loc_army.py; above 6.0 the line stays 6.0.
+###############################################################################
+
+defined_text = {
+	name = PUSSR_GetArmyManpowerMln
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5999.99 } }
+		localization_key = PUSSR_mln_60
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5899.99 } }
+		localization_key = PUSSR_mln_59
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5799.99 } }
+		localization_key = PUSSR_mln_58
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5699.99 } }
+		localization_key = PUSSR_mln_57
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5599.99 } }
+		localization_key = PUSSR_mln_56
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5499.99 } }
+		localization_key = PUSSR_mln_55
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5399.99 } }
+		localization_key = PUSSR_mln_54
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5299.99 } }
+		localization_key = PUSSR_mln_53
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5199.99 } }
+		localization_key = PUSSR_mln_52
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 5099.99 } }
+		localization_key = PUSSR_mln_51
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4999.99 } }
+		localization_key = PUSSR_mln_50
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4899.99 } }
+		localization_key = PUSSR_mln_49
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4799.99 } }
+		localization_key = PUSSR_mln_48
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4699.99 } }
+		localization_key = PUSSR_mln_47
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4599.99 } }
+		localization_key = PUSSR_mln_46
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4499.99 } }
+		localization_key = PUSSR_mln_45
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4399.99 } }
+		localization_key = PUSSR_mln_44
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4299.99 } }
+		localization_key = PUSSR_mln_43
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4199.99 } }
+		localization_key = PUSSR_mln_42
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 4099.99 } }
+		localization_key = PUSSR_mln_41
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3999.99 } }
+		localization_key = PUSSR_mln_40
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3899.99 } }
+		localization_key = PUSSR_mln_39
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3799.99 } }
+		localization_key = PUSSR_mln_38
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3699.99 } }
+		localization_key = PUSSR_mln_37
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3599.99 } }
+		localization_key = PUSSR_mln_36
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3499.99 } }
+		localization_key = PUSSR_mln_35
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3399.99 } }
+		localization_key = PUSSR_mln_34
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3299.99 } }
+		localization_key = PUSSR_mln_33
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3199.99 } }
+		localization_key = PUSSR_mln_32
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 3099.99 } }
+		localization_key = PUSSR_mln_31
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2999.99 } }
+		localization_key = PUSSR_mln_30
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2899.99 } }
+		localization_key = PUSSR_mln_29
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2799.99 } }
+		localization_key = PUSSR_mln_28
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2699.99 } }
+		localization_key = PUSSR_mln_27
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2599.99 } }
+		localization_key = PUSSR_mln_26
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2499.99 } }
+		localization_key = PUSSR_mln_25
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2399.99 } }
+		localization_key = PUSSR_mln_24
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2299.99 } }
+		localization_key = PUSSR_mln_23
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2199.99 } }
+		localization_key = PUSSR_mln_22
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 2099.99 } }
+		localization_key = PUSSR_mln_21
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1999.99 } }
+		localization_key = PUSSR_mln_20
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1899.99 } }
+		localization_key = PUSSR_mln_19
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1799.99 } }
+		localization_key = PUSSR_mln_18
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1699.99 } }
+		localization_key = PUSSR_mln_17
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1599.99 } }
+		localization_key = PUSSR_mln_16
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1499.99 } }
+		localization_key = PUSSR_mln_15
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1399.99 } }
+		localization_key = PUSSR_mln_14
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1299.99 } }
+		localization_key = PUSSR_mln_13
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1199.99 } }
+		localization_key = PUSSR_mln_12
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 1099.99 } }
+		localization_key = PUSSR_mln_11
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 999.99 } }
+		localization_key = PUSSR_mln_10
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 899.99 } }
+		localization_key = PUSSR_mln_9
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 799.99 } }
+		localization_key = PUSSR_mln_8
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 699.99 } }
+		localization_key = PUSSR_mln_7
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 599.99 } }
+		localization_key = PUSSR_mln_6
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 499.99 } }
+		localization_key = PUSSR_mln_5
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 399.99 } }
+		localization_key = PUSSR_mln_4
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 299.99 } }
+		localization_key = PUSSR_mln_3
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 199.99 } }
+		localization_key = PUSSR_mln_2
+	}
+	text = {
+		trigger = { check_variable = { deployed_army_manpower_k > 99.99 } }
+		localization_key = PUSSR_mln_1
+	}
+	text = {
+		localization_key = PUSSR_mln_0
+	}
+}

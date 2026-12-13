@@ -81,6 +81,7 @@ import PUSSR_identity as ID  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
 import PUSSR_loc_science as LS  # noqa: E402
 import PUSSR_art as ART  # noqa: E402
+import PUSSR_start as ST  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
 
@@ -497,6 +498,38 @@ def patch_scripted_effects(text, ver):
 
 
 # ---------------------------------------------------------------- history
+# The vanilla block "1939.1.1" of the Soviet Union is Stalin's world: his purges, his Beria, his laws, his focuses. On
+# the path of the hero none of it happened, so the scenario of 1939 takes the whole of it out and puts the state of
+# the author's save in its place (src/PUSSR_start.py; the effect PUSSR_start_1939_sov_effect). What stays: the pact
+# with Germany and the claims, the technologies, the doctrines, the divisions, the ships, the special projects, the
+# variants. Every part below must be found exactly once, or the build stops (the game changed the block).
+CUT_1939 = (
+    # (what it is, first line (included), last line (included) or None for the first line alone)
+    ('1198 political power', '\tadd_political_power = 1198\n', None),
+    ('stability and war support (the start effect sets the values of the save)', '\tset_stability = 0.75\n', '\tset_war_support = 0.55 #Needs at least 0.5 to make sense with War Economy Law\n'),
+    ('designers and laws', '\t#DESIGNERS AND LAWS\n', '\t\textensive_conscription\n\t}\n'),
+    ('purges, Beriya, the paranoia, the cowed generals', '\t###################\n\t### Purge stuff ###', '\t\tadd_to_temp_variable = { navy_leader_counter = 1 }\n\t}\n'),
+    ('the focuses of 1936-1939', '\t#1936\n\tcomplete_national_focus = SOV_heavy_industry', '\tcomplete_national_focus = SOV_baltic_security #35 -> 1939\n'),
+    ('the plans and the politburo', '\t#FYP NS\n', '\tadd_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }\n'),
+    ('the fake idea of the plan of 1939', '\tadd_ideas = SOV_second_five_year_plan_fake_1939_ns\n', None),
+)
+
+
+def cut_stalin_1939(text):
+    for what, first_line, last_line in CUT_1939:
+        i = text.find(first_line)
+        if i < 0 or text.count(first_line) != 1:
+            raise SystemExit(f'SOV history: "{what}" ({first_line.strip()[:40]}) found {text.count(first_line)} times - vanilla changed?')
+        j = i + len(first_line)
+        if last_line is not None:
+            k = text.find(last_line, i)
+            if k < 0:
+                raise SystemExit(f'SOV history: the end of "{what}" not found - vanilla changed?')
+            j = k + len(last_line)
+        text = text[:i] + (f'\t# PUSSR: start of 1939 - cut: {what}\n' if what.startswith(('purges', 'the focuses', 'the plans', 'designers')) else '') + text[j:]
+    return text
+
+
 def patch_history(text, ver):
     """Recruit the hero at game start (vanilla SOV_supreme_soviet pattern); his advisor role lives in
     common/characters/PUSSR_characters.txt and only becomes available after our root focus."""
@@ -523,6 +556,7 @@ def patch_history(text, ver):
             '# PUSSR: the scientists of land warfare and of naval projects (design documents, 10 December)\n'
             f'recruit_character = {BARYKOV} # PUSSR\n'
             f'recruit_character = {KRYLOV} # PUSSR\n')
+    text = cut_stalin_1939(text)
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
 
 
@@ -880,18 +914,195 @@ def patch_nsb_soviet_events(text, ver):
 
 
 # ---------------------------------------------------------------- the screen of the choice of a country
-# the three focuses of the Soviet Union on the screen of 1936, left to right (the author, 10 December)
-BOOKMARK_FOCUSES = ('PUSSR_society_of_solidarity', 'PUSSR_new_constitution_draft', 'PUSSR_new_economic_theory')
-
-
 def patch_bookmark_1936(text, ver):
     """Both entries of the Soviet Union (with and without No Step Back) show our focuses. Nothing else changes."""
     block = r'(?ms)(^\t\t"SOV"=\{(?:(?!^\t\t\}).)*?^\t\t\tfocuses = \{\n)(?:^\t\t\t\t\w+\n)+'
-    new = ''.join(f'\t\t\t\t{focus}\n' for focus in BOOKMARK_FOCUSES)
+    new = ''.join(f'\t\t\t\t{focus}\n' for focus in ST.SCREEN_1936_FOCUSES)  # the data: src/PUSSR_start.py
     text, found = re.subn(block, lambda m: m.group(1) + new, text)
     if found != 2:
         raise SystemExit(f'the_gathering_storm.txt: focuses of "SOV" found {found} times, 2 expected - vanilla changed?')
     return VANILLA_HEADER.format(ver=ver) + text
+
+
+def patch_bookmark_1939(text, ver):
+    """The screen of 1939: the one entry of the Soviet Union shows three of our fake ideas (the dynamic modifiers of the
+    hero's path) and three of our focuses (the author, 13 December 2026). Nothing else changes. The entry has no
+    quotes around the tag and no DLC condition, unlike the one of 1936."""
+    block = (r'(?ms)(^\t\tSOV = \{(?:(?!^\t\t\}).)*?^\t\t\tideas = \{\n)(?:^\t\t\t\t\w+\n)+(^\t\t\t\}\n'
+             r'\t\t\tfocuses = \{\n)(?:^\t\t\t\t\w+\n)+')
+    ideas = ''.join(f'\t\t\t\t{idea}\n' for idea in ST.SCREEN_1939_IDEAS)
+    focuses = ''.join(f'\t\t\t\t{focus}\n' for focus in ST.SCREEN_1939_FOCUSES)
+    text, found = re.subn(block, lambda m: m.group(1) + ideas + m.group(2) + focuses, text)
+    if found != 1:
+        raise SystemExit(f'blitzkrieg.txt: the entry of SOV found {found} times, 1 expected - vanilla changed?')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
+def patch_history_spr(text, ver):
+    """The scenario of 1939: the Spanish Civil War ended in the victory of the Republic (the save of the author).
+    Vanilla makes the winner the tag SPR itself (the flag and the cosmetic tag of the Nationalists, their focuses,
+    their party), and so do we, with the Republic: its cosmetic tag, its focuses (unlock, without rewards), its
+    government (democracy 67 / communism 33, Azana), its spirits. Both branches of the block (with "La Resistance"
+    and without) change; the rest of the block (the divisions, the technologies) stays. Every part must be found
+    exactly once, or the build stops (the game changed the block). The data: src/PUSSR_start.py."""
+    def swap(old, new, what):
+        nonlocal text
+        if text.count(old) != 1:
+            raise SystemExit(f'SPR history: "{what}" found {text.count(old)} times - vanilla changed?')
+        text = text.replace(old, new)
+
+    pop = ''.join(f'\t\t\t{party} = {value}\n' for party, value in ST.SPAIN_REPUBLIC_POPULARITY)
+    focuses = ''.join(f'\t\tunlock_national_focus = {f}\n' for f in ST.SPAIN_REPUBLIC_FOCUSES)
+    ideas = ''.join(f'\t\t\t{i}\n' for i in ST.SPAIN_REPUBLIC_IDEAS)
+    ideas_no_lar = ''.join(f'\t\t\t{i}\n' for i in ST.SPAIN_REPUBLIC_IDEAS if i not in ST.SPAIN_NO_LAR_SKIP_IDEAS)
+    politics = ('\t\tset_politics = {\n\t\t\truling_party = democratic\n\t\t\tlast_election = "1934.3.26"\n'
+                '\t\t\telection_frequency = 60\n\t\t\telections_allowed = no\n\t\t}\n'
+                f'\t\tset_popularities = {{\n{pop}\t\t}}\n')
+    leader = (f'\t\t{ST.SPAIN_LEADER} = {{\n\t\t\tadd_country_leader_role = {{\n\t\t\t\tpromote_leader = yes\n'
+              '\t\t\t\tcountry_leader = {\n\t\t\t\t\tideology = conservatism\n\t\t\t\t\ttraits = { figurehead_president }\n'
+              '\t\t\t\t\texpire = "1965.1.1"\n\t\t\t\t}\n\t\t\t}\n\t\t}\n')
+    # with "La Resistance": from the flag of the Nationalists to the end of their popularity
+    first = '\t\tset_country_flag = SPR_nationalist_spain_flag\n'
+    last = '\t\tset_popularities = {\n\t\t\tdemocratic = 17\n\t\t\tneutrality = 38\n\t\t\tfascism = 45\n\t\t}\n'
+    i, j = text.find(first), text.find(last)
+    if text.count(first) != 1 or text.count(last) != 1 or not 0 < i < j:
+        raise SystemExit('SPR history: the Nationalist part of the block not found as expected - vanilla changed?')
+    j += len(last)
+    swap('\t\tremove_ideas = {\n\t\t\tSPR_military_disloyalty\n\t\t\tSPR_political_violence\n\t\t\tSPR_national_strikes_3\n\t\t}\n',
+         '\t\tremove_ideas = {\n\t\t\tSPR_military_disloyalty\n\t\t\tSPR_political_violence\n\t\t\tSPR_national_strikes_3\n'
+         + ''.join(f'\t\t\t{i}\n' for i in ST.SPAIN_REMOVE_IDEAS) + '\t\t}\n', 'the ideas the Republic gets rid of')
+    i, j = text.find(first), text.find(last)
+    new = ('\t\t# PUSSR: start of 1939 - the Republic won (the save of the author): the Nationalist part is replaced\n'
+           '\t\tset_country_flag = SPR_republican_spain_flag\n\t\tset_cosmetic_tag = SPR_republican_spain\n'
+           + focuses
+           + '\t\tevery_unit_leader = {\n\t\t\tlimit = {\n\t\t\t\thas_trait = trait_SPA_nationalist_sympathies\n\t\t\t}\n'
+             '\t\t\tretire = yes\n\t\t}\n'
+           + politics
+           + f'\t\tadd_ideas = {{\n{ideas}\t\t}}\n'
+           + leader)
+    text = text[:i] + new + text[j:]
+    # without "La Resistance": the generic focuses stay; the party and the popularity change
+    swap('\t\tset_politics = {\n\t\t\truling_party = fascism\n\t\t\tlast_election = "1934.3.26"\n'
+         '\t\t\telection_frequency = 60\n\t\t\telections_allowed = no\n\t\t}\n'
+         '\t\tset_popularities = {\n\t\t\tdemocratic = 22\n\t\t\tfascism = 76\n\t\t\tcommunism = 2\n\t\t}\n',
+         '\t\t# PUSSR: start of 1939 - the Republic won (the save of the author)\n'
+         '\t\tset_country_flag = SPR_republican_spain_flag\n\t\tset_cosmetic_tag = SPR_republican_spain\n'
+         + politics + f'\t\tadd_ideas = {{\n{ideas_no_lar}\t\t}}\n' + leader, 'the party of the branch without La Resistance')
+    swap('\tset_global_flag = scw_over\n\tadd_timed_idea = { idea = SPA_recovering_from_civil_war days = 1095 }\n',
+         '\tset_global_flag = scw_over\n'
+         + ''.join(f'\tset_global_flag = {f} # PUSSR: the Republic won\n' for f in ST.SPAIN_GLOBAL_FLAGS),
+         'the end of the block')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
+# ---------------------------------------------------------------- the start of 1939 (the author, 13 December 2026)
+START_HEADER = (
+    "# =====================================================================\n"
+    "# GENERATED by progressive_ussr/_dev/build.py from _dev/src/PUSSR_start.py.\n"
+    "# DO NOT EDIT BY HAND - edit the source and rebuild.\n"
+    "# The state of the world and of the Soviet Union in the save of the author, 24 August 1939.\n"
+    "# =====================================================================\n"
+)
+
+
+def gen_start_effects():
+    """The scripted effects of the scenario of 1939: the world (the Baltic states, the Comintern slots, Turkey) and the
+    Soviet Union (the path of the hero as a state). Called once by on_startup (common/on_actions/PUSSR_start_on_actions.txt)
+    when the game starts on a date after 1939.1.1. The data: src/PUSSR_start.py. What the focuses of the path would
+    give is not given by them (unlock_national_focus makes a focus done without its reward): the effects below set
+    it from the save, in the order the mod itself would have set it."""
+    out = [START_HEADER]
+    # ---- the world
+    w = ['PUSSR_start_1939_world_effect = {',
+         '\t# the Baltic states: the popularity of the ideologies as in the save (the Soviet support of the author shows here)']
+    for tag, pop in ST.START_1939_POPULARITY.items():
+        w.append(f'\t{tag} = {{')
+        w.append('\t\tset_popularities = {')
+        w += [f'\t\t\t{party} = {value}' for party, value in pop.items()]
+        w += ['\t\t}', '\t}']
+    w += ['\t# the Spanish Republic won: the Nationalists are gone, and so is the Italian help they had (vanilla gives it in',
+          '\t# history/countries/ITA - Italy.txt:590); the Republic is the tag SPR (history/countries/SPR - Spain.txt)',
+          '\tSPR = { remove_opinion_modifier = { target = ITA modifier = ita_supported_spain_civil_war } }']
+    w += [f'\tSPR = {{ add_timed_idea = {{ idea = {idea} days = {days} }} }}' for idea, days in ST.SPAIN_TIMED_IDEAS]
+    w += [
+          '\t# the choice of the author in the vanilla event bftb_turkey.79: a pact of non-aggression with Turkey',
+          '\tSOV = {',
+          '\t\tdiplomatic_relation = { country = TUR relation = non_aggression_pact active = yes }',
+          '\t\tset_country_flag = TUR_soviet_turkish_pact',
+          '\t}', '}']
+    out.append('\n'.join(w) + '\n')
+    # ---- the Soviet Union
+    s = ['PUSSR_start_1939_sov_effect = {',
+         '\t# 1. the tree of the path and its focuses: done, without the rewards (what they gave is set below)',
+         '\tload_focus_tree = { tree = PUSSR_focus_tree keep_completed = yes }']
+    s += [f'\tunlock_national_focus = {f}' for f in ST.START_1939_FOCUSES]
+    s += ['\t# 2. spirits and laws', ]
+    for idea in ST.START_1939_REMOVE_IDEAS:
+        s += [f'\tif = {{ limit = {{ has_idea = {idea} }} remove_ideas = {idea} }}']
+    s += [f'\tadd_ideas = {idea}' for idea in ST.START_1939_ADD_IDEAS]
+    s += [f'\tadd_timed_idea = {{ idea = {idea} days = {days} }}' for idea, days in ST.START_1939_TIMED_IDEAS]
+    s += [f'\tSOV = {{ set_occupation_law = {ST.START_1939_OCCUPATION_LAW} }} # PREV must be SOV for the default law',
+          '\tadd_research_slot = 1 # the academy of sciences (the history gives 3, the save has 4)',
+          '\tadd_tech_bonus = { name = PUSSR_reorganise_gosplan bonus = 0.5 uses = 1 category = industry }',
+          '\t# 3. the dynamic modifiers of the path: the effects of the mod put them in place (they take the vanilla ones',
+          '\t# off), the lines come from the save in step 4',
+          '\tPUSSR_replace_five_year_plan_effect = yes',
+          '\tPUSSR_defence_takeover_effect = yes',
+          '\tPUSSR_red_army_takeover_effect = yes',
+          '\tPUSSR_soviet_airforce_takeover_effect = yes',
+          '\tPUSSR_comintern_spirit_effect = yes',
+          '\tset_variable = { PUSSR_sol_conscription = 0.01 }',
+          '\tadd_dynamic_modifier = { modifier = PUSSR_soviet_solidarity }',
+          '\tadd_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier }',
+          '\tadd_dynamic_modifier = { modifier = PUSSR_science_infrastructure }',
+          '\t# 4. the lines of the modifiers: the variables of the save']
+    s += [f'\tset_variable = {{ {name} = {value} }}' for name, value in ST.START_1939_VARIABLES]
+    s += ['\tforce_update_dynamic_modifier = yes', '\t# 5. flags of the path']
+    s += [f'\tset_country_flag = {f}' for f in ST.START_1939_FLAGS]
+    s += ['\t# 6. technologies', '\tset_technology = {']
+    s += [f'\t\t{tech} = 1' for tech in ST.START_1939_TECHNOLOGIES]
+    s += ['\t}', '\t# 7. the people: the hero rules (the effect of the mod: flags, the leader, the template of the NKVD, the end of',
+          '\t# the paranoia, Beriya, the elections), then Stalin goes (the other way round leaves the party without a leader for a',
+          '\t# moment, and the game makes one up), then the politics of the save',
+          '\tPUSSR_hero_takes_power_effect = yes',
+          '\tretire_character = SOV_iosif_stalin',
+          '\tclr_country_flag = PUSSR_election_date_reset_flag',
+          '\tset_politics = {',
+          '\t\truling_party = communism',
+          f'\t\tlast_election = "{ST.START_1939_ELECTION_LAST}"',
+          '\t\telection_frequency = 48',
+          '\t\telections_allowed = yes',
+          '\t}',
+          '\tset_popularities = { communism = 100 }',
+          f'\tset_stability = {ST.START_1939_STABILITY}',
+          f'\tset_war_support = {ST.START_1939_WAR_SUPPORT}']
+    s += ['\t# the history of the game hires Yagoda; the vanilla block took him away with the purges (cut)',
+          '\tif = { limit = { has_idea = SOV_genrikh_yagoda } remove_ideas = SOV_genrikh_yagoda }']
+    s += [f'\tactivate_advisor = {c}' for c in ST.START_1939_ADVISORS]
+    s += ['\tPUSSR_exiles_return_effect = yes # as the focus 12 does: no prison bars on the portraits, the flags of exile gone',
+          '\tPUSSR_make_union_organizer_effect = yes # the trait of Tomsky']
+    s += ['\t# 8. the slots of the Comintern: the tab of the decisions as the author left it',
+          '\tPUSSR_ci_init_effect = yes']
+    for i, tag in enumerate(ST.START_1939_COMINTERN_OPEN, 1):
+        s += [f'\tset_variable = {{ PUSSR_ci_pick_slot = {i} }}', f'\t{tag} = {{ PUSSR_ci_add_open_effect = yes }}']
+    for tag in ST.START_1939_COMINTERN_SECURITY:
+        s += [f'\t{tag} = {{ PUSSR_ci_add_security_effect = yes }}']
+    buildings = getattr(ST, 'START_1939_BUILDINGS', ())
+    if buildings:
+        s += ['\t# 9. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939',
+              '\t# has more (the save began in 1936), then the shared slots the levels of the save need, then up to the save (the focuses of',
+              '\t# the path built them, their rewards are not given); the experimental complex of Leningrad the way the focus builds it']
+        for state, building, level in getattr(ST, 'START_1939_BUILDINGS_REMOVE', ()):
+            s += [f'\tremove_building = {{ type = {building} level = {level} state = {state} }}']
+        for state, slots in getattr(ST, 'START_1939_EXTRA_SLOTS', ()):
+            s += [f'\t{state} = {{ add_extra_state_shared_building_slots = {slots} }}']
+        for state, building, level in buildings:
+            s += [f'\t{state} = {{ add_building_construction = {{ type = {building} level = {level} instant_build = yes }} }}']
+        s += ['\tPUSSR_leningrad_technopark_effect = yes', '\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in']
+    s += ['\t# 10. the political power of the start: the one change of the author over the save (the last line)',
+          f'\tset_political_power = {ST.START_1939_POLITICAL_POWER}', '}']
+    out.append('\n'.join(s) + '\n')
+    return '\n'.join(out)
 
 
 # ---------------------------------------------------------------- focus view
@@ -1570,6 +1781,7 @@ def main():
         ('common/national_focus/soviet.txt', lambda t: patch_soviet_focus(t, ver)),
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
+        ('history/countries/SPR - Spain.txt', lambda t: patch_history_spr(t, ver)),
         ('interface/nationalfocusview.gui', lambda t: patch_focus_gui(t, ver)),
         ('common/characters/SOV.txt', lambda t: patch_characters(t, ver)),
         ('interface/countryconstructionsview.gui', lambda t: patch_construction_gui(t, ver)),
@@ -1585,6 +1797,7 @@ def main():
         ('interface/countrystateview.gfx', lambda t: patch_state_view_gfx(t, ver)),
         ('events/NSB_Soviet.txt', lambda t: patch_nsb_soviet_events(t, ver)),
         ('common/bookmarks/the_gathering_storm.txt', lambda t: patch_bookmark_1936(t, ver)),
+        ('common/bookmarks/blitzkrieg.txt', lambda t: patch_bookmark_1939(t, ver)),
         ('interface/menubar.gfx', lambda t: patch_menubar_gfx(t, ver)),
     ]
     hidden = set()
@@ -1611,6 +1824,7 @@ def main():
                read(os.path.join(a.game, 'common', 'decisions', 'SOV.txt')))}
     own[OUR_TREE_FILE], tree_x = gen_focus_tree(focus_src, read(os.path.join(a.game, 'common', 'national_focus', 'soviet.txt')))
     own['common/scripted_localisation/PUSSR_generated_name_loc.txt'] = ID.gen_name_scripted_loc()
+    own['common/scripted_effects/PUSSR_start_generated_effects.txt'] = gen_start_effects()
     own['common/scripted_guis/PUSSR_identity_scripted_gui.txt'] = ID.gen_scripted_gui()
     # the blocks of decisions of the slots of the tab "Comintern" (_dev/src/PUSSR_diplomacy.py)
     own['common/decisions/PUSSR_diplomacy_generated_decisions.txt'] = DP.gen_decisions()

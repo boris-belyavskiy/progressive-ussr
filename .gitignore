@@ -4,3 +4,5 @@ _dev/tests/logs/
 _dev/vanilla/
 __pycache__/
 *.pyc
+# saves of the game: 45 MB, hold the old name of the hero, the repository is public
+*.hoi4

@@ -18,7 +18,7 @@ if [ -n "$(git -C "$MOD" status --porcelain)" ]; then
   echo "ERROR: there are changes without a commit - commit them first (git status)."; exit 1
 fi
 # the repository is public: local paths, test logs and vanilla copies must never be tracked
-BAD="$(git -C "$MOD" ls-files | grep -E '(^|/)local\.json$|^_dev/tests/logs/|^_dev/vanilla/')"
+BAD="$(git -C "$MOD" ls-files | grep -E '(^|/)local\.json$|^_dev/tests/logs/|^_dev/vanilla/|\.hoi4$')"
 if [ -n "$BAD" ]; then
   echo "ERROR: files that must stay local are tracked:"; echo "$BAD"; exit 1
 fi

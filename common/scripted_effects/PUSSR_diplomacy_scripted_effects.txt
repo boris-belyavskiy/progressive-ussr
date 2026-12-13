@@ -1068,6 +1068,15 @@ PUSSR_ci_weekly_clocks_effect = {
 # became communist, since it joined our faction, since it joined the Comecon. Read by the tooltips of the decisions
 # (PUSSR_ci_wait_*_tt); every day for the countries of the open slots and when a country takes a slot
 PUSSR_ci_days_left_effect = {
+	# the days left before "Support Soviet Influence" can be taken again: 7 days after the end of the last one (8-1, 13 December)
+	set_variable = { PUSSR_ci_left_support = 0 }
+	if = {
+		limit = { has_country_flag = PUSSR_ci_support_cd }
+		set_variable = { PUSSR_ci_left_support = PUSSR_ci_support_end_day }
+		add_to_variable = { PUSSR_ci_left_support = 7 }
+		subtract_from_variable = { PUSSR_ci_left_support = global.num_days }
+		clamp_variable = { var = PUSSR_ci_left_support min = 0 max = 7 }
+	}
 	set_variable = { PUSSR_ci_left_red = 60 }
 	set_variable = { PUSSR_ci_left_ally = 60 }
 	set_variable = { PUSSR_ci_left_comecon = 60 }

@@ -28,7 +28,9 @@ SECTIONS = [
          '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5%§! '
          '\n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5%§! \n$PUSSR_defence_line_reliability$ '
          '\n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10%§!\n'),
-        ('PUSSR_machine_building_directorate', '$SOV_pc_of_mechanical_engineering$', '$SOV_pc_of_mechanical_engineering$'),
+        # the author, 13 December: the name is "Главк Машиностроения" as first meant (not the vanilla name, which turns
+        # into "Министерство" later); the description stays the vanilla one
+        ('PUSSR_machine_building_directorate', 'Главк Машиностроения', 'Main Directorate of Mechanical Engineering'),
         ('PUSSR_machine_building_directorate_desc', '$SOV_pc_of_mechanical_engineering_desc$',
          '$SOV_pc_of_mechanical_engineering_desc$'),
         ('PUSSR_machine_building_tt',

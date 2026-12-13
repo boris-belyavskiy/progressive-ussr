@@ -19,7 +19,8 @@ PUSSR_ci_o1_category = {
 		}
 		available = {
 			FROM = { exists = yes }
-			# again 14 days after the end: a flag of the country, so that moving it to another slot does not skip it
+			# again 7 days after the end: a flag of the country, so that moving it to another slot does not skip it; the
+			# day of the end is PUSSR_ci_support_end_day, the days left are PUSSR_ci_left_support (PUSSR_ci_days_left_effect)
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_ci_support_cd_tt
 				FROM = { NOT = { has_country_flag = PUSSR_ci_support_cd } }
@@ -40,7 +41,9 @@ PUSSR_ci_o1_category = {
 		remove_effect = {
 			FROM = {
 				clr_country_flag = PUSSR_ci_busy_support
-				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 14 }
+				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 7 }
+				set_variable = { PUSSR_ci_support_end_day = global.num_days }
+				PUSSR_ci_days_left_effect = yes
 			}
 		}
 
@@ -301,7 +304,8 @@ PUSSR_ci_o2_category = {
 		}
 		available = {
 			FROM = { exists = yes }
-			# again 14 days after the end: a flag of the country, so that moving it to another slot does not skip it
+			# again 7 days after the end: a flag of the country, so that moving it to another slot does not skip it; the
+			# day of the end is PUSSR_ci_support_end_day, the days left are PUSSR_ci_left_support (PUSSR_ci_days_left_effect)
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_ci_support_cd_tt
 				FROM = { NOT = { has_country_flag = PUSSR_ci_support_cd } }
@@ -322,7 +326,9 @@ PUSSR_ci_o2_category = {
 		remove_effect = {
 			FROM = {
 				clr_country_flag = PUSSR_ci_busy_support
-				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 14 }
+				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 7 }
+				set_variable = { PUSSR_ci_support_end_day = global.num_days }
+				PUSSR_ci_days_left_effect = yes
 			}
 		}
 
@@ -583,7 +589,8 @@ PUSSR_ci_o3_category = {
 		}
 		available = {
 			FROM = { exists = yes }
-			# again 14 days after the end: a flag of the country, so that moving it to another slot does not skip it
+			# again 7 days after the end: a flag of the country, so that moving it to another slot does not skip it; the
+			# day of the end is PUSSR_ci_support_end_day, the days left are PUSSR_ci_left_support (PUSSR_ci_days_left_effect)
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_ci_support_cd_tt
 				FROM = { NOT = { has_country_flag = PUSSR_ci_support_cd } }
@@ -604,7 +611,9 @@ PUSSR_ci_o3_category = {
 		remove_effect = {
 			FROM = {
 				clr_country_flag = PUSSR_ci_busy_support
-				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 14 }
+				set_country_flag = { flag = PUSSR_ci_support_cd value = 1 days = 7 }
+				set_variable = { PUSSR_ci_support_end_day = global.num_days }
+				PUSSR_ci_days_left_effect = yes
 			}
 		}
 

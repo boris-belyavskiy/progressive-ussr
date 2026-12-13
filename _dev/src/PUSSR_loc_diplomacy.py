@@ -283,8 +283,11 @@ SECTIONS = [
         ('PUSSR_ci_pick_nation_desc', 'Народ этого региона встанет в слот поддержки.',
          'The people of this state will take the slot of support.'),
         # the repeat of the decisions (a variable of the target, not a counter of the copy)
-        ('PUSSR_ci_support_cd_tt', 'С конца прошлой поддержки в стране прошло не меньше §Y14§! дней',
-         'At least §Y14§! days have passed since the end of the last support in the country'),
+        # 13 December, 8-1: 7 days, and the days left (PUSSR_ci_left_support, the same form as PUSSR_ci_wait_*_tt)
+        ('PUSSR_ci_support_cd_tt',
+         'С конца прошлой поддержки в стране прошло не меньше §Y7§! дней (осталось: §Y[?FROM.PUSSR_ci_left_support|0]§!)',
+         'At least §Y7§! days have passed since the end of the last support in the country (left: '
+         '§Y[?FROM.PUSSR_ci_left_support|0]§!)'),
         ('PUSSR_ci_weapons_cd_tt', 'С конца прошлой поставки оружия этому народу прошло не меньше §Y14§! дней',
          'At least §Y14§! days have passed since the end of the last delivery of weapons to this people'),
         ('PUSSR_ci_confirm_title_influence', 'Сменить цель влияния', 'Change the target of influence'),
