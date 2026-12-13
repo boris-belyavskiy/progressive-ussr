@@ -15,7 +15,7 @@
 # 42. Amnesty of Repressed Officers (35 days) - our spirit "The Red Army"; the commanders lose "Cowed by Stalin"
 focus = {
 	id = PUSSR_officer_amnesty
-	icon = GFX_focus_SOV_restore_cossack_units
+	icon = GFX_focus_PUSSR_officer_amnesty
 	prerequisite = { focus = PUSSR_supreme_soviet_elections } # the author, 12 December: after 10, not after 13
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -51,7 +51,7 @@ focus = {
 # organisation +5%, doctrine mastery +5%, the conscription factor +10%
 focus = {
 	id = PUSSR_doctrine_review
-	icon = GFX_SOV_strengthen_the_mobilization_plan_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_doctrine_review
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -85,7 +85,7 @@ focus = {
 # 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" as a dynamic modifier; its lines pile up
 focus = {
 	id = PUSSR_unity_of_command
-	icon = GFX_SOV_swap_to_political_advisors_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_unity_of_command
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
 	x = 13
@@ -235,7 +235,7 @@ focus = {
 # Army: experience losses -25%; the choice of the main army doctrine (the event pussr.500); Zhukov becomes an expert
 focus = {
 	id = PUSSR_new_army_doctrine
-	icon = GFX_focus_generic_army_doctrines_2
+	icon = GFX_focus_PUSSR_new_army_doctrine
 	prerequisite = { focus = PUSSR_study_british_experience focus = PUSSR_study_american_experience focus = PUSSR_study_german_experience focus = PUSSR_study_japanese_experience }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -284,7 +284,7 @@ focus = {
 # If the vanilla focus is done, only the author's line is given (so no bypass).
 focus = {
 	id = PUSSR_army_reorganisation
-	icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_army_reorganisation
 	prerequisite = { focus = PUSSR_new_army_doctrine }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -342,7 +342,7 @@ focus = {
 # 65. Junior Officers' Courses (35 days) - the Red Army: maximum command power +50, division recovery rate +10%
 focus = {
 	id = PUSSR_junior_officer_courses
-	icon = GFX_focus_generic_military_academy
+	icon = GFX_focus_PUSSR_junior_officer_courses
 	prerequisite = { focus = PUSSR_army_reorganisation }
 	relative_position_id = PUSSR_critical_theory
 	x = 8
@@ -368,7 +368,7 @@ focus = {
 # "Positive Heroism" gets ours); the Red Army: initiative +25%, division organisation +5%
 focus = {
 	id = PUSSR_combined_arms
-	icon = GFX_focus_generic_tank_air_support
+	icon = GFX_focus_PUSSR_combined_arms
 	prerequisite = { focus = PUSSR_army_reorganisation }
 	relative_position_id = PUSSR_critical_theory
 	x = 10
@@ -393,7 +393,7 @@ focus = {
 # 67. Special Operations Directorate (70 days) - the Red Army: special forces limit +10%, equipment capture +10%
 focus = {
 	id = PUSSR_special_operations_directorate
-	icon = GFX_SOV_the_glory_of_the_red_army_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_special_operations_directorate
 	prerequisite = { focus = PUSSR_junior_officer_courses }
 	prerequisite = { focus = PUSSR_combined_arms }
 	relative_position_id = PUSSR_critical_theory
@@ -420,7 +420,7 @@ focus = {
 # decisions, the idea), so ours completes the vanilla focus itself (its rewards are given then) and shows them
 focus = {
 	id = PUSSR_smersh
-	icon = GFX_SOV_smersh_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_smersh
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
 	x = 12
@@ -469,7 +469,7 @@ focus = {
 # dynamic modifier of focus 58): doctrine cost -10% (to nothing), experience losses -15%, breakthrough +5%
 focus = {
 	id = PUSSR_political_instructors
-	icon = GFX_SOV_keep_commissars_organization_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_political_instructors
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
 	x = 14
@@ -504,7 +504,7 @@ focus = {
 # completes the vanilla focus itself and shows its rewards
 focus = {
 	id = PUSSR_partisan_detachments
-	icon = GFX_focus_focus_fra_maquis
+	icon = GFX_focus_PUSSR_partisan_detachments
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
 	x = 13

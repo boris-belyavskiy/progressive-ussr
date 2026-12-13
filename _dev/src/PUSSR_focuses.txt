@@ -59,7 +59,7 @@
 	# 2. Take Charge of the Party's Ideological Apparatus (35 days)
 	focus = {
 		id = PUSSR_lead_ideological_apparatus
-		icon = GFX_SOV_collectivist_propaganda_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_lead_ideological_apparatus
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -84,7 +84,7 @@
 	# 3. Infiltrate the NKVD (35 days)
 	focus = {
 		id = PUSSR_infiltrate_the_nkvd
-		icon = GFX_SOV_infiltrate_the_nkvd_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_infiltrate_the_nkvd
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -110,7 +110,7 @@
 	# 4. Standard Party Exam (35 days)
 	focus = {
 		id = PUSSR_standard_party_exam
-		icon = GFX_focus_generic_soviet_politics
+		icon = GFX_focus_PUSSR_standard_party_exam
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -154,7 +154,7 @@
 	# 5. Campaign of Political Purges (35 days)
 	focus = {
 		id = PUSSR_political_purge_campaign
-		icon = GFX_focus_SOV_the_last_purge
+		icon = GFX_focus_PUSSR_political_purge_campaign
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
 		x = 2
@@ -178,7 +178,7 @@
 	# 6. Civic Rating (35 days)
 	focus = {
 		id = PUSSR_civic_rating
-		icon = GFX_focus_generic_join_comintern
+		icon = GFX_focus_PUSSR_civic_rating
 		prerequisite = { focus = PUSSR_standard_party_exam }
 		prerequisite = { focus = PUSSR_political_purge_campaign }
 		relative_position_id = PUSSR_critical_theory
@@ -281,7 +281,7 @@
 	# 8. Local and Regional Elections (35 days)
 	focus = {
 		id = PUSSR_local_and_regional_elections
-		icon = GFX_focus_YUG_pan_slavic_congress
+		icon = GFX_focus_PUSSR_local_and_regional_elections
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -326,7 +326,7 @@
 	# 9. Conspiracy against Stalin (35 days)
 	focus = {
 		id = PUSSR_conspiracy_against_stalin
-		icon = GFX_SOV_coup_detat_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_conspiracy_against_stalin
 		prerequisite = { focus = PUSSR_infiltrate_the_nkvd }
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
@@ -353,7 +353,7 @@
 	# 10. Elections to the Supreme Soviet (35 days)
 	focus = {
 		id = PUSSR_supreme_soviet_elections
-		icon = GFX_focus_por_workers_of_iberia
+		icon = GFX_focus_PUSSR_supreme_soviet_elections
 		prerequisite = { focus = PUSSR_local_and_regional_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -407,7 +407,7 @@
 	# The icon is the one of the vanilla "Funds for the Cause" of the Left Opposition (SOV_funds_for_the_cause; the author, 12 December)
 	focus = {
 		id = PUSSR_international_investments
-		icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_international_investments
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -454,7 +454,7 @@
 	# The events are our copies of the vanilla ones: pussr.16 to the other countries, pussr.17 to us (PUSSR_events.txt)
 	focus = {
 		id = PUSSR_vanguard_of_the_true_revolution
-		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		icon = GFX_focus_PUSSR_vanguard_of_the_true_revolution
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = -4
@@ -493,7 +493,7 @@
 	# 11. Denounce the Cult of Personality (35 days)
 	focus = {
 		id = PUSSR_denounce_personality_cult
-		icon = GFX_focus_SOV_breadbasket_of_the_union
+		icon = GFX_focus_PUSSR_denounce_personality_cult_art
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -524,7 +524,7 @@
 	# 12. Civilian Control of the NKVD (35 days)
 	focus = {
 		id = PUSSR_civilian_control_of_nkvd
-		icon = GFX_SOV_nkvd_primacy_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_civilian_control_of_nkvd
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 2
@@ -558,7 +558,7 @@
 	# 13. Adopt the New Constitution of the Union (35 days)
 	focus = {
 		id = PUSSR_adopt_new_constitution
-		icon = GFX_focus_SOV_the_supreme_soviet
+		icon = GFX_focus_PUSSR_adopt_new_constitution
 		prerequisite = { focus = PUSSR_denounce_personality_cult }
 		prerequisite = { focus = PUSSR_civilian_control_of_nkvd }
 		relative_position_id = PUSSR_critical_theory

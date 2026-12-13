@@ -21,7 +21,7 @@
 # author, 7 December: "creates the Comintern") and adds our spirit "Comintern" (communists +25 opinion of us)
 focus = {
 	id = PUSSR_comintern
-	icon = GFX_goal_support_communism
+	icon = GFX_focus_PUSSR_comintern
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -65,7 +65,7 @@ focus = {
 # conditions and rewards word for word
 focus = {
 	id = PUSSR_eastern_allies_aid
-	icon = GFX_SOV_development_aid_for_eastern_allies_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_eastern_allies_aid
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 15
@@ -118,7 +118,7 @@ focus = {
 # for word; the vanilla condition "one of the three oppositions" is left out
 focus = {
 	id = PUSSR_advisors_to_spain
-	icon = GFX_focus_intervention_spain_republic
+	icon = GFX_focus_PUSSR_advisors_to_spain
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 17
@@ -244,7 +244,7 @@ focus = {
 # operative slots +1
 focus = {
 	id = PUSSR_civilian_attache_corps
-	icon = GFX_focus_spr_unify_the_london_bureau
+	icon = GFX_focus_PUSSR_civilian_attache_corps
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -279,7 +279,7 @@ focus = {
 # slots +1, cost of subversive activities -75%
 focus = {
 	id = PUSSR_intelligence_network
-	icon = GFX_goal_generic_intelligence_exchange
+	icon = GFX_focus_PUSSR_intelligence_network
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 21
@@ -315,7 +315,7 @@ focus = {
 # Molotov and Litvinov become available as advisors (_dev/build.py, patch_characters)
 focus = {
 	id = PUSSR_strategic_security
-	icon = GFX_SOV_policy_of_individual_security_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_strategic_security
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 23
@@ -337,7 +337,7 @@ focus = {
 # after 108 (in vanilla after "War Measures in the East")
 focus = {
 	id = PUSSR_annex_tannu_tuva
-	icon = GFX_SOV_war_measures_in_the_east_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_annex_tannu_tuva
 	prerequisite = { focus = PUSSR_eastern_allies_aid }
 	relative_position_id = PUSSR_critical_theory
 	x = 14
@@ -373,7 +373,7 @@ focus = {
 # law when the focus is done (the design document, 18)
 focus = {
 	id = PUSSR_integrate_mongolia
-	icon = GFX_SOV_autonomous_soviet_republics_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_integrate_mongolia
 	prerequisite = { focus = PUSSR_eastern_allies_aid }
 	relative_position_id = PUSSR_critical_theory
 	x = 16
@@ -401,7 +401,7 @@ focus = {
 # stability penalty from war -15%
 focus = {
 	id = PUSSR_investments_for_bases
-	icon = GFX_focus_generic_air_bases
+	icon = GFX_focus_PUSSR_investments_for_bases
 	prerequisite = { focus = PUSSR_strategic_security }
 	relative_position_id = PUSSR_critical_theory
 	x = 23
@@ -426,7 +426,7 @@ focus = {
 # boost ideology mission +25%
 focus = {
 	id = PUSSR_science_culture_grants
-	icon = GFX_focus_generic_socialist_science
+	icon = GFX_focus_PUSSR_science_culture_grants
 	prerequisite = { focus = PUSSR_civilian_attache_corps }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -451,7 +451,7 @@ focus = {
 # (as Ethiopia's, for the whole world); the Comintern: boost resistance mission +25%
 focus = {
 	id = PUSSR_liberation_training
-	icon = GFX_SOV_revive_the_stakhanovite_movement_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_liberation_training
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 20
@@ -476,7 +476,7 @@ focus = {
 # counter intelligence +1.0
 focus = {
 	id = PUSSR_liberation_supplies
-	icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_liberation_supplies
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 22
@@ -501,7 +501,7 @@ focus = {
 # the Comintern: propaganda mission +25%
 focus = {
 	id = PUSSR_military_cooperation
-	icon = GFX_SOV_war_heroes_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_military_cooperation
 	prerequisite = { focus = PUSSR_science_culture_grants }
 	relative_position_id = PUSSR_critical_theory
 	x = 18
@@ -527,7 +527,7 @@ focus = {
 # Comecon"; the Comintern: consumer goods factor -5% (slide 16, 8 December 2026)
 focus = {
 	id = PUSSR_economic_integration
-	icon = GFX_focus_INS_economic_integration
+	icon = GFX_focus_PUSSR_economic_integration
 	prerequisite = { focus = PUSSR_science_culture_grants }
 	relative_position_id = PUSSR_critical_theory
 	x = 20
@@ -553,7 +553,7 @@ focus = {
 # maximum volunteer divisions +50% (the engine cannot refuse volunteers to the fascists, N)
 focus = {
 	id = PUSSR_internationalist_volunteers
-	icon = GFX_focus_GER_strengthen_the_proletarian_international
+	icon = GFX_focus_PUSSR_internationalist_volunteers
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 21
@@ -578,7 +578,7 @@ focus = {
 # the Economy"; after both 119 and 120; the Comintern: political power gain +5% (slide 16, 8 December 2026)
 focus = {
 	id = PUSSR_integration_protocols
-	icon = GFX_goal_generic_major_alliance
+	icon = GFX_focus_PUSSR_integration_protocols
 	prerequisite = { focus = PUSSR_military_cooperation }
 	prerequisite = { focus = PUSSR_economic_integration }
 	relative_position_id = PUSSR_critical_theory
@@ -606,7 +606,7 @@ focus = {
 # (common/peace_conference/cost_modifiers/PUSSR_diplomacy_peace.txt)
 focus = {
 	id = PUSSR_internationalise_experience
-	icon = GFX_focus_generic_join_comintern
+	icon = GFX_focus_PUSSR_internationalise_experience
 	prerequisite = { focus = PUSSR_integration_protocols }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -632,7 +632,7 @@ focus = {
 # the design document, 8 December 2026)
 focus = {
 	id = PUSSR_family_of_nations
-	icon = GFX_focus_SOV_proclaim_soviet_hegemony
+	icon = GFX_focus_PUSSR_family_of_nations
 	prerequisite = { focus = PUSSR_internationalise_experience }
 	relative_position_id = PUSSR_critical_theory
 	x = 19

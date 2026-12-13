@@ -18,7 +18,7 @@
 # when the vanilla focus is done (the vanilla history completes it in the 1939 start)
 focus = {
 	id = PUSSR_transpolar_flights
-	icon = GFX_SOV_transpolar_flights_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_transpolar_flights
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
@@ -44,7 +44,7 @@ focus = {
 # word (the facility in Voronezh unless another stands there); after 73, as the slide has it
 focus = {
 	id = PUSSR_modernize_aircraft_facilities
-	icon = GFX_SOV_modernize_aircraft_facilities_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_modernize_aircraft_facilities
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -77,7 +77,7 @@ focus = {
 # 76. Foster Flying Clubs (35 days) - the vanilla focus SOV_foster_flying_clubs, the rewards word for word
 focus = {
 	id = PUSSR_foster_flying_clubs
-	icon = GFX_focus_SOV_flying_clubs
+	icon = GFX_focus_PUSSR_foster_flying_clubs
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -114,7 +114,7 @@ focus = {
 # Without the vanilla +5% air accidents (the author, 10 December). No bypass: the line is ours
 focus = {
 	id = PUSSR_increase_aircraft_production
-	icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_increase_aircraft_production
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
 	x = -8
@@ -160,7 +160,7 @@ focus = {
 # decision is ours
 focus = {
 	id = PUSSR_expand_aviation_institutes
-	icon = GFX_SOV_expand_aviation_institutes_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_aviation_institutes
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
@@ -187,7 +187,7 @@ focus = {
 # vanilla condition of the ideological path (on our path the focus is open)
 focus = {
 	id = PUSSR_women_in_aviation
-	icon = GFX_focus_SOV_women_in_aviation
+	icon = GFX_focus_PUSSR_women_in_aviation
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -4
@@ -225,7 +225,7 @@ focus = {
 # rewards are only tooltips) and shows its rewards; after 77, as the slide has it
 focus = {
 	id = PUSSR_merge_aircraft_plants
-	icon = GFX_focus_SOV_merge_plants
+	icon = GFX_focus_PUSSR_merge_aircraft_plants
 	prerequisite = { focus = PUSSR_increase_aircraft_production }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
@@ -273,7 +273,7 @@ focus = {
 # condition word for word; after 75, as the slide has it
 focus = {
 	id = PUSSR_expand_the_aircraft_industry
-	icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_the_aircraft_industry
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -353,7 +353,7 @@ focus = {
 # word for word, without the exclusion with Increase Aircraft Production (the author)
 focus = {
 	id = PUSSR_intensify_pilot_training_program
-	icon = GFX_SOV_intensify_pilot_training_program_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_intensify_pilot_training_program
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -393,7 +393,7 @@ focus = {
 # word for word
 focus = {
 	id = PUSSR_raskovas_aviation_group
-	icon = GFX_SOV_raskovas_aviation_group_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_raskovas_aviation_group
 	prerequisite = { focus = PUSSR_women_in_aviation }
 	relative_position_id = PUSSR_critical_theory
 	x = -3
@@ -492,7 +492,7 @@ focus = {
 # national academies built (the author); after 80
 focus = {
 	id = PUSSR_found_the_jet_institute
-	icon = GFX_SOV_found_the_jet_institute_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_found_the_jet_institute
 	prerequisite = { focus = PUSSR_merge_aircraft_plants }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
@@ -534,7 +534,7 @@ focus = {
 # (PUSSR_air_ground_support_allowed); after 81
 focus = {
 	id = PUSSR_ground_support
-	icon = GFX_SOV_ground_support_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_ground_support
 	prerequisite = { focus = PUSSR_expand_the_aircraft_industry }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -575,7 +575,7 @@ focus = {
 # exclusion with Ground Support as a condition; after 82
 focus = {
 	id = PUSSR_long_range_aircraft
-	icon = GFX_SOV_long_range_aircraft_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_long_range_aircraft
 	prerequisite = { focus = PUSSR_intensify_pilot_training_program }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -617,7 +617,7 @@ focus = {
 # word; after 85 or 86 (either), as the slide has it
 focus = {
 	id = PUSSR_the_modern_war_in_the_skies
-	icon = GFX_SOV_the_modern_war_in_the_skies_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_the_modern_war_in_the_skies
 	prerequisite = { focus = PUSSR_ground_support focus = PUSSR_long_range_aircraft }
 	relative_position_id = PUSSR_critical_theory
 	x = -6

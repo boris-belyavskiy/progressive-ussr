@@ -12,7 +12,7 @@
 # 14. Society of Solidarity (70 days)
 focus = {
 	id = PUSSR_society_of_solidarity
-	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_society_of_solidarity
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -19
@@ -44,7 +44,7 @@ focus = {
 # 15. Gender Equality (35 days)
 focus = {
 	id = PUSSR_gender_equality
-	icon = GFX_focus_ARG_women_in_industry
+	icon = GFX_focus_PUSSR_gender_equality
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -20
@@ -77,7 +77,7 @@ focus = {
 # 16. The Komsomol (35 days) - the rewards of the vanilla focus SOV_the_komsomol
 focus = {
 	id = PUSSR_komsomol
-	icon = GFX_SOV_the_komsomol_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_komsomol
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -18
@@ -111,7 +111,7 @@ focus = {
 # 17. Democratise the Trade Unions (35 days)
 focus = {
 	id = PUSSR_democratise_trade_unions
-	icon = GFX_goal_generic_intelligence_exchange
+	icon = GFX_focus_PUSSR_democratise_trade_unions
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -16
@@ -143,7 +143,7 @@ focus = {
 # 18. Fight Ethnic Discrimination (35 days)
 focus = {
 	id = PUSSR_fight_ethnic_discrimination
-	icon = GFX_focus_SOV_international_union_of_soviet_republics
+	icon = GFX_focus_PUSSR_fight_ethnic_discrimination
 	prerequisite = { focus = PUSSR_gender_equality }
 	relative_position_id = PUSSR_critical_theory
 	x = -20
@@ -171,7 +171,7 @@ focus = {
 # 19. Reform of Humanities Education (35 days)
 focus = {
 	id = PUSSR_humanities_education_reform
-	icon = GFX_focus_spr_torchbearers_of_tomorrow
+	icon = GFX_focus_PUSSR_humanities_education_reform
 	prerequisite = { focus = PUSSR_komsomol }
 	relative_position_id = PUSSR_critical_theory
 	x = -18
@@ -199,7 +199,7 @@ focus = {
 # 23. The Law on Factory Committees (35 days)
 focus = {
 	id = PUSSR_factory_committees_law
-	icon = GFX_focus_generic_worker_administration
+	icon = GFX_focus_PUSSR_factory_committees_law
 	prerequisite = { focus = PUSSR_democratise_trade_unions }
 	relative_position_id = PUSSR_critical_theory
 	x = -16
@@ -228,7 +228,7 @@ focus = {
 # 20. Freedom of Conscience (35 days)
 focus = {
 	id = PUSSR_freedom_of_conscience
-	icon = GFX_goal_generic_major_alliance
+	icon = GFX_focus_PUSSR_freedom_of_conscience
 	prerequisite = { focus = PUSSR_fight_ethnic_discrimination }
 	relative_position_id = PUSSR_critical_theory
 	x = -20
@@ -251,7 +251,7 @@ focus = {
 # 21. Freedom of the Press (35 days)
 focus = {
 	id = PUSSR_freedom_of_the_press
-	icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_freedom_of_the_press
 	prerequisite = { focus = PUSSR_humanities_education_reform }
 	relative_position_id = PUSSR_critical_theory
 	x = -18
@@ -279,7 +279,7 @@ focus = {
 # 22. Struggle for Cultural Hegemony (70 days)
 focus = {
 	id = PUSSR_cultural_hegemony
-	icon = GFX_focus_ger_great_red_menace
+	icon = GFX_focus_PUSSR_cultural_hegemony
 	prerequisite = { focus = PUSSR_freedom_of_conscience }
 	prerequisite = { focus = PUSSR_freedom_of_the_press }
 	relative_position_id = PUSSR_critical_theory
@@ -319,7 +319,7 @@ focus = {
 # power gain +5% (the lines pile up: Boris, 7 December). A new column left of 15, 18 and 20 (plan of `architect`)
 focus = {
 	id = PUSSR_party_management_reform
-	icon = GFX_SOV_the_workers_dictatorship_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_party_management_reform
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -22
@@ -352,7 +352,7 @@ focus = {
 # conference, common/peace_conference/cost_modifiers/PUSSR_social_peace.txt, and a line of text in the trait)
 focus = {
 	id = PUSSR_wartime_protocols
-	icon = GFX_SOV_left_opposition_coup_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_wartime_protocols
 	prerequisite = { focus = PUSSR_party_management_reform }
 	relative_position_id = PUSSR_critical_theory
 	x = -22
@@ -383,7 +383,7 @@ focus = {
 # the trait: stability +0.1% a week
 focus = {
 	id = PUSSR_open_sessions
-	icon = GFX_focus_generic_soviet_politics
+	icon = GFX_focus_PUSSR_open_sessions
 	prerequisite = { focus = PUSSR_wartime_protocols }
 	relative_position_id = PUSSR_critical_theory
 	x = -22

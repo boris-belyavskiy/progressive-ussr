@@ -721,6 +721,28 @@ PUSSR_set_soviet_politics_effect = {
 	}
 }
 
+# The assassination of Stalin succeeds (the decision PUSSR_assassinate_stalin, its random_list; the tests call it
+# directly). What the vanilla decision does, with one difference: the counter of the weekly paranoia
+# (SOV_paranoia_weekly_modifiers_amount, the vanilla weekly effect multiplies it by SOV_paranoia_modifier_increase)
+# loses Stalin's share only. On our path it is 1 (the history file); the vanilla decision takes away 2 because its route
+# holds one more share, from the focus "Undermine Stalin's Authority" (the trait stalin_authority_undermined), which
+# our path does not have. So as in vanilla the paranoia goes on to grow after Stalin, by the share of the head of the
+# NKVD that is left (+1 Yagoda, +2 Yezhov); Beriya the leader adds none (his traits have no paranoia).
+# The author, 12 December: "Beriya in power after the assassination must also give the growth of the paranoia, as in vanilla".
+PUSSR_assassination_success_effect = {
+	retire_character = SOV_iosif_stalin
+	SOV_promote_to_country_leader_beriya = yes
+	news_event = {
+		id = NSB_soviet_communist_civil_war.009
+	}
+	subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 1 }
+	SOV_paranoia_modifier_update_gui_tooltip = yes
+	# SOV_assassinated_stalin_flag is not set on purpose: in vanilla it only unlocks the
+	# vanilla "Loosen prohibitions in military academies" (our path has its own three
+	# decisions, PUSSR_loosen_prohibitions_*) and the two officer rank decisions
+	set_country_flag = PUSSR_assassinated_stalin_flag
+}
+
 # The hero becomes the head of state (both outcomes of the Politburo elections)
 PUSSR_hero_takes_power_effect = {
 	hidden_effect = {
@@ -747,6 +769,17 @@ PUSSR_hero_takes_power_effect = {
 	SOV_remove_paranoia_effect = yes
 	hidden_effect = { # the day the paranoia ended: the military academies decisions count 90 days from it
 		set_country_flag = PUSSR_paranoia_ended_flag
+	}
+
+	# Beriya leaves every post (the author, 12 December): after the assassination of Stalin he is the leader of the day,
+	# and as the head of the NKVD he may be an advisor. The vanilla effect of the purges marks him purged (his advisor
+	# role is closed for good) and retires him from the posts; the new leader is appointed above. In a civil war
+	# at a living Stalin he may be on the Stalinist side already (PUSSR_start_civil_war_effect): then he is not ours.
+	hidden_effect = {
+		if = {
+			limit = { has_character = SOV_lavrenty_beriya }
+			SOV_lavrenty_beriya = { SOV_purge_character_effect = yes }
+		}
 	}
 
 	hidden_effect = {

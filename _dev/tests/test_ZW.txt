@@ -1,0 +1,137 @@
+# TEMPORARY scenario (never ships with the mod): Beriya after the assassination of Stalin (12 December).
+# Run (the AI plays the USSR, the game closes itself): bash _dev/tests/run_test.sh ZW LUX 4 150
+# 1. The weekly paranoia is SOV_paranoia_modifier_increase * SOV_paranoia_weekly_modifiers_amount (vanilla, on_actions
+#    07_nsb_on_actions.txt). Stalin's share on our path is 1 (history), a head of the NKVD adds 1 (Yagoda) or 2 (Yezhov).
+#    The success of the assassination (PUSSR_assassination_success_effect, the same code as the decision) takes away
+#    Stalin's share only: the counter falls by exactly 1 (not by 2 as the vanilla decision does, whose route has one more
+#    share from the vanilla focus "Undermine Stalin's authority"). Beriya leads the country, the paranoia goes on to grow.
+# 2. Our hero takes power (PUSSR_hero_takes_power_effect): the paranoia is over and Beriya - the leader of the day and an
+#    advisor of the NKVD (the script hires him after retiring Yagoda) - is gone from every post and cannot be hired again.
+on_actions = {
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zw_init } }
+				set_global_flag = PUSSR_zw_init
+				PUSSR_close_look_window_effect = yes
+				PUSSR_close_name_window_effect = yes
+				complete_national_focus = PUSSR_critical_theory
+				SOV_initiate_paranoia_effect = yes
+				log = "PUSSRTEST ZW init [GetDateText]: paranoia [?SOV_paranoia|1], weekly counter [?SOV_paranoia_weekly_modifiers_amount|0]"
+				if = {
+					limit = { has_idea = SOV_genrikh_yagoda }
+					log = "PUSSRTEST ZW setup: Yagoda is the head of the NKVD"
+				}
+				else = {
+					log = "PUSSRTEST ZW ERROR: Yagoda is not the head of the NKVD at the start"
+				}
+			}
+			# a weekly line of the paranoia, so that its growth is seen
+			if = {
+				limit = { has_global_flag = PUSSR_zw_init date > 1936.1.8 NOT = { has_global_flag = PUSSR_zw_done } }
+				log = "PUSSRTEST ZW [GetDateText]: paranoia [?SOV_paranoia|2], counter [?SOV_paranoia_weekly_modifiers_amount|0], weekly ui [?SOV_paranoia_weekly_modifier_ui|0], leader [THIS.GetLeader]"
+			}
+			# ---- 1. the assassination succeeds
+			if = {
+				limit = { date > 1936.1.20 has_global_flag = PUSSR_zw_init NOT = { has_global_flag = PUSSR_zw_step1 } }
+				set_global_flag = PUSSR_zw_step1
+				set_variable = { PUSSR_zw_before = SOV_paranoia_weekly_modifiers_amount }
+				log = "PUSSRTEST ZW step 1 [GetDateText]: counter before the assassination [?PUSSR_zw_before|0]"
+				PUSSR_assassination_success_effect = yes
+				log = "PUSSRTEST ZW step 1: counter after [?SOV_paranoia_weekly_modifiers_amount|0], weekly ui [?SOV_paranoia_weekly_modifier_ui|0]"
+				set_variable = { PUSSR_zw_after = SOV_paranoia_weekly_modifiers_amount }
+				subtract_from_variable = { PUSSR_zw_after = PUSSR_zw_before }
+				if = {
+					limit = { check_variable = { PUSSR_zw_after = -1 } }
+					log = "PUSSRTEST ZW ok: the assassination takes away Stalin's share, 1"
+				}
+				else = {
+					log = "PUSSRTEST ZW ERROR: the counter changed by [?PUSSR_zw_after|0], expected -1"
+				}
+				if = {
+					limit = { has_country_leader = { character = SOV_lavrenty_beriya ruling_only = yes } }
+					log = "PUSSRTEST ZW ok: Beriya leads the country"
+				}
+				else = {
+					log = "PUSSRTEST ZW ERROR: Beriya does not lead after the assassination"
+				}
+				if = {
+					limit = { check_variable = { SOV_paranoia_weekly_modifier_ui > 0 } }
+					log = "PUSSRTEST ZW ok: the paranoia keeps growing under Beriya ([?SOV_paranoia_weekly_modifier_ui|0] a week)"
+				}
+				else = {
+					log = "PUSSRTEST ZW ERROR: no weekly growth of the paranoia after the assassination (counter [?SOV_paranoia_weekly_modifiers_amount|0])"
+				}
+				set_variable = { PUSSR_zw_par1 = SOV_paranoia }
+			}
+			# three weeks later: it really grew
+			if = {
+				limit = { date > 1936.2.12 has_global_flag = PUSSR_zw_step1 NOT = { has_global_flag = PUSSR_zw_step2 } }
+				set_global_flag = PUSSR_zw_step2
+				log = "PUSSRTEST ZW step 2 [GetDateText]: paranoia [?PUSSR_zw_par1|1] -> [?SOV_paranoia|1] since the assassination"
+				if = {
+					limit = { check_variable = { SOV_paranoia > PUSSR_zw_par1 } }
+					log = "PUSSRTEST ZW ok: the paranoia grew after the assassination"
+				}
+				else = {
+					log = "PUSSRTEST ZW note: the paranoia did not grow (a random purge may have taken it down) - see the weekly lines"
+				}
+			}
+			# ---- 2. Beriya is hired as an advisor too (Yagoda goes first), then our hero takes power
+			if = {
+				limit = { date > 1936.2.20 has_global_flag = PUSSR_zw_step2 NOT = { has_global_flag = PUSSR_zw_step3 } }
+				set_global_flag = PUSSR_zw_step3
+				SOV_genrikh_yagoda = { SOV_purge_character_effect = yes }
+				activate_advisor = SOV_lavrenty_beriya
+				activate_advisor = SOV_PUSSR_traveller
+				if = {
+					limit = { has_idea = SOV_lavrenty_beriya }
+					log = "PUSSRTEST ZW step 3: Beriya is an advisor and the leader of the day, counter [?SOV_paranoia_weekly_modifiers_amount|0]"
+				}
+				else = {
+					log = "PUSSRTEST ZW note: Beriya could not be hired as an advisor (his own conditions): only the leader case is checked"
+				}
+				PUSSR_hero_takes_power_effect = yes
+				if = {
+					limit = { has_character = SOV_lavrenty_beriya }
+					log = "PUSSRTEST ZW ERROR: Beriya is still in the country after the hero took power"
+				}
+				else = {
+					log = "PUSSRTEST ZW ok: Beriya is gone from every post"
+				}
+				if = {
+					limit = { has_idea = SOV_lavrenty_beriya }
+					log = "PUSSRTEST ZW ERROR: Beriya is still an advisor"
+				}
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+					log = "PUSSRTEST ZW ok: the hero leads the country"
+				}
+				else = {
+					log = "PUSSRTEST ZW ERROR: the hero does not lead after taking power"
+				}
+				if = {
+					limit = { has_country_flag = SOV_paranoia_system_active_flag }
+					log = "PUSSRTEST ZW ERROR: the paranoia system is still active"
+				}
+				else = {
+					log = "PUSSRTEST ZW ok: the paranoia is over"
+				}
+			}
+			# Beriya cannot be hired again
+			if = {
+				limit = { date > 1936.3.4 has_global_flag = PUSSR_zw_step3 NOT = { has_global_flag = PUSSR_zw_done } }
+				set_global_flag = PUSSR_zw_done
+				activate_advisor = SOV_lavrenty_beriya
+				if = {
+					limit = { has_idea = SOV_lavrenty_beriya }
+					log = "PUSSRTEST ZW ERROR: Beriya was hired again after the hero took power"
+				}
+				else = {
+					log = "PUSSRTEST ZW ok: Beriya cannot be hired again"
+				}
+				log = "PUSSRTEST ZW done"
+			}
+		}
+	}
+}

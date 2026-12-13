@@ -14,7 +14,7 @@
 # 41. People's Commissariat of the Defence Industry (35 days) - our spirit "Defence Industry"
 focus = {
 	id = PUSSR_defence_commissariat
-	icon = GFX_SOV_found_the_pcdi_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_defence_commissariat
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -65,7 +65,7 @@ focus = {
 # 44. Military Engineering University (35 days) - the vanilla focus SOV_military_engineering_university, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_military_engineering_university
-	icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_military_engineering_university
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
@@ -94,7 +94,7 @@ focus = {
 # the vanilla rewards plus the production cost of tanks -10% (the author); the cost line is ours, so no bypass
 focus = {
 	id = PUSSR_superior_war_machines
-	icon = GFX_SOV_superior_war_machines_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_superior_war_machines
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
@@ -240,7 +240,7 @@ focus = {
 # 46. The Means to Wage War (35 days) - the vanilla focus SOV_the_means_to_wage_war, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_means_to_wage_war
-	icon = GFX_SOV_the_means_to_wage_war_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_means_to_wage_war
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = 1
@@ -274,7 +274,7 @@ focus = {
 # 47. Experts in Camouflage (35 days) - the vanilla focus SOV_experts_in_camouflage, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_experts_in_camouflage
-	icon = GFX_SOV_experts_in_camouflage_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_experts_in_camouflage
 	prerequisite = { focus = PUSSR_military_engineering_university }
 	relative_position_id = PUSSR_critical_theory
 	x = 4
@@ -302,7 +302,7 @@ focus = {
 # the vanilla "An Adaptable Army" rewards (the author named none) under the author's condition: troops in cold and hot regions
 focus = {
 	id = PUSSR_theatre_adaptation
-	icon = GFX_SOV_an_adaptable_army_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_theatre_adaptation
 	prerequisite = { focus = PUSSR_military_engineering_university }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
@@ -342,7 +342,7 @@ focus = {
 # 71. Soviet Artillery (35 days; the author, 10 December) - the vanilla focus SOV_soviet_artillery, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_soviet_artillery
-	icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_soviet_artillery
 	prerequisite = { focus = PUSSR_superior_war_machines }
 	relative_position_id = PUSSR_critical_theory
 	x = -2
@@ -601,7 +601,7 @@ focus = {
 # the arrow into it is not glued on the slide: from 43, as in vanilla (Д-131)
 focus = {
 	id = PUSSR_mortar_directorate
-	icon = GFX_SOV_pc_of_mortar_armament_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_mortar_directorate
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -672,7 +672,7 @@ focus = {
 # vanilla: controlled factories not below the tier 4 requirement (150); ours: own factories over 150
 focus = {
 	id = PUSSR_tankograd
-	icon = GFX_SOV_development_of_tankograd_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_tankograd
 	prerequisite = { focus = PUSSR_means_to_wage_war }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
@@ -759,7 +759,7 @@ focus = {
 # 43. Main Directorate of Mechanical Engineering (70 days) - the experimental complex of land warfare in Gorky and +5% retention
 focus = {
 	id = PUSSR_machine_building_directorate
-	icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_machine_building_directorate
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -786,7 +786,7 @@ focus = {
 # (its rewards are only tooltips) and shows its rewards
 focus = {
 	id = PUSSR_merge_plants
-	icon = GFX_focus_SOV_merge_plants
+	icon = GFX_focus_PUSSR_merge_plants
 	prerequisite = { focus = PUSSR_soviet_artillery focus = PUSSR_mortar_directorate focus = PUSSR_tankograd }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -855,7 +855,7 @@ focus = {
 # SOV_leningrad_polytechnical_institute: skipped if that one is done)
 focus = {
 	id = PUSSR_closed_cities_network
-	icon = GFX_SOV_leningrad_polytechnical_institute_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_closed_cities_network
 	prerequisite = { focus = PUSSR_leningrad_technopark }
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
@@ -884,7 +884,7 @@ focus = {
 # operations ask whether it is done, so ours completes the vanilla focus itself (its rewards are given then) and shows them
 focus = {
 	id = PUSSR_atomic_bomb_project
-	icon = GFX_SOV_soviet_atomic_bomb_project_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_atomic_bomb_project
 	prerequisite = { focus = PUSSR_closed_cities_network }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -997,7 +997,7 @@ focus = {
 # skipped if the vanilla one is done
 focus = {
 	id = PUSSR_no_time_for_peace
-	icon = GFX_SOV_no_time_for_peace_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_no_time_for_peace
 	prerequisite = { focus = PUSSR_atomic_bomb_project }
 	relative_position_id = PUSSR_critical_theory
 	x = -7

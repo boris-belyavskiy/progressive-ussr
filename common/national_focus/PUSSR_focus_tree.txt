@@ -90,7 +90,7 @@ focus_tree = {
 	# 2. Take Charge of the Party's Ideological Apparatus (35 days)
 	focus = {
 		id = PUSSR_lead_ideological_apparatus
-		icon = GFX_SOV_collectivist_propaganda_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_lead_ideological_apparatus
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -115,7 +115,7 @@ focus_tree = {
 	# 3. Infiltrate the NKVD (35 days)
 	focus = {
 		id = PUSSR_infiltrate_the_nkvd
-		icon = GFX_SOV_infiltrate_the_nkvd_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_infiltrate_the_nkvd
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -141,7 +141,7 @@ focus_tree = {
 	# 4. Standard Party Exam (35 days)
 	focus = {
 		id = PUSSR_standard_party_exam
-		icon = GFX_focus_generic_soviet_politics
+		icon = GFX_focus_PUSSR_standard_party_exam
 		prerequisite = { focus = PUSSR_lead_ideological_apparatus }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -185,7 +185,7 @@ focus_tree = {
 	# 5. Campaign of Political Purges (35 days)
 	focus = {
 		id = PUSSR_political_purge_campaign
-		icon = GFX_focus_SOV_the_last_purge
+		icon = GFX_focus_PUSSR_political_purge_campaign
 		prerequisite = { focus = PUSSR_critical_theory }
 		relative_position_id = PUSSR_critical_theory
 		x = 2
@@ -209,7 +209,7 @@ focus_tree = {
 	# 6. Civic Rating (35 days)
 	focus = {
 		id = PUSSR_civic_rating
-		icon = GFX_focus_generic_join_comintern
+		icon = GFX_focus_PUSSR_civic_rating
 		prerequisite = { focus = PUSSR_standard_party_exam }
 		prerequisite = { focus = PUSSR_political_purge_campaign }
 		relative_position_id = PUSSR_critical_theory
@@ -312,7 +312,7 @@ focus_tree = {
 	# 8. Local and Regional Elections (35 days)
 	focus = {
 		id = PUSSR_local_and_regional_elections
-		icon = GFX_focus_YUG_pan_slavic_congress
+		icon = GFX_focus_PUSSR_local_and_regional_elections
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -357,7 +357,7 @@ focus_tree = {
 	# 9. Conspiracy against Stalin (35 days)
 	focus = {
 		id = PUSSR_conspiracy_against_stalin
-		icon = GFX_SOV_coup_detat_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_conspiracy_against_stalin
 		prerequisite = { focus = PUSSR_infiltrate_the_nkvd }
 		prerequisite = { focus = PUSSR_new_constitution_draft }
 		relative_position_id = PUSSR_critical_theory
@@ -384,7 +384,7 @@ focus_tree = {
 	# 10. Elections to the Supreme Soviet (35 days)
 	focus = {
 		id = PUSSR_supreme_soviet_elections
-		icon = GFX_focus_por_workers_of_iberia
+		icon = GFX_focus_PUSSR_supreme_soviet_elections
 		prerequisite = { focus = PUSSR_local_and_regional_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -438,7 +438,7 @@ focus_tree = {
 	# The icon is the one of the vanilla "Funds for the Cause" of the Left Opposition (SOV_funds_for_the_cause; the author, 12 December)
 	focus = {
 		id = PUSSR_international_investments
-		icon = GFX_SOV_funds_for_the_cause_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_international_investments
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 0
@@ -485,7 +485,7 @@ focus_tree = {
 	# The events are our copies of the vanilla ones: pussr.16 to the other countries, pussr.17 to us (PUSSR_events.txt)
 	focus = {
 		id = PUSSR_vanguard_of_the_true_revolution
-		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		icon = GFX_focus_PUSSR_vanguard_of_the_true_revolution
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = -4
@@ -524,7 +524,7 @@ focus_tree = {
 	# 11. Denounce the Cult of Personality (35 days)
 	focus = {
 		id = PUSSR_denounce_personality_cult
-		icon = GFX_focus_SOV_breadbasket_of_the_union
+		icon = GFX_focus_PUSSR_denounce_personality_cult_art
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = -2
@@ -555,7 +555,7 @@ focus_tree = {
 	# 12. Civilian Control of the NKVD (35 days)
 	focus = {
 		id = PUSSR_civilian_control_of_nkvd
-		icon = GFX_SOV_nkvd_primacy_ccp_2d_sov_compatibility
+		icon = GFX_focus_PUSSR_civilian_control_of_nkvd
 		prerequisite = { focus = PUSSR_supreme_soviet_elections }
 		relative_position_id = PUSSR_critical_theory
 		x = 2
@@ -589,7 +589,7 @@ focus_tree = {
 	# 13. Adopt the New Constitution of the Union (35 days)
 	focus = {
 		id = PUSSR_adopt_new_constitution
-		icon = GFX_focus_SOV_the_supreme_soviet
+		icon = GFX_focus_PUSSR_adopt_new_constitution
 		prerequisite = { focus = PUSSR_denounce_personality_cult }
 		prerequisite = { focus = PUSSR_civilian_control_of_nkvd }
 		relative_position_id = PUSSR_critical_theory
@@ -648,7 +648,7 @@ focus_tree = {
 # when the vanilla focus is done (the vanilla history completes it in the 1939 start)
 focus = {
 	id = PUSSR_transpolar_flights
-	icon = GFX_SOV_transpolar_flights_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_transpolar_flights
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
@@ -674,7 +674,7 @@ focus = {
 # word (the facility in Voronezh unless another stands there); after 73, as the slide has it
 focus = {
 	id = PUSSR_modernize_aircraft_facilities
-	icon = GFX_SOV_modernize_aircraft_facilities_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_modernize_aircraft_facilities
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -707,7 +707,7 @@ focus = {
 # 76. Foster Flying Clubs (35 days) - the vanilla focus SOV_foster_flying_clubs, the rewards word for word
 focus = {
 	id = PUSSR_foster_flying_clubs
-	icon = GFX_focus_SOV_flying_clubs
+	icon = GFX_focus_PUSSR_foster_flying_clubs
 	prerequisite = { focus = PUSSR_transpolar_flights }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -744,7 +744,7 @@ focus = {
 # Without the vanilla +5% air accidents (the author, 10 December). No bypass: the line is ours
 focus = {
 	id = PUSSR_increase_aircraft_production
-	icon = GFX_SOV_increase_aircraft_production_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_increase_aircraft_production
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
 	x = -8
@@ -790,7 +790,7 @@ focus = {
 # decision is ours
 focus = {
 	id = PUSSR_expand_aviation_institutes
-	icon = GFX_SOV_expand_aviation_institutes_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_aviation_institutes
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
@@ -817,7 +817,7 @@ focus = {
 # vanilla condition of the ideological path (on our path the focus is open)
 focus = {
 	id = PUSSR_women_in_aviation
-	icon = GFX_focus_SOV_women_in_aviation
+	icon = GFX_focus_PUSSR_women_in_aviation
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -4
@@ -855,7 +855,7 @@ focus = {
 # rewards are only tooltips) and shows its rewards; after 77, as the slide has it
 focus = {
 	id = PUSSR_merge_aircraft_plants
-	icon = GFX_focus_SOV_merge_plants
+	icon = GFX_focus_PUSSR_merge_aircraft_plants
 	prerequisite = { focus = PUSSR_increase_aircraft_production }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
@@ -903,7 +903,7 @@ focus = {
 # condition word for word; after 75, as the slide has it
 focus = {
 	id = PUSSR_expand_the_aircraft_industry
-	icon = GFX_SOV_expand_the_aircraft_industry_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_the_aircraft_industry
 	prerequisite = { focus = PUSSR_modernize_aircraft_facilities }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -983,7 +983,7 @@ focus = {
 # word for word, without the exclusion with Increase Aircraft Production (the author)
 focus = {
 	id = PUSSR_intensify_pilot_training_program
-	icon = GFX_SOV_intensify_pilot_training_program_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_intensify_pilot_training_program
 	prerequisite = { focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -1023,7 +1023,7 @@ focus = {
 # word for word
 focus = {
 	id = PUSSR_raskovas_aviation_group
-	icon = GFX_SOV_raskovas_aviation_group_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_raskovas_aviation_group
 	prerequisite = { focus = PUSSR_women_in_aviation }
 	relative_position_id = PUSSR_critical_theory
 	x = -3
@@ -1122,7 +1122,7 @@ focus = {
 # national academies built (the author); after 80
 focus = {
 	id = PUSSR_found_the_jet_institute
-	icon = GFX_SOV_found_the_jet_institute_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_found_the_jet_institute
 	prerequisite = { focus = PUSSR_merge_aircraft_plants }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
@@ -1164,7 +1164,7 @@ focus = {
 # (PUSSR_air_ground_support_allowed); after 81
 focus = {
 	id = PUSSR_ground_support
-	icon = GFX_SOV_ground_support_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_ground_support
 	prerequisite = { focus = PUSSR_expand_the_aircraft_industry }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -1205,7 +1205,7 @@ focus = {
 # exclusion with Ground Support as a condition; after 82
 focus = {
 	id = PUSSR_long_range_aircraft
-	icon = GFX_SOV_long_range_aircraft_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_long_range_aircraft
 	prerequisite = { focus = PUSSR_intensify_pilot_training_program }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
@@ -1247,7 +1247,7 @@ focus = {
 # word; after 85 or 86 (either), as the slide has it
 focus = {
 	id = PUSSR_the_modern_war_in_the_skies
-	icon = GFX_SOV_the_modern_war_in_the_skies_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_the_modern_war_in_the_skies
 	prerequisite = { focus = PUSSR_ground_support focus = PUSSR_long_range_aircraft }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
@@ -1296,7 +1296,7 @@ focus = {
 # 42. Amnesty of Repressed Officers (35 days) - our spirit "The Red Army"; the commanders lose "Cowed by Stalin"
 focus = {
 	id = PUSSR_officer_amnesty
-	icon = GFX_focus_SOV_restore_cossack_units
+	icon = GFX_focus_PUSSR_officer_amnesty
 	prerequisite = { focus = PUSSR_supreme_soviet_elections } # the author, 12 December: after 10, not after 13
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -1332,7 +1332,7 @@ focus = {
 # organisation +5%, doctrine mastery +5%, the conscription factor +10%
 focus = {
 	id = PUSSR_doctrine_review
-	icon = GFX_SOV_strengthen_the_mobilization_plan_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_doctrine_review
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -1366,7 +1366,7 @@ focus = {
 # 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" as a dynamic modifier; its lines pile up
 focus = {
 	id = PUSSR_unity_of_command
-	icon = GFX_SOV_swap_to_political_advisors_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_unity_of_command
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
 	x = 13
@@ -1516,7 +1516,7 @@ focus = {
 # Army: experience losses -25%; the choice of the main army doctrine (the event pussr.500); Zhukov becomes an expert
 focus = {
 	id = PUSSR_new_army_doctrine
-	icon = GFX_focus_generic_army_doctrines_2
+	icon = GFX_focus_PUSSR_new_army_doctrine
 	prerequisite = { focus = PUSSR_study_british_experience focus = PUSSR_study_american_experience focus = PUSSR_study_german_experience focus = PUSSR_study_japanese_experience }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -1565,7 +1565,7 @@ focus = {
 # If the vanilla focus is done, only the author's line is given (so no bypass).
 focus = {
 	id = PUSSR_army_reorganisation
-	icon = GFX_SOV_military_reorganization_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_army_reorganisation
 	prerequisite = { focus = PUSSR_new_army_doctrine }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -1623,7 +1623,7 @@ focus = {
 # 65. Junior Officers' Courses (35 days) - the Red Army: maximum command power +50, division recovery rate +10%
 focus = {
 	id = PUSSR_junior_officer_courses
-	icon = GFX_focus_generic_military_academy
+	icon = GFX_focus_PUSSR_junior_officer_courses
 	prerequisite = { focus = PUSSR_army_reorganisation }
 	relative_position_id = PUSSR_critical_theory
 	x = 8
@@ -1649,7 +1649,7 @@ focus = {
 # "Positive Heroism" gets ours); the Red Army: initiative +25%, division organisation +5%
 focus = {
 	id = PUSSR_combined_arms
-	icon = GFX_focus_generic_tank_air_support
+	icon = GFX_focus_PUSSR_combined_arms
 	prerequisite = { focus = PUSSR_army_reorganisation }
 	relative_position_id = PUSSR_critical_theory
 	x = 10
@@ -1674,7 +1674,7 @@ focus = {
 # 67. Special Operations Directorate (70 days) - the Red Army: special forces limit +10%, equipment capture +10%
 focus = {
 	id = PUSSR_special_operations_directorate
-	icon = GFX_SOV_the_glory_of_the_red_army_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_special_operations_directorate
 	prerequisite = { focus = PUSSR_junior_officer_courses }
 	prerequisite = { focus = PUSSR_combined_arms }
 	relative_position_id = PUSSR_critical_theory
@@ -1701,7 +1701,7 @@ focus = {
 # decisions, the idea), so ours completes the vanilla focus itself (its rewards are given then) and shows them
 focus = {
 	id = PUSSR_smersh
-	icon = GFX_SOV_smersh_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_smersh
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
 	x = 12
@@ -1750,7 +1750,7 @@ focus = {
 # dynamic modifier of focus 58): doctrine cost -10% (to nothing), experience losses -15%, breakthrough +5%
 focus = {
 	id = PUSSR_political_instructors
-	icon = GFX_SOV_keep_commissars_organization_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_political_instructors
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
 	x = 14
@@ -1785,7 +1785,7 @@ focus = {
 # completes the vanilla focus itself and shows its rewards
 focus = {
 	id = PUSSR_partisan_detachments
-	icon = GFX_focus_focus_fra_maquis
+	icon = GFX_focus_PUSSR_partisan_detachments
 	prerequisite = { focus = PUSSR_unity_of_command }
 	relative_position_id = PUSSR_critical_theory
 	x = 13
@@ -1885,7 +1885,7 @@ focus = {
 # 41. People's Commissariat of the Defence Industry (35 days) - our spirit "Defence Industry"
 focus = {
 	id = PUSSR_defence_commissariat
-	icon = GFX_SOV_found_the_pcdi_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_defence_commissariat
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -1936,7 +1936,7 @@ focus = {
 # 44. Military Engineering University (35 days) - the vanilla focus SOV_military_engineering_university, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_military_engineering_university
-	icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_military_engineering_university
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	prerequisite = { focus = PUSSR_officer_amnesty }
 	relative_position_id = PUSSR_critical_theory
@@ -1965,7 +1965,7 @@ focus = {
 # the vanilla rewards plus the production cost of tanks -10% (the author); the cost line is ours, so no bypass
 focus = {
 	id = PUSSR_superior_war_machines
-	icon = GFX_SOV_superior_war_machines_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_superior_war_machines
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
@@ -2111,7 +2111,7 @@ focus = {
 # 46. The Means to Wage War (35 days) - the vanilla focus SOV_the_means_to_wage_war, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_means_to_wage_war
-	icon = GFX_SOV_the_means_to_wage_war_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_means_to_wage_war
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = 1
@@ -2145,7 +2145,7 @@ focus = {
 # 47. Experts in Camouflage (35 days) - the vanilla focus SOV_experts_in_camouflage, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_experts_in_camouflage
-	icon = GFX_SOV_experts_in_camouflage_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_experts_in_camouflage
 	prerequisite = { focus = PUSSR_military_engineering_university }
 	relative_position_id = PUSSR_critical_theory
 	x = 4
@@ -2173,7 +2173,7 @@ focus = {
 # the vanilla "An Adaptable Army" rewards (the author named none) under the author's condition: troops in cold and hot regions
 focus = {
 	id = PUSSR_theatre_adaptation
-	icon = GFX_SOV_an_adaptable_army_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_theatre_adaptation
 	prerequisite = { focus = PUSSR_military_engineering_university }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
@@ -2213,7 +2213,7 @@ focus = {
 # 71. Soviet Artillery (35 days; the author, 10 December) - the vanilla focus SOV_soviet_artillery, the rewards word for word; skipped if that one is done
 focus = {
 	id = PUSSR_soviet_artillery
-	icon = GFX_SOV_soviet_artillery_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_soviet_artillery
 	prerequisite = { focus = PUSSR_superior_war_machines }
 	relative_position_id = PUSSR_critical_theory
 	x = -2
@@ -2472,7 +2472,7 @@ focus = {
 # the arrow into it is not glued on the slide: from 43, as in vanilla (Д-131)
 focus = {
 	id = PUSSR_mortar_directorate
-	icon = GFX_SOV_pc_of_mortar_armament_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_mortar_directorate
 	prerequisite = { focus = PUSSR_machine_building_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -2543,7 +2543,7 @@ focus = {
 # vanilla: controlled factories not below the tier 4 requirement (150); ours: own factories over 150
 focus = {
 	id = PUSSR_tankograd
-	icon = GFX_SOV_development_of_tankograd_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_tankograd
 	prerequisite = { focus = PUSSR_means_to_wage_war }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
@@ -2630,7 +2630,7 @@ focus = {
 # 43. Main Directorate of Mechanical Engineering (70 days) - the experimental complex of land warfare in Gorky and +5% retention
 focus = {
 	id = PUSSR_machine_building_directorate
-	icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_machine_building_directorate
 	prerequisite = { focus = PUSSR_defence_commissariat }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -2657,7 +2657,7 @@ focus = {
 # (its rewards are only tooltips) and shows its rewards
 focus = {
 	id = PUSSR_merge_plants
-	icon = GFX_focus_SOV_merge_plants
+	icon = GFX_focus_PUSSR_merge_plants
 	prerequisite = { focus = PUSSR_soviet_artillery focus = PUSSR_mortar_directorate focus = PUSSR_tankograd }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -2726,7 +2726,7 @@ focus = {
 # SOV_leningrad_polytechnical_institute: skipped if that one is done)
 focus = {
 	id = PUSSR_closed_cities_network
-	icon = GFX_SOV_leningrad_polytechnical_institute_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_closed_cities_network
 	prerequisite = { focus = PUSSR_leningrad_technopark }
 	prerequisite = { focus = PUSSR_signals_supply_directorate }
 	relative_position_id = PUSSR_critical_theory
@@ -2755,7 +2755,7 @@ focus = {
 # operations ask whether it is done, so ours completes the vanilla focus itself (its rewards are given then) and shows them
 focus = {
 	id = PUSSR_atomic_bomb_project
-	icon = GFX_SOV_soviet_atomic_bomb_project_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_atomic_bomb_project
 	prerequisite = { focus = PUSSR_closed_cities_network }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -2868,7 +2868,7 @@ focus = {
 # skipped if the vanilla one is done
 focus = {
 	id = PUSSR_no_time_for_peace
-	icon = GFX_SOV_no_time_for_peace_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_no_time_for_peace
 	prerequisite = { focus = PUSSR_atomic_bomb_project }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
@@ -3011,7 +3011,7 @@ focus = {
 # author, 7 December: "creates the Comintern") and adds our spirit "Comintern" (communists +25 opinion of us)
 focus = {
 	id = PUSSR_comintern
-	icon = GFX_goal_support_communism
+	icon = GFX_focus_PUSSR_comintern
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -3055,7 +3055,7 @@ focus = {
 # conditions and rewards word for word
 focus = {
 	id = PUSSR_eastern_allies_aid
-	icon = GFX_SOV_development_aid_for_eastern_allies_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_eastern_allies_aid
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 15
@@ -3108,7 +3108,7 @@ focus = {
 # for word; the vanilla condition "one of the three oppositions" is left out
 focus = {
 	id = PUSSR_advisors_to_spain
-	icon = GFX_focus_intervention_spain_republic
+	icon = GFX_focus_PUSSR_advisors_to_spain
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 17
@@ -3234,7 +3234,7 @@ focus = {
 # operative slots +1
 focus = {
 	id = PUSSR_civilian_attache_corps
-	icon = GFX_focus_spr_unify_the_london_bureau
+	icon = GFX_focus_PUSSR_civilian_attache_corps
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -3269,7 +3269,7 @@ focus = {
 # slots +1, cost of subversive activities -75%
 focus = {
 	id = PUSSR_intelligence_network
-	icon = GFX_goal_generic_intelligence_exchange
+	icon = GFX_focus_PUSSR_intelligence_network
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 21
@@ -3305,7 +3305,7 @@ focus = {
 # Molotov and Litvinov become available as advisors (_dev/build.py, patch_characters)
 focus = {
 	id = PUSSR_strategic_security
-	icon = GFX_SOV_policy_of_individual_security_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_strategic_security
 	prerequisite = { focus = PUSSR_comintern }
 	relative_position_id = PUSSR_critical_theory
 	x = 23
@@ -3327,7 +3327,7 @@ focus = {
 # after 108 (in vanilla after "War Measures in the East")
 focus = {
 	id = PUSSR_annex_tannu_tuva
-	icon = GFX_SOV_war_measures_in_the_east_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_annex_tannu_tuva
 	prerequisite = { focus = PUSSR_eastern_allies_aid }
 	relative_position_id = PUSSR_critical_theory
 	x = 14
@@ -3363,7 +3363,7 @@ focus = {
 # law when the focus is done (the design document, 18)
 focus = {
 	id = PUSSR_integrate_mongolia
-	icon = GFX_SOV_autonomous_soviet_republics_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_integrate_mongolia
 	prerequisite = { focus = PUSSR_eastern_allies_aid }
 	relative_position_id = PUSSR_critical_theory
 	x = 16
@@ -3391,7 +3391,7 @@ focus = {
 # stability penalty from war -15%
 focus = {
 	id = PUSSR_investments_for_bases
-	icon = GFX_focus_generic_air_bases
+	icon = GFX_focus_PUSSR_investments_for_bases
 	prerequisite = { focus = PUSSR_strategic_security }
 	relative_position_id = PUSSR_critical_theory
 	x = 23
@@ -3416,7 +3416,7 @@ focus = {
 # boost ideology mission +25%
 focus = {
 	id = PUSSR_science_culture_grants
-	icon = GFX_focus_generic_socialist_science
+	icon = GFX_focus_PUSSR_science_culture_grants
 	prerequisite = { focus = PUSSR_civilian_attache_corps }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -3441,7 +3441,7 @@ focus = {
 # (as Ethiopia's, for the whole world); the Comintern: boost resistance mission +25%
 focus = {
 	id = PUSSR_liberation_training
-	icon = GFX_SOV_revive_the_stakhanovite_movement_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_liberation_training
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 20
@@ -3466,7 +3466,7 @@ focus = {
 # counter intelligence +1.0
 focus = {
 	id = PUSSR_liberation_supplies
-	icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_liberation_supplies
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 22
@@ -3491,7 +3491,7 @@ focus = {
 # the Comintern: propaganda mission +25%
 focus = {
 	id = PUSSR_military_cooperation
-	icon = GFX_SOV_war_heroes_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_military_cooperation
 	prerequisite = { focus = PUSSR_science_culture_grants }
 	relative_position_id = PUSSR_critical_theory
 	x = 18
@@ -3517,7 +3517,7 @@ focus = {
 # Comecon"; the Comintern: consumer goods factor -5% (slide 16, 8 December 2026)
 focus = {
 	id = PUSSR_economic_integration
-	icon = GFX_focus_INS_economic_integration
+	icon = GFX_focus_PUSSR_economic_integration
 	prerequisite = { focus = PUSSR_science_culture_grants }
 	relative_position_id = PUSSR_critical_theory
 	x = 20
@@ -3543,7 +3543,7 @@ focus = {
 # maximum volunteer divisions +50% (the engine cannot refuse volunteers to the fascists, N)
 focus = {
 	id = PUSSR_internationalist_volunteers
-	icon = GFX_focus_GER_strengthen_the_proletarian_international
+	icon = GFX_focus_PUSSR_internationalist_volunteers
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 21
@@ -3568,7 +3568,7 @@ focus = {
 # the Economy"; after both 119 and 120; the Comintern: political power gain +5% (slide 16, 8 December 2026)
 focus = {
 	id = PUSSR_integration_protocols
-	icon = GFX_goal_generic_major_alliance
+	icon = GFX_focus_PUSSR_integration_protocols
 	prerequisite = { focus = PUSSR_military_cooperation }
 	prerequisite = { focus = PUSSR_economic_integration }
 	relative_position_id = PUSSR_critical_theory
@@ -3596,7 +3596,7 @@ focus = {
 # (common/peace_conference/cost_modifiers/PUSSR_diplomacy_peace.txt)
 focus = {
 	id = PUSSR_internationalise_experience
-	icon = GFX_focus_generic_join_comintern
+	icon = GFX_focus_PUSSR_internationalise_experience
 	prerequisite = { focus = PUSSR_integration_protocols }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -3622,7 +3622,7 @@ focus = {
 # the design document, 8 December 2026)
 focus = {
 	id = PUSSR_family_of_nations
-	icon = GFX_focus_SOV_proclaim_soviet_hegemony
+	icon = GFX_focus_PUSSR_family_of_nations
 	prerequisite = { focus = PUSSR_internationalise_experience }
 	relative_position_id = PUSSR_critical_theory
 	x = 19
@@ -3658,7 +3658,7 @@ focus = {
 # 15. New Economic Theory (70 days)
 focus = {
 	id = PUSSR_new_economic_theory
-	icon = GFX_goal_generic_soviet_construction
+	icon = GFX_focus_PUSSR_new_economic_theory
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -12
@@ -3682,7 +3682,7 @@ focus = {
 # 24. Plan of Socialist Development (70 days)
 focus = {
 	id = PUSSR_socialist_development_plan
-	icon = GFX_SOV_planned_economy_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_socialist_development_plan
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
 	x = -14
@@ -3735,7 +3735,7 @@ focus = {
 # SOV_the_ussr_academy_of_sciences; if that one is already done, ours is skipped
 focus = {
 	id = PUSSR_ussr_academy_of_sciences
-	icon = GFX_SOV_the_ussr_academy_of_sciences_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_ussr_academy_of_sciences
 	prerequisite = { focus = PUSSR_new_economic_theory }
 	relative_position_id = PUSSR_critical_theory
 	x = -10
@@ -3801,7 +3801,7 @@ focus = {
 # 26. Privatisation of Medium Property (70 days)
 focus = {
 	id = PUSSR_privatise_medium_property
-	icon = GFX_focus_generic_communist_industry
+	icon = GFX_focus_PUSSR_privatise_medium_property
 	prerequisite = { focus = PUSSR_abolish_kolkhozes }
 	prerequisite = { focus = PUSSR_factory_committees_law }
 	relative_position_id = PUSSR_critical_theory
@@ -3834,7 +3834,7 @@ focus = {
 # 27. Abolish the Kolkhozes (70 days)
 focus = {
 	id = PUSSR_abolish_kolkhozes
-	icon = GFX_SOV_reverse_the_collectivization_process_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_abolish_kolkhozes
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	relative_position_id = PUSSR_critical_theory
 	x = -14
@@ -3878,7 +3878,7 @@ focus = {
 # 28. Reorganise Gosplan (35 days)
 focus = {
 	id = PUSSR_reorganise_gosplan
-	icon = GFX_SOV_reorganize_the_pc_of_heavy_industry_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_reorganise_gosplan
 	prerequisite = { focus = PUSSR_socialist_development_plan }
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
@@ -3915,7 +3915,7 @@ focus = {
 # build.py lets our focus open its decisions
 focus = {
 	id = PUSSR_national_academies
-	icon = GFX_SOV_national_academies_of_sciences_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_national_academies
 	prerequisite = { focus = PUSSR_ussr_academy_of_sciences }
 	relative_position_id = PUSSR_critical_theory
 	x = -10
@@ -3949,7 +3949,7 @@ focus = {
 # The author: needs three academies of sciences built; builds the complex in Leningrad unless another stands there
 focus = {
 	id = PUSSR_leningrad_technopark
-	icon = GFX_focus_generic_socialist_science
+	icon = GFX_focus_PUSSR_leningrad_technopark
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
 	x = -8
@@ -3976,7 +3976,7 @@ focus = {
 # 30. Auction Ownership and Taxation (70 days)
 focus = {
 	id = PUSSR_auction_ownership
-	icon = GFX_focus_DEN_no_regulations
+	icon = GFX_focus_PUSSR_auction_ownership
 	prerequisite = { focus = PUSSR_privatise_medium_property }
 	relative_position_id = PUSSR_critical_theory
 	x = -15
@@ -4013,7 +4013,7 @@ focus = {
 # Improve the Railway Network (70 days, the author, 5 December) - the vanilla focus SOV_improve_railway_network without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_modernise_railways
-	icon = GFX_goal_generic_construct_infrastructure
+	icon = GFX_focus_PUSSR_modernise_railways
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
 	x = -13
@@ -4089,7 +4089,7 @@ focus = {
 # Steel Casting Industry (70 days, the author, 5 December) - the vanilla focus SOV_steel_casting_industry without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_steel_casting
-	icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_steel_casting
 	prerequisite = { focus = PUSSR_reorganise_gosplan }
 	relative_position_id = PUSSR_critical_theory
 	x = -10
@@ -4140,7 +4140,7 @@ focus = {
 # Synthetic Rubber (35 days) - the vanilla focus SOV_synthetic_rubber without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_synthetic_rubber
-	icon = GFX_SOV_synthetic_rubber_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_synthetic_rubber
 	prerequisite = { focus = PUSSR_steel_casting } # directly from the steel industry (the author, 10 December)
 	relative_position_id = PUSSR_critical_theory
 	x = -10
@@ -4222,7 +4222,7 @@ focus = {
 # Oil Production (35 days) - the vanilla focus SOV_oil_production without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_oil_production
-	icon = GFX_SOV_oil_production_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_oil_production
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
 	x = -11 # next to the state reserves, two columns apart (the author, 5 December)
@@ -4307,7 +4307,7 @@ focus = {
 # Increase State Reserves (35 days) - the vanilla focus SOV_increase_state_reserves without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_state_reserves
-	icon = GFX_SOV_increase_state_reserves_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_state_reserves
 	prerequisite = { focus = PUSSR_steel_casting }
 	relative_position_id = PUSSR_critical_theory
 	x = -9
@@ -4411,7 +4411,7 @@ focus = {
 # Development of the Urals (35 days): 2 states (PUSSR_pick_ural) get infrastructure and a building slot
 focus = {
 	id = PUSSR_ural_development
-	icon = GFX_SOV_develop_the_urals_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_ural_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
 	x = -12
@@ -4442,7 +4442,7 @@ focus = {
 # Development of the Far East (35 days): 2 states (PUSSR_pick_fareast) get infrastructure and a building slot
 focus = {
 	id = PUSSR_far_east_development
-	icon = GFX_SOV_eastern_development_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_far_east_development
 	prerequisite = { focus = PUSSR_modernise_railways }
 	relative_position_id = PUSSR_critical_theory
 	x = -12
@@ -4474,7 +4474,7 @@ focus = {
 # one prerequisite block: any of the four development focuses is enough
 focus = {
 	id = PUSSR_heavy_industry_investment
-	icon = GFX_SOV_heavy_industry_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_heavy_industry_investment
 	prerequisite = { focus = PUSSR_central_development focus = PUSSR_southern_development focus = PUSSR_ural_development focus = PUSSR_far_east_development }
 	relative_position_id = PUSSR_critical_theory
 	x = -13
@@ -4498,7 +4498,7 @@ focus = {
 # Performance Pay for Civil Servants (70 days)
 focus = {
 	id = PUSSR_performance_wages
-	icon = GFX_focus_generic_self_management
+	icon = GFX_focus_PUSSR_performance_wages
 	prerequisite = { focus = PUSSR_auction_ownership }
 	relative_position_id = PUSSR_critical_theory
 	x = -15
@@ -4545,7 +4545,7 @@ focus = {
 # Privatisation of Large Industry (70 days)
 focus = {
 	id = PUSSR_privatise_large_industry
-	icon = GFX_goal_generic_construct_civ_factory
+	icon = GFX_focus_PUSSR_privatise_large_industry
 	prerequisite = { focus = PUSSR_performance_wages }
 	prerequisite = { focus = PUSSR_heavy_industry_investment }
 	relative_position_id = PUSSR_critical_theory
@@ -4580,7 +4580,7 @@ focus = {
 # (PUSSR_hydropower_idea, the same lines); skipped if the vanilla one is done
 focus = {
 	id = PUSSR_hydropower
-	icon = GFX_SOV_transformation_of_nature_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_hydropower
 	prerequisite = { focus = PUSSR_privatise_large_industry }
 	relative_position_id = PUSSR_critical_theory
 	x = -14
@@ -4736,7 +4736,7 @@ focus = {
 # 74. Expand the Red Fleet (35 days) - the vanilla focus SOV_expand_the_red_fleet, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_expand_the_red_fleet
-	icon = GFX_SOV_expand_the_red_fleet_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_the_red_fleet
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
@@ -4786,7 +4786,7 @@ focus = {
 # unless another facility stands there; the spirit "Red Fleet" gets +10% to the progress of naval doctrine mastery
 focus = {
 	id = PUSSR_naval_projects_directorate
-	icon = GFX_goal_generic_construct_naval_dockyard
+	icon = GFX_focus_PUSSR_naval_projects_directorate
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
@@ -4809,7 +4809,7 @@ focus = {
 # 88. Reinforce the Western Naval Bases (35 days) - the vanilla focus SOV_reinforce_western_naval_bases, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_reinforce_western_naval_bases
-	icon = GFX_SOV_reinforce_western_naval_bases_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_reinforce_western_naval_bases
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 0
@@ -4965,7 +4965,7 @@ focus = {
 # 89. Reinforce the Northern Naval Bases (35 days) - the vanilla focus SOV_reinforce_northern_naval_bases, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_reinforce_northern_naval_bases
-	icon = GFX_SOV_reinforce_northern_naval_bases_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_reinforce_northern_naval_bases
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
@@ -5065,7 +5065,7 @@ focus = {
 # 90. Reinforce the Southern Naval Bases (35 days) - the vanilla focus SOV_reinforce_southern_naval_bases, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_reinforce_southern_naval_bases
-	icon = GFX_SOV_reinforce_southern_naval_bases_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_reinforce_southern_naval_bases
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 4
@@ -5205,7 +5205,7 @@ focus = {
 # 91. Reinforce the Eastern Naval Bases (35 days) - the vanilla focus SOV_reinforce_eastern_naval_bases, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_reinforce_eastern_naval_bases
-	icon = GFX_SOV_reinforce_eastern_naval_bases_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_reinforce_eastern_naval_bases
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
@@ -5303,7 +5303,7 @@ focus = {
 # 94. People's Commissariat of Shipbuilding (35 days) - the vanilla focus SOV_pc_of_the_ussr_navy, completes the vanilla focus itself (other vanilla files ask whether it is done), then our spirit
 focus = {
 	id = PUSSR_pc_of_the_ussr_navy
-	icon = GFX_SOV_pc_of_the_ussr_navy_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_pc_of_the_ussr_navy
 	prerequisite = { focus = PUSSR_expand_the_red_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 7
@@ -5364,7 +5364,7 @@ focus = {
 # 93. Expand Shipbuilding Plants (35 days) - the vanilla focus SOV_expand_shipbuilding_plants, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_expand_shipbuilding_plants
-	icon = GFX_SOV_expand_shipbuilding_plants_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_shipbuilding_plants
 	prerequisite = { focus = PUSSR_reinforce_western_naval_bases focus = PUSSR_reinforce_northern_naval_bases focus = PUSSR_reinforce_southern_naval_bases focus = PUSSR_reinforce_eastern_naval_bases }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
@@ -5427,7 +5427,7 @@ focus = {
 # and the spirit "Modernize the Far Eastern Fleet" of the next vanilla focus (2 years, as in vanilla); skipped if the vanilla one is done
 focus = {
 	id = PUSSR_rebuild_the_far_eastern_fleet
-	icon = GFX_SOV_rebuild_the_far_eastern_fleet_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_rebuild_the_far_eastern_fleet
 	prerequisite = { focus = PUSSR_expand_shipbuilding_plants }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
@@ -5522,7 +5522,7 @@ focus = {
 # (slide "Ветка флотских фокусов - 1", 8 December 2026); without the claims on China of the vanilla focus
 focus = {
 	id = PUSSR_pacific_expansion
-	icon = GFX_SOV_the_fight_for_the_pacific_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_pacific_expansion
 	prerequisite = { focus = PUSSR_rebuild_the_far_eastern_fleet }
 	relative_position_id = PUSSR_critical_theory
 	x = 2
@@ -5548,7 +5548,7 @@ focus = {
 # 95. Merge Naval Plants (35 days) - the vanilla focus SOV_merge_naval_plants, completes the vanilla focus itself (other vanilla files ask whether it is done), then our spirit
 focus = {
 	id = PUSSR_merge_naval_plants
-	icon = GFX_focus_SOV_merge_plants
+	icon = GFX_focus_PUSSR_merge_naval_plants
 	prerequisite = { focus = PUSSR_naval_projects_directorate }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
@@ -5640,7 +5640,7 @@ focus = {
 # 97. Surface Warfare (35 days) - the vanilla focus SOV_surface_warfare, completes the vanilla focus itself (other vanilla files ask whether it is done), then our spirit
 focus = {
 	id = PUSSR_surface_warfare
-	icon = GFX_SOV_surface_warfare_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_surface_warfare
 	prerequisite = { focus = PUSSR_pc_of_the_ussr_navy }
 	relative_position_id = PUSSR_critical_theory
 	x = 5
@@ -5701,7 +5701,7 @@ focus = {
 # 98. Submarine Warfare (35 days) - the vanilla focus SOV_submarine_warfare, completes the vanilla focus itself (other vanilla files ask whether it is done), then our spirit
 focus = {
 	id = PUSSR_submarine_warfare
-	icon = GFX_SOV_submarine_warfare_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_submarine_warfare
 	prerequisite = { focus = PUSSR_pc_of_the_ussr_navy }
 	relative_position_id = PUSSR_critical_theory
 	x = 9
@@ -5763,7 +5763,7 @@ focus = {
 # 99. Offensive Maritime Strategy (35 days) - the vanilla focus SOV_offensive_maritime_strategy, the rewards word for word (the Kronshtadt replaced by the "Vladimir Lenin" class, 10 December), then our spirit; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_offensive_maritime_strategy
-	icon = GFX_SOV_offensive_maritime_strategy_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_offensive_maritime_strategy
 	prerequisite = { focus = PUSSR_surface_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 4
@@ -5837,7 +5837,7 @@ focus = {
 # 100. An Oceangoing Navy (35 days) - the vanilla focus SOV_an_oceangoing_navy, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_an_oceangoing_navy
-	icon = GFX_SOV_an_oceangoing_navy_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_an_oceangoing_navy
 	prerequisite = { focus = PUSSR_surface_warfare focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 6
@@ -5976,7 +5976,7 @@ focus = {
 # 101. Mine Warfare (35 days) - the vanilla focus SOV_mine_warfare, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_mine_warfare
-	icon = GFX_focus_generic_mine_warfare
+	icon = GFX_focus_PUSSR_mine_warfare
 	prerequisite = { focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 8
@@ -6035,7 +6035,7 @@ focus = {
 # 102. Long Range Raiders (35 days) - the vanilla focus SOV_long_range_raiders, the rewards word for word, then our spirit; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_long_range_raiders
-	icon = GFX_SOV_long_range_raiders_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_long_range_raiders
 	prerequisite = { focus = PUSSR_submarine_warfare }
 	relative_position_id = PUSSR_critical_theory
 	x = 10
@@ -6092,7 +6092,7 @@ focus = {
 # 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, without the carrier design and line; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_expand_the_morskaya_aviatsiya
-	icon = GFX_SOV_expand_the_morskaya_aviatsiya_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_expand_the_morskaya_aviatsiya
 	prerequisite = { focus = PUSSR_merge_naval_plants }
 	prerequisite = { focus = PUSSR_expand_the_aircraft_industry focus = PUSSR_intensify_pilot_training_program } # arrows from 81 and 82 (slide "Дизайн расположения фокусов - 4")
 	relative_position_id = PUSSR_critical_theory
@@ -6154,7 +6154,7 @@ focus = {
 # PUSSR_navy_carrier_ns)
 focus = {
 	id = PUSSR_floating_airfields_doctrine
-	icon = GFX_goal_generic_navy_carrier
+	icon = GFX_focus_PUSSR_floating_airfields_doctrine
 	prerequisite = { focus = PUSSR_expand_the_morskaya_aviatsiya }
 	relative_position_id = PUSSR_critical_theory
 	x = -1
@@ -6194,7 +6194,7 @@ focus = {
 # 104. Advanced Maneuvers (35 days) - the vanilla focus SOV_advanced_maneuvers, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_advanced_maneuvers
-	icon = GFX_goal_generic_navy_doctrines_tactics
+	icon = GFX_focus_PUSSR_advanced_maneuvers
 	prerequisite = { focus = PUSSR_expand_shipbuilding_plants }
 	prerequisite = { focus = PUSSR_an_oceangoing_navy }
 	relative_position_id = PUSSR_critical_theory
@@ -6228,7 +6228,7 @@ focus = {
 # 105. Naval Infantry (35 days) - the vanilla focus SOV_naval_infantry, the rewards word for word; skipped if the vanilla one is done
 focus = {
 	id = PUSSR_naval_infantry
-	icon = GFX_SOV_naval_infantry_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_naval_infantry
 	prerequisite = { focus = PUSSR_advanced_maneuvers }
 	relative_position_id = PUSSR_critical_theory
 	x = 3
@@ -6291,7 +6291,7 @@ focus = {
 # 14. Society of Solidarity (70 days)
 focus = {
 	id = PUSSR_society_of_solidarity
-	icon = GFX_SOV_socialist_realism_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_society_of_solidarity
 	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -19
@@ -6323,7 +6323,7 @@ focus = {
 # 15. Gender Equality (35 days)
 focus = {
 	id = PUSSR_gender_equality
-	icon = GFX_focus_ARG_women_in_industry
+	icon = GFX_focus_PUSSR_gender_equality
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -20
@@ -6356,7 +6356,7 @@ focus = {
 # 16. The Komsomol (35 days) - the rewards of the vanilla focus SOV_the_komsomol
 focus = {
 	id = PUSSR_komsomol
-	icon = GFX_SOV_the_komsomol_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_komsomol
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -18
@@ -6390,7 +6390,7 @@ focus = {
 # 17. Democratise the Trade Unions (35 days)
 focus = {
 	id = PUSSR_democratise_trade_unions
-	icon = GFX_goal_generic_intelligence_exchange
+	icon = GFX_focus_PUSSR_democratise_trade_unions
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -16
@@ -6422,7 +6422,7 @@ focus = {
 # 18. Fight Ethnic Discrimination (35 days)
 focus = {
 	id = PUSSR_fight_ethnic_discrimination
-	icon = GFX_focus_SOV_international_union_of_soviet_republics
+	icon = GFX_focus_PUSSR_fight_ethnic_discrimination
 	prerequisite = { focus = PUSSR_gender_equality }
 	relative_position_id = PUSSR_critical_theory
 	x = -20
@@ -6450,7 +6450,7 @@ focus = {
 # 19. Reform of Humanities Education (35 days)
 focus = {
 	id = PUSSR_humanities_education_reform
-	icon = GFX_focus_spr_torchbearers_of_tomorrow
+	icon = GFX_focus_PUSSR_humanities_education_reform
 	prerequisite = { focus = PUSSR_komsomol }
 	relative_position_id = PUSSR_critical_theory
 	x = -18
@@ -6478,7 +6478,7 @@ focus = {
 # 23. The Law on Factory Committees (35 days)
 focus = {
 	id = PUSSR_factory_committees_law
-	icon = GFX_focus_generic_worker_administration
+	icon = GFX_focus_PUSSR_factory_committees_law
 	prerequisite = { focus = PUSSR_democratise_trade_unions }
 	relative_position_id = PUSSR_critical_theory
 	x = -16
@@ -6507,7 +6507,7 @@ focus = {
 # 20. Freedom of Conscience (35 days)
 focus = {
 	id = PUSSR_freedom_of_conscience
-	icon = GFX_goal_generic_major_alliance
+	icon = GFX_focus_PUSSR_freedom_of_conscience
 	prerequisite = { focus = PUSSR_fight_ethnic_discrimination }
 	relative_position_id = PUSSR_critical_theory
 	x = -20
@@ -6530,7 +6530,7 @@ focus = {
 # 21. Freedom of the Press (35 days)
 focus = {
 	id = PUSSR_freedom_of_the_press
-	icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_freedom_of_the_press
 	prerequisite = { focus = PUSSR_humanities_education_reform }
 	relative_position_id = PUSSR_critical_theory
 	x = -18
@@ -6558,7 +6558,7 @@ focus = {
 # 22. Struggle for Cultural Hegemony (70 days)
 focus = {
 	id = PUSSR_cultural_hegemony
-	icon = GFX_focus_ger_great_red_menace
+	icon = GFX_focus_PUSSR_cultural_hegemony
 	prerequisite = { focus = PUSSR_freedom_of_conscience }
 	prerequisite = { focus = PUSSR_freedom_of_the_press }
 	relative_position_id = PUSSR_critical_theory
@@ -6598,7 +6598,7 @@ focus = {
 # power gain +5% (the lines pile up: Boris, 7 December). A new column left of 15, 18 and 20 (plan of `architect`)
 focus = {
 	id = PUSSR_party_management_reform
-	icon = GFX_SOV_the_workers_dictatorship_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_party_management_reform
 	prerequisite = { focus = PUSSR_society_of_solidarity }
 	relative_position_id = PUSSR_critical_theory
 	x = -22
@@ -6631,7 +6631,7 @@ focus = {
 # conference, common/peace_conference/cost_modifiers/PUSSR_social_peace.txt, and a line of text in the trait)
 focus = {
 	id = PUSSR_wartime_protocols
-	icon = GFX_SOV_left_opposition_coup_ccp_2d_sov_compatibility
+	icon = GFX_focus_PUSSR_wartime_protocols
 	prerequisite = { focus = PUSSR_party_management_reform }
 	relative_position_id = PUSSR_critical_theory
 	x = -22
@@ -6662,7 +6662,7 @@ focus = {
 # the trait: stability +0.1% a week
 focus = {
 	id = PUSSR_open_sessions
-	icon = GFX_focus_generic_soviet_politics
+	icon = GFX_focus_PUSSR_open_sessions
 	prerequisite = { focus = PUSSR_wartime_protocols }
 	relative_position_id = PUSSR_critical_theory
 	x = -22

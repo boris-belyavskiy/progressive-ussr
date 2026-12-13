@@ -80,6 +80,7 @@ import PUSSR_zones as Z  # noqa: E402
 import PUSSR_identity as ID  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
 import PUSSR_loc_science as LS  # noqa: E402
+import PUSSR_art as ART  # noqa: E402
 
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
 
@@ -1051,10 +1052,9 @@ def gen_gfx():
         goals.append(goal_sprite(f'PUSSR_critical_theory_{look}'))
     goals.append('	# The speaker on the rostrum (picture: _dev/make_icons.py)')
     goals.append(goal_sprite('PUSSR_denounce_personality_cult'))
-    for focus in ('new_constitution_draft', 'central_development', 'southern_development',
-                  'study_british_experience', 'study_american_experience',
-                  'study_german_experience', 'study_japanese_experience',
-                  'signals_supply_directorate', 'northern_logistics', 'far_east_logistics', 'central_asia_logistics'):
+    # the icons of the focuses: the list of _dev/src/PUSSR_art.py (the same list makes the textures, make_icons.py)
+    goals.append('\t# The icons of the focuses, one picture each, the same with any set of the DLC (list: _dev/src/PUSSR_art.py)')
+    for _, focus in ART.AUTHOR_FOCUS_ICONS + ART.FOCUS_ICONS:
         goals.append(goal_sprite(f'PUSSR_{focus}'))
     # the block of decisions "Comintern": its icon (the icon of the focus, _dev/make_icons.py) and its picture (114x101)
     decisions.append('\t# The block "Comintern" (pictures: _dev/make_icons.py)')
