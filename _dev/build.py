@@ -734,6 +734,13 @@ SLOT_TEXTS = {
     'GetPropagandaCampaignsRequirementTooltip': [
         ('has_completed_focus = PUSSR_society_of_solidarity', 'propaganda_campaign_requirement_met_tt'),
         ('has_completed_focus = PUSSR_critical_theory', 'PUSSR_propaganda_requirement_not_met_tt')],
+    # the paranoia window after the assassination of Stalin (12 December): the line of Beriya, the head of state, who
+    # generates the paranoia until he is removed (PUSSR_assassination_success_effect); vanilla has the line commented out
+    'GetLeaderTrait': [
+        ('has_country_leader = { character = SOV_lavrenty_beriya ruling_only = yes } has_dlc = "La Resistance"',
+         'PUSSR_paranoia_tooltip_beriya_lar'),
+        ('has_country_leader = { character = SOV_lavrenty_beriya ruling_only = yes }',
+         'PUSSR_paranoia_tooltip_beriya')],
 }
 # Focus 124 (7 December): three campaigns with the IDs 27-29 - the frames of their posters. On our path the posters come
 # from our strips of 29 frames (interface/PUSSR_social.gfx; frames 1-26 are the vanilla ones), and the tooltip of a

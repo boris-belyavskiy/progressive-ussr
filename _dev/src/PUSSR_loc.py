@@ -600,6 +600,14 @@ SECTIONS = [
          '§R+50§!.',
          '§GSuccess§!: Stalin is dead, §YBeriya§! leads the country for the time being.\n§RFailure§!: '
          'political paranoia §R+50§!.'),
+        # the paranoia window after the assassination: the line of the new head of state, in the form of the vanilla lines
+        # of Stalin and of the head of the NKVD (12 December; +2 with La Resistance, +3 without it, as his vanilla role)
+        ('PUSSR_paranoia_tooltip_beriya_lar',
+         '$SOV_lavrenty_beriya$ (глава государства): §R+2%§!',
+         '$SOV_lavrenty_beriya$ (head of state): §R+2%§!'),
+        ('PUSSR_paranoia_tooltip_beriya',
+         '$SOV_lavrenty_beriya$ (глава государства): §R+3%§!',
+         '$SOV_lavrenty_beriya$ (head of state): §R+3%§!'),
         ('PUSSR_politburo_elections_mission', 'Выборы в Политбюро', 'The Politburo Elections'),
         ('PUSSR_politburo_elections_mission_desc',
          'Новый Верховный Совет собирается, чтобы избрать Политбюро и главу государства.',

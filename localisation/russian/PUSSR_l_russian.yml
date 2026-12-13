@@ -489,6 +489,8 @@
  PUSSR_assassinate_stalin_desc:0 "Крайняя мера, которая избавит страну от гражданской войны — или погубит всех, кто о ней знал."
  PUSSR_assassinate_stalin_chance_tt:0 "Шанс успеха равен народной поддержке на этот момент: §Y[SOV.PUSSR_GetPopularSupport]%§!."
  PUSSR_assassinate_stalin_outcome_tt:0 "§GУспех§!: Сталин мёртв, страну временно возглавит §YБерия§!.\n§RПровал§!: политическая паранойя §R+50§!."
+ PUSSR_paranoia_tooltip_beriya_lar:0 "$SOV_lavrenty_beriya$ (глава государства): §R+2%§!"
+ PUSSR_paranoia_tooltip_beriya:0 "$SOV_lavrenty_beriya$ (глава государства): §R+3%§!"
  PUSSR_politburo_elections_mission:0 "Выборы в Политбюро"
  PUSSR_politburo_elections_mission_desc:0 "Новый Верховный Совет собирается, чтобы избрать Политбюро и главу государства."
  PUSSR_politburo_elections_tt:0 "Верховный Совет избирает Политбюро. Если Сталин убит, глава государства — §Y[SOV.PUSSR_GetHeroName]§!. Если Сталин жив, шанс бескровной смены власти равен народной поддержке (сейчас §Y[SOV.PUSSR_GetPopularSupport]%§!), иначе начнётся §Rгражданская война§!."

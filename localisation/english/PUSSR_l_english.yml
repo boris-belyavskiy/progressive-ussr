@@ -489,6 +489,8 @@
  PUSSR_assassinate_stalin_desc:0 "The extreme measure that will spare the country a civil war - or ruin everyone who knew about it."
  PUSSR_assassinate_stalin_chance_tt:0 "The chance of success equals the popular support at this moment: §Y[SOV.PUSSR_GetPopularSupport]%§!."
  PUSSR_assassinate_stalin_outcome_tt:0 "§GSuccess§!: Stalin is dead, §YBeriya§! leads the country for the time being.\n§RFailure§!: political paranoia §R+50§!."
+ PUSSR_paranoia_tooltip_beriya_lar:0 "$SOV_lavrenty_beriya$ (head of state): §R+2%§!"
+ PUSSR_paranoia_tooltip_beriya:0 "$SOV_lavrenty_beriya$ (head of state): §R+3%§!"
  PUSSR_politburo_elections_mission:0 "The Politburo Elections"
  PUSSR_politburo_elections_mission_desc:0 "The new Supreme Soviet convenes to elect the Politburo and the head of state."
  PUSSR_politburo_elections_tt:0 "The Supreme Soviet elects the Politburo. If Stalin is dead, §Y[SOV.PUSSR_GetHeroName]§! becomes the head of state. If Stalin is alive, the chance of a bloodless change of power equals the popular support (now §Y[SOV.PUSSR_GetPopularSupport]%§!), otherwise a §Rcivil war§! begins."

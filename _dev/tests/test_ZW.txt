@@ -3,8 +3,10 @@
 # 1. The weekly paranoia is SOV_paranoia_modifier_increase * SOV_paranoia_weekly_modifiers_amount (vanilla, on_actions
 #    07_nsb_on_actions.txt). Stalin's share on our path is 1 (history), a head of the NKVD adds 1 (Yagoda) or 2 (Yezhov).
 #    The success of the assassination (PUSSR_assassination_success_effect, the same code as the decision) takes away
-#    Stalin's share only: the counter falls by exactly 1 (not by 2 as the vanilla decision does, whose route has one more
-#    share from the vanilla focus "Undermine Stalin's authority"). Beriya leads the country, the paranoia goes on to grow.
+#    Stalin's share (1; the vanilla decision takes 2 because its route has one more share) and gives Beriya's, the new
+#    head of state: +2 with La Resistance, +3 without (the numbers of his vanilla advisor role). The author, 12 December:
+#    Beriya as the head of state generates the paranoia until he is removed. So the counter changes by +1 (the DLC) or
+#    +2, the paranoia keeps growing weekly, and the paranoia window names him (PUSSR_paranoia_tooltip_beriya*).
 # 2. Our hero takes power (PUSSR_hero_takes_power_effect): the paranoia is over and Beriya - the leader of the day and an
 #    advisor of the NKVD (the script hires him after retiring Yagoda) - is gone from every post and cannot be hired again.
 on_actions = {
@@ -41,12 +43,20 @@ on_actions = {
 				log = "PUSSRTEST ZW step 1: counter after [?SOV_paranoia_weekly_modifiers_amount|0], weekly ui [?SOV_paranoia_weekly_modifier_ui|0]"
 				set_variable = { PUSSR_zw_after = SOV_paranoia_weekly_modifiers_amount }
 				subtract_from_variable = { PUSSR_zw_after = PUSSR_zw_before }
+				# Stalin's share -1, Beriya's share +2 (La Resistance) or +3: net +1 or +2
 				if = {
-					limit = { check_variable = { PUSSR_zw_after = -1 } }
-					log = "PUSSRTEST ZW ok: the assassination takes away Stalin's share, 1"
+					limit = { has_dlc = "La Resistance" }
+					set_variable = { PUSSR_zw_expect = 1 }
 				}
 				else = {
-					log = "PUSSRTEST ZW ERROR: the counter changed by [?PUSSR_zw_after|0], expected -1"
+					set_variable = { PUSSR_zw_expect = 2 }
+				}
+				if = {
+					limit = { check_variable = { PUSSR_zw_after = PUSSR_zw_expect } }
+					log = "PUSSRTEST ZW ok: the counter changed by [?PUSSR_zw_after|0]: Stalin's share goes, Beriya's comes"
+				}
+				else = {
+					log = "PUSSRTEST ZW ERROR: the counter changed by [?PUSSR_zw_after|0], expected [?PUSSR_zw_expect|0]"
 				}
 				if = {
 					limit = { has_country_leader = { character = SOV_lavrenty_beriya ruling_only = yes } }

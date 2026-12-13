@@ -724,18 +724,28 @@ PUSSR_set_soviet_politics_effect = {
 # The assassination of Stalin succeeds (the decision PUSSR_assassinate_stalin, its random_list; the tests call it
 # directly). What the vanilla decision does, with one difference: the counter of the weekly paranoia
 # (SOV_paranoia_weekly_modifiers_amount, the vanilla weekly effect multiplies it by SOV_paranoia_modifier_increase)
-# loses Stalin's share only. On our path it is 1 (the history file); the vanilla decision takes away 2 because its route
-# holds one more share, from the focus "Undermine Stalin's Authority" (the trait stalin_authority_undermined), which
-# our path does not have. So as in vanilla the paranoia goes on to grow after Stalin, by the share of the head of the
-# NKVD that is left (+1 Yagoda, +2 Yezhov); Beriya the leader adds none (his traits have no paranoia).
-# The author, 12 December: "Beriya in power after the assassination must also give the growth of the paranoia, as in vanilla".
+# loses Stalin's share and gains Beriya's. Stalin's share on our path is 1 (the history file); the vanilla decision takes
+# away 2 because its route holds one more share, from the focus "Undermine Stalin's Authority" (the trait
+# stalin_authority_undermined), which our path does not have. Beriya, the new head of state, generates the paranoia
+# from now on, until he is removed (the author, 12 December: "Beriya as the head of state generates the paranoia until
+# he is removed, as in vanilla"): his share is the one the vanilla game gives him as the head of the NKVD,
+# +2 with La Resistance and +3 without it (the on_add of his advisor role in common/characters/SOV.txt). It lasts
+# till the hero takes power: then SOV_remove_paranoia_effect ends the whole paranoia. The share of the head of
+# the NKVD that is left (+1 Yagoda, +2 Yezhov) goes on as well, as in vanilla.
 PUSSR_assassination_success_effect = {
 	retire_character = SOV_iosif_stalin
 	SOV_promote_to_country_leader_beriya = yes
 	news_event = {
 		id = NSB_soviet_communist_civil_war.009
 	}
-	subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 1 }
+	subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 1 } # Stalin's share
+	if = { # Beriya's share, the numbers of his vanilla advisor role
+		limit = { has_dlc = "La Resistance" }
+		add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 2 }
+	}
+	else = {
+		add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 3 }
+	}
 	SOV_paranoia_modifier_update_gui_tooltip = yes
 	# SOV_assassinated_stalin_flag is not set on purpose: in vanilla it only unlocks the
 	# vanilla "Loosen prohibitions in military academies" (our path has its own three
