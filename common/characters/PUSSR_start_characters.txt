@@ -1,8 +1,9 @@
 ###############################################################################
-# Progressive USSR - start direction: the portrait of the Soviet Union on the screen of the choice of a country of 1939
-# (the author, 13 December 2026: "the portrait of the start of 1939 is the same Alla Pervomayskaya"). The entry of the
-# bookmark takes it through override_leader_portrait (the way vanilla shows the Emperor for Japan). A character with no
-# roles: it exists for the picture only. The hero himself (SOV_PUSSR_traveller) changes his look by flags in the game.
+# Progressive USSR - start direction: the leader of the Soviet Union on the screen of the choice of a country of 1939 (the
+# author, 13 December 2026: the portrait and the name of Alla Pervomayskaya). The screen reads the leader from the history, so
+# the history of 1939 (build.py SCREEN_LEADER_1939) makes this character the leader, and the start effect retires her the moment the
+# hero takes power; the entry of the bookmark also names her portrait (override_leader_portrait). She has no roles of her
+# own. The hero himself (SOV_PUSSR_traveller) changes his look and alias by flags and effects in the game.
 ###############################################################################
 characters = {
 	SOV_PUSSR_hero_screen = {

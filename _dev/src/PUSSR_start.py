@@ -16,7 +16,8 @@ SCREEN_1936_FOCUSES = ('PUSSR_society_of_solidarity', 'PUSSR_new_constitution_dr
 SCREEN_1939_IDEAS = ('SOV_politicized_military', 'PUSSR_start_1939_development_plan',
                      'PUSSR_start_1939_soviet_solidarity')
 SCREEN_1939_FOCUSES = ('PUSSR_cultural_hegemony', 'PUSSR_privatise_large_industry', 'PUSSR_new_army_doctrine')
-# the portrait of the Soviet Union on that screen: Alla Pervomayskaya, the hero of the save (the author, 13 December)
+# the leader of the Soviet Union on that screen: Alla Pervomayskaya, the hero of the save (the author, 13 December). The
+# history of 1939 makes this character the leader, the start effect retires her; the bookmark names her portrait too
 SCREEN_1939_PORTRAIT = 'SOV_PUSSR_hero_screen'   # common/characters/PUSSR_start_characters.txt
 
 # The Spanish entry of the screen of 1939 (the author, 13 December): the Republic won, so the entry shows it - three of the

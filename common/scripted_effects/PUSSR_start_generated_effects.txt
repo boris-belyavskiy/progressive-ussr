@@ -345,6 +345,7 @@ PUSSR_start_1939_sov_effect = {
 	# moment, and the game makes one up), then the politics of the save
 	PUSSR_hero_takes_power_effect = yes
 	retire_character = SOV_iosif_stalin
+	retire_character = SOV_PUSSR_hero_screen # the leader of the screen of the choice of a country (the history of 1939)
 	clr_country_flag = PUSSR_election_date_reset_flag
 	set_politics = {
 		ruling_party = communism

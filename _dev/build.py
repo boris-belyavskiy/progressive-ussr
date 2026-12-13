@@ -516,6 +516,20 @@ CUT_1939 = (
 )
 
 
+# The leader of the Soviet Union on the screen of the choice of a country of 1939 (the author, 13 December: the portrait and the
+# name of Alla Pervomayskaya). The screen reads the leader from the history, not from the state after on_startup, and a bookmark
+# has no field for the name, so the history of 1939 makes the character of the screen the leader; the start effect retires her
+# the moment the hero takes power (gen_start_effects). The way vanilla changes a leader by 1939 (ENG - Britain.txt, GER - Germany.txt).
+SCREEN_LEADER_1939 = (
+    '\t# PUSSR: start of 1939 - the leader of the screen of the choice of a country (the start effect retires her)\n'
+    f'\trecruit_character = {ST.SCREEN_1939_PORTRAIT}\n'
+    '\tadd_country_leader_role = {\n'
+    f'\t\tcharacter = {ST.SCREEN_1939_PORTRAIT}\n'
+    '\t\tpromote_leader = yes\n'
+    '\t\tcountry_leader = {\n\t\t\tideology = marxism\n\t\t\texpire = "1999.1.1.1"\n\t\t}\n'
+    '\t}\n')
+
+
 def cut_stalin_1939(text):
     for what, first_line, last_line in CUT_1939:
         i = text.find(first_line)
@@ -528,7 +542,10 @@ def cut_stalin_1939(text):
                 raise SystemExit(f'SOV history: the end of "{what}" not found - vanilla changed?')
             j = k + len(last_line)
         text = text[:i] + (f'\t# PUSSR: start of 1939 - cut: {what}\n' if what.startswith(('purges', 'the focuses', 'the plans', 'designers')) else '') + text[j:]
-    return text
+    mark = '\t# PUSSR: start of 1939 - cut: purges, Beriya, the paranoia, the cowed generals\n'
+    if text.count(mark) != 1:
+        raise SystemExit('SOV history: the mark of the cut purges not found once')
+    return text.replace(mark, mark + SCREEN_LEADER_1939)
 
 
 def patch_history(text, ver):
@@ -1086,6 +1103,7 @@ def gen_start_effects():
           '\t# moment, and the game makes one up), then the politics of the save',
           '\tPUSSR_hero_takes_power_effect = yes',
           '\tretire_character = SOV_iosif_stalin',
+          f'\tretire_character = {ST.SCREEN_1939_PORTRAIT} # the leader of the screen of the choice of a country (the history of 1939)',
           '\tclr_country_flag = PUSSR_election_date_reset_flag',
           '\tset_politics = {',
           '\t\truling_party = communism',

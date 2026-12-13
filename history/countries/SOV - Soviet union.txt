@@ -920,6 +920,16 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 	}
 
 	# PUSSR: start of 1939 - cut: purges, Beriya, the paranoia, the cowed generals
+	# PUSSR: start of 1939 - the leader of the screen of the choice of a country (the start effect retires her)
+	recruit_character = SOV_PUSSR_hero_screen
+	add_country_leader_role = {
+		character = SOV_PUSSR_hero_screen
+		promote_leader = yes
+		country_leader = {
+			ideology = marxism
+			expire = "1999.1.1.1"
+		}
+	}
 	
 
 	set_global_flag = SOV_fourth_international_fired #news happened 1938

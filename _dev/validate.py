@@ -492,6 +492,16 @@ def check_start(mine, parsed):
                 'SOV_purge_character_effect', 'add_ideas = SOV_lavrenty_beriya', 'SOV_second_five_year_plan_fake_1939_ns'):
         if bad in block:
             err(f'start 1939: the history of the Soviet Union still has "{bad}" in the block of 1939')
+    if f'recruit_character = {ST.SCREEN_1939_PORTRAIT}' not in block or \
+            not re.search(r'add_country_leader_role = \{\s*character = %s\s*promote_leader = yes' % ST.SCREEN_1939_PORTRAIT, block):
+        err('start 1939: the history of 1939 must make the character of the screen the leader (build.py SCREEN_LEADER_1939)')
+    taken = sov.find('PUSSR_hero_takes_power_effect = yes')
+    gone = sov.find(f'retire_character = {ST.SCREEN_1939_PORTRAIT}')
+    if taken < 0 or gone < taken:
+        err('start 1939: the character of the screen must be retired after the hero takes power')
+    for lang in ('russian', 'english'):
+        if f' {ST.SCREEN_1939_PORTRAIT}:' not in read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')):
+            err(f'start 1939: the name {ST.SCREEN_1939_PORTRAIT} is missing in the {lang} localisation')
     if 'sov_yes_pact' not in block or 'add_state_claim = 146' not in block:
         err('start 1939: the pact with Germany and the claims must stay in the history of the Soviet Union')
     spr = read(os.path.join(MOD, 'history', 'countries', 'SPR - Spain.txt'))
