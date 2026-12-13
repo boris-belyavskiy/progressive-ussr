@@ -353,6 +353,42 @@ PUSSR_sp_park_build_effect = {
 	}
 }
 
+# COUNTRY scope (SOV), the scenario of 1939 (the author, 13 December 2026: "the Park project counts as completed, its reward from
+# the first day of the game"): the project "Park" is completed at the start. Stages 1-3 as in the save of the author (a, the only
+# variant, a), stage 4 the default variant a (the political power of the stages is not taken: the start sets it last). No windows and
+# no finale event: the flag _end first, it silences PUSSR_sp_finale_effect (on_project_completion and on_daily_SOV); the reward of the
+# finale for the variant 4-a (the breakthrough of the area +10%, event pussr.313) is given here. complete_special_project gives the
+# technology, one more slot and a ready park in Volgograd (PUSSR_sp_park_build_effect); the facility of Leningrad stays free.
+PUSSR_sp_park_done_at_start_effect = {
+	set_country_flag = PUSSR_sp_park_end
+	set_country_flag = PUSSR_sp_park_s1
+	set_country_flag = PUSSR_sp_park_s1_a
+	set_country_flag = PUSSR_sp_park_s2
+	add_tech_bonus = {
+		name = PUSSR_sp_park_s2_a_bonus
+		bonus = 0.15
+		uses = 1
+		category = industry
+	}
+	SOV_PUSSR_sergey_lebedev = {
+		add_scientist_xp = {
+			experience = constant:sp_scientist_xp_gain.low
+			specialization = PUSSR_specialization_socioeconomic
+		}
+	}
+	set_country_flag = PUSSR_sp_park_s3
+	set_country_flag = PUSSR_sp_park_s3_a
+	set_country_flag = PUSSR_sp_park_s4
+	set_country_flag = PUSSR_sp_park_s4_a
+	complete_special_project = {
+		project = sp:PUSSR_sp_ntk_park
+	}
+	add_breakthrough_progress = {
+		specialization = PUSSR_specialization_socioeconomic
+		value = 0.1
+	}
+}
+
 # COUNTRY scope (SOV), the output of the project "Computing Centre": one more slot and a ready centre in Volgograd
 PUSSR_sp_centre_build_effect = {
 	217 = {

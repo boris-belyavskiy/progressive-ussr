@@ -492,6 +492,22 @@ def check_start(mine, parsed):
                 'SOV_purge_character_effect', 'add_ideas = SOV_lavrenty_beriya', 'SOV_second_five_year_plan_fake_1939_ns'):
         if bad in block:
             err(f'start 1939: the history of the Soviet Union still has "{bad}" in the block of 1939')
+    park = [ln.strip() for ln in sov.splitlines() if ln.strip() and not ln.strip().startswith('#')]
+    park = [ln.split('#')[0].strip() for ln in park]
+    if 'PUSSR_sp_park_done_at_start_effect = yes' not in park or \
+            park.index('PUSSR_sp_park_done_at_start_effect = yes') < park.index('PUSSR_leningrad_technopark_effect = yes'):
+        err('start 1939: the project "Park" is completed after the building of the facility (PUSSR_sp_park_done_at_start_effect)')
+    pe = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_science_scripted_effects.txt')
+    body = read(pe).split('PUSSR_sp_park_done_at_start_effect = {')[-1].split('\n}\n')[0]
+    code = '\n'.join(ln.split('#')[0] for ln in body.splitlines())
+    if 'country_event' in code or 'PUSSR_test_' in code or 'add_political_power' in code:
+        err('start 1939: the completion of the project "Park" must have no events, test flags or political power')
+    if code.find('set_country_flag = PUSSR_sp_park_end') < 0 or code.find('set_country_flag = PUSSR_sp_park_end') > code.find('complete_special_project'):
+        err('start 1939: the flag PUSSR_sp_park_end must be set before the project is completed')
+    for stage, variant in ST.START_1939_PARK_CHOICES:
+        for flag in (stage, variant):
+            if flag and f'set_country_flag = {flag}' not in code:
+                err(f'start 1939: the completion of the project "Park" does not set {flag}')
     if f'recruit_character = {ST.SCREEN_1939_PORTRAIT}' not in block or \
             not re.search(r'add_country_leader_role = \{\s*character = %s\s*promote_leader = yes' % ST.SCREEN_1939_PORTRAIT, block):
         err('start 1939: the history of 1939 must make the character of the screen the leader (build.py SCREEN_LEADER_1939)')

@@ -1136,7 +1136,9 @@ def gen_start_effects():
             s += [f'\t{state} = {{ add_extra_state_shared_building_slots = {slots} }}']
         for state, building, level in buildings:
             s += [f'\t{state} = {{ add_building_construction = {{ type = {building} level = {level} instant_build = yes }} }}']
-        s += ['\tPUSSR_leningrad_technopark_effect = yes', '\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in']
+        s += ['\tPUSSR_leningrad_technopark_effect = yes', '\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in',
+              '\t# 9a. the special project "Park" is completed at the start, its reward from the first day (the author, 13 December 2026)',
+              '\tPUSSR_sp_park_done_at_start_effect = yes']
     s += ['\t# 10. the political power of the start: the one change of the author over the save (the last line)',
           f'\tset_political_power = {ST.START_1939_POLITICAL_POWER}', '}']
     out.append('\n'.join(s) + '\n')

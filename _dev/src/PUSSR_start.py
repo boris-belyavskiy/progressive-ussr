@@ -30,6 +30,14 @@ SCREEN_1939_SPAIN_IDEAS = ('SOV_soviet_advisors_spr', 'SPR_oppose_the_communists
 SCREEN_1939_SPAIN_FOCUSES = ('SPR_expand_soviet_aid', 'SPR_experiences_from_the_civil_war', 'SPR_rebuild_the_nation')
 
 
+# ---------------------------------------------------------------- the special project "Park"
+# The author, 13 December 2026: the project counts as completed at the start of 1939, its reward from the first day.
+# The stages (the flags the project sets, see common/special_projects/projects/PUSSR_science_projects.txt): 1 - variant a, 2 - the only
+# variant, 3 - variant a, as in the save; 4 - variant a (the default, the author did not play it). The effect:
+# PUSSR_sp_park_done_at_start_effect (common/scripted_effects/PUSSR_science_scripted_effects.txt).
+START_1939_PARK_CHOICES = (('PUSSR_sp_park_s1', 'PUSSR_sp_park_s1_a'), ('PUSSR_sp_park_s2', None),
+                           ('PUSSR_sp_park_s3', 'PUSSR_sp_park_s3_a'), ('PUSSR_sp_park_s4', 'PUSSR_sp_park_s4_a'))
+
 # ---------------------------------------------------------------- the world of the save (Spain)
 # In the save the Spanish Civil War ended in a victory of the Republic (global flags republican_victory and
 # SPR_democrats_won, 9 November 1938): the republic holds all 26 regions (a dynamic tag D01 there), the Nationalists
