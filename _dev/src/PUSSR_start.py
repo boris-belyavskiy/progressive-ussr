@@ -38,6 +38,54 @@ SCREEN_1939_SPAIN_FOCUSES = ('SPR_expand_soviet_aid', 'SPR_experiences_from_the_
 START_1939_PARK_CHOICES = (('PUSSR_sp_park_s1', 'PUSSR_sp_park_s1_a'), ('PUSSR_sp_park_s2', None),
                            ('PUSSR_sp_park_s3', 'PUSSR_sp_park_s3_a'), ('PUSSR_sp_park_s4', 'PUSSR_sp_park_s4_a'))
 
+# ---------------------------------------------------------------- commanders, advisors, intelligence, the Comintern, production
+# The author, 13 December 2026: Berzarin the general is an advisor of the high command ("infantry"), the intelligence agency and the goals of the
+# Comintern as in the save, the production lines as the author set them. The data: the helper "ext_state" (rank, skills and traits of
+# Berzarin are those of the save: level 6 = army_infantry_2 by the rank rules of the game; the record of his hire keeps army_infantry_1).
+START_1939_BERZARIN = {
+    'character': 'SOV_nikolay_berzarin',
+    'traits': ('organizer', 'infantry_leader', 'infantry_expert'),     # infantry_expert needs infantry_leader first
+    'skill_levels': 3,                                                 # 3 -> 6
+    'skills': (('attack', 6, 3), ('defense', 4, 1), ('planning', 6, 4), ('logistics', 3, 1)),   # (skill, aim, points to add)
+    'xp': 322.94,                                                      # inside the 6th level (the 7th starts at 5000)
+    'advisor': {'slot': 'high_command', 'ledger': 'army', 'cost': 50, 'idea_token': 'PUSSR_SOV_nikolay_berzarin_high_command',
+                'traits': ('army_infantry_2',)},
+}
+START_1939_FIELD_MARSHALS = ('SOV_aleksandr_gorbatov', 'SOV_filipp_golikov', 'SOV_maksim_purkayev')   # corps commanders in 1936
+START_1939_LEADER_XP = (('SOV_mikhail_tukhachevsky', 278.1), ('SOV_gordey_levchenko', 75.94))
+
+# the faction of the Comintern (goals and rules of the save; the faction is created by the history: SOV, MON, TAN)
+START_1939_FACTION_GOAL_SLOTS = (('short_term', 1), ('medium_term', 1))   # PUSSR_civilian_attache_corps, PUSSR_comintern
+START_1939_FACTION_GOALS = ('faction_goal_industrial_research', 'faction_goal_ensure_military_r_d', 'faction_goal_an_armored_fist')
+START_1939_FACTION_RULES = ('joining_rule_non_fascist', 'war_declaration_rule_independent_countries_only', 'call_to_war_rule_independent_only')
+
+# the intelligence agency (La Resistance): the historical name and logo, the upgrades in the order the branches need them
+START_1939_AGENCY_UPGRADES = ('upgrade_form_department', 'upgrade_decryption_boost', 'upgrade_decryption_boost', 'upgrade_crypto_strength',
+                              'upgrade_blueprint_stealing', 'upgrade_economy_civilian', 'upgrade_passive_defense', 'upgrade_passive_defense')
+# (name, portrait, traits, nationalities, gender, straight into the agency); the history of 1939 no longer creates the vanilla four
+START_1939_OPERATIVES = (
+    ('SOV_alexander_rado', 'GFX_portrait_alexander_rado', ('operative_natural_orator',), ('SOV', 'HUN'), 'male', False),
+    ('SOV_kim_philby', 'GFX_portrait_kim_philby', ('operative_double_agent', 'operative_infiltrator', 'operative_escape_artist'), ('SOV', 'ENG'), 'male', True),
+    ('SOV_richard_sorge', 'GFX_portrait_richard_sorge', ('operative_well_groomed',), ('SOV', 'GER'), 'male', True),
+    ('SOV_yan_chernyak', 'GFX_portrait_SOV_yan_chernyak', ('operative_linguist', 'operative_infiltrator', 'operative_escape_artist'),
+     ('SOV', 'GER', 'FRA', 'CZE', 'ROM', 'HUN', 'SLO'), 'male', True),
+    ('PUSSR_operative_klubkova', None, ('operative_seducer',), ('SOV',), 'female', True),   # hired by the author; the name is a text key
+)
+
+# production lines of the save (the dlc that holds the type; None - any): (dlc, type, version name, factories, progress, efficiency %, organisation)
+# progress is the share of one unit done, efficiency in per cent (the save: points of the unit / its cost); no stock is carried over
+START_1939_PRODUCTION = (
+    ('No Step Back', 'infantry_equipment_1', None, 20, 0.23, 60, 'SOV_tula_arms_plant_organization'),
+    ('No Step Back', 'support_equipment_1', None, 4, 0.28, 29, 'SOV_kolomna_organization'),
+    ('No Step Back', 'artillery_equipment_2', None, 3, 0.67, 31, 'SOV_grabin_design_bureau_organization'),
+    ('No Step Back', 'anti_air_equipment_1', None, 1, 0.17, 59, 'SOV_grabin_design_bureau_organization'),
+    ('No Step Back', 'motorized_equipment_1', None, 2, 0.42, 57, 'SOV_gaz_organization'),
+    ('No Step Back', 'light_tank_chassis_2', 'BT-7', 1, 0.20, 57, 'SOV_morozov_design_bureau_organization'),
+    ('By Blood Alone', 'small_plane_airframe_1', 'I-16', 1, 0.94, 57, 'SOV_mig_design_bureau_organization'),
+    (None, 'train_equipment_1', None, 1, 0.79, 61, 'SOV_kolomna_organization'),
+    (None, 'convoy_1', None, 6, 0.05, 50, None),
+)
+
 # ---------------------------------------------------------------- the world of the save (Spain)
 # In the save the Spanish Civil War ended in a victory of the Republic (global flags republican_victory and
 # SPR_democrats_won, 9 November 1938): the republic holds all 26 regions (a dynamic tag D01 there), the Nationalists

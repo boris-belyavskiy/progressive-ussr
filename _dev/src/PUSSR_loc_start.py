@@ -33,6 +33,7 @@ SECTIONS = [
         ('pussr.900.d', 'Скрытое событие: на вторые сутки при СССР под управлением ИИ герой остаётся прежним или меняется на одного из пака.',
          'A hidden event: on the second day, with the Soviet Union under the AI, the hero stays or is replaced by one of the pack.'),
         ('SOV_PUSSR_hero_screen', 'Алла Первомайская', 'Alla Pervomayskaya'),
+        ('PUSSR_operative_klubkova', 'Юлия Клубкова', 'Yuliya Klubkova'),
     ]),
     ('Start: screen of 1939', [
         ('PUSSR_start_1939_development_plan_desc', '$PUSSR_development_plan_desc$', '$PUSSR_development_plan_desc$'),

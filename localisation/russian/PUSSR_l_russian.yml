@@ -1911,6 +1911,7 @@
  pussr.900.t:0 "Герой СССР: жребий"
  pussr.900.d:0 "Скрытое событие: на вторые сутки при СССР под управлением ИИ герой остаётся прежним или меняется на одного из пака."
  SOV_PUSSR_hero_screen:0 "Алла Первомайская"
+ PUSSR_operative_klubkova:0 "Юлия Клубкова"
 
  # Start: screen of 1939
  PUSSR_start_1939_development_plan_desc:0 "$PUSSR_development_plan_desc$"

@@ -368,6 +368,29 @@ PUSSR_start_1939_sov_effect = {
 	activate_advisor = SOV_mikhail_tomsky
 	PUSSR_exiles_return_effect = yes # as the focus 12 does: no prison bars on the portraits, the flags of exile gone
 	PUSSR_make_union_organizer_effect = yes # the trait of Tomsky
+	# 7a. the commanders of the save (the author, 13 December: Berzarin is a general raised to an advisor of the high command)
+	SOV_nikolay_berzarin = {
+		add_unit_leader_trait = organizer
+		add_unit_leader_trait = infantry_leader
+		add_unit_leader_trait = infantry_expert
+		add_skill_level = 3
+		if = { limit = { attack_skill_level < 6 } add_attack = 1 }
+		if = { limit = { attack_skill_level < 6 } add_attack = 1 }
+		if = { limit = { attack_skill_level < 6 } add_attack = 1 }
+		if = { limit = { defense_skill_level < 4 } add_defense = 1 }
+		if = { limit = { planning_skill_level < 6 } add_planning = 1 }
+		if = { limit = { planning_skill_level < 6 } add_planning = 1 }
+		if = { limit = { planning_skill_level < 6 } add_planning = 1 }
+		if = { limit = { planning_skill_level < 6 } add_planning = 1 }
+		if = { limit = { logistics_skill_level < 3 } add_logistics = 1 }
+		gain_xp = 322.94
+	}
+	add_advisor_role = { character = SOV_nikolay_berzarin advisor = { slot = high_command ledger = army cost = 50 idea_token = PUSSR_SOV_nikolay_berzarin_high_command traits = { army_infantry_2 } } activate = yes }
+	SOV_aleksandr_gorbatov = { promote_leader = yes }
+	SOV_filipp_golikov = { promote_leader = yes }
+	SOV_maksim_purkayev = { promote_leader = yes }
+	SOV_mikhail_tukhachevsky = { gain_xp = 278.1 }
+	SOV_gordey_levchenko = { gain_xp = 75.94 }
 	# 8. the slots of the Comintern: the tab of the decisions as the author left it
 	PUSSR_ci_init_effect = yes
 	set_variable = { PUSSR_ci_pick_slot = 1 }
@@ -377,6 +400,75 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_ci_pick_slot = 3 }
 	LIT = { PUSSR_ci_add_open_effect = yes }
 	FIN = { PUSSR_ci_add_security_effect = yes }
+	# 8a. the goals and the rules of the faction of the Comintern (the faction itself is made by the history: SOV, MON, TAN)
+	if = {
+		limit = { has_dlc = "No Compromise, No Surrender" is_faction_leader = yes }
+		add_faction_goal_slot = { category = short_term value = 1 }
+		add_faction_goal_slot = { category = medium_term value = 1 }
+		add_faction_goal = faction_goal_industrial_research
+		add_faction_goal = faction_goal_ensure_military_r_d
+		add_faction_goal = faction_goal_an_armored_fist
+		set_faction_rule = joining_rule_non_fascist
+		set_faction_rule = war_declaration_rule_independent_countries_only
+		set_faction_rule = call_to_war_rule_independent_only
+		set_faction_research_unlocked = yes
+		set_faction_military_unlocked = yes
+	}
+	# 8b. the intelligence agency of the save (La Resistance): the upgrades, then the operatives (the history of 1939 no longer
+	# makes the vanilla four: build.py patch_history)
+	if = {
+		limit = { has_dlc = "La Resistance" }
+		create_intelligence_agency = yes # the historical name and logo
+		upgrade_intelligence_agency = upgrade_form_department
+		upgrade_intelligence_agency = upgrade_decryption_boost
+		upgrade_intelligence_agency = upgrade_decryption_boost
+		upgrade_intelligence_agency = upgrade_crypto_strength
+		upgrade_intelligence_agency = upgrade_blueprint_stealing
+		upgrade_intelligence_agency = upgrade_economy_civilian
+		upgrade_intelligence_agency = upgrade_passive_defense
+		upgrade_intelligence_agency = upgrade_passive_defense
+		if = { limit = { is_faction_leader = yes } set_faction_spymaster = yes }
+		create_operative_leader = {
+			name = SOV_alexander_rado
+			GFX = GFX_portrait_alexander_rado
+			traits = { operative_natural_orator }
+			nationalities = { SOV HUN }
+			gender = male
+			bypass_recruitment = no
+			available_to_spy_master = yes
+		}
+		create_operative_leader = {
+			name = SOV_kim_philby
+			GFX = GFX_portrait_kim_philby
+			traits = { operative_double_agent operative_infiltrator operative_escape_artist }
+			nationalities = { SOV ENG }
+			gender = male
+			bypass_recruitment = yes
+		}
+		create_operative_leader = {
+			name = SOV_richard_sorge
+			GFX = GFX_portrait_richard_sorge
+			traits = { operative_well_groomed }
+			nationalities = { SOV GER }
+			gender = male
+			bypass_recruitment = yes
+		}
+		create_operative_leader = {
+			name = SOV_yan_chernyak
+			GFX = GFX_portrait_SOV_yan_chernyak
+			traits = { operative_linguist operative_infiltrator operative_escape_artist }
+			nationalities = { SOV GER FRA CZE ROM HUN SLO }
+			gender = male
+			bypass_recruitment = yes
+		}
+		create_operative_leader = {
+			name = PUSSR_operative_klubkova
+			traits = { operative_seducer }
+			nationalities = { SOV }
+			gender = female
+			bypass_recruitment = yes
+		}
+	}
 	# 9. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939
 	# has more (the save began in 1936), then the shared slots the levels of the save need, then up to the save (the focuses of
 	# the path built them, their rewards are not given); the experimental complex of Leningrad the way the focus builds it
@@ -450,6 +542,21 @@ PUSSR_start_1939_sov_effect = {
 	PUSSR_refresh_region_picks_effect = yes # the regions the focuses build in
 	# 9a. the special project "Park" is completed at the start, its reward from the first day (the author, 13 December 2026)
 	PUSSR_sp_park_done_at_start_effect = yes
+	# 9b. the production lines of the save (the author, 13 December): the types of the dlc inside their branches, the vanilla lines of
+	# the files of 1939 are cut out (build.py strip_oob_production); no stock, no ships (the save has no ship lines)
+	if = { limit = { has_dlc = "No Step Back" }
+		add_equipment_production = { equipment = { type = infantry_equipment_1 creator = "SOV" } requested_factories = 20 progress = 0.23 efficiency = 60 industrial_manufacturer = mio:SOV_tula_arms_plant_organization }
+		add_equipment_production = { equipment = { type = support_equipment_1 creator = "SOV" } requested_factories = 4 progress = 0.28 efficiency = 29 industrial_manufacturer = mio:SOV_kolomna_organization }
+		add_equipment_production = { equipment = { type = artillery_equipment_2 creator = "SOV" } requested_factories = 3 progress = 0.67 efficiency = 31 industrial_manufacturer = mio:SOV_grabin_design_bureau_organization }
+		add_equipment_production = { equipment = { type = anti_air_equipment_1 creator = "SOV" } requested_factories = 1 progress = 0.17 efficiency = 59 industrial_manufacturer = mio:SOV_grabin_design_bureau_organization }
+		add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "SOV" } requested_factories = 2 progress = 0.42 efficiency = 57 industrial_manufacturer = mio:SOV_gaz_organization }
+		add_equipment_production = { equipment = { type = light_tank_chassis_2 creator = "SOV" version_name = "BT-7" } requested_factories = 1 progress = 0.2 efficiency = 57 industrial_manufacturer = mio:SOV_morozov_design_bureau_organization }
+	}
+	if = { limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "SOV" version_name = "I-16" } requested_factories = 1 progress = 0.94 efficiency = 57 industrial_manufacturer = mio:SOV_mig_design_bureau_organization }
+	}
+	add_equipment_production = { equipment = { type = train_equipment_1 creator = "SOV" } requested_factories = 1 progress = 0.79 efficiency = 61 industrial_manufacturer = mio:SOV_kolomna_organization }
+	add_equipment_production = { equipment = { type = convoy_1 creator = "SOV" } requested_factories = 6 progress = 0.05 efficiency = 50 }
 	# 10. the political power of the start: the one change of the author over the save (the last line)
 	set_political_power = 250
 }

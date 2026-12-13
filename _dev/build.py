@@ -548,6 +548,37 @@ def cut_stalin_1939(text):
     return text.replace(mark, mark + SCREEN_LEADER_1939)
 
 
+def strip_oob_production(text, ver):
+    """The three files of the order of battle of the Soviet Union of 1939 that this mod's history loads (the land one with "No Step
+    Back", the air one with "By Blood Alone", the naval one with "Man the Guns"): the starting production (instant_effect, only
+    add_equipment_production inside) is cut out - the author's production lines are set by the start effect (the game has no effect that
+    takes a line away, so vanilla lines cannot be left in). Nothing else in the file changes. Not found as expected - the build stops."""
+    key = 'instant_effect = {'
+    if text.count(key) != 1:
+        raise SystemExit(f'history/units: instant_effect found {text.count(key)} times, once expected - vanilla changed?')
+    i = text.find(key)
+    j, depth = i + len(key), 1
+    while depth:
+        depth += (text[j] == '{') - (text[j] == '}')
+        j += 1
+    body = re.sub(r'#[^\n]*', '', text[i + len(key):j - 1])
+    pos = 0
+    while True:   # every block of the body is one add_equipment_production
+        k = body.find('add_equipment_production = {', pos)
+        if k < 0:
+            break
+        e, d = k + len('add_equipment_production = {'), 1
+        while d:
+            d += (body[e] == '{') - (body[e] == '}')
+            e += 1
+        body = body[:k] + body[e:]
+    if body.strip():
+        raise SystemExit('history/units: instant_effect holds more than the production lines - vanilla changed?')
+    return (VANILLA_HEADER.format(ver=ver) + text[:i]
+            + '# PUSSR: the starting production is set by the start effect (PUSSR_start_1939_sov_effect), the vanilla lines are cut out\n'
+            + text[j:])
+
+
 def patch_history(text, ver):
     """Recruit the hero at game start (vanilla SOV_supreme_soviet pattern); his advisor role lives in
     common/characters/PUSSR_characters.txt and only becomes available after our root focus."""
@@ -575,6 +606,14 @@ def patch_history(text, ver):
             f'recruit_character = {BARYKOV} # PUSSR\n'
             f'recruit_character = {KRYLOV} # PUSSR\n')
     text = cut_stalin_1939(text)
+    # the four operatives of the vanilla history are made in the scenarios before 1939 only: the scenario of 1939 makes the
+    # operatives of the save (the start effect, 8b)
+    at = text.find('name = SOV_alexander_rado')
+    dlc = text.rfind('has_dlc = "La Resistance"', 0, at)
+    if text.count('name = SOV_alexander_rado') != 1 or dlc < 0 or at - dlc > 200:
+        raise SystemExit('SOV history: the block of the operatives not found as expected - vanilla changed?')
+    mark = 'has_dlc = "La Resistance"'
+    text = text[:dlc + len(mark)] + '\n\t\thas_start_date < 1939.1.1 # PUSSR: the scenario of 1939 has the operatives of the save' + text[dlc + len(mark):]
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
 
 
@@ -1119,12 +1158,44 @@ def gen_start_effects():
     s += [f'\tactivate_advisor = {c}' for c in ST.START_1939_ADVISORS]
     s += ['\tPUSSR_exiles_return_effect = yes # as the focus 12 does: no prison bars on the portraits, the flags of exile gone',
           '\tPUSSR_make_union_organizer_effect = yes # the trait of Tomsky']
+    b = ST.START_1939_BERZARIN
+    s += ['\t# 7a. the commanders of the save (the author, 13 December: Berzarin is a general raised to an advisor of the high command)',
+          f'\t{b["character"]} = {{']
+    s += [f'\t\tadd_unit_leader_trait = {trait}' for trait in b['traits']]
+    s += [f'\t\tadd_skill_level = {b["skill_levels"]}']
+    for skill, aim, points in b['skills']:   # the points the level did not give by itself: one at a time, up to the aim
+        s += [f'\t\tif = {{ limit = {{ {skill}_skill_level < {aim} }} add_{skill} = 1 }}' for _ in range(points)]
+    adv = b['advisor']
+    s += [f'\t\tgain_xp = {b["xp"]}', '\t}',
+          f'\tadd_advisor_role = {{ character = {b["character"]} advisor = {{ slot = {adv["slot"]} ledger = {adv["ledger"]} cost = {adv["cost"]} '
+          f'idea_token = {adv["idea_token"]} traits = {{ {" ".join(adv["traits"])} }} }} activate = yes }}']
+    s += [f'\t{c} = {{ promote_leader = yes }}' for c in ST.START_1939_FIELD_MARSHALS]
+    s += [f'\t{c} = {{ gain_xp = {x} }}' for c, x in ST.START_1939_LEADER_XP]
     s += ['\t# 8. the slots of the Comintern: the tab of the decisions as the author left it',
           '\tPUSSR_ci_init_effect = yes']
     for i, tag in enumerate(ST.START_1939_COMINTERN_OPEN, 1):
         s += [f'\tset_variable = {{ PUSSR_ci_pick_slot = {i} }}', f'\t{tag} = {{ PUSSR_ci_add_open_effect = yes }}']
     for tag in ST.START_1939_COMINTERN_SECURITY:
         s += [f'\t{tag} = {{ PUSSR_ci_add_security_effect = yes }}']
+    # 8a. the faction (the author, 13 December: the goals and the rules as in the save): "No Compromise, No Surrender" holds the goals
+    s += ['\t# 8a. the goals and the rules of the faction of the Comintern (the faction itself is made by the history: SOV, MON, TAN)',
+          '\tif = {', '\t\tlimit = { has_dlc = "No Compromise, No Surrender" is_faction_leader = yes }']
+    s += [f'\t\tadd_faction_goal_slot = {{ category = {cat} value = {n} }}' for cat, n in ST.START_1939_FACTION_GOAL_SLOTS]
+    s += [f'\t\tadd_faction_goal = {g}' for g in ST.START_1939_FACTION_GOALS]
+    s += [f'\t\tset_faction_rule = {r}' for r in ST.START_1939_FACTION_RULES]
+    s += ['\t\tset_faction_research_unlocked = yes', '\t\tset_faction_military_unlocked = yes', '\t}']
+    # 8b. the intelligence agency (La Resistance): the agency, its upgrades, the spy master of the faction, the operatives
+    s += ['\t# 8b. the intelligence agency of the save (La Resistance): the upgrades, then the operatives (the history of 1939 no longer',
+          '\t# makes the vanilla four: build.py patch_history)', '\tif = {', '\t\tlimit = { has_dlc = "La Resistance" }',
+          '\t\tcreate_intelligence_agency = yes # the historical name and logo']
+    s += [f'\t\tupgrade_intelligence_agency = {u}' for u in ST.START_1939_AGENCY_UPGRADES]
+    s += ['\t\tif = { limit = { is_faction_leader = yes } set_faction_spymaster = yes }']
+    for name, gfx, traits, nats, gender, straight in ST.START_1939_OPERATIVES:
+        s += ['\t\tcreate_operative_leader = {', f'\t\t\tname = {name}'] + ([f'\t\t\tGFX = {gfx}'] if gfx else []) + [
+              f'\t\t\ttraits = {{ {" ".join(traits)} }}', f'\t\t\tnationalities = {{ {" ".join(nats)} }}', f'\t\t\tgender = {gender}']
+        s += ['\t\t\tbypass_recruitment = yes'] if straight else ['\t\t\tbypass_recruitment = no', '\t\t\tavailable_to_spy_master = yes']
+        s += ['\t\t}']
+    s += ['\t}']
     buildings = getattr(ST, 'START_1939_BUILDINGS', ())
     if buildings:
         s += ['\t# 9. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939',
@@ -1139,6 +1210,21 @@ def gen_start_effects():
         s += ['\tPUSSR_leningrad_technopark_effect = yes', '\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in',
               '\t# 9a. the special project "Park" is completed at the start, its reward from the first day (the author, 13 December 2026)',
               '\tPUSSR_sp_park_done_at_start_effect = yes']
+    # 9b. the production lines as the author set them (the vanilla lines are cut out of the three files of 1939: build.py strip_oob_production)
+    s += ['\t# 9b. the production lines of the save (the author, 13 December): the types of the dlc inside their branches, the vanilla lines of']
+    s += ['\t# the files of 1939 are cut out (build.py strip_oob_production); no stock, no ships (the save has no ship lines)']
+    for dlc in ('No Step Back', 'By Blood Alone', None):
+        lines = [x for x in ST.START_1939_PRODUCTION if x[0] == dlc]
+        pad = '\t'
+        if dlc:
+            s += [f'\tif = {{ limit = {{ has_dlc = "{dlc}" }}']
+            pad = '\t\t'
+        for _, etype, version, factories, progress, eff, org in lines:
+            eq = f'type = {etype} creator = "SOV"' + (f' version_name = "{version}"' if version else '')
+            s += [f'{pad}add_equipment_production = {{ equipment = {{ {eq} }} requested_factories = {factories} progress = {progress} '
+                  f'efficiency = {eff}' + (f' industrial_manufacturer = mio:{org}' if org else '') + ' }']
+        if dlc:
+            s += ['\t}']
     s += ['\t# 10. the political power of the start: the one change of the author over the save (the last line)',
           f'\tset_political_power = {ST.START_1939_POLITICAL_POWER}', '}']
     out.append('\n'.join(s) + '\n')
@@ -1849,6 +1935,9 @@ def main():
         ('events/NSB_Soviet.txt', lambda t: patch_nsb_soviet_events(t, ver)),
         ('common/bookmarks/the_gathering_storm.txt', lambda t: patch_bookmark_1936(t, ver)),
         ('common/bookmarks/blitzkrieg.txt', lambda t: patch_bookmark_1939(t, ver)),
+        ('history/units/SOV_1939_nsb.txt', lambda t: strip_oob_production(t, ver)),
+        ('history/units/SOV_1939_air_bba.txt', lambda t: strip_oob_production(t, ver)),
+        ('history/units/SOV_1939_naval_mtg.txt', lambda t: strip_oob_production(t, ver)),
         ('interface/menubar.gfx', lambda t: patch_menubar_gfx(t, ver)),
     ]
     hidden = set()

@@ -441,7 +441,7 @@ def check_bookmark(parsed, ours_f):
             err(f'bookmark of 1939: the fake idea {idea} is not defined in common/ideas/PUSSR_start_ideas.txt')
 
 
-def check_start(mine, parsed):
+def check_start(mine, parsed, game):
     """The scenario of 1939 (13.12.2026; the data: src/PUSSR_start.py, the effects: build.py gen_start_effects).
     - the focuses done at the start are in our tree, each stands after its prerequisites and no two exclude each other;
     - nothing about the name or the look of the hero is in the data or in the generated effects;
@@ -518,6 +518,42 @@ def check_start(mine, parsed):
     for lang in ('russian', 'english'):
         if f' {ST.SCREEN_1939_PORTRAIT}:' not in read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')):
             err(f'start 1939: the name {ST.SCREEN_1939_PORTRAIT} is missing in the {lang} localisation')
+    # the production of the three files of 1939 is cut out (the lines are set by the start effect), the vanilla operatives are not made
+    for unit in ('SOV_1939_nsb.txt', 'SOV_1939_air_bba.txt', 'SOV_1939_naval_mtg.txt'):
+        pth = os.path.join(MOD, 'history', 'units', unit)
+        units_text = read(pth) if os.path.isfile(pth) else 'instant_effect'
+        if 'instant_effect' in re.sub(r'#[^\n]*', '', units_text) or 'add_equipment_production' in re.sub(r'#[^\n]*', '', units_text):
+            err(f'start 1939: history/units/{unit} must have no starting production (build.py strip_oob_production)')
+    ops = hist[hist.find('name = SOV_alexander_rado') - 300:hist.find('name = SOV_alexander_rado')]
+    if 'has_start_date < 1939.1.1' not in ops:
+        err('start 1939: the vanilla operatives of the history must be made only before 1939 (build.py patch_history)')
+    # what the game knows: upgrades of the agency, goals and rules of the faction, organisations, the idea token of Berzarin
+    def game_text(*parts):
+        return '\n'.join(read(f) for f in glob.glob(os.path.join(game, *parts)))
+    upgrades = game_text('common', 'intelligence_agency_upgrades', '*.txt')
+    for u in set(ST.START_1939_AGENCY_UPGRADES):
+        if not re.search(r'(?m)^\s*%s = \{' % re.escape(u), upgrades):
+            err(f'start 1939: the upgrade of the agency {u} is not in the game')
+    if ST.START_1939_AGENCY_UPGRADES.index('upgrade_form_department') != 0:
+        err('start 1939: upgrade_form_department must come first (the branches of the cipher need it)')
+    goals = game_text('common', 'factions', 'goals', '*.txt')
+    for g in ST.START_1939_FACTION_GOALS:
+        if not re.search(r'(?m)^\s*%s = \{' % re.escape(g), goals):
+            err(f'start 1939: the goal of the faction {g} is not in the game')
+    rules = game_text('common', 'factions', 'rules', '*.txt')
+    for r in ST.START_1939_FACTION_RULES:
+        if not re.search(r'(?m)^\s*%s = \{' % re.escape(r), rules):
+            err(f'start 1939: the rule of the faction {r} is not in the game')
+    mios = game_text('common', 'military_industrial_organization', 'organizations', '*.txt') + game_text('common', 'military_industrial_organization', '*.txt')
+    for line in ST.START_1939_PRODUCTION:
+        _, etype, version, factories, progress, eff, org = line
+        if not (0 <= eff <= 100 and 0 < progress < 1 and factories > 0):
+            err(f'start 1939: the production line {etype} has numbers out of range')
+        if org and not re.search(r'(?m)^\s*%s = \{' % re.escape(org), mios):
+            err(f'start 1939: the organisation {org} of the line {etype} is not in the game')
+    token = ST.START_1939_BERZARIN['advisor']['idea_token']
+    if token in game_text('common', 'characters', '*.txt') or any(token in read(p_) for p_ in glob.glob(os.path.join(MOD, 'common', 'characters', '*.txt'))):
+        err(f'start 1939: the idea token {token} of Berzarin is already in a file of characters')
     if 'sov_yes_pact' not in block or 'add_state_claim = 146' not in block:
         err('start 1939: the pact with Germany and the claims must stay in the history of the Soviet Union')
     spr = read(os.path.join(MOD, 'history', 'countries', 'SPR - Spain.txt'))
@@ -1098,7 +1134,7 @@ def main():
     check_offsite_factories(own)
     check_topbar_button(parsed)
     check_bookmark(parsed, ours_f)
-    check_start(mine, parsed)
+    check_start(mine, parsed, game)
     check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
     check_approved_art()
     check_backgrounds(sprites)

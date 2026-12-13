@@ -1911,6 +1911,7 @@
  pussr.900.t:0 "Hero of the Soviet Union: the draw"
  pussr.900.d:0 "A hidden event: on the second day, with the Soviet Union under the AI, the hero stays or is replaced by one of the pack."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
+ PUSSR_operative_klubkova:0 "Yuliya Klubkova"
 
  # Start: screen of 1939
  PUSSR_start_1939_development_plan_desc:0 "$PUSSR_development_plan_desc$"

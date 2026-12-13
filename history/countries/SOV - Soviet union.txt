@@ -1170,6 +1170,7 @@ add_to_faction = TAN
 if = {
 	limit = {
 		has_dlc = "La Resistance"
+		has_start_date < 1939.1.1 # PUSSR: the scenario of 1939 has the operatives of the save
 	}
 
 	create_operative_leader = {
