@@ -339,6 +339,7 @@ PUSSR_start_1939_sov_effect = {
 		tech_field_hospital = 1
 		tech_logistics_company = 1
 		basic_train = 1
+		armor_tech_1 = 1
 	}
 	# 7. the people: the hero rules (the effect of the mod: flags, the leader, the template of the NKVD, the end of
 	# the paranoia, Beriya, the elections), then Stalin goes (the other way round leaves the party without a leader for a
@@ -409,41 +410,41 @@ PUSSR_start_1939_sov_effect = {
 	195 = { add_extra_state_shared_building_slots = 4 }
 	198 = { add_extra_state_shared_building_slots = 3 }
 	202 = { add_extra_state_shared_building_slots = 3 }
-	203 = { add_extra_state_shared_building_slots = 2 }
-	206 = { add_extra_state_shared_building_slots = 2 }
+	203 = { add_extra_state_shared_building_slots = 3 }
+	206 = { add_extra_state_shared_building_slots = 3 }
 	217 = { add_extra_state_shared_building_slots = 2 }
 	219 = { add_extra_state_shared_building_slots = 4 }
 	220 = { add_extra_state_shared_building_slots = 2 }
 	221 = { add_extra_state_shared_building_slots = 2 }
 	227 = { add_extra_state_shared_building_slots = 2 }
-	193 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	193 = { add_building_construction = { type = industrial_complex level = 9 instant_build = yes } }
+	193 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	195 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
-	198 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	198 = { add_building_construction = { type = industrial_complex level = 8 instant_build = yes } }
+	198 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	202 = { add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
+	203 = { add_building_construction = { type = industrial_complex level = 7 instant_build = yes } }
 	203 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-	203 = { add_building_construction = { type = industrial_complex level = 6 instant_build = yes } }
 	205 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	205 = { add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } }
+	206 = { add_building_construction = { type = industrial_complex level = 6 instant_build = yes } }
 	206 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-	206 = { add_building_construction = { type = industrial_complex level = 5 instant_build = yes } }
 	217 = { add_building_construction = { type = industrial_complex level = 5 instant_build = yes } }
 	219 = { add_building_construction = { type = industrial_complex level = 5 instant_build = yes } }
-	220 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	220 = { add_building_construction = { type = industrial_complex level = 8 instant_build = yes } }
+	220 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	221 = { add_building_construction = { type = industrial_complex level = 6 instant_build = yes } }
 	222 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 	224 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	224 = { add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } }
+	225 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
 	225 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-	225 = { add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
-	227 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
 	227 = { add_building_construction = { type = industrial_complex level = 8 instant_build = yes } }
+	227 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+	242 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
 	242 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-	242 = { add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
-	263 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	263 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
+	263 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	401 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 	PUSSR_leningrad_technopark_effect = yes
 	PUSSR_refresh_region_picks_effect = yes # the regions the focuses build in

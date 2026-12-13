@@ -298,7 +298,7 @@ START_1939_FLAGS = (
     'TUR_soviet_turkish_pact',
 )
 
-# 78 technologies of the save (set_technology)
+# 79 technologies of the save (set_technology)
 START_1939_TECHNOLOGIES = (
     'early_ship_hull_light', 'basic_ship_hull_light', 'basic_depth_charges', 'early_ship_hull_cruiser',
     'basic_ship_hull_cruiser', 'early_ship_hull_heavy', 'early_ship_hull_submarine', 'basic_ship_hull_submarine',
@@ -319,7 +319,7 @@ START_1939_TECHNOLOGIES = (
     'tech_mountaineers', 'support_weapons', 'support_weapons2', 'tech_trucks',
     'motorised_infantry', 'armored_car1', 'tech_support', 'tech_engineers',
     'tech_recon', 'tech_military_police', 'tech_maintenance_company', 'tech_field_hospital',
-    'tech_logistics_company', 'basic_train',
+    'tech_logistics_company', 'basic_train', 'armor_tech_1',
 )
 
 # advisors of the save: the idea tokens of their roles (activate_advisor)
@@ -351,34 +351,34 @@ START_1939_COMINTERN_SECURITY = ('FIN',)  # the slot of the revision of the secu
 # (region, building, levels to add): the save above vanilla 1939 (55 pairs differ, 29 of them up; the rest is the history of the game:
 # the save began in 1936 and never met the blocks of 1938-1939). add_building_construction with instant_build.
 START_1939_BUILDINGS = (
-    (193, 'infrastructure', 1),
     (193, 'industrial_complex', 9),
+    (193, 'infrastructure', 1),
     (195, 'industrial_complex', 4),
-    (198, 'infrastructure', 1),
     (198, 'industrial_complex', 8),
+    (198, 'infrastructure', 1),
     (202, 'industrial_complex', 3),
+    (203, 'industrial_complex', 7),
     (203, 'infrastructure', 1),
-    (203, 'industrial_complex', 6),
     (205, 'infrastructure', 1),
     (205, 'synthetic_refinery', 2),
+    (206, 'industrial_complex', 6),
     (206, 'infrastructure', 1),
-    (206, 'industrial_complex', 5),
     (217, 'industrial_complex', 5),
     (219, 'industrial_complex', 5),
-    (220, 'infrastructure', 1),
     (220, 'industrial_complex', 8),
+    (220, 'infrastructure', 1),
     (221, 'industrial_complex', 6),
     (222, 'industrial_complex', 1),
     (224, 'infrastructure', 1),
     (224, 'synthetic_refinery', 2),
+    (225, 'industrial_complex', 4),
     (225, 'infrastructure', 1),
-    (225, 'industrial_complex', 3),
-    (227, 'infrastructure', 2),
     (227, 'industrial_complex', 8),
+    (227, 'infrastructure', 2),
+    (242, 'industrial_complex', 4),
     (242, 'infrastructure', 1),
-    (242, 'industrial_complex', 3),
-    (263, 'infrastructure', 1),
     (263, 'industrial_complex', 4),
+    (263, 'infrastructure', 1),
     (401, 'industrial_complex', 1),
 )
 
@@ -419,8 +419,8 @@ START_1939_EXTRA_SLOTS = (
     (195, 4),
     (198, 3),
     (202, 3),
-    (203, 2),
-    (206, 2),
+    (203, 3),
+    (206, 3),
     (217, 2),
     (219, 4),
     (220, 2),
