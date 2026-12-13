@@ -66,6 +66,51 @@ def name_loc_rows():
     return rows
 
 
+# ---------------------------------------------------------------- the presets
+def name_codes(word):
+    """The codes of a name written with a capital first letter: Cyrillic 31..63, +100 for the capital."""
+    codes = []
+    for i, ch in enumerate(word):
+        if ch.upper() not in CODE_OF:
+            raise SystemExit(f'PUSSR_identity.py: the letter "{ch}" of "{word}" is not in the alphabet of the keyboard')
+        codes.append(CODE_OF[ch.upper()] + (CAPITAL if i == 0 else 0))
+    return codes
+
+
+def gen_identity_effects():
+    """common/scripted_effects/PUSSR_identity_generated_effects.txt: the three heroes of PRESETS and the draw among them.
+    The alias is written the way the player writes it (the arrays of letter codes), then the look, then the name of the
+    character (PUSSR_apply_hero_name_effect). COUNTRY scope (SOV)."""
+    if sorted(p[0] for p in PRESETS) != [1, 2, 3] or START_1939_PRESET not in (p[0] for p in PRESETS):
+        raise SystemExit('PUSSR_identity.py: PRESETS must have the looks 1, 2 and 3, and START_1939_PRESET one of them')
+    out = [HEADER, '# The pack of the author (13 December 2026): ' + ', '.join(f'{p[1]} {p[2]} (look {p[0]})' for p in PRESETS) + '.',
+           '# Used: the Soviet Union of the AI at the start of any scenario (the draw), the Soviet Union of a human in the',
+           '# scenario of 1939 (the preset %d). Call: PUSSR_init_identity_effect.' % START_1939_PRESET, '']
+    for look, first, last in PRESETS:
+        for word, size, label in ((first, MAX_FIRST, 'first name'), (last, MAX_LAST, 'surname')):
+            if len(word) > size:
+                raise SystemExit(f'PUSSR_identity.py: the {label} "{word}" is longer than {size} letters')
+        out.append('PUSSR_identity_preset_%d_effect = {' % look)
+        for word, array in ((first, 'PUSSR_first'), (last, 'PUSSR_last')):
+            out.append('\tclear_array = %s' % array)
+            out += ['\tadd_to_array = { %s = %d }' % (array, c) for c in name_codes(word)]
+        out += ['\tPUSSR_set_look_%d_effect = yes' % look, '\tPUSSR_apply_hero_name_effect = yes', '}', '']
+    # the draw: the seed is made of the numbers of the country of the human player (his regions and factories), so the draw
+    # differs between countries and not between games of one country (the first throw of a new game is always the same)
+    out += ['PUSSR_identity_random_preset_effect = {',
+            '\tset_temp_variable = { t_seed_days = global.num_days }',
+            '\tset_temp_variable = { t_seed_a = 0 }', '\tset_temp_variable = { t_seed_b = 0 }', '\tset_temp_variable = { t_seed_c = 0 }',
+            '\tevery_country = {', '\t\tlimit = { is_ai = no }',
+            '\t\tadd_to_temp_variable = { t_seed_a = num_owned_states }',
+            '\t\tadd_to_temp_variable = { t_seed_b = num_of_civilian_factories }',
+            '\t\tadd_to_temp_variable = { t_seed_c = num_of_military_factories }', '\t}',
+            '\tPUSSR_lot_seed_effect = yes', '\trandom_list = {', '\t\tseed = PUSSR_lot_seed']
+    for look, first, last in PRESETS:
+        out += ['\t\t1 = { PUSSR_identity_preset_%d_effect = yes }' % look]
+    out += ['\t}', '}', '']
+    return '\n'.join(out)
+
+
 # ---------------------------------------------------------------- scripted localisation
 def gen_name_scripted_loc():
     out = [HEADER,
@@ -104,6 +149,13 @@ LAYOUTS = {
 ROW_SHIFT = (0, 21, 63)           # the rows are staggered like on a real keyboard
 KEYS_Y = 178
 CODE_OF = {ch: code for code, ch in LETTERS.items()}
+
+# ---------------------------------------------------------------- the three heroes of the author (13 December 2026)
+# The pack the game picks from when nobody types an alias: a human plays another country than the Soviet Union (the
+# Soviet Union is the AI's), and the default hero of the scenario of 1939 for a human who plays the Soviet Union. The
+# number of a preset is the number of its look (PUSSR_look_<n>): 1 male, 2 female, 3 robot.
+PRESETS = ((1, 'Веньямин', 'Победоносцев'), (2, 'Алла', 'Первомайская'), (3, 'Клод', 'Дымов'))
+START_1939_PRESET = 2             # Alla Pervomayskaya: the hero of the save of the author
 
 
 def _text(name, x, y, key, width, font='hoi_18mbs', fmt='left', height=24):

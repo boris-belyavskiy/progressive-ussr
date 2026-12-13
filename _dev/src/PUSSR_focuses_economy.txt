@@ -186,7 +186,7 @@ focus = {
 	}
 }
 
-# 27. Abolish the Kolkhozes (35 days; the author, 13 December: was 70)
+# 27. Abolish the Kolkhozes (70 days; the author, 13 December: 35 for a moment, then 70 again)
 focus = {
 	id = PUSSR_abolish_kolkhozes
 	icon = GFX_focus_PUSSR_abolish_kolkhozes
@@ -194,7 +194,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 11
-	cost = 5
+	cost = 10
 
 	ai_will_do = { factor = 0 }
 

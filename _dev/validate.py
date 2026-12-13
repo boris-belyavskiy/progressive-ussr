@@ -24,6 +24,7 @@ from pdx import parse, get, first, walk  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
 import PUSSR_art  # noqa: E402
 import PUSSR_start as ST  # noqa: E402
+import PUSSR_identity as ID  # noqa: E402
 import project  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -423,6 +424,11 @@ def check_bookmark(parsed, ours_f):
     focuses = tuple(k for k, o, v, l in first(entries[0], 'focuses', []))
     if ideas != tuple(ST.SCREEN_1939_IDEAS) or focuses != tuple(ST.SCREEN_1939_FOCUSES) or set(focuses) - set(ours_f):
         err(f'bookmark of 1939: the entry of SOV shows ideas {ideas} and focuses {focuses}, those of PUSSR_start.py expected')
+    spr = [v for k, o, v, l in walk(tree) if k == '"SPR"']
+    if len(spr) != 1 or first(spr[0], 'ideology') != ST.SCREEN_1939_SPAIN_IDEOLOGY or \
+            tuple(k for k, o, v, l in first(spr[0], 'ideas', [])) != tuple(ST.SCREEN_1939_SPAIN_IDEAS) or \
+            tuple(k for k, o, v, l in first(spr[0], 'focuses', [])) != tuple(ST.SCREEN_1939_SPAIN_FOCUSES):
+        err('bookmark of 1939: the entry of "SPR" does not show the Republic of PUSSR_start.py')
     defined = set()
     for p, t in parsed.items():
         if rel(p) == 'common/ideas/PUSSR_start_ideas.txt':
@@ -495,6 +501,31 @@ def check_start(mine, parsed):
             err(f'start 1939: the popularity of {tag} adds to {sum(pop.values())}, 100 expected')
     if sum(v for k, v in ST.SPAIN_REPUBLIC_POPULARITY) != 100:
         err('start 1939: the popularity of the Spanish Republic does not add to 100')
+
+
+def check_identity(own_text):
+    """The hero of the pack and who is asked for the alias (the author, 13 December 2026). The file of the three presets is
+    what the generator says; the init effect asks the windows of nobody but a human of the Soviet Union in the scenario of
+    1936 (the AI gets a draw, a human in 1939 gets the preset of the save); the decisions that change the alias and the look
+    are for a human only."""
+    path = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_identity_generated_effects.txt')
+    have = read(path).replace('\r\n', '\n') if os.path.isfile(path) else ''
+    if have != ID.gen_identity_effects().replace('\r\n', '\n'):
+        err('identity: common/scripted_effects/PUSSR_identity_generated_effects.txt is not what PUSSR_identity.py makes - run build.py')
+    for look, first, last in ID.PRESETS:
+        for word in (first, last):
+            if any(ch.upper() not in ID.CODE_OF for ch in word):
+                err(f'identity: "{word}" has a letter the keyboard does not have')
+    init = own_text.split('PUSSR_init_identity_effect = {')[-1].split('\n}\n')[0] if 'PUSSR_init_identity_effect = {' in own_text else ''
+    order = [init.find(s) for s in ('is_ai = yes', 'PUSSR_identity_random_preset_effect', 'has_start_date > 1939.1.1',
+                                    'PUSSR_identity_preset_%d_effect' % ID.START_1939_PRESET, 'else = {', 'PUSSR_look_window_open')]
+    if min(order) < 0 or order != sorted(order):
+        err('identity: PUSSR_init_identity_effect must be: the AI - a draw; a start after 1939.1.1 - the preset of the save; '
+            'else (1936, a human) - the windows')
+    for decision in ('PUSSR_change_alias', 'PUSSR_change_look'):
+        m = re.search(r'\t%s = \{.*?\n\t\}' % decision, read(os.path.join(MOD, 'common', 'decisions', 'PUSSR_decisions.txt')), re.S)
+        if not m or 'visible = {\n\t\t\tis_ai = no' not in m.group(0).replace('\r\n', '\n') or 'cost = 0' not in m.group(0):
+            err(f'identity: the decision {decision} must be free and visible to a human only')
 
 
 def check_test_hooks(ours):
@@ -1039,6 +1070,7 @@ def main():
     check_topbar_button(parsed)
     check_bookmark(parsed, ours_f)
     check_start(mine, parsed)
+    check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
     check_approved_art()
     check_backgrounds(sprites)
 

@@ -472,16 +472,17 @@ bookmarks = {
 		"SPR"={
 			minor = yes
 			history = "SPAIN_BLITZKRIEG_DESC"
-			ideology = fascism
+			ideology = democratic
 			version = base_game
 			ideas = {
-				SPA_carlism_4
-				SPA_recovering_from_civil_war
+				SOV_soviet_advisors_spr
+				SPR_oppose_the_communists
+				SPA_recovering_from_civil_war_2
 			}
 			focuses = {
-				SPA_expand_the_axis_gold_trade
-				SPA_the_spanish_miracle
-				SPA_retake_gibraltar
+				SPR_expand_soviet_aid
+				SPR_experiences_from_the_civil_war
+				SPR_rebuild_the_nation
 			}
 		}
 		

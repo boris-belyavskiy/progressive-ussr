@@ -3,6 +3,30 @@ names from the dynamic modifiers they stand for (`name =` in common/ideas/PUSSR_
 description by the key of the idea itself, so the descriptions are written here, after those of the modifiers.
 """
 
+# Texts of the game itself that the mod writes again: build.py puts them in the files of a folder "replace" (russian and
+# english), which override the keys of the game. The screen of 1939: the entry of Spain (the author, 13 December 2026: "the
+# help of the USSR was enough, the Republic won; the balance of democrats and communists is fragile, the country is weak
+# after the civil war"). The entry of the Soviet Union keeps the text of the game (it is about foreign policy).
+REPLACE_VANILLA = {
+    'russian': {
+        'SPAIN_BLITZKRIEG_DESC':
+            'Гражданская война закончилась победой Республики. Помощи из СССР — советников, оружия и добровольцев — хватило, '
+            'чтобы остановить националистов, и правительство Асаньи удержало страну.\\n\\nНо победа хрупкая. Баланс между '
+            'демократами и коммунистами в правительстве шаткий: союз, рождённый войной с фашизмом, держится на общем враге. '
+            'Страна истощена, промышленность и армия разорены, а Европа уже готовится к новой, куда более кровавой войне. '
+            'Республике нужно залечить раны и не дать партнёрам по коалиции расколоть её.',
+    },
+    'english': {
+        'SPAIN_BLITZKRIEG_DESC':
+            'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
+            'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'
+            '\\n\\nBut the victory is fragile. The balance between the democrats and the communists in the government is '
+            'delicate: the alliance born of the war against fascism rests on a common enemy. The country is drained, its '
+            'industry and army are in ruins, and Europe is already preparing for a new and far bloodier war. The Republic '
+            'must heal its wounds without letting its coalition partners tear it apart.',
+    },
+}
+
 SECTIONS = [
     ('Start: screen of 1939', [
         ('PUSSR_start_1939_development_plan_desc', '$PUSSR_development_plan_desc$', '$PUSSR_development_plan_desc$'),

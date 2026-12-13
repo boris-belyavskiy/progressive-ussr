@@ -17,6 +17,15 @@ SCREEN_1939_IDEAS = ('SOV_politicized_military', 'PUSSR_start_1939_development_p
                      'PUSSR_start_1939_soviet_solidarity')
 SCREEN_1939_FOCUSES = ('PUSSR_cultural_hegemony', 'PUSSR_privatise_large_industry', 'PUSSR_new_army_doctrine')
 
+# The Spanish entry of the screen of 1939 (the author, 13 December): the Republic won, so the entry shows it - three of the
+# spirits the Republic has in the save (the Soviet advisors, the opposition to the communists - the fragile balance,
+# the recovery from the war) and the three focuses open after the democratic focuses of the save: political (more
+# Soviet aid), army (the experience of the civil war), economy (rebuilding the nation). The text of the entry -
+# PUSSR_loc_start.py (REPLACE_VANILLA, the key SPAIN_BLITZKRIEG_DESC).
+SCREEN_1939_SPAIN_IDEOLOGY = 'democratic'
+SCREEN_1939_SPAIN_IDEAS = ('SOV_soviet_advisors_spr', 'SPR_oppose_the_communists', 'SPA_recovering_from_civil_war_2')
+SCREEN_1939_SPAIN_FOCUSES = ('SPR_expand_soviet_aid', 'SPR_experiences_from_the_civil_war', 'SPR_rebuild_the_nation')
+
 
 # ---------------------------------------------------------------- the world of the save (Spain)
 # In the save the Spanish Civil War ended in a victory of the Republic (global flags republican_victory and
