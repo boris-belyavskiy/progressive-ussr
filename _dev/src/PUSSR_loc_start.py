@@ -6,12 +6,16 @@ description by the key of the idea itself, so the descriptions are written here,
 # Texts of the game itself that the mod writes again: build.py puts them in the files of a folder "replace" (russian and
 # english), which override the keys of the game. The screen of 1939: the entry of Spain (the author, 13 December 2026: "the
 # help of the USSR was enough, the Republic won; the balance of democrats and communists is fragile, the country is weak
-# after the civil war"). The entry of the Soviet Union keeps the text of the game (it is about foreign policy).
-# The line "Government" of the screen of 1939 is not written here: a key of the game is one for every start (communism_desc of 1936 must stay
-# "Totalitarian Regime"), the screen does not process scripted texts, and the field ideology of the bookmark does not change the line (the author,
-# 14 December 2026: all three tried). See rules/start.md.
+# after the civil war"). The entry of the Soviet Union: the vanilla text (it is about foreign policy) with one new sentence in front (see below).
+# The line "Government" of the screen of 1939 cannot be "Democratic State" (the author, 14 December 2026): the game writes it by the ideology of the ruling party
+# (communism_desc, one key for every start), the screen does not process scripted texts, and the field ideology of the bookmark does not change it; the
+# architect: the vanilla USA with communists says the same. So the first sentence of the historical note of the Soviet Union of 1939 says it (SOV_BLITZKRIEG_DESC,
+# the key exists only in the bookmark of 1939); the rest is the vanilla text word for word (validate.py compares it with the game). See rules/start.md.
 REPLACE_VANILLA = {
     'russian': {
+        'SOV_BLITZKRIEG_DESC':
+            'Советский Союз — демократическое государство. Сталин отстранён от власти, ВКП(б) правит по воле избирателей, а следующие выборы назначены на декабрь 1940 года.\\n\\n'
+            'Своей поддержкой Мануэля Асаньи и «Второй испанской республики» в ходе гражданской войны в Испании Советский Союз ясно продемонстрировал, в каких отношениях он находится с Италией и Германией. Одержав победу над Японией в нескольких приграничных конфликтах, Советский Союз укрепил свои позиции, и теперь никакое государство в одиночку не готово ему противостоять.\\n\\nДоговоренность с Германией о разделе стран Балтии и Польши становится на этом этапе особенно актуальной.',
         'SPAIN_BLITZKRIEG_DESC':
             'Гражданская война закончилась победой Республики. Помощи из СССР — советников, оружия и добровольцев — хватило, '
             'чтобы остановить националистов, и правительство Асаньи удержало страну.\\n\\nНо победа хрупкая. Баланс между '
@@ -20,6 +24,9 @@ REPLACE_VANILLA = {
             'Республике нужно залечить раны и не дать партнёрам по коалиции расколоть её.',
     },
     'english': {
+        'SOV_BLITZKRIEG_DESC':
+            'The Soviet Union is a democratic state. Stalin has been removed from power, the All-Union Communist Party governs by the will of the voters, and the next elections are set for December 1940.\\n\\n'
+            "Supporting Manuel Azaña and the 'Second Spanish Republic' during the Spanish Civil War has clearly shown where the Soviet Union stands in relation to Italy and Germany. Victorious over the Japanese army in several recent border conflicts, the Soviet Union currently seems a power too major for any single country to oppose. \\n\\nThe promise made by Germany to partition the Baltic States and Poland is welcome at this time.",
         'SPAIN_BLITZKRIEG_DESC':
             'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
             'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'

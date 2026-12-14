@@ -530,8 +530,17 @@ def check_start(mine, parsed, game):
     last_block = hist.rstrip().rfind('\n1939.1.1 = {')
     if hist.count('PUSSR_start_1939_history_effect = yes') != 1 or last_block < 0 or 'PUSSR_start_1939_history_effect = yes' not in hist[last_block:]:
         err('start 1939: history/countries/SOV - Soviet union.txt must call PUSSR_start_1939_history_effect once, in its last block 1939.1.1')
-    # the line "Government" of the screen follows the ideology of the entry of the bookmark (bookmark check above); the key communism_desc is
-    # one for every start and stays vanilla (1936: "Totalitarian Regime"); the screen does not process a scripted text (it showed the raw call)
+    # the line "Government" of the screen of 1939 cannot be "Democratic State"; the historical note of the Soviet Union of 1939 says it in its first sentence
+    # (14 December 2026) and goes on with the vanilla text word for word: the check compares it with the text of the game (a game update may change it)
+    for lang in ('russian', 'english'):
+        van = re.search(r'(?m)^ SOV_BLITZKRIEG_DESC: "(.*)"\s*$', read(os.path.join(game, 'localisation', lang, f'bookmarks_l_{lang}.yml')))
+        rep = read(os.path.join(MOD, 'localisation', lang, 'replace', f'PUSSR_vanilla_fixes_l_{lang}.yml'))
+        mine_desc = re.search(r'(?m)^ SOV_BLITZKRIEG_DESC: "(.*)"\s*$', rep)
+        if not van or not mine_desc:
+            err(f'start 1939: SOV_BLITZKRIEG_DESC not found in the game or in the {lang} replace file')
+        elif not mine_desc.group(1).endswith('\\n\\n' + van.group(1)) or mine_desc.group(1).count('\\n\\n') < 2:
+            err(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC must be one new sentence, a blank line and the vanilla text word for word (the game text changed?)')
+    # the key communism_desc is one for every start and stays vanilla (1936: "Totalitarian Regime"); the screen does not process a scripted text
     if os.path.isfile(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')):
         err('start 1939: PUSSR_start_scripted_loc.txt must not exist (the screen shows a scripted text raw)')
     for lang in ('russian', 'english'):
