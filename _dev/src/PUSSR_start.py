@@ -19,6 +19,11 @@ SCREEN_1939_FOCUSES = ('PUSSR_cultural_hegemony', 'PUSSR_privatise_large_industr
 # the leader of the Soviet Union on that screen: Alla Pervomayskaya, the hero of the save (the author, 13 December). The
 # history of 1939 makes this character the leader, the start effect retires her; the bookmark names her portrait too
 SCREEN_1939_PORTRAIT = 'SOV_PUSSR_hero_screen'   # common/characters/PUSSR_start_characters.txt
+# The line "Government" of the screen of 1939 (the author, 14 December: "Democratic State" in 1939 only; in 1936 Stalin rules and it stays
+# "Totalitarian Regime"). The one thing a bookmark has that tells the two screens apart is the field ideology of the entry: the Soviet entry of
+# 1939 gets the ideology of the democracies, so the line is the vanilla democratic_desc. The key communism_desc stays vanilla. The history (the
+# ruling party, the leader, the party name) is not touched. Not proven by the files (architect, 14 December): see rules/start.md
+SCREEN_1939_SOV_IDEOLOGY = 'democratic'
 
 # The Spanish entry of the screen of 1939 (the author, 13 December): the Republic won, so the entry shows it - three of the
 # spirits the Republic has in the save (the Soviet advisors, the opposition to the communists - the fragile balance,

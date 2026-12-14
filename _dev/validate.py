@@ -426,6 +426,13 @@ def check_bookmark(parsed, ours_f):
         err(f'bookmark of 1939: the entry of SOV shows ideas {ideas} and focuses {focuses}, those of PUSSR_start.py expected')
     if first(entries[0], 'override_leader_portrait') != ST.SCREEN_1939_PORTRAIT:
         err(f'bookmark of 1939: the entry of SOV must show the portrait {ST.SCREEN_1939_PORTRAIT} (override_leader_portrait)')
+    # the line "Government" (the author, 14 December 2026): democratic in 1939 only, communism in both entries of 1936
+    if first(entries[0], 'ideology') != ST.SCREEN_1939_SOV_IDEOLOGY:
+        err(f'bookmark of 1939: the entry of SOV must have ideology = {ST.SCREEN_1939_SOV_IDEOLOGY} (the line "Government" of the screen)')
+    tree36 = parsed.get(os.path.join(MOD, 'common', 'bookmarks', 'the_gathering_storm.txt'), [])
+    for k, o, v, l in walk(tree36):
+        if k == '"SOV"' and first(v, 'ideology') != 'communism':
+            err('bookmark of 1936: the entries of "SOV" must keep ideology = communism (Stalin rules: "Totalitarian Regime")')
     spr = [v for k, o, v, l in walk(tree) if k == '"SPR"']
     if len(spr) != 1 or first(spr[0], 'ideology') != ST.SCREEN_1939_SPAIN_IDEOLOGY or \
             tuple(k for k, o, v, l in first(spr[0], 'ideas', [])) != tuple(ST.SCREEN_1939_SPAIN_IDEAS) or \
@@ -527,14 +534,14 @@ def check_start(mine, parsed, game):
     last_block = hist.rstrip().rfind('\n1939.1.1 = {')
     if hist.count('PUSSR_start_1939_history_effect = yes') != 1 or last_block < 0 or 'PUSSR_start_1939_history_effect = yes' not in hist[last_block:]:
         err('start 1939: history/countries/SOV - Soviet union.txt must call PUSSR_start_1939_history_effect once, in its last block 1939.1.1')
-    # the line "Government" of the screen is the text of the democracies (the author, 14 December 2026: the screen does not process a scripted
-    # text, it showed the raw call): communism_desc is written again as plain text; there is no scripted text of the start any more
+    # the line "Government" of the screen follows the ideology of the entry of the bookmark (bookmark check above); the key communism_desc is
+    # one for every start and stays vanilla (1936: "Totalitarian Regime"); the screen does not process a scripted text (it showed the raw call)
     if os.path.isfile(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')):
         err('start 1939: PUSSR_start_scripted_loc.txt must not exist (the screen shows a scripted text raw)')
-    for lang, words in (('russian', 'Демократическое государство'), ('english', 'Democratic State')):
+    for lang in ('russian', 'english'):
         rep = read(os.path.join(MOD, 'localisation', lang, 'replace', f'PUSSR_vanilla_fixes_l_{lang}.yml'))
-        if f' communism_desc: "{words}"' not in rep:
-            err(f'start 1939: the {lang} replace file must write communism_desc as "{words}"')
+        if ' communism_desc' in rep:
+            err(f'start 1939: the {lang} replace file must not write communism_desc again (it is one for 1936 and 1939)')
         own_loc = read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))
         for key in (f'{ST.SCREEN_1939_PORTRAIT}_override_instant', f'{ST.SCREEN_1939_PORTRAIT}_override_delayed'):
             if f' {key}:' not in own_loc:

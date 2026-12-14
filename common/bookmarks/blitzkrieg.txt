@@ -109,7 +109,7 @@ bookmarks = {
 		}
 		SOV = {
 			history = SOV_BLITZKRIEG_DESC
-			ideology = communism
+			ideology = democratic
 			version = base_game
 			override_leader_portrait = SOV_PUSSR_hero_screen
 			ideas = {

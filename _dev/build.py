@@ -999,10 +999,12 @@ def patch_bookmark_1939(text, ver):
         raise SystemExit(f'blitzkrieg.txt: the entry of SOV found {found} times, 1 expected - vanilla changed?')
     # the portrait of the Soviet Union: Alla Pervomayskaya (the author, 13 December), as vanilla shows the Emperor for Japan
     sov = re.compile(r'(?ms)^\t\tSOV = \{.*?^\t\t\}\n').findall(text)
-    if len(sov) != 1 or sov[0].count('\t\t\tversion = base_game\n') != 1:
+    if len(sov) != 1 or sov[0].count('\t\t\tversion = base_game\n') != 1 or sov[0].count('\t\t\tideology = communism\n') != 1:
         raise SystemExit('blitzkrieg.txt: the entry of SOV not found as expected - vanilla changed?')
+    # the ideology of the entry (14 December: the line "Government" of the screen of 1939 is "Democratic State", 1936 stays vanilla)
     text = text.replace(sov[0], sov[0].replace('\t\t\tversion = base_game\n',
-                                               f'\t\t\tversion = base_game\n\t\t\toverride_leader_portrait = {ST.SCREEN_1939_PORTRAIT}\n'))
+                                               f'\t\t\tversion = base_game\n\t\t\toverride_leader_portrait = {ST.SCREEN_1939_PORTRAIT}\n')
+                        .replace('\t\t\tideology = communism\n', f'\t\t\tideology = {ST.SCREEN_1939_SOV_IDEOLOGY}\n'))
     # the entry of Spain: the Republic won (the author, 13 December): its ideology, three spirits and three focuses
     entry = re.compile(r'(?ms)^\t\t"SPR"=\{.*?^\t\t\}\n')
     spr = entry.findall(text)
