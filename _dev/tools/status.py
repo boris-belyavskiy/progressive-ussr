@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import project as P  # noqa: E402
+import records as R  # noqa: E402
 import spec as S  # noqa: E402
 
 PATH_EXT = ('.md', '.docx', '.pptx', '.py', '.sh', '.txt', '.png', '.jpg', '.json', '.yml', '.gui', '.gfx',
@@ -26,6 +27,13 @@ STATUSES = (('открыто', 'открыт'), ('принято молча', '�
 ART_STATUSES = (('не начато', 'не начат'), ('нарисовано', 'нарисован'), ('одобрено', 'одобрен'),
                 ('в моде', 'в моде'), ('отложено', 'отложен'))
 ART_NEEDS_FILE = ('нарисовано', 'одобрено', 'в моде')
+# Every pack file of the journal written from this day on names the advice of the strong model it was built on
+# (the line "Совет сильной модели: ..."): packs planned by the working model alone were the trouble of December 2026.
+ADVICE_SINCE = '2026-12-14'
+ADVICE_LINE = re.compile(r'^[\s*_>-]*совет сильной модели[\s*_]*:\s*(.*)$', re.IGNORECASE | re.MULTILINE)
+# new files in these places mean new mechanics (texts, pictures, tests, tools and translations do not)
+LOGIC_DIRS = ('common/', 'events/', 'history/', 'interface/', '_dev/src/')
+NOT_LOGIC = ('_dev/src/PUSSR_loc', '_dev/src/PUSSR_art', '_dev/src/lang/')
 
 
 def read(path):
@@ -116,7 +124,8 @@ def bridge(design):
             lines.append(f'  {title}: {rel(path)}' + (' — ' + register_counts(path) if name == 'questions' else ''))
     art = P.role('art')
     if art:
-        rows = [r for r in table_rows(art, ART_STATUSES) if 'файл' in r[1]]  # not the legend of the statuses
+        # the rows "в моде" live in the archive file (records.py archive); they are counted and checked all the same
+        rows = [(status, cells) for status, cells, _place in R.rows('art') if 'файл' in cells]
         lines.append(f'  Перечень графики: {rel(art)} — ' + counts_line(rows, ART_STATUSES))
         have = {os.path.basename(k).lower() for k in P.pictures(S.PIC_EXT)}
         vanilla_refs = {cells['файл'].strip('`* ') for status, cells in rows if status in ART_NEEDS_FILE}
@@ -148,6 +157,7 @@ def bridge(design):
         lines.append(f'  Журнал: {rel(journal)} — последняя запись: {last}')
         if not any(f.startswith('_') for f in os.listdir(journal)):
             warn.append('в папке журнала нет образца записи (файл, имя которого начинается с подчёркивания)')
+        warn += advice(journal, entries)
     else:
         lines.append('  Журнал: папка не найдена')
         warn.append('папка журнала не найдена в папке замысла')
@@ -185,7 +195,37 @@ def counts_line(rows, statuses):
 
 
 def register_counts(path):
-    return counts_line(table_rows(path, STATUSES), STATUSES)
+    """Counts of the register of questions, its archive file included; the closed rows that still sit in the
+    working file are named, so that somebody runs records.py archive."""
+    rows = R.rows('questions')
+    line = counts_line([(status, cells) for status, cells, _place in rows], STATUSES)
+    closed = R.REGISTERS['questions'][1]
+    stay = sum(1 for status, _cells, place in rows if place == 'working' and status in closed)
+    return line + (f' (закрытых строк в рабочем файле: {stay} — records.py archive)' if stay else '')
+
+
+def advice(journal, entries):
+    """Pack files of the journal that do not say which advice of the strong model the pack was built on, and
+    the newest one that says "не нужен" although new files of mechanics appeared since its date."""
+    warn = []
+    dated = sorted((f for f in entries if f[:10] >= ADVICE_SINCE and re.match(r'\d{4}-\d{2}-\d{2}', f)), reverse=True)
+    silent = [f for f in dated if not ADVICE_LINE.search(read(os.path.join(journal, f)))]
+    if silent:
+        warn.append('в файле пака нет строки «Совет сильной модели: …» (кого спросили и о чём, или «не нужен» с '
+                    'причиной из закрытого списка AGENTS.md): ' + '; '.join(silent[:5]))
+    if dated and dated[0] not in silent:
+        said = ADVICE_LINE.search(read(os.path.join(journal, dated[0]))).group(1).lower()
+        if said.startswith('не нуж'):
+            since = dated[0][:10] + 'T00:00'
+            _rc, added = git('log', f'--since={since}', '--diff-filter=A', '--name-only', '--format=')
+            _rc, build = git('log', f'--since={since}', '--format=%h', '--', '_dev/build.py')
+            new = sorted({f for f in added.splitlines() if f.startswith(LOGIC_DIRS) and not f.startswith(NOT_LOGIC)})
+            if new or build.strip():
+                what = (f'новые файлы механики ({", ".join(new[:4])}{" …" if len(new) > 4 else ""})' if new else '') \
+                    + (' и ' if new and build.strip() else '') + ('правки build.py' if build.strip() else '')
+                warn.append(f'в «{dated[0]}» записано, что совет сильной модели не нужен, а с этой даты в коде '
+                            f'{what}: это новая механика — показать сделанное роли architect и записать её ответ')
+    return warn
 
 
 def leftovers():
@@ -221,6 +261,7 @@ def instruction_files(design):
         files += glob.glob(os.path.join(design, '.claude', 'agents', '*.md'))
     # the README in the root of the mod is for the players (example paths), it is not checked
     files += [os.path.join(P.DEV, 'README.md'), os.path.join(P.DEV, 'tests', 'README.md')]
+    files += sorted(glob.glob(os.path.join(P.DEV, 'rules', '*.md')))
     return [f for f in files if f and os.path.isfile(f)]
 
 

@@ -890,6 +890,21 @@ def ev_one(k, v, completed, flags, tree):
     return True  # has_game_rule (default HIDE), has_dlc, ...
 
 
+def check_translations():
+    """Translations into the other languages of the game (_dev/tools/translate.py): a stored translation must
+    keep every piece of script of its source text, and every started language must have its file built."""
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    import translate
+    bad, notes = translate.problems()
+    for m in bad:
+        err(m)
+    for m in notes:
+        warn(m)
+    for lang in translate.started():
+        if not os.path.isfile(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')):
+            err(f'language {lang} is started but its file is not built: run make_loc.py')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', default=DEFAULT_GAME)
@@ -1142,6 +1157,7 @@ def main():
     check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
     check_approved_art()
     check_backgrounds(sprites)
+    check_translations()
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
     defined = set()
