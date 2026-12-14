@@ -371,8 +371,8 @@ set_stability = 0.5
 			elections_allowed = no
 		}
 		set_popularities = {
-			democratic = 67
-			communism = 33
+			democratic = 50
+			communism = 50
 		}
 		add_ideas = {
 			SPR_oppose_the_communists
@@ -448,8 +448,8 @@ set_stability = 0.5
 			elections_allowed = no
 		}
 		set_popularities = {
-			democratic = 67
-			communism = 33
+			democratic = 50
+			communism = 50
 		}
 		add_ideas = {
 			SPR_oppose_the_communists

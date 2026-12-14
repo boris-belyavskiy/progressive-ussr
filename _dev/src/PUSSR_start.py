@@ -62,7 +62,10 @@ START_1939_FACTION_RULES = ('joining_rule_non_fascist', 'war_declaration_rule_in
 # the intelligence agency (La Resistance): the historical name and logo, the upgrades in the order the branches need them
 START_1939_AGENCY_UPGRADES = ('upgrade_form_department', 'upgrade_decryption_boost', 'upgrade_decryption_boost', 'upgrade_crypto_strength',
                               'upgrade_blueprint_stealing', 'upgrade_economy_civilian', 'upgrade_passive_defense', 'upgrade_passive_defense')
-# (name, portrait, traits, nationalities, gender, straight into the agency); the history of 1939 no longer creates the vanilla four
+# (name, portrait, traits, nationalities, gender, straight into the agency); the history of 1939 no longer creates the vanilla four.
+# The operatives are made by the history now (14 December: the player sees them at the first frame). The agency has 3 slots at the start (the run
+# of 13 December), so only the first START_1939_OPERATIVES_STRAIGHT of the "straight" ones go into it, the rest wait in the list of the spy master
+START_1939_OPERATIVES_STRAIGHT = 3
 START_1939_OPERATIVES = (
     ('SOV_alexander_rado', 'GFX_portrait_alexander_rado', ('operative_natural_orator',), ('SOV', 'HUN'), 'male', False),
     ('SOV_kim_philby', 'GFX_portrait_kim_philby', ('operative_double_agent', 'operative_infiltrator', 'operative_escape_artist'), ('SOV', 'ENG'), 'male', True),
@@ -113,7 +116,8 @@ SPAIN_REPUBLIC_IDEAS = (
 SPAIN_TIMED_IDEAS = (('SOV_soviet_advisors_spr', 429),)
 SPAIN_NO_LAR_SKIP_IDEAS = ('SPR_compania_telefonica_nacional',)   # allowed only with "La Resistance" (spain_republic.txt)
 SPAIN_REMOVE_IDEAS = ('SPA_carlism_1',)   # the Carlist spirit of the start of 1936 (the save has none)
-SPAIN_REPUBLIC_POPULARITY = (('democratic', 67), ('communism', 33))   # the save: 67.015 / 32.985
+# the author, 14 December 2026: "50% communists, 50% democrats in power, as I asked by the save" (the first reading of the save gave 67 / 33)
+SPAIN_REPUBLIC_POPULARITY = (('democratic', 50), ('communism', 50))
 SPAIN_GLOBAL_FLAGS = ('republican_victory', 'SPR_democrats_won')
 SPAIN_LEADER = 'SPR_manuel_azana'   # Azana, conservatism (the vanilla event LAR_Spain.255-275)
 

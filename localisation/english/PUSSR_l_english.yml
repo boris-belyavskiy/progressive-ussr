@@ -1911,6 +1911,10 @@
  pussr.900.t:0 "Hero of the Soviet Union: the draw"
  pussr.900.d:0 "A hidden event: on the second day, with the Soviet Union under the AI, the hero stays or is replaced by one of the pack."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+20%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_delayed:0 ""
+ PUSSR_government_soviet_democracy:0 "Soviet Democracy"
+ PUSSR_government_communism_default:0 "Totalitarian Regime"
  PUSSR_operative_klubkova:0 "Yuliya Klubkova"
 
  # Start: screen of 1939

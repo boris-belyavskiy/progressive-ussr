@@ -1908,3 +1908,9 @@ if = {
 		}
 	}
 }
+
+# PUSSR: start of 1939 - the state of the save that the player sees at the first frame (the effect is generated:
+# common/scripted_effects/PUSSR_start_generated_effects.txt)
+1939.1.1 = {
+	PUSSR_start_1939_history_effect = yes
+}

@@ -4,6 +4,26 @@
 # lines "PUSSRTEST ZX ok: ..." and "PUSSRTEST ZX ERROR: ...". Also logged: the name of the hero, the leader, the date.
 # Then the error log (error.log): look for the words equipment, operative, upgrade, faction, advisor, variant, PUSSR_start.
 on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_start_date > 1939.1.1 }
+				SOV = {
+					# the first frame: the history of the country has been applied, on_startup of the scenario may not have run yet; all of this
+					# must already stand (14 December 2026: the player must not wait for the first day)
+					log = "PUSSRTEST ZX [GetDateText] first frame: factories civilian [?THIS.num_of_civilian_factories|0], military [?THIS.num_of_military_factories|0]"
+					if = { limit = { has_global_flag = PUSSR_start_1939_history } log = "PUSSRTEST ZX ok: first frame: the history effect has run" } else = { log = "PUSSRTEST ZX ERROR: first frame: the history effect has not run" }
+					if = { limit = { 195 = { PUSSR_socioeconomic_facility > 0 } } log = "PUSSRTEST ZX ok: first frame: the complex stands in Leningrad" } else = { log = "PUSSRTEST ZX ERROR: first frame: no complex in Leningrad" }
+					if = { limit = { 217 = { PUSSR_ntk_park > 0 } } log = "PUSSRTEST ZX ok: first frame: the park stands in Volgograd" } else = { log = "PUSSRTEST ZX ERROR: first frame: no park in Volgograd" }
+					if = { limit = { has_tech = PUSSR_ntk_park_tech } log = "PUSSRTEST ZX ok: first frame: the technology of the park" } else = { log = "PUSSRTEST ZX ERROR: first frame: no technology of the park" }
+					if = { limit = { has_tech = armor_tech_1 } log = "PUSSRTEST ZX ok: first frame: the technologies are set" } else = { log = "PUSSRTEST ZX ERROR: first frame: the technologies are not set" }
+					if = { limit = { has_intelligence_agency = yes } log = "PUSSRTEST ZX ok: first frame: the agency exists" } else = { log = "PUSSRTEST ZX ERROR: first frame: no agency" }
+					if = { limit = { has_done_agency_upgrade = upgrade_form_department } log = "PUSSRTEST ZX ok: first frame: agency upgrades" } else = { log = "PUSSRTEST ZX ERROR: first frame: no agency upgrades" }
+					if = { limit = { has_country_flag = PUSSR_sp_park_end } log = "PUSSRTEST ZX ok: first frame: the project Park is closed" } else = { log = "PUSSRTEST ZX ERROR: first frame: the project Park is not closed" }
+				}
+			}
+		}
+	}
 	on_daily_SOV = {
 		effect = {
 			if = {
@@ -61,25 +81,22 @@ on_actions = {
 				if = { limit = { has_done_agency_upgrade = upgrade_form_department } log = "PUSSRTEST ZX ok: agency: form_department" } else = { log = "PUSSRTEST ZX ERROR: agency: form_department" }
 				if = { limit = { has_done_agency_upgrade = upgrade_decryption_boost } log = "PUSSRTEST ZX ok: agency: decryption_boost done (2 calls = 2 levels)" } else = { log = "PUSSRTEST ZX ERROR: agency: decryption_boost done (2 calls = 2 levels)" }
 				if = { limit = { NOT = { has_done_agency_upgrade = upgrade_passive_defense } } log = "PUSSRTEST ZX ok: agency: passive_defense NOT done (2 of 4 levels)" } else = { log = "PUSSRTEST ZX ERROR: agency: passive_defense NOT done (2 of 4 levels)" }
-				# the count of the operatives cannot be read in the stand (the triggers num_of_operatives and any_operative_leader gave 0 after the vanilla call too): look at the agency window
-				# diagnostics of the first run (13 December): the facility of Leningrad, the operatives, the popularity of Estonia
+				# the operatives are made by the history now (14 December): the count cannot be read in the stand (the triggers num_of_operatives and
+				# any_operative_leader gave 0 after the vanilla call too), so look at the agency window; the numbers below are diagnostics only
 				log = "PUSSRTEST ZX diag: operatives [?THIS.num_of_operatives|0], slots [?THIS.num_operative_slots|0], free [?THIS.num_free_operative_slots|0]"
-				if = { limit = { has_intelligence_agency = yes } log = "PUSSRTEST ZX diag: the agency exists" }
-				else = { log = "PUSSRTEST ZX diag: NO agency" }
+				if = { limit = { has_intelligence_agency = yes } log = "PUSSRTEST ZX ok: the agency exists" } else = { log = "PUSSRTEST ZX ERROR: NO agency" }
 				if = { limit = { any_operative_leader = { always = yes } } log = "PUSSRTEST ZX diag: any_operative_leader: yes" }
 				else = { log = "PUSSRTEST ZX diag: any_operative_leader: none" }
 				every_operative = { log = "PUSSRTEST ZX diag: operative [THIS.GetName]" }
-				if = { limit = { has_country_flag = PUSSR_start_1939_operatives_done } log = "PUSSRTEST ZX diag: the hook of the operatives has run" }
-				else = { log = "PUSSRTEST ZX diag: the hook of the operatives has NOT run" }
-				# the experiment: the way vanilla makes an operative (lar_agent_recruitment_decisions.txt), then the way of the mod, one by one
-				create_operative_leader = { bypass_recruitment = yes nationalities = { SOV } }
-				log = "PUSSRTEST ZX diag: after the vanilla call: operatives [?THIS.num_of_operatives|0], free [?THIS.num_free_operative_slots|0]"
-				create_operative_leader = { name = SOV_richard_sorge GFX = GFX_portrait_richard_sorge traits = { operative_well_groomed } nationalities = { SOV GER } gender = male bypass_recruitment = yes }
-				log = "PUSSRTEST ZX diag: after the call with the name: operatives [?THIS.num_of_operatives|0], free [?THIS.num_free_operative_slots|0]"
-				create_operative_leader = { name = PUSSR_operative_klubkova traits = { operative_seducer } nationalities = { SOV } gender = female bypass_recruitment = yes }
-				log = "PUSSRTEST ZX diag: after the call with the key of a name: operatives [?THIS.num_of_operatives|0], free [?THIS.num_free_operative_slots|0]"
 				if = { limit = { has_character = SOV_kim_philby } log = "PUSSRTEST ZX diag: has_character SOV_kim_philby" }
 				else = { log = "PUSSRTEST ZX diag: no character SOV_kim_philby" }
+				# the history made it all (14 December): the global flag of the history effect, no late building of the complex, the factories counted
+				if = { limit = { has_global_flag = PUSSR_start_1939_history } log = "PUSSRTEST ZX ok: the history effect has run (global flag)" } else = { log = "PUSSRTEST ZX ERROR: the history effect has not run" }
+				if = { limit = { has_global_flag = PUSSR_start_1939_facility_late } log = "PUSSRTEST ZX ERROR: the complex of Leningrad was built late, by the daily hook (the history did not manage)" }
+				else = { log = "PUSSRTEST ZX ok: the complex of Leningrad was not built late" }
+				log = "PUSSRTEST ZX diag: factories: civilian [?THIS.num_of_civilian_factories|0], military [?THIS.num_of_military_factories|0], dockyards [?THIS.num_of_naval_factories|0]"
+				if = { limit = { has_tech = PUSSR_socioeconomic_facility_tech } log = "PUSSRTEST ZX ok: the technology of the complex" } else = { log = "PUSSRTEST ZX ERROR: the technology of the complex" }
+				if = { limit = { 195 = { PUSSR_socioeconomic_facility > 0 } has_character = SOV_PUSSR_sergey_lebedev } log = "PUSSRTEST ZX diag: the complex stands, Lebedev is hired (his place in it is the engine's: no command puts a scientist in a complex)" }
 				195 = {
 					if = { limit = { PUSSR_state_has_facility = yes } log = "PUSSRTEST ZX diag: Leningrad has a facility" }
 					else = { log = "PUSSRTEST ZX diag: Leningrad has no facility" }

@@ -20,3 +20,4 @@
   с верфями — `num_of_owned_factories`. `validate.py` не пускает `num_of_factories` в фокусы (05.12.2026).
 - `has_available_idea_with_traits` считает доступной и идею без блока `available`, скрытую только `visible`
   (варианты Госпроектстроя по флагам): такие перечислять в `ignore` (04.12.2026).
+- Концы строк файла проверять Python-ом по байтам (`b"\r\n" in data`), а не `grep -c $'\r'`: в этой оболочке такой grep посчитал все строки CRLF-ными у файлов с LF (14.12.2026). Файлы `build.py`, `PUSSR_start.py`, `PUSSR_loc_start.py`, правила — LF; `validate.py`, `_dev/README.md`, «Карта» — CRLF.

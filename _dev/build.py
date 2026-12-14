@@ -614,6 +614,11 @@ def patch_history(text, ver):
         raise SystemExit('SOV history: the block of the operatives not found as expected - vanilla changed?')
     mark = 'has_dlc = "La Resistance"'
     text = text[:dlc + len(mark)] + '\n\t\thas_start_date < 1939.1.1 # PUSSR: the scenario of 1939 has the operatives of the save' + text[dlc + len(mark):]
+    # the last block of the file: what the player must see at the first frame (technologies, buildings, the complex of Leningrad, the project
+    # "Park", the agency, the elections of the screen) - PUSSR_start_1939_history_effect, gen_start_history_effect. It stands after every
+    # other block of the date, vanilla does the same (FIN - Finland.txt:632 has a second block 1939.1.1 after the plain set_politics)
+    text = (text.rstrip('\n') + '\n\n# PUSSR: start of 1939 - the state of the save that the player sees at the first frame (the effect is generated:\n'
+            '# common/scripted_effects/PUSSR_start_generated_effects.txt)\n1939.1.1 = {\n\tPUSSR_start_1939_history_effect = yes\n}\n')
     return VANILLA_HEADER.format(ver=ver) + text[:anchor.end()] + line + text[anchor.end():]
 
 
@@ -1018,7 +1023,7 @@ def patch_history_spr(text, ver):
     """The scenario of 1939: the Spanish Civil War ended in the victory of the Republic (the save of the author).
     Vanilla makes the winner the tag SPR itself (the flag and the cosmetic tag of the Nationalists, their focuses,
     their party), and so do we, with the Republic: its cosmetic tag, its focuses (unlock, without rewards), its
-    government (democracy 67 / communism 33, Azana), its spirits. Both branches of the block (with "La Resistance"
+    government (democracy 50 / communism 50, Azana), its spirits. Both branches of the block (with "La Resistance"
     and without) change; the rest of the block (the divisions, the technologies) stays. Every part must be found
     exactly once, or the build stops (the game changed the block). The data: src/PUSSR_start.py."""
     def swap(old, new, what):
@@ -1118,7 +1123,6 @@ def gen_start_effects():
     s += [f'\tadd_ideas = {idea}' for idea in ST.START_1939_ADD_IDEAS]
     s += [f'\tadd_timed_idea = {{ idea = {idea} days = {days} }}' for idea, days in ST.START_1939_TIMED_IDEAS]
     s += [f'\tSOV = {{ set_occupation_law = {ST.START_1939_OCCUPATION_LAW} }} # PREV must be SOV for the default law',
-          '\tadd_research_slot = 1 # the academy of sciences (the history gives 3, the save has 4)',
           '\tadd_tech_bonus = { name = PUSSR_reorganise_gosplan bonus = 0.5 uses = 1 category = industry }',
           '\t# 3. the dynamic modifiers of the path: the effects of the mod put them in place (they take the vanilla ones',
           '\t# off), the lines come from the save in step 4',
@@ -1135,9 +1139,9 @@ def gen_start_effects():
     s += [f'\tset_variable = {{ {name} = {value} }}' for name, value in ST.START_1939_VARIABLES]
     s += ['\tforce_update_dynamic_modifier = yes', '\t# 5. flags of the path']
     s += [f'\tset_country_flag = {f}' for f in ST.START_1939_FLAGS]
-    s += ['\t# 6. technologies', '\tset_technology = {']
-    s += [f'\t\t{tech} = 1' for tech in ST.START_1939_TECHNOLOGIES]
-    s += ['\t}', '\t# 7. the people: the hero rules (the effect of the mod: flags, the leader, the template of the NKVD, the end of',
+    s += ['\t# 6. the technologies and the research slot are set by the history (PUSSR_start_1939_history_effect): from here on the game would',
+          '\t# show a window "technology researched" for every one of them',
+          '\t# 7. the people: the hero rules (the effect of the mod: flags, the leader, the template of the NKVD, the end of',
           '\t# the paranoia, Beriya, the elections), then Stalin goes (the other way round leaves the party without a leader for a',
           '\t# moment, and the game makes one up), then the politics of the save',
           '\tPUSSR_hero_takes_power_effect = yes',
@@ -1184,39 +1188,28 @@ def gen_start_effects():
     s += [f'\t\tadd_faction_goal = {g}' for g in ST.START_1939_FACTION_GOALS]
     s += [f'\t\tset_faction_rule = {r}' for r in ST.START_1939_FACTION_RULES]
     s += ['\t\tset_faction_research_unlocked = yes', '\t\tset_faction_military_unlocked = yes', '\t}']
-    # 8b. the intelligence agency (La Resistance): the agency, its upgrades, the spy master of the faction, the operatives
-    s += ['\t# 8b. the intelligence agency of the save (La Resistance): the upgrades, then the operatives (the history of 1939 no longer',
-          '\t# makes the vanilla four: build.py patch_history)', '\tif = {', '\t\tlimit = { has_dlc = "La Resistance" }',
-          '\t\tcreate_intelligence_agency = yes # the historical name and logo']
-    s += [f'\t\tupgrade_intelligence_agency = {u}' for u in ST.START_1939_AGENCY_UPGRADES]
-    s += ['\t\tif = { limit = { is_faction_leader = yes } set_faction_spymaster = yes }']
-    s += ['\t}']
-    # the operatives are made on the second day (the hook in PUSSR_start_on_actions.txt): at the start of the game the first run of
-    # 13 December left the agency with no operative, the slots are not ready (3 slots, none free, none hired)
+    # 8b. the spy master of the faction (La Resistance); the agency, its upgrades and the operatives are made by the history (14 December:
+    # the player sees them at the first frame, not after the first day)
+    s += ['\t# 8b. the spy master of the faction: the agency, its upgrades and the operatives are made by the history',
+          '\tif = {', '\t\tlimit = { has_dlc = "La Resistance" has_intelligence_agency = yes is_faction_leader = yes }',
+          '\t\tset_faction_spymaster = yes', '\t}']
+    # the operatives of the save: called by the history effect right after the agency is made (the run of 13 December made them on the
+    # second day and found the agency with 3 slots, none hired); the first ones go straight into the agency, as many as it has slots
+    # (START_1939_OPERATIVES_STRAIGHT), the others wait in the list of the spy master (the way vanilla makes its operatives)
     ops = ['PUSSR_start_1939_operatives_effect = {', '\tif = {', '\t\tlimit = { has_dlc = "La Resistance" has_intelligence_agency = yes }']
+    hired = 0
     for name, gfx, traits, nats, gender, straight in ST.START_1939_OPERATIVES:
+        straight = straight and hired < ST.START_1939_OPERATIVES_STRAIGHT
+        hired += straight
         ops += ['\t\tcreate_operative_leader = {', f'\t\t\tname = {name}'] + ([f'\t\t\tGFX = {gfx}'] if gfx else []) + [
                 f'\t\t\ttraits = {{ {" ".join(traits)} }}', f'\t\t\tnationalities = {{ {" ".join(nats)} }}', f'\t\t\tgender = {gender}']
         ops += ['\t\t\tbypass_recruitment = yes'] if straight else ['\t\t\tbypass_recruitment = no', '\t\t\tavailable_to_spy_master = yes']
         ops += ['\t\t}']
     ops += ['\t}', '}']
     out.append('\n'.join(ops) + '\n')
-    buildings = getattr(ST, 'START_1939_BUILDINGS', ())
-    if buildings:
-        s += ['\t# 9. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939',
-              '\t# has more (the save began in 1936), then the shared slots the levels of the save need, then up to the save (the focuses of',
-              '\t# the path built them, their rewards are not given); the experimental complex of Leningrad the way the focus builds it']
-        for state, building, level in getattr(ST, 'START_1939_BUILDINGS_REMOVE', ()):
-            s += [f'\tremove_building = {{ type = {building} level = {level} state = {state} }}']
-        for state, slots in getattr(ST, 'START_1939_EXTRA_SLOTS', ()):
-            s += [f'\t{state} = {{ add_extra_state_shared_building_slots = {slots} }}']
-        for state, building, level in buildings:
-            s += [f'\t{state} = {{ add_building_construction = {{ type = {building} level = {level} instant_build = yes }} }}']
-        # the experimental complex of Leningrad is built on the second day, by PUSSR_start_on_actions.txt: the building needs supply and
-        # detection (need_supply, need_detection), and at the start of the game they do not exist yet (the runs of 13 December: not built)
-        s += ['\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in',
-              '\t# 9a. the special project "Park" is completed at the start, its reward from the first day (the author, 13 December 2026)',
-              '\tPUSSR_sp_park_done_at_start_effect = yes']
+    # 9. the buildings, the experimental complex of Leningrad and the project "Park" are made by the history (see the history effect above)
+    s += ['\t# 9. the buildings, the complex of Leningrad and the project "Park" are made by the history (PUSSR_start_1939_history_effect)',
+          '\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in']
     # 9b. the production lines as the author set them (the vanilla lines are cut out of the three files of 1939: build.py strip_oob_production)
     s += ['\t# 9b. the production lines of the save (the author, 13 December): the types of the dlc inside their branches, the vanilla lines of']
     s += ['\t# the files of 1939 are cut out (build.py strip_oob_production); no stock, no ships (the save has no ship lines)']
@@ -1235,7 +1228,54 @@ def gen_start_effects():
     s += ['\t# 10. the political power of the start: the one change of the author over the save (the last line)',
           f'\tset_political_power = {ST.START_1939_POLITICAL_POWER}', '}']
     out.append('\n'.join(s) + '\n')
+    out.append(gen_start_history_effect())
     return '\n'.join(out)
+
+
+def gen_start_history_effect():
+    """What the player must see at the first frame of the game, before any day has passed (the author, 14 December 2026: the factories,
+    the technologies, the agency, the project "Park" and the complex of Leningrad stood in place only after the first day). The effects
+    of on_startup run on the first tick, and the screens count their numbers once a day; the history of a country is applied when the
+    world is made, as vanilla sets its starting world (FIN - Finland.txt:565-575 builds with instant_build; technologies in every history;
+    GER - Germany.txt:511 makes the agency). The effect is called from the LAST block 1939.1.1 of history/countries/SOV - Soviet union.txt
+    (patch_history). What the history cannot hold stays in on_startup (the architect, 14 December): the tree and the focuses, the hero,
+    the spirits, the advisors, the faction, the production lines, the world."""
+    h = ['PUSSR_start_1939_history_effect = {',
+         '\t# 1. the technologies and the research slot (vanilla histories do this; set from on_startup the game shows a window for each one)',
+         '\tset_technology = {']
+    h += [f'\t\t{tech} = 1' for tech in ST.START_1939_TECHNOLOGIES]
+    h += ['\t}', '\tadd_research_slot = 1 # the academy of sciences (the history gives 3, the save has 4)',
+          '\t# 2. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939 has more (the',
+          '\t# save began in 1936), then the shared slots the levels of the save need, then up to the save (the focuses of the path built them,',
+          '\t# their rewards are not given)']
+    for state, building, level in getattr(ST, 'START_1939_BUILDINGS_REMOVE', ()):
+        h += [f'\tremove_building = {{ type = {building} level = {level} state = {state} }}']
+    for state, slots in getattr(ST, 'START_1939_EXTRA_SLOTS', ()):
+        h += [f'\t{state} = {{ add_extra_state_shared_building_slots = {slots} }}']
+    for state, building, level in getattr(ST, 'START_1939_BUILDINGS', ()):
+        h += [f'\t{state} = {{ add_building_construction = {{ type = {building} level = {level} instant_build = yes }} }}']
+    h += ['\t# 3. the experimental complex of Socio-Economic Development in Leningrad (the focus "Technology Park Leningrad" is done): the same',
+          '\t# command as PUSSR_leningrad_technopark_effect, without its condition can_construct_building (the run of 13 December did not',
+          '\t# build it); if it is still missing, the daily hook of PUSSR_start_on_actions.txt builds it and sets PUSSR_start_1939_facility_late',
+          '\t195 = {', '\t\tif = {', '\t\t\tlimit = { NOT = { PUSSR_state_has_facility = yes } }',
+          '\t\t\tadd_building_construction = { type = PUSSR_socioeconomic_facility level = 1 instant_build = yes province = 3151 }',
+          '\t\t}', '\t}',
+          '\t# 4. the special project "Park" is completed (the author, 13 December: its reward from the first day): the technology, the park in',
+          '\t# Volgograd and its slot; the scientist stays free, the complex waits for the player\'s next project',
+          '\tPUSSR_sp_park_done_at_start_effect = yes',
+          '\t# 5. the intelligence agency of the save (La Resistance): the agency, the upgrades, then the operatives (the history of 1939 no longer',
+          '\t# makes the vanilla four: patch_history); the spy master of the faction is set by on_startup',
+          '\tif = {', '\t\tlimit = { has_dlc = "La Resistance" }', '\t\tcreate_intelligence_agency = yes # the historical name and logo']
+    h += [f'\t\tupgrade_intelligence_agency = {u}' for u in ST.START_1939_AGENCY_UPGRADES]
+    h += ['\t\tPUSSR_start_1939_operatives_effect = yes', '\t}',
+          '\t# 6. the elections for the screen of the choice of a country (it reads the history): the last were on 20 December 1936, the next in',
+          '\t# December 1940. The hero\'s effect in on_startup shortens the term for a moment and the start effect sets 48 months again',
+          '\tset_politics = {', '\t\truling_party = communism', f'\t\tlast_election = "{ST.START_1939_ELECTION_LAST}"',
+          '\t\telection_frequency = 48', '\t\telections_allowed = yes', '\t}',
+          '\t# the flag of this effect (not the flag PUSSR_start_1939_done of on_startup: that one tells on_startup it has run); the scripted',
+          '\t# text of the government on the screen reads it (common/scripted_localisation/PUSSR_start_scripted_loc.txt)',
+          '\tset_global_flag = PUSSR_start_1939_history', '}']
+    return '\n'.join(h) + '\n'
 
 
 # ---------------------------------------------------------------- focus view

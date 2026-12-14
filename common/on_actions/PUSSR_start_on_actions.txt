@@ -5,6 +5,9 @@
 # _dev/src/PUSSR_start.py (common/scripted_effects/PUSSR_start_generated_effects.txt). on_startup does not run when a
 # saved game is loaded; the global flag is a second safety. The order inside is fixed: the world, the Soviet Union, and
 # the political power last. The other on_startup handlers of the mod do not share variables with this one.
+# What the player must see at the first frame is NOT here but in the history of the Soviet Union (the last block 1939.1.1 of
+# history/countries/SOV - Soviet union.txt calls PUSSR_start_1939_history_effect, 14 December 2026): technologies, buildings, the complex of
+# Leningrad, the project "Park", the agency with its operatives, the elections of the screen. Its own flag is PUSSR_start_1939_history.
 ###############################################################################
 on_actions = {
 
@@ -27,8 +30,10 @@ on_actions = {
 	}
 
 	# The experimental complex of the area in Leningrad (the focus "Technology Park Leningrad" is done at the start, its reward is not
-	# given). The building needs supply and detection, which the game does not have at the very start (the runs of 13 December 2026:
-	# not built), so it is built on the first days, every day until it stands (the effect does nothing where a facility stands).
+	# given). The history builds it at the first frame (PUSSR_start_1939_history_effect). This hook is the insurance: the run of 13 December
+	# 2026 did not build it from on_startup (the building needs supply and detection), so if the history did not either, it is built on the
+	# first days, every day until it stands (the effect does nothing where a facility stands), and the global flag PUSSR_start_1939_facility_late
+	# tells the test that the history did not manage (14 December 2026). The operatives are made by the history too and have no hook.
 	on_daily_SOV = {
 		effect = {
 			if = {
@@ -39,17 +44,8 @@ on_actions = {
 					date < 1939.10.14
 					195 = { NOT = { PUSSR_state_has_facility = yes } }
 				}
+				set_global_flag = PUSSR_start_1939_facility_late
 				PUSSR_leningrad_technopark_effect = yes
-			}
-			# the operatives of the save, once, on the second day (the agency and its slots are ready then)
-			if = {
-				limit = {
-					has_global_flag = PUSSR_start_1939_done
-					NOT = { has_country_flag = PUSSR_start_1939_operatives_done }
-					date > 1939.8.14
-				}
-				set_country_flag = PUSSR_start_1939_operatives_done
-				PUSSR_start_1939_operatives_effect = yes
 			}
 		}
 	}

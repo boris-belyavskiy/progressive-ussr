@@ -474,7 +474,9 @@ def check_start(mine, parsed, game):
     for name, source in (('PUSSR_start.py', read(os.path.join(HERE, 'src', 'PUSSR_start.py'))), ('the generated effects', text)):
         if hero.search(source):
             err(f'start 1939: {name} holds the name or the look of the hero ({hero.search(source).group(0)})')
-    sov = text.split('PUSSR_start_1939_sov_effect = {')[-1].rstrip()
+    # after the world effect the file holds the operatives, the Soviet effect (on_startup) and the history effect (the last one)
+    sov = text.split('PUSSR_start_1939_sov_effect = {')[-1].split('PUSSR_start_1939_history_effect = {')[0].rstrip()
+    hist_eff = text.split('PUSSR_start_1939_history_effect = {')[-1].rstrip() if 'PUSSR_start_1939_history_effect = {' in text else ''
     tail = [ln.strip() for ln in sov.splitlines() if ln.strip()]
     if len(tail) < 2 or tail[-1] != '}' or tail[-2] != f'set_political_power = {ST.START_1939_POLITICAL_POWER}':
         err('start 1939: set_political_power is not the last line of PUSSR_start_1939_sov_effect')
@@ -493,10 +495,52 @@ def check_start(mine, parsed, game):
                 'SOV_purge_character_effect', 'add_ideas = SOV_lavrenty_beriya', 'SOV_second_five_year_plan_fake_1939_ns'):
         if bad in block:
             err(f'start 1939: the history of the Soviet Union still has "{bad}" in the block of 1939')
-    park = [ln.strip() for ln in sov.splitlines() if ln.strip() and not ln.strip().startswith('#')]
-    park = [ln.split('#')[0].strip() for ln in park]
+    park = [ln.split('#')[0].strip() for ln in hist_eff.splitlines() if ln.strip() and not ln.strip().startswith('#')]
     if 'PUSSR_sp_park_done_at_start_effect = yes' not in park:
-        err('start 1939: the project "Park" must be completed by the start effect (PUSSR_sp_park_done_at_start_effect)')
+        err('start 1939: the project "Park" must be completed by the history effect (PUSSR_sp_park_done_at_start_effect)')
+    # What the player must see at the first frame is made by the history, not by on_startup (the author, 14 December 2026): the screens
+    # count their numbers once a day and the game shows a window for every technology set at the start
+    hcode = '\n'.join(ln.split('#')[0] for ln in hist_eff.splitlines())
+    scode = '\n'.join(ln.split('#')[0] for ln in sov.splitlines())
+    if not hist_eff:
+        err('start 1939: PUSSR_start_1939_history_effect is missing in the generated effects')
+    for need in ('set_technology = {', 'add_research_slot = 1', 'create_intelligence_agency = yes', 'PUSSR_start_1939_operatives_effect = yes',
+                 'set_global_flag = PUSSR_start_1939_history', 'type = PUSSR_socioeconomic_facility', 'province = 3151',
+                 'elections_allowed = yes', f'last_election = "{ST.START_1939_ELECTION_LAST}"', 'election_frequency = 48'):
+        if need not in hcode:
+            err(f'start 1939: PUSSR_start_1939_history_effect lacks {need}')
+    for tech in ST.START_1939_TECHNOLOGIES:
+        if f'{tech} = 1' not in hcode:
+            err(f'start 1939: the technology {tech} is not set by the history effect')
+    if hcode.count('upgrade_intelligence_agency = ') != len(ST.START_1939_AGENCY_UPGRADES):
+        err('start 1939: the history effect must make every upgrade of the agency')
+    for state, building, level in ST.START_1939_BUILDINGS:
+        if f'{state} = {{ add_building_construction = {{ type = {building} level = {level} instant_build = yes }} }}' not in hcode:
+            err(f'start 1939: the history effect does not build {building} {level} in the region {state}')
+    if 'can_construct_building' in hcode:
+        err('start 1939: the complex of Leningrad is built by the history without can_construct_building (it stopped the run of 13 December)')
+    for bad in ('set_technology', 'create_intelligence_agency', 'upgrade_intelligence_agency', 'complete_special_project', 'add_building_construction',
+                'remove_building', 'add_research_slot', 'PUSSR_sp_park_done_at_start_effect', 'create_operative_leader'):
+        if bad in scode:
+            err(f'start 1939: on_startup (PUSSR_start_1939_sov_effect) holds {bad}: the history effect makes it')
+    # the history of the Soviet Union calls the history effect once, in its last block of the date
+    last_block = hist.rstrip().rfind('\n1939.1.1 = {')
+    if hist.count('PUSSR_start_1939_history_effect = yes') != 1 or last_block < 0 or 'PUSSR_start_1939_history_effect = yes' not in hist[last_block:]:
+        err('start 1939: history/countries/SOV - Soviet union.txt must call PUSSR_start_1939_history_effect once, in its last block 1939.1.1')
+    # the line "Government" of the screen: the scripted text, its two texts and the replaced key communism_desc
+    sloc = os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')
+    stext = read(sloc) if os.path.isfile(sloc) else ''
+    if 'name = PUSSR_GetCommunistGovDesc' not in stext or 'has_global_flag = PUSSR_start_1939_history' not in stext:
+        err('start 1939: PUSSR_start_scripted_loc.txt must define PUSSR_GetCommunistGovDesc by the flag PUSSR_start_1939_history')
+    for lang in ('russian', 'english'):
+        rep = read(os.path.join(MOD, 'localisation', lang, 'replace', f'PUSSR_vanilla_fixes_l_{lang}.yml'))
+        if ' communism_desc: "[SOV.PUSSR_GetCommunistGovDesc]"' not in rep:
+            err(f'start 1939: the {lang} replace file does not write communism_desc as the call of PUSSR_GetCommunistGovDesc')
+        own_loc = read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))
+        for key in ('PUSSR_government_soviet_democracy', 'PUSSR_government_communism_default',
+                    f'{ST.SCREEN_1939_PORTRAIT}_override_instant', f'{ST.SCREEN_1939_PORTRAIT}_override_delayed'):
+            if f' {key}:' not in own_loc:
+                err(f'start 1939: the key {key} is missing in the {lang} localisation')
     if 'PUSSR_leningrad_technopark_effect = yes' not in re.sub(r'#[^\n]*', '', body_on):
         err('start 1939: the daily hook of PUSSR_start_on_actions.txt must build the facility of Leningrad')
     pe = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_science_scripted_effects.txt')
@@ -553,8 +597,10 @@ def check_start(mine, parsed, game):
             err(f'start 1939: the production line {etype} has numbers out of range')
         if org and not re.search(r'(?m)^\s*%s = \{' % re.escape(org), mios):
             err(f'start 1939: the organisation {org} of the line {etype} is not in the game')
-    if 'PUSSR_start_1939_operatives_effect = yes' not in re.sub(r'#[^\n]*', '', body_on):
-        err('start 1939: the daily hook of PUSSR_start_on_actions.txt must make the operatives of the save')
+    if 'PUSSR_start_1939_operatives_effect' in re.sub(r'#[^\n]*', '', body_on):
+        err('start 1939: the daily hook of PUSSR_start_on_actions.txt must not make the operatives (the history effect does; twice would be a double)')
+    if 'set_global_flag = PUSSR_start_1939_facility_late' not in re.sub(r'#[^\n]*', '', body_on):
+        err('start 1939: the daily hook of the complex of Leningrad must set PUSSR_start_1939_facility_late (the test reads it)')
     token = ST.START_1939_BERZARIN['advisor']['idea_token']
     if token in game_text('common', 'characters', '*.txt') or any(token in read(p_) for p_ in glob.glob(os.path.join(MOD, 'common', 'characters', '*.txt'))):
         err(f'start 1939: the idea token {token} of Berzarin is already in a file of characters')
