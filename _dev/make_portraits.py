@@ -1,9 +1,8 @@
-"""Make every in-game picture of the hero (the Traveller) from the three "dark leader" portraits.
+"""Make every in-game picture of the hero (the Traveller) from the three ruler portraits.
 
     py -I -X utf8 _dev/make_portraits.py [--game "<path to Hearts of Iron IV>"] [--preview sheet.png]
 
-Sources: Dark_leader_male.png, Dark_leader_female.png, Dark_leader_robot.png in the pictures folder of the
-design folder (found by _dev/tools/project.py; the design folder is not part of this repository).
+The approved pictures in RULER_FILES are found by name in the design folder via _dev/tools/project.py.
 The player picks one of the three looks at game start and may change it at any time; every picture below
 exists once per look and the game switches between them by the country flag PUSSR_look_<look>.
 
@@ -36,18 +35,7 @@ import project  # noqa: E402
 
 LOOKS = ('male', 'female', 'robot')
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
-# the head in the 1181x1332 sources: (left, top, right) of a box that holds hair, ears and chin of all three
-HEAD_BOX = (170, 0, 1010)
-BACKDROP = (214, 180, 126)  # the warm studio background of the sources
-
-
-def source(look):
-    return Image.open(project.find_file(f'Dark_leader_{look}.png')).convert('RGB')
-
-
-# The leader portrait (156x210, the screen of the choice of a country and the politics windows) is drawn on the background of the other rulers of
-# the game (the author, 14 December 2026, Г-303..Г-305: "I changed their background, to match the others in the game"). The advisor card, the focus
-# icon and the map icons keep the head with the warm background of the three sources above.
+# One source per look for the leader, advisor, focus and map icons.
 RULER_FILES = {'male': 'Портрет героя — Мужской образ (фон правителей).png',
                'female': 'Портрет героя — Женский образ (фон правителей).png',
                'robot': 'Портрет героя — Робот (фон правителей).png'}
@@ -57,12 +45,9 @@ def ruler_source(look):
     return Image.open(project.find_file(RULER_FILES[look])).convert('RGB')
 
 
-# The pictures on the background of the rulers are the three sources above scaled by 1470 / 1332 = 1.1035 and cut at the sides by 105 px (1092 x 1470 instead of
-# 1181 x 1332), so the numbers measured on the old sources (HEAD_BOX, the crop of the advisor card) move the same way: x' = x * 1.1035 - 105, widths * 1.1035.
-# The advisor card and the map icons are made from the new pictures too (the author, 14 December 2026); the focus icon is not (it keeps the standard
-# template of the Right Opposition icon with the warm shield, the author said to leave it).
-RULER_HEAD_BOX = (83, 0, 1010)      # HEAD_BOX (170, 0, 1010) on the new pictures
-RULER_CARD_CROP = (160, 1214)       # left 240 and width 1100 of the card crop on the new pictures
+# Framing for the 1092x1470 portraits: (left, top, right) and (left, width), respectively.
+RULER_HEAD_BOX = (83, 0, 1010)
+RULER_CARD_CROP = (160, 1214)
 
 
 def save_dds(img, path):
@@ -93,7 +78,7 @@ def crop_to_ratio(img, ratio, top_bias=0.0):
 
 def head_crop(src, ratio, box=None):
     """The head with its own background: a box of the given width / height ratio from the top of the photo."""
-    x0, y0, x1 = box or HEAD_BOX
+    x0, y0, x1 = box or RULER_HEAD_BOX
     return src.crop((x0, y0, x1, y0 + round((x1 - x0) / ratio)))
 
 
@@ -102,7 +87,8 @@ def cutout(src):
     The figure is a dark silhouette on a light background: background = light pixels connected to the
     top / left / right border (the white collar is enclosed by the dark suit, so it stays)."""
     lum = np.array(ImageOps.grayscale(src)).astype(int)
-    light = lum > 118
+    # The ruler background darkens towards the shoulders. Keep the hair threshold above the shield.
+    light = lum > np.minimum(118, np.linspace(160, 82, lum.shape[0]))[:, None]
     light = ndimage.binary_opening(light, iterations=2)
     lab, n = ndimage.label(light)
     border = set(lab[0, :]) | set(lab[:, 0]) | set(lab[:, -1])
@@ -155,12 +141,12 @@ def advisor_card(src, look, template, crop=None):
     med, photo = template
     ys, xs = np.where(photo)
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
-    # the photo: the head with its own warm background, slightly tilted like the vanilla ones
+    # the photo: the head with its own background, slightly tilted like the vanilla ones
     # The sheet of paper covers the lower right of the photo, so the head sits in the upper left
     # (the source is padded to the right and at the bottom by repeating its edge).
     k = 8
     pw, ph = (x1 - x0 + 7) * k, (y1 - y0 + 7) * k
-    left, cw = crop or (240, 1100)                      # left edge and width of the crop in source pixels
+    left, cw = crop or RULER_CARD_CROP
     ch = round(cw * ph / pw)
     m = 60                                              # m: margin eaten by the rotation
     arr = np.array(src)
@@ -186,8 +172,7 @@ def advisor_card(src, look, template, crop=None):
 
 def focus_icon(src, cut, look, game):
     """Vanilla 'Bukharinists' icon: red-and-gold wreath, shield frame, the head on top.
-    The hero is a dark silhouette, so the shield gets the warm backdrop of the portrait instead of the
-    vanilla dark one, and the head keeps its colours (the red glasses are what makes it readable)."""
+    Use the actual portrait background inside the shield and the cutout above it."""
     base = Image.open(os.path.join(game, 'gfx', 'interface', 'goals', 'focus_SOV_bukharinists.dds')).convert('RGBA')
     a = np.array(base).astype(int)
     al = a[..., 3]
@@ -205,12 +190,7 @@ def focus_icon(src, cut, look, game):
     inside = np.array(mi.resize((W, H), Image.LANCZOS)) > 110
 
     px = np.array(base)
-    # inside the shield the old portrait becomes the warm backdrop, above the shield - nothing;
-    # grey pixels elsewhere (shadows of the wreath) are left alone
-    shade = np.clip(1.0 - (yy - shield_top) / 90.0, 0.55, 1.0)
-    for c in range(3):
-        px[..., c] = np.where(grey & inside & (yy >= shield_top), (BACKDROP[c] * shade).astype('uint8'), px[..., c])
-    px[..., 3] = np.where(grey & inside & (yy >= shield_top), 255, px[..., 3])
+    # Above the shield, clear the old head while retaining shadows on the wreath.
     px[grey & (yy < shield_top) & (xx > 25) & (xx < 75)] = (0, 0, 0, 0)
     frame = Image.fromarray(px, 'RGBA')
 
@@ -219,9 +199,10 @@ def focus_icon(src, cut, look, game):
     ImageDraw.Draw(m).rectangle((14 * k, 0, 86 * k, shield_top * k), fill=255)
     m = m.resize((W, H), Image.LANCZOS)
 
-    w, h = cut.size
-    hw = 62                                             # width of the whole photo on the icon, px
-    hh = round(hw * h / w)
+    # Match the previous 70 px height. These portraits have narrower margins than the old ones.
+    hh = 70
+    hw = round(hh * src.width / src.height)
+    left, top = (W - hw) // 2, 6
     head = cut.resize((hw, hh), Image.LANCZOS)
     # a thin light rim keeps the dark head readable where it leaves the shield
     ha = head.getchannel('A')
@@ -229,10 +210,15 @@ def focus_icon(src, cut, look, game):
     glow = Image.new('RGBA', head.size, (236, 204, 150, 0))
     glow.putalpha(rim)
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    layer.alpha_composite(glow, ((W - hw) // 2, 6))
-    layer.alpha_composite(head, ((W - hw) // 2, 6))
+    layer.alpha_composite(glow, (left, top))
+    layer.alpha_composite(head, (left, top))
+    # Below the rim, the opaque photo fills the shield without keying out the shaded background.
+    photo = src.resize((hw, hh), Image.LANCZOS)
+    layer.paste(photo.crop((0, shield_top - top, hw, hh)), (left, shield_top))
     la = np.array(layer)
     la[..., 3] = (la[..., 3].astype(int) * np.array(m).astype(int) // 255).astype('uint8')
+    # Do not let Lanczos fringes of the opaque photo tint the wreath outside the shield.
+    la[(yy >= shield_top) & ~inside, 3] = 0
     layer = Image.fromarray(la, 'RGBA')
 
     out = frame.copy()
@@ -290,18 +276,18 @@ def main():
     template = advisor_template(a.game)
     rows = []
     for look in LOOKS:
-        src = source(look)
-        cut = cutout(src)
         ruler = ruler_source(look)
+        cut = cutout(ruler)
         big = leader_portrait(ruler, look)
-        card = advisor_card(ruler, look, template, RULER_CARD_CROP)
-        icon = focus_icon(src, cut, look, a.game)     # the old source: the standard template, left as it is
-        hq, flag, marker = map_icons(ruler, look, a.game, RULER_HEAD_BOX)
+        card = advisor_card(ruler, look, template)
+        icon = focus_icon(ruler, cut, look, a.game)
+        hq, flag, marker = map_icons(ruler, look, a.game)
         rows.append([(big, 2), (card, 5), (icon, 4), (hq, 6), (flag, 6), (marker, 6),
                      (cut.resize((cut.width // 4, cut.height // 4), Image.LANCZOS), 1)])
     if a.preview:
         rh = 440
-        sheet = Image.new('RGBA', (1800, rh * len(rows)), (70, 84, 76, 255))
+        width = 24 + max(sum(tile.width * scale for tile, scale in row) + 14 * (len(row) - 1) for row in rows)
+        sheet = Image.new('RGBA', (width, rh * len(rows)), (70, 84, 76, 255))
         for r, tiles in enumerate(rows):
             x = 12
             for t, kk in tiles:
