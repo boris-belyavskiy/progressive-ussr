@@ -77,6 +77,15 @@ on_actions = {
 				if = { limit = { SPR = { has_country_flag = SPR_republican_spain_flag } } log = "PUSSRTEST ZX ok: Spain: the flag of the Republic" } else = { log = "PUSSRTEST ZX ERROR: Spain: the flag of the Republic" }
 				if = { limit = { SPR = { has_completed_focus = SPR_the_popular_front } } log = "PUSSRTEST ZX ok: Spain: the focus of the Republic done" } else = { log = "PUSSRTEST ZX ERROR: Spain: the focus of the Republic done" }
 				if = { limit = { SPR = { has_government = democratic } } log = "PUSSRTEST ZX ok: Spain: a democracy" } else = { log = "PUSSRTEST ZX ERROR: Spain: a democracy" }
+				# 14 December 2026: Spain 50 / 50 of democrats and communists, the democrats rule (the run of 14 December found 17 / 38 / 45 left in the branch with La Resistance)
+				log = "PUSSRTEST ZX diag: Spain popularity: democratic [?SPR.party_popularity_100@democratic|0], communism [?SPR.party_popularity_100@communism|0], fascism [?SPR.party_popularity_100@fascism|0], neutrality [?SPR.party_popularity_100@neutrality|0]"
+				if = { limit = { SPR = { democratic > 0.45 communism > 0.45 } } log = "PUSSRTEST ZX ok: Spain: democrats and communists about 50 / 50" } else = { log = "PUSSRTEST ZX ERROR: Spain: democrats and communists about 50 / 50" }
+				if = { limit = { SPR = { NOT = { fascism > 0.05 } NOT = { neutrality > 0.05 } } } log = "PUSSRTEST ZX ok: Spain: no fascists and no neutrals" } else = { log = "PUSSRTEST ZX ERROR: Spain: no fascists and no neutrals" }
+				if = { limit = { SPR = { has_country_flag = SPR_republican_spain_flag has_government = democratic } } log = "PUSSRTEST ZX ok: Spain: the democrats rule" } else = { log = "PUSSRTEST ZX ERROR: Spain: the democrats rule" }
+				# the Baltic states have 30% of communists, the focus 119 is done: "Place Military Bases" can be sent at once
+				if = { limit = { EST = { communism > 0.28 } LAT = { communism > 0.28 } LIT = { communism > 0.28 } } log = "PUSSRTEST ZX ok: Estonia, Latvia, Lithuania: about 30% of communists" } else = { log = "PUSSRTEST ZX ERROR: Estonia, Latvia, Lithuania: about 30% of communists" }
+				if = { limit = { has_completed_focus = PUSSR_military_cooperation } log = "PUSSRTEST ZX ok: focus 119 PUSSR_military_cooperation done" } else = { log = "PUSSRTEST ZX ERROR: focus 119 PUSSR_military_cooperation done" }
+				if = { limit = { check_variable = { PUSSR_ci_propaganda > 0.24 } } log = "PUSSRTEST ZX ok: the reward of focus 119: PUSSR_ci_propaganda 0.25" } else = { log = "PUSSRTEST ZX ERROR: the reward of focus 119: PUSSR_ci_propaganda 0.25" }
 				if = { limit = { has_global_flag = republican_victory } log = "PUSSRTEST ZX ok: global flag republican_victory" } else = { log = "PUSSRTEST ZX ERROR: global flag republican_victory" }
 				if = { limit = { has_done_agency_upgrade = upgrade_form_department } log = "PUSSRTEST ZX ok: agency: form_department" } else = { log = "PUSSRTEST ZX ERROR: agency: form_department" }
 				if = { limit = { has_done_agency_upgrade = upgrade_decryption_boost } log = "PUSSRTEST ZX ok: agency: decryption_boost done (2 calls = 2 levels)" } else = { log = "PUSSRTEST ZX ERROR: agency: decryption_boost done (2 calls = 2 levels)" }

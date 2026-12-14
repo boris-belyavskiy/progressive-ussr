@@ -527,20 +527,39 @@ def check_start(mine, parsed, game):
     last_block = hist.rstrip().rfind('\n1939.1.1 = {')
     if hist.count('PUSSR_start_1939_history_effect = yes') != 1 or last_block < 0 or 'PUSSR_start_1939_history_effect = yes' not in hist[last_block:]:
         err('start 1939: history/countries/SOV - Soviet union.txt must call PUSSR_start_1939_history_effect once, in its last block 1939.1.1')
-    # the line "Government" of the screen: the scripted text, its two texts and the replaced key communism_desc
-    sloc = os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')
-    stext = read(sloc) if os.path.isfile(sloc) else ''
-    if 'name = PUSSR_GetCommunistGovDesc' not in stext or 'has_global_flag = PUSSR_start_1939_history' not in stext:
-        err('start 1939: PUSSR_start_scripted_loc.txt must define PUSSR_GetCommunistGovDesc by the flag PUSSR_start_1939_history')
-    for lang in ('russian', 'english'):
+    # the line "Government" of the screen is the text of the democracies (the author, 14 December 2026: the screen does not process a scripted
+    # text, it showed the raw call): communism_desc is written again as plain text; there is no scripted text of the start any more
+    if os.path.isfile(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')):
+        err('start 1939: PUSSR_start_scripted_loc.txt must not exist (the screen shows a scripted text raw)')
+    for lang, words in (('russian', 'Демократическое государство'), ('english', 'Democratic State')):
         rep = read(os.path.join(MOD, 'localisation', lang, 'replace', f'PUSSR_vanilla_fixes_l_{lang}.yml'))
-        if ' communism_desc: "[SOV.PUSSR_GetCommunistGovDesc]"' not in rep:
-            err(f'start 1939: the {lang} replace file does not write communism_desc as the call of PUSSR_GetCommunistGovDesc')
+        if f' communism_desc: "{words}"' not in rep:
+            err(f'start 1939: the {lang} replace file must write communism_desc as "{words}"')
         own_loc = read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))
-        for key in ('PUSSR_government_soviet_democracy', 'PUSSR_government_communism_default',
-                    f'{ST.SCREEN_1939_PORTRAIT}_override_instant', f'{ST.SCREEN_1939_PORTRAIT}_override_delayed'):
+        for key in (f'{ST.SCREEN_1939_PORTRAIT}_override_instant', f'{ST.SCREEN_1939_PORTRAIT}_override_delayed'):
             if f' {key}:' not in own_loc:
                 err(f'start 1939: the key {key} is missing in the {lang} localisation')
+    # Spain: the Republic of the save, the same 50 / 50 in every set_popularities of the block of 1939, and no vanilla Nationalist numbers
+    # left (the run of 14 December: the branch with "La Resistance" kept 17 / 38 / 45 and it overrode the 50 / 50)
+    spr_text = read(os.path.join(MOD, 'history', 'countries', 'SPR - Spain.txt'))
+    spr_block = spr_text[spr_text.find('\n1939.1.1 = {'):]
+    pops = re.findall(r'set_popularities = \{([^}]*)\}', spr_block)
+    want = {party: value for party, value in ST.SPAIN_REPUBLIC_POPULARITY}
+    for body in pops:
+        got = {m.group(1): int(m.group(2)) for m in re.finditer(r'(\w+) = (\d+)', body)}
+        if got != want:
+            err(f'start 1939: the history of Spain has set_popularities {got} in the block of 1939, the Republic has {want} (build.py patch_history_spr)')
+    if len(pops) < 2:
+        err('start 1939: the history of Spain must set the popularity of the Republic in both branches of the block of 1939')
+    # the author, 14 December 2026: the Baltic states have 30% of communists (the decision "Place Military Bases" needs more than 25%),
+    # and the focus 119 (it opens that decision) is done at the start
+    for tag in ST.START_1939_COMINTERN_OPEN:
+        if ST.START_1939_POPULARITY.get(tag, {}).get('communism', 0) < 30:
+            err(f'start 1939: {tag} must have 30% of communists at the start (the author, 14 December)')
+    if 'PUSSR_military_cooperation' not in ST.START_1939_FOCUSES:
+        err('start 1939: the focus PUSSR_military_cooperation (119) must be done at the start (the author, 14 December)')
+    if dict(ST.START_1939_VARIABLES).get('PUSSR_ci_propaganda') != 0.25:
+        err('start 1939: the reward of the focus 119 (PUSSR_ci_propaganda 0.25) must be set at the start')
     if 'PUSSR_leningrad_technopark_effect = yes' not in re.sub(r'#[^\n]*', '', body_on):
         err('start 1939: the daily hook of PUSSR_start_on_actions.txt must build the facility of Leningrad')
     pe = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_science_scripted_effects.txt')

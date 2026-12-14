@@ -1913,8 +1913,6 @@
  SOV_PUSSR_hero_screen:0 "Алла Первомайская"
  SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+20%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
- PUSSR_government_soviet_democracy:0 "Советская демократия"
- PUSSR_government_communism_default:0 "Тоталитарный режим"
  PUSSR_operative_klubkova:0 "Юлия Клубкова"
 
  # Start: screen of 1939

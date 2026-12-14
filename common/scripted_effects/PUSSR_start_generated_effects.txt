@@ -8,8 +8,8 @@ PUSSR_start_1939_world_effect = {
 	# the Baltic states: the popularity of the ideologies as in the save (the Soviet support of the author shows here)
 	EST = {
 		set_popularities = {
-			democratic = 42
-			communism = 27
+			democratic = 39
+			communism = 30
 			fascism = 14
 			neutrality = 17
 		}
@@ -17,15 +17,15 @@ PUSSR_start_1939_world_effect = {
 	LAT = {
 		set_popularities = {
 			democratic = 16
-			communism = 21
-			neutrality = 63
+			communism = 30
+			neutrality = 54
 		}
 	}
 	LIT = {
 		set_popularities = {
 			democratic = 27
-			communism = 15
-			neutrality = 58
+			communism = 30
+			neutrality = 43
 		}
 	}
 	# the Spanish Republic won: the Nationalists are gone, and so is the Italian help they had (vanilla gives it in
@@ -121,6 +121,7 @@ PUSSR_start_1939_sov_effect = {
 	unlock_national_focus = PUSSR_transpolar_flights
 	unlock_national_focus = PUSSR_officer_amnesty
 	unlock_national_focus = PUSSR_defence_commissariat
+	unlock_national_focus = PUSSR_military_cooperation
 	# 2. spirits and laws
 	if = { limit = { has_idea = home_of_revolution } remove_ideas = home_of_revolution }
 	if = { limit = { has_idea = trotskyite_plot_nsb } remove_ideas = trotskyite_plot_nsb }
@@ -153,7 +154,7 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_ci_ideology = 0.25 }
 	set_variable = { PUSSR_ci_resistance = 0.0 }
 	set_variable = { PUSSR_ci_counterintel = 0.0 }
-	set_variable = { PUSSR_ci_propaganda = 0.0 }
+	set_variable = { PUSSR_ci_propaganda = 0.25 }
 	set_variable = { PUSSR_ci_volunteers = 0.0 }
 	set_variable = { PUSSR_ci_volunteer_tension = 0.0 }
 	set_variable = { PUSSR_ci_autonomy = 0.0 }
@@ -594,7 +595,6 @@ PUSSR_start_1939_history_effect = {
 		election_frequency = 48
 		elections_allowed = yes
 	}
-	# the flag of this effect (not the flag PUSSR_start_1939_done of on_startup: that one tells on_startup it has run); the scripted
-	# text of the government on the screen reads it (common/scripted_localisation/PUSSR_start_scripted_loc.txt)
+	# the flag of this effect (not the flag PUSSR_start_1939_done of on_startup: that one tells on_startup it has run); the tests read it
 	set_global_flag = PUSSR_start_1939_history
 }

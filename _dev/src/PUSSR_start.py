@@ -159,6 +159,9 @@ START_1939_FOCUSES = (
     'PUSSR_transpolar_flights',
     'PUSSR_officer_amnesty',
     'PUSSR_defence_commissariat',
+    # the author, 14 December 2026: also done at the start (not in the save) - it opens the decisions "Place Military Bases" and "Press the Government";
+    # its reward, the propaganda of the Comintern +25%, is PUSSR_ci_propaganda below
+    'PUSSR_military_cooperation',
 )
 
 # spirits of the vanilla start the path has gone from
@@ -204,7 +207,7 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_ci_ideology', 0.25),
     ('PUSSR_ci_resistance', 0.0),
     ('PUSSR_ci_counterintel', 0.0),
-    ('PUSSR_ci_propaganda', 0.0),
+    ('PUSSR_ci_propaganda', 0.25),   # the reward of the focus 119 (14 December 2026; the save had 0.0 before the focus)
     ('PUSSR_ci_volunteers', 0.0),
     ('PUSSR_ci_volunteer_tension', 0.0),
     ('PUSSR_ci_autonomy', 0.0),
@@ -398,11 +401,14 @@ START_1939_WAR_SUPPORT = 0.35
 START_1939_ELECTION_LAST = '1936.12.20'  # 48 months from it
 START_1939_POLITICAL_POWER = 250  # the author, 13 December: the one change over the save
 
-# the popularity of the ideologies of the Baltic states (the save, rounded to 100; the Soviet support shows here)
+# the popularity of the ideologies of the Baltic states (the save, rounded to 100; the Soviet support shows here). The author, 14 December
+# 2026: 30% of communists in each of the three, so that the player can send "Place Military Bases" at once (the decision needs more than
+# 25%). The save had EST 27, LAT 21, LIT 15; the difference is taken from the strongest party of the country (the ruling one stays first):
+# EST democratic 42 -> 39, LAT neutrality 63 -> 54, LIT neutrality 58 -> 43
 START_1939_POPULARITY = {
-    'EST': {'democratic': 42, 'communism': 27, 'fascism': 14, 'neutrality': 17},
-    'LAT': {'democratic': 16, 'communism': 21, 'neutrality': 63},
-    'LIT': {'democratic': 27, 'communism': 15, 'neutrality': 58},
+    'EST': {'democratic': 39, 'communism': 30, 'fascism': 14, 'neutrality': 17},
+    'LAT': {'democratic': 16, 'communism': 30, 'neutrality': 54},
+    'LIT': {'democratic': 27, 'communism': 30, 'neutrality': 43},
 }
 
 START_1939_COMINTERN_OPEN = ('EST', 'LAT', 'LIT')  # the slots 1-3 of open influence, in order

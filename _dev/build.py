@@ -1053,6 +1053,7 @@ def patch_history_spr(text, ver):
          '\t\tremove_ideas = {\n\t\t\tSPR_military_disloyalty\n\t\t\tSPR_political_violence\n\t\t\tSPR_national_strikes_3\n'
          + ''.join(f'\t\t\t{i}\n' for i in ST.SPAIN_REMOVE_IDEAS) + '\t\t}\n', 'the ideas the Republic gets rid of')
     i, j = text.find(first), text.find(last)
+    j += len(last)   # the last block of the Nationalists goes too (14 December 2026: it stayed, and 17 / 38 / 45 overrode our 50 / 50 in the branch with "La Resistance")
     new = ('\t\t# PUSSR: start of 1939 - the Republic won (the save of the author): the Nationalist part is replaced\n'
            '\t\tset_country_flag = SPR_republican_spain_flag\n\t\tset_cosmetic_tag = SPR_republican_spain\n'
            + focuses
@@ -1272,8 +1273,7 @@ def gen_start_history_effect():
           '\t# December 1940. The hero\'s effect in on_startup shortens the term for a moment and the start effect sets 48 months again',
           '\tset_politics = {', '\t\truling_party = communism', f'\t\tlast_election = "{ST.START_1939_ELECTION_LAST}"',
           '\t\telection_frequency = 48', '\t\telections_allowed = yes', '\t}',
-          '\t# the flag of this effect (not the flag PUSSR_start_1939_done of on_startup: that one tells on_startup it has run); the scripted',
-          '\t# text of the government on the screen reads it (common/scripted_localisation/PUSSR_start_scripted_loc.txt)',
+          '\t# the flag of this effect (not the flag PUSSR_start_1939_done of on_startup: that one tells on_startup it has run); the tests read it',
           '\tset_global_flag = PUSSR_start_1939_history', '}']
     return '\n'.join(h) + '\n'
 

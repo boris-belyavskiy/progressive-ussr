@@ -471,11 +471,6 @@ set_stability = 0.5
 				}
 			}
 		}
-		set_popularities = {
-			democratic = 17
-			neutrality = 38
-			fascism = 45
-		}
 	}
 	
 	oob = "SPA_1939"
