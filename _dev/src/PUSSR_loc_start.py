@@ -10,13 +10,13 @@ description by the key of the idea itself, so the descriptions are written here,
 # The line "Government" of the screen of 1939 cannot be "Democratic State" (the author, 14 December 2026): the game writes it by the ideology of the ruling party
 # (communism_desc, one key for every start), the screen does not process scripted texts, and the field ideology of the bookmark does not change it; the
 # architect: the vanilla USA with communists says the same. So the first sentence of the historical note of the Soviet Union of 1939 says it (SOV_BLITZKRIEG_DESC,
-# the key exists only in the bookmark of 1939). The text is the author's own, two paragraphs (14 December 2026, the document "00. Доработка дизайна", item 1): it replaces the vanilla
-# note whole. It is longer than the vanilla one and than the window holds without the mouse wheel (validate.py warns). See rules/start.md.
+# the key exists only in the bookmark of 1939). The text is the author's, two paragraphs (14 December 2026, the document "00. Доработка дизайна", item 1), shortened by the assistant
+# at the author's word ("a bit shorter"): the window holds 12 lines without the mouse wheel (the screenshot of the author, 14 December), about 520 signs; validate.py warns above 560.
 REPLACE_VANILLA = {
     'russian': {
         'SOV_BLITZKRIEG_DESC':
-            'Демократической советской оппозиции удалось мирно сместить Сталина после выборов в Верховный Совет. Страна понемногу оправляется после Большого Террора, забыты голод и дефицит благодаря широким политическим и экономическим реформам. Советские военные специалисты помогли одолеть фашистов в Испании, что укрепило позиции СССР на международной арене.\\n\\n'
-            'На границах неспокойно: на Востоке бушует Японо-Китайская война. В Европе близится конфликт Германии и Польши. СССР предстоит реформировать вооруженные силы и найти союзников для сдерживания фашистов. Одновременно Политбюро рассчитывает расширить свою сферу влияния благодаря тайным договорам с Германией.',
+            'Демократической советской оппозиции удалось мирно сместить Сталина после выборов в Верховный Совет. Страна оправляется после Большого Террора: голод и дефицит забыты благодаря широким реформам. Советские военные специалисты помогли одолеть фашистов в Испании.\\n\\n'
+            'На границах неспокойно: на Востоке бушует Японо-Китайская война, в Европе близится конфликт Германии и Польши. СССР предстоит реформировать армию и найти союзников против фашистов, а Политбюро рассчитывает расширить влияние через тайные договоры с Германией.',
         'SPAIN_BLITZKRIEG_DESC':
             'Гражданская война закончилась победой Республики. Помощи из СССР — советников, оружия и добровольцев — хватило, '
             'чтобы остановить националистов, и правительство Асаньи удержало страну.\\n\\nНо победа хрупкая. Баланс между '
@@ -26,8 +26,8 @@ REPLACE_VANILLA = {
     },
     'english': {
         'SOV_BLITZKRIEG_DESC':
-            "The Democratic Soviet Opposition has peacefully removed Stalin after the elections to the Supreme Soviet. The country is slowly recovering from the Great Terror; hunger and shortages are forgotten thanks to broad political and economic reforms. Soviet military specialists helped defeat the fascists in Spain, strengthening the international position of the USSR.\\n\\n"
-            'The borders are restless: the Sino-Japanese War rages in the East, and Germany and Poland are heading for conflict in Europe. The USSR must reform its armed forces and find allies to contain the fascists, while the Politburo hopes to widen its sphere of influence through secret agreements with Germany.',
+            "The Democratic Soviet Opposition peacefully removed Stalin after the Supreme Soviet elections. The country is recovering from the Great Terror: hunger and shortages are forgotten thanks to broad reforms. Soviet military experts helped defeat the fascists in Spain.\\n\\n"
+            'The borders are restless: the Sino-Japanese War rages in the East, and Germany and Poland near conflict in Europe. The USSR must reform its army and find allies against the fascists, while the Politburo hopes to widen its influence through secret deals with Germany.',
         'SPAIN_BLITZKRIEG_DESC':
             'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
             'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'

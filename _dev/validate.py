@@ -539,11 +539,10 @@ def check_start(mine, parsed, game):
         if not van or not mine_desc:
             err(f'start 1939: SOV_BLITZKRIEG_DESC not found in the game or in the {lang} replace file')
         else:
-            # the text is the author's own (14 December 2026); the window has no scrolling bar, only the mouse wheel: the vanilla text with one more sentence
-            # (about 640 signs) did not fit it, so a text longer than the longest note of the game (635) is reported
-            longest = max(len(m.group(1)) for m in re.finditer(r'(?m)^ \w+_BLITZKRIEG_DESC: "(.*)"\s*$', read(os.path.join(game, 'localisation', lang, f'bookmarks_l_{lang}.yml'))))
-            if len(mine_desc.group(1)) > longest:
-                warn(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC has {len(mine_desc.group(1))} signs, the longest note of the game {longest}: it may not fit the window without the mouse wheel')
+            # the window has no scrolling bar, only the mouse wheel; it holds 12 lines of about 52-56 signs (the screenshot of the author, 14 December 2026: the text of 657 signs
+            # was cut after the 12th line), so a text of two paragraphs above 560 signs is reported
+            if len(mine_desc.group(1)) > 560:
+                warn(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC has {len(mine_desc.group(1))} signs, the window holds about 520-560: it may not fit without the mouse wheel')
     # the key communism_desc is one for every start and stays vanilla (1936: "Totalitarian Regime"); the screen does not process a scripted text
     if os.path.isfile(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')):
         err('start 1939: PUSSR_start_scripted_loc.txt must not exist (the screen shows a scripted text raw)')
