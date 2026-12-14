@@ -4,6 +4,8 @@
 #   bash _dev/tests/run_test.sh <scenario: A..Z, then ZA, ZB...> <tag> <speed 3|4> [seconds]
 #   e.g.  bash _dev/tests/run_test.sh F LUX 4 480      (the AI plays the USSR on our path)
 #         bash _dev/tests/run_test.sh B SOV 3 90       (civil war)
+#         bash _dev/tests/run_test.sh ZX SOV 4 150 1939   (the scenario of 1939: the fifth parameter 1939 moves the date of the
+#                                                         bookmark that -start_tag starts, for the run only; the file is put back)
 #
 # Copies test_<X>.txt into common/on_actions, starts the game straight into a new game as <tag>,
 # waits, copies the logs to _dev/tests/logs/<X>/, closes the game, removes the test file.
@@ -23,7 +25,7 @@ if [ ! -f "$D/dlc_load.json" ] || [ ! -d "$D/save games" ]; then
   exit 1
 fi
 G="/c/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV"
-T="$1"; TAG="${2:-SOV}"; SPEED="${3:-4}"; MAXT="${4:-240}"
+T="$1"; TAG="${2:-SOV}"; SPEED="${3:-4}"; MAXT="${4:-240}"; MODE="${5:-}"
 [ -f "$HERE/test_$T.txt" ] || { echo "ERROR: no scenario file test_$T.txt - nothing was started."; exit 1; }
 if tasklist 2>/dev/null | grep -qi "hoi4.exe"; then
   echo "ERROR: the game is already running - nothing was started."; exit 1
@@ -47,6 +49,15 @@ grep -q "mod/progressive_ussr.mod" "$D/dlc_load.json" || \
   printf '{"enabled_mods":["mod/progressive_ussr.mod"],"disabled_dlcs":[]}' > "$D/dlc_load.json"
 
 cp "$HERE/test_$T.txt" "$MOD/common/on_actions/zz_PUSSR_test.txt"
+# the scenario of 1939 without hands (13 December 2026): -start_tag starts the default bookmark, which is ours (the screen of 1936,
+# common/bookmarks/the_gathering_storm.txt, generated); for the run its date is 1939.8.14.12, the file is put back after it and by trap
+BM="$MOD/common/bookmarks/the_gathering_storm.txt"
+if [ "$MODE" = "1939" ]; then
+  cp "$BM" "$KEEP/the_gathering_storm.txt.orig"
+  trap 'cp "$KEEP/the_gathering_storm.txt.orig" "$BM" 2>/dev/null; rm -f "$MOD/common/on_actions/zz_PUSSR_test.txt"' EXIT
+  sed -i 's/date = 1936.1.1.12/date = 1939.8.14.12/' "$BM"
+  grep -q "date = 1939.8.14.12" "$BM" || { echo "ERROR: the date of the bookmark was not changed - nothing was started."; cp "$KEEP/the_gathering_storm.txt.orig" "$BM"; exit 1; }
+fi
 # the output of the game goes nowhere: a game or a Notepad that inherited the pipe of this script kept a pipeline
 # ("... | tail") open after the run was over
 ( cd "$G" && ./hoi4.exe -debug -start_tag="$TAG" -start_speed="$SPEED" ) > /dev/null 2>&1 &
@@ -59,6 +70,7 @@ close_log_notepad
 for i in 1 2 3 4 5 6 7 8 9 10; do tasklist 2>/dev/null | grep -qi "hoi4.exe" || break; sleep 3; done
 sleep 3
 rm -f "$MOD/common/on_actions/zz_PUSSR_test.txt"
+[ "$MODE" = "1939" ] && cp "$KEEP/the_gathering_storm.txt.orig" "$BM"
 
 cp "$KEEP/dlc_load.json" "$D/dlc_load.json"
 rm -f "$D/save games/autosave_temp.hoi4" "$D/save games/autosave.hoi4"

@@ -1,0 +1,27 @@
+# TEMPORARY scenario (never ships with the mod): the scenario of 1939, a human plays ANOTHER country, the Soviet Union is the AI's (13 December 2026).
+# Run: bash _dev/tests/run_test.sh ZY LUX 4 150 1939
+# The hero is Alla Pervomayskaya on the first day and the draw (the event pussr.900) is on the second; no window of the look or of the alias is open for
+# the AI; the hero leads the Soviet Union; the start effect has run. The name and the look are logged on days 1 and 3 (the draw may keep Alla).
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zy_day1 } date > 1939.8.14 }
+				set_global_flag = PUSSR_zy_day1
+				log = "PUSSRTEST ZY [GetDateText] day 1: the hero [SOV.PUSSR_GetHeroName], look [?THIS.PUSSR_look|0], the leader [THIS.GetLeader]"
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zy_done } date > 1939.8.16 }
+				set_global_flag = PUSSR_zy_done
+				log = "PUSSRTEST ZY [GetDateText] day 3: the hero [SOV.PUSSR_GetHeroName], look [?THIS.PUSSR_look|0], the leader [THIS.GetLeader]"
+				if = { limit = { has_global_flag = PUSSR_start_1939_done } log = "PUSSRTEST ZY ok: the start effect has run" } else = { log = "PUSSRTEST ZY ERROR: the start effect has not run" }
+				if = { limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } } log = "PUSSRTEST ZY ok: the hero leads the Soviet Union" } else = { log = "PUSSRTEST ZY ERROR: the hero does not lead" }
+				if = { limit = { has_country_flag = PUSSR_look_window_open } log = "PUSSRTEST ZY ERROR: the window of the look is open for the AI" } else = { log = "PUSSRTEST ZY ok: no window of the look" }
+				if = { limit = { has_country_flag = PUSSR_name_window_open } log = "PUSSRTEST ZY ERROR: the window of the alias is open for the AI" } else = { log = "PUSSRTEST ZY ok: no window of the alias" }
+				if = { limit = { check_variable = { PUSSR_first^num > 0 } check_variable = { PUSSR_last^num > 0 } } log = "PUSSRTEST ZY ok: the hero has a name of the pack" } else = { log = "PUSSRTEST ZY ERROR: the hero has no name" }
+				if = { limit = { SPR = { has_country_flag = SPR_republican_spain_flag } } log = "PUSSRTEST ZY ok: Spain is the Republic" } else = { log = "PUSSRTEST ZY ERROR: Spain is not the Republic" }
+				if = { limit = { EST = { communism > 0.26 } } log = "PUSSRTEST ZY ok: Estonia communism over 26 per cent" } else = { log = "PUSSRTEST ZY ERROR: the world effect did not run" }
+			}
+		}
+	}
+}

@@ -1190,12 +1190,17 @@ def gen_start_effects():
           '\t\tcreate_intelligence_agency = yes # the historical name and logo']
     s += [f'\t\tupgrade_intelligence_agency = {u}' for u in ST.START_1939_AGENCY_UPGRADES]
     s += ['\t\tif = { limit = { is_faction_leader = yes } set_faction_spymaster = yes }']
-    for name, gfx, traits, nats, gender, straight in ST.START_1939_OPERATIVES:
-        s += ['\t\tcreate_operative_leader = {', f'\t\t\tname = {name}'] + ([f'\t\t\tGFX = {gfx}'] if gfx else []) + [
-              f'\t\t\ttraits = {{ {" ".join(traits)} }}', f'\t\t\tnationalities = {{ {" ".join(nats)} }}', f'\t\t\tgender = {gender}']
-        s += ['\t\t\tbypass_recruitment = yes'] if straight else ['\t\t\tbypass_recruitment = no', '\t\t\tavailable_to_spy_master = yes']
-        s += ['\t\t}']
     s += ['\t}']
+    # the operatives are made on the second day (the hook in PUSSR_start_on_actions.txt): at the start of the game the first run of
+    # 13 December left the agency with no operative, the slots are not ready (3 slots, none free, none hired)
+    ops = ['PUSSR_start_1939_operatives_effect = {', '\tif = {', '\t\tlimit = { has_dlc = "La Resistance" has_intelligence_agency = yes }']
+    for name, gfx, traits, nats, gender, straight in ST.START_1939_OPERATIVES:
+        ops += ['\t\tcreate_operative_leader = {', f'\t\t\tname = {name}'] + ([f'\t\t\tGFX = {gfx}'] if gfx else []) + [
+                f'\t\t\ttraits = {{ {" ".join(traits)} }}', f'\t\t\tnationalities = {{ {" ".join(nats)} }}', f'\t\t\tgender = {gender}']
+        ops += ['\t\t\tbypass_recruitment = yes'] if straight else ['\t\t\tbypass_recruitment = no', '\t\t\tavailable_to_spy_master = yes']
+        ops += ['\t\t}']
+    ops += ['\t}', '}']
+    out.append('\n'.join(ops) + '\n')
     buildings = getattr(ST, 'START_1939_BUILDINGS', ())
     if buildings:
         s += ['\t# 9. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939',
@@ -1207,7 +1212,9 @@ def gen_start_effects():
             s += [f'\t{state} = {{ add_extra_state_shared_building_slots = {slots} }}']
         for state, building, level in buildings:
             s += [f'\t{state} = {{ add_building_construction = {{ type = {building} level = {level} instant_build = yes }} }}']
-        s += ['\tPUSSR_leningrad_technopark_effect = yes', '\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in',
+        # the experimental complex of Leningrad is built on the second day, by PUSSR_start_on_actions.txt: the building needs supply and
+        # detection (need_supply, need_detection), and at the start of the game they do not exist yet (the runs of 13 December: not built)
+        s += ['\tPUSSR_refresh_region_picks_effect = yes # the regions the focuses build in',
               '\t# 9a. the special project "Park" is completed at the start, its reward from the first day (the author, 13 December 2026)',
               '\tPUSSR_sp_park_done_at_start_effect = yes']
     # 9b. the production lines as the author set them (the vanilla lines are cut out of the three files of 1939: build.py strip_oob_production)

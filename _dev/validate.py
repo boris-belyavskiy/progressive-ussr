@@ -482,6 +482,7 @@ def check_start(mine, parsed, game):
         err('start 1939: the political power at the start is 250 (the author, 13 December)')
     onact = os.path.join(MOD, 'common', 'on_actions', 'PUSSR_start_on_actions.txt')
     body = read(onact) if os.path.isfile(onact) else ''
+    body_on = body
     for need in ('has_start_date > 1939.1.1', 'PUSSR_start_1939_done', 'PUSSR_start_1939_world_effect', 'PUSSR_start_1939_sov_effect'):
         if need not in body:
             err(f'start 1939: on_startup of PUSSR_start_on_actions.txt lacks {need}')
@@ -494,9 +495,10 @@ def check_start(mine, parsed, game):
             err(f'start 1939: the history of the Soviet Union still has "{bad}" in the block of 1939')
     park = [ln.strip() for ln in sov.splitlines() if ln.strip() and not ln.strip().startswith('#')]
     park = [ln.split('#')[0].strip() for ln in park]
-    if 'PUSSR_sp_park_done_at_start_effect = yes' not in park or \
-            park.index('PUSSR_sp_park_done_at_start_effect = yes') < park.index('PUSSR_leningrad_technopark_effect = yes'):
-        err('start 1939: the project "Park" is completed after the building of the facility (PUSSR_sp_park_done_at_start_effect)')
+    if 'PUSSR_sp_park_done_at_start_effect = yes' not in park:
+        err('start 1939: the project "Park" must be completed by the start effect (PUSSR_sp_park_done_at_start_effect)')
+    if 'PUSSR_leningrad_technopark_effect = yes' not in re.sub(r'#[^\n]*', '', body_on):
+        err('start 1939: the daily hook of PUSSR_start_on_actions.txt must build the facility of Leningrad')
     pe = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_science_scripted_effects.txt')
     body = read(pe).split('PUSSR_sp_park_done_at_start_effect = {')[-1].split('\n}\n')[0]
     code = '\n'.join(ln.split('#')[0] for ln in body.splitlines())
@@ -551,6 +553,8 @@ def check_start(mine, parsed, game):
             err(f'start 1939: the production line {etype} has numbers out of range')
         if org and not re.search(r'(?m)^\s*%s = \{' % re.escape(org), mios):
             err(f'start 1939: the organisation {org} of the line {etype} is not in the game')
+    if 'PUSSR_start_1939_operatives_effect = yes' not in re.sub(r'#[^\n]*', '', body_on):
+        err('start 1939: the daily hook of PUSSR_start_on_actions.txt must make the operatives of the save')
     token = ST.START_1939_BERZARIN['advisor']['idea_token']
     if token in game_text('common', 'characters', '*.txt') or any(token in read(p_) for p_ in glob.glob(os.path.join(MOD, 'common', 'characters', '*.txt'))):
         err(f'start 1939: the idea token {token} of Berzarin is already in a file of characters')

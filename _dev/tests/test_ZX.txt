@@ -1,0 +1,104 @@
+# TEMPORARY scenario (never ships with the mod): the scenario of 1939, a human plays the Soviet Union (13 December 2026).
+# Run: bash _dev/tests/run_test.sh ZX SOV 4 150 1939   (the fifth parameter moves the date of the bookmark to 1939.8.14 for the run)
+# On the third day (after the start effect, PUSSR_start_1939_sov_effect) every state the save of the author gave is looked at:
+# lines "PUSSRTEST ZX ok: ..." and "PUSSRTEST ZX ERROR: ...". Also logged: the name of the hero, the leader, the date.
+# Then the error log (error.log): look for the words equipment, operative, upgrade, faction, advisor, variant, PUSSR_start.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = PUSSR_zx_done }
+					date > 1939.8.16
+				}
+				set_global_flag = PUSSR_zx_done
+				log = "PUSSRTEST ZX [GetDateText] start 1939 as the Soviet Union (a human): the hero [SOV.PUSSR_GetHeroName], the leader [THIS.GetLeader], political power [?THIS.political_power|0]"
+
+				if = { limit = { has_global_flag = PUSSR_start_1939_done } log = "PUSSRTEST ZX ok: the start effect has run (global flag)" } else = { log = "PUSSRTEST ZX ERROR: the start effect has run (global flag)" }
+				if = { limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } } log = "PUSSRTEST ZX ok: the hero leads the country" } else = { log = "PUSSRTEST ZX ERROR: the hero leads the country" }
+				if = { limit = { has_political_power > 240 } log = "PUSSRTEST ZX ok: political power is about 250" } else = { log = "PUSSRTEST ZX ERROR: political power is about 250" }
+				if = { limit = { has_completed_focus = PUSSR_critical_theory } log = "PUSSRTEST ZX ok: focus PUSSR_critical_theory done" } else = { log = "PUSSRTEST ZX ERROR: focus PUSSR_critical_theory done" }
+				if = { limit = { has_completed_focus = PUSSR_leningrad_technopark } log = "PUSSRTEST ZX ok: focus PUSSR_leningrad_technopark done" } else = { log = "PUSSRTEST ZX ERROR: focus PUSSR_leningrad_technopark done" }
+				if = { limit = { has_completed_focus = PUSSR_defence_commissariat } log = "PUSSRTEST ZX ok: focus PUSSR_defence_commissariat done" } else = { log = "PUSSRTEST ZX ERROR: focus PUSSR_defence_commissariat done" }
+				if = { limit = { NOT = { has_completed_focus = SOV_the_path_of_marxism_leninism } } log = "PUSSRTEST ZX ok: the vanilla path of Stalin is not done" } else = { log = "PUSSRTEST ZX ERROR: the vanilla path of Stalin is not done" }
+				if = { limit = { has_idea = PUSSR_socialist_economy_3 } log = "PUSSRTEST ZX ok: law PUSSR_socialist_economy_3" } else = { log = "PUSSRTEST ZX ERROR: law PUSSR_socialist_economy_3" }
+				if = { limit = { has_idea = PUSSR_home_of_revolution_4 NOT = { has_idea = home_of_revolution } } log = "PUSSRTEST ZX ok: spirit PUSSR_home_of_revolution_4 (and not the vanilla one)" } else = { log = "PUSSRTEST ZX ERROR: spirit PUSSR_home_of_revolution_4 (and not the vanilla one)" }
+				if = { limit = { has_idea = SOV_politicized_military } log = "PUSSRTEST ZX ok: spirit SOV_politicized_military" } else = { log = "PUSSRTEST ZX ERROR: spirit SOV_politicized_military" }
+				if = { limit = { has_idea = SOV_molotov_ribbentrop_pact } log = "PUSSRTEST ZX ok: spirit SOV_molotov_ribbentrop_pact" } else = { log = "PUSSRTEST ZX ERROR: spirit SOV_molotov_ribbentrop_pact" }
+				if = { limit = { NOT = { has_idea = SOV_genrikh_yagoda } } log = "PUSSRTEST ZX ok: Yagoda is not an advisor" } else = { log = "PUSSRTEST ZX ERROR: Yagoda is not an advisor" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_development_plan } } log = "PUSSRTEST ZX ok: dynamic modifier PUSSR_development_plan" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier PUSSR_development_plan" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_soviet_solidarity } } log = "PUSSRTEST ZX ok: dynamic modifier PUSSR_soviet_solidarity" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier PUSSR_soviet_solidarity" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_red_army_dynamic_modifier } } log = "PUSSRTEST ZX ok: dynamic modifier PUSSR_red_army_dynamic_modifier" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier PUSSR_red_army_dynamic_modifier" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier } } log = "PUSSRTEST ZX ok: dynamic modifier PUSSR_defence_industry_dynamic_modifier" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier PUSSR_defence_industry_dynamic_modifier" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_soviet_airforce_dynamic_modifier } } log = "PUSSRTEST ZX ok: dynamic modifier PUSSR_soviet_airforce_dynamic_modifier" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier PUSSR_soviet_airforce_dynamic_modifier" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier } } log = "PUSSRTEST ZX ok: dynamic modifier PUSSR_comintern_dynamic_modifier" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier PUSSR_comintern_dynamic_modifier" }
+				if = { limit = { has_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier } } log = "PUSSRTEST ZX ok: dynamic modifier of the academy of sciences" } else = { log = "PUSSRTEST ZX ERROR: dynamic modifier of the academy of sciences" }
+				if = { limit = { NOT = { has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier } } } log = "PUSSRTEST ZX ok: no vanilla five-year plan modifier" } else = { log = "PUSSRTEST ZX ERROR: no vanilla five-year plan modifier" }
+				if = { limit = { NOT = { has_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier } } } log = "PUSSRTEST ZX ok: no vanilla politburo modifier" } else = { log = "PUSSRTEST ZX ERROR: no vanilla politburo modifier" }
+				if = { limit = { has_idea = SOV_ivan_smirnov } log = "PUSSRTEST ZX ok: advisor SOV_ivan_smirnov" } else = { log = "PUSSRTEST ZX ERROR: advisor SOV_ivan_smirnov" }
+				if = { limit = { has_idea = SOV_nikolay_voznesensky } log = "PUSSRTEST ZX ok: advisor SOV_nikolay_voznesensky" } else = { log = "PUSSRTEST ZX ERROR: advisor SOV_nikolay_voznesensky" }
+				if = { limit = { has_idea = SOV_mikhail_tomsky } log = "PUSSRTEST ZX ok: advisor SOV_mikhail_tomsky" } else = { log = "PUSSRTEST ZX ERROR: advisor SOV_mikhail_tomsky" }
+				if = { limit = { has_idea = SOV_aleksandr_yegorov } log = "PUSSRTEST ZX ok: advisor SOV_aleksandr_yegorov (army chief)" } else = { log = "PUSSRTEST ZX ERROR: advisor SOV_aleksandr_yegorov (army chief)" }
+				if = { limit = { has_idea = nikolay_kuznetsov } log = "PUSSRTEST ZX ok: advisor nikolay_kuznetsov (navy chief)" } else = { log = "PUSSRTEST ZX ERROR: advisor nikolay_kuznetsov (navy chief)" }
+				if = { limit = { has_idea = pavel_rychagov } log = "PUSSRTEST ZX ok: advisor pavel_rychagov (air chief)" } else = { log = "PUSSRTEST ZX ERROR: advisor pavel_rychagov (air chief)" }
+				if = { limit = { has_idea = aleksandr_vasilevsky } log = "PUSSRTEST ZX ok: advisor aleksandr_vasilevsky (high command)" } else = { log = "PUSSRTEST ZX ERROR: advisor aleksandr_vasilevsky (high command)" }
+				if = { limit = { has_idea = PUSSR_SOV_nikolay_berzarin_high_command } log = "PUSSRTEST ZX ok: advisor Berzarin (high command)" } else = { log = "PUSSRTEST ZX ERROR: advisor Berzarin (high command)" }
+				if = { limit = { SOV_nikolay_berzarin = { skill > 5 has_trait = infantry_expert } } log = "PUSSRTEST ZX ok: Berzarin: skill 6, trait infantry_expert" } else = { log = "PUSSRTEST ZX ERROR: Berzarin: skill 6, trait infantry_expert" }
+				if = { limit = { has_tech = armor_tech_1 } log = "PUSSRTEST ZX ok: technology armor_tech_1 (50% rule)" } else = { log = "PUSSRTEST ZX ERROR: technology armor_tech_1 (50% rule)" }
+				if = { limit = { has_tech = PUSSR_ntk_park_tech } log = "PUSSRTEST ZX ok: technology of the park project" } else = { log = "PUSSRTEST ZX ERROR: technology of the park project" }
+				if = { limit = { has_country_flag = PUSSR_sp_park_end } log = "PUSSRTEST ZX ok: the park project is closed (flag _end)" } else = { log = "PUSSRTEST ZX ERROR: the park project is closed (flag _end)" }
+				if = { limit = { 195 = { PUSSR_socioeconomic_facility > 0 } } log = "PUSSRTEST ZX ok: the experimental complex stands in Leningrad (195)" } else = { log = "PUSSRTEST ZX ERROR: the experimental complex stands in Leningrad (195)" }
+				if = { limit = { 217 = { PUSSR_ntk_park > 0 } } log = "PUSSRTEST ZX ok: the park stands in Volgograd (217)" } else = { log = "PUSSRTEST ZX ERROR: the park stands in Volgograd (217)" }
+				if = { limit = { is_in_array = { array = PUSSR_ci_open value = EST } } log = "PUSSRTEST ZX ok: Comintern open slot: EST" } else = { log = "PUSSRTEST ZX ERROR: Comintern open slot: EST" }
+				if = { limit = { is_in_array = { array = PUSSR_ci_open value = LAT } } log = "PUSSRTEST ZX ok: Comintern open slot: LAT" } else = { log = "PUSSRTEST ZX ERROR: Comintern open slot: LAT" }
+				if = { limit = { is_in_array = { array = PUSSR_ci_open value = LIT } } log = "PUSSRTEST ZX ok: Comintern open slot: LIT" } else = { log = "PUSSRTEST ZX ERROR: Comintern open slot: LIT" }
+				if = { limit = { is_in_array = { array = PUSSR_ci_security value = FIN } } log = "PUSSRTEST ZX ok: Comintern security slot: FIN" } else = { log = "PUSSRTEST ZX ERROR: Comintern security slot: FIN" }
+				if = { limit = { EST = { communism > 0.25 } } log = "PUSSRTEST ZX ok: Estonia: communism over 25 per cent" } else = { log = "PUSSRTEST ZX ERROR: Estonia: communism over 25 per cent" }
+				if = { limit = { SPR = { has_country_flag = SPR_republican_spain_flag } } log = "PUSSRTEST ZX ok: Spain: the flag of the Republic" } else = { log = "PUSSRTEST ZX ERROR: Spain: the flag of the Republic" }
+				if = { limit = { SPR = { has_completed_focus = SPR_the_popular_front } } log = "PUSSRTEST ZX ok: Spain: the focus of the Republic done" } else = { log = "PUSSRTEST ZX ERROR: Spain: the focus of the Republic done" }
+				if = { limit = { SPR = { has_government = democratic } } log = "PUSSRTEST ZX ok: Spain: a democracy" } else = { log = "PUSSRTEST ZX ERROR: Spain: a democracy" }
+				if = { limit = { has_global_flag = republican_victory } log = "PUSSRTEST ZX ok: global flag republican_victory" } else = { log = "PUSSRTEST ZX ERROR: global flag republican_victory" }
+				if = { limit = { has_done_agency_upgrade = upgrade_form_department } log = "PUSSRTEST ZX ok: agency: form_department" } else = { log = "PUSSRTEST ZX ERROR: agency: form_department" }
+				if = { limit = { has_done_agency_upgrade = upgrade_decryption_boost } log = "PUSSRTEST ZX ok: agency: decryption_boost done (2 calls = 2 levels)" } else = { log = "PUSSRTEST ZX ERROR: agency: decryption_boost done (2 calls = 2 levels)" }
+				if = { limit = { NOT = { has_done_agency_upgrade = upgrade_passive_defense } } log = "PUSSRTEST ZX ok: agency: passive_defense NOT done (2 of 4 levels)" } else = { log = "PUSSRTEST ZX ERROR: agency: passive_defense NOT done (2 of 4 levels)" }
+				# the count of the operatives cannot be read in the stand (the triggers num_of_operatives and any_operative_leader gave 0 after the vanilla call too): look at the agency window
+				# diagnostics of the first run (13 December): the facility of Leningrad, the operatives, the popularity of Estonia
+				log = "PUSSRTEST ZX diag: operatives [?THIS.num_of_operatives|0], slots [?THIS.num_operative_slots|0], free [?THIS.num_free_operative_slots|0]"
+				if = { limit = { has_intelligence_agency = yes } log = "PUSSRTEST ZX diag: the agency exists" }
+				else = { log = "PUSSRTEST ZX diag: NO agency" }
+				if = { limit = { any_operative_leader = { always = yes } } log = "PUSSRTEST ZX diag: any_operative_leader: yes" }
+				else = { log = "PUSSRTEST ZX diag: any_operative_leader: none" }
+				every_operative = { log = "PUSSRTEST ZX diag: operative [THIS.GetName]" }
+				if = { limit = { has_country_flag = PUSSR_start_1939_operatives_done } log = "PUSSRTEST ZX diag: the hook of the operatives has run" }
+				else = { log = "PUSSRTEST ZX diag: the hook of the operatives has NOT run" }
+				# the experiment: the way vanilla makes an operative (lar_agent_recruitment_decisions.txt), then the way of the mod, one by one
+				create_operative_leader = { bypass_recruitment = yes nationalities = { SOV } }
+				log = "PUSSRTEST ZX diag: after the vanilla call: operatives [?THIS.num_of_operatives|0], free [?THIS.num_free_operative_slots|0]"
+				create_operative_leader = { name = SOV_richard_sorge GFX = GFX_portrait_richard_sorge traits = { operative_well_groomed } nationalities = { SOV GER } gender = male bypass_recruitment = yes }
+				log = "PUSSRTEST ZX diag: after the call with the name: operatives [?THIS.num_of_operatives|0], free [?THIS.num_free_operative_slots|0]"
+				create_operative_leader = { name = PUSSR_operative_klubkova traits = { operative_seducer } nationalities = { SOV } gender = female bypass_recruitment = yes }
+				log = "PUSSRTEST ZX diag: after the call with the key of a name: operatives [?THIS.num_of_operatives|0], free [?THIS.num_free_operative_slots|0]"
+				if = { limit = { has_character = SOV_kim_philby } log = "PUSSRTEST ZX diag: has_character SOV_kim_philby" }
+				else = { log = "PUSSRTEST ZX diag: no character SOV_kim_philby" }
+				195 = {
+					if = { limit = { PUSSR_state_has_facility = yes } log = "PUSSRTEST ZX diag: Leningrad has a facility" }
+					else = { log = "PUSSRTEST ZX diag: Leningrad has no facility" }
+					if = { limit = { can_construct_building = PUSSR_socioeconomic_facility } log = "PUSSRTEST ZX diag: the complex may be built in Leningrad" }
+					else = { log = "PUSSRTEST ZX diag: the complex may NOT be built in Leningrad" }
+					if = { limit = { is_controlled_by = SOV } log = "PUSSRTEST ZX diag: Leningrad is controlled by SOV" }
+				}
+				EST = {
+					if = { limit = { communism > 0.15 } log = "PUSSRTEST ZX diag: Estonia communism > 15%" }
+					if = { limit = { communism > 0.20 } log = "PUSSRTEST ZX diag: Estonia communism > 20%" }
+					if = { limit = { communism > 0.26 } log = "PUSSRTEST ZX diag: Estonia communism > 26%" }
+				}
+				if = { limit = { has_country_flag = PUSSR_look_window_open } log = "PUSSRTEST ZX ERROR: the window of the look is open in the scenario of 1939" }
+				else = { log = "PUSSRTEST ZX ok: no window of the look" }
+				if = { limit = { has_country_flag = PUSSR_name_window_open } log = "PUSSRTEST ZX ERROR: the window of the alias is open in the scenario of 1939" }
+				else = { log = "PUSSRTEST ZX ok: no window of the alias" }
+				if = { limit = { has_country_flag = PUSSR_look_2 } log = "PUSSRTEST ZX ok: the look is the female one (Alla)" }
+				else = { log = "PUSSRTEST ZX ERROR: the look is not the female one" }
+			}
+		}
+	}
+}

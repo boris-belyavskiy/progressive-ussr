@@ -16,8 +16,40 @@ on_actions = {
 					NOT = { has_global_flag = PUSSR_start_1939_done }
 				}
 				set_global_flag = PUSSR_start_1939_done
-				PUSSR_start_1939_world_effect = yes
-				SOV = { PUSSR_start_1939_sov_effect = yes }
+				# on_startup has no scope of its own (the run of 13 December: "Invalid Scope ... provided: None"): the effects are called
+				# in a country, the Soviet one
+				SOV = {
+					PUSSR_start_1939_world_effect = yes
+					PUSSR_start_1939_sov_effect = yes
+				}
+			}
+		}
+	}
+
+	# The experimental complex of the area in Leningrad (the focus "Technology Park Leningrad" is done at the start, its reward is not
+	# given). The building needs supply and detection, which the game does not have at the very start (the runs of 13 December 2026:
+	# not built), so it is built on the first days, every day until it stands (the effect does nothing where a facility stands).
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = PUSSR_start_1939_done
+					has_completed_focus = PUSSR_leningrad_technopark
+					date > 1939.8.14
+					date < 1939.10.14
+					195 = { NOT = { PUSSR_state_has_facility = yes } }
+				}
+				PUSSR_leningrad_technopark_effect = yes
+			}
+			# the operatives of the save, once, on the second day (the agency and its slots are ready then)
+			if = {
+				limit = {
+					has_global_flag = PUSSR_start_1939_done
+					NOT = { has_country_flag = PUSSR_start_1939_operatives_done }
+					date > 1939.8.14
+				}
+				set_country_flag = PUSSR_start_1939_operatives_done
+				PUSSR_start_1939_operatives_effect = yes
 			}
 		}
 	}

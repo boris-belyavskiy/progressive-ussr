@@ -39,6 +39,52 @@ PUSSR_start_1939_world_effect = {
 	}
 }
 
+PUSSR_start_1939_operatives_effect = {
+	if = {
+		limit = { has_dlc = "La Resistance" has_intelligence_agency = yes }
+		create_operative_leader = {
+			name = SOV_alexander_rado
+			GFX = GFX_portrait_alexander_rado
+			traits = { operative_natural_orator }
+			nationalities = { SOV HUN }
+			gender = male
+			bypass_recruitment = no
+			available_to_spy_master = yes
+		}
+		create_operative_leader = {
+			name = SOV_kim_philby
+			GFX = GFX_portrait_kim_philby
+			traits = { operative_double_agent operative_infiltrator operative_escape_artist }
+			nationalities = { SOV ENG }
+			gender = male
+			bypass_recruitment = yes
+		}
+		create_operative_leader = {
+			name = SOV_richard_sorge
+			GFX = GFX_portrait_richard_sorge
+			traits = { operative_well_groomed }
+			nationalities = { SOV GER }
+			gender = male
+			bypass_recruitment = yes
+		}
+		create_operative_leader = {
+			name = SOV_yan_chernyak
+			GFX = GFX_portrait_SOV_yan_chernyak
+			traits = { operative_linguist operative_infiltrator operative_escape_artist }
+			nationalities = { SOV GER FRA CZE ROM HUN SLO }
+			gender = male
+			bypass_recruitment = yes
+		}
+		create_operative_leader = {
+			name = PUSSR_operative_klubkova
+			traits = { operative_seducer }
+			nationalities = { SOV }
+			gender = female
+			bypass_recruitment = yes
+		}
+	}
+}
+
 PUSSR_start_1939_sov_effect = {
 	# 1. the tree of the path and its focuses: done, without the rewards (what they gave is set below)
 	load_focus_tree = { tree = PUSSR_focus_tree keep_completed = yes }
@@ -428,46 +474,6 @@ PUSSR_start_1939_sov_effect = {
 		upgrade_intelligence_agency = upgrade_passive_defense
 		upgrade_intelligence_agency = upgrade_passive_defense
 		if = { limit = { is_faction_leader = yes } set_faction_spymaster = yes }
-		create_operative_leader = {
-			name = SOV_alexander_rado
-			GFX = GFX_portrait_alexander_rado
-			traits = { operative_natural_orator }
-			nationalities = { SOV HUN }
-			gender = male
-			bypass_recruitment = no
-			available_to_spy_master = yes
-		}
-		create_operative_leader = {
-			name = SOV_kim_philby
-			GFX = GFX_portrait_kim_philby
-			traits = { operative_double_agent operative_infiltrator operative_escape_artist }
-			nationalities = { SOV ENG }
-			gender = male
-			bypass_recruitment = yes
-		}
-		create_operative_leader = {
-			name = SOV_richard_sorge
-			GFX = GFX_portrait_richard_sorge
-			traits = { operative_well_groomed }
-			nationalities = { SOV GER }
-			gender = male
-			bypass_recruitment = yes
-		}
-		create_operative_leader = {
-			name = SOV_yan_chernyak
-			GFX = GFX_portrait_SOV_yan_chernyak
-			traits = { operative_linguist operative_infiltrator operative_escape_artist }
-			nationalities = { SOV GER FRA CZE ROM HUN SLO }
-			gender = male
-			bypass_recruitment = yes
-		}
-		create_operative_leader = {
-			name = PUSSR_operative_klubkova
-			traits = { operative_seducer }
-			nationalities = { SOV }
-			gender = female
-			bypass_recruitment = yes
-		}
 	}
 	# 9. the buildings of the regions of the Soviet Union as the save has them: first down to the save where vanilla 1939
 	# has more (the save began in 1936), then the shared slots the levels of the save need, then up to the save (the focuses of
@@ -538,7 +544,6 @@ PUSSR_start_1939_sov_effect = {
 	263 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
 	263 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	401 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-	PUSSR_leningrad_technopark_effect = yes
 	PUSSR_refresh_region_picks_effect = yes # the regions the focuses build in
 	# 9a. the special project "Park" is completed at the start, its reward from the first day (the author, 13 December 2026)
 	PUSSR_sp_park_done_at_start_effect = yes
