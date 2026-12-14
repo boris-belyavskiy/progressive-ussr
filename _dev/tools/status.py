@@ -209,21 +209,29 @@ def advice(journal, entries):
     the newest one that says "не нужен" although new files of mechanics appeared since its date."""
     warn = []
     dated = sorted((f for f in entries if f[:10] >= ADVICE_SINCE and re.match(r'\d{4}-\d{2}-\d{2}', f)), reverse=True)
-    silent = [f for f in dated if not ADVICE_LINE.search(read(os.path.join(journal, f)))]
+    said = {}  # file -> what its line says, lower case; the line of the template left as it is does not count
+    for f in dated:
+        m = ADVICE_LINE.search(read(os.path.join(journal, f)))
+        if m and '— или —' not in m.group(1).lower():
+            said[f] = m.group(1).lower().lstrip('*_ ')
+    silent = [f for f in dated if f not in said]
     if silent:
         warn.append('в файле пака нет строки «Совет сильной модели: …» (кого спросили и о чём, или «не нужен» с '
                     'причиной из закрытого списка AGENTS.md): ' + '; '.join(silent[:5]))
-    if dated and dated[0] not in silent:
-        said = ADVICE_LINE.search(read(os.path.join(journal, dated[0]))).group(1).lower()
-        if said.startswith('не нуж'):
-            since = dated[0][:10] + 'T00:00'
+    if dated:
+        # all the pack files of the newest day: a drawing session that needed no advice must not raise the
+        # alarm about the mechanics another session of the same day built with the advice of the architect
+        day = dated[0][:10]
+        today = [said[f] for f in dated if f[:10] == day and f in said]
+        if today and all(s.startswith('не нуж') for s in today):
+            since = day + 'T00:00'
             _rc, added = git('log', f'--since={since}', '--diff-filter=A', '--name-only', '--format=')
             _rc, build = git('log', f'--since={since}', '--format=%h', '--', '_dev/build.py')
             new = sorted({f for f in added.splitlines() if f.startswith(LOGIC_DIRS) and not f.startswith(NOT_LOGIC)})
             if new or build.strip():
                 what = (f'новые файлы механики ({", ".join(new[:4])}{" …" if len(new) > 4 else ""})' if new else '') \
                     + (' и ' if new and build.strip() else '') + ('правки build.py' if build.strip() else '')
-                warn.append(f'в «{dated[0]}» записано, что совет сильной модели не нужен, а с этой даты в коде '
+                warn.append(f'в файлах паков за {day} записано, что совет сильной модели не нужен, а с этой даты в коде '
                             f'{what}: это новая механика — показать сделанное роли architect и записать её ответ')
     return warn
 

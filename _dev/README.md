@@ -22,10 +22,10 @@
 | Запомнить графику как учтённую: у каждого задания есть строка в «Перечне графики» | `py -I -X utf8 _dev/tools/spec.py accept --art` |
 | Открытые вопросы и допущения: только нужные строки (`--mech` — от которых зависит механика) | `py -I -X utf8 _dev/tools/records.py open --mech --topic слово` |
 | Строки «Перечня графики» по статусу; строка любого реестра по номеру или слову, архив в счёт | `py -I -X utf8 _dev/tools/records.py art нарисовано`, `py -I -X utf8 _dev/tools/records.py find Д-120` |
-| Перенести закрытые строки реестров в архив (в конце пака) | `py -I -X utf8 _dev/tools/records.py archive` |
+| Перенести закрытые строки реестров в архив (в конце пака); свободный номер новой строки; вернуть строку из архива | `py -I -X utf8 _dev/tools/records.py archive`, `py -I -X utf8 _dev/tools/records.py next`, `py -I -X utf8 _dev/tools/records.py restore Д-120` |
 | Тексты → файлы локализации всех языков | `py -I -X utf8 _dev/make_loc.py` |
 | Генерируемые файлы | `py -I -X utf8 _dev/build.py` |
-| Статическая проверка (0 ошибок — можно в игру) | `py -I -X utf8 _dev/validate.py` |
+| Статическая проверка (0 ошибок — можно спрашивать автора о прогонах) | `py -I -X utf8 _dev/validate.py` |
 | Переводы: что не переведено, принять перевод, слова самой игры на другом языке | `py -I -X utf8 _dev/tools/translate.py status` — подробно в `_dev/rules/translations.md` |
 | Готовность версии к выпуску и список изменений с прошлой версии | `py -I -X utf8 _dev/tools/release.py check`, `py -I -X utf8 _dev/tools/release.py notes` |
 | Прогон в игре без рук — только после «да» автора | `bash _dev/tests/run_test.sh H SOV 4 100` — подробно в `_dev/tests/README.md` |

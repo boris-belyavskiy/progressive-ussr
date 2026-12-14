@@ -47,13 +47,15 @@ def cmd_check(a):
         say(False, 'дескриптор лаунчера mod/progressive_ussr.mod не найден')
     rc, tags = ST.git('tag', '--list', 'v' + ver)
     say(not tags.strip(), f'метки v{ver} ещё нет' if not tags.strip()
-        else f'метка v{ver} уже есть: эта версия выпущена — поднять номер версии')
+        else f'метка v{ver} уже есть: эта версия уже выпущена. Ту же версию выкладывают на вторую площадку — так и '
+             'должно быть; иначе нужен новый номер — его называет автор', soft=True)
 
     rc, branch = ST.git('rev-parse', '--abbrev-ref', 'HEAD')
     _rc, dirty = ST.git('status', '--porcelain')
-    _rc, ahead = ST.git('rev-list', '--count', '@{u}..HEAD')
+    rc_u, ahead = ST.git('rev-list', '--count', 'origin/main..HEAD')
     say(branch == 'main' and not dirty.strip(), 'ветка main, несохранённых правок нет')
-    say(ahead.strip() in ('', '0'), 'история отправлена на GitHub')
+    say(not rc_u and ahead.strip() == '0', 'история отправлена на GitHub' if not rc_u and ahead.strip() == '0'
+        else f'на GitHub не отправлено записей: {ahead.strip() or "?"} (bash _dev/tools/push.sh)')
 
     res = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(P.DEV, 'validate.py')],
                          capture_output=True, text=True, encoding='utf-8', errors='replace')

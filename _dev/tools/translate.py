@@ -117,7 +117,26 @@ def problem(lang, ru, en, text):
         return 'в переводе остались русские буквы'
     if text.count('\n') != ru.count('\n') and text.count('\n') != en.count('\n'):
         return f'число переносов строки другое (в исходном {ru.count(chr(10))}, в переводе {text.count(chr(10))})'
+    if text.strip() == en.strip() and ' ' in en.strip() and len(en) > 30:
+        return 'перевод совпадает с английским текстом'
+    if len(text) > 1.5 * len(ru) + 10:
+        return f'перевод длиннее русского текста больше чем в полтора раза ({len(text)} знаков против {len(ru)})'
     return None
+
+
+def pick(module, name):
+    """Does the source file `module` answer the --module word? An exact name (PUSSR_loc, PUSSR_loc_army or just
+    army) picks that file alone; otherwise any file with the word in its name."""
+    if not name:
+        return True
+    name = name.lower()
+    names = [m.lower() for m in source_names()]
+    exact = [m for m in names if m in (name, 'pussr_loc_' + name)]
+    return module.lower() in exact if exact else name in module.lower()
+
+
+def source_names():
+    return [os.path.splitext(os.path.basename(p))[0] for p in sorted(glob.glob(os.path.join(SRC, 'PUSSR_loc*.py')))]
 
 
 def problems():
@@ -192,8 +211,7 @@ def cmd_start(a):
 
 def cmd_todo(a):
     need_lang(a.lang)
-    rows = [r for r in state(a.lang) if r[5] in ('stale', 'missing')
-            and (not a.module or a.module.lower() in r[0].lower())]
+    rows = [r for r in state(a.lang) if r[5] in ('stale', 'missing') and pick(r[0], a.module)]
     batch = rows[:a.limit]
     print(f'# {a.lang}: осталось {len(rows)}' + (f' в модулях «{a.module}»' if a.module else '')
           + f'; показано {len(batch)}. Ответ — файл JSON вида {{"КЛЮЧ": "перевод"}} для команды put.')
@@ -277,7 +295,7 @@ def main():
         p = sub.add_parser(name)
         p.add_argument('lang')
         if name == 'todo':
-            p.add_argument('--module', help='part of the name of a source file: economy, army ...')
+            p.add_argument('--module', help='a source file: economy, army ... ; PUSSR_loc - the first one alone')
             p.add_argument('--limit', type=int, default=60)
         if name == 'put':
             p.add_argument('file')
