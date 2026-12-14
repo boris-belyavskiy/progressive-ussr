@@ -10,12 +10,13 @@ description by the key of the idea itself, so the descriptions are written here,
 # The line "Government" of the screen of 1939 cannot be "Democratic State" (the author, 14 December 2026): the game writes it by the ideology of the ruling party
 # (communism_desc, one key for every start), the screen does not process scripted texts, and the field ideology of the bookmark does not change it; the
 # architect: the vanilla USA with communists says the same. So the first sentence of the historical note of the Soviet Union of 1939 says it (SOV_BLITZKRIEG_DESC,
-# the key exists only in the bookmark of 1939); the rest is the vanilla text word for word (validate.py compares it with the game). See rules/start.md.
+# the key exists only in the bookmark of 1939). The vanilla text with that sentence did not fit the window without scrolling (the author, 14 December), so the note is
+# written shorter than the vanilla one (validate.py: not longer than the game text); the last paragraph, the pact with Germany, is the vanilla one word for word. See rules/start.md.
 REPLACE_VANILLA = {
     'russian': {
         'SOV_BLITZKRIEG_DESC':
-            'Советский Союз — демократическое государство. Сталин отстранён от власти, ВКП(б) правит по воле избирателей, а следующие выборы назначены на декабрь 1940 года.\\n\\n'
-            'Своей поддержкой Мануэля Асаньи и «Второй испанской республики» в ходе гражданской войны в Испании Советский Союз ясно продемонстрировал, в каких отношениях он находится с Италией и Германией. Одержав победу над Японией в нескольких приграничных конфликтах, Советский Союз укрепил свои позиции, и теперь никакое государство в одиночку не готово ему противостоять.\\n\\nДоговоренность с Германией о разделе стран Балтии и Польши становится на этом этапе особенно актуальной.',
+            'Советский Союз — демократическое государство: Сталин отстранён от власти, ВКП(б) правит по воле избирателей, а выборы назначены на декабрь 1940 года. Победа Республики в Испании и успехи в приграничных конфликтах с Японией укрепили позиции страны, и теперь никто в одиночку не готов ей противостоять.\\n\\n'
+            'Договоренность с Германией о разделе стран Балтии и Польши становится на этом этапе особенно актуальной.',
         'SPAIN_BLITZKRIEG_DESC':
             'Гражданская война закончилась победой Республики. Помощи из СССР — советников, оружия и добровольцев — хватило, '
             'чтобы остановить националистов, и правительство Асаньи удержало страну.\\n\\nНо победа хрупкая. Баланс между '
@@ -25,8 +26,8 @@ REPLACE_VANILLA = {
     },
     'english': {
         'SOV_BLITZKRIEG_DESC':
-            'The Soviet Union is a democratic state. Stalin has been removed from power, the All-Union Communist Party governs by the will of the voters, and the next elections are set for December 1940.\\n\\n'
-            "Supporting Manuel Azaña and the 'Second Spanish Republic' during the Spanish Civil War has clearly shown where the Soviet Union stands in relation to Italy and Germany. Victorious over the Japanese army in several recent border conflicts, the Soviet Union currently seems a power too major for any single country to oppose. \\n\\nThe promise made by Germany to partition the Baltic States and Poland is welcome at this time.",
+            "The Soviet Union is a democratic state: Stalin has been removed, the All-Union Communist Party governs by the will of the voters, and elections are set for December 1940. The victory of the Republic in Spain and the success against Japan have strengthened the country, and no single power is ready to oppose it.\\n\\n"
+            'The promise made by Germany to partition the Baltic States and Poland is welcome at this time.',
         'SPAIN_BLITZKRIEG_DESC':
             'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
             'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'
