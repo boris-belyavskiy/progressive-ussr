@@ -45,6 +45,18 @@ def source(look):
     return Image.open(project.find_file(f'Dark_leader_{look}.png')).convert('RGB')
 
 
+# The leader portrait (156x210, the screen of the choice of a country and the politics windows) is drawn on the background of the other rulers of
+# the game (the author, 14 December 2026, Г-303..Г-305: "I changed their background, to match the others in the game"). The advisor card, the focus
+# icon and the map icons keep the head with the warm background of the three sources above.
+RULER_FILES = {'male': 'Портрет героя — Мужской образ (фон правителей).png',
+               'female': 'Портрет героя — Женский образ (фон правителей).png',
+               'robot': 'Портрет героя — Робот (фон правителей).png'}
+
+
+def ruler_source(look):
+    return Image.open(project.find_file(RULER_FILES[look])).convert('RGB')
+
+
 def save_dds(img, path):
     img = img.convert('RGBA')
     w, h = img.size
@@ -272,7 +284,7 @@ def main():
     for look in LOOKS:
         src = source(look)
         cut = cutout(src)
-        big = leader_portrait(src, look)
+        big = leader_portrait(ruler_source(look), look)
         card = advisor_card(src, look, template)
         icon = focus_icon(src, cut, look, a.game)
         hq, flag, marker = map_icons(src, look, a.game)
