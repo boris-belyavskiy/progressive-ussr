@@ -57,6 +57,14 @@ def ruler_source(look):
     return Image.open(project.find_file(RULER_FILES[look])).convert('RGB')
 
 
+# The pictures on the background of the rulers are the three sources above scaled by 1470 / 1332 = 1.1035 and cut at the sides by 105 px (1092 x 1470 instead of
+# 1181 x 1332), so the numbers measured on the old sources (HEAD_BOX, the crop of the advisor card) move the same way: x' = x * 1.1035 - 105, widths * 1.1035.
+# The advisor card and the map icons are made from the new pictures too (the author, 14 December 2026); the focus icon is not (it keeps the standard
+# template of the Right Opposition icon with the warm shield, the author said to leave it).
+RULER_HEAD_BOX = (83, 0, 1010)      # HEAD_BOX (170, 0, 1010) on the new pictures
+RULER_CARD_CROP = (160, 1214)       # left 240 and width 1100 of the card crop on the new pictures
+
+
 def save_dds(img, path):
     img = img.convert('RGBA')
     w, h = img.size
@@ -83,9 +91,9 @@ def crop_to_ratio(img, ratio, top_bias=0.0):
     return img.crop((0, y, w, y + nh))
 
 
-def head_crop(src, ratio):
+def head_crop(src, ratio, box=None):
     """The head with its own background: a box of the given width / height ratio from the top of the photo."""
-    x0, y0, x1 = HEAD_BOX
+    x0, y0, x1 = box or HEAD_BOX
     return src.crop((x0, y0, x1, y0 + round((x1 - x0) / ratio)))
 
 
@@ -143,7 +151,7 @@ def advisor_template(game):
     return med, photo
 
 
-def advisor_card(src, look, template):
+def advisor_card(src, look, template, crop=None):
     med, photo = template
     ys, xs = np.where(photo)
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
@@ -152,9 +160,9 @@ def advisor_card(src, look, template):
     # (the source is padded to the right and at the bottom by repeating its edge).
     k = 8
     pw, ph = (x1 - x0 + 7) * k, (y1 - y0 + 7) * k
-    cw = 1100                                           # width of the crop in source pixels
+    left, cw = crop or (240, 1100)                      # left edge and width of the crop in source pixels
     ch = round(cw * ph / pw)
-    left, m = 240, 60                                   # m: margin eaten by the rotation
+    m = 60                                              # m: margin eaten by the rotation
     arr = np.array(src)
     need_r, need_b = max(0, left + cw + m - arr.shape[1]), max(0, ch + m - arr.shape[0])
     arr = np.pad(arr, ((m, need_b), (0, need_r), (0, 0)), mode='edge')
@@ -242,9 +250,9 @@ def ImageChops_subtract(a, b):
     return Image.fromarray(np.clip(np.array(a).astype(int) - np.array(b).astype(int), 0, 255).astype('uint8'))
 
 
-def mini_head(src, w, h):
-    """Tiny head with its warm background and soft corners, like the vanilla mini portraits on map icons."""
-    head = head_crop(src, w / h)
+def mini_head(src, w, h, box=None):
+    """Tiny head with its background and soft corners, like the vanilla mini portraits on map icons."""
+    head = head_crop(src, w / h, box)
     head = ImageEnhance.Contrast(head).enhance(1.15)
     small = head.resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=0.6, percent=80, threshold=0))
     tile = small.convert('RGBA')
@@ -257,16 +265,16 @@ def mini_head(src, w, h):
     return tile
 
 
-def map_icons(src, look, game):
+def map_icons(src, look, game, box=None):
     """Map / decision icons of the opposition, made like the vanilla Right Opposition ones with the hero
     instead of Bukharin; the desaturated HQ icon marks a working headquarters."""
     out = os.path.join(MOD, 'gfx', 'interface', 'decisions')
     vanilla = os.path.join(game, 'gfx', 'interface', 'decisions')
     hq = Image.open(os.path.join(vanilla, 'decision_SOV_place_hq.dds')).convert('RGBA')              # building only
-    hq.alpha_composite(mini_head(src, 16, 21), (15, 6))                                             # where vanilla puts Bukharin
+    hq.alpha_composite(mini_head(src, 16, 21, box), (15, 6))                                             # where vanilla puts Bukharin
     save_dds(hq, os.path.join(out, f'PUSSR_decision_place_hq_{look}.dds'))
     flag = Image.open(os.path.join(vanilla, 'decision_SOV_right_opposition_state.dds')).convert('RGBA')  # red flag + Bukharin
-    flag.alpha_composite(mini_head(src, 15, 21), (15, 9))                                           # the hero covers Bukharin
+    flag.alpha_composite(mini_head(src, 15, 21, box), (15, 9))                                           # the hero covers Bukharin
     save_dds(flag, os.path.join(out, f'PUSSR_decision_opposition_state_{look}.dds'))
     g = ImageOps.grayscale(hq.convert('RGB'))
     marker = Image.merge('RGBA', (g, g, g, hq.getchannel('A')))
@@ -284,10 +292,11 @@ def main():
     for look in LOOKS:
         src = source(look)
         cut = cutout(src)
-        big = leader_portrait(ruler_source(look), look)
-        card = advisor_card(src, look, template)
-        icon = focus_icon(src, cut, look, a.game)
-        hq, flag, marker = map_icons(src, look, a.game)
+        ruler = ruler_source(look)
+        big = leader_portrait(ruler, look)
+        card = advisor_card(ruler, look, template, RULER_CARD_CROP)
+        icon = focus_icon(src, cut, look, a.game)     # the old source: the standard template, left as it is
+        hq, flag, marker = map_icons(ruler, look, a.game, RULER_HEAD_BOX)
         rows.append([(big, 2), (card, 5), (icon, 4), (hq, 6), (flag, 6), (marker, 6),
                      (cut.resize((cut.width // 4, cut.height // 4), Image.LANCZOS), 1)])
     if a.preview:
