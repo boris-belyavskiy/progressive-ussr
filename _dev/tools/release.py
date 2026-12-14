@@ -114,7 +114,7 @@ def cmd_check(a):
 
     # the page of the repository on GitHub is README.md in the root: written for the players, kept by hand
     page = ST.read(os.path.join(P.MOD, 'README.md'))
-    said = set(re.findall(r'(?:version|версия)\s+(\d+\.\d+)', page))
+    said = set(re.findall(r'\((?:version|версия)\s+(\d+\.\d+)\)', page))  # "What is in (version 0.8)"
     short = '.'.join(ver.split('.')[:2])
     if said == {short}:
         say(True, f'README.md в корне (страница на GitHub) говорит о версии {short}')
