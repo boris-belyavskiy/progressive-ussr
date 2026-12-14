@@ -19,8 +19,26 @@ import records as R  # noqa: E402
 import status as ST  # noqa: E402
 import translate as T  # noqa: E402
 
-FORMER_NAME = re.compile('белявск|belyavsk|beliavsk', re.IGNORECASE)  # the hero has no fixed name any more
 THUMB_LIMIT = 1024 * 1024  # the launcher refuses a bigger picture
+TRANSLIT = (('ya', 'я'), ('yu', 'ю'), ('zh', 'ж'), ('ch', 'ч'), ('sh', 'ш'), ('a', 'а'), ('b', 'б'), ('v', 'в'),
+            ('g', 'г'), ('d', 'д'), ('e', 'е'), ('z', 'з'), ('i', 'и'), ('y', 'й'), ('k', 'к'), ('l', 'л'),
+            ('m', 'м'), ('n', 'н'), ('o', 'о'), ('p', 'п'), ('r', 'р'), ('s', 'с'), ('t', 'т'), ('u', 'у'),
+            ('f', 'ф'), ('h', 'х'), ('c', 'ц'))
+
+
+def former_name():
+    """A pattern for the former name of the hero, or None. The hero once bore the surname of the author and has
+    no fixed name now; that name must not be written anywhere in the mod, this script included. So the stem is
+    taken from the owner of the repository in the address of `origin` and transliterated."""
+    rc, url = ST.git('remote', 'get-url', 'origin')
+    m = re.search(r'github\.com[:/]([^/]+)/', url if not rc else '')
+    if not m:
+        return None
+    stem = m.group(1).split('-')[-1].lower()[:8]
+    cyr = stem
+    for lat, ru in TRANSLIT:
+        cyr = cyr.replace(lat, ru)
+    return re.compile('|'.join({stem, stem.replace('ya', 'ia'), cyr}), re.IGNORECASE)
 
 
 def last_tag():
@@ -76,17 +94,37 @@ def cmd_check(a):
     say(os.path.isfile(thumb) and os.path.getsize(thumb) < THUMB_LIMIT,
         f'миниатюра thumbnail.png есть и меньше 1 МБ ({os.path.getsize(thumb) // 1024 if os.path.isfile(thumb) else 0} КБ)')
 
-    hits = []
-    for folder in ('localisation', 'common', 'events', 'history', 'interface'):
-        for root, _dirs, files in os.walk(os.path.join(P.MOD, folder)):
-            for name in files:
-                if name.lower().endswith(('.yml', '.txt', '.gui', '.gfx')) and \
-                        FORMER_NAME.search(ST.read(os.path.join(root, name))):
-                    hits.append(os.path.relpath(os.path.join(root, name), P.MOD))
-    if FORMER_NAME.search(desc):
-        hits.append('descriptor.mod')
-    say(not hits, 'прежнего имени героя в файлах мода нет' if not hits
-        else 'прежнее имя героя в файлах: ' + ', '.join(hits[:5]))
+    former = former_name()
+    if former:
+        hits = []
+        for folder in ('localisation', 'common', 'events', 'history', 'interface'):
+            for root, _dirs, files in os.walk(os.path.join(P.MOD, folder)):
+                for name in files:
+                    if name.lower().endswith(('.yml', '.txt', '.gui', '.gfx')) and \
+                            former.search(ST.read(os.path.join(root, name))):
+                        hits.append(os.path.relpath(os.path.join(root, name), P.MOD))
+        for name in ('descriptor.mod', 'README.md'):
+            # the address of the repository holds the name of the account: that is not the hero
+            if former.search(re.sub(r'github\.com/\S+', '', ST.read(os.path.join(P.MOD, name)))):
+                hits.append(name)
+        say(not hits, 'прежнего имени героя в файлах мода нет' if not hits
+            else 'прежнее имя героя в файлах: ' + ', '.join(hits[:5]))
+    else:
+        say(False, 'прежнее имя героя не проверено: у репозитория нет адреса origin на GitHub', soft=True)
+
+    # the page of the repository on GitHub is README.md in the root: written for the players, kept by hand
+    page = ST.read(os.path.join(P.MOD, 'README.md'))
+    said = set(re.findall(r'(?:version|версия)\s+(\d+\.\d+)', page))
+    short = '.'.join(ver.split('.')[:2])
+    if said == {short}:
+        say(True, f'README.md в корне (страница на GitHub) говорит о версии {short}')
+    else:
+        say(False, f'README.md в корне (страница на GitHub) говорит о версии {", ".join(sorted(said)) or "?"}, а '
+            f'выпускается {short}: обновить разделы «что уже есть» и «что планируется» на обоих языках')
+    stale = [line for line in page.splitlines() if re.search(r'yet to come|ещё не сделано', line)]
+    if stale:
+        say(False, 'README.md в корне: фраза о состоянии мода «' + stale[0].strip()[:70] + '…» — верна ли она ещё',
+            soft=True)
 
     left = ST.leftovers()
     say(not left, 'остатков прогонов и прошлой публикации нет' if not left else '; '.join(left))
