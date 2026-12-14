@@ -25,8 +25,8 @@ Commercial use needs the author's permission: open an issue in the repository.
 Hearts of Iron IV is a game by Paradox Interactive; this is an unofficial fan modification. Neither licence
 applies to what comes from the game:
 
-- the overridden game files — the files of this repository that begin with a line marked `GENERATED` and name a
-  vanilla file as their source: they hold Paradox's original script with the changes of the mod;
+- the overridden game files — the files of this repository whose header says `GENERATED ... from vanilla HOI4`:
+  they hold Paradox's original script with the changes of the mod;
 - parts of the game's own art inside the mod's pictures: frames, backgrounds, paper textures, the game's icons in
   the icon strips.
 
@@ -42,5 +42,5 @@ These remain the property of Paradox Interactive and are used under the rules Pa
   перерабатывать **в некоммерческих целях** со ссылкой на источник — «Progressive USSR, мод для Hearts of
   Iron IV», <https://github.com/boris-belyavskiy/progressive-ussr> — и с пометкой, менялась ли картинка.
   Коммерческое использование — только с разрешения автора.
-- **То, что взято из игры**, под эти лицензии не попадает: перекрытые файлы игры (с пометкой `GENERATED` и именем
-  ванильного файла в первой строке) и части оформления самой игры внутри картинок принадлежат Paradox Interactive.
+- **То, что взято из игры**, под эти лицензии не попадает: перекрытые файлы игры (с пометкой
+  `GENERATED ... from vanilla HOI4` в шапке) и части оформления самой игры внутри картинок принадлежат Paradox Interactive.
