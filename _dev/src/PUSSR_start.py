@@ -19,11 +19,6 @@ SCREEN_1939_FOCUSES = ('PUSSR_cultural_hegemony', 'PUSSR_privatise_large_industr
 # the leader of the Soviet Union on that screen: Alla Pervomayskaya, the hero of the save (the author, 13 December). The
 # history of 1939 makes this character the leader, the start effect retires her; the bookmark names her portrait too
 SCREEN_1939_PORTRAIT = 'SOV_PUSSR_hero_screen'   # common/characters/PUSSR_start_characters.txt
-# The line "Government" of the screen of 1939 (the author, 14 December: "Democratic State" in 1939 only; in 1936 Stalin rules and it stays
-# "Totalitarian Regime"). The one thing a bookmark has that tells the two screens apart is the field ideology of the entry: the Soviet entry of
-# 1939 gets the ideology of the democracies, so the line is the vanilla democratic_desc. The key communism_desc stays vanilla. The history (the
-# ruling party, the leader, the party name) is not touched. Not proven by the files (architect, 14 December): see rules/start.md
-SCREEN_1939_SOV_IDEOLOGY = 'democratic'
 
 # The Spanish entry of the screen of 1939 (the author, 13 December): the Republic won, so the entry shows it - three of the
 # spirits the Republic has in the save (the Soviet advisors, the opposition to the communists - the fragile balance,
@@ -407,13 +402,14 @@ START_1939_ELECTION_LAST = '1936.12.20'  # 48 months from it
 START_1939_POLITICAL_POWER = 250  # the author, 13 December: the one change over the save
 
 # the popularity of the ideologies of the Baltic states (the save, rounded to 100; the Soviet support shows here). The author, 14 December
-# 2026: 30% of communists in each of the three, so that the player can send "Place Military Bases" at once (the decision needs more than
-# 25%). The save had EST 27, LAT 21, LIT 15; the difference is taken from the strongest party of the country (the ruling one stays first):
-# EST democratic 42 -> 39, LAT neutrality 63 -> 54, LIT neutrality 58 -> 43
+# 2026: 30% of communists in Estonia and Latvia and 35% in Lithuania (it loses its share fast), so that the player can send "Place Military Bases"
+# at once (the decision needs more than 25%). The save had EST 27, LAT 21, LIT 15; the difference is taken from the strongest party of the country
+# (the ruling one stays first): EST democratic 42 -> 39, LAT neutrality 63 -> 54, LIT neutrality 58 -> 38. They are set by the histories of the three
+# countries (the screen of the choice of a country reads them: build.py patch_history_baltic) and again by on_startup
 START_1939_POPULARITY = {
     'EST': {'democratic': 39, 'communism': 30, 'fascism': 14, 'neutrality': 17},
     'LAT': {'democratic': 16, 'communism': 30, 'neutrality': 54},
-    'LIT': {'democratic': 27, 'communism': 30, 'neutrality': 43},
+    'LIT': {'democratic': 27, 'communism': 35, 'neutrality': 38},
 }
 
 START_1939_COMINTERN_OPEN = ('EST', 'LAT', 'LIT')  # the slots 1-3 of open influence, in order

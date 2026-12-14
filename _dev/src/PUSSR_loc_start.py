@@ -8,8 +8,8 @@ description by the key of the idea itself, so the descriptions are written here,
 # help of the USSR was enough, the Republic won; the balance of democrats and communists is fragile, the country is weak
 # after the civil war"). The entry of the Soviet Union keeps the text of the game (it is about foreign policy).
 # The line "Government" of the screen of 1939 is not written here: a key of the game is one for every start (communism_desc of 1936 must stay
-# "Totalitarian Regime"), and the screen does not process scripted texts (the author, 14 December 2026: it showed the raw call). The line follows the
-# ideology of the entry of the bookmark: PUSSR_start.py SCREEN_1939_SOV_IDEOLOGY, build.py patch_bookmark_1939.
+# "Totalitarian Regime"), the screen does not process scripted texts, and the field ideology of the bookmark does not change the line (the author,
+# 14 December 2026: all three tried). See rules/start.md.
 REPLACE_VANILLA = {
     'russian': {
         'SPAIN_BLITZKRIEG_DESC':

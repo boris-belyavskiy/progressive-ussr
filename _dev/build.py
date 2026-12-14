@@ -1001,10 +1001,8 @@ def patch_bookmark_1939(text, ver):
     sov = re.compile(r'(?ms)^\t\tSOV = \{.*?^\t\t\}\n').findall(text)
     if len(sov) != 1 or sov[0].count('\t\t\tversion = base_game\n') != 1 or sov[0].count('\t\t\tideology = communism\n') != 1:
         raise SystemExit('blitzkrieg.txt: the entry of SOV not found as expected - vanilla changed?')
-    # the ideology of the entry (14 December: the line "Government" of the screen of 1939 is "Democratic State", 1936 stays vanilla)
     text = text.replace(sov[0], sov[0].replace('\t\t\tversion = base_game\n',
-                                               f'\t\t\tversion = base_game\n\t\t\toverride_leader_portrait = {ST.SCREEN_1939_PORTRAIT}\n')
-                        .replace('\t\t\tideology = communism\n', f'\t\t\tideology = {ST.SCREEN_1939_SOV_IDEOLOGY}\n'))
+                                               f'\t\t\tversion = base_game\n\t\t\toverride_leader_portrait = {ST.SCREEN_1939_PORTRAIT}\n'))
     # the entry of Spain: the Republic won (the author, 13 December): its ideology, three spirits and three focuses
     entry = re.compile(r'(?ms)^\t\t"SPR"=\{.*?^\t\t\}\n')
     spr = entry.findall(text)
@@ -1019,6 +1017,17 @@ def patch_bookmark_1939(text, ver):
         raise SystemExit('blitzkrieg.txt: the ideas or the focuses of "SPR" not found as expected - vanilla changed?')
     text = text.replace(spr[0], new)
     return VANILLA_HEADER.format(ver=ver) + text
+
+
+def patch_history_baltic(text, ver, tag):
+    """The popularity of the ideologies of Estonia, Latvia or Lithuania on the screen of the choice of a country of 1939 (the author, 14 December
+    2026: the share of the communists on the screen was wrong, and Lithuania must have 35%). The screen reads the history, not on_startup (where
+    PUSSR_start_1939_world_effect sets the same numbers again), so the numbers of the save go into one more block 1939.1.1 at the end of the file.
+    The rest of the file stays; the data: src/PUSSR_start.py START_1939_POPULARITY."""
+    pop = ''.join(f'\t\t{party} = {value}\n' for party, value in ST.START_1939_POPULARITY[tag].items())
+    block = ('\n# PUSSR: start of 1939 - the popularity of the save with the Soviet support (the author, 14 December 2026): the screen of the choice of\n'
+             '# a country reads the history, not on_startup\n1939.1.1 = {\n\tset_popularities = {\n' + pop + '\t}\n}\n')
+    return VANILLA_HEADER.format(ver=ver) + text.rstrip('\n') + '\n' + block
 
 
 def patch_history_spr(text, ver):
@@ -1968,6 +1977,9 @@ def main():
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
         ('history/countries/SPR - Spain.txt', lambda t: patch_history_spr(t, ver)),
+        ('history/countries/EST - Estonia.txt', lambda t: patch_history_baltic(t, ver, 'EST')),
+        ('history/countries/LAT - Latvia.txt', lambda t: patch_history_baltic(t, ver, 'LAT')),
+        ('history/countries/LIT - Lithuania.txt', lambda t: patch_history_baltic(t, ver, 'LIT')),
         ('interface/nationalfocusview.gui', lambda t: patch_focus_gui(t, ver)),
         ('common/characters/SOV.txt', lambda t: patch_characters(t, ver)),
         ('interface/countryconstructionsview.gui', lambda t: patch_construction_gui(t, ver)),

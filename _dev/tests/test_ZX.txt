@@ -11,6 +11,8 @@ on_actions = {
 				SOV = {
 					# the first frame: the history of the country has been applied, on_startup of the scenario may not have run yet; all of this
 					# must already stand (14 December 2026: the player must not wait for the first day)
+					# the Baltic states at the first frame: the histories of the three countries set the communists (the screen of the choice of a country reads them)
+					if = { limit = { EST = { communism > 0.28 } LAT = { communism > 0.28 } LIT = { communism > 0.33 } } log = "PUSSRTEST ZX ok: first frame: Estonia, Latvia, Lithuania: the communists of the save" } else = { log = "PUSSRTEST ZX ERROR: first frame: Estonia, Latvia, Lithuania: the communists of the save" }
 					log = "PUSSRTEST ZX [GetDateText] first frame: factories civilian [?THIS.num_of_civilian_factories|0], military [?THIS.num_of_military_factories|0]"
 					if = { limit = { has_global_flag = PUSSR_start_1939_history } log = "PUSSRTEST ZX ok: first frame: the history effect has run" } else = { log = "PUSSRTEST ZX ERROR: first frame: the history effect has not run" }
 					if = { limit = { 195 = { PUSSR_socioeconomic_facility > 0 } } log = "PUSSRTEST ZX ok: first frame: the complex stands in Leningrad" } else = { log = "PUSSRTEST ZX ERROR: first frame: no complex in Leningrad" }
@@ -83,7 +85,7 @@ on_actions = {
 				if = { limit = { SPR = { NOT = { fascism > 0.05 } NOT = { neutrality > 0.05 } } } log = "PUSSRTEST ZX ok: Spain: no fascists and no neutrals" } else = { log = "PUSSRTEST ZX ERROR: Spain: no fascists and no neutrals" }
 				if = { limit = { SPR = { has_country_flag = SPR_republican_spain_flag has_government = democratic } } log = "PUSSRTEST ZX ok: Spain: the democrats rule" } else = { log = "PUSSRTEST ZX ERROR: Spain: the democrats rule" }
 				# the Baltic states have 30% of communists, the focus 119 is done: "Place Military Bases" can be sent at once
-				if = { limit = { EST = { communism > 0.28 } LAT = { communism > 0.28 } LIT = { communism > 0.28 } } log = "PUSSRTEST ZX ok: Estonia, Latvia, Lithuania: about 30% of communists" } else = { log = "PUSSRTEST ZX ERROR: Estonia, Latvia, Lithuania: about 30% of communists" }
+				if = { limit = { EST = { communism > 0.28 } LAT = { communism > 0.28 } LIT = { communism > 0.33 } } log = "PUSSRTEST ZX ok: Estonia, Latvia about 30%, Lithuania about 35% of communists" } else = { log = "PUSSRTEST ZX ERROR: Estonia, Latvia about 30%, Lithuania about 35% of communists" }
 				if = { limit = { has_completed_focus = PUSSR_military_cooperation } log = "PUSSRTEST ZX ok: focus 119 PUSSR_military_cooperation done" } else = { log = "PUSSRTEST ZX ERROR: focus 119 PUSSR_military_cooperation done" }
 				if = { limit = { check_variable = { PUSSR_ci_propaganda > 0.24 } } log = "PUSSRTEST ZX ok: the reward of focus 119: PUSSR_ci_propaganda 0.25" } else = { log = "PUSSRTEST ZX ERROR: the reward of focus 119: PUSSR_ci_propaganda 0.25" }
 				if = { limit = { has_global_flag = republican_victory } log = "PUSSRTEST ZX ok: global flag republican_victory" } else = { log = "PUSSRTEST ZX ERROR: global flag republican_victory" }

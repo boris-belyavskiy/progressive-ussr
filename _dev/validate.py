@@ -426,13 +426,9 @@ def check_bookmark(parsed, ours_f):
         err(f'bookmark of 1939: the entry of SOV shows ideas {ideas} and focuses {focuses}, those of PUSSR_start.py expected')
     if first(entries[0], 'override_leader_portrait') != ST.SCREEN_1939_PORTRAIT:
         err(f'bookmark of 1939: the entry of SOV must show the portrait {ST.SCREEN_1939_PORTRAIT} (override_leader_portrait)')
-    # the line "Government" (the author, 14 December 2026): democratic in 1939 only, communism in both entries of 1936
-    if first(entries[0], 'ideology') != ST.SCREEN_1939_SOV_IDEOLOGY:
-        err(f'bookmark of 1939: the entry of SOV must have ideology = {ST.SCREEN_1939_SOV_IDEOLOGY} (the line "Government" of the screen)')
-    tree36 = parsed.get(os.path.join(MOD, 'common', 'bookmarks', 'the_gathering_storm.txt'), [])
-    for k, o, v, l in walk(tree36):
-        if k == '"SOV"' and first(v, 'ideology') != 'communism':
-            err('bookmark of 1936: the entries of "SOV" must keep ideology = communism (Stalin rules: "Totalitarian Regime")')
+    # the field ideology of the Soviet entries stays vanilla (communism): changing it did not change the line "Government" (14 December 2026)
+    if first(entries[0], 'ideology') != 'communism':
+        err('bookmark of 1939: the entry of SOV must keep ideology = communism (the field does not change the line "Government")')
     spr = [v for k, o, v, l in walk(tree) if k == '"SPR"']
     if len(spr) != 1 or first(spr[0], 'ideology') != ST.SCREEN_1939_SPAIN_IDEOLOGY or \
             tuple(k for k, o, v, l in first(spr[0], 'ideas', [])) != tuple(ST.SCREEN_1939_SPAIN_IDEAS) or \
@@ -561,8 +557,16 @@ def check_start(mine, parsed, game):
     # the author, 14 December 2026: the Baltic states have 30% of communists (the decision "Place Military Bases" needs more than 25%),
     # and the focus 119 (it opens that decision) is done at the start
     for tag in ST.START_1939_COMINTERN_OPEN:
-        if ST.START_1939_POPULARITY.get(tag, {}).get('communism', 0) < 30:
-            err(f'start 1939: {tag} must have 30% of communists at the start (the author, 14 December)')
+        if ST.START_1939_POPULARITY.get(tag, {}).get('communism', 0) < (35 if tag == 'LIT' else 30):
+            err(f'start 1939: {tag} must have {35 if tag == "LIT" else 30}% of communists at the start (the author, 14 December)')
+    # the screen of the choice of a country reads the history of the three countries, not on_startup (the author, 14 December 2026)
+    for tag, name in (('EST', 'Estonia'), ('LAT', 'Latvia'), ('LIT', 'Lithuania')):
+        hp = os.path.join(MOD, 'history', 'countries', f'{tag} - {name}.txt')
+        htext = read(hp) if os.path.isfile(hp) else ''
+        last = htext.rstrip().rfind('\n1939.1.1 = {')
+        want = ''.join(f'\t\t{party} = {value}\n' for party, value in ST.START_1939_POPULARITY[tag].items())
+        if last < 0 or f'set_popularities = {{\n{want}\t}}' not in htext[last:]:
+            err(f'start 1939: the history of {tag} must end with a block 1939.1.1 that sets the popularity of PUSSR_start.py (build.py patch_history_baltic)')
     if 'PUSSR_military_cooperation' not in ST.START_1939_FOCUSES:
         err('start 1939: the focus PUSSR_military_cooperation (119) must be done at the start (the author, 14 December)')
     if dict(ST.START_1939_VARIABLES).get('PUSSR_ci_propaganda') != 0.25:

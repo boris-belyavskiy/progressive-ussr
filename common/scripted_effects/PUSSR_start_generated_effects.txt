@@ -24,8 +24,8 @@ PUSSR_start_1939_world_effect = {
 	LIT = {
 		set_popularities = {
 			democratic = 27
-			communism = 30
-			neutrality = 43
+			communism = 35
+			neutrality = 38
 		}
 	}
 	# the Spanish Republic won: the Nationalists are gone, and so is the Italian help they had (vanilla gives it in
