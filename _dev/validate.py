@@ -539,12 +539,11 @@ def check_start(mine, parsed, game):
         if not van or not mine_desc:
             err(f'start 1939: SOV_BLITZKRIEG_DESC not found in the game or in the {lang} replace file')
         else:
-            # it did not fit the window without scrolling with the vanilla text and one more sentence (the author, 14 December): not longer than the vanilla text;
-            # the last paragraph (the pact with Germany) is the vanilla one word for word
-            if len(mine_desc.group(1)) > len(van.group(1)):
-                err(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC is longer than the text of the game ({len(mine_desc.group(1))} > {len(van.group(1))}): it does not fit the window without scrolling')
-            if mine_desc.group(1).rsplit('\\n\\n', 1)[-1] != van.group(1).rsplit('\\n\\n', 1)[-1].strip():
-                err(f'start 1939: the last paragraph of the {lang} SOV_BLITZKRIEG_DESC (the pact with Germany) must be the vanilla one word for word')
+            # the text is the author's own (14 December 2026); the window has no scrolling bar, only the mouse wheel: the vanilla text with one more sentence
+            # (about 640 signs) did not fit it, so a text longer than the longest note of the game (635) is reported
+            longest = max(len(m.group(1)) for m in re.finditer(r'(?m)^ \w+_BLITZKRIEG_DESC: "(.*)"\s*$', read(os.path.join(game, 'localisation', lang, f'bookmarks_l_{lang}.yml'))))
+            if len(mine_desc.group(1)) > longest:
+                warn(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC has {len(mine_desc.group(1))} signs, the longest note of the game {longest}: it may not fit the window without the mouse wheel')
     # the key communism_desc is one for every start and stays vanilla (1936: "Totalitarian Regime"); the screen does not process a scripted text
     if os.path.isfile(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_start_scripted_loc.txt')):
         err('start 1939: PUSSR_start_scripted_loc.txt must not exist (the screen shows a scripted text raw)')

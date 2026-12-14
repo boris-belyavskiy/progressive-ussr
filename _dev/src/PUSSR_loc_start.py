@@ -10,13 +10,13 @@ description by the key of the idea itself, so the descriptions are written here,
 # The line "Government" of the screen of 1939 cannot be "Democratic State" (the author, 14 December 2026): the game writes it by the ideology of the ruling party
 # (communism_desc, one key for every start), the screen does not process scripted texts, and the field ideology of the bookmark does not change it; the
 # architect: the vanilla USA with communists says the same. So the first sentence of the historical note of the Soviet Union of 1939 says it (SOV_BLITZKRIEG_DESC,
-# the key exists only in the bookmark of 1939). The vanilla text with that sentence did not fit the window without scrolling (the author, 14 December), so the note is
-# written shorter than the vanilla one (validate.py: not longer than the game text); the last paragraph, the pact with Germany, is the vanilla one word for word. See rules/start.md.
+# the key exists only in the bookmark of 1939). The text is the author's own, two paragraphs (14 December 2026, the document "00. Доработка дизайна", item 1): it replaces the vanilla
+# note whole. It is longer than the vanilla one and than the window holds without the mouse wheel (validate.py warns). See rules/start.md.
 REPLACE_VANILLA = {
     'russian': {
         'SOV_BLITZKRIEG_DESC':
-            'Советский Союз — демократическое государство: Сталин отстранён от власти, ВКП(б) правит по воле избирателей, а выборы назначены на декабрь 1940 года. Победа Республики в Испании и успехи в приграничных конфликтах с Японией укрепили позиции страны, и теперь никто в одиночку не готов ей противостоять.\\n\\n'
-            'Договоренность с Германией о разделе стран Балтии и Польши становится на этом этапе особенно актуальной.',
+            'Демократической советской оппозиции удалось мирно сместить Сталина после выборов в Верховный Совет. Страна понемногу оправляется после Большого Террора, забыты голод и дефицит благодаря широким политическим и экономическим реформам. Советские военные специалисты помогли одолеть фашистов в Испании, что укрепило позиции СССР на международной арене.\\n\\n'
+            'На границах неспокойно: на Востоке бушует Японо-Китайская война. В Европе близится конфликт Германии и Польши. СССР предстоит реформировать вооруженные силы и найти союзников для сдерживания фашистов. Одновременно Политбюро рассчитывает расширить свою сферу влияния благодаря тайным договорам с Германией.',
         'SPAIN_BLITZKRIEG_DESC':
             'Гражданская война закончилась победой Республики. Помощи из СССР — советников, оружия и добровольцев — хватило, '
             'чтобы остановить националистов, и правительство Асаньи удержало страну.\\n\\nНо победа хрупкая. Баланс между '
@@ -26,8 +26,8 @@ REPLACE_VANILLA = {
     },
     'english': {
         'SOV_BLITZKRIEG_DESC':
-            "The Soviet Union is a democratic state: Stalin has been removed, the All-Union Communist Party governs by the will of the voters, and elections are set for December 1940. The victory of the Republic in Spain and the success against Japan have strengthened the country, and no single power is ready to oppose it.\\n\\n"
-            'The promise made by Germany to partition the Baltic States and Poland is welcome at this time.',
+            "The Democratic Soviet Opposition has peacefully removed Stalin after the elections to the Supreme Soviet. The country is slowly recovering from the Great Terror; hunger and shortages are forgotten thanks to broad political and economic reforms. Soviet military specialists helped defeat the fascists in Spain, strengthening the international position of the USSR.\\n\\n"
+            'The borders are restless: the Sino-Japanese War rages in the East, and Germany and Poland are heading for conflict in Europe. The USSR must reform its armed forces and find allies to contain the fascists, while the Politburo hopes to widen its sphere of influence through secret agreements with Germany.',
         'SPAIN_BLITZKRIEG_DESC':
             'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
             'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'

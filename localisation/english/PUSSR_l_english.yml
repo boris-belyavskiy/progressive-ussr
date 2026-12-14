@@ -689,6 +689,7 @@
 
  # Army spirits
  PUSSR_politicized_army_dynamic_modifier:0 "$SOV_politicized_military$"
+ PUSSR_politicized_army_dynamic_modifier_desc:0 "Political training works to strengthen combat effectiveness. Commissars are subordinate to military commanders at every level. The commissars' main duty becomes psychological preparation for combat conditions, developing initiative and an understanding of critical social theory at the level of party members."
  PUSSR_red_army_dynamic_modifier:0 "$SOV_the_red_army_dynamic_modifier$"
  PUSSR_lessons_of_war_dynamic_modifier:0 "Lessons of War"
  PUSSR_lessons_of_war_ap_dynamic_modifier:0 "$PUSSR_lessons_of_war_dynamic_modifier$"

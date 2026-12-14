@@ -689,6 +689,7 @@
 
  # Army spirits
  PUSSR_politicized_army_dynamic_modifier:0 "$SOV_politicized_military$"
+ PUSSR_politicized_army_dynamic_modifier_desc:0 "Политическая подготовка работает на укрепление боеспособности. Комиссары подчиняются воинским командирам на каждом уровне. Основной обязанностью комиссаров становится психологическая подготовка к боевым условиям, развитие инициативы и понимание критической социальной теории на уровне членов партии."
  PUSSR_red_army_dynamic_modifier:0 "$SOV_the_red_army_dynamic_modifier$"
  PUSSR_lessons_of_war_dynamic_modifier:0 "Уроки войны"
  PUSSR_lessons_of_war_ap_dynamic_modifier:0 "$PUSSR_lessons_of_war_dynamic_modifier$"

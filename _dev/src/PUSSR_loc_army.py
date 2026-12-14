@@ -221,6 +221,10 @@ SECTIONS = [
     ]),
     ('Army spirits', [
         ('PUSSR_politicized_army_dynamic_modifier', '$SOV_politicized_military$', '$SOV_politicized_military$'),
+        # the description after the focus 58 "Establishing Unity of Command in the Army", which puts the modifier in place of the vanilla spirit (the author, 14 December 2026)
+        ('PUSSR_politicized_army_dynamic_modifier_desc',
+         'Политическая подготовка работает на укрепление боеспособности. Комиссары подчиняются воинским командирам на каждом уровне. Основной обязанностью комиссаров становится психологическая подготовка к боевым условиям, развитие инициативы и понимание критической социальной теории на уровне членов партии.',
+         "Political training works to strengthen combat effectiveness. Commissars are subordinate to military commanders at every level. The commissars' main duty becomes psychological preparation for combat conditions, developing initiative and an understanding of critical social theory at the level of party members."),
         ('PUSSR_red_army_dynamic_modifier', '$SOV_the_red_army_dynamic_modifier$',
          '$SOV_the_red_army_dynamic_modifier$'),
         ('PUSSR_lessons_of_war_dynamic_modifier', 'Уроки войны', 'Lessons of War'),
