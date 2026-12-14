@@ -17,7 +17,7 @@ ideas = {
 		use_list_view = yes
 
 		PUSSR_socialist_economy = {
-			picture = new_economic_policy
+			picture = PUSSR_socialist_economy
 
 			allowed = {
 				always = no
@@ -44,7 +44,7 @@ ideas = {
 
 		PUSSR_socialist_economy_2 = { # after focus 24
 			name = PUSSR_socialist_economy
-			picture = new_economic_policy
+			picture = PUSSR_socialist_economy
 
 			allowed = {
 				always = no
@@ -71,7 +71,7 @@ ideas = {
 
 		PUSSR_socialist_economy_3 = { # after focus 27
 			name = PUSSR_socialist_economy
-			picture = new_economic_policy
+			picture = PUSSR_socialist_economy
 
 			allowed = {
 				always = no
@@ -98,7 +98,7 @@ ideas = {
 
 		PUSSR_socialist_economy_4 = { # after the focus "Performance Pay for Civil Servants"
 			name = PUSSR_socialist_economy
-			picture = new_economic_policy
+			picture = PUSSR_socialist_economy
 
 			allowed = {
 				always = no
@@ -139,7 +139,7 @@ ideas = {
 				tag = SOV
 			}
 
-			picture = SOV_transformation_of_nature
+			picture = PUSSR_hydropower
 
 			modifier = {
 				stability_factor = 0.05

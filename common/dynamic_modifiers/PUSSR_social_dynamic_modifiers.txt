@@ -12,7 +12,7 @@
 PUSSR_soviet_solidarity = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_pp_unity_bonus
+	icon = GFX_idea_PUSSR_soviet_solidarity
 
 	conscription = PUSSR_sol_conscription
 	non_core_manpower = PUSSR_sol_noncore_mp

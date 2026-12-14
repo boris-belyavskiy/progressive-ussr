@@ -20,7 +20,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = SOV_second_five_year_plan_ccp_2d_sov_compatibility # New GFX entry pointing to the original icon, so it can be safely overwritten by CCP 2D Sov Art without impacting other content using the same icon
+			picture = PUSSR_five_year_plan # PUSSR
 
 			allowed = {
 				always = no
@@ -67,7 +67,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = trotskyite_plot_nsb_ccp_sov_compatibility
+			picture = PUSSR_trotskyite_plot # PUSSR
 
 			allowed = {
 				always = no
@@ -88,7 +88,7 @@ ideas = {
 
 		trotskyite_plot_purged = {
 			name = trotskyite_plot
-			picture = trotskyite_plot_purged_nsb_ccp_sov_compatibility
+			picture = PUSSR_trotskyite_plot_purged # PUSSR
 			removal_cost = -1
 
 			allowed = {
@@ -105,6 +105,7 @@ ideas = {
 		}
 
 		home_of_revolution = {
+			picture = PUSSR_home_of_revolution # PUSSR
 			removal_cost = -1
 
 			allowed = {
@@ -126,7 +127,7 @@ ideas = {
 		SOV_molotov_ribbentrop_pact = {
 			removal_cost = -1
 
-			picture = soviet_german_friendship
+			picture = PUSSR_molotov_ribbentrop_pact # PUSSR
 
 			allowed = {
 				always = no # Added via event
@@ -148,7 +149,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = generic_democratic_opposition
+			picture = PUSSR_understaffed_bureaucracy # PUSSR
 
 			modifier = {
 				political_power_factor = -0.10
@@ -160,7 +161,7 @@ ideas = {
 		SOV_anti_soviet_military_thinking_banned_army = {
 			removal_cost = -1
 
-			picture = SOV_conspiracy_in_the_academy_army
+			picture = PUSSR_anti_soviet_military_thinking_banned_army # PUSSR
 
 			allowed = {
 				always = no # Added via purges
@@ -186,7 +187,7 @@ ideas = {
 		SOV_training_activities_curtailed = {
 			removal_cost = -1
 
-			picture = generic_army_problems
+			picture = PUSSR_training_activities_curtailed # PUSSR
 
 			allowed = {
 				always = no # Added via purges
@@ -215,7 +216,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_purged_junior_army_officers
+			picture = PUSSR_purged_junior_army_officers # PUSSR
 
 			on_add = {
 				add_ideas = SOV_purged_junior_army_officers_equipment_effects_1
@@ -247,7 +248,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_purged_junior_army_officers
+			picture = PUSSR_purged_junior_army_officers # PUSSR
 
 			on_add = {
 				add_ideas = SOV_purged_junior_army_officers_equipment_effects_2
@@ -279,7 +280,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_purged_junior_army_officers
+			picture = PUSSR_purged_junior_army_officers # PUSSR
 
 			on_add = {
 				add_ideas = SOV_purged_junior_army_officers_equipment_effects_3
@@ -301,7 +302,7 @@ ideas = {
 		SOV_anti_soviet_military_thinking_banned_navy = {
 			removal_cost = -1
 
-			picture = SOV_conspiracy_in_the_academy_navy
+			picture = PUSSR_anti_soviet_military_thinking_banned_navy # PUSSR
 
 			allowed = {
 				always = no # Added via purges
@@ -330,7 +331,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_shipyard_staff_purged
+			picture = PUSSR_shipyard_staff_purged # PUSSR
 
 			research_bonus = {
 				naval_equipment = -0.20
@@ -354,7 +355,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_purged_junior_navy_officers
+			picture = PUSSR_purged_junior_navy_officers # PUSSR
 
 			modifier = {
 				critical_receive_chance = 0.1
@@ -377,7 +378,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_purged_junior_navy_officers
+			picture = PUSSR_purged_junior_navy_officers # PUSSR
 
 			modifier = {
 				critical_receive_chance = 0.2
@@ -400,7 +401,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_purged_junior_navy_officers
+			picture = PUSSR_purged_junior_navy_officers # PUSSR
 
 			modifier = {
 				critical_receive_chance = 0.3
@@ -414,7 +415,7 @@ ideas = {
 		SOV_anti_soviet_military_thinking_banned_airforce = {
 			removal_cost = -1
 
-			picture = SOV_conspiracy_in_the_academy_airforce
+			picture = PUSSR_anti_soviet_military_thinking_banned_airforce # PUSSR
 
 			allowed = {
 				always = no # Added via purges
@@ -442,7 +443,7 @@ ideas = {
 				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
-			picture = SOV_ground_based_training
+			picture = PUSSR_ground_based_training # PUSSR
 
 			modifier = {
 				experience_gain_air_factor = -0.2
@@ -747,7 +748,7 @@ ideas = {
 				original_tag = SOV #Every SOV suffers from this
 			}
 
-			picture = EST_democratic_opposition
+			picture = PUSSR_broken_peace_dreams # PUSSR
 
 			modifier = {
 				stability_factor = -0.15
@@ -767,7 +768,7 @@ ideas = {
 				original_tag = SOV #Every SOV suffers from this
 			}
 
-			picture = EST_democratic_opposition
+			picture = PUSSR_broken_peace_dreams # PUSSR
 
 			modifier = {
 				stability_factor = -0.1
@@ -788,7 +789,7 @@ ideas = {
 				tag = SOV
 			}
 
-			picture = SOV_restoration_and_development_idea_ccp_sov_compatibility
+			picture = PUSSR_restoration_and_development # PUSSR
 
 			modifier = {
 				industry_repair_factor = 0.1
@@ -808,7 +809,7 @@ ideas = {
 				tag = SOV
 			}
 
-			picture = usa_magic
+			picture = PUSSR_no_time_for_peace # PUSSR
 
 			modifier = {
 				nuclear_production_factor = 0.15
@@ -829,7 +830,7 @@ ideas = {
 				tag = SOV
 			}
 
-			picture = SOV_transformation_of_nature
+			picture = PUSSR_transformation_of_nature # PUSSR
 
 			modifier = {
 				stability_factor = 0.05
@@ -1058,7 +1059,7 @@ ideas = {
 		SOV_defense_industry_artillery_bonus = {
 			name = SOV_soviet_artillery
 
-			picture = SOV_defense_industry_artillery_bonus_ccp_sov_compatibility
+			picture = PUSSR_defense_industry_artillery_bonus # PUSSR
 
 			removal_cost = -1
 
@@ -1085,7 +1086,7 @@ ideas = {
 		SOV_the_road_of_life_ns = {
 			name = SOV_the_road_of_life
 
-			picture = SOV_the_road_of_life
+			picture = PUSSR_the_road_of_life # PUSSR
 
 			removal_cost = -1
 
@@ -1107,7 +1108,7 @@ ideas = {
 		SOV_desperate_measures_ns = {
 			name = SOV_desperate_measures
 
-			picture = SOV_desperate_measures_ns_nsb_ccp_sov_compatibility
+			picture = PUSSR_desperate_measures # PUSSR
 
 			removal_cost = -1
 
@@ -1129,7 +1130,7 @@ ideas = {
 		SOV_smersh = {
 			name = SOV_smersh
 
-			picture = smersh_nsb_ccp_sov_compatibility
+			picture = PUSSR_smersh # PUSSR
 
 			removal_cost = -1
 
@@ -1146,7 +1147,7 @@ ideas = {
 		SOV_smersh_no_lar = {
 			name = SOV_smersh
 
-			picture = SOV_smersh_no_lar_ccp_sov_compatibility
+			picture = PUSSR_smersh # PUSSR
 
 			removal_cost = -1
 
@@ -1296,7 +1297,7 @@ ideas = {
 		SOV_development_of_eastern_allies = {
 			name = SOV_development_aid_for_eastern_allies
 
-			picture = tur_etatism
+			picture = PUSSR_development_of_eastern_allies # PUSSR
 
 			removal_cost = -1
 
@@ -1337,7 +1338,7 @@ ideas = {
 		}
 
 		SOV_military_advisors_in_spain = {
-			picture = SPR_nationalist_remnants
+			picture = PUSSR_military_advisors_in_spain # PUSSR
 
 			removal_cost = -1
 
@@ -1418,7 +1419,7 @@ ideas = {
 		}
 
 		SOV_soviet_atomic_bomb_project_ns = {
-			picture = SOV_atomic_bomb_project
+			picture = PUSSR_soviet_atomic_bomb_project # PUSSR
 
 			removal_cost = -1
 
@@ -1436,7 +1437,7 @@ ideas = {
 		}
 
 		SOV_stolen_vital_nuclear_information = {
-			picture = SOV_scientist_defect
+			picture = PUSSR_stolen_vital_nuclear_information # PUSSR
 
 			removal_cost = -1
 
@@ -1456,7 +1457,7 @@ ideas = {
 		SOV_central_headquarters_of_the_partisan_movement = {
 			removal_cost = -1
 
-			picture = MEX_politicised_army
+			picture = PUSSR_central_headquarters_of_the_partisan_movement # PUSSR
 
 			allowed = {
 				always = no # Added via focus
@@ -1479,7 +1480,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = MEX_politicised_army
+			picture = PUSSR_central_headquarters_of_the_partisan_movement # PUSSR
 
 			allowed = {
 				always = no # Added via focus
@@ -1539,7 +1540,7 @@ ideas = {
 		}
 
 		SOV_comecon_sov_default = {
-			picture = generic_flexible_foreign_policy
+			picture = PUSSR_comecon # PUSSR
 
 			removal_cost = -1
 
@@ -1555,7 +1556,7 @@ ideas = {
 		SOV_comecon_sov_industrialization = {
 			name = SOV_comecon_sov_default
 
-			picture = generic_flexible_foreign_policy
+			picture = PUSSR_comecon # PUSSR
 
 			removal_cost = -1
 
@@ -1571,7 +1572,7 @@ ideas = {
 		SOV_comecon_sov_military = {
 			name = SOV_comecon_sov_default
 
-			picture = generic_flexible_foreign_policy
+			picture = PUSSR_comecon # PUSSR
 
 			removal_cost = -1
 
@@ -1810,7 +1811,7 @@ ideas = {
 
 		SOV_the_rush_for_berlin = {
 
-			picture = SPR_anti_fascist_crusade
+			picture = PUSSR_the_rush_for_berlin # PUSSR
 
 			removal_cost = -1
 
@@ -1846,7 +1847,7 @@ ideas = {
 				always = yes
 			}
 
-			picture = SOV_rehabilitated_military_ns_nsb_ccp_sov_compatibility
+			picture = PUSSR_rehabilitated_military # PUSSR
 
 			modifier = {
 				land_reinforce_rate = 0.02
@@ -1856,7 +1857,7 @@ ideas = {
 
 		SOV_military_reorganization_ns = {
 
-			picture = generic_army_problems
+			picture = PUSSR_military_reorganization # PUSSR
 
 			removal_cost = -1
 
@@ -1879,7 +1880,7 @@ ideas = {
 		SOV_mine_warfare_ns = {
 			name = SOV_mine_warfare
 
-			picture = SOV_mine_warfare
+			picture = PUSSR_mine_warfare # PUSSR
 
 			removal_cost = -1
 
@@ -2401,7 +2402,7 @@ ideas = {
 
 		SOV_modernize_the_far_eastern_fleet = {
 
-			picture = SOV_modernize_the_far_eastern_fleet_ccp_sov_compatibility
+			picture = PUSSR_modernize_the_far_eastern_fleet # PUSSR
 
 			removal_cost = -1
 
@@ -2422,7 +2423,7 @@ ideas = {
 		SOV_modernize_the_far_eastern_fleet_vanilla = { #Non-MTG version of the NS above
 			name = SOV_modernize_the_far_eastern_fleet
 
-			picture = SOV_modernize_the_far_eastern_fleet_vanilla_ccp_sov_compatibility
+			picture = PUSSR_modernize_the_far_eastern_fleet # PUSSR
 
 			removal_cost = -1
 
@@ -3090,7 +3091,7 @@ ideas = {
 
 		SOV_politicized_military = {
 
-			picture = SOV_politicized_military_ccp_sov_compatibility
+			picture = PUSSR_politicized_military # PUSSR
 
 			removal_cost = -1
 
@@ -3143,7 +3144,7 @@ ideas = {
 		SOV_politicized_military_keep = {
 			name = SOV_politicized_military
 
-			picture = SOV_politicized_military_keep_ccp_sov_compatibility
+			picture = PUSSR_politicized_military # PUSSR
 
 			removal_cost = -1
 
@@ -3197,7 +3198,7 @@ ideas = {
 
 		SOV_politicized_military_swap = {
 
-			picture = SOV_politicized_military_swap_ccp_sov_compatibility
+			picture = PUSSR_politicized_military_swap # PUSSR
 
 			removal_cost = -1
 
@@ -3823,7 +3824,7 @@ ideas = {
 
 		SOV_scientist_defect = {
 
-			picture = generic_research_bonus
+			picture = PUSSR_scientist_defect # PUSSR
 
 			allowed = {
 				always = no # Added via event
@@ -9793,7 +9794,7 @@ ideas = {
 
 		SOV_gosproyektstroy_1 = {
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_tag = SOV
@@ -9823,7 +9824,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_tag = SOV
@@ -9852,7 +9853,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -9882,7 +9883,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -9912,7 +9913,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -9942,7 +9943,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_tag = SOV
@@ -9972,7 +9973,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10003,7 +10004,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10034,7 +10035,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10065,7 +10066,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_tag = SOV
@@ -10094,7 +10095,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10124,7 +10125,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10154,7 +10155,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10184,7 +10185,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_tag = SOV
@@ -10213,7 +10214,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10243,7 +10244,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV
@@ -10273,7 +10274,7 @@ ideas = {
 
 			name = SOV_gosproyektstroy_1
 
-			picture = generic_industrial_concern_2
+			picture = PUSSR_gosproyektstroy # PUSSR
 
 			allowed = {
 				original_TAG = SOV

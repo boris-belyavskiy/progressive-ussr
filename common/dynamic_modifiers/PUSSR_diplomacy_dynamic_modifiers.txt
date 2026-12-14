@@ -21,7 +21,7 @@
 PUSSR_comintern_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_communism_drift_bonus
+	icon = GFX_idea_PUSSR_comintern
 
 	custom_modifier_tooltip = PUSSR_comintern_extra_tt
 
@@ -99,7 +99,7 @@ PUSSR_ci_resistance_state_modifier = {
 PUSSR_ci_buyout_buyer_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_communism_drift_bonus
+	icon = GFX_idea_PUSSR_ci_buyout
 
 	consumer_goods_factor = 0.05
 }

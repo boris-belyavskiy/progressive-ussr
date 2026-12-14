@@ -10,7 +10,7 @@ ideas = {
 		# Steam, stage 2-a: the batch of pipe taken from another order (consumer goods +5%, 90 days; as the vanilla
 		# special_project_consumer_costs_medium)
 		PUSSR_sp_steam_pipes = {
-			picture = generic_industrial_concern_1
+			picture = PUSSR_sp_steam_pipes
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -21,7 +21,7 @@ ideas = {
 
 		# Steam, finale of the branch "all power to the grid": energy per coal +5% for 180 days
 		PUSSR_sp_steam_peak = {
-			picture = generic_production_bonus
+			picture = PUSSR_sp_steam_peak
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -32,7 +32,7 @@ ideas = {
 
 		# Park, stage 1-b: the own crew lays the cable (one civilian factory, 30 days)
 		PUSSR_sp_park_cable = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_park_cable
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -43,7 +43,7 @@ ideas = {
 
 		# Park, stage 4-b: the first guaranteed orders (one civilian factory, 30 days)
 		PUSSR_sp_park_orders = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_park_orders
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -54,7 +54,7 @@ ideas = {
 
 		# Park, finale of the branch "fixed dates for plants": parks are built 20% faster for 180 days
 		PUSSR_sp_park_contract = {
-			picture = generic_research_bonus
+			picture = PUSSR_sp_park_contract
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -65,7 +65,7 @@ ideas = {
 
 		# Computing centre, stage 3-a and 3-b: the site of the second machine (one civilian factory, 55 days)
 		PUSSR_sp_centre_site = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_centre_site
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -76,7 +76,7 @@ ideas = {
 
 		# Urban complex, stage 2-b: the crew for the late works (one civilian factory, 60 days)
 		PUSSR_sp_urban_crew = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_urban_crew
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -87,7 +87,7 @@ ideas = {
 
 		# Urban complex, stage 4-a: the tram hub is rebuilt (one civilian factory, 45 days)
 		PUSSR_sp_urban_tram_hub = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_urban_tram_hub
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -98,7 +98,7 @@ ideas = {
 
 		# Urban complex, finale of the branch "along the tramline": urban complexes are built 20% faster for 180 days
 		PUSSR_sp_urban_tramline = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_urban_tramline
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -109,7 +109,7 @@ ideas = {
 
 		# Urban complex, stage 5-b: the district crews are equipped (one civilian factory, 30 days)
 		PUSSR_sp_urban_district_crews = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_urban_district_crews
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -120,7 +120,7 @@ ideas = {
 
 		# Health cluster, stage 2-a: workplaces and aid posts refitted (one civilian factory, 45 days)
 		PUSSR_sp_health_aid_posts = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_health_aid_posts
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -131,7 +131,7 @@ ideas = {
 
 		# Health cluster, stage 3-a: the mobile team in the block (one civilian factory, 30 days)
 		PUSSR_sp_health_field_clinic = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_health_field_clinic
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -142,7 +142,7 @@ ideas = {
 
 		# Health cluster, stage 5-b: duty posts on the outskirts (one civilian factory, 45 days)
 		PUSSR_sp_health_duty_posts = {
-			picture = generic_build_infrastructure
+			picture = PUSSR_sp_health_duty_posts
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }

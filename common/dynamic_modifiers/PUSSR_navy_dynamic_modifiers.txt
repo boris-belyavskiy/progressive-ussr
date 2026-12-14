@@ -13,7 +13,7 @@
 PUSSR_red_fleet_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_red_navy_ccp_2d_sov_compatibility
+	icon = GFX_idea_PUSSR_the_red_fleet
 
 	# the vanilla lines
 	refit_ic_cost = SOV_red_fleet_navy_refit_ic_cost
@@ -35,7 +35,7 @@ PUSSR_red_fleet_dynamic_modifier = {
 PUSSR_red_fleet_eq_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_red_navy_ccp_2d_sov_compatibility
+	icon = GFX_idea_PUSSR_the_red_fleet
 
 	# the equipment bonuses (hidden ideas) shown as text
 	custom_modifier_tooltip = PUSSR_red_fleet_equipment_tt

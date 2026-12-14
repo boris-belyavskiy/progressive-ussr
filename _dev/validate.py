@@ -384,6 +384,77 @@ def check_approved_art():
             err(f'{texture}: differs from "{filename}" - run make_icons.py --approved-only')
 
 
+def check_modifier_icons(parsed, game, sprites):
+    """The icons of PUSSR_art.MODIFIER_ICONS reach the game. Every sprite is defined once, in
+    interface/PUSSR_modifier_icons.gfx, and is not a name of the game; its texture is a row of APPROVED_ART; every key of
+    a row is one block of the mod (an idea of our files or of the generated SOV.txt, a dynamic modifier of ours or of the
+    generated copy of the vanilla file) that names exactly this icon: `picture = PUSSR_<name>` in an idea, `icon = <sprite>`
+    in a dynamic modifier. Also every `picture = name` of an idea without GFX_ must have the sprite GFX_idea_name: the check
+    of the sprites above sees only the values that begin with GFX_."""
+    name_re = re.compile(r'name\s*=\s*"?(GFX_[A-Za-z0-9_\-]+)"?')
+    defined = {}
+    for p in mod_files('interface/**/*.gfx'):
+        for s in name_re.findall(read(p)):
+            defined.setdefault(s, []).append(rel(p))
+    in_game = set()
+    for p in glob.glob(os.path.join(game, 'interface', '**', '*.gfx'), recursive=True):
+        in_game.update(name_re.findall(read(p)))
+    with_dlc = set(sprites)  # the vanilla ideas of the Soviet file may take their pictures from a DLC
+    for p in glob.glob(os.path.join(game, 'dlc', '*', 'interface', '**', '*.gfx'), recursive=True):
+        with_dlc.update(name_re.findall(read(p)))
+    textures = {row[1] for row in PUSSR_art.APPROVED_ART}
+    ideas, mods = {}, {}  # key -> [(file, the picture / the icon)]
+    for p, tree in parsed.items():
+        r = rel(p)
+        if r.startswith('common/ideas/'):
+            for k, o, v, l in tree:
+                if k == 'ideas' and isinstance(v, list):
+                    for ck, co, cv, cl in v:
+                        for ik, io_, iv, il in (cv if isinstance(cv, list) else []):
+                            if isinstance(iv, list):
+                                pic = first(iv, 'picture')
+                                ideas.setdefault(ik, []).append((r, pic.strip('"') if isinstance(pic, str) else pic))
+                                if isinstance(pic, str) and not pic.strip('"').startswith('GFX_') \
+                                        and f'GFX_idea_{pic.strip(chr(34))}' not in with_dlc:
+                                    (warn if from_vanilla(p) else err)(
+                                        f'{r}:{il}: idea {ik}: no sprite GFX_idea_{pic.strip(chr(34))} for its picture')
+        elif r.startswith('common/dynamic_modifiers/'):
+            for k, o, v, l in tree:
+                if isinstance(v, list):
+                    ico = first(v, 'icon')
+                    mods.setdefault(k, []).append((r, ico.strip('"') if isinstance(ico, str) else ico))
+    where = {3: None, 4: 'common/ideas/SOV.txt', 5: 'common/dynamic_modifiers/0_dynamic_modifiers.txt'}
+    for row in PUSSR_art.MODIFIER_ICONS:
+        picture, name, size = row[:3]
+        sprite, texture = PUSSR_art.modifier_sprite(name, size), PUSSR_art.modifier_texture(name, size)
+        label = f'PUSSR_art.MODIFIER_ICONS "{name}"'
+        if tuple(size) not in ((60, 68), (64, 64), (32, 32)):
+            err(f'{label}: the size {size} is not a cell of an idea (60x68, 64x64) or of a modifier of an area (32x32)')
+        if 'предпросмотр' in picture:
+            err(f'{label}: the source "{picture}" is a sheet of previews, not a picture')
+        if not any(row[3:]):
+            err(f'{label}: no key names this icon')
+        if defined.get(sprite) != ['interface/PUSSR_modifier_icons.gfx']:
+            err(f'{label}: the sprite {sprite} must be defined once, in interface/PUSSR_modifier_icons.gfx: '
+                f'{defined.get(sprite)} (run build.py)')
+        if sprite in in_game:
+            err(f'{label}: {sprite} is a sprite of the game: the icon would change for other content')
+        if texture not in textures:
+            err(f'{label}: the texture {texture} is not in APPROVED_ART')
+        for group in (3, 4, 5):
+            for key in row[group]:
+                blocks = [(r, 'picture', v) for r, v in ideas.get(key, [])] + [(r, 'icon', v) for r, v in mods.get(key, [])]
+                if len(blocks) != 1:
+                    err(f'{label}: the key {key} is found {len(blocks)} times in the ideas and dynamic modifiers of the mod')
+                    continue
+                r, field, v = blocks[0]
+                fits = r.startswith(('common/ideas/PUSSR_', 'common/dynamic_modifiers/PUSSR_')) if group == 3 else r == where[group]
+                if not fits:
+                    err(f'{label}: the key {key} stands in {r}, not in the place of its group')
+                if field == 'picture' and v not in (f'PUSSR_{name}', sprite) or field == 'icon' and v != sprite:
+                    err(f'{label}: {r}: {key} names "{v}" instead of {sprite}')
+
+
 def check_backgrounds(sprites):
     """Every background of common/frontend/backgrounds has its picture in gfx/loadingscreens and the sprite of its
     small picture GFX_<name>_small (the list "change background" of the main menu)."""
@@ -1244,6 +1315,7 @@ def main():
     check_start(mine, parsed, game)
     check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
     check_approved_art()
+    check_modifier_icons(parsed, game, sprites)
     check_backgrounds(sprites)
     check_translations()
 

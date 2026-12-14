@@ -38,7 +38,7 @@ ideas = {
 		# "Soviet Solidarity": the variables PUSSR_sol_* of the start
 		PUSSR_start_1939_soviet_solidarity = {
 			name = PUSSR_soviet_solidarity
-			picture = generic_pp_unity_bonus
+			picture = PUSSR_soviet_solidarity
 
 			allowed = {
 				always = no

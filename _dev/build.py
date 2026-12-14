@@ -38,7 +38,9 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
                 the tooltips of the five year plan name our plan once it is in force
   common/ideas/SOV.txt
       vanilla + our focuses "Reorganise Gosplan" and the railways open the concerns Gosproyektstroy and the
-                Soviet Railways
+                Soviet Railways; the pictures of 64 ideas are the author's icons (_dev/src/PUSSR_art.py, MODIFIER_ICONS)
+  common/dynamic_modifiers/0_dynamic_modifiers.txt
+      vanilla + the icons of 24 Soviet national spirits and modifiers of areas are the author's (MODIFIER_ICONS)
   interface/special_projects/scientist_roster.gui, facility_roster.gui
       vanilla + room for the fifth area of special projects (sort buttons, levels of a scientist)
 
@@ -60,6 +62,10 @@ Files generated from _dev/src/PUSSR_identity.py (the look and the alias of the h
   interface/PUSSR_identity.gui, common/scripted_guis/PUSSR_identity_scripted_gui.txt   the two windows
   common/scripted_localisation/PUSSR_generated_name_loc.txt    the alias, letter by letter
   interface/PUSSR_portraits.gfx, PUSSR_goals.gfx, PUSSR_decisions.gfx, PUSSR_identity.gfx   sprites, one per look
+
+Generated from _dev/src/PUSSR_art.py (MODIFIER_ICONS):
+
+  interface/PUSSR_modifier_icons.gfx   the sprites of the icons of national spirits, laws and modifiers of areas
 
 Never edit generated files by hand: edit _dev/src or this script and rebuild.
 """
@@ -245,6 +251,48 @@ def apply_edits(text, edits):
     for s, e, r in sorted(edits, key=lambda x: (x[0], x[1]), reverse=True):
         text = text[:s] + r + text[e:]
     return text
+
+
+def set_icons(text, label, wanted, depth, field, mark=True):
+    """Point the blocks `key = { ... }` of the given depth at our pictures: the line `field = value` of the very block
+    (field: `picture` of an idea, `icon` of a dynamic modifier). wanted: {key: value}. A key must be found exactly once,
+    else the vanilla file changed. A block without the line gets it right after its opening brace. mark: the rest of
+    the replaced line (a vanilla comment) is dropped and `# PUSSR` written instead; False keeps it."""
+    nodes = scan_blocks(text)
+    eol = '\r\n' if '\r\n' in text else '\n'
+    edits = []
+    for key, value in wanted.items():
+        found = [x for x in nodes if x[0] == key and x[4] == depth]
+        if len(found) != 1:
+            raise SystemExit(f'{label}: {key} found {len(found)} times - vanilla changed?')
+        _, _, o, c, _ = found[0]
+        inner = [x for x in nodes if o < x[2] < c and x[4] == depth + 1]  # blocks inside: their lines are not ours
+        pat = re.compile(r'(?m)^([ \t]*%s[ \t]*=[ \t]*)([^\s#{}]+)([^\r\n]*)' % re.escape(field))
+        hits = [m for m in pat.finditer(text, o + 1, c) if not any(x[1] <= m.start() < x[3] for x in inner)]
+        tail = ' # PUSSR' if mark else None
+        if len(hits) > 1:
+            raise SystemExit(f'{label}: {key}: {len(hits)} lines {field} - vanilla changed?')
+        if hits:
+            m = hits[0]
+            if m.group(2) != value:
+                edits.append((m.start(), m.end(), m.group(1) + value + (tail if mark else m.group(3))))
+        else:
+            ind = re.match(r'[ \t]*\r?\n([ \t]*)\S', text[o + 1:])
+            indent = ind.group(1) if ind else '\t' * (depth + 1)
+            edits.append((o + 1, o + 1, f'{eol}{indent}{field} = {value}{tail or ""}'))
+    return apply_edits(text, edits)
+
+
+def modifier_icon_keys(group):
+    """{key: value} of the rows of PUSSR_art.MODIFIER_ICONS: group 4 - the ideas of SOV.txt (value: the picture, the sprite
+    without GFX_idea_), group 5 - the vanilla dynamic modifiers (value: the sprite). Our own files (group 3) are edited
+    by hand and checked by validate.py."""
+    out = {}
+    for row in ART.MODIFIER_ICONS:
+        picture, name, size = row[:3]
+        for key in row[group]:
+            out[key] = ART.modifier_sprite(name, size) if group == 5 else f'PUSSR_{name}'
+    return out
 
 
 # ---------------------------------------------------------------- tiny trigger evaluator (focus layout)
@@ -940,6 +988,16 @@ def patch_ideas_sov(text, ver):
         parse(text)
     except SyntaxError:  # vanilla 1.20: the last brace, closing "ideas = {", is missing; the game reads it anyway
         text = text.rstrip() + '\n} # PUSSR: closes "ideas = {", missing in vanilla\n'
+    # the icons of the author (14 December 2026): ideas = { category = { idea = {  - depth 2
+    text = set_icons(text, 'ideas/SOV.txt', modifier_icon_keys(4), 2, 'picture')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
+def patch_dynamic_modifiers(text, ver):
+    """The icons of the author for the Soviet national spirits and modifiers of areas that vanilla keeps in a file
+    of its own (the pictures of the DLC are not touched: the DLC has no files of common/, the names of the sprites are
+    ours)."""
+    text = set_icons(text, 'dynamic_modifiers/0_dynamic_modifiers.txt', modifier_icon_keys(5), 0, 'icon')
     return VANILLA_HEADER.format(ver=ver) + text
 
 
@@ -1481,10 +1539,18 @@ def gen_gfx():
                 '\t\ttexturefile = "gfx/interface/PUSSR_field_active.dds"\n\t}',
                 '\tspriteType = {\n\t\tname = "GFX_PUSSR_look_frame"\n'
                 '\t\ttexturefile = "gfx/interface/PUSSR_look_frame.dds"\n\t}']
+    # the icons of national spirits, laws, dynamic modifiers and modifiers of areas: the list MODIFIER_ICONS of
+    # _dev/src/PUSSR_art.py (the same list makes the textures, make_icons.py, and names the ideas that use them)
+    icons = [head.replace('_dev/src/PUSSR_zones.py', '_dev/src/PUSSR_art.py (MODIFIER_ICONS)'),
+             '\t# 60x68 and 64x64: national spirits and laws (GFX_idea_PUSSR_*), 32x32: modifiers of areas (GFX_modifiers_PUSSR_*)']
+    for _, name, size, *_keys in ART.MODIFIER_ICONS:
+        icons.append(f'\tspriteType = {{\n\t\tname = "{ART.modifier_sprite(name, size)}"\n'
+                     f'\t\ttexturefile = "{ART.modifier_texture(name, size)}"\n\t}}')
     return {'interface/PUSSR_portraits.gfx': '\n'.join(portraits) + '\n}\n',
             'interface/PUSSR_decisions.gfx': '\n'.join(decisions) + '\n}\n',
             'interface/PUSSR_goals.gfx': '\n'.join(goals) + '\n}\n',
-            'interface/PUSSR_identity.gfx': '\n'.join(identity) + '\n}\n'}
+            'interface/PUSSR_identity.gfx': '\n'.join(identity) + '\n}\n',
+            'interface/PUSSR_modifier_icons.gfx': '\n'.join(icons) + '\n}\n'}
 
 
 # ---------------------------------------------------------------- zones and macro-regions
@@ -1989,6 +2055,7 @@ def main():
         ('interface/special_projects/scientist_roster.gui', lambda t: patch_scientist_roster_gui(t, ver)),
         ('interface/special_projects/facility_roster.gui', lambda t: patch_facility_roster_gui(t, ver)),
         ('common/ideas/SOV.txt', lambda t: patch_ideas_sov(t, ver)),
+        ('common/dynamic_modifiers/0_dynamic_modifiers.txt', lambda t: patch_dynamic_modifiers(t, ver)),
         ('common/technologies/industry.txt', lambda t: patch_technologies(t, ver, 'industry.txt')),
         ('common/technologies/electronic_mechanical_engineering.txt',
          lambda t: patch_technologies(t, ver, 'electronic_mechanical_engineering.txt')),

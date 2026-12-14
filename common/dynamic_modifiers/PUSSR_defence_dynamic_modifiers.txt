@@ -12,7 +12,7 @@
 PUSSR_defence_industry_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_defense_industry_ccp_2d_sov_compatibility
+	icon = GFX_idea_PUSSR_defense_industry
 
 	# the vanilla lines
 	conversion_cost_civ_to_mil_factor = SOV_defense_industry_conversion_cost_civ_to_mil_factor
@@ -43,7 +43,7 @@ PUSSR_defence_industry_dynamic_modifier = {
 PUSSR_defence_industry_eq_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_defense_industry_ccp_2d_sov_compatibility
+	icon = GFX_idea_PUSSR_defense_industry
 
 	# the equipment bonuses (hidden ideas, common/ideas/PUSSR_defence_ideas.txt) shown as text, as the vanilla Red Fleet
 	custom_modifier_tooltip = PUSSR_defence_equipment_tt
