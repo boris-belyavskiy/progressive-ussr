@@ -9,7 +9,7 @@
  },
  "PUSSR_air_line_production": {
   "src": "5c8cf83fef",
-  "text": "§YTous les types d'avions§! : £production_cost coût de production : §G-10%§!"
+  "text": "§YTous les types d'avions§! : £production_cost Coût de production : §G-10%§!"
  },
  "PUSSR_air_production_ns": {
   "src": "b53516191b",
@@ -21,27 +21,27 @@
  },
  "PUSSR_air_ground_support_allowed_tt": {
   "src": "235b216a31",
-  "text": "La priorité « $SOV_long_range_aircraft$ » n'est pas terminée ou l'aviation est diversifiée"
+  "text": "La priorité « $SOV_long_range_aircraft$ » n'est pas terminée ou l'Armée de l'air est diversifiée"
  },
  "PUSSR_air_long_range_allowed_tt": {
   "src": "4968b87737",
-  "text": "La priorité « $SOV_ground_support$ » n'est pas terminée ou l'aviation est diversifiée"
+  "text": "La priorité « $SOV_ground_support$ » n'est pas terminée ou l'Armée de l'air est diversifiée"
  },
  "PUSSR_air_category": {
   "src": "f938622f07",
-  "text": "Force aérienne"
+  "text": "Armée de l'air"
  },
  "PUSSR_air_category_desc": {
   "src": "4f142a5386",
-  "text": "Écoles de pilotage, bureaux d'études et états-majors travaillent pour que notre aviation puisse faire plus d'une chose à la fois."
+  "text": "Écoles de pilotage, bureaux d'études et états-majors travaillent pour que notre Armée de l'air puisse faire plus d'une chose à la fois."
  },
  "PUSSR_diversify_air_force": {
   "src": "ab74582292",
-  "text": "Diversifier l'aviation"
+  "text": "Diversifier l'Armée de l'air"
  },
  "PUSSR_diversify_air_force_desc": {
   "src": "cd7bebb4f6",
-  "text": "Coût : 50 de poids politique et 50 d'expérience aérienne. Après 90 jours, les priorités « $SOV_ground_support$ » et « $SOV_long_range_aircraft$ » seront toutes deux accessibles."
+  "text": "Coût : 50 points de poids politique et 50 points d'expérience aérienne. Après 90 jours, les priorités « $SOV_ground_support$ » et « $SOV_long_range_aircraft$ » seront toutes deux accessibles."
  },
  "PUSSR_cost_air_xp_50_pp_50_tooltip": {
   "src": "7e9ef2d006",

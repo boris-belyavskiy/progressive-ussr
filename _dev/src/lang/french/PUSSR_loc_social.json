@@ -5,7 +5,7 @@
  },
  "PUSSR_society_of_solidarity_desc": {
   "src": "89a7ed7892",
-  "text": "L'un des grands buts du communisme est de surmonter l'aliénation : de l'homme envers l'homme, du travailleur envers le produit de son travail et le consommateur, du consommateur envers le producteur. Nous bâtirons une société où chacun se sentira inclus, protégé et libre. Pour cela, nous devons vaincre la discrimination, élargir les libertés accessibles et développer une éducation humaniste et socialiste."
+  "text": "L'un des grands buts du communisme est de surmonter l'aliénation : celle de l'homme vis-à-vis de l'homme, du travailleur vis-à-vis du produit de son travail et du consommateur, du consommateur vis-à-vis du producteur. Nous bâtirons une société où chacun se sentira inclus, protégé et libre. Pour cela, nous devons vaincre la discrimination, élargir les libertés accessibles et développer une éducation humaniste et socialiste."
  },
  "PUSSR_gender_equality": {
   "src": "0928910552",
@@ -21,11 +21,11 @@
  },
  "PUSSR_democratise_trade_unions_desc": {
   "src": "59aa5371c7",
-  "text": "Les syndicats deviennent des organisations non gouvernementales à but non lucratif. Avec les structures de l'Académie des sciences de l'URSS, ils proposent les candidats à la chambre haute du Soviet suprême de l'URSS, la Chambre des professionnels. L'adhésion est libre, les syndicats ont le droit de grève, et l'employeur ne peut empêcher les salariés d'y adhérer."
+  "text": "Les syndicats deviennent des organisations non gouvernementales à but non lucratif. Avec les structures de l'Académie des sciences de l'URSS, ils présentent des candidats à la chambre haute du Soviet suprême de l'URSS, la Chambre des professionnels. L'adhésion est libre, les syndicats ont le droit de grève, et l'employeur ne peut empêcher les salariés d'y adhérer."
  },
  "PUSSR_fight_ethnic_discrimination": {
   "src": "51e4dcebd1",
-  "text": "Combattre la discrimination nationale"
+  "text": "Combattre la discrimination ethnique"
  },
  "PUSSR_fight_ethnic_discrimination_desc": {
   "src": "4da78482a8",
@@ -37,7 +37,7 @@
  },
  "PUSSR_humanities_education_reform_desc": {
   "src": "941e5468e5",
-  "text": "Les écoles, collèges et universités enseigneront les sciences sociales. Des psychologues y donneront des consultations individuelles, et un cours pratique de psychologie sociale sera créé. Que les citoyens soviétiques apprennent dès l'école la théorie sociale critique et l'art de nouer des amitiés, de régler les conflits et de diriger. Ce système éducatif demandera des investissements, mais il les vaut."
+  "text": "Écoles, écoles professionnelles et universités enseigneront les sciences sociales. Des psychologues y donneront des consultations individuelles, et un cours pratique de psychologie sociale sera créé. Que les citoyens soviétiques apprennent dès l'école la théorie sociale critique et l'art de nouer des amitiés, de régler les conflits et de diriger. Développer l'éducation demandera des investissements, mais ils en valent la peine."
  },
  "PUSSR_freedom_of_conscience": {
   "src": "8783a7ec48",
@@ -45,7 +45,7 @@
  },
  "PUSSR_freedom_of_conscience_desc": {
   "src": "6d847dc891",
-  "text": "Le Parti reste fidèle à l'athéisme scientifique, mais la conversion forcée n'est pas notre méthode. Le Parti intensifiera plutôt la bataille pour l'hégémonie culturelle par la recherche en sciences sociales, l'école et les cours du Parti. Toute foi autre que l'athéisme scientifique reste un motif d'exclusion du Parti et prive du droit d'être élu aux organes représentatifs et d'exercer une charge publique. Mais les institutions religieuses continueront d'œuvrer, et chaque confession garde le droit de prêcher et de s'exprimer. Auprès du Soviet suprême siégera un Conseil de la Foi, où seront élus des représentants de toutes les confessions de l'URSS à titre consultatif."
+  "text": "Le Parti reste fidèle à l'athéisme scientifique, mais la conversion forcée n'est pas notre méthode. Le Parti intensifiera plutôt la bataille pour l'hégémonie culturelle par la recherche en sciences sociales, l'école et les cours du Parti. Toute foi autre que l'athéisme scientifique reste un motif d'exclusion du Parti et prive du droit d'être élu aux organes représentatifs et d'exercer une charge publique. Mais les institutions religieuses continueront d'œuvrer, et chaque confession garde le droit de prêcher et de s'exprimer. Auprès du Soviet suprême siégera un Conseil de la foi, où seront élus des représentants de toutes les confessions de l'URSS à titre consultatif."
  },
  "PUSSR_freedom_of_the_press": {
   "src": "2bf262cead",
@@ -69,7 +69,7 @@
  },
  "PUSSR_factory_committees_law_desc": {
   "src": "becce93017",
-  "text": "Toute entreprise moyenne ou grande doit partager une partie de ses bénéfices entre tous ses salariés : au moins 15% pour les moyennes, 7% pour les grandes. Toutes se dotent de comités d'usine, formés de salariés sans poste de direction. Leurs représentants siègent obligatoirement au conseil d'administration, avec voix sur les décisions d'organisation et droit de veto sur les faillites et restructurations. Les membres des comités d'usine doivent être membres du Parti."
+  "text": "Toute entreprise moyenne ou grande doit partager une partie de ses bénéfices entre tous ses salariés : au moins 15% pour les moyennes, 7% pour les grandes. Toutes se dotent de comités d'usine, formés de salariés sans poste de direction. Leurs représentants siègent obligatoirement au conseil d'administration, avec droit de vote sur les décisions d'organisation et droit de veto sur les faillites et restructurations. Les membres des comités d'usine doivent être membres du Parti."
  },
  "PUSSR_soviet_solidarity": {
   "src": "b47e6209a4",
@@ -85,7 +85,7 @@
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",
-  "text": "L'esprit national §Y$PUSSR_soviet_solidarity$§! change :"
+  "text": "Modifie l'esprit national §Y$PUSSR_soviet_solidarity$§! ainsi :"
  },
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
@@ -129,7 +129,7 @@
  },
  "PUSSR_union_nobody_left": {
   "src": "c8198184d8",
-  "text": "§RNi Tomski, ni Smirnov, ni Voznessenski ne restent§!"
+  "text": "§RIl ne reste ni Tomski, ni Smirnov, ni Voznessenski§!"
  },
  "PUSSR_cultural_integration": {
   "src": "acf23c10d8",
@@ -145,7 +145,7 @@
  },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
-  "text": "Tous les pays : leur opinion de nous §G+40§!"
+  "text": "Tous les pays : leur opinion à notre égard §G+40§!"
  },
  "PUSSR_cultural_hegemony_opinion": {
   "src": "4aa7dee230",
@@ -161,7 +161,7 @@
  },
  "PUSSR_party_management_reform_desc": {
   "src": "d66fdbfc92",
-  "text": "Le Politburo ne doit pas découvrir l'état du pays dans des rapports. Ses membres répondront eux-mêmes aux requêtes des régions, iront dans les troupes et remettront les ministères en ordre, et l'agitprop fera connaître ce travail au pays entier."
+  "text": "Le Politburo ne doit pas découvrir l'état du pays dans des rapports. Ses membres répondront eux-mêmes aux requêtes des régions, se rendront auprès des troupes et remettront les ministères en ordre, et l'agitprop fera connaître ce travail au pays entier."
  },
  "PUSSR_wartime_protocols": {
   "src": "02cff864b8",
@@ -169,7 +169,7 @@
  },
  "PUSSR_wartime_protocols_desc": {
   "src": "d5b9f75572",
-  "text": "Nous réunirons l'expérience des campagnes du Parti dans des protocoles de guerre : qui décide, qui répond et à quelle vitesse le Parti explique au peuple pourquoi il se bat et ce qu'apportera la paix."
+  "text": "Nous réunirons l'expérience des campagnes du Parti dans des protocoles de guerre : qui décide, qui en répond et à quelle vitesse le Parti explique au peuple pourquoi il se bat et ce qu'apportera la paix."
  },
  "PUSSR_open_sessions": {
   "src": "da675f66ca",
@@ -181,7 +181,7 @@
  },
  "PUSSR_secretary_intro": {
   "src": "b89eb1506d",
-  "text": "Le trait §Y$PUSSR_secretary_for_political_work$§! change :"
+  "text": "Modifie le trait §Y$PUSSR_secretary_for_political_work$§! ainsi :"
  },
  "PUSSR_secretary_3_tt": {
   "src": "04b2fbb300",

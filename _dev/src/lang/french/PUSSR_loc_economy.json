@@ -13,7 +13,7 @@
  },
  "PUSSR_socialist_development_plan_desc": {
   "src": "112a233de2",
-  "text": "Notre nouveau plan de construction du socialisme tient désormais compte des rapports entre l'État, le capital privé et les investisseurs étrangers. Nos nouveaux principes de développement économique : (1) vérifier les résultats sur des données statistiques, (2) expérimenter des formes d'exploitation dans certaines entreprises, (3) encourager l'initiative par les moyens du marché, (4) accroître le bien-être du citoyen ordinaire."
+  "text": "Notre nouveau plan de construction du socialisme tient désormais compte des rapports entre l'État, le capital privé et les investisseurs étrangers. Nos nouveaux principes de développement économique : (1) vérifier les résultats sur des données statistiques, (2) expérimenter des formes de gestion dans certaines entreprises, (3) encourager l'initiative par les moyens du marché, (4) accroître le bien-être du citoyen ordinaire."
  },
  "PUSSR_privatise_medium_property": {
   "src": "26e46872cf",
@@ -29,7 +29,7 @@
  },
  "PUSSR_abolish_kolkhozes_desc": {
   "src": "d1a0d020fb",
-  "text": "Nous supprimons entièrement les kolkhozes : les paysans peuvent exploiter leur propre ferme, créer des entreprises et des coopératives ou travailler dans les sovkhozes d'État. Les sovkhozes suivent les principes du marché : les employés touchent un salaire et sont embauchés et licenciés comme partout. Les sovkhozes géants et les stations de machines et de tracteurs accroîtront la productivité du travail et aideront à vaincre la faim pour toujours."
+  "text": "Nous supprimons entièrement les kolkhozes : les paysans peuvent exploiter leur propre ferme, créer des entreprises et des coopératives ou travailler dans les sovkhozes d'État. Les sovkhozes suivent les principes du marché : les employés touchent un salaire et peuvent se faire embaucher et démissionner selon les règles communes. Les sovkhozes géants et les stations de machines et de tracteurs accroîtront la productivité du travail et aideront à vaincre la faim pour toujours."
  },
  "PUSSR_reorganise_gosplan": {
   "src": "a75165472d",
@@ -45,7 +45,7 @@
  },
  "PUSSR_auction_ownership_desc": {
   "src": "8661a7e4e9",
-  "text": "La terre ne peut être achetée, seulement louée. Toute propriété privée commerciale et tout bail foncier seront en permanence aux enchères. Le propriétaire (et le locataire du terrain) réunit ses biens en un seul lot et en fixe le prix. L'impôt d'État est calculé sur ce prix, et chacun peut demander à racheter le lot à ce montant. Le propriétaire (et le locataire) devra alors vendre au prix déclaré ou le relever. Les petites exploitations auxiliaires et les petites entreprises échappent aux enchères : nous protégerons ainsi les simples citoyens et imposerons justement les capitalistes."
+  "text": "La terre ne peut être achetée, seulement louée. Toute propriété privée commerciale et tout bail foncier seront en permanence aux enchères. Le propriétaire (et le locataire du terrain) réunit ses biens en un seul lot et en fixe le prix. L'impôt d'État est calculé sur ce prix, et chacun peut demander à racheter le lot à ce montant. Le propriétaire (et le locataire) devra alors vendre au prix déclaré ou le relever. Les petites exploitations auxiliaires et les petites entreprises échappent aux enchères : nous protégerons ainsi les simples citoyens et imposerons équitablement les capitalistes."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
@@ -69,7 +69,7 @@
  },
  "PUSSR_ural_development_desc": {
   "src": "883829b614",
-  "text": "L'Oural est le pilier de la puissance. Investir dans ses routes et ses terrains à bâtir rendra notre industrie moins vulnérable et rapprochera les usines des matières premières."
+  "text": "L'Oural est le pilier du pays. Investir dans ses routes et ses terrains à bâtir rendra notre industrie moins vulnérable et rapprochera les usines des matières premières."
  },
  "PUSSR_far_east_development": {
   "src": "6efcfbad2f",
@@ -141,7 +141,7 @@
  },
  "PUSSR_plan_intro": {
   "src": "d07336cd41",
-  "text": "§Y$PUSSR_development_plan$§! change :"
+  "text": "Modifie §Y$PUSSR_development_plan$§! ainsi :"
  },
  "PUSSR_plan_privatisation_tt": {
   "src": "7a20d2ea44",
@@ -149,7 +149,7 @@
  },
  "PUSSR_plan_kolkhozes_tt": {
   "src": "72f94c1745",
-  "text": "$PUSSR_plan_intro$\nUsines de biens de consommation : §G-5%§!"
+  "text": "$PUSSR_plan_intro$\nFacteur d'usines de biens de conso. : §G-5%§!"
  },
  "PUSSR_plan_auction_tt": {
   "src": "976d7dc924",
@@ -221,7 +221,7 @@
  },
  "PUSSR_pick_none": {
   "src": "acd6c3182e",
-  "text": "§Raucun convenable§!"
+  "text": "§Raucun État adéquat§!"
  },
  "PUSSR_block_central_1": {
   "src": "55f1ab1e99",

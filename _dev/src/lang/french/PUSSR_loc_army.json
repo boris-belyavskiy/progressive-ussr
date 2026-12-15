@@ -9,7 +9,7 @@
  },
  "PUSSR_scientist_trait_superheavy_designer_desc": {
   "src": "b6166443ca",
-  "text": "Conçoit des engins trop grands pour les portes des usines et trop lourds pour les ponts."
+  "text": "Conçoit des engins trop grands pour les portes des usines et trop lourds pour les ponts ordinaires."
  },
  "PUSSR_officer_amnesty": {
   "src": "ae5d350177",
@@ -17,7 +17,7 @@
  },
  "PUSSR_officer_amnesty_desc": {
   "src": "e4e16d7da3",
-  "text": "Des milliers d'officiers ont été fusillés ou croupissent dans les camps, et ceux restés libres redoutent toute décision : un ordre qui échoue peut leur coûter la vie. Une armée dont les chefs n'osent pas commander ne peut pas se battre. Nous libérerons les innocents condamnés, leur rendrons leurs grades et leur place dans les rangs, et dirons clairement aux autres : une erreur au combat sera jugée par les frères d'armes, non par le NKVD."
+  "text": "Des milliers d'officiers ont été fusillés ou croupissent dans les camps, et ceux qui sont restés libres redoutent toute décision : un ordre qui échoue peut leur coûter la vie. Une armée dont les chefs n'osent pas commander ne peut pas se battre. Nous libérerons les innocents condamnés, leur rendrons leurs grades et leur place dans les rangs, et dirons clairement aux autres : un commandant qui se trompe au combat sera jugé par ses frères d'armes, non par le NKVD."
  },
  "PUSSR_officer_amnesty_tt": {
   "src": "8e3b1faaf4",
@@ -29,11 +29,11 @@
  },
  "PUSSR_doctrine_review_desc": {
   "src": "46907904c3",
-  "text": "Les plans de mobilisation et les règlements ont été écrits pour une autre guerre. Nous les réviserons à la lumière des manœuvres et du renseignement : combien d'hommes nous pouvons appeler, comment les instruire et quoi enseigner aux commandants, pour qu'une armée de sept cent cinquante mille baïonnettes devienne une arme et non une foule."
+  "text": "Les plans de mobilisation et les règlements ont été écrits pour une autre guerre. Nous les réviserons à la lumière des manœuvres et du renseignement : combien d'hommes nous pouvons appeler, comment les instruire et ce qu'il faut enseigner aux commandants, pour qu'une armée de sept cent cinquante mille baïonnettes devienne une arme et non une foule."
  },
  "PUSSR_doctrine_review_tt": {
   "src": "055428e711",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \nGain d'expérience terrestre : §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$ : §G+5%§! \nGain de maîtrise terrestre : §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$ : §G+10%§!\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nGain d'expérience terrestre : §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nGain de maîtrise terrestre : §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_unity_of_command": {
   "src": "1bfee4f0f1",
@@ -41,11 +41,11 @@
  },
  "PUSSR_unity_of_command_desc": {
   "src": "2d9fa0efb9",
-  "text": "La double autorité du commandant et du commissaire use lentement l'armée : chaque ordre doit être approuvé et chaque responsabilité partagée. Le commandant recevra les pleins pouvoirs, et les travailleurs politiques l'aideront au lieu de le contrôler."
+  "text": "La double autorité du commandant et du commissaire use lentement l'armée : chaque ordre doit être approuvé et chaque responsabilité partagée. Le commandant recevra les pleins pouvoirs, et les officiers politiques l'aideront au lieu de le contrôler."
  },
  "PUSSR_unity_of_command_tt": {
   "src": "cae6c520ad",
-  "text": "Modifie §Y$SOV_politicized_military$§! ainsi : \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$ : §G-10%§! \nCoût des doctrines : §G-10%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$ : §G+10%§!\n"
+  "text": "Modifie §Y$SOV_politicized_military$§! ainsi : \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10%§! \nCoût des doctrines : §G-10%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10%§!\n"
  },
  "PUSSR_study_british_experience": {
   "src": "361a0f4c59",
@@ -57,7 +57,7 @@
  },
  "PUSSR_study_british_experience_tt": {
   "src": "5fccf0a986",
-  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_MAX_PLANNING_FACTOR$ : §G+10%§!\n"
+  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_study_american_experience": {
   "src": "7bd63e7fb8",
@@ -69,7 +69,7 @@
  },
  "PUSSR_study_american_experience_tt": {
   "src": "e981754827",
-  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$ : §G-10%§!\n"
+  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10%§!\n"
  },
  "PUSSR_study_german_experience": {
   "src": "dfe3f374ff",
@@ -81,7 +81,7 @@
  },
  "PUSSR_study_german_experience_tt": {
   "src": "a3235de7ff",
-  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_ARMY_ORG_FACTOR$ : §G+5%§!\n"
+  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\n"
  },
  "PUSSR_study_japanese_experience": {
   "src": "390af8f393",
@@ -93,7 +93,7 @@
  },
  "PUSSR_study_japanese_experience_tt": {
   "src": "c4c185b96d",
-  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_ARMY_MORALE_FACTOR$ : §G+10%§!\n"
+  "text": "Ajoute ou modifie §Y$PUSSR_lessons_of_war_dynamic_modifier$§! ainsi : \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_new_army_doctrine": {
   "src": "5492c09f4b",
@@ -101,7 +101,7 @@
  },
  "PUSSR_new_army_doctrine_desc": {
   "src": "5c10ee67d0",
-  "text": "Les manœuvres à l'étrangère ont mis à nu les points faibles de notre doctrine actuelle. En revanche, nos commandants ont montré à l'exercice la grande efficacité des tactiques et stratégies étrangères. Il est temps de tirer parti de toute l'expérience acquise et d'adopter une nouvelle doctrine interarmes."
+  "text": "Les manœuvres selon les méthodes étrangères ont mis à nu les points faibles de notre doctrine actuelle. En revanche, nos commandants y ont montré la grande efficacité des tactiques et stratégies étrangères. Il est temps de tirer parti de toute l'expérience acquise et d'adopter une nouvelle doctrine interarmes."
  },
  "PUSSR_exercises_two_tt": {
   "src": "4637beeb98",
@@ -117,7 +117,7 @@
  },
  "PUSSR_new_army_doctrine_tt": {
   "src": "9553e1a68a",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$ : §G-25%§!\nGain de maîtrise terrestre : §G+5%§!\nLa doctrine principale terrestre sera revue ; Guéorgui Joukov devient expert de la doctrine choisie\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nGain de maîtrise terrestre : §G+5%§!\nLa doctrine principale terrestre sera revue ; Guéorgui Joukov devient expert de la doctrine choisie\n"
  },
  "PUSSR_army_reorganisation_desc": {
   "src": "2a1e12fd6c",
@@ -129,11 +129,11 @@
  },
  "PUSSR_junior_officer_courses": {
   "src": "81e5c9c122",
-  "text": "Cours de jeunes officiers"
+  "text": "Cours d'officiers subalternes"
  },
  "PUSSR_junior_officer_courses_desc": {
   "src": "1e42ae21fd",
-  "text": "Une nouvelle doctrine ne peut vaincre que si les chefs de section et de compagnie savent décider seuls dans le chaos du combat, sans attendre les ordres d'en haut. Un réseau de cours accélérés pour les cadres subalternes se déploie dans tout le pays, nourri du meilleur de l'expérience mondiale : l'école allemande de l'initiative sur le terrain, les normes américaines de liaison radio, d'appel des tirs de mortier et de ravitaillement en campagne, et la pratique soviétique éprouvée d'une coopération étroite entre l'infanterie et ses renforts. Sur les champs de tir, les lieutenants apprennent à penser hors des sentiers battus, à réorganiser aussitôt leur dispositif quand la liaison avec l'état-major est coupée et à tirer parti de chaque caisse de cartouches et de chaque équipe de mortier, faisant de l'échelon de base de l'Armée rouge sa principale force de frappe."
+  "text": "Une nouvelle doctrine ne peut vaincre que si les chefs de section et de compagnie savent décider seuls dans le chaos du combat, sans attendre les ordres d'en haut. Un réseau de cours accélérés pour les cadres subalternes se déploie dans tout le pays, nourri du meilleur de l'expérience mondiale : l'école allemande de l'initiative sur le terrain, les normes américaines de liaison radio, d'appel des tirs de mortier et de ravitaillement en campagne, et la pratique soviétique éprouvée d'une coopération étroite entre l'infanterie et ses moyens d'appui rattachés. Sur les champs de tir, les lieutenants apprennent à penser hors des sentiers battus, à réorganiser aussitôt leur dispositif quand la liaison avec l'état-major est coupée et à tirer parti de chaque caisse de cartouches et de chaque équipe de mortier, faisant de l'échelon de base de l'Armée rouge sa principale force de frappe."
  },
  "PUSSR_combined_arms": {
   "src": "2423f6e6e5",
@@ -145,7 +145,7 @@
  },
  "PUSSR_combined_arms_tt": {
   "src": "b2114fc345",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$ : §G+25%§! \n$MODIFIER_ARMY_ORG_FACTOR$ : §G+5%§!\nKonstantin Rokossovski devient disponible comme conseiller\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\nKonstantin Rokossovski devient disponible comme conseiller\n"
  },
  "PUSSR_special_operations_directorate": {
   "src": "2865dcc98c",
@@ -157,7 +157,7 @@
  },
  "PUSSR_political_instructors": {
   "src": "d49e2f9bf9",
-  "text": "Instructeurs politiques de l'entraînement"
+  "text": "Instructeurs politiques d'entraînement"
  },
  "PUSSR_political_instructors_desc": {
   "src": "679d5ad23a",
@@ -165,7 +165,7 @@
  },
  "PUSSR_political_instructors_tt": {
   "src": "3ba4d3c40e",
-  "text": "Modifie §Y$SOV_politicized_military$§! ainsi : \nCoût des doctrines : §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$ : §G-15%§! \nPercée : §G+5%§!\n"
+  "text": "Modifie §Y$SOV_politicized_military$§! ainsi : \nCoût des doctrines : §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nPercée : §G+5%§!\n"
  },
  "PUSSR_seven_campaigns_tt": {
   "src": "1142a97b19",
@@ -193,11 +193,11 @@
  },
  "PUSSR_army_exercises_category": {
   "src": "03e556535b",
-  "text": "Manœuvres à l'étrangère"
+  "text": "Manœuvres selon les méthodes étrangères"
  },
  "PUSSR_army_exercises_category_desc": {
   "src": "64bdd41500",
-  "text": "Les armées étrangères ont chacune leur façon de préparer une offensive, d'opérer une percée et d'engager les réserves. En manœuvres, nos commandants essaieront les procédés étudiés à l'étranger et les compareront à ce que prescrivent nos règlements. Le bilan des exercices montrera quelles règles revoir et quelle expérience prendre pour base de la nouvelle doctrine interarmes."
+  "text": "Les armées étrangères ont chacune leur façon de préparer une offensive, d'opérer une percée et d'engager les réserves. En manœuvres, nos commandants essaieront les procédés étudiés à l'étranger et les compareront à ce que prescrivent nos règlements. Le bilan des manœuvres montrera quelles règles revoir et quelle expérience prendre pour base de la nouvelle doctrine interarmes."
  },
  "PUSSR_exercise_british": {
   "src": "a34861601f",
@@ -237,19 +237,19 @@
  },
  "PUSSR_exercise_british_run_tt": {
   "src": "27d0d80bfc",
-  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$ : §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [ENG.GetName]\n"
+  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [ENG.GetName]\n"
  },
  "PUSSR_exercise_american_run_tt": {
   "src": "1c27f40772",
-  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$ : §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [USA.GetName]\n"
+  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [USA.GetName]\n"
  },
  "PUSSR_exercise_german_run_tt": {
   "src": "da10ec4ee5",
-  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$ : §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [GER.GetName]\n"
+  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [GER.GetName]\n"
  },
  "PUSSR_exercise_japanese_run_tt": {
   "src": "22dce49f5a",
-  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$ : §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [JAP.GetName]\n"
+  "text": "Pendant les manœuvres, §Y$PUSSR_army_exercises_dynamic_modifier$§! : $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPays recevant autant d'usines pour cette durée (au moins une) : [JAP.GetName]\n"
  },
  "PUSSR_exercise_british_low_tt": {
   "src": "a2c5ba8872",
@@ -273,7 +273,7 @@
  },
  "pussr.500.d": {
   "src": "6b27b0f1a8",
-  "text": "L'état-major a achevé ses travaux sur la nouvelle doctrine et préparé plusieurs variantes. Notre armée ne peut être tout à la fois, et notre choix décidera sur quoi nous miserons avant tout : la planification d'opérations de grande envergure, la « guerre éclair » avec coopération des armes, l'accroissement de la puissance de feu ou de grandes opérations interarmes. Au cours des manœuvres, le talent de chef du général Joukov s'est révélé avec éclat. C'est à lui que sera confiée l'élaboration de la nouvelle doctrine."
+  "text": "L'état-major a achevé ses travaux sur la nouvelle doctrine et préparé plusieurs variantes. Notre armée ne peut être tout à la fois, et notre choix décidera sur quoi nous miserons avant tout : la planification d'opérations de grande envergure, la « guerre mobile » fondée sur les armes combinées, l'accroissement de la puissance de feu ou de grandes opérations interarmes. Au cours des manœuvres, le talent de chef du général Joukov s'est révélé avec éclat. C'est à lui que sera confiée l'élaboration de la nouvelle doctrine."
  },
  "pussr.500.a": {
   "src": "8a473ad2af",
@@ -313,7 +313,7 @@
  },
  "pussr.501.d": {
   "src": "c714df8a2f",
-  "text": "Lors de manœuvres tactiques près de Pskov, l'offensive des « Rouges » s'est enlisée devant la défense en profondeur des « Bleus » : les attaques de jour lancées dans la foulée se heurtaient à un épais tir de barrage et aux champs de mines. Appliquant une nouvelle méthode de travail d'état-major, le capitaine Volkov, chef d'état-major d'un régiment de fusiliers, fit reconnaître les lignes en détail, dressa un horaire de coordination à la minute près et, à la faveur de la nuit, fit passer en secret les bataillons de choc par les couloirs déminés par les sapeurs. À l'aube, phase après phase selon le plan, l'infanterie, appuyée par les chars lourds et l'artillerie, enleva les hauteurs clés et s'y retrancha aussitôt, brisant la contre-attaque des réserves « bleues » et assurant aux « Rouges » une victoire complète.\n\nÀ la réunion de bilan à huis clos, les spécialistes militaires britanniques invités ont loué la discipline des troupes et l'exacte exécution du plan d'état-major, soulignant la coopération exemplaire de toutes les armes. Les manœuvres ont montré que la vieille habitude des attaques hâtives, sans reconnaissance, préparation du génie ni coordination, cause des pertes inutiles et fait perdre le rythme. Désormais, l'Armée rouge s'entraînera à une planification d'état-major approfondie, aux actions de nuit, à la liaison étroite de l'infanterie avec les sapeurs et les chars lourds d'appui, et au retranchement rapide sur les positions conquises. En outre, les marches de nuit et le franchissement d'obstacles ont révélé plusieurs défauts de conception et les améliorations à apporter au matériel de l'infanterie et du génie : meilleurs instruments d'orientation nocturne, transmissions au niveau du bataillon et blindage des véhicules d'assaut."
+  "text": "Lors de manœuvres tactiques près de Pskov, l'offensive des « Rouges » s'enlisa devant la défense en profondeur des « Bleus » : les attaques de jour lancées dans la foulée se heurtaient à un épais tir de barrage et aux champs de mines. Appliquant une nouvelle méthode de travail d'état-major, le capitaine Volkov, chef d'état-major d'un régiment de fusiliers, fit reconnaître les lignes en détail, dressa un horaire de coordination à la minute près et, à la faveur de la nuit, fit passer en secret les bataillons de choc par les couloirs déminés par les sapeurs. À l'aube, phase après phase selon le plan, l'infanterie, appuyée par les chars lourds et l'artillerie, enleva les hauteurs clés et s'y retrancha aussitôt, brisant la contre-attaque des réserves « bleues » et assurant aux « Rouges » une victoire complète.\n\nÀ la réunion de bilan à huis clos, les spécialistes militaires britanniques invités ont loué la discipline des troupes et l'exacte exécution du plan d'état-major, soulignant la coopération exemplaire de toutes les armes. Les manœuvres ont montré que la vieille habitude des attaques hâtives, sans reconnaissance, préparation du génie ni coordination, cause des pertes inutiles et fait perdre le rythme. Désormais, l'Armée rouge s'entraînera à une planification d'état-major approfondie, aux actions de nuit, à la liaison étroite de l'infanterie avec les sapeurs et les chars lourds d'appui, et au retranchement rapide sur les positions conquises. En outre, les marches de nuit et le franchissement d'obstacles ont révélé plusieurs défauts de conception et les améliorations à apporter au matériel de l'infanterie et du génie : meilleurs instruments d'orientation nocturne, transmissions au niveau du bataillon et blindage des véhicules d'assaut."
  },
  "pussr.501.a": {
   "src": "9d9396a4f3",
@@ -321,7 +321,7 @@
  },
  "pussr.502.d": {
   "src": "4a1ab1e317",
-  "text": "Lors de manœuvres d'artillerie et de tir près de Louga, l'offensive des « Rouges » s'est brisée devant la zone fortifiée profonde des « Bleus » : la tentative de percer par le long barrage roulant traditionnel ne fit que révéler la direction du coup et permit à l'ennemi d'amener ses réserves. Selon la nouvelle méthode, le commandant Sokolov, chef de l'artillerie divisionnaire, sur les appels radio des observateurs avancés, réorienta instantanément tous les groupes d'artillerie et les batteries de mortiers rattachées et abattit sur le point clé de la défense « bleue » une salve simultanée tirée de distances différentes. En quelques minutes, cet ouragan de feu soudain réduisit au silence les batteries et l'état-major des défenseurs, et l'infanterie et les chars « rouges » occupèrent les positions presque sans pertes, les camions assurant sans interruption l'apport des munitions.\n\nÀ la réunion de bilan à huis clos, les spécialistes militaires américains invités ont loué la précision des calculs et la cohésion des artilleurs, jugeant exemplaire l'organisation des feux. Les manœuvres ont montré que les préparations routinières par zones et un ravitaillement rigide, encombré de convois, gaspillent les obus à une échelle colossale et brisent le rythme de l'offensive. Désormais, l'Armée rouge s'entraînera à la conduite centralisée des feux sur appel des observateurs avancés, à la dotation maximale en armes d'appui et à la création de services arrière motorisés. En outre, les tirs et les marches intensifs ont révélé des défauts techniques et les améliorations à apporter aux canons et aux tracteurs : longévité des tubes, appareils de pointage plus simples et trains de roulement unifiés pour hâter les réparations sur le terrain."
+  "text": "Lors de manœuvres d'artillerie et de tir près de Louga, l'offensive des « Rouges » se brisa devant la zone fortifiée profonde des « Bleus » : la tentative de percer par le long barrage roulant traditionnel ne fit que révéler la direction de l'attaque et permit à l'ennemi d'amener ses réserves. Selon la nouvelle méthode, le commandant Sokolov, chef de l'artillerie divisionnaire, sur les appels radio des observateurs avancés, réorienta instantanément tous les groupes d'artillerie et les batteries de mortiers rattachées et abattit sur le point clé de la défense « bleue » une salve simultanée tirée de distances différentes. En quelques minutes, cet ouragan de feu soudain réduisit au silence les batteries et l'état-major des défenseurs, et l'infanterie et les chars « rouges » occupèrent les positions presque sans pertes, les camions assurant sans interruption l'apport des munitions.\n\nÀ la réunion de bilan à huis clos, les spécialistes militaires américains invités ont loué la précision des calculs et la cohésion des artilleurs, jugeant exemplaire l'organisation des feux. Les manœuvres ont montré que les préparations routinières par zones et un ravitaillement rigide, encombré de convois, gaspillent les obus à une échelle colossale et brisent le rythme de l'offensive. Désormais, l'Armée rouge s'entraînera à la conduite centralisée des feux sur appel des observateurs avancés, à la dotation maximale en armes d'appui et à la création de services arrière motorisés. En outre, les tirs et les marches intensifs ont révélé des défauts techniques et les améliorations à apporter aux canons et aux tracteurs : longévité des tubes, appareils de pointage plus simples et trains de roulement unifiés pour hâter les réparations sur le terrain."
  },
  "pussr.502.a": {
   "src": "769eb5e850",
@@ -329,11 +329,11 @@
  },
  "pussr.503.d": {
   "src": "b6b255d5e3",
-  "text": "Lors de manœuvres près de Bobrouïsk, les « Rouges », à l'attaque, s'enlisèrent sous le feu dense de la défense antichar des « Bleus », subissant des pertes dans un assaut frontal mené en ligne avec l'infanterie. Contre les anciennes instructions, le lieutenant Gromov, commandant la 2e compagnie de chars, rassembla par radio ses pelotons en un seul coin, laissa derrière lui les tirailleurs cloués au sol et contourna à pleine vitesse le point de résistance par le flanc. Surgissant sur les arrières « bleus » avec l'appui des bombardiers en piqué, la compagnie écrasa un état-major de division et coupa les lignes de transmission, paralysant le commandement adverse et donnant aux « Rouges » une victoire avant terme.\n\nÀ la réunion de bilan à huis clos, les spécialistes allemands invités ont donné aux tankistes la plus haute note, jugeant exemplaire cette percée en profondeur. Les manœuvres ont montré que l'éparpillement des chars parmi les unités d'infanterie les prive de leurs principaux atouts : la vitesse et la puissance de choc. Désormais, l'Armée rouge s'entraînera à l'emploi massif des formations blindées, à l'équipement radio de tous les engins, à la coopération étroite avec l'infanterie motorisée et l'aviation, et à l'initiative des chefs sur le terrain. En outre, le rude emploi du matériel a révélé les points faibles et les modifications à apporter aux chars eux-mêmes : meilleure visibilité, tourelle plus ergonomique et train de roulement fiable à grande vitesse."
+  "text": "Lors de manœuvres près de Bobrouïsk, les « Rouges », à l'attaque, s'enlisèrent sous le feu dense de la défense antichar des « Bleus », subissant des pertes dans un assaut frontal mené en ligne avec l'infanterie. Contre les anciennes instructions, le lieutenant Gromov, commandant la 2e compagnie de chars, rassembla par radio ses pelotons en un seul coin d'assaut, laissa derrière lui les tirailleurs cloués au sol et contourna à pleine vitesse le point de résistance par le flanc. Surgissant sur les arrières « bleus » avec l'appui des bombardiers en piqué, la compagnie écrasa un état-major de division et coupa les lignes de transmission, paralysant le commandement adverse et donnant aux « Rouges » une victoire anticipée.\n\nÀ la réunion de bilan à huis clos, les spécialistes allemands invités ont donné aux tankistes la plus haute note, jugeant exemplaire cette percée en profondeur. Les manœuvres ont montré que l'éparpillement des chars parmi les unités d'infanterie les prive de leurs principaux atouts : la vitesse et la puissance de choc. Désormais, l'Armée rouge s'entraînera à l'emploi massif des formations blindées, à l'équipement radio de tous les engins, à la coopération étroite avec l'infanterie motorisée et l'aviation, et à l'initiative des chefs sur le terrain. En outre, le rude emploi du matériel a révélé les points faibles et les modifications à apporter aux chars eux-mêmes : meilleure visibilité, tourelle plus ergonomique et train de roulement fiable à grande vitesse."
  },
  "pussr.503.a": {
   "src": "30fd10fbb8",
-  "text": "Rassemblons les chars en poings !"
+  "text": "Rassemblons les chars en « poings » !"
  },
  "pussr.504.d": {
   "src": "eac740d919",

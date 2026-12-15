@@ -109,19 +109,19 @@
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
-  "text": "L'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! change :"
+  "text": "Modifie l'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! ainsi :"
  },
  "PUSSR_comintern_created_tt": {
   "src": "5c8298c083",
-  "text": "Ajoute l'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! :\nPays communistes : leur opinion de nous §G+25§!"
+  "text": "Ajoute l'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! :\nPays communistes : leur opinion à notre égard §G+25§!"
  },
  "PUSSR_comintern_line_opinion": {
   "src": "42b25241ac",
-  "text": "Pays communistes : leur opinion de nous §G+25§!\n"
+  "text": "Pays communistes : leur opinion à notre égard §G+25§!\n"
  },
  "PUSSR_comintern_line_opinion_puppets": {
   "src": "25d8cc0d49",
-  "text": "Pays communistes : leur opinion de nous §G+25§!\nCoût des États fantoches à la conférence de paix : §G-15%§!\n"
+  "text": "Pays communistes : leur opinion à notre égard §G+25§!\nCoût des États fantoches à la conférence de paix : §G-15%§!\n"
  },
  "PUSSR_ci_attaches_tt": {
   "src": "53d308f1a4",
@@ -133,11 +133,11 @@
  },
  "PUSSR_ci_volunteers_tt": {
   "src": "f4077a1957",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$ : §G+50%§!\nTension mondiale requise pour envoyer des volontaires : §G-100%§!"
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nTension mondiale requise pour envoyer des volontaires : §G-100%§!"
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",
-  "text": "$PUSSR_comintern_intro$\nGain d'autonomie quotidien des dépendances : §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$ : §G-50%§!\nCoût des États fantoches à la conférence de paix : §G-15%§!"
+  "text": "$PUSSR_comintern_intro$\nGain d'autonomie quotidien des dépendances : §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nCoût des États fantoches à la conférence de paix : §G-15%§!"
  },
  "PUSSR_family_of_nations": {
   "src": "b31dd386f3",
@@ -145,7 +145,7 @@
  },
  "PUSSR_family_of_nations_desc": {
   "src": "ebf2fb3d8d",
-  "text": "Les peuples qui vivent dans l'Union doivent en devenir des citoyens à part entière, non des sujets. Nous leur ouvrirons les écoles, les usines et les organes du pouvoir soviétiques, et chaque contrée ayant adopté le mode de vie soviétique rejoindra une seule famille de peuples."
+  "text": "Les peuples qui vivent dans l'Union doivent en devenir des citoyens à part entière, non des sujets. Nous leur ouvrirons les écoles, les usines et les organes du pouvoir soviétiques, et chaque contrée ayant adopté le mode de vie soviétique rejoindra la famille unique des peuples."
  },
  "PUSSR_ci_family_tt": {
   "src": "249693e0af",
@@ -173,7 +173,7 @@
  },
  "PUSSR_ci_security_unlocked_tt": {
   "src": "7cf145677d",
-  "text": "Ouvre dans l'onglet de décisions §Y$SOV_the_comintern$§! l'emplacement §Y« Audit de sécurité »§! et la décision §Y« Audit de sécurité »§!"
+  "text": "Déverrouille dans l'onglet de décisions §Y$SOV_the_comintern$§! l'emplacement §Y« Audit de sécurité »§! et la décision §Y« Audit de sécurité »§!"
  },
  "PUSSR_ci_advisors_unlocked_tt": {
   "src": "b4e18f7027",
@@ -253,7 +253,7 @@
  },
  "PUSSR_ci_stat_opinion": {
   "src": "5b23cb6640",
-  "text": "Leur opinion de nous :\n§Y[?THIS.opinion@SOV|+0]§!"
+  "text": "Leur opinion à notre égard :\n§Y[?THIS.opinion@SOV|+0]§!"
  },
  "PUSSR_ci_stat_power": {
   "src": "d35dd59d60",
@@ -261,7 +261,7 @@
  },
  "PUSSR_ci_stat_resistance": {
   "src": "991bbd2b49",
-  "text": "Cible de résistance :\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
+  "text": "Objectif de la résistance :\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
  },
  "PUSSR_ci_stat_claims": {
   "src": "e9bf057ed7",
@@ -269,7 +269,7 @@
  },
  "PUSSR_ci_stat_opinion_s": {
   "src": "77a819a515",
-  "text": "Leur opinion de nous :\n§Y[?THIS.opinion@SOV|+0]§!"
+  "text": "Leur opinion à notre égard :\n§Y[?THIS.opinion@SOV|+0]§!"
  },
  "PUSSR_ci_stat_power_s": {
   "src": "b581e72a00",
@@ -473,7 +473,7 @@
  },
  "PUSSR_ci_invite_comintern_desc": {
   "src": "681a8aba00",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion de nous."
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion à notre égard."
  },
  "PUSSR_ci_invite_comecon": {
   "src": "b22c799f32",
@@ -609,7 +609,7 @@
  },
  "pussr.832.d": {
   "src": "bfdca4dd70",
-  "text": "Le gouvernement [FROM.GetDuDelaDelNP] [FROM.GetName] a décliné notre invitation à rejoindre le Komintern, invoquant la nécessité d'une politique étrangère indépendante. Dans son adresse aux citoyens, le chef du gouvernement a souligné que chaque nation a le droit de choisir elle-même sa voie vers le socialisme.\n\nDans une lettre personnelle à Moscou, le secrétaire général du parti communiste local nous a assuré avoir défendu l'adhésion au Komintern jusqu'au bout, avant de céder devant la menace d'une scission du parti. Apparemment, le camarade secrétaire général ignorait que Moscou avait déjà pris connaissance du procès-verbal de la séance du politburo. C'est lui-même qui avait proposé de rejeter notre invitation."
+  "text": "Le gouvernement [FROM.GetDuDelaDelNP] [FROM.GetName] a décliné notre invitation à rejoindre le Komintern, invoquant la nécessité d'une politique étrangère indépendante. Dans son adresse aux citoyens, le chef du gouvernement a souligné que chaque nation a le droit de choisir elle-même sa voie vers le socialisme.\n\nDans une lettre personnelle à Moscou, le secrétaire général du parti communiste local nous a assuré avoir défendu l'adhésion au Komintern jusqu'au bout, avant de céder devant la menace d'une scission du parti. Apparemment, le camarade secrétaire général ignorait que Moscou avait déjà pris connaissance du procès-verbal de la séance du Politburo. C'est lui-même qui avait proposé de rejeter notre invitation."
  },
  "pussr.832.a": {
   "src": "a447955dcc",
@@ -781,7 +781,7 @@
  },
  "pussr.862.d": {
   "src": "72c94c8fb7",
-  "text": "[FROM.GetNameDefCap] [FROM.GetAOntNP] catégoriquement rejeté notre proposition de vendre les territoires d'importance stratégique pour l'Union soviétique. Malgré les tentatives répétées de la délégation soviétique pour améliorer les conditions du marché, les représentants de l'État voisin ont refusé de discuter ne serait-ce que du montant d'une éventuelle compensation.\n\nÀ la dernière séance, le chef de la délégation étrangère a déclaré avec une irritation non dissimulée que si l'Union soviétique tenait tant à ces terres, il lui faudrait venir les prendre de force. Notre ambassadeur a prié l'interprète de confirmer qu'il avait bien entendu, puis a ordonné de consigner mot pour mot ces paroles au procès-verbal. Une heure plus tard, l'ambassade soviétique était instamment priée de ne pas prendre cette dernière déclaration à la lettre."
+  "text": "[FROM.GetNameDefCap] [FROM.GetAOntNP] catégoriquement rejeté notre proposition de vendre les territoires d'importance stratégique pour l'Union soviétique. Malgré les tentatives répétées de la délégation soviétique pour améliorer les conditions de l'accord, les représentants de l'État voisin ont refusé de discuter ne serait-ce que du montant d'une éventuelle compensation.\n\nÀ la dernière séance, le chef de la délégation étrangère a déclaré avec une irritation non dissimulée que si l'Union soviétique tenait tant à ces terres, il lui faudrait venir les prendre de force. Notre ambassadeur a prié l'interprète de confirmer qu'il avait bien entendu, puis a ordonné de consigner mot pour mot ces paroles au procès-verbal. Une heure plus tard, l'ambassade soviétique était instamment priée de ne pas prendre cette dernière déclaration à la lettre."
  },
  "pussr.862.a": {
   "src": "f48f119247",
@@ -797,15 +797,15 @@
  },
  "PUSSR_ci_buyout_calm_tt": {
   "src": "dcecd57522",
-  "text": "Les relations entre nos pays se dégraderont de §R25§! !"
+  "text": "Les relations entre nos pays se dégraderont de §R25§!"
  },
  "PUSSR_ci_refusal_tt": {
   "src": "dcecd57522",
-  "text": "Les relations entre nos pays se dégraderont de §R25§! !"
+  "text": "Les relations entre nos pays se dégraderont de §R25§!"
  },
  "PUSSR_ci_buyout_tension": {
   "src": "67b5d64508",
-  "text": "Le différend sur le rachat de l'État"
+  "text": "Différend sur le rachat d'un État"
  },
  "PUSSR_ci_refusal_tension": {
   "src": "37f4909676",
@@ -813,7 +813,7 @@
  },
  "PUSSR_ci_mongolia_offer_tt": {
   "src": "74c86c3a45",
-  "text": "La §YMongolie§! se verra proposer de devenir notre État fantoche. Sa réponse dépend de son opinion de nous."
+  "text": "La §YMongolie§! se verra proposer de devenir notre État fantoche. Sa réponse dépend de son opinion à notre égard."
  },
  "PUSSR_ci_mongolia_accepts_tt": {
   "src": "ca5f65d062",
@@ -889,7 +889,7 @@
  },
  "PUSSR_ci_invite_comintern_o1_desc": {
   "src": "681a8aba00",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion de nous."
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion à notre égard."
  },
  "PUSSR_ci_invite_comecon_o1": {
   "src": "b22c799f32",
@@ -917,7 +917,7 @@
  },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
-  "text": "Influence ouverte - 1"
+  "text": "Influence ouverte — 1"
  },
  "PUSSR_ci_support_influence_o2": {
   "src": "9777407d88",
@@ -949,7 +949,7 @@
  },
  "PUSSR_ci_invite_comintern_o2_desc": {
   "src": "681a8aba00",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion de nous."
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion à notre égard."
  },
  "PUSSR_ci_invite_comecon_o2": {
   "src": "b22c799f32",
@@ -977,7 +977,7 @@
  },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
-  "text": "Influence ouverte - 2"
+  "text": "Influence ouverte — 2"
  },
  "PUSSR_ci_support_influence_o3": {
   "src": "9777407d88",
@@ -1009,7 +1009,7 @@
  },
  "PUSSR_ci_invite_comintern_o3_desc": {
   "src": "681a8aba00",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion de nous."
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] une invitation à rejoindre notre alliance. La réponse dépendra de [FROM.GetSonLeurNP] opinion à notre égard."
  },
  "PUSSR_ci_invite_comecon_o3": {
   "src": "b22c799f32",
@@ -1037,7 +1037,7 @@
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",
-  "text": "Influence ouverte - 3"
+  "text": "Influence ouverte — 3"
  },
  "PUSSR_ci_support_resistance_c1": {
   "src": "c0d1acfdb2",
@@ -1057,11 +1057,11 @@
  },
  "PUSSR_ci_c1_category": {
   "src": "1ac359f8da",
-  "text": "Influence secrète - 1"
+  "text": "Influence secrète — 1"
  },
  "PUSSR_ci_c1_empty_category": {
   "src": "1ac359f8da",
-  "text": "Influence secrète - 1"
+  "text": "Influence secrète — 1"
  },
  "PUSSR_ci_support_resistance_c2": {
   "src": "c0d1acfdb2",
@@ -1081,10 +1081,10 @@
  },
  "PUSSR_ci_c2_category": {
   "src": "8ef8560a10",
-  "text": "Influence secrète - 2"
+  "text": "Influence secrète — 2"
  },
  "PUSSR_ci_c2_empty_category": {
   "src": "8ef8560a10",
-  "text": "Influence secrète - 2"
+  "text": "Influence secrète — 2"
  }
 }

@@ -37,7 +37,7 @@
  },
  "PUSSR_change_alias_desc": {
   "src": "ab30db6ec4",
-  "text": "Un voyageur du temps doit changer de pseudonyme de temps en temps."
+  "text": "Un voyageur du temps doit parfois changer de pseudonyme."
  },
  "PUSSR_change_alias_tt": {
   "src": "75f67d3a65",
@@ -161,7 +161,7 @@
  },
  "PUSSR_infiltrate_the_nkvd_desc": {
   "src": "eaddf40a8b",
-  "text": "Tant que les organes de sécurité appartiennent à un seul homme, tout débat dans le Parti finit à la Loubianka. Un travail politique auprès des tchékistes et des hommes à nous au commissariat nous donneront des yeux et des oreilles, puis, avec le temps, le commissaire du peuple lui-même."
+  "text": "Tant que les organes de sécurité appartiennent à un seul homme, tout débat dans le Parti finit à la Loubianka. Un travail politique auprès des tchékistes et nos propres hommes au commissariat nous donneront des yeux et des oreilles, puis, avec le temps, le commissaire du peuple lui-même."
  },
  "PUSSR_standard_party_exam": {
   "src": "11ae166e12",
@@ -169,7 +169,7 @@
  },
  "PUSSR_standard_party_exam_desc": {
   "src": "10b45d3b98",
-  "text": "L'admission au Parti se fera par un examen unique, et les membres actuels passeront la certification. Nos gens font passer les examens : chaque comité régional reçoit des membres qui doivent leur place au savoir et non à un protecteur. L'organisation des examens nous est confiée, mais Staline mènera des inspections personnelles."
+  "text": "L'admission au Parti se fera par un examen unique, et les membres actuels passeront la certification. Ce sont nos hommes qui font passer les examens : chaque comité régional reçoit des membres qui doivent leur place au savoir et non à un protecteur. L'organisation des examens nous est confiée, mais Staline procédera en personne à des inspections."
  },
  "PUSSR_political_purge_campaign": {
   "src": "c162a55994",
@@ -177,7 +177,7 @@
  },
  "PUSSR_political_purge_campaign_desc": {
   "src": "e12f5f5b7f",
-  "text": "Si les contrôles sont inévitables, mieux vaut les diriger nous-mêmes. Le Secrétariat au travail politique se charge des inspections de l'administration, de l'armée, de la flotte et de l'aviation : le chef voit de la vigilance, et nous décidons où regarde l'inspecteur."
+  "text": "Si les contrôles sont inévitables, mieux vaut les diriger nous-mêmes. Le Secrétariat au travail politique se charge des inspections de l'administration, de l'Armée de terre, de la Marine et de l'Armée de l'air : le chef voit de la vigilance, et nous décidons où regarde l'inspecteur."
  },
  "PUSSR_civic_rating": {
   "src": "fa350272cc",
@@ -209,7 +209,7 @@
  },
  "PUSSR_conspiracy_against_stalin_desc": {
   "src": "45390cd5bd",
-  "text": "Dans notre cercle, certains doutent que Staline cède le pouvoir à un congrès ou à un Soviet. Nos hommes au NKVD sont prêts à une mesure extrême. Plus notre soutien dans le pays est large, plus il y a de chances que la main des exécutants ne tremble pas et que personne ne les trahisse."
+  "text": "Dans notre cercle, certains doutent que Staline cède le pouvoir au congrès ou au Soviet. Nos hommes au NKVD sont prêts à une mesure extrême. Plus notre soutien dans le pays est large, plus il y a de chances que la main des exécutants ne tremble pas et que personne ne les trahisse."
  },
  "PUSSR_supreme_soviet_elections": {
   "src": "91e943ffec",
@@ -273,11 +273,11 @@
  },
  "PUSSR_skip_stalin_constitution_tt": {
   "src": "444892a570",
-  "text": "Staline §Gsautera§! la priorité §YLa Constitution Staline§!."
+  "text": "Staline §Gsautera§! la priorité §YLa constitution Staline§!."
  },
  "PUSSR_nkvd_recruitment_unlocked_tt": {
   "src": "8e40647821",
-  "text": "Déverrouille la décision §YRecruter le chef du NKVD§! et les décisions pour exiler en secret les adversaires de Staline."
+  "text": "Déverrouille la décision §YRallier le chef du NKVD§! et les décisions pour exiler en secret les adversaires de Staline."
  },
  "PUSSR_expand_nkvd_unlocked_tt": {
   "src": "865529cd04",
@@ -297,7 +297,7 @@
  },
  "PUSSR_inspections_unlocked_tt": {
   "src": "146205c076",
-  "text": "Déverrouille les décisions §YInspection de l'administration§!, §YInspection de l'armée§!, §YInspection de la flotte§! et §YInspection de l'aviation§!."
+  "text": "Déverrouille les décisions §YInspection de l'administration§!, §YInspection de l'Armée de terre§!, §YInspection de la Marine§! et §YInspection de l'armée de l'air§!."
  },
  "PUSSR_add_five_random_regions_tt": {
   "src": "f65d206929",
@@ -361,7 +361,7 @@
  },
  "PUSSR_increase_navy_support_small_tt": {
   "src": "c7d1f9a179",
-  "text": "Le soutien à l'opposition dans la flotte peut augmenter."
+  "text": "Le soutien à l'opposition dans la Marine peut augmenter."
  },
  "PUSSR_decrease_army_support_tt": {
   "src": "6932f7be52",
@@ -369,7 +369,7 @@
  },
  "PUSSR_decrease_navy_support_tt": {
   "src": "82a5ed1a27",
-  "text": "Soutien à l'opposition dans la flotte : §R-2%§!"
+  "text": "Soutien à l'opposition dans la Marine : §R-2%§!"
  },
  "PUSSR_inspection_popular_support_tt": {
   "src": "9295343537",
@@ -381,11 +381,11 @@
  },
  "PUSSR_inspection_navy_support_tt": {
   "src": "ec8d520dc7",
-  "text": "Soutien à l'opposition dans la flotte : §G+2%§!"
+  "text": "Soutien à l'opposition dans la Marine : §G+2%§!"
  },
  "PUSSR_inspection_air_support_tt": {
   "src": "d3b2293cae",
-  "text": "Soutien à l'opposition dans l'aviation : §G+2%§!"
+  "text": "Soutien à l'opposition dans l'Armée de l'air : §G+2%§!"
  },
  "PUSSR_expand_nkvd_tt": {
   "src": "cc6d472a56",
@@ -457,7 +457,7 @@
  },
  "PUSSR_opposition_category_desc": {
   "src": "9a3c09acbf",
-  "text": "Menée par §Y[SOV.PUSSR_GetHeroName]§!, l'opposition prépare un changement à la tête du Parti.\n\nSoutien populaire : §Y[SOV.PUSSR_GetPopularSupport]%§!\nSoutien de l'armée : §Y[SOV.PUSSR_GetArmySupport]§!\nSoutien de la flotte : §Y[SOV.PUSSR_GetNavySupport]§!\nSoutien de l'aviation : §Y[SOV.PUSSR_GetAirSupport]§!"
+  "text": "Menée par §Y[SOV.PUSSR_GetHeroName]§!, l'opposition prépare un changement à la tête du Parti.\n\nSoutien populaire : §Y[SOV.PUSSR_GetPopularSupport]%§!\nSoutien dans l'armée : §Y[SOV.PUSSR_GetArmySupport]§!\nSoutien dans la Marine : §Y[SOV.PUSSR_GetNavySupport]§!\nSoutien dans l'Armée de l'air : §Y[SOV.PUSSR_GetAirSupport]§!"
  },
  "PUSSR_create_hq_moscow": {
   "src": "f631ecc0d2",
@@ -469,7 +469,7 @@
  },
  "PUSSR_create_hq_leningrad": {
   "src": "34d9a4d1f5",
-  "text": "Créer le QG de l'opposition à Leningrad"
+  "text": "Créer le QG de l'opposition à Léningrad"
  },
  "PUSSR_create_hq_leningrad_desc": {
   "src": "bb907e4a90",
@@ -541,31 +541,31 @@
  },
  "PUSSR_macro_north": {
   "src": "55bb1da33a",
-  "text": "le Nord"
+  "text": "Nord"
  },
  "PUSSR_macro_volga": {
   "src": "e8e76a289b",
-  "text": "la région de la Volga"
+  "text": "région de la Volga"
  },
  "PUSSR_macro_caucasus": {
   "src": "4b015ca4f8",
-  "text": "le Caucase"
+  "text": "Caucase"
  },
  "PUSSR_macro_urals": {
   "src": "7e32b6e81a",
-  "text": "l'Oural"
+  "text": "Oural"
  },
  "PUSSR_macro_siberia": {
   "src": "8fef913055",
-  "text": "la Sibérie"
+  "text": "Sibérie"
  },
  "PUSSR_macro_steppe": {
   "src": "1a5e299e0b",
-  "text": "la Steppe"
+  "text": "Steppe"
  },
  "PUSSR_macro_far_east": {
   "src": "37723e96ed",
-  "text": "l'Extrême-Orient"
+  "text": "Extrême-Orient"
  },
  "PUSSR_terror_ukraine": {
   "src": "0b06952d5e",
@@ -693,7 +693,7 @@
  },
  "PUSSR_terror_marker_desc": {
   "src": "711964d072",
-  "text": "La cellule locale du Parti est écrasée ; les survivants ont peur de leur ombre."
+  "text": "L'organisation locale du Parti est écrasée ; les survivants ont peur de leur ombre."
  },
  "PUSSR_left_trial_desc_exiled": {
   "src": "75ec0a7db2",
@@ -709,11 +709,11 @@
  },
  "PUSSR_zinovyevite_trial_desc_exiled": {
   "src": "08dd20883d",
-  "text": "$SOV_the_zinovyevite_terrorist_center_mission_desc$\n\nLes meneurs zinovievistes sont déjà à l'étranger. Staline ira tout de même jusqu'au bout : le coup frappera les membres du comité régional de Leningrad et les simples membres du Parti."
+  "text": "$SOV_the_zinovyevite_terrorist_center_mission_desc$\n\nLes meneurs zinoviévistes sont déjà à l'étranger. Staline ira tout de même jusqu'au bout : le coup frappera les membres du comité régional de Léningrad et les simples membres du Parti."
  },
  "PUSSR_recruit_nkvd_yagoda_desc": {
   "src": "2d82fbd951",
-  "text": "$SOV_genrikh_yagoda$ sent que son heure passe. Un accord est possible : il a beaucoup à perdre."
+  "text": "$SOV_genrikh_yagoda$ sent que son temps est compté. Un accord est possible : il a beaucoup à perdre."
  },
  "PUSSR_recruit_nkvd_yezhov_desc": {
   "src": "6d2df88a9a",
@@ -805,39 +805,39 @@
  },
  "PUSSR_inspection_in_the_army": {
   "src": "a389236616",
-  "text": "Inspection de l'armée"
+  "text": "Inspection de l'Armée de terre"
  },
  "PUSSR_inspection_in_the_army_desc": {
   "src": "b3928610e4",
-  "text": "Le Secrétariat au travail politique inspectera l'armée. Staline purge : les officiers tirent leurs conclusions."
+  "text": "Le Secrétariat au travail politique inspectera l'Armée de terre. Staline purge : les officiers tirent leurs conclusions."
  },
  "PUSSR_inspection_in_the_navy": {
   "src": "b79d91a686",
-  "text": "Inspection de la flotte"
+  "text": "Inspection de la Marine"
  },
  "PUSSR_inspection_in_the_navy_desc": {
   "src": "917583fcbd",
-  "text": "Le Secrétariat au travail politique inspectera la flotte. Staline purge : les marins tirent leurs conclusions."
+  "text": "Le Secrétariat au travail politique inspectera la Marine. Staline purge : les marins tirent leurs conclusions."
  },
  "PUSSR_inspection_in_the_airforce": {
   "src": "63c33690ed",
-  "text": "Inspection de l'aviation"
+  "text": "Inspection de l'armée de l'air"
  },
  "PUSSR_inspection_in_the_airforce_desc": {
   "src": "e49fdcf88d",
-  "text": "Le Secrétariat au travail politique inspectera l'aviation. Staline purge : les aviateurs tirent leurs conclusions."
+  "text": "Le Secrétariat au travail politique inspectera l'Armée de l'air. Staline purge : les aviateurs tirent leurs conclusions."
  },
  "PUSSR_loosen_prohibitions_army": {
   "src": "259b27bcc7",
-  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$ : armée"
+  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$ : Armée de terre"
  },
  "PUSSR_loosen_prohibitions_navy": {
   "src": "fb21577648",
-  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$ : flotte"
+  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$ : Marine"
  },
  "PUSSR_loosen_prohibitions_airforce": {
   "src": "891d3bce76",
-  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$ : aviation"
+  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$ : Armée de l'air"
  },
  "PUSSR_paranoia_ended_90_days_tt": {
   "src": "4cb40b97c9",
@@ -917,7 +917,7 @@
  },
  "pussr.10.d_stalin_dead": {
   "src": "a75836c703",
-  "text": "Le Soviet suprême, élu selon le nouveau système, se réunit pour sa première session. Un seul point à l'ordre du jour : la composition du Politburo. Pour la première fois depuis de longues années, la salle ne connaît pas le résultat d'avance.\n\nAprès la mort de Staline, ses plus proches compagnons n'ont jamais pu s'entendre sur un candidat unique à la tête du pays. Ces dernières semaines, les réunions à huis clos se sont enchaînées au Kremlin, tandis que les émissaires de Béria tentaient en vain de s'assurer l'appui des délégations des républiques de l'Union.\n\nPendant ce temps, [SOV.PUSSR_GetHeroName] gagne la plus vive sympathie des députés. La salle a salué d'ovations particulièrement nourries la promesse de maintenir des élections générales et de garantir l'immunité des députés, quelles que soient leurs opinions politiques. Il y a peu encore, bien des présents n'osaient pas exprimer de telles opinions, même en famille."
+  "text": "Le Soviet suprême, élu selon le nouveau système, se réunit pour sa première session. Un seul point à l'ordre du jour : la composition du Politburo. Pour la première fois depuis de longues années, la salle ne connaît pas le résultat d'avance.\n\nAprès la mort de Staline, ses plus proches compagnons n'ont jamais pu s'entendre sur un candidat unique à la tête du pays. Ces dernières semaines, les réunions à huis clos se sont enchaînées au Kremlin, tandis que les émissaires de Béria tentaient en vain de s'assurer l'appui des délégations des républiques de l'Union.\n\nPendant ce temps, [SOV.PUSSR_GetHeroName] gagne la plus vive sympathie des députés. La salle a salué d'ovations particulièrement nourries la promesse de maintenir des élections générales et de garantir l'immunité des députés, quelles que soient leurs opinions politiques. Il y a peu encore, nombre des personnes présentes n'osaient pas exprimer de telles opinions, même en famille."
  },
  "pussr.10.a": {
   "src": "b8dd632732",
@@ -925,7 +925,7 @@
  },
  "pussr.14.d": {
   "src": "69e1341ab8",
-  "text": "Un nouveau mandat de quatre ans du Politburo s'achève. Ces dernières semaines, les candidats ont parcouru les républiques de l'Union, prenant la parole devant les collectifs de travailleurs et répondant aux questions des citoyens. De vifs débats sur les voies futures du socialisme dans notre pays ont rempli les pages des journaux centraux.\n\nAujourd'hui, le Soviet suprême doit tirer le bilan de la campagne électorale. Les candidats ont prononcé leurs derniers discours et les députés passent au vote à bulletin secret. Qui dirigera l'Union soviétique pendant les quatre prochaines années ?"
+  "text": "Le Politburo arrive au terme d'un nouveau mandat de quatre ans. Ces dernières semaines, les candidats ont parcouru les républiques de l'Union, prenant la parole devant les collectifs de travailleurs et répondant aux questions des citoyens. De vifs débats sur les voies futures du socialisme dans notre pays ont rempli les pages des journaux centraux.\n\nAujourd'hui, le Soviet suprême doit dresser le bilan de la campagne électorale. Les candidats ont prononcé leurs derniers discours et les députés passent au vote à bulletin secret. Qui dirigera l'Union soviétique pendant les quatre prochaines années ?"
  },
  "pussr.14.b": {
   "src": "9a09b59a8a",
@@ -973,11 +973,11 @@
  },
  "pussr.21.d": {
   "src": "220049b0f8",
-  "text": "L'enquête sur le meurtre du camarade Kirov a mené le NKVD à un « centre trotskiste zinoviéviste ». L'acte d'accusation est prêt, le banc des accusés construit, mais Zinoviev et Kamenev n'y sont pas. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les membres du comité régional de Leningrad et les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
+  "text": "L'enquête sur le meurtre du camarade Kirov a mené le NKVD à un « centre trotskiste zinoviéviste ». L'acte d'accusation est prêt, le banc des accusés construit, mais Zinoviev et Kamenev n'y sont pas. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les membres du comité régional de Léningrad et les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
  },
  "pussr.21.a": {
   "src": "1cbca94672",
-  "text": "Le Parti se souviendra des partis comme des restés."
+  "text": "Le Parti n'oubliera ni ceux qui sont partis ni ceux qui sont restés."
  },
  "pussr.22.t": {
   "src": "836f98562b",
@@ -989,7 +989,7 @@
  },
  "pussr.22.a": {
   "src": "1cbca94672",
-  "text": "Le Parti se souviendra des partis comme des restés."
+  "text": "Le Parti n'oubliera ni ceux qui sont partis ni ceux qui sont restés."
  },
  "pussr.23.t": {
   "src": "7406c9c9e2",
@@ -1001,7 +1001,7 @@
  },
  "pussr.23.a": {
   "src": "1cbca94672",
-  "text": "Le Parti se souviendra des partis comme des restés."
+  "text": "Le Parti n'oubliera ni ceux qui sont partis ni ceux qui sont restés."
  },
  "pussr.13.t": {
   "src": "c421784d73",
@@ -1041,7 +1041,7 @@
  },
  "pussr.17.d": {
   "src": "ddfdeb0b53",
-  "text": "Des révolutionnaires du monde entier sont arrivés pour combattre les ennemis de la vraie révolution. Les volontaires forment des Brigades internationales, qui pourront bientôt être lancées contre les ennemis [ROOT.GetDuDelaDelNP] [ROOT.GetName]."
+  "text": "Des révolutionnaires du monde entier sont arrivés pour combattre les ennemis de la vraie révolution. Les volontaires forment des Brigades internationales, qui partiront bientôt en guerre contre les ennemis [ROOT.GetDuDelaDelNP] [ROOT.GetName]."
  },
  "pussr.17.a": {
   "src": "031669e18a",

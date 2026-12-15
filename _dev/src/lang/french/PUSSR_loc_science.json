@@ -1,7 +1,7 @@
 {
  "PUSSR_leningrad_technopark": {
   "src": "5f2ec1b845",
-  "text": "Ouvrir le parc technologique « Leningrad »"
+  "text": "Ouvrir le parc technologique « Léningrad »"
  },
  "PUSSR_leningrad_technopark_desc": {
   "src": "73cf06cbc8",
@@ -9,7 +9,7 @@
  },
  "PUSSR_leningrad_technopark_tt": {
   "src": "1ce60a9337",
-  "text": "Construit à Leningrad : §Y$PUSSR_socioeconomic_facility$§! (s'il n'y a pas d'autre complexe)"
+  "text": "Construit à Léningrad : §Y$PUSSR_socioeconomic_facility$§! (s'il n'y a pas d'autre complexe)"
  },
  "PUSSR_three_national_academies_tt": {
   "src": "6ae68565c9",
@@ -25,7 +25,7 @@
  },
  "PUSSR_specialization_socioeconomic_speed_factor": {
   "src": "901515c6c9",
-  "text": "Vitesse des projets spéciaux ($PUSSR_specialization_socioeconomic$)"
+  "text": "Vitesse de projets spéciaux ($PUSSR_specialization_socioeconomic$)"
  },
  "PUSSR_specialization_socioeconomic_speed_factor_tt": {
   "src": "145c9a63b4",
@@ -89,7 +89,7 @@
  },
  "PUSSR_computing_centre_desc": {
   "src": "1575f102f0",
-  "text": "Accélère tous les projets spéciaux. Un quart plus fort avec un parc de coopération scientifique dans le même État.\nConsomme autant d'énergie que §Y1,25§! usine civile."
+  "text": "Accélère tous les projets spéciaux. Effet renforcé d'un quart avec un parc de coopération scientifique dans le même État.\nConsomme autant d'énergie que §Y1,25§! usine civile."
  },
  "PUSSR_urban_complex": {
   "src": "e091c1f137",
@@ -113,7 +113,7 @@
  },
  "PUSSR_health_cluster_desc": {
   "src": "441f0a3c60",
-  "text": "En §Y140§! jours après l'ouverture, ajoute §G15%§! à la population de l'État (par rapport à celle du jour d'ouverture).\nConsomme autant d'énergie que §Y0,5§! usine civile."
+  "text": "Dans les §Y140§! jours suivant l'ouverture, ajoute §G15%§! à la population de l'État (par rapport à celle du jour d'ouverture).\nConsomme autant d'énergie que §Y0,5§! usine civile."
  },
  "PUSSR_sp_supercritical_steam": {
   "src": "6435b27b85",
@@ -125,7 +125,7 @@
  },
  "PUSSR_sp_supercritical_steam_tt": {
   "src": "2bf97fc865",
-  "text": "Énergie tirée par unité de charbon : §G+60%§!"
+  "text": "Gain énergétique par unité de charbon : §G+60%§!"
  },
  "PUSSR_sp_ntk_park_desc": {
   "src": "94110e385d",
@@ -149,11 +149,11 @@
  },
  "PUSSR_sp_urban_complex_desc": {
   "src": "14d36e065e",
-  "text": "L'usine est prête à lancer une deuxième équipe, mais la ville doit accueillir des milliers de familles de plus. Il leur faut des logements, un tramway jusqu'à la porte de l'usine, des crèches, une école et une polyclinique. À l'usine il faut des voies de desserte et du courant, à la ville de l'eau et de la chaleur. Tout doit être bâti en même temps, puis répété dans des dizaines de villes.\n\nLe parc technologique « Leningrad » éprouvera le projet d'un quartier entier : une capacité connue, des éléments de construction commandés à l'avance et un ordre des travaux clair pour le soviet de la ville — quoi bâtir d'abord et à qui le remettre. Le quartier éprouvé servira de modèle à la croissance d'autres villes industrielles de l'Union."
+  "text": "L'usine est prête à lancer une deuxième équipe, mais la ville doit accueillir plusieurs milliers de familles de plus. Il leur faut des logements, un tramway jusqu'à la porte de l'usine, des crèches, une école et une polyclinique. À l'usine, il faut des voies de desserte et du courant, à la ville, de l'eau et de la chaleur. Tout doit être bâti en même temps, puis répété dans des dizaines de villes.\n\nLe parc technologique « Léningrad » éprouvera le projet d'un quartier entier : une capacité connue, des éléments de construction commandés à l'avance et un ordre des travaux clair pour le soviet de la ville — quoi bâtir d'abord et à qui le remettre. Le quartier éprouvé servira de modèle à la croissance d'autres villes industrielles de l'Union."
  },
  "PUSSR_sp_health_cluster_desc": {
   "src": "1ca7b1d4ae",
-  "text": "Moscou grandit plus vite qu'on n'ouvre des hôpitaux. Crèches, postes de soins d'usine, polycliniques et hôpitaux tiennent consciencieusement leurs registres, mais s'ignorent les uns les autres. Qu'une famille emménage dans un nouveau quartier, et le médecin de secteur doit tout réapprendre, tandis qu'un malade va à l'hôpital central faute d'avoir plus près où s'adresser.\n\nNous réunirons les hôpitaux, polycliniques et postes de soins de Moscou en un seul pôle, pour garder plus de gens en bonne santé avec les mêmes médecins. À la réception, la ville demandera qui l'on a cessé de perdre de vue, combien de postes de travail sont manqués pour maladie et combien de fois un malade traverse toute la ville."
+  "text": "Moscou grandit plus vite qu'on n'ouvre des hôpitaux. Crèches, postes de soins d'usine, polycliniques et hôpitaux tiennent consciencieusement leurs registres, mais s'ignorent les uns les autres. Qu'une famille emménage dans un nouveau quartier, et le médecin de secteur doit tout réapprendre, tandis qu'un malade va à l'hôpital central faute d'avoir plus près où s'adresser.\n\nNous réunirons les hôpitaux, polycliniques et postes de soins de Moscou en un seul pôle, pour garder plus de gens en bonne santé avec les mêmes médecins. À la réception, la ville demandera qui l'on a cessé de perdre de vue, combien de journées de travail sont perdues pour maladie et combien de fois un malade traverse toute la ville."
  },
  "PUSSR_sp_park_s4_a_later_tt": {
   "src": "c4a0dd0057",
@@ -169,7 +169,7 @@
  },
  "PUSSR_sp_urban_s4_b_later_tt": {
   "src": "d48b9a9ac3",
-  "text": "Après la réception du pilote : Leningrad, $MODIFIER_LOCAL_FACTORIES$ §G+10%§! pendant §Y180§! jours"
+  "text": "Après la réception du pilote : Léningrad, $MODIFIER_LOCAL_FACTORIES$ §G+10%§! pendant §Y180§! jours"
  },
  "PUSSR_sp_steam_s5_b_state_tt": {
   "src": "a507dcb03c",
@@ -177,7 +177,7 @@
  },
  "PUSSR_sp_urban_s6_b_state_tt": {
   "src": "523be657ff",
-  "text": "Leningrad : $MODIFIER_LOCAL_FACTORIES$ §G+10%§! pendant §Y180§! jours"
+  "text": "Léningrad : $MODIFIER_LOCAL_FACTORIES$ §G+10%§! pendant §Y180§! jours"
  },
  "PUSSR_sp_health_s2_a_state_tt": {
   "src": "dd4f3cc9c6",
@@ -193,7 +193,7 @@
  },
  "PUSSR_sp_urban_build_tt": {
   "src": "b773fb6cd6",
-  "text": "Leningrad : un niveau achevé de §Y$PUSSR_urban_complex$§!, catégorie de l'État relevée d'un rang"
+  "text": "Léningrad : un niveau achevé de §Y$PUSSR_urban_complex$§!, catégorie de l'État relevée d'un rang"
  },
  "PUSSR_sp_health_build_tt": {
   "src": "1794960768",
@@ -221,7 +221,7 @@
  },
  "PUSSR_sp_steam_s1_desc": {
   "src": "292e0a9c8d",
-  "text": "La chaudière expérimentale a tenu un poste de travail entier à paramètres supercritiques. Des maîtres de l'usine de chaudières sont venus voir l'installation. Le banc d'essai sera démonté dans une semaine. De quoi faire une seule chose : vérifier si l'usine saura fabriquer un second serpentin d'après nos plans, ou relever une série de mesures de plus. L'installation partira ensuite aux essais de longue durée."
+  "text": "La chaudière expérimentale a fonctionné pendant tout un poste à paramètres supercritiques. Des contremaîtres de l'usine de chaudières sont venus voir l'installation. Le banc d'essai sera démonté dans une semaine. De quoi faire une seule chose : vérifier si l'usine saura fabriquer un second serpentin d'après nos plans, ou relever une série de mesures de plus. L'installation partira ensuite aux essais de longue durée."
  },
  "PUSSR_sp_steam_s1_a": {
   "src": "e75ee2839c",
@@ -233,7 +233,7 @@
  },
  "PUSSR_sp_steam_s1_a_tt": {
   "src": "c848be8e6b",
-  "text": "Les ouvriers ont trouvé des opérations à simplifier pour la série"
+  "text": "Les contremaîtres ont trouvé des opérations à simplifier pour la série"
  },
  "PUSSR_sp_steam_s1_a_bonus": {
   "src": "bc00284500",
@@ -241,7 +241,7 @@
  },
  "PUSSR_sp_steam_s1_b_tt": {
   "src": "fb69275426",
-  "text": "La réponse de la pression et de la température à l'alimentation est consignée"
+  "text": "La réaction de la pression et de la température au débit de combustible est consignée"
  },
  "PUSSR_sp_steam_s1_b_bonus": {
   "src": "f44b5ac2ea",
@@ -269,7 +269,7 @@
  },
  "PUSSR_sp_steam_pipes": {
   "src": "b100a0f65e",
-  "text": "Remplacer les tubes réfractaires"
+  "text": "Remplacement des tubes réfractaires"
  },
  "PUSSR_sp_steam_pipes_desc": {
   "src": "ea31cb4a80",
@@ -337,11 +337,11 @@
  },
  "PUSSR_sp_steam_s4a_desc": {
   "src": "24f08e1f49",
-  "text": "Le banc est de nouveau sous vapeur et refait des mesures déjà prises une fois. Les chiffres concordent avec les anciens, et l'équipe a pour la première fois un peu de marge. Les chauffeurs d'une centrale voisine demandent à prendre le pupitre : c'est eux qui feront tourner de tels groupes. Les instrumentistes proposent autre chose : puisqu'on répète de toute façon, baisser et remonter brusquement la charge et noter comment la chaudière le supporte. L'essai est trop court pour les deux."
+  "text": "Le banc est de nouveau sous vapeur et refait des mesures déjà prises une fois. Les chiffres concordent avec les anciens, et l'équipe a pour la première fois un peu de marge. Les opérateurs d'une centrale voisine demandent à prendre le pupitre : c'est eux qui feront tourner de tels groupes. Les instrumentistes proposent autre chose : puisqu'on répète de toute façon, baisser et remonter brusquement la charge et noter comment la chaudière le supporte. L'essai est trop court pour les deux."
  },
  "PUSSR_sp_steam_s4a_a": {
   "src": "75f470ed9b",
-  "text": "Les chauffeurs au pupitre"
+  "text": "Les opérateurs au pupitre"
  },
  "PUSSR_sp_steam_s4a_b": {
   "src": "6957bb963f",
@@ -373,7 +373,7 @@
  },
  "pussr.303.d_b": {
   "src": "962ba06dee",
-  "text": "La centrale passe son premier hiver. Par un matin glacial, un ajusteur ouvre la vanne, et la vapeur de la centrale entre dans les ateliers des usines. À la fin du poste, les ouvriers éteignent la dernière chaufferie d'usine. Les essais sont terminés : la centrale de cogénération à vapeur supercritique est prête pour la série, et une zone industrielle reçoit d'une seule centrale le courant et la chaleur de ses ateliers."
+  "text": "La centrale passe son premier hiver. Par un matin glacial, un ajusteur ouvre la vanne, et la vapeur de la centrale entre dans les ateliers des usines. À la fin du poste, les ouvriers éteignent la dernière chaufferie d'usine. Les essais sont terminés : la centrale de cogénération à vapeur supercritique est prête pour la série, et le district industriel reçoit d'une seule centrale le courant et la chaleur de ses ateliers."
  },
  "pussr.303.a": {
   "src": "e9c0f7e8a7",
@@ -413,7 +413,7 @@
  },
  "PUSSR_sp_park_s1_a": {
   "src": "43fa98d33e",
-  "text": "Réunir tous au comité exécutif"
+  "text": "Tous au comité exécutif"
  },
  "PUSSR_sp_park_s1_b": {
   "src": "6b79a26847",
@@ -449,7 +449,7 @@
  },
  "PUSSR_sp_park_s2_a_tt": {
   "src": "dfad231b3a",
-  "text": "Leur méthode entrera au règlement des parcs, quel que soit le choix"
+  "text": "Leur méthode entrera dans le règlement des parcs, quel que soit le choix"
  },
  "PUSSR_sp_park_s2_a_bonus": {
   "src": "84b9230eb0",
@@ -517,7 +517,7 @@
  },
  "PUSSR_sp_park_s4a_b": {
   "src": "2093818772",
-  "text": "Tout sur l'essai"
+  "text": "Tout pour l'essai"
  },
  "PUSSR_sp_park_s4a_a_tt": {
   "src": "98cb2a49a3",
@@ -577,7 +577,7 @@
  },
  "PUSSR_sp_prog_s1_desc": {
   "src": "8b343e29c4",
-  "text": "Un ingénieur d'un bureau d'études de ponts est venu à l'institut. Pour une nouvelle ligne, on conçoit plusieurs ponts, et pour chaque variante il faut recalculer la flexion des poutres sous diverses charges. Il ouvre son carnet : la formule tient sur une ligne, à côté, douze pages de calculs répétitifs. « Si votre machine calcule si vite, pourquoi ne puis-je pas simplement lui donner cette ligne ? »"
+  "text": "Un ingénieur d'un bureau d'études de ponts est venu à l'institut. Pour une nouvelle ligne, on conçoit plusieurs ponts, et pour chaque variante il faut recalculer la flèche des poutres sous diverses charges. Il ouvre son carnet : la formule tient sur une ligne ; à côté, douze pages de calculs répétitifs. « Si votre machine calcule si vite, pourquoi ne puis-je pas simplement lui donner cette ligne ? »"
  },
  "PUSSR_sp_prog_s1_a": {
   "src": "fd1ade80d8",
@@ -601,7 +601,7 @@
  },
  "PUSSR_sp_prog_s2_a_tt": {
   "src": "d0eb248c74",
-  "text": "L'équipe a un traducteur de formules qui marche et un premier exemple"
+  "text": "L'équipe a un traducteur de formules et un premier exemple didactique"
  },
  "PUSSR_sp_prog_s3": {
   "src": "00fc0700a4",
@@ -629,7 +629,7 @@
  },
  "PUSSR_sp_prog_s3_b_bonus": {
   "src": "82ec5d3e3f",
-  "text": "Tableaux de flexion des poutres"
+  "text": "Tableaux des flèches de poutres"
  },
  "PUSSR_sp_prog_s3a": {
   "src": "883e64c147",
@@ -637,7 +637,7 @@
  },
  "PUSSR_sp_prog_s3a_desc": {
   "src": "d537a1b62f",
-  "text": "Le plan du second pont est arrivé : la travée est plus longue que celle du premier. L'opérateur a changé la longueur au début du paquet, mais vers la fin est restée une carte avec l'ancienne section. La machine a imprimé un tableau soigné où la moitié des chiffres concerne un pont, la moitié l'autre. L'ingénieur des ponts l'a vu lui-même : deux poutres de sections différentes fléchissaient exactement pareil."
+  "text": "Le plan du second pont est arrivé : la travée est plus longue que celle du premier. L'opérateur a changé la longueur au début du paquet, mais vers la fin est restée une carte avec l'ancienne section. La machine a imprimé un tableau soigné où la moitié des chiffres concerne un pont, la moitié l'autre. L'ingénieur des ponts l'a vu lui-même : deux poutres de sections différentes présentaient exactement la même flèche."
  },
  "PUSSR_sp_prog_s3a_a": {
   "src": "fbc5d2e7e7",
@@ -649,7 +649,7 @@
  },
  "PUSSR_sp_prog_s4": {
   "src": "8da3c1668e",
-  "text": "Que imprimer en cas d'erreur ?"
+  "text": "Qu'imprimer en cas d'erreur ?"
  },
  "PUSSR_sp_prog_s4_desc": {
   "src": "40fa1e2f79",
@@ -661,7 +661,7 @@
  },
  "PUSSR_sp_prog_s4_b": {
   "src": "e5b527686e",
-  "text": "Du temps pour l'équipe vitesse"
+  "text": "Le temps au groupe d'accélération"
  },
  "PUSSR_sp_prog_s4_a_tt": {
   "src": "2becad9184",
@@ -761,7 +761,7 @@
  },
  "PUSSR_sp_centre_s2_a_tt": {
   "src": "de04d895c2",
-  "text": "Les opérateurs apprennent à transmettre des tableaux et à repérer les erreurs"
+  "text": "Les télégraphistes apprennent à transmettre des tableaux et à repérer les lignes altérées"
  },
  "PUSSR_sp_centre_s2_a_bonus": {
   "src": "52b2ea7ece",
@@ -781,7 +781,7 @@
  },
  "PUSSR_sp_centre_s3_desc": {
   "src": "fe52a7d6ce",
-  "text": "Après les premiers calculs réussis, la file d'attente atteint deux semaines, et une seconde machine est arrivée dans la salle. Un énergéticien veut vérifier si le site supportera deux machines et leur refroidissement aux heures de pointe de l'usine. Le chef de poste pose une autre question : « Admettons que les deux marchent. Qui décide sur laquelle ira le prochain paquet ? » Avec une seule machine, cette règle était inutile."
+  "text": "Après les premiers calculs réussis, la file d'attente s'est allongée de deux semaines, et une seconde machine est arrivée dans la salle. Un énergéticien veut vérifier si le site supportera deux machines et leur refroidissement aux heures de pointe de l'usine. Le chef de poste pose une autre question : « Admettons que les deux marchent. Qui décide laquelle prendra le prochain paquet ? » Avec une seule machine, cette règle était inutile."
  },
  "PUSSR_sp_centre_s3_a": {
   "src": "0697fc072c",
@@ -789,7 +789,7 @@
  },
  "PUSSR_sp_centre_s3_b": {
   "src": "c1d3b5e9b1",
-  "text": "Le courant d'abord"
+  "text": "L'alimentation d'abord, la file ensuite"
  },
  "PUSSR_sp_centre_s3_c": {
   "src": "2b0ee93b77",
@@ -829,7 +829,7 @@
  },
  "PUSSR_sp_centre_s3a_a_tt": {
   "src": "f99e58b40b",
-  "text": "Les nouvelles salles seront testées au vrai pic, refroidissement compris"
+  "text": "Les nouvelles salles seront vérifiées sur le pic réel, refroidissement compris"
  },
  "PUSSR_sp_centre_s3a_a_bonus": {
   "src": "4bf79439ce",
@@ -861,7 +861,7 @@
  },
  "PUSSR_sp_centre_s4_a": {
   "src": "8f525f60b8",
-  "text": "Un créneau d'entretien chacune"
+  "text": "Un créneau d'entretien pour chacune"
  },
  "PUSSR_sp_centre_s4_b": {
   "src": "6fba2c06ae",
@@ -873,7 +873,7 @@
  },
  "PUSSR_sp_centre_s4_a_bonus": {
   "src": "3d0f07605f",
-  "text": "Entretien préventif des tubes"
+  "text": "Entretien préventif de l'électronique"
  },
  "PUSSR_sp_centre_s4_b_tt": {
   "src": "e0eaebde8d",
@@ -909,7 +909,7 @@
  },
  "PUSSR_sp_urban_s1_desc": {
   "src": "25840ba925",
-  "text": "Sur la table des ingénieurs de Leningrad, les projets d'un immeuble d'habitation, d'une crèche et d'une polyclinique. Même les volées d'escalier y ont trois tailles différentes, et l'usine de préfabriqués devrait changer de moules à chaque fois. Les ingénieurs proposent une gamme unique de dimensions pour planchers, escaliers et baies de fenêtres. Un lot d'essai sorti des mêmes moules a convenu à l'immeuble comme à la polyclinique."
+  "text": "Sur la table des ingénieurs de Léningrad, les projets d'un immeuble d'habitation, d'une crèche et d'une polyclinique. Même les volées d'escalier y ont trois tailles différentes, et l'usine de préfabriqués devrait changer de moules à chaque fois. Les ingénieurs proposent une gamme unique de dimensions pour planchers, escaliers et baies de fenêtres. Un lot d'essai sorti des mêmes moules a convenu à l'immeuble comme à la polyclinique."
  },
  "PUSSR_sp_urban_s1_a": {
   "src": "0b547fd488",
@@ -917,7 +917,7 @@
  },
  "PUSSR_sp_urban_s1_a_tt": {
   "src": "f497aa6855",
-  "text": "Un album d'éléments est lancé pour les prochaines villes"
+  "text": "Un album de sections types est lancé pour les prochaines villes"
  },
  "PUSSR_sp_urban_s1_a_bonus": {
   "src": "080b7ef717",
@@ -925,7 +925,7 @@
  },
  "PUSSR_sp_urban_s2": {
   "src": "50d3426920",
-  "text": "Maison reçue. Qui donne les clés ?"
+  "text": "Immeuble réceptionné. Qui remet les clés ?"
  },
  "PUSSR_sp_urban_s2_desc": {
   "src": "e6b3e5908e",
@@ -933,7 +933,7 @@
  },
  "PUSSR_sp_urban_s2_a": {
   "src": "ce20171410",
-  "text": "Au QG le droit de planifier"
+  "text": "Au QG, le droit de planifier"
  },
  "PUSSR_sp_urban_s2_b": {
   "src": "3811ee01de",
@@ -941,11 +941,11 @@
  },
  "PUSSR_sp_urban_s2_a_tt": {
   "src": "884e4343c8",
-  "text": "Les services fixent une date d'emménagement et en répondent devant le soviet"
+  "text": "Les services s'accordent sur une date d'emménagement commune et en répondent devant le soviet municipal"
  },
  "PUSSR_sp_urban_s2_b_tt": {
   "src": "7f5eab1d16",
-  "text": "Le réseau de chaleur est fini à temps ; les services signent un calendrier"
+  "text": "Le réseau de chaleur sera fini à temps ; les services signeront un calendrier commun"
  },
  "PUSSR_sp_urban_crew": {
   "src": "c9007316dd",
@@ -969,7 +969,7 @@
  },
  "PUSSR_sp_urban_s3_a_tt": {
   "src": "898204145d",
-  "text": "Le quartier passera une épreuve commune : matin d'hiver, poste et courses en même temps"
+  "text": "Le quartier passera une épreuve commune : matin d'hiver, prise de poste et affaires familiales en même temps"
  },
  "PUSSR_sp_urban_s4": {
   "src": "f73fbda1bb",
@@ -985,7 +985,7 @@
  },
  "PUSSR_sp_urban_s4_b": {
   "src": "fae1da259e",
-  "text": "Un centre près de l'usine"
+  "text": "Un centre d'habitation près de l'usine"
  },
  "PUSSR_sp_urban_s4_a_tt": {
   "src": "98026860fe",
@@ -1005,11 +1005,11 @@
  },
  "PUSSR_sp_urban_tramline_desc": {
   "src": "5e0297242e",
-  "text": "De nouveaux blocs en éléments préfabriqués s'ajoutent le long du tramway."
+  "text": "De nouveaux blocs s'ajoutent en sections préfabriquées le long du tramway."
  },
  "PUSSR_sp_urban_s4_b_tt": {
   "src": "081fe28632",
-  "text": "Logements, école, polyclinique à pied ; les ateliers sales derrière une zone tampon"
+  "text": "Logements, école et polyclinique à deux pas ; les ateliers polluants derrière une zone sanitaire"
  },
  "PUSSR_sp_urban_centres_dm": {
   "src": "43000fa3e7",
@@ -1017,11 +1017,11 @@
  },
  "PUSSR_sp_urban_centres_dm_desc": {
   "src": "935a7851ff",
-  "text": "Les ouvriers habitent à pied de l'usine et dépendent moins d'une seule ligne."
+  "text": "Les ouvriers habitent à distance de marche de l'usine et dépendent moins d'une seule ligne."
  },
  "PUSSR_sp_urban_s5": {
   "src": "bb8b9bbbe9",
-  "text": "Qui appelle-t-on après ?"
+  "text": "Qui appelle-t-on après la livraison ?"
  },
  "PUSSR_sp_urban_s5_desc": {
   "src": "f2563da6cc",
@@ -1029,7 +1029,7 @@
  },
  "PUSSR_sp_urban_s5_a": {
   "src": "0c5f9638cc",
-  "text": "Un poste de régulation"
+  "text": "Un poste de régulation municipal"
  },
  "PUSSR_sp_urban_s5_b": {
   "src": "4e0d9bd080",
@@ -1057,11 +1057,11 @@
  },
  "pussr.343.t": {
   "src": "fe7d9e6604",
-  "text": "Une ville hors du plan de Leningrad"
+  "text": "Une ville hors du plan de Léningrad"
  },
  "pussr.343.d_a": {
   "src": "9ad35f3228",
-  "text": "Pour l'épreuve de réception, on a choisi une autre ville, où l'usine s'agrandit. Les ingénieurs locaux doivent décider eux-mêmes combien de familles accueillir et quoi commander d'abord. Leur réponse est un plan par étapes : combien d'immeubles peupler tout de suite, avant quelle tranche prolonger la ligne, quelles sections l'usine peut fabriquer dès maintenant. Sont joints la liste des matériaux, la vérification du pic d'hiver et le nom du responsable."
+  "text": "Pour l'épreuve de réception, on a choisi une autre ville, où l'usine s'agrandit. Les ingénieurs locaux doivent décider eux-mêmes combien de familles accueillir et quoi commander d'abord. Leur réponse est un plan par étapes : combien d'immeubles occuper tout de suite, avant quelle tranche prolonger la ligne, quelles sections l'usine peut fabriquer dès maintenant. Sont joints la liste des matériaux, la vérification du pic d'hiver et le nom du responsable."
  },
  "pussr.343.d_b": {
   "src": "31b583a179",
@@ -1073,7 +1073,7 @@
  },
  "PUSSR_sp_urban_s6_tt": {
   "src": "9044bb8b37",
-  "text": "Le premier complexe d'infrastructures urbaines ouvre à Leningrad"
+  "text": "Le premier complexe d'infrastructures urbaines ouvre à Léningrad"
  },
  "PUSSR_sp_health_s1": {
   "src": "f5af1018e8",
@@ -1093,7 +1093,7 @@
  },
  "PUSSR_sp_health_s2": {
   "src": "67c20b93f6",
-  "text": "Avant la maladie"
+  "text": "Avant la maladie, pas après le poste"
  },
  "PUSSR_sp_health_s2_desc": {
   "src": "9ba22df8f7",
@@ -1109,7 +1109,7 @@
  },
  "PUSSR_sp_health_s2_a_tt": {
   "src": "6658c91248",
-  "text": "Les médecins relient plaintes et travail ; le poste de soins ouvre le soir"
+  "text": "Les médecins confrontent plaintes et conditions de travail ; le poste de soins ouvre le soir"
  },
  "PUSSR_sp_health_aid_posts": {
   "src": "955fcb1514",
@@ -1153,7 +1153,7 @@
  },
  "PUSSR_sp_health_s3_b": {
   "src": "0951f09b79",
-  "text": "Des heures en plus à côté"
+  "text": "Des créneaux dans les cliniques voisines"
  },
  "PUSSR_sp_health_s3_a_tt": {
   "src": "2816d0a407",
@@ -1169,11 +1169,11 @@
  },
  "PUSSR_sp_health_s3_b_tt": {
   "src": "aeb13e378f",
-  "text": "Les familles sont convoquées ; les polycliniques voisines se partagent la charge"
+  "text": "Les familles sont convoquées à un examen ; les polycliniques voisines se partagent la charge"
  },
  "PUSSR_sp_health_s4": {
   "src": "7a77841fe2",
-  "text": "La maison hors des listes"
+  "text": "L'immeuble absent des listes"
  },
  "PUSSR_sp_health_s4_desc": {
   "src": "839ee9d1af",
@@ -1181,7 +1181,7 @@
  },
  "PUSSR_sp_health_s4_a": {
   "src": "f68444f82f",
-  "text": "La règle pour les villes"
+  "text": "La règle aux autres villes"
  },
  "PUSSR_sp_health_s4_a_tt": {
   "src": "660d113450",
@@ -1205,7 +1205,7 @@
  },
  "PUSSR_sp_health_s5_a_tt": {
   "src": "cd40d42c18",
-  "text": "La régulation voit les lits libres ; le centre garde les siens aux cas graves"
+  "text": "La régulation voit les lits libres ; le centre réserve les siens aux cas graves"
  },
  "PUSSR_sp_health_s5_bonus": {
   "src": "41c7aea7a5",
@@ -1213,7 +1213,7 @@
  },
  "PUSSR_sp_health_s5_b_tt": {
   "src": "fcd08a9bf6",
-  "text": "L'examen est près de chez soi, l'équipe prévient l'hôpital à l'avance"
+  "text": "Examens près de chez soi ; l'équipe prévient l'hôpital à l'avance"
  },
  "PUSSR_sp_health_duty_posts": {
   "src": "2ab3d755de",
@@ -1257,7 +1257,7 @@
  },
  "PUSSR_scientist_trait_cybernetician_tt": {
   "src": "69d47d3cb7",
-  "text": "En menant un projet ou en travaillant dans une installation expérimentale :\n$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!"
+  "text": "Lorsqu'il dirige un projet ou travaille dans une installation expérimentale :\n$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!"
  },
  "modifier_production_speed_PUSSR_computing_centre_factor": {
   "src": "a6a0da0050",

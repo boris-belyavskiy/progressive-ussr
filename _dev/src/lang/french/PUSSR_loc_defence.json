@@ -65,7 +65,7 @@
  },
  "PUSSR_rail_bratsk_tuva_tt": {
   "src": "dad36037cc",
-  "text": "Construisez une voie ferrée de niveau §Y1§! de §YBratsk§! à §YTannou-Touva§!."
+  "text": "Construisez une voie ferrée de niveau §Y1§! de §YBratsk§! au §YTannou-Touva§!."
  },
  "PUSSR_rail_buryatia_ulan_bator_tt": {
   "src": "90a4f80609",
@@ -105,7 +105,7 @@
  },
  "PUSSR_three_facilities_tt": {
   "src": "5ea712ccd7",
-  "text": "Au moins §Y3§! installations expérimentales sont construites"
+  "text": "Au moins §Y3§! bâtiments d'expérimentation sont construits"
  },
  "PUSSR_defence_line_reliability": {
   "src": "a17ebad138",

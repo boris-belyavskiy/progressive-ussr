@@ -1,7 +1,7 @@
 {
  "PUSSR_expand_the_red_fleet_desc": {
   "src": "76443e2451",
-  "text": "La Marine a toujours été un solide appui de la révolution, mais les dures années de la guerre civile et la ruine qui a suivi nous ont laissés loin derrière les grandes puissances navales. Désormais, fort d'une industrie socialiste affermie, l'Union soviétique lance un vaste programme de constructions navales, appelé à faire de la Flotte rouge des ouvriers et des paysans une redoutable force océanique capable de défendre les frontières maritimes de la patrie."
+  "text": "La Marine a toujours été un fidèle appui de la révolution, mais les dures années de la guerre civile et la ruine qui a suivi nous ont laissés loin derrière les grandes puissances navales. Désormais, forte d'une industrie socialiste affermie, l'Union soviétique lance un vaste programme de constructions navales, appelé à faire de la Flotte rouge des ouvriers et des paysans une redoutable force océanique capable de défendre les frontières maritimes de la patrie."
  },
  "PUSSR_rebuild_the_far_eastern_fleet": {
   "src": "0216c973bf",
@@ -9,19 +9,19 @@
  },
  "PUSSR_rebuild_the_far_eastern_fleet_desc": {
   "src": "437e9d1cd5",
-  "text": "Si les flottes de la Baltique et de la mer Noire sont restées fidèles à la révolution, le noyau de l'ancienne flotte du Pacifique fut emmené en exil par les amiraux blancs pendant la guerre civile. Mais nous ferons de l'absence de navires dépassés notre principal atout : avec l'aide de spécialistes étrangers invités, les chantiers d'Extrême-Orient seront agrandis, et de leurs cales sortira une flotte de frappe entièrement neuve et moderne, construite sur des plans d'avant-garde pour dominer le Pacifique."
+  "text": "Si les flottes de la Baltique et de la mer Noire sont restées fidèles à la révolution, le noyau de l'ancienne flotte du Pacifique a été emmené en exil par les amiraux blancs pendant la guerre civile. Mais nous ferons de l'absence de navires dépassés notre principal atout : avec l'aide de spécialistes étrangers invités, les chantiers d'Extrême-Orient seront agrandis, et de leurs cales sortira une flotte de frappe entièrement neuve et moderne, construite sur des plans d'avant-garde pour dominer le Pacifique."
  },
  "PUSSR_naval_projects_directorate": {
   "src": "09239e4d8b",
-  "text": "Direction générale des projets navals"
+  "text": "Direction des projets navals"
  },
  "PUSSR_naval_projects_directorate_desc": {
   "src": "47a554dd41",
-  "text": "Les navires se construisent en des années et se conçoivent plus longtemps encore, et les bureaux d'études dispersés font le travail en double. Nous les réunirons sous un même toit et créerons à Sébastopol un centre où l'on éprouvera les idées nouvelles de la flotte, et les amiraux apprendront plus vite la nouvelle doctrine."
+  "text": "Il faut des années pour construire un navire et plus encore pour le concevoir, et les bureaux d'études dispersés font le travail en double. Nous les réunirons sous un même toit et créerons à Sébastopol un centre où l'on éprouvera les idées nouvelles de la flotte et où les amiraux apprendront à maîtriser plus vite la nouvelle doctrine."
  },
  "PUSSR_naval_projects_tt": {
   "src": "ec06a2a9f7",
-  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! change : \nGain de maîtrise de doctrine navale : §G+10%§!\n"
+  "text": "Modifie §Y$SOV_the_red_fleet_dynamic_modifier$§! ainsi : \nGain de maîtrise de doctrine navale : §G+10%§!\n"
  },
  "PUSSR_navy_facility_sevastopol_tt": {
   "src": "e49137f871",
@@ -45,7 +45,7 @@
  },
  "PUSSR_floating_airfields_tt": {
   "src": "66680a5169",
-  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! change : \n§YPorte-avions§! : £GFX_production_cost coût de production : §G-10%§! \nCapacité du pont d'envol : §G+10§!\n"
+  "text": "Modifie §Y$SOV_the_red_fleet_dynamic_modifier$§! ainsi : \n§YPorte-avions§! : £GFX_production_cost coût de production : §G-10%§! \nCapacité du pont d'envol : §G+10§!\n"
  },
  "PUSSR_tskb4_organization": {
   "src": "4919c6bc06",
@@ -65,15 +65,15 @@
  },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
-  "text": "Flotte : porte-avions"
+  "text": "Marine : porte-avions"
  },
  "PUSSR_navy_surface_allowed_tt": {
   "src": "6c244525dd",
-  "text": "La priorité « $SOV_submarine_warfare$ » n'est pas terminée ou la flotte est diversifiée"
+  "text": "La priorité « $SOV_submarine_warfare$ » n'est pas terminée ou la Marine est diversifiée"
  },
  "PUSSR_navy_submarine_allowed_tt": {
   "src": "8addb2d8bb",
-  "text": "La priorité « $SOV_surface_warfare$ » n'est pas terminée ou la flotte est diversifiée"
+  "text": "La priorité « $SOV_surface_warfare$ » n'est pas terminée ou la Marine est diversifiée"
  },
  "PUSSR_carrier_deck_3_tt": {
   "src": "bcaae0cdee",
@@ -81,15 +81,15 @@
  },
  "PUSSR_navy_category": {
   "src": "4d144b2254",
-  "text": "La flotte"
+  "text": "La Marine"
  },
  "PUSSR_navy_category_desc": {
   "src": "594cbfab9e",
-  "text": "Les chantiers, les bureaux d'études et les états-majors travaillent pour que notre flotte puisse mener plus d'une tâche à la fois."
+  "text": "Les chantiers, les bureaux d'études et les états-majors travaillent pour que notre Marine puisse mener plus d'une tâche à la fois."
  },
  "PUSSR_diversify_navy": {
   "src": "958464b537",
-  "text": "Diversifier la flotte"
+  "text": "Diversifier la Marine"
  },
  "PUSSR_diversify_navy_desc": {
   "src": "486b3efe64",
