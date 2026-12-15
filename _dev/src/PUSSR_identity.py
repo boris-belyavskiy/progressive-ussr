@@ -9,6 +9,11 @@ through scripted localisation, one tiny "letter N of the name" text per position
 
 Letter codes: Latin 1..26, Cyrillic 31..63, +100 = capital letter; 90 space, 91 hyphen, 92 apostrophe.
 
+The keyboard always has the Latin layout and, if the language of the game has an alphabet of its own, that alphabet too
+(the author, 14 December 2026: English - Latin only, Russian - Latin and Cyrillic). Scripts do not know the language of
+the game, its localisation does: the string PUSSR_kb_native_id is the number of the layout of the language (NATIVE_LAYOUT),
+and PUSSR_open_name_window_effect reads it into the variable PUSSR_kb_native through meta_effect.
+
 This module is the single source for the alphabet; _dev/build.py turns it into
     interface/PUSSR_identity.gui                                   the two windows
     common/scripted_guis/PUSSR_identity_scripted_gui.txt           what their buttons do
@@ -23,6 +28,12 @@ SPECIALS = {SPACE: ' ', HYPHEN: '-', APOSTROPHE: "'"}
 CAPITAL = 100                     # added to the code of a letter typed as a capital
 MAX_FIRST, MAX_LAST = 12, 14      # longest first name / surname, letters
 LOOKS = ('male', 'female', 'robot')   # PUSSR_look = 1, 2, 3 (country flags PUSSR_look_1 ...)
+
+# The layout that a language of the game adds to the Latin one = the number in LAYOUTS (below): 0 - Latin only. The value
+# of a language goes into the string PUSSR_kb_native_id of its localisation. Only Russian and English have files of the
+# mod so far; what the game shows in a language without one is not checked (rules/translations.md, "Не проверено").
+# The keyboard has a second layout only where the number is exactly 2, so any other result is Latin only.
+NATIVE_LAYOUT = {'russian': 2, 'english': 0}
 
 LETTERS = {}                      # code -> capital letter
 for _n, _c in enumerate(LATIN):
@@ -49,7 +60,8 @@ TRANSLIT = dict(zip(CYRILLIC, ('A', 'B', 'V', 'G', 'D', 'E', 'Yo', 'Zh', 'Z', 'I
 
 def name_loc_rows():
     """(key, russian, english) rows: the letters and the formats that glue them into a name."""
-    rows = [('PUSSR_ch_none', '', '')]
+    rows = [('PUSSR_ch_none', '', ''),
+            ('PUSSR_kb_native_id', str(NATIVE_LAYOUT['russian']), str(NATIVE_LAYOUT['english']))]  # not text: the layout number
     for code, ch in sorted(LETTERS.items()):
         latin = TRANSLIT.get(ch, ch)                            # a Latin letter stays itself
         rows.append(('PUSSR_ch_%d' % code, ch.lower(), latin.lower()))
@@ -141,6 +153,9 @@ def gen_name_scripted_loc():
                 out.append('\ttext = {\n\t\ttrigger = { check_variable = { %s^%d = %d } }\n'
                            '\t\tlocalization_key = PUSSR_ch_%d\n\t}' % (array, i, code + CAPITAL, code + CAPITAL))
             out.append('\ttext = {\n\t\tlocalization_key = PUSSR_ch_none\n\t}\n}\n')
+    out.append('# The layout that the language of the game adds to the Latin one (NATIVE_LAYOUT): the number is the string of the\n'
+               '# localisation; PUSSR_open_name_window_effect reads it into PUSSR_kb_native.\n'
+               'defined_text = {\n\tname = PUSSR_GetKbNative\n\ttext = {\n\t\tlocalization_key = PUSSR_kb_native_id\n\t}\n}\n')
     return '\n'.join(out)
 
 
@@ -149,7 +164,8 @@ KEY_W, KEY_H, KEY_GAP = 38, 36, 4
 NAME_W, NAME_H = 600, 426
 LOOK_W, LOOK_H = 600, 400
 # One alphabet at a time, in the standard keyboard layouts; a button switches between them
-# (PUSSR_kb_lang: 1 Latin / QWERTY, 2 Cyrillic / JCUKEN).
+# (PUSSR_kb_lang: 1 Latin / QWERTY, 2 Cyrillic / JCUKEN). Only the layouts that the language of the game allows are offered
+# (NATIVE_LAYOUT above): Latin always, Cyrillic in the Russian game.
 LAYOUTS = {
     1: ('QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'),
     2: ('ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮЁ'),
@@ -280,7 +296,9 @@ def gen_scripted_gui():
     out.append('\n\t\ttriggers = {\n'
                '\t\t\tfield_first_active_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_field = 1 }\n\t\t\t}\n'
                '\t\t\tfield_last_active_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_field = 2 }\n\t\t\t}\n'
-               '\t\t\tkey_lang_to_cyr_visible = {\n\t\t\t\tPUSSR_kb_is_latin = yes\n\t\t\t}\n'
+               '\t\t\tkey_lang_to_cyr_visible = {\n\t\t\t\tPUSSR_kb_is_latin = yes\n'
+               # no Cyrillic in a game whose language has none (the button back to Latin needs no such condition)
+               f'\t\t\t\tcheck_variable = {{ PUSSR_kb_native = {NATIVE_LAYOUT["russian"]} }}\n\t\t\t}}\n'
                '\t\t\tkey_lang_to_lat_visible = {\n\t\t\t\tNOT = { PUSSR_kb_is_latin = yes }\n\t\t\t}')
     for code, x, y, lang in key_positions():  # only the keys of the chosen layout
         cond = 'PUSSR_kb_is_latin = yes' if lang == 1 else 'NOT = { PUSSR_kb_is_latin = yes }'

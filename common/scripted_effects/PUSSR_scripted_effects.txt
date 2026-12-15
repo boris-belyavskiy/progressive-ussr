@@ -1132,6 +1132,8 @@ PUSSR_game_over_effect = {
 #   PUSSR_first, PUSSR_last   arrays of letter codes: first name and surname
 #   PUSSR_kb_field         the field being typed into: 1 first name, 2 surname
 #   PUSSR_kb_lang          the layout of the keyboard: 1 Latin (QWERTY), 2 Cyrillic
+#   PUSSR_kb_native        the layout that the language of the game adds to Latin: 0 none, 2 Cyrillic (read from the
+#                          localisation when the window opens, PUSSR_open_name_window_effect)
 #   PUSSR_kb_caps          1 = the next letter is a capital
 #   PUSSR_kb_boundary      1 = the field is empty or ends with a space / hyphen / apostrophe
 # All effects: COUNTRY scope (SOV).
@@ -1251,6 +1253,25 @@ PUSSR_close_look_window_effect = {
 
 PUSSR_open_name_window_effect = {
 	set_variable = { PUSSR_kb_field = 1 }
+	# The layouts of the keyboard (the author, 14 December 2026): Latin always, and the alphabet of the language of the game if
+	# it has one of its own. A script does not know the language of the game, its localisation does: the string
+	# PUSSR_kb_native_id of every language is the number of its layout (2 in Russian, 0 in English = Latin only), and
+	# meta_effect reads it into the variable (the same way as the name of the hero below).
+	meta_effect = {
+		text = {
+			set_variable = { PUSSR_kb_native = [NATIVE] }
+		}
+		NATIVE = "[SOV.PUSSR_GetKbNative]"
+	}
+	# The window opens on the alphabet of the language of the game (the author, 14 December 2026: "the Russian layout first" in
+	# the Russian game); a game without a second alphabet is Latin, whatever was left from the last time
+	if = {
+		limit = { check_variable = { PUSSR_kb_native = 2 } }
+		set_variable = { PUSSR_kb_lang = 2 }
+	}
+	else = {
+		set_variable = { PUSSR_kb_lang = 1 }
+	}
 	PUSSR_kb_update_caps_effect = yes
 	set_country_flag = PUSSR_name_window_open
 }

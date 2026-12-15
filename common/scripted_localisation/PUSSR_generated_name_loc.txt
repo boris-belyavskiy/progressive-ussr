@@ -13162,3 +13162,12 @@ defined_text = {
 		localization_key = PUSSR_ch_none
 	}
 }
+
+# The layout that the language of the game adds to the Latin one (NATIVE_LAYOUT): the number is the string of the
+# localisation; PUSSR_open_name_window_effect reads it into PUSSR_kb_native.
+defined_text = {
+	name = PUSSR_GetKbNative
+	text = {
+		localization_key = PUSSR_kb_native_id
+	}
+}

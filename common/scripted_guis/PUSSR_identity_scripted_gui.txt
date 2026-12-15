@@ -340,6 +340,7 @@ scripted_gui = {
 			}
 			key_lang_to_cyr_visible = {
 				PUSSR_kb_is_latin = yes
+				check_variable = { PUSSR_kb_native = 2 }
 			}
 			key_lang_to_lat_visible = {
 				NOT = { PUSSR_kb_is_latin = yes }

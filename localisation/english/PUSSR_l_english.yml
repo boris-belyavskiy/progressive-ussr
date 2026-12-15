@@ -50,6 +50,7 @@
 
  # The hero: letters of the alias (generated from _dev/src/PUSSR_identity.py)
  PUSSR_ch_none:0 ""
+ PUSSR_kb_native_id:0 "0"
  PUSSR_ch_1:0 "a"
  PUSSR_ch_101:0 "A"
  PUSSR_key_1:0 "A"
@@ -1255,6 +1256,7 @@
  # Socialist economy and its plan
  PUSSR_socialist_economy:0 "Socialist Economy"
  PUSSR_socialist_economy_desc:0 "Small private ownership of the means of production and domestic trade are legal, and state enterprises run on cost accounting. This is the only economy law of our country."
+ PUSSR_socialist_economy_law_tt:0 "Has economy law §H$PUSSR_socialist_economy$§!"
  PUSSR_development_plan:0 "$PUSSR_socialist_development_plan$"
  PUSSR_development_plan_desc:0 "$PUSSR_socialist_development_plan_desc$"
  PUSSR_plan_replaces_fyp_tt:0 "Replaces §Y$SOV_second_five_year_plan_dynamic_modifier$§! with §Y$PUSSR_development_plan$§!\nIndustrial Concern Cost: §G-15%§!"

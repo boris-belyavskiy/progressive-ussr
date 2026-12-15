@@ -39,6 +39,9 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
   common/ideas/SOV.txt
       vanilla + our focuses "Reorganise Gosplan" and the railways open the concerns Gosproyektstroy and the
                 Soviet Railways; the pictures of 64 ideas are the author's icons (_dev/src/PUSSR_art.py, MODIFIER_ICONS)
+  common/ideas/_economic.txt
+      vanilla + our law "Socialist Economy" opens the trade laws Limited Exports and Closed Economy (the author, 14 December
+                2026: in vanilla they are opened by the mobilisation laws, which our law replaces)
   common/dynamic_modifiers/0_dynamic_modifiers.txt
       vanilla + the icons of 24 Soviet national spirits and modifiers of areas are the author's (MODIFIER_ICONS)
   common/ideas/_event.txt, GER.txt, japan.txt, air_spirits.txt, army_spirits.txt, austria.txt, brazil.txt, ethiopia.txt,
@@ -994,6 +997,37 @@ def patch_ideas_sov(text, ver):
         text = text.rstrip() + '\n} # PUSSR: closes "ideas = {", missing in vanilla\n'
     # the icons of the author (14 December 2026): ideas = { category = { idea = {  - depth 2
     text = set_icons(text, 'ideas/SOV.txt', modifier_icon_keys(4), 2, 'picture')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
+# ---------------------------------------------------------------- trade laws (economy direction)
+def socialist_economy_alternative(depth):
+    """The line that lets our law "Socialist Economy" (any of its four variants) open a vanilla law: a custom tooltip, as
+    vanilla writes the conditions of the mobilisation laws, so that the list of conditions names the law."""
+    t = '\t' * depth
+    return (f'{t}custom_trigger_tooltip = {{ # PUSSR: our law "Socialist Economy" opens it like the mobilisation laws\n'
+            f'{t}\ttooltip = PUSSR_socialist_economy_law_tt\n'
+            f'{t}\tPUSSR_has_socialist_economy_law = yes\n'
+            f'{t}}}\n')
+
+
+def patch_trade_laws(text, ver):
+    """"Limited Exports" and "Closed Economy" are also opened by our law "Socialist Economy" (the author, 14 December 2026).
+    In vanilla both are opened by a mobilisation law (partial, war economy, total), but our law stands in the same slot and
+    replaces them, so a country with it could never pick the two laws. Limited Exports: one more alternative of the
+    outer OR. Closed Economy: one more alternative next to war economy and total mobilisation; the war, the government and
+    the other conditions of the vanilla law stay (so does the pact with Germany)."""
+    head = '\t\tlimited_exports = {\n\t\t\tavailable = {\n\t\t\t\tOR = {\n'
+    if text.count(head) != 1:
+        raise SystemExit(f'_economic.txt: the head of the available block of limited_exports found {text.count(head)} '
+                         'times, 1 expected - vanilla changed?')
+    text = text.replace(head, head + socialist_economy_alternative(5))
+    closed = re.search(r'(?ms)^\t\tclosed_economy = \{\n(?:(?!^\t\t\trule = \{).)*?'
+                       r'^\t\t\t\t\thas_idea = tot_economic_mobilisation\n', text)
+    if not closed:
+        raise SystemExit('_economic.txt: has_idea = tot_economic_mobilisation in the available block of closed_economy '
+                         'is not found - vanilla changed?')
+    text = text[:closed.end()] + socialist_economy_alternative(5) + text[closed.end():]
     return VANILLA_HEADER.format(ver=ver) + text
 
 
@@ -2077,6 +2111,7 @@ def main():
         ('interface/special_projects/scientist_roster.gui', lambda t: patch_scientist_roster_gui(t, ver)),
         ('interface/special_projects/facility_roster.gui', lambda t: patch_facility_roster_gui(t, ver)),
         ('common/ideas/SOV.txt', lambda t: patch_ideas_sov(t, ver)),
+        ('common/ideas/_economic.txt', lambda t: patch_trade_laws(t, ver)),
         ('common/dynamic_modifiers/0_dynamic_modifiers.txt', lambda t: patch_dynamic_modifiers(t, ver)),
         ('common/technologies/industry.txt', lambda t: patch_technologies(t, ver, 'industry.txt')),
         ('common/technologies/electronic_mechanical_engineering.txt',

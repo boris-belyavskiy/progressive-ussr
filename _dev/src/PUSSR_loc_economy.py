@@ -177,6 +177,10 @@ SECTIONS = [
          'предприятия переведены на хозрасчет. Это единственный закон об экономике нашей страны.',
          'Small private ownership of the means of production and domestic trade are legal, and state enterprises '
          'run on cost accounting. This is the only economy law of our country.'),
+        # the line of the conditions of the trade laws Limited Exports and Closed Economy (build.py, patch_trade_laws); the
+        # words are those of the vanilla line TRIGGER_HAS_IDEA_ECONOMY
+        ('PUSSR_socialist_economy_law_tt', 'Есть хозяйственное законодательство §H$PUSSR_socialist_economy$§!',
+         'Has economy law §H$PUSSR_socialist_economy$§!'),
         ('PUSSR_development_plan', '$PUSSR_socialist_development_plan$', '$PUSSR_socialist_development_plan$'),
         ('PUSSR_development_plan_desc', '$PUSSR_socialist_development_plan_desc$',
          '$PUSSR_socialist_development_plan_desc$'),

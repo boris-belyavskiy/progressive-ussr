@@ -50,6 +50,7 @@
 
  # The hero: letters of the alias (generated from _dev/src/PUSSR_identity.py)
  PUSSR_ch_none:0 ""
+ PUSSR_kb_native_id:0 "2"
  PUSSR_ch_1:0 "a"
  PUSSR_ch_101:0 "A"
  PUSSR_key_1:0 "A"
@@ -1255,6 +1256,7 @@
  # Socialist economy and its plan
  PUSSR_socialist_economy:0 "Социалистическая экономика"
  PUSSR_socialist_economy_desc:0 "Малая частная собственность на средства производства и внутренняя торговля разрешены, а государственные предприятия переведены на хозрасчет. Это единственный закон об экономике нашей страны."
+ PUSSR_socialist_economy_law_tt:0 "Есть хозяйственное законодательство §H$PUSSR_socialist_economy$§!"
  PUSSR_development_plan:0 "$PUSSR_socialist_development_plan$"
  PUSSR_development_plan_desc:0 "$PUSSR_socialist_development_plan_desc$"
  PUSSR_plan_replaces_fyp_tt:0 "Замена: §Y$SOV_second_five_year_plan_dynamic_modifier$§! на §Y$PUSSR_development_plan$§!\nЗатраты на промышленный концерн: §G-15%§!"

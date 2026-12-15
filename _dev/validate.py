@@ -758,6 +758,63 @@ def check_identity(own_text):
         m = re.search(r'\t%s = \{.*?\n\t\}' % decision, read(os.path.join(MOD, 'common', 'decisions', 'PUSSR_decisions.txt')), re.S)
         if not m or 'visible = {\n\t\t\tis_ai = no' not in m.group(0).replace('\r\n', '\n') or 'cost = 0' not in m.group(0):
             err(f'identity: the decision {decision} must be free and visible to a human only')
+    # The keyboard follows the language of the game (the author, 14 December 2026): English - Latin only, Russian - Latin and
+    # Cyrillic. A script does not know the language, its localisation does (PUSSR_kb_native_id, read when the window opens).
+    rows = {k: (ru, en) for k, ru, en in ID.name_loc_rows()}
+    if ID.NATIVE_LAYOUT.get('english') != 0 or ID.NATIVE_LAYOUT.get('russian') != 2 or rows.get('PUSSR_kb_native_id') != ('2', '0'):
+        err('identity: PUSSR_kb_native_id must be 2 (Cyrillic) in Russian and 0 (Latin only) in English')
+    for lang, value in (('russian', '2'), ('english', '0')):
+        yml = os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')
+        if not re.search(r'(?m)^ PUSSR_kb_native_id:\d* "%s"\s*$' % value, read(yml)):
+            err(f'identity: {rel(yml)} has no PUSSR_kb_native_id: "{value}" - run make_loc.py')
+    opening = re.search(r'(?ms)^PUSSR_open_name_window_effect = \{.*?^\}\n', own_text)
+    code = '\n'.join(ln.split('#')[0] for ln in (opening.group(0) if opening else '').splitlines())
+    if 'meta_effect' not in code or 'NATIVE = "[SOV.PUSSR_GetKbNative]"' not in code \
+            or 'set_variable = { PUSSR_kb_native = [NATIVE] }' not in code or 'set_variable = { PUSSR_kb_lang = 1 }' not in code \
+            or 'set_variable = { PUSSR_kb_lang = 2 }' not in code \
+            or code.find('PUSSR_kb_native') > code.find('set_country_flag = PUSSR_name_window_open'):
+        err('identity: PUSSR_open_name_window_effect must read PUSSR_kb_native from [SOV.PUSSR_GetKbNative] (meta_effect) and '
+            'open on the layout of the language (2 with a second alphabet, else Latin), before it opens the window')
+    gui = read(os.path.join(MOD, 'common', 'scripted_guis', 'PUSSR_identity_scripted_gui.txt'))
+    to_cyr = re.search(r'key_lang_to_cyr_visible = \{(.*?)\}', gui, re.S)
+    if not to_cyr or 'PUSSR_kb_native = 2' not in to_cyr.group(1):
+        err('identity: the button to the Cyrillic layout must be visible only where PUSSR_kb_native = 2 (a game with a second alphabet)')
+    scripted_loc = read(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_generated_name_loc.txt'))
+    if not re.search(r'name = PUSSR_GetKbNative\s+text = \{\s+localization_key = PUSSR_kb_native_id\s+\}', scripted_loc):
+        err('identity: PUSSR_generated_name_loc.txt has no PUSSR_GetKbNative (the number of the layout of the language) - run build.py')
+
+
+def check_trade_laws():
+    """Our law "Socialist Economy" opens the trade laws Limited Exports and Closed Economy (the author, 14 December 2026): in
+    the vanilla file that build.py overlays (common/ideas/_economic.txt) the available block of each of the two laws holds
+    the custom tooltip with our condition, and the line of the tooltip has its text in Russian and English."""
+    path = os.path.join(MOD, 'common', 'ideas', '_economic.txt')
+    if not os.path.isfile(path):
+        err('trade laws: common/ideas/_economic.txt is not built - run build.py')
+        return
+    text = read(path)
+    if 'GENERATED' not in text[:300]:
+        err('trade laws: common/ideas/_economic.txt has no GENERATED header - run build.py')
+    tree = parse(text)
+    for law in ('limited_exports', 'closed_economy'):
+        laws = [v for k, o, v, l in walk(tree) if k == law and isinstance(v, list)]
+        if len(laws) != 1:
+            err(f'trade laws: {law} found {len(laws)} times in common/ideas/_economic.txt, 1 expected')
+            continue
+        available = first(laws[0], 'available')
+        mine = [v for k, o, v, l in walk(available or []) if k == 'custom_trigger_tooltip' and isinstance(v, list)
+                and first(v, 'tooltip') == 'PUSSR_socialist_economy_law_tt'
+                and first(v, 'PUSSR_has_socialist_economy_law') == 'yes']
+        if len(mine) != 1:
+            err(f'trade laws: the available block of {law} must hold our condition PUSSR_has_socialist_economy_law once '
+                f'(custom tooltip PUSSR_socialist_economy_law_tt), found {len(mine)}')
+    if text.count('PUSSR_has_socialist_economy_law') != 2:
+        err('trade laws: PUSSR_has_socialist_economy_law must stand in common/ideas/_economic.txt twice (the two laws), '
+            f'found {text.count("PUSSR_has_socialist_economy_law")}')
+    for lang in ('russian', 'english'):
+        yml = os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')
+        if ' PUSSR_socialist_economy_law_tt:' not in read(yml):
+            err(f'trade laws: {rel(yml)} has no PUSSR_socialist_economy_law_tt - run make_loc.py')
 
 
 def check_test_hooks(ours):
@@ -1318,6 +1375,7 @@ def main():
     check_bookmark(parsed, ours_f)
     check_start(mine, parsed, game)
     check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
+    check_trade_laws()
     check_approved_art()
     check_modifier_icons(parsed, game, sprites)
     check_backgrounds(sprites)
