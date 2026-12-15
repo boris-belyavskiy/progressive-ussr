@@ -1131,9 +1131,9 @@ PUSSR_game_over_effect = {
 #   PUSSR_look             1 male, 2 female, 3 robot (country flags PUSSR_look_<n>)
 #   PUSSR_first, PUSSR_last   arrays of letter codes: first name and surname
 #   PUSSR_kb_field         the field being typed into: 1 first name, 2 surname
-#   PUSSR_kb_lang          the layout of the keyboard shown now: 1 Latin (QWERTY), 2 Cyrillic, 3 German (QWERTZ + the row of
-#                          umlauts), 5 Spanish (QWERTY + N-tilde + the row of the accented vowels)
-#   PUSSR_kb_native        the layout that the language of the game adds to Latin: 0 none, 2 Cyrillic, 3 German, 5 Spanish (read from
+#   PUSSR_kb_lang          the layout of the keyboard shown now: 1 Latin (QWERTY), 2 Cyrillic, 3 German, 4 French, 5 Spanish,
+#                          6 Polish, 7 Portuguese (the numbers of LAYOUTS in PUSSR_identity.py)
+#   PUSSR_kb_native        the layout that the language of the game adds to Latin: 0 none, else one of the numbers above (read from
 #                          the localisation when the window opens, PUSSR_open_name_window_effect)
 #   PUSSR_kb_caps          1 = the next letter is a capital
 #   PUSSR_kb_boundary      1 = the field is empty or ends with a space / hyphen / apostrophe

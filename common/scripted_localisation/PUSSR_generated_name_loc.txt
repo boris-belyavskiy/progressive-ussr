@@ -334,6 +334,38 @@ defined_text = {
 		localization_key = PUSSR_ch_79
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 87 } }
+		localization_key = PUSSR_ch_87
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^0 = 88 } }
 		localization_key = PUSSR_ch_88
 	}
@@ -677,6 +709,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^0 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^0 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -1014,6 +1078,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^1 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^1 = 88 } }
@@ -1359,6 +1455,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^1 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^1 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -1696,6 +1824,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^2 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^2 = 88 } }
@@ -2041,6 +2201,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^2 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^2 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -2378,6 +2570,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^3 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^3 = 88 } }
@@ -2723,6 +2947,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^3 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^3 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -3060,6 +3316,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^4 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^4 = 88 } }
@@ -3405,6 +3693,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^4 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^4 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -3742,6 +4062,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^5 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^5 = 88 } }
@@ -4087,6 +4439,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^5 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^5 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -4424,6 +4808,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^6 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^6 = 88 } }
@@ -4769,6 +5185,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^6 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^6 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -5106,6 +5554,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^7 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^7 = 88 } }
@@ -5451,6 +5931,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^7 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^7 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -5788,6 +6300,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^8 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^8 = 88 } }
@@ -6133,6 +6677,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^8 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^8 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -6470,6 +7046,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^9 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^9 = 88 } }
@@ -6815,6 +7423,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^9 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^9 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -7152,6 +7792,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^10 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^10 = 88 } }
@@ -7497,6 +8169,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^10 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^10 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -7834,6 +8538,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_first^11 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_first^11 = 88 } }
@@ -8179,6 +8915,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_first^11 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_first^11 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -8516,6 +9284,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^0 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^0 = 88 } }
@@ -8861,6 +9661,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^0 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^0 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -9198,6 +10030,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^1 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^1 = 88 } }
@@ -9543,6 +10407,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^1 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^1 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -9880,6 +10776,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^2 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^2 = 88 } }
@@ -10225,6 +11153,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^2 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^2 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -10562,6 +11522,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^3 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^3 = 88 } }
@@ -10907,6 +11899,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^3 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^3 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -11244,6 +12268,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^4 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^4 = 88 } }
@@ -11589,6 +12645,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^4 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^4 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -11926,6 +13014,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^5 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^5 = 88 } }
@@ -12271,6 +13391,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^5 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^5 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -12608,6 +13760,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^6 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^6 = 88 } }
@@ -12953,6 +14137,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^6 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^6 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -13290,6 +14506,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^7 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^7 = 88 } }
@@ -13635,6 +14883,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^7 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^7 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -13972,6 +15252,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^8 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^8 = 88 } }
@@ -14317,6 +15629,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^8 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^8 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -14654,6 +15998,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^9 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^9 = 88 } }
@@ -14999,6 +16375,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^9 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^9 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -15336,6 +16744,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^10 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^10 = 88 } }
@@ -15681,6 +17121,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^10 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^10 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -16018,6 +17490,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^11 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^11 = 88 } }
@@ -16363,6 +17867,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^11 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^11 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -16700,6 +18236,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^12 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^12 = 88 } }
@@ -17045,6 +18613,38 @@ defined_text = {
 		localization_key = PUSSR_ch_179
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^12 = 187 } }
+		localization_key = PUSSR_ch_187
+	}
+	text = {
 		trigger = { check_variable = { PUSSR_last^12 = 188 } }
 		localization_key = PUSSR_ch_188
 	}
@@ -17382,6 +18982,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^13 = 79 } }
 		localization_key = PUSSR_ch_79
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 80 } }
+		localization_key = PUSSR_ch_80
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 81 } }
+		localization_key = PUSSR_ch_81
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 82 } }
+		localization_key = PUSSR_ch_82
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 83 } }
+		localization_key = PUSSR_ch_83
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 84 } }
+		localization_key = PUSSR_ch_84
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 85 } }
+		localization_key = PUSSR_ch_85
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 86 } }
+		localization_key = PUSSR_ch_86
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 87 } }
+		localization_key = PUSSR_ch_87
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^13 = 88 } }
@@ -17725,6 +19357,38 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_last^13 = 179 } }
 		localization_key = PUSSR_ch_179
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 180 } }
+		localization_key = PUSSR_ch_180
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 181 } }
+		localization_key = PUSSR_ch_181
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 182 } }
+		localization_key = PUSSR_ch_182
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 183 } }
+		localization_key = PUSSR_ch_183
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 184 } }
+		localization_key = PUSSR_ch_184
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 185 } }
+		localization_key = PUSSR_ch_185
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 186 } }
+		localization_key = PUSSR_ch_186
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_last^13 = 187 } }
+		localization_key = PUSSR_ch_187
 	}
 	text = {
 		trigger = { check_variable = { PUSSR_last^13 = 188 } }
