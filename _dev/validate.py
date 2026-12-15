@@ -399,9 +399,10 @@ def check_modifier_icons(parsed, game, sprites):
     in_game = set()
     for p in glob.glob(os.path.join(game, 'interface', '**', '*.gfx'), recursive=True):
         in_game.update(name_re.findall(read(p)))
-    with_dlc = set(sprites)  # the vanilla ideas of the Soviet file may take their pictures from a DLC
-    for p in glob.glob(os.path.join(game, 'dlc', '*', 'interface', '**', '*.gfx'), recursive=True):
-        with_dlc.update(name_re.findall(read(p)))
+    with_dlc = set(sprites)  # the vanilla ideas of the copied files may take their pictures from a DLC
+    for folder in ('dlc', 'integrated_dlc'):
+        for p in glob.glob(os.path.join(game, folder, '*', 'interface', '**', '*.gfx'), recursive=True):
+            with_dlc.update(name_re.findall(read(p)))
     textures = {row[1] for row in PUSSR_art.APPROVED_ART}
     ideas, mods = {}, {}  # key -> [(file, the picture / the icon)]
     for p, tree in parsed.items():
@@ -423,13 +424,14 @@ def check_modifier_icons(parsed, game, sprites):
                 if isinstance(v, list):
                     ico = first(v, 'icon')
                     mods.setdefault(k, []).append((r, ico.strip('"') if isinstance(ico, str) else ico))
-    where = {3: None, 4: 'common/ideas/SOV.txt', 5: 'common/dynamic_modifiers/0_dynamic_modifiers.txt'}
+    where = {4: 'common/ideas/SOV.txt', 5: 'common/dynamic_modifiers/0_dynamic_modifiers.txt'}
     for row in PUSSR_art.MODIFIER_ICONS:
         picture, name, size = row[:3]
         sprite, texture = PUSSR_art.modifier_sprite(name, size), PUSSR_art.modifier_texture(name, size)
         label = f'PUSSR_art.MODIFIER_ICONS "{name}"'
-        if tuple(size) not in ((60, 68), (64, 64), (32, 32)):
-            err(f'{label}: the size {size} is not a cell of an idea (60x68, 64x64) or of a modifier of an area (32x32)')
+        if tuple(size) not in ((60, 68), (64, 64), (45, 45), (32, 32)):
+            err(f'{label}: the size {size} is not a cell of an idea (60x68, 64x64), of an officer corps spirit (45x45) '
+                'or of a modifier of an area (32x32)')
         if 'предпросмотр' in picture:
             err(f'{label}: the source "{picture}" is a sheet of previews, not a picture')
         if not any(row[3:]):
@@ -441,18 +443,20 @@ def check_modifier_icons(parsed, game, sprites):
             err(f'{label}: {sprite} is a sprite of the game: the icon would change for other content')
         if texture not in textures:
             err(f'{label}: the texture {texture} is not in APPROVED_ART')
-        for group in (3, 4, 5):
-            for key in row[group]:
-                blocks = [(r, 'picture', v) for r, v in ideas.get(key, [])] + [(r, 'icon', v) for r, v in mods.get(key, [])]
-                if len(blocks) != 1:
-                    err(f'{label}: the key {key} is found {len(blocks)} times in the ideas and dynamic modifiers of the mod')
-                    continue
-                r, field, v = blocks[0]
-                fits = r.startswith(('common/ideas/PUSSR_', 'common/dynamic_modifiers/PUSSR_')) if group == 3 else r == where[group]
-                if not fits:
-                    err(f'{label}: the key {key} stands in {r}, not in the place of its group')
-                if field == 'picture' and v not in (f'PUSSR_{name}', sprite) or field == 'icon' and v != sprite:
-                    err(f'{label}: {r}: {key} names "{v}" instead of {sprite}')
+        # (key, the file it must stand in; None - any file of ours): own, SOV.txt, the vanilla modifiers, the vanilla ideas of other countries
+        keyed = ([(key, None) for key in row[3]] + [(key, where[4]) for key in row[4]] + [(key, where[5]) for key in row[5]]
+                 + [(key, place) for place, key in row[6]])
+        for key, place in keyed:
+            blocks = [(r, 'picture', v) for r, v in ideas.get(key, [])] + [(r, 'icon', v) for r, v in mods.get(key, [])]
+            if len(blocks) != 1:
+                err(f'{label}: the key {key} is found {len(blocks)} times in the ideas and dynamic modifiers of the mod')
+                continue
+            r, field, v = blocks[0]
+            fits = r.startswith(('common/ideas/PUSSR_', 'common/dynamic_modifiers/PUSSR_')) if place is None else r == place
+            if not fits:
+                err(f'{label}: the key {key} stands in {r}, not in the place of its group')
+            if field == 'picture' and v not in (f'PUSSR_{name}', sprite) or field == 'icon' and v != sprite:
+                err(f'{label}: {r}: {key} names "{v}" instead of {sprite}')
 
 
 def check_backgrounds(sprites):

@@ -114,6 +114,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/PUSSR_mine_warfare.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_PUSSR_cruiser_submarine_specialization"
+		texturefile = "gfx/interface/ideas/PUSSR_cruiser_submarine_specialization.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_PUSSR_military_reorganization"
 		texturefile = "gfx/interface/ideas/PUSSR_military_reorganization.dds"
 	}
@@ -242,8 +246,16 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/PUSSR_ground_based_training.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_PUSSR_german_trade"
+		texturefile = "gfx/interface/ideas/PUSSR_german_trade.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_PUSSR_scientist_defect"
 		texturefile = "gfx/interface/ideas/PUSSR_scientist_defect.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_full_focus_on_the_west"
+		texturefile = "gfx/interface/ideas/PUSSR_full_focus_on_the_west.dds"
 	}
 	spriteType = {
 		name = "GFX_modifiers_PUSSR_defend_moscow"
@@ -314,11 +326,55 @@ spriteTypes = {
 		texturefile = "gfx/interface/state_modifiers/PUSSR_invaders_must_die.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_PUSSR_air_crew_surveys"
+		texturefile = "gfx/interface/officer_corp/spirits/PUSSR_air_crew_surveys.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_academy_scholarships"
+		texturefile = "gfx/interface/officer_corp/spirits/PUSSR_academy_scholarships.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_PUSSR_gosproyektstroy"
 		texturefile = "gfx/interface/ideas/PUSSR_gosproyektstroy.dds"
 	}
 	spriteType = {
 		name = "GFX_idea_PUSSR_broken_peace_dreams"
 		texturefile = "gfx/interface/ideas/PUSSR_broken_peace_dreams.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_aid_austrian_communists"
+		texturefile = "gfx/interface/ideas/PUSSR_aid_austrian_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_aid_brazilian_communists"
+		texturefile = "gfx/interface/ideas/PUSSR_aid_brazilian_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_aid_ethiopian_communists"
+		texturefile = "gfx/interface/ideas/PUSSR_aid_ethiopian_communists.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_spanish_civil_war_commitments"
+		texturefile = "gfx/interface/ideas/PUSSR_spanish_civil_war_commitments.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_equipment_shipments"
+		texturefile = "gfx/interface/ideas/PUSSR_equipment_shipments.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_czech_machine_tools"
+		texturefile = "gfx/interface/ideas/PUSSR_czech_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_finnish_compensation"
+		texturefile = "gfx/interface/ideas/PUSSR_finnish_compensation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_finnish_goods"
+		texturefile = "gfx/interface/ideas/PUSSR_finnish_goods.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PUSSR_yugoslav_economic_aid"
+		texturefile = "gfx/interface/ideas/PUSSR_yugoslav_economic_aid.dds"
 	}
 }

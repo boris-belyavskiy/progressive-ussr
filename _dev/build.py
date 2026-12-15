@@ -41,6 +41,10 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
                 Soviet Railways; the pictures of 64 ideas are the author's icons (_dev/src/PUSSR_art.py, MODIFIER_ICONS)
   common/dynamic_modifiers/0_dynamic_modifiers.txt
       vanilla + the icons of 24 Soviet national spirits and modifiers of areas are the author's (MODIFIER_ICONS)
+  common/ideas/_event.txt, GER.txt, japan.txt, air_spirits.txt, army_spirits.txt, austria.txt, brazil.txt, ethiopia.txt,
+  spain_nationalist.txt, spain_republic.txt, czechoslovakia.txt, finland.txt, yugoslavia.txt
+      vanilla + the pictures of 15 ideas that the USSR gets from the branches of other countries are the author's
+                (MODIFIER_ICONS, group foreign); the icon changes for everyone who gets these ideas
   interface/special_projects/scientist_roster.gui, facility_roster.gui
       vanilla + room for the fifth area of special projects (sort buttons, levels of a scientist)
 
@@ -990,6 +994,24 @@ def patch_ideas_sov(text, ver):
         text = text.rstrip() + '\n} # PUSSR: closes "ideas = {", missing in vanilla\n'
     # the icons of the author (14 December 2026): ideas = { category = { idea = {  - depth 2
     text = set_icons(text, 'ideas/SOV.txt', modifier_icon_keys(4), 2, 'picture')
+    return VANILLA_HEADER.format(ver=ver) + text
+
+
+def foreign_icon_files():
+    """{file of the ideas of the game: {key: picture}} of the vanilla ideas of other countries that the USSR gets from
+    their branches (the group `foreign` of PUSSR_art.MODIFIER_ICONS). Their sprites and keys are shared with other
+    countries, so the file is copied and the picture of the idea changed: the icon changes for everyone who gets the idea
+    (the author, 14 December 2026)."""
+    out = {}
+    for row in ART.MODIFIER_ICONS:
+        for rel, key in row[6]:
+            out.setdefault(rel, {})[key] = f'PUSSR_{row[1]}'
+    return out
+
+
+def patch_foreign_ideas(text, ver, rel, keys):
+    """A vanilla file of the ideas of another country: only `picture` of the listed ideas is ours."""
+    text = set_icons(text, rel, keys, 2, 'picture')
     return VANILLA_HEADER.format(ver=ver) + text
 
 
@@ -2068,6 +2090,9 @@ def main():
         ('history/units/SOV_1939_naval_mtg.txt', lambda t: strip_oob_production(t, ver)),
         ('interface/menubar.gfx', lambda t: patch_menubar_gfx(t, ver)),
     ]
+    # the vanilla ideas of other countries that the USSR gets: only the pictures (MODIFIER_ICONS, group foreign)
+    patches += [(rel, lambda t, rel=rel, keys=keys: patch_foreign_ideas(t, ver, rel, keys))
+                for rel, keys in sorted(foreign_icon_files().items())]
     hidden = set()
     for rel, patch in patches:
         src = os.path.join(a.game, rel)
