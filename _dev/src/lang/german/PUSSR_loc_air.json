@@ -5,7 +5,7 @@
  },
  "PUSSR_expand_aviation_institutes_tt": {
   "src": "0f0f641168",
-  "text": "$SOV_modify_airforce_ns_intro$ \nVerlust an Luftgeschwadererfahrung bei Tod: §G-15%§! \nErlangte Erfahrung für Luftgeschwader durch Übung: §G+5%§! \nUnfallrisiko in der Luft: §G-25%§! \nAbzug bei Schlechtwetter: §G-10%§! \nMeisterschaftszugewinn (Luftdoktrin): §G+5%§! \n\n"
+  "text": "$SOV_modify_airforce_ns_intro$ \nVerlust an Luftgeschwadererfahrung bei Tod: §G-15%§! \nErlangte Erfahrung für Luftgeschwader durch Übung: §G+5%§! \nUnfallrisiko (Luftwaffe): §G-25%§! \nSchlechtwettermalus (Luftwaffe): §G-10%§! \nMeisterschaftszugewinn (Luftdoktrin): §G+5%§! \n\n"
  },
  "PUSSR_air_line_production": {
   "src": "5c8cf83fef",
@@ -21,11 +21,11 @@
  },
  "PUSSR_air_ground_support_allowed_tt": {
   "src": "235b216a31",
-  "text": "Fokus „$SOV_long_range_aircraft$“ nicht abgeschlossen oder Luftwaffe diversifiziert"
+  "text": "Schwerpunkt „$SOV_long_range_aircraft$“ nicht abgeschlossen oder Luftwaffe diversifiziert"
  },
  "PUSSR_air_long_range_allowed_tt": {
   "src": "4968b87737",
-  "text": "Fokus „$SOV_ground_support$“ nicht abgeschlossen oder Luftwaffe diversifiziert"
+  "text": "Schwerpunkt „$SOV_ground_support$“ nicht abgeschlossen oder Luftwaffe diversifiziert"
  },
  "PUSSR_air_category": {
   "src": "f938622f07",
@@ -41,10 +41,10 @@
  },
  "PUSSR_diversify_air_force_desc": {
   "src": "cd7bebb4f6",
-  "text": "Kosten: 50 Politische Macht und 50 Luftwaffenerfahrung. Nach 90 Tagen können sowohl der Fokus „$SOV_ground_support$“ als auch der Fokus „$SOV_long_range_aircraft$“ gewählt werden."
+  "text": "Kosten: 50 Politische Macht und 50 Luftwaffenerfahrung. Nach 90 Tagen können sowohl der Schwerpunkt „$SOV_ground_support$“ als auch der Schwerpunkt „$SOV_long_range_aircraft$“ gewählt werden."
  },
  "PUSSR_cost_air_xp_50_pp_50_tooltip": {
   "src": "7e9ef2d006",
-  "text": "Kosten der Entscheidung: £pol_power §Y50§! £air_experience §Y50§!"
+  "text": "Diese Entscheidung kostet £pol_power §Y50§! £air_experience §Y50§!"
  }
 }

@@ -141,7 +141,7 @@
  },
  "PUSSR_critical_theory": {
   "src": "5a622c7e5b",
-  "text": "Entwicklung der Kritischen Theorie"
+  "text": "Entwicklung der kritischen Theorie"
  },
  "PUSSR_critical_theory_desc": {
   "src": "a8b6cbc8ea",
@@ -161,7 +161,7 @@
  },
  "PUSSR_infiltrate_the_nkvd_desc": {
   "src": "eaddf40a8b",
-  "text": "Solange die Sicherheitsorgane einem einzigen Mann gehören, endet jede Debatte in der Partei auf der Lubjanka. Politische Arbeit unter den Tschekisten und unsere Leute im Volkskommissariat verschaffen uns Augen und Ohren – und mit der Zeit auch den Volkskommissar selbst."
+  "text": "Solange die Sicherheitsorgane einem einzigen Mann gehören, endet jede Debatte in der Partei in der Lubjanka. Politische Arbeit unter den Tschekisten und unsere Leute im Volkskommissariat verschaffen uns Augen und Ohren – und mit der Zeit auch den Volkskommissar selbst."
  },
  "PUSSR_standard_party_exam": {
   "src": "11ae166e12",
@@ -209,7 +209,7 @@
  },
  "PUSSR_conspiracy_against_stalin_desc": {
   "src": "45390cd5bd",
-  "text": "Nicht alle in unserem Kreis glauben, dass Stalin die Macht einem Kongress oder einem Sowjet überlassen wird. Unsere Leute im NKWD sind zum äußersten Schritt bereit. Je breiter die Unterstützung im Land, desto größer die Chance, dass den Ausführenden die Hand nicht zittert – und dass sie nicht verraten werden."
+  "text": "Nicht alle in unserem Kreis glauben, dass Stalin die Macht einem Parteitag oder einem Sowjet überlassen wird. Unsere Leute im NKWD sind zum äußersten Schritt bereit. Je breiter die Unterstützung im Land, desto größer die Chance, dass den Ausführenden die Hand nicht zittert – und dass sie nicht verraten werden."
  },
  "PUSSR_supreme_soviet_elections": {
   "src": "91e943ffec",
@@ -217,7 +217,7 @@
  },
  "PUSSR_supreme_soviet_elections_desc": {
   "src": "cc810286a5",
-  "text": "Die dritte, gesamtsowjetische Wahlstufe. Der neue Oberste Sowjet wählt als Erstes das Politbüro – und entscheidet, wer das Land führt. Stalin wird sich dem Sowjet entweder unterordnen oder diejenigen gegen ihn aufbringen, die ihm noch treu sind."
+  "text": "Die dritte, gesamtsowjetische Wahlstufe. Der neue Oberste Sowjet wählt als Erstes das Politbüro – und entscheidet, wer das Land führt. Stalin wird sich dem Sowjet entweder unterordnen oder seine letzten Getreuen gegen ihn aufbringen."
  },
  "PUSSR_denounce_personality_cult": {
   "src": "85fd376dac",
@@ -265,7 +265,7 @@
  },
  "PUSSR_hero_advisor_available_tt": {
   "src": "cc74f13c07",
-  "text": "§Y[SOV.PUSSR_GetHeroName]§! kann jetzt als politischer Berater angeheuert werden."
+  "text": "§Y[SOV.PUSSR_GetHeroName]§! ist jetzt als politischer Berater verfügbar."
  },
  "PUSSR_hq_unlocked_tt": {
   "src": "52660763c0",
@@ -341,7 +341,7 @@
  },
  "PUSSR_leader_stays_tt": {
   "src": "642deb295e",
-  "text": "Das Staatsoberhaupt bleibt unverändert."
+  "text": "Das Staatsoberhaupt wechselt nicht."
  },
  "PUSSR_paranoia_plus_15_tt": {
   "src": "91f082fd1c",
@@ -421,7 +421,7 @@
  },
  "PUSSR_hq_not_chosen_tt": {
   "src": "aa5b6232ac",
-  "text": "Das Hauptquartier wird noch nicht in einer anderen Stadt eingerichtet (es kann nur eines geben)"
+  "text": "In keiner anderen Stadt wird bereits ein Hauptquartier eingerichtet (es kann nur eines geben)"
  },
  "PUSSR_one_recruitment_at_a_time_tt": {
   "src": "8a47e25e09",
@@ -433,7 +433,7 @@
  },
  "PUSSR_state_no_opposition_yet_tt": {
   "src": "7165e36a67",
-  "text": "Die Region wurde noch nicht angeworben, und es läuft keine Anwerbung"
+  "text": "Die Region wurde noch nicht angeworben, und dort läuft keine Anwerbung"
  },
  "PUSSR_state_no_terror_tt": {
   "src": "e4ee0135a5",
@@ -473,7 +473,7 @@
  },
  "PUSSR_create_hq_leningrad_desc": {
   "src": "bb907e4a90",
-  "text": "Die Wiege der Revolution und die zweitgrößte Parteiorganisation des Landes – weiter weg vom Kreml und näher an der Marine."
+  "text": "Die Wiege der Revolution und die zweitgrößte Parteiorganisation des Landes – weiter weg vom Kreml und näher an der Flotte."
  },
  "PUSSR_create_hq_tt": {
   "src": "d5dc1ba638",
@@ -485,7 +485,7 @@
  },
  "PUSSR_hq_marker_desc": {
   "src": "9e9ab5ef39",
-  "text": "Von hier aus führt die Opposition ihre Arbeit."
+  "text": "Von hier aus koordiniert die Opposition ihre Arbeit."
  },
  "PUSSR_recruit_state_red": {
   "src": "43a4bac34a",
@@ -885,7 +885,7 @@
  },
  "pussr.5.t": {
   "src": "d060384f22",
-  "text": "Stalin wendet sich dem nächsten Fokus zu"
+  "text": "Stalin wendet sich dem nächsten Schwerpunkt zu"
  },
  "pussr.5.d": {
   "src": "07049fcdbf",
@@ -905,7 +905,7 @@
  },
  "pussr.30.d": {
   "src": "06e1ea2b3b",
-  "text": "Auf Beschluss des Obersten Sowjets werden die Porträts des früheren Tyrannen aus den Staatsbehörden entfernt. Von den Plätzen werden bereits Denkmäler abgetragen, und in den Parteiabteilungen im ganzen Land entstehen Unterstützerkreise für die Opfer der Repressionen. Es ist an der Zeit, den Städten Namen ohne Götzenverehrung zurückzugeben."
+  "text": "Auf Beschluss des Obersten Sowjets werden die Porträts des früheren Tyrannen aus den Staatsbehörden entfernt. Von den Plätzen werden bereits Denkmäler abgetragen, und in den Parteiorganisationen im ganzen Land entstehen Unterstützerkreise für die Opfer der Repressionen. Es ist an der Zeit, den Städten Namen ohne Götzenverehrung zurückzugeben."
  },
  "pussr.10.t": {
   "src": "2eec7a1e42",
@@ -945,7 +945,7 @@
  },
  "pussr.11.d": {
   "src": "76dcea80e7",
-  "text": "Nach mehrstündiger Abstimmung verkündete die Zählkommission die Wahlergebnisse. Mit der Mehrheit beider Kammern des Obersten Sowjets wurde ein neues Politbüro gewählt. Den Vorsitz übernimmt [SOV.PUSSR_GetHeroName]. Der Saal nahm das Ergebnis mit lang anhaltendem Beifall auf.\n\nAls der Beifall verebbte, trat [SOV.PUSSR_GetHeroName] ans Rednerpult und schlug den Abgeordneten vor, noch eine Frage zu entscheiden. In der eintretenden Stille wurden Anschuldigungen gegen Stalin laut: Usurpation der Staatsgewalt, Anordnung rechtswidriger Repressionen und physische Beseitigung seiner politischen Gegner. Zur Abstimmung wurde der Antrag gestellt, Stalin aller Staats- und Parteiämter zu entheben und bis zum Abschluss der Ermittlungen unter Hausarrest zu stellen.\n\nDie überwältigende Mehrheit der Abgeordneten stimmte mit „Ja“. Stalin versuchte, das Wort zu ergreifen, doch der Vorsitzende erklärte die Abstimmung für beendet. NKWD-Mitarbeiter entwaffneten die Leibwache des bisherigen Generalsekretärs und führten ihn unter Bewachung aus dem Saal des Obersten Sowjets.\n\nAm Abend wurde im Allunionsradio ein Aufruf der neuen Führung des Landes an das sowjetische Volk gesendet. In den kommenden Monaten werden Tausende Strafverfahren neu aufgerollt, und die Angehörigen vermisster Bürger können endlich das Schicksal ihrer Liebsten erfahren."
+  "text": "Nach mehrstündiger Abstimmung verkündete die Zählkommission die Wahlergebnisse. Mit der Mehrheit beider Kammern des Obersten Sowjets wurde ein neues Politbüro gewählt. Den Vorsitz übernimmt [SOV.PUSSR_GetHeroName]. Der Saal nahm das Ergebnis mit lang anhaltendem Beifall auf.\n\nAls der Beifall verebbte, trat [SOV.PUSSR_GetHeroName] ans Rednerpult und schlug den Abgeordneten vor, noch eine Frage zu entscheiden. In der eintretenden Stille wurden Anschuldigungen gegen Stalin laut: Usurpation der Staatsgewalt, Anordnung rechtswidriger Repressionen und physische Beseitigung seiner politischen Gegner. Zur Abstimmung wurde der Antrag gestellt, Stalin aller Staats- und Parteiämter zu entheben und bis zum Abschluss der Ermittlungen unter Hausarrest zu stellen.\n\nDie überwältigende Mehrheit der Abgeordneten stimmte mit „Ja“. Stalin versuchte, das Wort zu ergreifen, doch der Vorsitzende erklärte die Abstimmung für gültig. NKWD-Mitarbeiter entwaffneten die Leibwache des bisherigen Generalsekretärs und führten ihn unter Bewachung aus dem Saal des Obersten Sowjets.\n\nAm Abend wurde im Allunionsradio ein Aufruf der neuen Führung des Landes an das sowjetische Volk gesendet. In den kommenden Monaten werden Tausende Strafverfahren neu aufgerollt, und die Angehörigen vermisster Bürger können endlich das Schicksal ihrer Liebsten erfahren."
  },
  "pussr.11.d_stalin_dead": {
   "src": "be91a0398e",

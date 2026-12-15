@@ -93,7 +93,7 @@
  },
  "PUSSR_performance_wages_desc": {
   "src": "7c6c9dda56",
-  "text": "Die Logik des dialektischen Materialismus besagt, dass Arbeit im Verhältnis zu ihrem Ergebnis entlohnt werden muss – bis hin zu den obersten Führungskräften und den gewählten Volksvertretern. Zu Beginn jeder neuen Legislaturperiode und Amtszeit erstellen Gosplan und die Ausschüsse des Obersten Sowjets ein Trendmodell der Landesentwicklung. Danach arbeiten Beamte und Kollektive Entwicklungspläne für die Dauer ihrer Amtszeit aus, die über das Trendszenario hinausgehen. Am Ende der Amtszeit vergleichen unabhängige Gutachter das Ergebnis mit dem Trendszenario und belohnen die Ausführenden im Verhältnis zu ihrem Ergebnis. Der Oberste Sowjet bewertet die Arbeit des Politbüros und umgekehrt, jedoch nur mit 50% der Belohnung. Die übrigen 50% der Belohnung werden per Volksabstimmung gemeinsam mit der Wahl der neuen Abgeordneten entschieden."
+  "text": "Die Logik des dialektischen Materialismus besagt, dass Arbeit im Verhältnis zu ihrem Ergebnis entlohnt werden muss – bis hin zu den obersten Führungskräften und den gewählten Volksvertretern. Zu Beginn jeder neuen Legislaturperiode und Amtszeit erstellen Gosplan und die Ausschüsse des Obersten Sowjets ein Trendmodell der Landesentwicklung. Danach arbeiten Beamte und Kollektive Entwicklungspläne für die Dauer ihrer Amtszeit aus, die über das Trendszenario hinausgehen. Am Ende der Amtszeit vergleichen unabhängige Gutachter das Ergebnis mit dem Trendszenario und belohnen die Ausführenden im Verhältnis zu ihrem Ergebnis. Der Oberste Sowjet bewertet die Arbeit des Politbüros und umgekehrt, doch diese Bewertung bestimmt nur 50% der Belohnung. Die übrigen 50% der Belohnung werden per Volksabstimmung gemeinsam mit der Wahl der neuen Abgeordneten entschieden."
  },
  "PUSSR_privatise_large_industry": {
   "src": "8eade900c3",
@@ -125,7 +125,7 @@
  },
  "PUSSR_socialist_economy_desc": {
   "src": "bf661f174c",
-  "text": "Kleines Privateigentum an Produktionsmitteln und der Binnenhandel sind erlaubt, die Staatsbetriebe wirtschaften nach der wirtschaftlichen Rechnungsführung. Dies ist das einzige Wirtschaftsgesetz unseres Landes."
+  "text": "Kleines Privateigentum an Produktionsmitteln und der Binnenhandel sind erlaubt, die Staatsbetriebe sind auf wirtschaftliche Rechnungsführung umgestellt. Dies ist das einzige Wirtschaftsgesetz unseres Landes."
  },
  "PUSSR_socialist_economy_law_tt": {
   "src": "88cdd76491",
@@ -141,7 +141,7 @@
  },
  "PUSSR_plan_intro": {
   "src": "d07336cd41",
-  "text": "§Y$PUSSR_development_plan$§! ändert sich um:"
+  "text": "Modifiziert §Y$PUSSR_development_plan$§! um:"
  },
  "PUSSR_plan_privatisation_tt": {
   "src": "7a20d2ea44",
@@ -221,7 +221,7 @@
  },
  "PUSSR_pick_none": {
   "src": "acd6c3182e",
-  "text": "§Rkeiner geeignet§!"
+  "text": "§Rkeine geeignete§!"
  },
  "PUSSR_block_central_1": {
   "src": "55f1ab1e99",

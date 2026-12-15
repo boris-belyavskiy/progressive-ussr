@@ -1,7 +1,7 @@
 {
  "PUSSR_defence_commissariat_tt": {
   "src": "84daa0613c",
-  "text": "§Y$SOV_defense_industry_dynamic_modifier$§! hinzufügen. Verleiht (£PUSSR_prod_eff_ret Beibehaltung der Produktionsleistung: §G+5%§!) \n\n"
+  "text": "§Y$SOV_defense_industry_dynamic_modifier$§! wird hinzugefügt und verleiht (£PUSSR_prod_eff_ret Beibehaltung der Produktionsleistung: §G+5%§!) \n\n"
  },
  "PUSSR_signals_supply_directorate": {
   "src": "615d3dba57",
@@ -121,7 +121,7 @@
  },
  "PUSSR_defence_reliability_ns_desc": {
   "src": "2cab7fab7b",
-  "text": "Verborgener Geist: Zuverlässigkeit von Panzerfahrzeugen und Kraftfahrzeugen."
+  "text": "Verborgener Geist: Zuverlässigkeit von Panzerfahrzeugen und Lastwagen."
  },
  "PUSSR_defence_tank_cost_ns": {
   "src": "30cc0d35b4",

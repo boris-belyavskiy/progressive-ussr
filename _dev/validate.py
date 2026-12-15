@@ -1208,8 +1208,8 @@ def check_translations():
             m = re.search(r'(?m)^ %s: "(.*)"\s*$' % key, got)
             if not m:
                 err(f'{lang}: the replace file {rel(rep)} has no {key} (the screen of 1939 would show the vanilla text) - run build.py')
-            elif key == 'SOV_BLITZKRIEG_DESC' and len(m.group(1)) > 560:
-                warn(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC has {len(m.group(1))} signs, the window holds about 520-560: it may not fit without the mouse wheel')
+            elif len(m.group(1)) > 560:
+                warn(f'start 1939: the {lang} {key} has {len(m.group(1))} signs, the window holds about 520-560: it may not fit without the mouse wheel')
 
 
 def main():

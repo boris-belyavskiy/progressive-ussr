@@ -13,11 +13,11 @@
  },
  "PUSSR_intelligence_network": {
   "src": "b61e8b4a43",
-  "text": "Ausbau des Geheimdienstnetzes"
+  "text": "Ausbau des Spionagenetzwerks"
  },
  "PUSSR_intelligence_network_desc": {
   "src": "aeadfe52fb",
-  "text": "Um Freunden im Ausland zu helfen, muss man wissen, was dort wirklich vor sich geht. Wir bauen das Geheimdienstnetz aus, bilden neue Agenten aus und lernen, leise und kostengünstig zu arbeiten."
+  "text": "Um Freunden im Ausland zu helfen, muss man wissen, was dort wirklich vor sich geht. Wir bauen das Spionagenetzwerk aus, bilden neue Agenten aus und lernen, leise und kostengünstig zu arbeiten."
  },
  "PUSSR_strategic_security": {
   "src": "fcb363d6cb",
@@ -65,7 +65,7 @@
  },
  "PUSSR_liberation_supplies_desc": {
   "src": "cf7448841c",
-  "text": "Worte ohne Waffen bedeuten gegenüber Strafkommandos wenig. Wir bauen geheime Lieferungen an die Widerstandsbewegungen auf und lernen nebenbei, gleichartige Kanäle gegen uns zu schließen."
+  "text": "Worte ohne Waffen bedeuten gegenüber Strafkommandos wenig. Wir bauen geheime Lieferungen an die Widerstandsbewegungen auf und lernen nebenbei, ebensolche Kanäle zu schließen, wenn sie gegen uns gerichtet sind."
  },
  "PUSSR_military_cooperation": {
   "src": "52432fcf85",
@@ -109,7 +109,7 @@
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
-  "text": "Nationaler Geist §Y$PUSSR_comintern_dynamic_modifier$§! ändert sich um:"
+  "text": "Nationalgeist §Y$PUSSR_comintern_dynamic_modifier$§! ändert sich um:"
  },
  "PUSSR_comintern_created_tt": {
   "src": "5c8298c083",
@@ -137,7 +137,7 @@
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",
-  "text": "$PUSSR_comintern_intro$\nTäglicher Untertan-Autonomieerhalt: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nKosten für Marionettenstaaten bei Friedenskonferenzen: §G-15%§!"
+  "text": "$PUSSR_comintern_intro$\nTäglicher Autonomiezuwachs der Untertanen: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nKosten für Marionettenstaaten bei Friedenskonferenzen: §G-15%§!"
  },
  "PUSSR_family_of_nations": {
   "src": "b31dd386f3",
@@ -285,7 +285,7 @@
  },
  "PUSSR_ci_pick_nation_tt": {
   "src": "bb4f565962",
-  "text": "Auf der Karte die Regionen anzeigen, über die ein Volk gewählt werden kann: für jedes Volk die Region dieses Landes mit seiner größten Bevölkerung. Die Aktionen gelten für alle Regionen des Volkes im Land. Kostenlos."
+  "text": "Auf der Karte die Regionen anzeigen, über die ein Volk gewählt werden kann: für jedes Volk die Region dieses Landes, in der die meisten seiner Angehörigen leben. Die Aktionen gelten für alle Regionen des Volkes im Land. Kostenlos."
  },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
@@ -449,7 +449,7 @@
  },
  "PUSSR_ci_cc_none": {
   "src": "31f94f6e97",
-  "text": "Land unter verdecktem Einfluss"
+  "text": "dem Land unter verdecktem Einfluss"
  },
  "PUSSR_ci_military_bases": {
   "src": "ba2f9268a0",
@@ -525,7 +525,7 @@
  },
  "pussr.810.b": {
   "src": "06af88a2e3",
-  "text": "Verweigern"
+  "text": "Ablehnen"
  },
  "pussr.811.t": {
   "src": "c519427c73",
@@ -533,7 +533,7 @@
  },
  "pussr.811.d": {
   "src": "3e930ce879",
-  "text": "Aus unserer Botschaft in [FROM.GetNameDef] sind gute Nachrichten eingetroffen. Nach langwierigen Verhandlungen hat die dortige Regierung der Stationierung sowjetischer Militärstützpunkte auf ihrem Gebiet und dem Abschluss eines Nichtangriffspakts mit der UdSSR zugestimmt.\n\nDer neue Vertrag wird beiden Ländern eine verlässliche Sicherheitsgarantie sein. Die Nachricht von der Ankunft sowjetischer Truppen wird erst morgen früh in den Zeitungen stehen, doch die ersten Divisionen beziehen bereits provisorische Quartiere in der Umgebung von [FROM.Capital.GetName], und ein Militärtransport hat aus Moskau Stabsoffiziere gebracht, die das Kommando über die örtlichen Truppenteile übernehmen. Die örtlichen Kommunisten haben Listen von Saboteuren und Störenfrieden weitergegeben, die in den Arbeitervierteln Razzien und Pogrome veranstaltet hatten. Nun werden in [FROM.GetNameDef] endlich der lang ersehnte Frieden und die Ordnung einkehren."
+  "text": "Aus unserer Botschaft in [FROM.GetNameDef] sind gute Nachrichten eingetroffen. Nach langwierigen Verhandlungen hat die dortige Regierung der Stationierung sowjetischer Militärstützpunkte auf ihrem Gebiet und dem Abschluss eines Nichtangriffspakts mit der UdSSR zugestimmt.\n\nDer neue Vertrag wird beiden Ländern eine verlässliche Sicherheitsgarantie sein. Die Nachricht von der Ankunft sowjetischer Truppen wird erst morgen früh in den Zeitungen stehen, doch die ersten Divisionen beziehen bereits provisorische Quartiere in der Umgebung von [FROM.Capital.GetName], und ein Militärtransport hat aus Moskau Stabsoffiziere gebracht, die das Kommando über die örtlichen Truppenteile übernehmen. Die örtlichen Kommunisten haben Listen von Saboteuren und Schädlingen weitergegeben, die in den Arbeitervierteln Razzien und Pogrome veranstaltet hatten. Nun werden in [FROM.GetNameDef] endlich der lang ersehnte Frieden und die Ordnung einkehren."
  },
  "pussr.811.a": {
   "src": "26784e4fd3",
@@ -541,7 +541,7 @@
  },
  "pussr.812.t": {
   "src": "f0b5598e62",
-  "text": "Die Verhandlungen über Militärstützpunkte sind gescheitert"
+  "text": "Verhandlungen über Militärstützpunkte gescheitert"
  },
  "pussr.812.d": {
   "src": "53225e7b2e",
@@ -569,7 +569,7 @@
  },
  "pussr.821.d": {
   "src": "b77debcd1e",
-  "text": "In [FROM.GetNameDef] ist der landesweite Volksentscheid zu Ende gegangen. Die Mehrheit der Bürger hat sich dafür ausgesprochen, die Macht an die Kommunistische Partei zu übergeben. In seiner ersten Ansprache an das Volk garantierte die neue Regierung Pressefreiheit, die Unantastbarkeit des Privateigentums und allgemeine Wahlen alle vier Jahre. Schon in den nächsten Tagen wird das Parlament einen Gesetzentwurf über die staatliche Sozialversicherung beraten.\n\nAm Vorabend der Abstimmung versammelten sich mehrere Generäle und Minister, die die Arbeit der örtlichen Kommunistischen Partei ständig sabotiert hatten, zum Abendessen in der Landresidenz des Kriegsministers. Für den Fall eines kommunistischen Sieges sollten sie die Zusammensetzung einer provisorischen Militärregierung abstimmen. Wie uns die Genossen vom NKWD berichteten, kehrte von allen Gästen dieses Abendessens bis zum Morgen nur unser Mann nach Hause zurück."
+  "text": "In [FROM.GetNameDef] ist der landesweite Volksentscheid zu Ende gegangen. Die Mehrheit der Bürger hat sich dafür ausgesprochen, die Macht an die Kommunistische Partei zu übergeben. In ihrer ersten Ansprache an das Volk garantierte die neue Regierung Pressefreiheit, die Unantastbarkeit des Privateigentums und allgemeine Wahlen alle vier Jahre. Schon in den nächsten Tagen wird das Parlament einen Gesetzentwurf über die staatliche Sozialversicherung beraten.\n\nAm Vorabend der Abstimmung versammelten sich mehrere Generäle und Minister, die die Arbeit der örtlichen Kommunistischen Partei ständig sabotiert hatten, zum Abendessen in der Landresidenz des Kriegsministers. Für den Fall eines kommunistischen Sieges sollten sie die Zusammensetzung einer provisorischen Militärregierung abstimmen. Wie uns die Genossen vom NKWD berichteten, kehrte von allen Gästen dieses Abendessens bis zum Morgen nur unser Mann nach Hause zurück."
  },
  "pussr.821.a": {
   "src": "1596e2050a",
@@ -673,7 +673,7 @@
  },
  "pussr.851.t": {
   "src": "d21dc5ca5a",
-  "text": "Eine neue Brüderrepublik"
+  "text": "Eine neue Bruderrepublik"
  },
  "pussr.851.d": {
   "src": "50636b627c",
@@ -689,7 +689,7 @@
  },
  "pussr.852.d": {
   "src": "7db729d22a",
-  "text": "Nach langen Parlamentsdebatten hat [FROM.GetNameDef] unser Angebot abgelehnt, als assoziiertes Mitglied der UdSSR beizutreten. In seiner Schlussrede erklärte der Regierungschef, kein wirtschaftlicher Vorteil sei den Verlust der nationalen Souveränität wert, und die einheimischen Werktätigen seien durchaus imstande, selbst über ihr Schicksal zu entscheiden.\n\nSchon am nächsten Morgen riefen die größten Gewerkschaften des Landes den Generalstreik aus und forderten, den Beschluss des Parlaments zu revidieren. Bis zum Mittag standen die Eisenbahnen still, in den Häfen und in den meisten Industriebetrieben ruhte die Arbeit. Spät am Abend rief der Regierungschef persönlich in der sowjetischen Botschaft an und bat dringend darum, unseren Einfluss auf die Gewerkschaftsführung zu nutzen."
+  "text": "Nach langen Parlamentsdebatten hat [FROM.GetNameDef] unser Angebot abgelehnt, als assoziiertes Mitglied der UdSSR beizutreten. In seiner Schlussrede erklärte der Regierungschef, kein wirtschaftlicher Vorteil sei den Verlust der nationalen Souveränität wert, und die einheimischen Werktätigen seien durchaus imstande, selbst über ihr Schicksal zu entscheiden.\n\nSchon am nächsten Morgen riefen die größten Gewerkschaften des Landes den Generalstreik aus und forderten, den Beschluss des Parlaments zu revidieren. Bis zum Mittag standen die Eisenbahnen still, in den Häfen und in den meisten Industriebetrieben ruhte die Arbeit. Spät am Abend rief der Regierungschef persönlich in der sowjetischen Botschaft an und bat uns dringend, unseren Einfluss auf die Gewerkschaftsführung zu nutzen."
  },
  "pussr.852.a": {
   "src": "4657737416",
@@ -761,7 +761,7 @@
  },
  "pussr.860.b": {
   "src": "06af88a2e3",
-  "text": "Verweigern"
+  "text": "Ablehnen"
  },
  "pussr.861.t": {
   "src": "e158dd5f5b",
@@ -781,7 +781,7 @@
  },
  "pussr.862.d": {
   "src": "72c94c8fb7",
-  "text": "[FROM.GetNameDef] hat unser Angebot, die für die Sowjetunion strategisch wichtigen Gebiete zu verkaufen, kategorisch zurückgewiesen. Trotz wiederholter Versuche der sowjetischen Delegation, die Bedingungen des Geschäfts zu verbessern, weigerten sich die Vertreter des Nachbarstaates sogar, über die Höhe einer möglichen Entschädigung zu sprechen.\n\nIn der letzten Sitzung erklärte der Leiter der ausländischen Delegation mit unverhohlener Gereiztheit, wenn die Sowjetunion diese Länder so sehr haben wolle, müsse sie kommen und sie sich mit Gewalt nehmen. Unser Botschafter bat den Dolmetscher nachzufragen, ob er die Worte seines Gesprächspartners richtig verstanden habe, und ließ sie anschließend wörtlich ins Protokoll des Treffens aufnehmen. Schon eine Stunde später ging bei der sowjetischen Botschaft die dringende Bitte ein, die letzte Äußerung nicht wörtlich zu nehmen."
+  "text": "[FROM.GetNameDef] hat unser Angebot, die für die Sowjetunion strategisch wichtigen Gebiete zu verkaufen, kategorisch zurückgewiesen. Trotz wiederholter Versuche der sowjetischen Delegation, die Bedingungen des Geschäfts zu verbessern, weigerten sich die Vertreter des Nachbarstaates sogar, über die Höhe einer möglichen Entschädigung zu sprechen.\n\nIn der letzten Sitzung erklärte der Leiter der ausländischen Delegation mit unverhohlener Gereiztheit, wenn die Sowjetunion diese Gebiete so sehr haben wolle, müsse sie kommen und sie sich mit Gewalt nehmen. Unser Botschafter bat den Dolmetscher nachzufragen, ob er die Worte seines Gesprächspartners richtig verstanden habe, und ließ sie anschließend wörtlich ins Protokoll des Treffens aufnehmen. Schon eine Stunde später ging bei der sowjetischen Botschaft die dringende Bitte ein, die letzte Äußerung nicht wörtlich zu nehmen."
  },
  "pussr.862.a": {
   "src": "f48f119247",
@@ -813,11 +813,11 @@
  },
  "PUSSR_ci_mongolia_offer_tt": {
   "src": "74c86c3a45",
-  "text": "Der §YMongolei§! wird angeboten, unsere Marionette zu werden. Die Zustimmungschance hängt von ihrer Meinung von uns ab."
+  "text": "Der §YMongolei§! wird angeboten, unsere Marionette zu werden. Die Zustimmungschance hängt von ihrer Meinung über uns ab."
  },
  "PUSSR_ci_mongolia_accepts_tt": {
   "src": "ca5f65d062",
-  "text": "Die §YMongolei§! wird unsere Marionette\nZwei ihrer Regionen erhalten je §G2§! Bauplätze und je §G2§! Zivilfabriken\nGilt bei uns das Gesetz §Y$PUSSR_socialist_economy$§!, erhält die Mongolei es ebenfalls"
+  "text": "Die §YMongolei§! wird unsere Marionette\nZwei ihrer Regionen erhalten je §G2§! Bauplätze und je §G2§! Zivilfabriken\nGilt bei uns das Gesetz §Y$PUSSR_socialist_economy$§!, erhält es die Mongolei ebenfalls"
  },
  "pussr.800.t": {
   "src": "67cc2c70a0",

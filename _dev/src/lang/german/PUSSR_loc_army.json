@@ -5,7 +5,7 @@
  },
  "PUSSR_scientist_trait_superheavy_designer": {
   "src": "fcf72786b2",
-  "text": "Konstrukteur superschwerer Panzer"
+  "text": "Konstrukteur überschwerer Panzer"
  },
  "PUSSR_scientist_trait_superheavy_designer_desc": {
   "src": "b6166443ca",
@@ -21,7 +21,7 @@
  },
  "PUSSR_officer_amnesty_tt": {
   "src": "8e3b1faaf4",
-  "text": "§Y$SOV_the_red_army_dynamic_modifier$§! modifizieren um \nArmee-Erfahrung: §G+5%§! \nDivisionsorganisation: §G+5%§!\nMeisterschaftszugewinn (Landdoktrin): §G+5%§!\n"
+  "text": "§Y$SOV_the_red_army_dynamic_modifier$§! modifizieren um \nArmee-Erfahrung: §G+5%§! \nOrganisation (Armee): §G+5%§!\nMeisterschaftszugewinn (Landdoktrin): §G+5%§!\n"
  },
  "PUSSR_doctrine_review": {
   "src": "e4fe8a78db",
@@ -29,7 +29,7 @@
  },
  "PUSSR_doctrine_review_desc": {
   "src": "46907904c3",
-  "text": "Die Mobilisierungspläne und Dienstvorschriften wurden für einen anderen Krieg geschrieben. Wir werden sie anhand der Übungen und der Geheimdienstberichte überarbeiten: wie viele Männer wir einberufen können, wie sie auszubilden sind und was die Kommandeure lehren sollen, damit eine Armee von siebenhundertfünfzigtausend Bajonetten keine Menge bleibt, sondern zur Waffe wird."
+  "text": "Die Mobilisierungspläne und Dienstvorschriften wurden für einen anderen Krieg geschrieben. Wir werden sie anhand der Übungen und der Geheimdienstberichte überarbeiten: wie viele Menschen wir einberufen können, wie sie auszubilden sind und was die Kommandeure lernen sollen, damit eine Armee von siebenhundertfünfzigtausend Bajonetten kein Haufen bleibt, sondern zur Waffe wird."
  },
  "PUSSR_doctrine_review_tt": {
   "src": "055428e711",
@@ -77,7 +77,7 @@
  },
  "PUSSR_study_german_experience_desc": {
   "src": "f43cb8d8d6",
-  "text": "Der deutsche Generalstab ist eine Schule, von der ganz Europa lernt: Zusammenspiel von Panzern, Infanterie und Flugzeugen, strenge Disziplin und die Eigeninitiative der unteren Kommandeure."
+  "text": "Der deutsche Generalstab ist eine Schule, von der ganz Europa lernt: Zusammenspiel von Panzern, Infanterie und Flugzeugen, strenge Disziplin und die Eigeninitiative der Unterführer."
  },
  "PUSSR_study_german_experience_tt": {
   "src": "a3235de7ff",
@@ -153,11 +153,11 @@
  },
  "PUSSR_special_operations_directorate_desc": {
   "src": "f4886cecee",
-  "text": "Saboteure, Aufklärer und Sturmgruppen müssen einer einzigen Verwaltung unterstehen: gemeinsame Ausbildung, gemeinsame Aufgaben, gemeinsame Erfassung der Beute. Beutetechnik, die im Rücken des Feindes erobert wird, geht an unsere Truppen."
+  "text": "Saboteure, Aufklärer und Sturmgruppen müssen einer einzigen Verwaltung unterstehen: gemeinsame Ausbildung, gemeinsame Aufgaben, gemeinsame Erfassung der Beute. Technik, die im Rücken des Feindes erbeutet wird, geht an unsere Truppen."
  },
  "PUSSR_political_instructors": {
   "src": "d49e2f9bf9",
-  "text": "Politische Ausbilder der Gefechtsausbildung"
+  "text": "Politinstrukteure für die Gefechtsausbildung"
  },
  "PUSSR_political_instructors_desc": {
   "src": "679d5ad23a",
@@ -197,7 +197,7 @@
  },
  "PUSSR_army_exercises_category_desc": {
   "src": "64bdd41500",
-  "text": "Ausländische Armeen bereiten Offensiven auf unterschiedliche Weise vor, erzwingen Durchbrüche und führen Reserven ins Gefecht. Bei den Manövern erproben unsere Kommandeure die im Ausland studierten Verfahren und vergleichen sie mit dem, was unsere Vorschriften vorsehen. Die Auswertung der Übungen wird zeigen, welche Bestimmungen überarbeitet werden sollten und welche Erfahrungen die Grundlage der neuen Doktrin der verbundenen Waffen bilden sollen."
+  "text": "Jede ausländische Armee hat ihre eigene Art, eine Offensive vorzubereiten, einen Durchbruch zu erzwingen und Reserven ins Gefecht zu führen. Bei den Manövern erproben unsere Kommandeure die im Ausland studierten Verfahren und vergleichen sie mit dem, was unsere Vorschriften vorsehen. Die Auswertung der Übungen wird zeigen, welche Bestimmungen überarbeitet werden sollten und welche Erfahrungen die Grundlage der neuen Doktrin der verbundenen Waffen bilden sollen."
  },
  "PUSSR_exercise_british": {
   "src": "a34861601f",
@@ -321,7 +321,7 @@
  },
  "pussr.502.d": {
   "src": "4a1ab1e317",
-  "text": "Bei den Artillerie- und Schießmanövern bei Luga blieb der Angriff der „Roten“ vor dem tief gestaffelten Befestigungsraum der „Blauen“ stecken: Der Versuch, die Verteidigung mit der herkömmlichen, langgezogenen Feuerwalze zu durchbrechen, verriet nur die Stoßrichtung und gab dem Gegner Zeit, Reserven heranzuführen. Nach der neuen Methode richtete der Artilleriechef der Division, Major Sokolow, auf Funkmeldung der vorgeschobenen Beobachter sofort alle Abteilungen und die zugeteilten Mörserbatterien neu aus und ließ eine gleichzeitige Salve aus verschiedenen Entfernungen auf den Schlüsselknoten der Verteidigung der „Blauen“ niedergehen. Der plötzliche Feuersturm schaltete binnen weniger Minuten die Batterien und den Stab der Verteidiger vollständig aus, sodass Infanterie und Panzer der „Roten“ ihre Stellungen praktisch ohne Verluste einnehmen konnten, bei ununterbrochenem Munitionsnachschub per Lastwagen.\n\nBei der Auswertung hinter verschlossenen Türen lobten die eingeladenen amerikanischen Militärspezialisten die Genauigkeit der Berechnungen und das Zusammenspiel der Artilleristen und hoben die vorbildliche Organisation der Feuerbekämpfung hervor. Als Ergebnis der Übungen wurde festgestellt, dass die bisherige Praxis schematischer Flächenbeschießung und eines starren, von Trossen überlasteten Versorgungssystems zu einem kolossalen Munitionsverbrauch und zum Einbruch des Angriffstempos führt. Die Ausbildung der Roten Armee wird künftig auf zentrale Feuerleitung nach Anforderung der vorgeschobenen Beobachter, größtmögliche Ausstattung der Truppen mit Unterstützungsmitteln und den Aufbau motorisierter rückwärtiger Dienste umgestellt. Außerdem ließen das intensive Schießen und die Märsche während der Manöver eine Reihe technischer Mängel erkennen und wiesen den Weg zu Verbesserungen an der Konstruktion von Geschützen und Zugmaschinen – insbesondere zu höherer Lebensdauer der Rohre, einfacheren Visiereinrichtungen und vereinheitlichten Fahrwerkskomponenten für schnellere Reparaturen im Feld."
+  "text": "Bei den Artillerie- und Schießmanövern bei Luga blieb der Angriff der „Roten“ vor dem tief gestaffelten Befestigungsraum der „Blauen“ stecken: Der Versuch, die Verteidigung mit der herkömmlichen, langgezogenen Feuerwalze zu durchbrechen, verriet nur die Stoßrichtung und gab dem Gegner Zeit, Reserven heranzuführen. Nach der neuen Methode richtete der Artilleriechef der Division, Major Sokolow, auf Funkmeldung der vorgeschobenen Beobachter sofort alle Abteilungen und die zugeteilten Mörserbatterien neu aus und ließ eine gleichzeitige Salve aus verschiedenen Entfernungen auf den Schlüsselknoten der Verteidigung der „Blauen“ niedergehen. Der plötzliche Feuersturm schaltete binnen weniger Minuten die Batterien und den Stab der Verteidiger vollständig aus, sodass Infanterie und Panzer der „Roten“ ihre Stellungen praktisch ohne Verluste einnehmen konnten, bei ununterbrochenem Munitionsnachschub per Lastwagen.\n\nBei der Auswertung hinter verschlossenen Türen lobten die eingeladenen amerikanischen Militärspezialisten die Genauigkeit der Berechnungen und das Zusammenspiel der Artilleristen und hoben die vorbildliche Organisation des Feuers hervor. Als Ergebnis der Übungen wurde festgestellt, dass die bisherige Praxis schematischer Flächenbeschießung und eines starren, von Trossen überlasteten Versorgungssystems zu einer kolossalen Munitionsverschwendung und zum Einbruch des Angriffstempos führt. Die Ausbildung der Roten Armee wird künftig auf zentrale Feuerleitung nach Anforderung der vorgeschobenen Beobachter, größtmögliche Ausstattung der Truppen mit Unterstützungsmitteln und den Aufbau motorisierter rückwärtiger Dienste umgestellt. Außerdem ließen das intensive Schießen und die Märsche während der Manöver eine Reihe technischer Mängel erkennen und wiesen den Weg zu Verbesserungen an der Konstruktion von Geschützen und Zugmaschinen – insbesondere zu höherer Lebensdauer der Rohre, einfacheren Visiereinrichtungen und vereinheitlichten Fahrwerkskomponenten für schnellere Reparaturen im Feld."
  },
  "pussr.502.a": {
   "src": "769eb5e850",
@@ -329,7 +329,7 @@
  },
  "pussr.503.d": {
   "src": "b6b255d5e3",
-  "text": "Bei den Manövern bei Babrujsk blieb die angreifende Gruppe der „Roten“ im dichten Feuer der Panzerabwehr der „Blauen“ stecken und erlitt Verluste bei dem Versuch, in einer Linie mit der Infanterie frontal anzugreifen. Entgegen den bisherigen Instruktionen fasste der Kommandeur der 2. Panzerkompanie, Oberleutnant Gromow, die Züge per Funk zu einem einzigen Stoßkeil zusammen, löste sich von den am Boden liegenden Schützenketten und umging den Widerstandsknoten mit Höchstgeschwindigkeit über die Flanke. Im Sturm in den Rücken der „Blauen“ durchgebrochen, zerschlug die Kompanie mit Unterstützung von Sturzkampfbombern einen Divisionsstab und kappte die Verbindungsleitungen, lähmte so die Führung des Gegners und verschaffte den „Roten“ einen vorzeitigen Sieg.\n\nBei der Auswertung hinter verschlossenen Türen bewerteten die eingeladenen deutschen Spezialisten das Vorgehen der Panzerleute mit Bestnoten und nannten den tiefen Durchbruch vorbildlich. Als Ergebnis der Manöver wurde festgestellt, dass die bisherige Zersplitterung der Panzer auf die Schützenverbände sie ihres wichtigsten Trumpfs beraubt – der Geschwindigkeit und der Stoßkraft. Die Ausbildung der Roten Armee wird künftig auf den massierten Einsatz von Panzerverbänden, die vollständige Funkausstattung der Fahrzeuge, enges Zusammenwirken mit der motorisierten Infanterie und den Luftstreitkräften sowie die Förderung der Initiative der Kommandeure vor Ort umgestellt. Zudem machte die harte Beanspruchung der Technik während der Übungen Engpässe sichtbar und erlaubte es, konkrete Verbesserungen an den Panzern selbst festzulegen – insbesondere bei der Rundumsicht, der Ergonomie des Turms und der Zuverlässigkeit des Fahrwerks bei hohen Geschwindigkeiten."
+  "text": "Bei den Manövern bei Babrujsk blieb die angreifende Gruppe der „Roten“ im dichten Feuer der Panzerabwehr der „Blauen“ stecken und erlitt Verluste bei dem Versuch, in einer Linie mit der Infanterie frontal anzugreifen. Entgegen den bisherigen Instruktionen fasste der Kommandeur der 2. Panzerkompanie, Oberleutnant Gromow, die Züge per Funk zu einem einzigen Stoßkeil zusammen, löste sich von den am Boden liegenden Schützenketten und umging den Widerstandsknoten mit Höchstgeschwindigkeit über die Flanke. Im Sturm in den Rücken der „Blauen“ durchgebrochen, zerschlug die Kompanie mit Unterstützung von Sturzkampfbombern einen Divisionsstab und kappte die Verbindungsleitungen, lähmte so die Führung des Gegners und verschaffte den „Roten“ einen vorzeitigen Sieg.\n\nBei der Auswertung hinter verschlossenen Türen bewerteten die eingeladenen deutschen Spezialisten das Vorgehen der Panzerleute mit Bestnoten und nannten den tiefen Durchbruch vorbildlich. Als Ergebnis der Manöver wurde festgestellt, dass die bisherige Zersplitterung der Panzer auf die Schützenverbände sie ihres wichtigsten Trumpfs beraubt – der Geschwindigkeit und der Stoßkraft. Die Ausbildung der Roten Armee wird künftig auf den massierten Einsatz von Panzerverbänden, die vollständige Funkausstattung der Fahrzeuge, enges Zusammenwirken mit der motorisierten Infanterie und den Luftstreitkräften sowie die Förderung der Initiative der Kommandeure vor Ort umgestellt. Zudem machte die harte Beanspruchung der Technik während der Übungen Schwachstellen sichtbar und erlaubte es, konkrete Verbesserungen an den Panzern selbst festzulegen – insbesondere bei der Rundumsicht, der Ergonomie des Turms und der Zuverlässigkeit des Fahrwerks bei hohen Geschwindigkeiten."
  },
  "pussr.503.a": {
   "src": "30fd10fbb8",

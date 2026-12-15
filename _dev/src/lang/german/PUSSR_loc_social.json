@@ -37,7 +37,7 @@
  },
  "PUSSR_humanities_education_reform_desc": {
   "src": "941e5468e5",
-  "text": "In Schulen, Fachschulen und Hochschulen werden die Sozialwissenschaften gelehrt. An den Bildungseinrichtungen entstehen Psychologen für Einzelberatung und ein Praxisfach Sozialpsychologie. Sowjetische Bürger sollen schon auf der Schulbank kritische Sozialtheorie lernen und Fähigkeiten erwerben, Freundschaften zu knüpfen, Konflikte zu lösen und zu führen. Natürlich erfordert der Ausbau des Bildungssystems Investitionen, doch sie lohnen sich."
+  "text": "In Schulen, Fachschulen und Hochschulen werden die Sozialwissenschaften gelehrt. An den Bildungseinrichtungen gibt es künftig Psychologen für Einzelberatung und ein Praxisfach Sozialpsychologie. Sowjetische Bürger sollen schon auf der Schulbank kritische Sozialtheorie lernen und die Fähigkeit erwerben, Freundschaften zu knüpfen, Konflikte zu lösen und Führung zu übernehmen. Natürlich erfordert der Ausbau des Bildungssystems Investitionen, doch sie lohnen sich."
  },
  "PUSSR_freedom_of_conscience": {
   "src": "8783a7ec48",
@@ -77,7 +77,7 @@
  },
  "PUSSR_soviet_solidarity_desc": {
   "src": "23aabae051",
-  "text": "Kommunismus heißt, dass der Mensch mit dem anderen Menschen mitfühlt und an ihn denkt, was auch immer er tut. Wir setzen die Losung in die tägliche Praxis um: indem wir die Diskriminierung bekämpfen, die Bürgerfreiheiten erweitern und die Lehre der kritischen Sozialtheorie ausbauen."
+  "text": "Kommunismus heißt, dass der Mensch mit dem anderen Menschen mitfühlt und an ihn denkt, was auch immer er tut. Wir setzen die Losung in die tägliche Praxis um: indem wir die Diskriminierung bekämpfen, die Bürgerfreiheiten erweitern und den Unterricht in kritischer Sozialtheorie ausbauen."
  },
  "PUSSR_solidarity_created_tt": {
   "src": "3413bad53b",
@@ -85,7 +85,7 @@
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",
-  "text": "Nationaler Geist §Y$PUSSR_soviet_solidarity$§! ändert sich um:"
+  "text": "Nationalgeist §Y$PUSSR_soviet_solidarity$§! ändert sich um:"
  },
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
@@ -117,15 +117,15 @@
  },
  "PUSSR_union_tomsky_needed": {
   "src": "8045e56332",
-  "text": "§Y$SOV_mikhail_tomsky$§! wird als Berater angeheuert"
+  "text": "§Y$SOV_mikhail_tomsky$§! wird als Berater eingestellt"
  },
  "PUSSR_union_smirnov_needed": {
   "src": "3e258c8f33",
-  "text": "Tomski ist nicht mehr da: §Y$SOV_ivan_smirnov$§! wird als Berater angeheuert"
+  "text": "Tomski ist nicht mehr da: §Y$SOV_ivan_smirnov$§! wird als Berater eingestellt"
  },
  "PUSSR_union_voznesensky_needed": {
   "src": "253c1083cf",
-  "text": "Tomski und Smirnow sind nicht mehr da: §Y$SOV_nikolay_voznesensky$§! wird als Berater angeheuert"
+  "text": "Tomski und Smirnow sind nicht mehr da: §Y$SOV_nikolay_voznesensky$§! wird als Berater eingestellt"
  },
  "PUSSR_union_nobody_left": {
   "src": "c8198184d8",

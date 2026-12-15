@@ -97,7 +97,7 @@
  },
  "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
   "src": "4360d4a85b",
-  "text": "Kosten der Entscheidung: £pol_power §Y50§! £navy_experience §Y50§!"
+  "text": "Diese Entscheidung kostet £pol_power  §Y50§! £navy_experience  §Y50§!"
  },
  "PUSSR_pacific_expansion": {
   "src": "727bbee0d6",

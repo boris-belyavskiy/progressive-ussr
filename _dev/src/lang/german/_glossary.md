@@ -101,6 +101,86 @@
 | Свобода совести | Gewissensfreiheit | наш |
 | Равенство полов | Gleichstellung der Geschlechter | наш |
 
+## Дополнено после перевода порций (14.12.2026; слова, которые переводчики взяли из немецкой ванили)
+
+| По-русски | Перевод | Откуда или почему так |
+|---|---|---|
+| фокус (в тексте) | Schwerpunkt | ваниль «Abschluss des Schwerpunkts» |
+| национальный дух | Nationalgeist | ваниль (149 вхождений); «Nationaler Geist» не писать |
+| скрытый дух | Verborgener Geist | наш (в ваниле слова нет) |
+| ячейка строительства | Bauplatz | ваниль |
+| оперативник / ячейка оперативника | Agent / Agentenplatz | ваниль |
+| узел снабжения | Nachschubknoten | ваниль supply_node |
+| экспериментальный (военный) комплекс ваниль | Experimenteller Standort / Standort für … | ваниль building; свои комплексы мода — «Komplex» |
+| национальный регион (core) | Kernregion | наш; ваниль «Kernstaat» |
+| освоение доктрины | Meisterschaft; «Meisterschaftszugewinn (Landdoktrin)» | ваниль |
+| претензии | Ansprüche | ваниль |
+| проход войск | Durchzugsrechte / Durchmarschgenehmigung | ваниль |
+| Совет экономической взаимопомощи (полностью) | Rat für gegenseitige Wirtschaftshilfe | ваниль; коротко — RGW |
+| Совет Министров | Ministerrat | ваниль |
+| Совнарком | Rat der Volkskommissare | ваниль |
+| альянс (наш) | Bündnis | наш |
+| вождь | Anführer | ваниль; о герое — «das Oberhaupt» |
+| глава государства | Staatsoberhaupt | наш |
+| глава НКВД | Kopf des NKWD | ваниль head_of_the_nkvd |
+| обком / исполком | Gebietskomitee / Exekutivkomitee | наш |
+| диспетчер / диспетчерская | Disponent / Leitstelle | наш (как в названиях) |
+| колода (перфокарт) | Kartenpaket | наш (как в названиях) |
+| парк НТК (кратко, где не влезает) | Kooperationspark | наш |
+| «Красные» / «Синие» (учения) | die „Roten“ / die „Blauen“ | наш |
+| Пятилетка | Fünfjahresplan | ваниль |
+| марионетка | Marionette | ваниль |
+| Родина | Mutterland (Vaterland — «unser Vaterland») | наш |
+
+## Дополнено после сверки читателями (14.12.2026; Opus, усилие High)
+
+| По-русски | Перевод | Откуда или почему так |
+|---|---|---|
+| разведсеть / агентурная сеть | Spionagenetzwerk / Agentennetz | ваниль / наш |
+| вредители | Schädlinge | наш (не «Störenfriede») |
+| братская республика | Bruderrepublik | наш |
+| прирост автономии | Autonomiezuwachs | ваниль-модификатор |
+| бронетехника и автотранспорт | Panzerfahrzeuge und Lastwagen | наш |
+| кнопки «Отказать», «Отказаться» | Ablehnen | ваниль; везде одинаково |
+| нанят советником | wird als Berater eingestellt | ваниль |
+| набор героев («пак») | Paket (не «Pack») | наш |
+| Изменить X: | Modifiziert §Y…§! um: | ваниль |
+| стоимость решения | Diese Entscheidung kostet £… §Y…§! | ваниль |
+| мнение о нас | Meinung über uns | ваниль |
+| Главная / подчинённая доктрина | Hauptdoktrin / Unterdoktrin | ваниль |
+| сверхтяжёлый танк | überschwerer Panzer | ваниль |
+| Организация (дивизии) | Organisation (Armee) | ваниль |
+| риск аварии / штраф за непогоду (ВВС) | Unfallrisiko (Luftwaffe) / Schlechtwettermalus (Luftwaffe) | ваниль |
+| младшие командиры / политинструктор | Unterführer / Politinstrukteur | наш |
+| гражданский рейтинг | Bürgerbewertung | наш |
+| народная поддержка | Volksunterstützung | наш |
+| вербовка / аттестация | Anwerbung / Beurteilung | наш |
+| чистка | Säuberung | наш |
+| съезд | Parteitag | наш |
+| Политическая паранойя | Politische Paranoia | ваниль |
+| Секретариат по политической работе | Sekretariat für politische Arbeit | наш |
+| Лубянка | Lubjanka («in der Lubjanka») | наш |
+| бухаринцы | Bucharinisten | ваниль |
+| вечерний максимум | Abendspitze | наш (так и в названии фокуса) |
+| диспетчер | Disponent | наш |
+| прибористы / самописец | Messtechniker / Messschreiber | наш |
+| змеевик / стенд / опытная установка | Heizschlange / Prüfstand / Versuchsanlage | наш |
+| испытания / сдача (приёмка) / пилот | Erprobung / Abnahme / Pilotprojekt | наш |
+| ТЭЦ / станция / энергоблок | Heizkraftwerk / Kraftwerk / Kraftwerksblock | наш |
+| мостовик / прогиб / втулка / транслятор | Brückenbauer / Durchbiegung / Buchse / Compiler | наш |
+| мегалополис (ваниль) / наш | Ballungsraum / Postindustrielle Megalopolis | ваниль / наш |
+| скорость спецпроекта / строительства | Sonderprojektgeschwindigkeit (…) / Baugeschwindigkeit (…) | ваниль |
+| медпункт / дежурный пункт / выездная бригада | Sanitätsstelle / Bereitschaftsstelle / mobiles Team | наш |
+| участковый врач / районная сестра | Bezirksarzt / Bezirksschwester | наш |
+| тепловая сеть / насосная / сменный журнал / ведомость заселения | Wärmenetz / Pumpwerk / Schichtbuch / Belegungsliste | наш |
+| совхоз / хозрасчёт / фабричный комитет | Sowchose / wirtschaftliche Rechnungsführung / Fabrikkomitee | наш |
+| Приморье, Бобруйск, Псков, Луга | Primorje, Babrujsk, Pskow, Luga | ваниль |
+| Жуков, Рокоссовский (в тексте) / в карточках | Schukow, Rokossowski / Georgy Zhukov, Konstantin Rokossovsky | текст — ваниль; карточки — Д-362 |
+
+Известные расхождения, которые решают читатели сверки или Борис: «Reisender»/«Zeitreisender» в родовой форме; «Komplex» (наши
+комплексы) рядом со «Standort» (ванильное название); Ulan Bator (карта) и Ulaanbaatar (тексты событий ванили); Kirgisistan
+(как в игре); «Rasse» в `PUSSR_fight_ethnic_discrimination_desc` (язык советской эпохи).
+
 ## Решения Бориса для немецкого
 
 Названия мест, имена и написание: как в ванильной немецкой игре (рекомендация, Борис не возразил, 14.12.2026). Русские

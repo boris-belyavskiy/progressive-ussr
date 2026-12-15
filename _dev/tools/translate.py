@@ -149,7 +149,8 @@ def problem(lang, ru, en, text):
         return f'число переносов строки другое (в исходном {ru.count(chr(10))}, в переводе {text.count(chr(10))})'
     if text.count('\\n') != ru.count('\\n') and text.count('\\n') != en.count('\\n'):  # the two signs \ and n: a line break of a replace text
         return f'число переносов «\\n» другое (в исходном {ru.count(chr(92) + "n")}, в переводе {text.count(chr(92) + "n")})'
-    if text.strip() == en.strip() and ' ' in en.strip() and len(en) > 30:
+    # a text that is only pieces of script and signs has nothing to translate: it equals the English one by nature
+    if text.strip() == en.strip() and ' ' in en.strip() and len(en) > 30 and LETTERS.search(TOKENS.sub('', ru)):
         return 'перевод совпадает с английским текстом'
     if len(text) > 1.5 * len(ru) + 10:
         return f'перевод длиннее русского текста больше чем в полтора раза ({len(text)} знаков против {len(ru)})'
@@ -323,6 +324,36 @@ def cmd_check(_a):
         print('ОШИБКА: ' + line)
     print(f'ошибок: {len(errors)}, заметок: {len(notes)}')
     if errors:
+        raise SystemExit(1)
+
+
+NUMBER = re.compile(r'\d+(?:[.,]\d+)?')
+
+
+def numbers_of(text):
+    """The numbers of a text as a multiset, a decimal comma and a decimal point alike; the pieces of script are not counted."""
+    return collections.Counter(m.replace(',', '.') for m in NUMBER.findall(TOKENS.sub(' ', text)))
+
+
+def cmd_numbers(a):
+    """The numbers of every accepted translation against the Russian text (`put` does not compare them): a number that is not
+    in the translation, or one that is new. A text whose numbers equal the English ones but not the Russian ones is a note: the
+    Russian text may differ from the English on purpose or by mistake (rules/translations.md)."""
+    need_lang(a.lang)
+    bad = []
+    for module, key, ru, en, text, status in state(a.lang):
+        if status != 'done':
+            continue
+        want, got = numbers_of(ru), numbers_of(text)
+        if want != got:
+            lost = ' '.join(sorted((want - got).elements()))
+            extra = ' '.join(sorted((got - want).elements()))
+            kind = 'как в английском' if got == numbers_of(en) else 'ошибка'
+            bad.append((kind, key, lost, extra))
+    for kind, key, lost, extra in sorted(bad):
+        print(f'{kind}: {key}' + (f'; нет в переводе: {lost}' if lost else '') + (f'; лишнее: {extra}' if extra else ''))
+    print(f'{a.lang}: чисел не совпало в {len(bad)} строках')
+    if any(k == 'ошибка' for k, *_x in bad):
         raise SystemExit(1)
 
 
@@ -761,6 +792,7 @@ def main():
             p.add_argument('phrase')
             p.add_argument('--limit', type=int, default=12)
     sub.add_parser('check')
+    sub.add_parser('numbers', help='the numbers of the accepted translations of a language against the Russian text').add_argument('lang')
     s = sub.add_parser('audit', help='the English text against the Russian one (built files)')
     s.add_argument('--portions', type=float, help='cut into portions of about this many thousand signs (RU + EN)')
     s.add_argument('--dump', type=int, help='the text of this portion (with --portions N: the same cut)')
@@ -776,7 +808,7 @@ def main():
     s.add_argument('--width', type=int, default=200, help='signs of a text with --verbose')
     a = ap.parse_args()
     {'status': cmd_status, 'start': cmd_start, 'todo': cmd_todo, 'put': cmd_put, 'vanilla': cmd_vanilla,
-     'check': cmd_check, 'audit': cmd_audit}[a.cmd](a)
+     'check': cmd_check, 'numbers': cmd_numbers, 'audit': cmd_audit}[a.cmd](a)
 
 
 if __name__ == '__main__':
