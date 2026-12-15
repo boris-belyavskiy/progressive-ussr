@@ -1839,6 +1839,18 @@ def main():
             err(f'loc {lang}: missing key {k}')
     for k in sorted((set(loc['russian']) ^ set(loc['english'])) - replaced):
         warn(f'loc key only in one language: {k}')
+    # the English text against the Russian one: what a program can decide alone (translate.py audit, rules/translations.md,
+    # 14.12.2026): Russian letters, an empty text, the pieces of script, the colour marks and the line breaks. The rest
+    # (numbers, equal texts, he/she, signs, repeats) stays with `translate.py audit`: a reader decides it
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    import translate as TR
+    ru_rows, en_rows = TR.own_rows('russian'), TR.own_rows('english')
+    for key, (line_no, raw, _section, loc_file) in en_rows.items():
+        if key not in ru_rows:
+            continue
+        for group, detail in TR.row_flags(key, TR.unesc(ru_rows[key][1]), TR.unesc(raw)):
+            if group in ('cyr', 'empty', 'pieces', 'colour', 'newline'):
+                err(f'english text {key} (localisation/{loc_file}:{line_no}): {TR.GROUPS[group]}' + (f' ({detail})' if detail else ''))
     generated = re.compile(r'^PUSSR_(ch_\d+|key_\d+|macro_[a-z_]+)$')  # picked by generated scripts
     unused = sorted(k for k in loc['russian']
                     if k not in need and k not in replaced and not k.endswith('_desc') and not generated.match(k))

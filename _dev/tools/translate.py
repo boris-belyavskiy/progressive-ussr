@@ -7,7 +7,7 @@
     py -I -X utf8 _dev/tools/translate.py vanilla german "Пятилетний план"   the game's own wording
     py -I -X utf8 _dev/tools/translate.py check                           every stored translation once more
     py -I -X utf8 _dev/tools/translate.py audit                           the English text against the Russian one
-    py -I -X utf8 _dev/tools/translate.py audit --portions 25             the portions for the readers (RU+EN, thousand signs)
+    py -I -X utf8 _dev/tools/translate.py audit --portions 32             the portions for the readers (RU+EN, thousand signs)
     py -I -X utf8 _dev/tools/translate.py audit --dump 3 --out f.txt      one portion as text for a reader
     py -I -X utf8 _dev/tools/translate.py audit --names --out f.txt       the short names, for the glossary
     py -I -X utf8 _dev/tools/translate.py audit --proposals f.json        check proposed English texts {"KEY": "text"}
@@ -299,7 +299,7 @@ def cmd_check(_a):
 
 
 # ---------------------------------------------------------------- audit: the English text against the Russian one
-# (project-architect and architect, 14.12.2026; rules: _dev/rules/translations.md, "Английский текст"). The script reads
+# (project-architect and architect, 14.12.2026; rules: _dev/rules/translations.md, "Сверка языка с образцом"). English only for now. The script reads
 # the BUILT files localisation/russian and localisation/english (line N of the one is line N of the other), finds what a
 # program can see, and cuts the rest into portions for readers. Run make_loc.py and build.py first.
 LOC_DIR = os.path.join(P.MOD, 'localisation')
