@@ -65,8 +65,8 @@
   `common/scripted_effects/PUSSR_generated_effects.txt`, `common/scripted_localisation/PUSSR_generated_scripted_loc.txt`,
   `common/decisions/PUSSR_generated_decisions.txt` — вербовка по зонам, террор по макрорегионам, метки на карте,
   строка «Территория оппозиции», копии девяти ванильных миссий «Сталин проводит свой фокус».
-- Из `PUSSR_identity.py`: `interface/PUSSR_identity.gui` (четыре окна: образ, `PUSSR_name_window`, `PUSSR_name_window_ext` для немецкого (число раскладки 3), `PUSSR_name_window_es` для испанского (число 5)),
-  `common/scripted_guis/PUSSR_identity_scripted_gui.txt` (три скриптовых окна имени, 14.12.2026 и 15.12.2026),
+- Из `PUSSR_identity.py`: `interface/PUSSR_identity.gui` (пять окон: образ, `PUSSR_name_window`, `PUSSR_name_window_ext` для немецкого (число раскладки 3), `PUSSR_name_window_es` для испанского (число 5), `PUSSR_name_window_pt` для португальского (число 7)),
+  `common/scripted_guis/PUSSR_identity_scripted_gui.txt` (четыре скриптовых окна имени, 14.12.2026 и 15.12.2026),
   `common/scripted_localisation/PUSSR_generated_name_loc.txt`, `interface/PUSSR_portraits.gfx`,
   `interface/PUSSR_goals.gfx`, `interface/PUSSR_decisions.gfx`, `interface/PUSSR_identity.gfx`.
 - Для каждого начатого языка (`translate.py start`, 14.12.2026): `localisation/<язык>/PUSSR_l_<язык>.yml` (`make_loc.py`) и
