@@ -27,6 +27,7 @@ How it is laid out (project-architect, 2026-12-14; rules for the translator: _de
 """
 import argparse
 import collections
+import functools
 import glob
 import hashlib
 import importlib
@@ -50,9 +51,22 @@ LOC_LINE = re.compile(r'^\s*([\w.\-]+):\d*\s*"(.*)"\s*(?:#.*)?$')
 # Keys whose text is data, not wording: the letters of the alias (Cyrillic -> Latin, ъ and ь -> nothing), the keys of the
 # keyboard, the number of its layout (rules/translations.md). `todo` does not offer them, `audit` does not judge them.
 DATA_KEYS = re.compile(r'^PUSSR_(?:ch_\w+|key_\d+|key_lang_to_(?:native|lat)|key_hyphen|key_apostrophe|kb_native_id)$')
-# A substitution that exists in the Russian text only: [FROM.GetNameRuGen] and the like lead to keys that only the Russian
-# localisation has (RU_LOCKEYS_l_russian.yml). The text of any other language must not have them (14.12.2026).
-RU_ONLY = re.compile(r'Get\w*Ru\w*\]$')
+# The forms of a country that only one language of the game has (15.12.2026, project-architect). `file` is the game's own
+# file of the grammar of countries (common/scripted_localisation) and `own` picks its calls by name: they show a text in
+# that language only, so no other language may have them ([FROM.GetNameRuGen] leads to keys of RU_LOCKEYS_l_russian.yml).
+# A language with a row here may use its forms where the English text names a country with GetNameDef or GetAdjective
+# (that is how a country is told from a state): `lead` are the articles that stand right before [S.GetName], `nolen` do
+# not count in the length. A new language needs a row only if the game has a grammar file for it.
+GRAMMAR = {
+    'russian': {'file': '00_scripted_localisation_countries_RU_loc.txt', 'own': r'Get\w+'},
+    'french': {'file': 'FR_SCRIPTING_FULL_AUTOMATED.txt', 'own': r'Get(?:\w+NP(?:Cap)?|Adj[FM][SP])',
+               'lead': r'Get(?:LeLaL|DuDelaDel|DuDeD|AuAlaAl|AuEnA)NP(?:Cap)?', 'nolen': r'Get\w+NP(?:Cap)?'}}
+SAME_CALL = {'GetNameDefCap': 'GetNameDef', 'GetAdjectiveCap': 'GetAdjective'}  # the same in every language but Russian
+COUNTRY_ENGLISH = ('GetName', 'GetNameDef', 'GetAdjective')                     # how the English text names a country
+CALL = re.compile(r'^\[(?:(.*)\.)?(\w+)\]$')                                   # [scope.Call]
+# The typography of the game in a language: `put` sets it itself (a translator cannot see the sign), `check` guards it.
+# French: a no-break space before : ; ! ? and the closing quote, and after the opening one, as vanilla writes.
+TYPO = {'french': [(r' (?=[:;!?»])', ' '), (r'(?<=«) ', ' ')]}
 REPLACE_MODULE = 'PUSSR_replace'  # the pseudo source of the texts of the game that the mod writes again (see source())
 LABEL = {'german': 'DE', 'french': 'FR', 'spanish': 'ES', 'polish': 'PL', 'braz_por': 'PT', 'japanese': 'JA', 'korean': 'KO',
          'simp_chinese': 'ZH'}  # the label of the translated text in the portions of the readers (portions)
@@ -132,19 +146,111 @@ def texts(lang):
     return {key: text for _m, key, _ru, _en, text, _s in state(lang)}
 
 
+@functools.lru_cache(maxsize=None)
+def own_calls(lang):
+    """The names of the calls that only this language has (GRAMMAR), read from the game's file of its grammar."""
+    row = GRAMMAR.get(lang)
+    if not row:
+        return frozenset()
+    path = os.path.join(P.game_dir(), 'common', 'scripted_localisation', row['file'])
+    if not os.path.isfile(path):
+        raise SystemExit(f'translate.py: нет файла грамматики стран игры: {path}')
+    with open(path, encoding='utf-8-sig', errors='replace') as fh:
+        names = re.findall(r'(?m)^\s*name\s*=\s*(\w+)', fh.read())
+    return frozenset(n for n in names if re.fullmatch(row['own'], n))
+
+
+def foreign_calls(lang):
+    """The names of the calls that belong to the other languages: they show nothing in this one."""
+    return frozenset().union(*(own_calls(other) for other in GRAMMAR if other != lang)) - own_calls(lang)
+
+
+def split_call(token):
+    """(scope, name) of a [scope.Call] piece of script, (None, None) of any other piece."""
+    m = CALL.match(token)
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
+def calls(lang, text):
+    """The pieces of script of a text; the calls that mean the same (SAME_CALL) are made equal."""
+    out = []
+    for token in TOKENS.findall(text):
+        scope, name = split_call(token)
+        if name in SAME_CALL and lang != 'russian':
+            token = f'[{scope}.{SAME_CALL[name]}]' if scope else f'[{SAME_CALL[name]}]'
+        out.append(token)
+    return out
+
+
+def typo(lang, text):
+    """(the text with the typography of the language, the number of changes); the pieces of script are not touched."""
+    if lang not in TYPO:
+        return text, 0
+    parts, last, count = [], 0, 0
+    for m in list(TOKENS.finditer(text)) + [None]:
+        part = text[last:m.start() if m else len(text)]
+        for pattern, sign in TYPO[lang]:
+            part, n = re.subn(pattern, sign, part)
+            count += n
+        parts.append(part)
+        if m:
+            parts.append(m.group(0))
+            last = m.end()
+    return ''.join(parts), count
+
+
+def country_problem(lang, en_calls, got, want, text):
+    """For a language with its own forms of countries (GRAMMAR): why the calls of the text do not fit, or (got, want)
+    without the calls that name a country - the rest must be equal as in any language."""
+    row, own = GRAMMAR[lang], own_calls(lang)
+    countries = {split_call(t)[0] for t in en_calls if split_call(t)[1] in ('GetNameDef', 'GetAdjective')}
+    forms = own | set(COUNTRY_ENGLISH)
+
+    def of_country(token):
+        scope, name = split_call(token)
+        return scope in countries and name in forms
+
+    for token in got:
+        scope, name = split_call(token)
+        if name in own and scope not in countries:
+            return f'форма страны {token}: у этой области в английском тексте нет GetNameDef или GetAdjective', None, None
+    named = {split_call(t)[0] for t in got if of_country(t)}
+    if named != {split_call(t)[0] for t in en_calls if of_country(t)}:
+        return 'названы не те страны, что в английском тексте', None, None
+    for m in TOKENS.finditer(text):
+        scope, name = split_call(m.group(0))
+        if scope and re.fullmatch(row['lead'], name) \
+                and not re.match(r'[\s ]*(?:§[^!])?\[%s\.GetName\]' % re.escape(scope), text[m.end():]):
+            return f'артикль {m.group(0)} стоит только прямо перед [{scope}.GetName]', None, None
+    rest = collections.Counter(t for t in got.elements() if not of_country(t))
+    return None, rest, collections.Counter(t for t in want.elements() if not of_country(t))
+
+
 def problem(lang, ru, en, text):
     """Why this translation cannot be accepted, or None."""
     if not text or not text.strip():
         return 'пустой перевод'
-    got = collections.Counter(TOKENS.findall(text))
-    # the pieces of script of the Russian text, but not the Russian-only substitutions: the other languages follow the English
-    want_ru = collections.Counter(t for t in TOKENS.findall(ru) if lang == 'russian' or not RU_ONLY.search(t))
-    if got != want_ru and got != collections.Counter(TOKENS.findall(en)):
-        want = want_ru
-        lost = ' '.join(sorted((want - got).elements()))
-        extra = ' '.join(sorted((got - want).elements()))
+    other = foreign_calls(lang)
+    for token in TOKENS.findall(text):
+        if split_call(token)[1] in other:
+            return f'подстановка другого языка: {token}'
+    got = collections.Counter(calls(lang, text))
+    # the pieces of script of the Russian text, but not the substitutions of the Russian game: the other languages follow the English
+    want_ru = collections.Counter(t for t in calls(lang, ru) if split_call(t)[1] not in other)
+    en_calls = calls(lang, en)
+    want_en = collections.Counter(en_calls)
+    if 'lead' in GRAMMAR.get(lang, {}):
+        why, got_rest, want_rest = country_problem(lang, en_calls, got, want_en, text)
+        if why:
+            return why
+        got, want_en, want_ru = got_rest, want_rest, want_rest
+    if got != want_ru and got != want_en:
+        lost = ' '.join(sorted((want_ru - got).elements()))
+        extra = ' '.join(sorted((got - want_ru).elements()))
         return 'куски скрипта не совпадают с исходным текстом' + (f'; потеряно: {lost}' if lost else '') \
             + (f'; лишнее: {extra}' if extra else '')
+    if typo(lang, text)[1]:
+        return 'поставьте неразрывный пробел перед : ; ! ? » и после « (это делает put)'
     if CYRILLIC.search(TOKENS.sub('', text)):
         return 'в переводе остались русские буквы'
     if text.count('\n') != ru.count('\n') and text.count('\n') != en.count('\n'):
@@ -154,8 +260,11 @@ def problem(lang, ru, en, text):
     # a text that is only pieces of script and signs has nothing to translate: it equals the English one by nature
     if text.strip() == en.strip() and ' ' in en.strip() and len(en) > 30 and LETTERS.search(TOKENS.sub('', ru)):
         return 'перевод совпадает с английским текстом'
-    if len(text) > 1.5 * len(ru) + 10:
-        return f'перевод длиннее русского текста больше чем в полтора раза ({len(text)} знаков против {len(ru)})'
+    nolen = GRAMMAR.get(lang, {}).get('nolen')
+    size = len(text) if not nolen else len(TOKENS.sub(
+        lambda m: '' if re.fullmatch(nolen, split_call(m.group(0))[1] or '') else m.group(0), text))
+    if size > 1.5 * len(ru) + 10:
+        return f'перевод длиннее русского текста больше чем в полтора раза ({size} знаков против {len(ru)})'
     return None
 
 
@@ -270,17 +379,21 @@ def cmd_put(a):
         raise SystemExit('Файл должен быть объектом JSON: {"КЛЮЧ": "перевод", ...}')
     src = source()
     owner = {key: (module, ru, en) for module, rows in src.items() for key, ru, en in rows}
-    changed, bad = collections.defaultdict(dict), []
+    changed, bad, fixed = collections.defaultdict(dict), [], 0
     for key, text in batch.items():
         if key not in owner:
             bad.append(f'{key}: такого ключа в текстах мода нет')
             continue
         module, ru, en = owner[key]
-        why = problem(a.lang, ru, en, text if isinstance(text, str) else '')
+        text, n = typo(a.lang, text) if isinstance(text, str) else ('', 0)
+        fixed += n
+        why = problem(a.lang, ru, en, text)
         if why:
             bad.append(f'{key}: {why}')
             continue
         changed[module][key] = {'src': digest(ru), 'text': text}
+    if fixed:
+        print(f'типографика языка: неразрывных пробелов поставлено {fixed}')
     if a.check:  # a trial: what would be accepted, nothing written (a translator checks his answer so)
         print(f'пробный приём: принято бы {sum(len(v) for v in changed.values())}; отклонено {len(bad)}; ничего не записано')
         for line in bad:
@@ -396,7 +509,7 @@ LOC_DIR = os.path.join(P.MOD, 'localisation')
 LETTERS = re.compile(r'[A-Za-zА-Яа-яЁё]')
 NUMBER = re.compile(r'\d+(?:[.,]\d+)?')
 PRONOUN = re.compile(r'\b(?:he|she|his|her|hers|him|himself|herself)\b', re.I)
-COUNTRY_CALL = re.compile(r'\.Get(?:NameRu\w*|NameDef|Name|AdjRuLower|Adjective\w*)\]')  # the same thing in two languages
+COUNTRY_CALL = re.compile(r'\.Get(?:NameRu\w*|NameDef(?:Cap)?|Name|AdjRuLower|Adjective\w*)\]')  # the same thing in two languages
 ODD_MARKS = re.compile(r'[«»„“”—–№]|\d,\d{1,2}(?!\d)')  # Russian typography in an English text
 GROUPS = collections.OrderedDict([
     ('cyr', 'русские буквы в английском тексте'),

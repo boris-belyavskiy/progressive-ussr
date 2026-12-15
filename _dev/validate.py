@@ -1233,9 +1233,10 @@ def check_translations():
         # the file of a language has every key of the English one (a language without a key shows the key itself, 14.12.2026)
         if set(re.findall(r'(?m)^ ([\w.\-]+):\d* ', text)) != english_keys:
             err(f'{rel(path)} has other keys than the English file: run make_loc.py')
-        # [FROM.GetNameRuGen] and the like lead to keys that only the Russian localisation has
-        if re.search(r'Get\w*Ru\w*\]', text):
-            err(f'{rel(path)} has a substitution that only the Russian game has ([...GetName...Ru...])')
+        # the forms of a country that only one language has ([FROM.GetNameRuGen], [FROM.GetDuDelaDelNP]) show nothing elsewhere
+        other = re.search(r'\.(?:%s)\]' % '|'.join(sorted(translate.foreign_calls(lang))), text)
+        if other:
+            err(f'{rel(path)} has a substitution that only another language of the game has ({other.group(0)})')
         # the screen of 1939: without the replace file the game shows its own text of the language (the Soviet Union of Stalin)
         import PUSSR_loc_start as LST
         rep = os.path.join(MOD, 'localisation', lang, 'replace', f'PUSSR_vanilla_fixes_l_{lang}.yml')
