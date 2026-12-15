@@ -29,11 +29,11 @@ REPLACE_VANILLA = {
             "The democratic Soviet opposition peacefully removed Stalin after the Supreme Soviet elections. The country is recovering from the Great Terror: famine and shortages are forgotten thanks to broad reforms. Soviet military experts helped defeat the fascists in Spain.\\n\\n"
             'The borders are restless: the Sino-Japanese War rages in the East, and in Europe a conflict between Germany and Poland draws near. The USSR must reform its army and find allies against the fascists, while the Politburo hopes to widen its influence through secret deals with Germany.',
         'SPAIN_BLITZKRIEG_DESC':
-            'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
-            'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'
-            '\\n\\nBut the victory is fragile. The balance between the democrats and the communists in the government is '
-            'delicate: the alliance born of the war against fascism rests on a common enemy. The country is drained, its '
-            'industry and army are in ruins, and Europe is already preparing for a new and far bloodier war. The Republic '
+            'The civil war has ended with the victory of the Republic. Soviet help - advisors, arms and volunteers - was '
+            'enough to stop the Nationalists, and the government of Azaña has held the country together.'
+            '\\n\\nBut the victory is fragile. The balance between democrats and communists is '
+            'delicate: the alliance born of the war on fascism rests on a common enemy. The country is drained, its '
+            'industry and army in ruins, and Europe is preparing for a new, far bloodier war. The Republic '
             'must heal its wounds without letting its coalition partners tear it apart.',
     },
 }

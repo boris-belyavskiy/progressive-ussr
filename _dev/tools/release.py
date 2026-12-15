@@ -138,10 +138,16 @@ def cmd_check(a):
     mech = sum(1 for status, cells, _p in R.rows('questions', with_archive=False)
                if status == 'открыто' and cells.get('механика', '').lower().startswith('да'))
     say(mech == 0, f'открытых вопросов, от которых зависит механика: {mech}', soft=True)
+    english_only = []
     for lang in T.started():
         st = [s for *_x, s in T.state(lang)]
         rest = st.count('stale') + st.count('missing')
+        if st.count('done') == 0 and rest:  # nothing translated: the file holds the English text on purpose (Д-376, 14.12.2026)
+            english_only.append(lang)
+            continue
         say(rest == 0, f'перевод {lang}: не переведено или устарело {rest} (в игре там английский текст)', soft=True)
+    if english_only:
+        say(True, 'языки с английским текстом вместо перевода (решение автора 14.12.2026, Д-376): ' + ', '.join(english_only))
     rest = [lang for lang in T.LANGS if lang not in T.started()]
     if rest:
         say(False, 'языки без файла текстов мода (игрок увидит то, что игра показывает без перевода): '
