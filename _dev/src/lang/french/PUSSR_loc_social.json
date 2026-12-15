@@ -1,0 +1,146 @@
+{
+ "PUSSR_society_of_solidarity": {
+  "src": "fa7a4861eb",
+  "text": "Société de solidarité"
+ },
+ "PUSSR_gender_equality": {
+  "src": "0928910552",
+  "text": "Égalité des sexes"
+ },
+ "PUSSR_democratise_trade_unions": {
+  "src": "1d31a9a152",
+  "text": "Démocratiser les syndicats"
+ },
+ "PUSSR_fight_ethnic_discrimination": {
+  "src": "51e4dcebd1",
+  "text": "Combattre la discrimination nationale"
+ },
+ "PUSSR_humanities_education_reform": {
+  "src": "743d8d396e",
+  "text": "Réforme de l'enseignement des humanités"
+ },
+ "PUSSR_freedom_of_conscience": {
+  "src": "8783a7ec48",
+  "text": "Liberté de conscience"
+ },
+ "PUSSR_freedom_of_the_press": {
+  "src": "2bf262cead",
+  "text": "Liberté de la presse"
+ },
+ "PUSSR_cultural_hegemony": {
+  "src": "3c987e81e7",
+  "text": "Lutte pour l'hégémonie culturelle"
+ },
+ "PUSSR_factory_committees_law": {
+  "src": "b6dd235b56",
+  "text": "Loi sur les comités d'usine"
+ },
+ "PUSSR_soviet_solidarity": {
+  "src": "b47e6209a4",
+  "text": "Solidarité soviétique"
+ },
+ "PUSSR_solidarity_intro": {
+  "src": "fa7d0bb9d7",
+  "text": "L'esprit national §Y$PUSSR_soviet_solidarity$§! change :"
+ },
+ "PUSSR_solidarity_unions_tt": {
+  "src": "68bf4247cf",
+  "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Limite de productivité : §G+5%§!"
+ },
+ "PUSSR_solidarity_hegemony_tt": {
+  "src": "78ee2e82bd",
+  "text": "$PUSSR_solidarity_intro$\nPostes d'agents : §G+1§!"
+ },
+ "PUSSR_equality_plan_tt": {
+  "src": "857b24f8b5",
+  "text": "$SOV_modify_fyp_ns_intro$\n£prod_eff Gain de productivité : §G+5%§!"
+ },
+ "PUSSR_union_organizer": {
+  "src": "c4b2026d04",
+  "text": "Organisateur syndical"
+ },
+ "PUSSR_union_tomsky_needed": {
+  "src": "8045e56332",
+  "text": "§Y$SOV_mikhail_tomsky$§! rejoint les conseillers"
+ },
+ "PUSSR_union_smirnov_needed": {
+  "src": "3e258c8f33",
+  "text": "Sans Tomski : §Y$SOV_ivan_smirnov$§! rejoint les conseillers"
+ },
+ "PUSSR_union_voznesensky_needed": {
+  "src": "253c1083cf",
+  "text": "Sans Tomski ni Smirnov : §Y$SOV_nikolay_voznesensky$§! rejoint les conseillers"
+ },
+ "PUSSR_union_nobody_left": {
+  "src": "c8198184d8",
+  "text": "§RNi Tomski, ni Smirnov, ni Voznessenski ne restent§!"
+ },
+ "PUSSR_cultural_integration": {
+  "src": "acf23c10d8",
+  "text": "Intégration culturelle soviétique"
+ },
+ "PUSSR_cultural_integration_unlocked_tt": {
+  "src": "117e977268",
+  "text": "Déverrouille la loi d'occupation §Y$PUSSR_cultural_integration$§!"
+ },
+ "PUSSR_hegemony_opinion_tt": {
+  "src": "04bc19cc94",
+  "text": "Tous les pays : leur opinion de nous §G+40§!"
+ },
+ "PUSSR_cultural_hegemony_opinion": {
+  "src": "4aa7dee230",
+  "text": "Hégémonie culturelle de l'URSS"
+ },
+ "PUSSR_party_management_reform": {
+  "src": "397886f43f",
+  "text": "Réforme de la direction du Parti"
+ },
+ "PUSSR_wartime_protocols": {
+  "src": "02cff864b8",
+  "text": "Protocoles de travail en temps de guerre"
+ },
+ "PUSSR_open_sessions": {
+  "src": "da675f66ca",
+  "text": "Instaurer des séances publiques"
+ },
+ "PUSSR_secretary_intro": {
+  "src": "b89eb1506d",
+  "text": "Le trait §Y$PUSSR_secretary_for_political_work$§! change :"
+ },
+ "PUSSR_secretary_4_tt": {
+  "src": "ce6a6ec1d7",
+  "text": "$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0,1%§!"
+ },
+ "PUSSR_secretary_peace_tt": {
+  "src": "92081bdb81",
+  "text": "Coût des exigences à la conférence de paix : §G-10%§!"
+ },
+ "PUSSR_party_campaigns_4_tt": {
+  "src": "df41158ab1",
+  "text": "Campagnes du Politburo menées : §Y[?PUSSR_party_campaigns_done]§! sur §Y4§!"
+ },
+ "PUSSR_party_campaigns_8_tt": {
+  "src": "3ae1180fb4",
+  "text": "Campagnes du Politburo menées : §Y[?PUSSR_party_campaigns_done]§! sur §Y8§!"
+ },
+ "PUSSR_propaganda_regional_complaints": {
+  "src": "6f18919901",
+  "text": "Le Politburo répond aux requêtes des régions"
+ },
+ "PUSSR_propaganda_regional_complaints_desc": {
+  "src": "f92207fc7e",
+  "text": "Les membres du Politburo viennent dans les usines et répondent eux-mêmes aux ouvriers."
+ },
+ "PUSSR_propaganda_army_review": {
+  "src": "856ff783cf",
+  "text": "Le Politburo passe les troupes en revue"
+ },
+ "PUSSR_propaganda_army_review_desc": {
+  "src": "c76104dadb",
+  "text": "Les membres du Politburo visitent les unités et parlent aux soldats."
+ },
+ "PUSSR_propaganda_ministry_disputes": {
+  "src": "f733f6af62",
+  "text": "Le Politburo remet les ministères en ordre"
+ }
+}

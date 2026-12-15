@@ -1,0 +1,722 @@
+{
+ "PUSSR_civilian_attache_corps": {
+  "src": "9ce2048e11",
+  "text": "Élargir le corps des attachés civils"
+ },
+ "PUSSR_intelligence_network": {
+  "src": "b61e8b4a43",
+  "text": "Étendre le réseau de renseignement"
+ },
+ "PUSSR_strategic_security": {
+  "src": "fcb363d6cb",
+  "text": "Miser sur la sécurité stratégique"
+ },
+ "PUSSR_integrate_mongolia": {
+  "src": "bd715e352a",
+  "text": "Intégrer la Mongolie"
+ },
+ "PUSSR_investments_for_bases": {
+  "src": "6de2c37609",
+  "text": "Des investissements contre des bases"
+ },
+ "PUSSR_science_culture_grants": {
+  "src": "24822d936b",
+  "text": "Bourses pour la science et la culture"
+ },
+ "PUSSR_liberation_training": {
+  "src": "fe47a0db48",
+  "text": "Former les mouvements de libération"
+ },
+ "PUSSR_liberation_supplies": {
+  "src": "4d79e644b0",
+  "text": "Ressources aux mouvements de libération"
+ },
+ "PUSSR_military_cooperation": {
+  "src": "52432fcf85",
+  "text": "Programme de coopération militaire"
+ },
+ "PUSSR_economic_integration": {
+  "src": "f497635255",
+  "text": "Programme d'intégration économique"
+ },
+ "PUSSR_internationalist_volunteers": {
+  "src": "cead511c51",
+  "text": "École de volontaires internationalistes"
+ },
+ "PUSSR_integration_protocols": {
+  "src": "98fc50732d",
+  "text": "Protocoles d'intégration standardisés"
+ },
+ "PUSSR_internationalise_experience": {
+  "src": "5398a638cb",
+  "text": "Internationaliser l'expérience soviétique"
+ },
+ "PUSSR_comintern_intro": {
+  "src": "a7df3990b4",
+  "text": "L'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! change :"
+ },
+ "PUSSR_comintern_line_opinion": {
+  "src": "42b25241ac",
+  "text": "Pays communistes : leur opinion de nous §G+25§!\n"
+ },
+ "PUSSR_ci_attaches_tt": {
+  "src": "53d308f1a4",
+  "text": "$PUSSR_comintern_intro$\nPostes d'agents : §G+1§!"
+ },
+ "PUSSR_family_of_nations": {
+  "src": "b31dd386f3",
+  "text": "Une seule famille de peuples"
+ },
+ "PUSSR_ci_family_tt": {
+  "src": "249693e0af",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+ },
+ "PUSSR_integration_category": {
+  "src": "b6a841b61a",
+  "text": "Intégration internationale"
+ },
+ "PUSSR_ci_integrate_nation": {
+  "src": "d800fa67ae",
+  "text": "Intégrer le peuple : [FROM.GetName]"
+ },
+ "PUSSR_ci_integrate_nation_tt": {
+  "src": "8c5f967682",
+  "text": "Les États où vit le peuple §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des territoires nationaux de l'URSS."
+ },
+ "PUSSR_ci_buyout_unlocked_tt": {
+  "src": "3d0c06f6f9",
+  "text": "Déverrouille la décision §Y« Racheter un État stratégique »§!"
+ },
+ "PUSSR_ci_support_unlocked_tt": {
+  "src": "1f24930ace",
+  "text": "Déverrouille la décision §Y« Soutenir l'influence soviétique »§!"
+ },
+ "PUSSR_ci_resistance_unlocked_tt": {
+  "src": "9e1d983faf",
+  "text": "Déverrouille la décision §Y« Soutenir la résistance nationale »§!"
+ },
+ "PUSSR_ci_weapons_unlocked_tt": {
+  "src": "689456fcf7",
+  "text": "Déverrouille la décision §Y« Armer la résistance »§!"
+ },
+ "PUSSR_ci_bases_unlocked_tt": {
+  "src": "66793ded48",
+  "text": "Déverrouille la décision §Y« Installer des bases militaires »§!"
+ },
+ "PUSSR_ci_pressure_unlocked_tt": {
+  "src": "ac5c199ad7",
+  "text": "Déverrouille la décision §Y« Faire pression sur le gouvernement »§!"
+ },
+ "PUSSR_ci_invite_unlocked_tt": {
+  "src": "dd6bd4780e",
+  "text": "Déverrouille la décision §Y« Inviter au Komintern »§!"
+ },
+ "PUSSR_ci_comecon_unlocked_tt": {
+  "src": "9e5286e868",
+  "text": "Déverrouille la décision §Y« Inviter au Comecom »§!"
+ },
+ "PUSSR_ci_integration_unlocked_tt": {
+  "src": "a93395e741",
+  "text": "Déverrouille la décision §Y« Inviter à l'intégration »§!"
+ },
+ "PUSSR_ci_sovietise_unlocked_tt": {
+  "src": "baa4f6e1a0",
+  "text": "Déverrouille la décision §Y« Soviétiser l'économie »§!"
+ },
+ "PUSSR_ci_slot_o1": {
+  "src": "de882313a8",
+  "text": "Influence ouverte 1"
+ },
+ "PUSSR_ci_slot_o2": {
+  "src": "188d545ff7",
+  "text": "Influence ouverte 2"
+ },
+ "PUSSR_ci_slot_o3": {
+  "src": "cb059b175a",
+  "text": "Influence ouverte 3"
+ },
+ "PUSSR_ci_slot_c1": {
+  "src": "9a1ff3361f",
+  "text": "Influence secrète 1"
+ },
+ "PUSSR_ci_slot_c2": {
+  "src": "f8f1d6e0b6",
+  "text": "Influence secrète 2"
+ },
+ "PUSSR_ci_slot_s1": {
+  "src": "d4fab13964",
+  "text": "Sécurité"
+ },
+ "PUSSR_ci_stat_opinion": {
+  "src": "5b23cb6640",
+  "text": "Leur opinion de nous :\n§Y[?THIS.opinion@SOV|+0]§!"
+ },
+ "PUSSR_ci_stat_power": {
+  "src": "d35dd59d60",
+  "text": "Notre puissance face à la leur :\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+ },
+ "PUSSR_ci_stat_resistance": {
+  "src": "991bbd2b49",
+  "text": "Cible de résistance :\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
+ },
+ "PUSSR_ci_stat_claims": {
+  "src": "e9bf057ed7",
+  "text": "Nombre de revendications :\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+ },
+ "PUSSR_ci_stat_opinion_s": {
+  "src": "77a819a515",
+  "text": "Leur opinion de nous :\n§Y[?THIS.opinion@SOV|+0]§!"
+ },
+ "PUSSR_ci_stat_power_s": {
+  "src": "b581e72a00",
+  "text": "Puissance face à eux :\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+ },
+ "PUSSR_ci_stat_claims_s": {
+  "src": "623b3bae84",
+  "text": "Revendications :\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+ },
+ "PUSSR_ci_pick_nation_button": {
+  "src": "0533a30ebc",
+  "text": "Choisir un peuple"
+ },
+ "PUSSR_ci_nation_wait": {
+  "src": "d3cdbac0b9",
+  "text": "Les peuples apparaîtront sur la carte dans un jour"
+ },
+ "PUSSR_ci_picking_nation_hint": {
+  "src": "4b7d704d9e",
+  "text": "Sur la carte, cliquez sur un État du peuple voulu."
+ },
+ "PUSSR_ci_nation_flag_tt": {
+  "src": "1a9a114937",
+  "text": "§Y[THIS.GetName]§!\nCliquez pour changer la cible du soutien"
+ },
+ "PUSSR_ci_stat_compliance": {
+  "src": "bed129caca",
+  "text": "Accommodement : §Y[?THIS.PUSSR_ci_nat_comp|0]%§!"
+ },
+ "PUSSR_ci_stat_people_resistance": {
+  "src": "b3bf736c46",
+  "text": "Résistance : §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
+ },
+ "PUSSR_ci_pick_nation": {
+  "src": "0533a30ebc",
+  "text": "Choisir un peuple"
+ },
+ "PUSSR_ci_pick_nation_desc": {
+  "src": "2048f378e0",
+  "text": "Le peuple de cet État occupera l'emplacement de soutien."
+ },
+ "PUSSR_ci_weapons_cd_tt": {
+  "src": "d02e15e740",
+  "text": "Au moins §Y14§! jours se sont écoulés depuis la dernière livraison d'armes à ce peuple"
+ },
+ "PUSSR_ci_confirm_title_influence": {
+  "src": "648e8241ca",
+  "text": "Changer la cible de l'influence"
+ },
+ "PUSSR_ci_confirm_title_support": {
+  "src": "d4c45ee3dc",
+  "text": "Changer la cible du soutien"
+ },
+ "PUSSR_ci_confirm_text_support": {
+  "src": "ae4abf3e62",
+  "text": "Voulez-vous vraiment cesser de soutenir §Y[?PUSSR_ci_confirm.GetNameDef]§! ?"
+ },
+ "PUSSR_ci_cancel_button": {
+  "src": "716e5371c7",
+  "text": "Annuler le choix"
+ },
+ "PUSSR_ci_picking_hint": {
+  "src": "ef4fc3d157",
+  "text": "Sur la carte, cliquez sur l'icône de la capitale du pays voulu."
+ },
+ "PUSSR_ci_flag_tt": {
+  "src": "56b5942e60",
+  "text": "§Y[THIS.GetName]§!\nCliquez pour retirer le pays de l'emplacement"
+ },
+ "PUSSR_ci_yes_button": {
+  "src": "8d2fab2d12",
+  "text": "Oui"
+ },
+ "PUSSR_ci_no_button": {
+  "src": "f82a821941",
+  "text": "Non"
+ },
+ "PUSSR_ci_pick_open": {
+  "src": "eaa06de8ae",
+  "text": "Placer sous influence ouverte : [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_covert": {
+  "src": "5895f7042a",
+  "text": "Placer sous influence secrète : [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_security": {
+  "src": "602260628d",
+  "text": "Placer sous audit de sécurité : [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_open_desc": {
+  "src": "32bfa1773d",
+  "text": "§Y[FROM.Owner.GetNameDefCap]§! occuper[FROM.Owner.GetAOntNP] un emplacement d'influence ouverte."
+ },
+ "PUSSR_ci_pick_covert_desc": {
+  "src": "52975808ca",
+  "text": "§Y[FROM.Owner.GetNameDefCap]§! occuper[FROM.Owner.GetAOntNP] un emplacement d'influence secrète."
+ },
+ "PUSSR_ci_pick_security_desc": {
+  "src": "b979f66140",
+  "text": "§Y[FROM.Owner.GetNameDefCap]§! occuper[FROM.Owner.GetAOntNP] l'emplacement d'audit de sécurité."
+ },
+ "PUSSR_ci_support_influence": {
+  "src": "9777407d88",
+  "text": "Soutenir l'influence soviétique"
+ },
+ "PUSSR_ci_rate_bases": {
+  "src": "a73d7e145b",
+  "text": "§G0,3§! par jour (nos bases y sont)"
+ },
+ "PUSSR_ci_rate_plain": {
+  "src": "654a06cbcd",
+  "text": "§G0,15§! par jour (deux fois plus vite avec nos bases)"
+ },
+ "PUSSR_ci_buyout_wait_tt": {
+  "src": "d74a12c191",
+  "text": "Le pays n'a pas refusé de nous vendre un État ces §Y180§! derniers jours"
+ },
+ "PUSSR_ci_revision_one_tt": {
+  "src": "c4699d0ab8",
+  "text": "Aucune autre revendication n'est en préparation"
+ },
+ "PUSSR_ci_support_dynamic_modifier": {
+  "src": "199d8d3bf9",
+  "text": "Influence soviétique"
+ },
+ "PUSSR_ci_cc_c1": {
+  "src": "0342e70def",
+  "text": "[?SOV.PUSSR_ci_c1^0.GetNameDef]"
+ },
+ "PUSSR_ci_cc_c2": {
+  "src": "accbf6151f",
+  "text": "[?SOV.PUSSR_ci_c2^0.GetNameDef]"
+ },
+ "PUSSR_ci_cc_none": {
+  "src": "31f94f6e97",
+  "text": "le pays sous influence secrète"
+ },
+ "PUSSR_ci_military_bases": {
+  "src": "ba2f9268a0",
+  "text": "Installer des bases militaires"
+ },
+ "PUSSR_ci_press_government": {
+  "src": "5583b3090e",
+  "text": "Faire pression sur le gouvernement"
+ },
+ "PUSSR_ci_invite_comintern": {
+  "src": "feec056e81",
+  "text": "Inviter au Komintern"
+ },
+ "PUSSR_ci_invite_comecon": {
+  "src": "b22c799f32",
+  "text": "Inviter au Comecom"
+ },
+ "PUSSR_ci_invite_integration": {
+  "src": "18d878aad0",
+  "text": "Inviter à l'intégration"
+ },
+ "PUSSR_ci_sovietise_economy": {
+  "src": "3cecba5b4f",
+  "text": "Soviétiser l'économie"
+ },
+ "PUSSR_ci_sovietise_economy_desc": {
+  "src": "8fa643e553",
+  "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ },
+ "PUSSR_comecon_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "Comecom"
+ },
+ "PUSSR_comecon_subject_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "Comecom"
+ },
+ "pussr.810.t": {
+  "src": "4a3cfba3b7",
+  "text": "Bases soviétiques"
+ },
+ "pussr.810.a": {
+  "src": "2b66adf7ec",
+  "text": "Accepter"
+ },
+ "pussr.810.b": {
+  "src": "06af88a2e3",
+  "text": "Refuser"
+ },
+ "pussr.811.t": {
+  "src": "c519427c73",
+  "text": "Bases militaires soviétiques"
+ },
+ "pussr.811.a": {
+  "src": "26784e4fd3",
+  "text": "Tout pour la sécurité de nos peuples !"
+ },
+ "pussr.812.t": {
+  "src": "f0b5598e62",
+  "text": "Échec des négociations sur les bases militaires"
+ },
+ "pussr.812.a": {
+  "src": "37af458282",
+  "text": "Ils n'auraient pas dû refuser notre offre"
+ },
+ "pussr.820.t": {
+  "src": "ed7dd94cb6",
+  "text": "Référendum populaire"
+ },
+ "pussr.820.a": {
+  "src": "ab98b0c864",
+  "text": "La volonté du peuple"
+ },
+ "pussr.821.t": {
+  "src": "84cc1077db",
+  "text": "Le peuple a choisi"
+ },
+ "pussr.821.a": {
+  "src": "1596e2050a",
+  "text": "La volonté du peuple est sacrée !"
+ },
+ "pussr.830.t": {
+  "src": "4da801d9d6",
+  "text": "Une invitation au Komintern"
+ },
+ "pussr.830.a": {
+  "src": "324f2e6f62",
+  "text": "Rejoindre"
+ },
+ "pussr.830.b": {
+  "src": "f8302a49a6",
+  "text": "Décliner"
+ },
+ "pussr.831.t": {
+  "src": "a936e258bd",
+  "text": "Un nouveau membre du Komintern"
+ },
+ "pussr.831.a": {
+  "src": "6b0baa4e35",
+  "text": "Bienvenue dans l'alliance, camarades !"
+ },
+ "pussr.832.t": {
+  "src": "65a5fd12d7",
+  "text": "À chacun sa voie vers le socialisme"
+ },
+ "pussr.832.a": {
+  "src": "a447955dcc",
+  "text": "Nous ne laisserons pas passer cela."
+ },
+ "pussr.840.t": {
+  "src": "0246cb2a3b",
+  "text": "Une invitation au Comecom"
+ },
+ "pussr.840.a": {
+  "src": "324f2e6f62",
+  "text": "Rejoindre"
+ },
+ "pussr.840.b": {
+  "src": "f8302a49a6",
+  "text": "Décliner"
+ },
+ "pussr.841.t": {
+  "src": "16a492307d",
+  "text": "Le Comecom élargit ses frontières"
+ },
+ "pussr.841.a": {
+  "src": "2d1a9752c2",
+  "text": "Ensemble, nous bâtirons l'économie de l'avenir !"
+ },
+ "pussr.842.t": {
+  "src": "dde1f75408",
+  "text": "Adhésion au Comecom refusée"
+ },
+ "pussr.842.a": {
+  "src": "c26f6fe658",
+  "text": "Son peuple ne pardonnera pas le pillage de ses biens !"
+ },
+ "pussr.850.t": {
+  "src": "9a8f659b13",
+  "text": "Proposition d'intégration"
+ },
+ "pussr.850.a": {
+  "src": "8b9ab48183",
+  "text": "Accepter"
+ },
+ "pussr.850.b": {
+  "src": "f8302a49a6",
+  "text": "Décliner"
+ },
+ "pussr.851.t": {
+  "src": "d21dc5ca5a",
+  "text": "Une nouvelle république sœur"
+ },
+ "pussr.851.a": {
+  "src": "f128e1cb40",
+  "text": "Notre grande famille s'agrandit !"
+ },
+ "pussr.852.t": {
+  "src": "e9e90b97bd",
+  "text": "Adhésion refusée"
+ },
+ "pussr.852.a": {
+  "src": "4657737416",
+  "text": "Ils n'arrêteront pas l'union des peuples !"
+ },
+ "PUSSR_ci_support_resistance": {
+  "src": "c0d1acfdb2",
+  "text": "Soutenir la résistance nationale [FROM.GetAdjFS]"
+ },
+ "PUSSR_ci_cost_cp_25_tooltip": {
+  "src": "e2a63f8498",
+  "text": "Coûte §Y25§! de puissance de commandement"
+ },
+ "PUSSR_ci_supply_weapons": {
+  "src": "705d2dd047",
+  "text": "Armer la résistance [FROM.GetAdjFS]"
+ },
+ "PUSSR_ci_security_revision": {
+  "src": "a7df5f14d4",
+  "text": "Audit de sécurité : [FROM.GetName]"
+ },
+ "PUSSR_ci_security_revision_desc": {
+  "src": "40ed6b7055",
+  "text": "Le commandement étudiera le rôle de l'État §Y[FROM.GetName]§! pour la sécurité du pays."
+ },
+ "PUSSR_ci_buyout": {
+  "src": "c99d070a68",
+  "text": "Racheter un État stratégique"
+ },
+ "PUSSR_ci_resistance_state_modifier": {
+  "src": "5eab97414d",
+  "text": "Soutien soviétique à la résistance"
+ },
+ "PUSSR_ci_buyout_buyer_modifier": {
+  "src": "a2d77031c8",
+  "text": "Rachat d'un État"
+ },
+ "PUSSR_ci_buyout_seller_modifier": {
+  "src": "a2d77031c8",
+  "text": "Rachat d'un État"
+ },
+ "pussr.860.t": {
+  "src": "a2d77031c8",
+  "text": "Rachat d'un État"
+ },
+ "pussr.860.a": {
+  "src": "2b66adf7ec",
+  "text": "Accepter"
+ },
+ "pussr.860.b": {
+  "src": "06af88a2e3",
+  "text": "Refuser"
+ },
+ "pussr.861.t": {
+  "src": "e158dd5f5b",
+  "text": "Les nouvelles frontières de l'Union soviétique"
+ },
+ "pussr.861.a": {
+  "src": "df485ed4c7",
+  "text": "Le communisme repousse les frontières !"
+ },
+ "pussr.862.t": {
+  "src": "3caaeeaf7d",
+  "text": "L'État n'est pas à vendre"
+ },
+ "pussr.862.a": {
+  "src": "f48f119247",
+  "text": "Ils ont choisi un sort peu enviable"
+ },
+ "pussr.862.b": {
+  "src": "a919ee16cf",
+  "text": "Ce n'est pas le moment d'envenimer les choses"
+ },
+ "PUSSR_ci_buyout_calm_tt": {
+  "src": "dcecd57522",
+  "text": "Les relations entre nos pays se dégraderont de §R25§! !"
+ },
+ "PUSSR_ci_refusal_tt": {
+  "src": "dcecd57522",
+  "text": "Les relations entre nos pays se dégraderont de §R25§! !"
+ },
+ "PUSSR_ci_buyout_tension": {
+  "src": "67b5d64508",
+  "text": "Le différend sur le rachat de l'État"
+ },
+ "PUSSR_ci_refusal_tension": {
+  "src": "37f4909676",
+  "text": "Refus de l'offre de Moscou"
+ },
+ "pussr.800.t": {
+  "src": "67cc2c70a0",
+  "text": "Intégration à l'URSS"
+ },
+ "pussr.800.a": {
+  "src": "2297e00529",
+  "text": "Accepter la proposition"
+ },
+ "pussr.800.b": {
+  "src": "f8302a49a6",
+  "text": "Décliner"
+ },
+ "pussr.801.t": {
+  "src": "7384d5d4e9",
+  "text": "La Mongolie a accepté"
+ },
+ "pussr.801.a": {
+  "src": "031669e18a",
+  "text": "Bienvenue"
+ },
+ "pussr.802.t": {
+  "src": "52337c5dd2",
+  "text": "La Mongolie a refusé"
+ },
+ "PUSSR_ci_refused_opinion": {
+  "src": "4b49645de5",
+  "text": "Offre de l'URSS refusée"
+ },
+ "PUSSR_ci_support_influence_o1": {
+  "src": "9777407d88",
+  "text": "Soutenir l'influence soviétique"
+ },
+ "PUSSR_ci_military_bases_o1": {
+  "src": "ba2f9268a0",
+  "text": "Installer des bases militaires"
+ },
+ "PUSSR_ci_press_government_o1": {
+  "src": "5583b3090e",
+  "text": "Faire pression sur le gouvernement"
+ },
+ "PUSSR_ci_invite_comintern_o1": {
+  "src": "feec056e81",
+  "text": "Inviter au Komintern"
+ },
+ "PUSSR_ci_invite_comecon_o1": {
+  "src": "b22c799f32",
+  "text": "Inviter au Comecom"
+ },
+ "PUSSR_ci_invite_integration_o1": {
+  "src": "18d878aad0",
+  "text": "Inviter à l'intégration"
+ },
+ "PUSSR_ci_sovietise_economy_o1": {
+  "src": "3cecba5b4f",
+  "text": "Soviétiser l'économie"
+ },
+ "PUSSR_ci_sovietise_economy_o1_desc": {
+  "src": "8fa643e553",
+  "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ },
+ "PUSSR_ci_o1_category": {
+  "src": "0323cb02da",
+  "text": "Influence ouverte - 1"
+ },
+ "PUSSR_ci_support_influence_o2": {
+  "src": "9777407d88",
+  "text": "Soutenir l'influence soviétique"
+ },
+ "PUSSR_ci_military_bases_o2": {
+  "src": "ba2f9268a0",
+  "text": "Installer des bases militaires"
+ },
+ "PUSSR_ci_press_government_o2": {
+  "src": "5583b3090e",
+  "text": "Faire pression sur le gouvernement"
+ },
+ "PUSSR_ci_invite_comintern_o2": {
+  "src": "feec056e81",
+  "text": "Inviter au Komintern"
+ },
+ "PUSSR_ci_invite_comecon_o2": {
+  "src": "b22c799f32",
+  "text": "Inviter au Comecom"
+ },
+ "PUSSR_ci_invite_integration_o2": {
+  "src": "18d878aad0",
+  "text": "Inviter à l'intégration"
+ },
+ "PUSSR_ci_sovietise_economy_o2": {
+  "src": "3cecba5b4f",
+  "text": "Soviétiser l'économie"
+ },
+ "PUSSR_ci_sovietise_economy_o2_desc": {
+  "src": "8fa643e553",
+  "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ },
+ "PUSSR_ci_o2_category": {
+  "src": "5690da6942",
+  "text": "Influence ouverte - 2"
+ },
+ "PUSSR_ci_support_influence_o3": {
+  "src": "9777407d88",
+  "text": "Soutenir l'influence soviétique"
+ },
+ "PUSSR_ci_military_bases_o3": {
+  "src": "ba2f9268a0",
+  "text": "Installer des bases militaires"
+ },
+ "PUSSR_ci_press_government_o3": {
+  "src": "5583b3090e",
+  "text": "Faire pression sur le gouvernement"
+ },
+ "PUSSR_ci_invite_comintern_o3": {
+  "src": "feec056e81",
+  "text": "Inviter au Komintern"
+ },
+ "PUSSR_ci_invite_comecon_o3": {
+  "src": "b22c799f32",
+  "text": "Inviter au Comecom"
+ },
+ "PUSSR_ci_invite_integration_o3": {
+  "src": "18d878aad0",
+  "text": "Inviter à l'intégration"
+ },
+ "PUSSR_ci_sovietise_economy_o3": {
+  "src": "3cecba5b4f",
+  "text": "Soviétiser l'économie"
+ },
+ "PUSSR_ci_sovietise_economy_o3_desc": {
+  "src": "8fa643e553",
+  "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ },
+ "PUSSR_ci_o3_category": {
+  "src": "e8279e7e7e",
+  "text": "Influence ouverte - 3"
+ },
+ "PUSSR_ci_support_resistance_c1": {
+  "src": "c0d1acfdb2",
+  "text": "Soutenir la résistance nationale [FROM.GetAdjFS]"
+ },
+ "PUSSR_ci_supply_weapons_c1": {
+  "src": "705d2dd047",
+  "text": "Armer la résistance [FROM.GetAdjFS]"
+ },
+ "PUSSR_ci_c1_category": {
+  "src": "1ac359f8da",
+  "text": "Influence secrète - 1"
+ },
+ "PUSSR_ci_c1_empty_category": {
+  "src": "1ac359f8da",
+  "text": "Influence secrète - 1"
+ },
+ "PUSSR_ci_support_resistance_c2": {
+  "src": "c0d1acfdb2",
+  "text": "Soutenir la résistance nationale [FROM.GetAdjFS]"
+ },
+ "PUSSR_ci_supply_weapons_c2": {
+  "src": "705d2dd047",
+  "text": "Armer la résistance [FROM.GetAdjFS]"
+ },
+ "PUSSR_ci_c2_category": {
+  "src": "8ef8560a10",
+  "text": "Influence secrète - 2"
+ },
+ "PUSSR_ci_c2_empty_category": {
+  "src": "8ef8560a10",
+  "text": "Influence secrète - 2"
+ }
+}

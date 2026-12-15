@@ -1,0 +1,98 @@
+{
+ "PUSSR_signals_supply_directorate": {
+  "src": "615d3dba57",
+  "text": "Direction transmissions-ravitaillement"
+ },
+ "PUSSR_machine_building_directorate": {
+  "src": "c7d0c37c8d",
+  "text": "Direction des constructions mécaniques"
+ },
+ "PUSSR_theatre_adaptation": {
+  "src": "fe8ff6dc21",
+  "text": "Adaptation au théâtre d'opérations"
+ },
+ "PUSSR_closed_cities_network": {
+  "src": "edb5d95499",
+  "text": "Réseau de villes fermées"
+ },
+ "PUSSR_northern_logistics": {
+  "src": "fb554227d4",
+  "text": "Logistique du Nord"
+ },
+ "PUSSR_far_east_logistics": {
+  "src": "3f1eb5cd6e",
+  "text": "Logistique de l'Extrême-Orient"
+ },
+ "PUSSR_rail_volkhov_murmansk_tt": {
+  "src": "180b0c4f71",
+  "text": "Construisez une voie ferrée de niveau §Y2§! de §YVolkhov§! à §YMourmansk§!."
+ },
+ "PUSSR_rail_khabarovsk_coast_tt": {
+  "src": "5930fe3044",
+  "text": "Construisez une voie ferrée de niveau §Y1§! de §YKhabarovsk§! jusqu'à la §Ycôte§!."
+ },
+ "PUSSR_rail_bratsk_tuva_tt": {
+  "src": "dad36037cc",
+  "text": "Construisez une voie ferrée de niveau §Y1§! de §YBratsk§! à §YTannou-Touva§!."
+ },
+ "PUSSR_rail_buryatia_ulan_bator_tt": {
+  "src": "90a4f80609",
+  "text": "Construisez une voie ferrée de niveau §Y1§! de §YBouriatie§! à §YOulan-Bator§!."
+ },
+ "PUSSR_rail_krasnoyarsk_irkutsk_tt": {
+  "src": "1387c42e1a",
+  "text": "Construisez une voie ferrée de niveau §Y2§! de §YKrasnoïarsk§! à §YIrkoutsk§!."
+ },
+ "PUSSR_rail_chita_birobidzhan_tt": {
+  "src": "d15261331c",
+  "text": "Construisez une voie ferrée de niveau §Y2§! de §YTchita§! à §YBirobidjan§!."
+ },
+ "PUSSR_rail_tashkent_alma_ata_tt": {
+  "src": "3288e8f331",
+  "text": "Construisez une voie ferrée de niveau §Y1§! de §YTachkent§! à §YAlma-Ata§!."
+ },
+ "PUSSR_rail_omsk_semipalatinsk_tt": {
+  "src": "1d4b1d9b5e",
+  "text": "Construisez une voie ferrée de niveau §Y1§! d'§YOmsk§! à §YSemipalatinsk§!."
+ },
+ "PUSSR_rail_onega_tt": {
+  "src": "cdf54843fb",
+  "text": "Construisez une voie ferrée de niveau §Y1§! dans l'État §YOnega§!."
+ },
+ "PUSSR_rail_ashkhabad_tt": {
+  "src": "6f3cd72a61",
+  "text": "Construisez une voie ferrée de niveau §Y1§! dans l'État §YAchkhabad§!."
+ },
+ "PUSSR_central_asia_logistics": {
+  "src": "372f2b480e",
+  "text": "Logistique d'Asie centrale"
+ },
+ "PUSSR_three_facilities_tt": {
+  "src": "5ea712ccd7",
+  "text": "Au moins §Y3§! installations expérimentales sont construites"
+ },
+ "PUSSR_defence_line_reliability": {
+  "src": "a17ebad138",
+  "text": "Fiabilité des blindés et des camions : §G+5%§!"
+ },
+ "PUSSR_defence_line_tank_cost": {
+  "src": "affec87681",
+  "text": "Coût de production des chars : §G-10%§!"
+ },
+ "PUSSR_defence_reliability_ns": {
+  "src": "11e9dfafe8",
+  "text": "Industrie de défense : fiabilité"
+ },
+ "PUSSR_defence_reliability_ns_desc": {
+  "src": "2cab7fab7b",
+  "text": "Esprit caché : fiabilité des blindés et des camions."
+ },
+ "PUSSR_defence_tank_cost_ns": {
+  "src": "30cc0d35b4",
+  "text": "Industrie de défense : coût des chars"
+ },
+ "PUSSR_defence_tank_cost_ns_desc": {
+  "src": "b4ca6dd155",
+  "text": "Esprit caché : coût de production des chars."
+ }
+}

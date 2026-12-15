@@ -1,0 +1,398 @@
+{
+ "SOV_PUSSR_nikolay_barykov": {
+  "src": "edad35df99",
+  "text": "Nikolaï Barykov"
+ },
+ "PUSSR_scientist_trait_superheavy_designer": {
+  "src": "fcf72786b2",
+  "text": "Concepteur de chars super-lourds"
+ },
+ "PUSSR_scientist_trait_superheavy_designer_desc": {
+  "src": "b6166443ca",
+  "text": "Conçoit des engins trop grands pour les portes des usines et trop lourds pour les ponts."
+ },
+ "PUSSR_officer_amnesty": {
+  "src": "ae5d350177",
+  "text": "Amnistie des officiers réprimés"
+ },
+ "PUSSR_doctrine_review": {
+  "src": "e4fe8a78db",
+  "text": "Réviser la doctrine et la mobilisation"
+ },
+ "PUSSR_unity_of_command": {
+  "src": "1bfee4f0f1",
+  "text": "Rétablir l'unité de commandement dans l'armée"
+ },
+ "PUSSR_study_british_experience": {
+  "src": "361a0f4c59",
+  "text": "Étudier l'expérience britannique"
+ },
+ "PUSSR_study_american_experience": {
+  "src": "7bd63e7fb8",
+  "text": "Étudier l'expérience américaine"
+ },
+ "PUSSR_study_german_experience": {
+  "src": "dfe3f374ff",
+  "text": "Étudier l'expérience allemande"
+ },
+ "PUSSR_study_japanese_experience": {
+  "src": "390af8f393",
+  "text": "Étudier l'expérience japonaise"
+ },
+ "PUSSR_new_army_doctrine": {
+  "src": "5492c09f4b",
+  "text": "Élaborer une nouvelle doctrine militaire"
+ },
+ "PUSSR_exercises_two_tt": {
+  "src": "4637beeb98",
+  "text": "Au moins §Y2§! manœuvres selon une méthode étrangère ont été menées"
+ },
+ "PUSSR_junior_officer_courses": {
+  "src": "81e5c9c122",
+  "text": "Cours de jeunes officiers"
+ },
+ "PUSSR_combined_arms": {
+  "src": "2423f6e6e5",
+  "text": "Armes combinées"
+ },
+ "PUSSR_special_operations_directorate": {
+  "src": "2865dcc98c",
+  "text": "Direction des opérations spéciales"
+ },
+ "PUSSR_political_instructors": {
+  "src": "d49e2f9bf9",
+  "text": "Instructeurs politiques de l'entraînement"
+ },
+ "PUSSR_seven_campaigns_tt": {
+  "src": "1142a97b19",
+  "text": "Au moins §Y7§! campagnes de propagande ont été menées"
+ },
+ "PUSSR_lessons_of_war_dynamic_modifier": {
+  "src": "9ba8ba031c",
+  "text": "Leçons de la guerre"
+ },
+ "PUSSR_lessons_line_ap": {
+  "src": "ca65737c92",
+  "text": "Perforation : §G+10%§!"
+ },
+ "PUSSR_exercise_american_ns": {
+  "src": "164aa8105e",
+  "text": "Perforation après les manœuvres américaines"
+ },
+ "PUSSR_exercise_american_ns_desc": {
+  "src": "4519ea030b",
+  "text": "Esprit caché : perforation des armes +10%."
+ },
+ "PUSSR_army_exercises_category": {
+  "src": "03e556535b",
+  "text": "Manœuvres à l'étrangère"
+ },
+ "PUSSR_exercise_british": {
+  "src": "a34861601f",
+  "text": "Manœuvres à la britannique"
+ },
+ "PUSSR_exercise_american": {
+  "src": "cc2b96d3ce",
+  "text": "Manœuvres à l'américaine"
+ },
+ "PUSSR_exercise_german": {
+  "src": "2b8da254bb",
+  "text": "Manœuvres à l'allemande"
+ },
+ "PUSSR_exercise_japanese": {
+  "src": "85be90fa1b",
+  "text": "Manœuvres à la japonaise"
+ },
+ "PUSSR_army_exercises_dynamic_modifier": {
+  "src": "6d9b47e8a2",
+  "text": "Manœuvres militaires"
+ },
+ "PUSSR_exercise_german_low_tt": {
+  "src": "1f218edb1e",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! change : percée §G+10%§!\n"
+ },
+ "pussr.500.t": {
+  "src": "82b2084066",
+  "text": "Une nouvelle doctrine militaire"
+ },
+ "pussr.500.a": {
+  "src": "8a473ad2af",
+  "text": "Grand plan de bataille"
+ },
+ "pussr.500.b": {
+  "src": "7794ef1090",
+  "text": "Guerre mobile"
+ },
+ "pussr.500.c": {
+  "src": "1ef1b22b04",
+  "text": "Puissance de feu supérieure"
+ },
+ "pussr.500.e": {
+  "src": "92b9019423",
+  "text": "Perfectionner l'assaut en masse"
+ },
+ "PUSSR_report_title": {
+  "src": "983758e846",
+  "text": "Rapport des manœuvres"
+ },
+ "pussr.501.a": {
+  "src": "9d9396a4f3",
+  "text": "L'armée tourne comme une horloge !"
+ },
+ "pussr.502.a": {
+  "src": "769eb5e850",
+  "text": "Combattre avec l'acier, pas avec les hommes !"
+ },
+ "pussr.503.a": {
+  "src": "30fd10fbb8",
+  "text": "Rassemblons les chars en poings !"
+ },
+ "pussr.504.a": {
+  "src": "a96bcdf9a0",
+  "text": "Rien ne brise l'esprit du soldat rouge !"
+ },
+ "PUSSR_mln_0": {
+  "src": "e499ce7a21",
+  "text": "0,0"
+ },
+ "PUSSR_mln_1": {
+  "src": "fa58364503",
+  "text": "0,1"
+ },
+ "PUSSR_mln_2": {
+  "src": "84320eb8db",
+  "text": "0,2"
+ },
+ "PUSSR_mln_3": {
+  "src": "ccb85bbc7c",
+  "text": "0,3"
+ },
+ "PUSSR_mln_4": {
+  "src": "fb4452b449",
+  "text": "0,4"
+ },
+ "PUSSR_mln_5": {
+  "src": "dcafc4b03e",
+  "text": "0,5"
+ },
+ "PUSSR_mln_6": {
+  "src": "9aee513a5c",
+  "text": "0,6"
+ },
+ "PUSSR_mln_7": {
+  "src": "ebc4174c1f",
+  "text": "0,7"
+ },
+ "PUSSR_mln_8": {
+  "src": "277f4551c8",
+  "text": "0,8"
+ },
+ "PUSSR_mln_9": {
+  "src": "1a6d37f372",
+  "text": "0,9"
+ },
+ "PUSSR_mln_10": {
+  "src": "86b918c65b",
+  "text": "1,0"
+ },
+ "PUSSR_mln_11": {
+  "src": "a6322dae6e",
+  "text": "1,1"
+ },
+ "PUSSR_mln_12": {
+  "src": "2219fecb86",
+  "text": "1,2"
+ },
+ "PUSSR_mln_13": {
+  "src": "1f02f98cf7",
+  "text": "1,3"
+ },
+ "PUSSR_mln_14": {
+  "src": "df1ff7aea6",
+  "text": "1,4"
+ },
+ "PUSSR_mln_15": {
+  "src": "2fab71430b",
+  "text": "1,5"
+ },
+ "PUSSR_mln_16": {
+  "src": "b600dfd21a",
+  "text": "1,6"
+ },
+ "PUSSR_mln_17": {
+  "src": "5ad2275237",
+  "text": "1,7"
+ },
+ "PUSSR_mln_18": {
+  "src": "9de45206b2",
+  "text": "1,8"
+ },
+ "PUSSR_mln_19": {
+  "src": "896c741e6a",
+  "text": "1,9"
+ },
+ "PUSSR_mln_20": {
+  "src": "a42730ffad",
+  "text": "2,0"
+ },
+ "PUSSR_mln_21": {
+  "src": "ce0cc58f2d",
+  "text": "2,1"
+ },
+ "PUSSR_mln_22": {
+  "src": "d8d680a0ae",
+  "text": "2,2"
+ },
+ "PUSSR_mln_23": {
+  "src": "c0e3a7e072",
+  "text": "2,3"
+ },
+ "PUSSR_mln_24": {
+  "src": "877ae9bc5b",
+  "text": "2,4"
+ },
+ "PUSSR_mln_25": {
+  "src": "3ecc5e014d",
+  "text": "2,5"
+ },
+ "PUSSR_mln_26": {
+  "src": "e8d43e2490",
+  "text": "2,6"
+ },
+ "PUSSR_mln_27": {
+  "src": "84cebe9fb5",
+  "text": "2,7"
+ },
+ "PUSSR_mln_28": {
+  "src": "cbf4c25f7f",
+  "text": "2,8"
+ },
+ "PUSSR_mln_29": {
+  "src": "61988b5fbc",
+  "text": "2,9"
+ },
+ "PUSSR_mln_30": {
+  "src": "cc7e74b6ed",
+  "text": "3,0"
+ },
+ "PUSSR_mln_31": {
+  "src": "cc12cf3aa7",
+  "text": "3,1"
+ },
+ "PUSSR_mln_32": {
+  "src": "df954c59f1",
+  "text": "3,2"
+ },
+ "PUSSR_mln_33": {
+  "src": "831b183eaa",
+  "text": "3,3"
+ },
+ "PUSSR_mln_34": {
+  "src": "f10e95f0fb",
+  "text": "3,4"
+ },
+ "PUSSR_mln_35": {
+  "src": "95ac051be5",
+  "text": "3,5"
+ },
+ "PUSSR_mln_36": {
+  "src": "b07139e9fe",
+  "text": "3,6"
+ },
+ "PUSSR_mln_37": {
+  "src": "afe5e4525b",
+  "text": "3,7"
+ },
+ "PUSSR_mln_38": {
+  "src": "23242515c3",
+  "text": "3,8"
+ },
+ "PUSSR_mln_39": {
+  "src": "155a8a47a1",
+  "text": "3,9"
+ },
+ "PUSSR_mln_40": {
+  "src": "1978494401",
+  "text": "4,0"
+ },
+ "PUSSR_mln_41": {
+  "src": "dd51740a49",
+  "text": "4,1"
+ },
+ "PUSSR_mln_42": {
+  "src": "e16ea3d886",
+  "text": "4,2"
+ },
+ "PUSSR_mln_43": {
+  "src": "4743a25023",
+  "text": "4,3"
+ },
+ "PUSSR_mln_44": {
+  "src": "b18615a006",
+  "text": "4,4"
+ },
+ "PUSSR_mln_45": {
+  "src": "299fb75279",
+  "text": "4,5"
+ },
+ "PUSSR_mln_46": {
+  "src": "22cf745663",
+  "text": "4,6"
+ },
+ "PUSSR_mln_47": {
+  "src": "e2f2c0f551",
+  "text": "4,7"
+ },
+ "PUSSR_mln_48": {
+  "src": "7327971cbb",
+  "text": "4,8"
+ },
+ "PUSSR_mln_49": {
+  "src": "65cced0580",
+  "text": "4,9"
+ },
+ "PUSSR_mln_50": {
+  "src": "b8a2ac4d08",
+  "text": "5,0"
+ },
+ "PUSSR_mln_51": {
+  "src": "b345798867",
+  "text": "5,1"
+ },
+ "PUSSR_mln_52": {
+  "src": "38fee875c8",
+  "text": "5,2"
+ },
+ "PUSSR_mln_53": {
+  "src": "61aa079b62",
+  "text": "5,3"
+ },
+ "PUSSR_mln_54": {
+  "src": "a3a9ad0674",
+  "text": "5,4"
+ },
+ "PUSSR_mln_55": {
+  "src": "39fb17f6b6",
+  "text": "5,5"
+ },
+ "PUSSR_mln_56": {
+  "src": "409a1639a5",
+  "text": "5,6"
+ },
+ "PUSSR_mln_57": {
+  "src": "4bd13ad4b4",
+  "text": "5,7"
+ },
+ "PUSSR_mln_58": {
+  "src": "ae959e70e5",
+  "text": "5,8"
+ },
+ "PUSSR_mln_59": {
+  "src": "bd558cfb82",
+  "text": "5,9"
+ },
+ "PUSSR_mln_60": {
+  "src": "be549cb34e",
+  "text": "6,0"
+ }
+}

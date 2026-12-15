@@ -1,0 +1,1014 @@
+{
+ "PUSSR_leningrad_technopark": {
+  "src": "5f2ec1b845",
+  "text": "Ouvrir le parc technologique « Leningrad »"
+ },
+ "PUSSR_three_national_academies_tt": {
+  "src": "6ae68565c9",
+  "text": "Au moins §Y3§! académies nationales des sciences sont construites"
+ },
+ "PUSSR_specialization_socioeconomic": {
+  "src": "ac252f5ac4",
+  "text": "Développement socio-économique"
+ },
+ "PUSSR_specialization_socioeconomic_short": {
+  "src": "9c141c86d8",
+  "text": "Développement"
+ },
+ "PUSSR_specialization_socioeconomic_speed_factor": {
+  "src": "901515c6c9",
+  "text": "Vitesse des projets spéciaux ($PUSSR_specialization_socioeconomic$)"
+ },
+ "PUSSR_specialization_socioeconomic_speed_factor_tt": {
+  "src": "145c9a63b4",
+  "text": "$PUSSR_specialization_socioeconomic_speed_factor$: $RIGHT|+=%1$"
+ },
+ "PUSSR_socioeconomic_facility": {
+  "src": "cd263d7cb0",
+  "text": "Complexe de développement socio-économique"
+ },
+ "PUSSR_socioeconomic_facility_plural": {
+  "src": "4e2ff6608b",
+  "text": "Complexes de développement socio-économique"
+ },
+ "PUSSR_parks_ribbon_label": {
+  "src": "7cfed65585",
+  "text": "Parcs de coopération scientifique"
+ },
+ "PUSSR_parks_sum_have": {
+  "src": "34252a8cf5",
+  "text": "\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! de progression de percée par jour dans tous les domaines"
+ },
+ "PUSSR_parks_sum_none": {
+  "src": "5edc961bf3",
+  "text": "\nAucun parc construit"
+ },
+ "PUSSR_parks_more": {
+  "src": "ca5b39c278",
+  "text": "\net [?SOV.PUSSR_sci_bt_more|0] autres"
+ },
+ "PUSSR_parks_ribbon_tt": {
+  "src": "ee4a94a73b",
+  "text": "Parcs de coopération scientifique[SOV.PUSSR_GetParksSum]"
+ },
+ "PUSSR_ntk_park": {
+  "src": "fc96f7f273",
+  "text": "Parc de coopération scientifique"
+ },
+ "PUSSR_ntk_park_plural": {
+  "src": "7cfed65585",
+  "text": "Parcs de coopération scientifique"
+ },
+ "PUSSR_computing_centre": {
+  "src": "bbcc2869e6",
+  "text": "Centre de calcul"
+ },
+ "PUSSR_computing_centre_plural": {
+  "src": "006c735078",
+  "text": "Centres de calcul"
+ },
+ "PUSSR_urban_complex": {
+  "src": "e091c1f137",
+  "text": "Complexe d'infrastructures urbaines"
+ },
+ "PUSSR_urban_complex_plural": {
+  "src": "b00f175d8b",
+  "text": "Complexes d'infrastructures urbaines"
+ },
+ "PUSSR_health_cluster": {
+  "src": "564dd603cc",
+  "text": "Pôle de santé"
+ },
+ "PUSSR_health_cluster_plural": {
+  "src": "78519122bb",
+  "text": "Pôles de santé"
+ },
+ "PUSSR_sp_supercritical_steam": {
+  "src": "6435b27b85",
+  "text": "Énergie à vapeur supercritique"
+ },
+ "PUSSR_sp_supercritical_steam_tt": {
+  "src": "2bf97fc865",
+  "text": "Énergie tirée par unité de charbon : §G+60%§!"
+ },
+ "PUSSR_sp_scientific_programming": {
+  "src": "a0309a2124",
+  "text": "Programmation scientifique"
+ },
+ "PUSSR_sp_steam_s5_b_state_tt": {
+  "src": "a507dcb03c",
+  "text": "État de l'installation pilote : $MODIFIER_LOCAL_FACTORIES$ §G+10%§! pendant §Y180§! jours"
+ },
+ "PUSSR_sp_urban_s6_b_state_tt": {
+  "src": "523be657ff",
+  "text": "Leningrad : $MODIFIER_LOCAL_FACTORIES$ §G+10%§! pendant §Y180§! jours"
+ },
+ "PUSSR_sp_health_s2_a_state_tt": {
+  "src": "dd4f3cc9c6",
+  "text": "Moscou : $MODIFIER_LOCAL_FACTORIES$ §G+5%§! pendant §Y120§! jours"
+ },
+ "PUSSR_sp_park_build_tt": {
+  "src": "4e4cefd0df",
+  "text": "[217.GetName] : §G+1§! emplacement de construction et un §Y$PUSSR_ntk_park$§! terminé"
+ },
+ "PUSSR_sp_health_build_tt": {
+  "src": "1794960768",
+  "text": "Moscou : §G+1§! emplacement de construction et un §Y$PUSSR_health_cluster$§! terminé"
+ },
+ "modifier_production_speed_PUSSR_ntk_park_factor": {
+  "src": "c44b5664c5",
+  "text": "Vitesse de construction des §Yparcs de coopération scientifique§!"
+ },
+ "modifier_production_speed_PUSSR_ntk_park_factor_desc": {
+  "src": "8425b4a17c",
+  "text": "Modifie la vitesse de construction des parcs de coopération scientifique."
+ },
+ "modifier_production_speed_PUSSR_urban_complex_factor": {
+  "src": "347177392f",
+  "text": "Vitesse de construction des §Ycomplexes d'infrastructures urbaines§!"
+ },
+ "modifier_production_speed_PUSSR_urban_complex_factor_desc": {
+  "src": "bb9ef848b5",
+  "text": "Modifie la vitesse de construction des complexes d'infrastructures urbaines."
+ },
+ "PUSSR_sp_steam_s1": {
+  "src": "a04dcc0084",
+  "text": "Première vapeur"
+ },
+ "PUSSR_sp_steam_s1_a": {
+  "src": "e75ee2839c",
+  "text": "Le second serpentin à l'usine"
+ },
+ "PUSSR_sp_steam_s1_b": {
+  "src": "b142a57d25",
+  "text": "Le banc aux instrumentistes"
+ },
+ "PUSSR_sp_steam_s1_a_tt": {
+  "src": "c848be8e6b",
+  "text": "Les ouvriers ont trouvé des opérations à simplifier pour la série"
+ },
+ "PUSSR_sp_steam_s1_a_bonus": {
+  "src": "bc00284500",
+  "text": "Serpentin simplifié"
+ },
+ "PUSSR_sp_steam_s1_b_tt": {
+  "src": "fb69275426",
+  "text": "La réponse de la pression et de la température à l'alimentation est consignée"
+ },
+ "PUSSR_sp_steam_s1_b_bonus": {
+  "src": "f44b5ac2ea",
+  "text": "Enregistreurs de la chaudière"
+ },
+ "PUSSR_sp_steam_s2": {
+  "src": "23b9f42d04",
+  "text": "Le tube s'est allongé"
+ },
+ "PUSSR_sp_steam_s2_a": {
+  "src": "84e9bf5016",
+  "text": "Prendre le lot prêt"
+ },
+ "PUSSR_sp_steam_s2_b": {
+  "src": "64501b6281",
+  "text": "Attendre une nouvelle coulée"
+ },
+ "PUSSR_sp_steam_s2_a_tt": {
+  "src": "6cfa1042a1",
+  "text": "Le banc reprend son calendrier, les usines compenseront le lot prélevé"
+ },
+ "PUSSR_sp_steam_pipes": {
+  "src": "b100a0f65e",
+  "text": "Remplacer les tubes réfractaires"
+ },
+ "PUSSR_sp_steam_pipes_desc": {
+  "src": "ea31cb4a80",
+  "text": "Les usines reconstituent le lot de tubes prélevé sur une autre commande pour le banc d'essai."
+ },
+ "PUSSR_sp_steam_s2_b_tt": {
+  "src": "ac998e8ee7",
+  "text": "Les chantiers ont leurs tubes, mais une partie des essais devra être refaite"
+ },
+ "PUSSR_sp_steam_s3": {
+  "src": "f20b449066",
+  "text": "Où ira la vapeur ?"
+ },
+ "PUSSR_sp_steam_s3_a": {
+  "src": "b839fbb29e",
+  "text": "Toute la puissance au réseau"
+ },
+ "PUSSR_sp_steam_s3_b": {
+  "src": "eed574a30c",
+  "text": "Courant et vapeur aux usines"
+ },
+ "PUSSR_sp_steam_s3_a_tt": {
+  "src": "d3ddc3cbdc",
+  "text": "Les concepteurs préparent un groupe pour les grandes centrales"
+ },
+ "PUSSR_sp_steam_s3_b_tt": {
+  "src": "aa341c8ad3",
+  "text": "Les concepteurs préparent une centrale de cogénération pour un district industriel"
+ },
+ "PUSSR_sp_steam_s4": {
+  "src": "82e10adcf7",
+  "text": "Un dépôt blanc sur les aubes"
+ },
+ "PUSSR_sp_steam_s4_a": {
+  "src": "fd17d9d2f3",
+  "text": "Faire venir de l'eau de la gare"
+ },
+ "PUSSR_sp_steam_s4_b": {
+  "src": "4d9dda2d58",
+  "text": "Refaire le traitement de l'eau"
+ },
+ "PUSSR_sp_steam_s4_a_tt": {
+  "src": "b88e73e27f",
+  "text": "Les essais se poursuivent selon le calendrier"
+ },
+ "PUSSR_sp_steam_s4_b_tt": {
+  "src": "b5f4fec88d",
+  "text": "Le nouveau traitement de l'eau servira à d'autres entreprises"
+ },
+ "PUSSR_sp_steam_s4_b_bonus": {
+  "src": "12727bd64b",
+  "text": "Schéma de traitement de l'eau"
+ },
+ "PUSSR_sp_steam_s4a": {
+  "src": "46bcc871f4",
+  "text": "Le second passage"
+ },
+ "PUSSR_sp_steam_s4a_a": {
+  "src": "75f470ed9b",
+  "text": "Les chauffeurs au pupitre"
+ },
+ "PUSSR_sp_steam_s4a_b": {
+  "src": "6957bb963f",
+  "text": "Faire varier la charge"
+ },
+ "PUSSR_sp_steam_s4a_a_tt": {
+  "src": "bb44d00802",
+  "text": "Les futures équipes de ces groupes ont déjà travaillé sur une vraie chaudière"
+ },
+ "PUSSR_sp_steam_s4a_b_tt": {
+  "src": "57810f1cf8",
+  "text": "Le comportement de la chaudière aux brusques variations de charge est consigné"
+ },
+ "PUSSR_sp_steam_s4a_b_bonus": {
+  "src": "3b51ddaecb",
+  "text": "Régimes variables de la chaudière"
+ },
+ "pussr.303.t_a": {
+  "src": "02f85101f1",
+  "text": "La pointe du soir"
+ },
+ "pussr.303.t_b": {
+  "src": "ba543c9d82",
+  "text": "La dernière chaufferie d'usine"
+ },
+ "pussr.303.a": {
+  "src": "e9c0f7e8a7",
+  "text": "Mettre la centrale en service"
+ },
+ "PUSSR_sp_steam_s5_a_tt": {
+  "src": "1d39f22a28",
+  "text": "Le nouveau groupe assume la pointe du soir"
+ },
+ "PUSSR_sp_steam_s5_b_tt": {
+  "src": "35a87967aa",
+  "text": "Les usines du district reçoivent la vapeur de la centrale au lieu de leurs chaufferies"
+ },
+ "PUSSR_sp_steam_peak": {
+  "src": "02f85101f1",
+  "text": "La pointe du soir"
+ },
+ "PUSSR_sp_steam_peak_desc": {
+  "src": "cc9aa966b7",
+  "text": "Le nouveau groupe couvre la pointe de demande, les chaudières de réserve restent froides."
+ },
+ "PUSSR_sp_steam_chp_dm": {
+  "src": "681bb56068",
+  "text": "De la vapeur pour les ateliers"
+ },
+ "PUSSR_sp_steam_chp_dm_desc": {
+  "src": "04f41bf99b",
+  "text": "Les usines du district reçoivent la vapeur de la centrale et n'entretiennent plus leurs chaufferies."
+ },
+ "PUSSR_sp_park_s1": {
+  "src": "085fd17519",
+  "text": "Les clés sont remises, pas le courant"
+ },
+ "PUSSR_sp_park_s1_a": {
+  "src": "43fa98d33e",
+  "text": "Réunir tous au comité exécutif"
+ },
+ "PUSSR_sp_park_s1_b": {
+  "src": "6b79a26847",
+  "text": "Le montage à notre équipe"
+ },
+ "PUSSR_sp_park_s1_a_tt": {
+  "src": "bd9f62bc7b",
+  "text": "La ville et l'usine signent un calendrier commun, les labos seront raccordés à temps"
+ },
+ "PUSSR_sp_park_s1_b_tt": {
+  "src": "2166db6944",
+  "text": "Les locaux ouvriront à temps, mais l'équipe est retirée d'un autre chantier"
+ },
+ "PUSSR_sp_park_cable": {
+  "src": "df3b1f6ae0",
+  "text": "Le câble des laboratoires du parc"
+ },
+ "PUSSR_sp_park_cable_desc": {
+  "src": "5cf2f60034",
+  "text": "Une équipe de construction tire le câble des laboratoires du parc au lieu de son chantier."
+ },
+ "PUSSR_sp_park_s2": {
+  "src": "7d389caa42",
+  "text": "Conversation au fumoir"
+ },
+ "PUSSR_sp_park_s2_a": {
+  "src": "ddfb7add5f",
+  "text": "Qu'ils rédigent le guide"
+ },
+ "PUSSR_sp_park_s2_a_tt": {
+  "src": "dfad231b3a",
+  "text": "Leur méthode entrera au règlement des parcs, quel que soit le choix"
+ },
+ "PUSSR_sp_park_s2_a_bonus": {
+  "src": "84b9230eb0",
+  "text": "La bague de l'usine n° 34"
+ },
+ "PUSSR_sp_park_s3": {
+  "src": "d46947f0f5",
+  "text": "Glavneft s'y oppose"
+ },
+ "PUSSR_sp_park_s3_a": {
+  "src": "51123eb994",
+  "text": "Soumettre au commissariat"
+ },
+ "PUSSR_sp_park_s3_b": {
+  "src": "e63df43253",
+  "text": "Par la voie habituelle"
+ },
+ "PUSSR_sp_park_s3_a_tt": {
+  "src": "3689e910b4",
+  "text": "Glavneft et l'usine approuvent la procédure d'admission ; l'essai reprend"
+ },
+ "PUSSR_sp_park_s3_b_tt": {
+  "src": "18300b5c44",
+  "text": "L'installation est à l'arrêt, mais le parc apprend à régler cela sans aide d'en haut"
+ },
+ "PUSSR_sp_park_s4": {
+  "src": "68268cfc53",
+  "text": "Quelles tâches inscrire au plan ?"
+ },
+ "PUSSR_sp_park_s4_a": {
+  "src": "20b36b8577",
+  "text": "La moitié aux initiatives"
+ },
+ "PUSSR_sp_park_s4_b": {
+  "src": "f9f8110310",
+  "text": "Des dates fermes aux usines"
+ },
+ "PUSSR_sp_park_s4_a_tt": {
+  "src": "565eb06630",
+  "text": "Les signatures d'un savant et d'un ingénieur répondant de l'essai suffisent"
+ },
+ "PUSSR_sp_park_s4_b_tt": {
+  "src": "012911fe0c",
+  "text": "Chaque usine connaît sa date à l'avance et réserve une équipe aux essais"
+ },
+ "PUSSR_sp_park_s4a": {
+  "src": "10562c89bb",
+  "text": "Onze signatures"
+ },
+ "PUSSR_sp_park_s4a_a": {
+  "src": "840d826aa9",
+  "text": "Démêler la correspondance"
+ },
+ "PUSSR_sp_park_s4a_b": {
+  "src": "2093818772",
+  "text": "Tout sur l'essai"
+ },
+ "PUSSR_sp_park_s4a_a_tt": {
+  "src": "98cb2a49a3",
+  "text": "Le prochain parc avancera sans retours inutiles"
+ },
+ "PUSSR_sp_park_s4a_b_tt": {
+  "src": "7c8c8abbbb",
+  "text": "Le procédé est au point et transmis aux usines chimiques"
+ },
+ "PUSSR_sp_park_s4a_b_bonus": {
+  "src": "800335a741",
+  "text": "Régime pétrochimique"
+ },
+ "PUSSR_sp_park_orders": {
+  "src": "aa63d4d051",
+  "text": "Les premières commandes du parc"
+ },
+ "PUSSR_sp_park_orders_desc": {
+  "src": "fe9af4b34f",
+  "text": "Les entreprises équipent l'atelier pilote du parc pour ses premières commandes garanties."
+ },
+ "PUSSR_sp_park_contract": {
+  "src": "cbc9430505",
+  "text": "Contrat type du parc"
+ },
+ "PUSSR_sp_park_contract_desc": {
+  "src": "5a8eeeb760",
+  "text": "Avec un contrat type institut-usine, les nouveaux parcs démarrent plus vite."
+ },
+ "pussr.313.t": {
+  "src": "c3381883dd",
+  "text": "Le pilote est un succès"
+ },
+ "pussr.313.a": {
+  "src": "3a470bd463",
+  "text": "Diffuser l'expérience"
+ },
+ "PUSSR_sp_park_s5_tt": {
+  "src": "f56a3a6a68",
+  "text": "Le premier parc de coopération scientifique ouvre"
+ },
+ "PUSSR_sp_park_s5_with_centre_tt": {
+  "src": "bfda15c9b9",
+  "text": "Le parc et le centre de calcul travaillent ensemble d'emblée"
+ },
+ "PUSSR_sp_prog_s1": {
+  "src": "a4dbc2bb1c",
+  "text": "Le carnet de l'ingénieur des ponts"
+ },
+ "PUSSR_sp_prog_s1_a": {
+  "src": "fd1ade80d8",
+  "text": "Le carnet et un exemple"
+ },
+ "PUSSR_sp_prog_s1_a_tt": {
+  "src": "ddb9444453",
+  "text": "Le carnet et un exemple vérifié restent à l'institut jusqu'à la réception"
+ },
+ "PUSSR_sp_prog_s2": {
+  "src": "3c9aab1586",
+  "text": "Une formule sur cartes perforées"
+ },
+ "PUSSR_sp_prog_s2_a": {
+  "src": "fa84a81ada",
+  "text": "L'exemple dans le manuel"
+ },
+ "PUSSR_sp_prog_s2_a_tt": {
+  "src": "d0eb248c74",
+  "text": "L'équipe a un traducteur de formules qui marche et un premier exemple"
+ },
+ "PUSSR_sp_prog_s3": {
+  "src": "00fc0700a4",
+  "text": "Un ou deux paquets ?"
+ },
+ "PUSSR_sp_prog_s3_a": {
+  "src": "ae436f0b4c",
+  "text": "Les données à part"
+ },
+ "PUSSR_sp_prog_s3_b": {
+  "src": "6a6a9f3795",
+  "text": "D'abord le tableau du bureau"
+ },
+ "PUSSR_sp_prog_s3_a_tt": {
+  "src": "4ec8045183",
+  "text": "Pour un nouveau plan, l'opérateur ne changera que les cartes de chiffres"
+ },
+ "PUSSR_sp_prog_s3_b_tt": {
+  "src": "3150bca6b5",
+  "text": "Le bureau a son tableau à temps, mais les cotes restent dans le programme"
+ },
+ "PUSSR_sp_prog_s3_b_bonus": {
+  "src": "82ec5d3e3f",
+  "text": "Tableaux de flexion des poutres"
+ },
+ "PUSSR_sp_prog_s3a": {
+  "src": "883e64c147",
+  "text": "Le second pont"
+ },
+ "PUSSR_sp_prog_s3a_a": {
+  "src": "fbc5d2e7e7",
+  "text": "Séparer et recalculer"
+ },
+ "PUSSR_sp_prog_s3a_a_tt": {
+  "src": "d80ef431cc",
+  "text": "Les données sont séparées du programme, les deux ponts sont recalculés"
+ },
+ "PUSSR_sp_prog_s4": {
+  "src": "8da3c1668e",
+  "text": "Que imprimer en cas d'erreur ?"
+ },
+ "PUSSR_sp_prog_s4_a": {
+  "src": "6f74eb31a0",
+  "text": "Indiquer ligne et cause"
+ },
+ "PUSSR_sp_prog_s4_b": {
+  "src": "e5b527686e",
+  "text": "Du temps pour l'équipe vitesse"
+ },
+ "PUSSR_sp_prog_s4_a_tt": {
+  "src": "2becad9184",
+  "text": "La machine imprime « Ligne 12. Parenthèse non fermée. » L'ingénieur corrige seul"
+ },
+ "PUSSR_sp_prog_s4_b_tt": {
+  "src": "492398a8dd",
+  "text": "Les calculs vont plus vite, les utilisateurs reçoivent la liste des codes d'arrêt"
+ },
+ "PUSSR_sp_prog_s4_b_bonus": {
+  "src": "327e2baabc",
+  "text": "Traducteur accéléré"
+ },
+ "PUSSR_sp_prog_s4a": {
+  "src": "b927da1f8a",
+  "text": "Erreur dans la cellule 0742"
+ },
+ "PUSSR_sp_prog_s4a_a": {
+  "src": "6c5cabaf9a",
+  "text": "Répondre comme au téléphone"
+ },
+ "PUSSR_sp_prog_s4a_a_tt": {
+  "src": "32fe4f466b",
+  "text": "Le traducteur indique la ligne du programme et la cause de l'arrêt"
+ },
+ "pussr.323.t": {
+  "src": "b899306004",
+  "text": "Un calcul sans ses auteurs"
+ },
+ "pussr.323.a": {
+  "src": "d57bc5115e",
+  "text": "Le langage aux concepteurs"
+ },
+ "PUSSR_sp_prog_s5_tt": {
+  "src": "b9573e3d37",
+  "text": "FORTRAN et son manuel partent dans les bureaux d'études"
+ },
+ "PUSSR_sp_centre_s1": {
+  "src": "c19a8c3dc5",
+  "text": "À qui la nuit ?"
+ },
+ "PUSSR_sp_centre_s1_park": {
+  "src": "c19a8c3dc5",
+  "text": "À qui la nuit ?"
+ },
+ "PUSSR_sp_centre_s1_a": {
+  "src": "3a03515b44",
+  "text": "La nuit au long calcul"
+ },
+ "PUSSR_sp_centre_s1_b": {
+  "src": "cc5896f7e0",
+  "text": "Une heure pour l'urgent"
+ },
+ "PUSSR_sp_centre_s1_a_tt": {
+  "src": "7fb608ca95",
+  "text": "Les bureaux réservent la nuit à l'avance ; l'urgent est pris avant son début"
+ },
+ "PUSSR_sp_centre_s1_a_bonus": {
+  "src": "1ebe0c1ea3",
+  "text": "Calcul de la roue d'une turbine"
+ },
+ "PUSSR_sp_centre_s1_b_tt": {
+  "src": "67dfc2a889",
+  "text": "Chaque poste garde une heure pour l'urgent ; l'heure libre va au suivant"
+ },
+ "PUSSR_sp_centre_s2": {
+  "src": "c10c3b0ffc",
+  "text": "Un télégramme de Tomsk"
+ },
+ "PUSSR_sp_centre_s2_a": {
+  "src": "0aed545cb8",
+  "text": "Un guichet au centre"
+ },
+ "PUSSR_sp_centre_s2_b": {
+  "src": "45e1f355c1",
+  "text": "Former les instituts"
+ },
+ "PUSSR_sp_centre_s2_a_tt": {
+  "src": "de04d895c2",
+  "text": "Les opérateurs apprennent à transmettre des tableaux et à repérer les erreurs"
+ },
+ "PUSSR_sp_centre_s2_a_bonus": {
+  "src": "52b2ea7ece",
+  "text": "Transmission de tableaux numériques"
+ },
+ "PUSSR_sp_centre_s2_b_tt": {
+  "src": "c8fe05c660",
+  "text": "Les instituts ont des gens capables de rédiger une demande et de vérifier la réponse"
+ },
+ "PUSSR_sp_centre_s2_b_park_tt": {
+  "src": "064433dae6",
+  "text": "Le parc scientifique a mené le premier stage des correspondants d'instituts"
+ },
+ "PUSSR_sp_centre_s3": {
+  "src": "7e79634a7b",
+  "text": "La seconde machine"
+ },
+ "PUSSR_sp_centre_s3_a": {
+  "src": "0697fc072c",
+  "text": "Alimentation et file d'attente"
+ },
+ "PUSSR_sp_centre_s3_b": {
+  "src": "c1d3b5e9b1",
+  "text": "Le courant d'abord"
+ },
+ "PUSSR_sp_centre_s3_c": {
+  "src": "2b0ee93b77",
+  "text": "Le centre s'en charge seul"
+ },
+ "PUSSR_sp_centre_s3_a_tt": {
+  "src": "656c9635b2",
+  "text": "Les deux contrôles entrent dans le calendrier général"
+ },
+ "PUSSR_sp_centre_site": {
+  "src": "48022b3b4d",
+  "text": "Le local de la seconde machine"
+ },
+ "PUSSR_sp_centre_site_desc": {
+  "src": "cc3b80f412",
+  "text": "Une usine prépare l'alimentation et le local de la seconde machine du centre de calcul."
+ },
+ "PUSSR_sp_centre_s3_b_tt": {
+  "src": "46e4d09c40",
+  "text": "Les machines tiendront, mais la seconde restera inactive entre les tâches"
+ },
+ "PUSSR_sp_centre_s3_c_tt": {
+  "src": "fef43f39e4",
+  "text": "Rien n'est pris au pays, mais la mise en route exigera plus d'essais"
+ },
+ "PUSSR_sp_centre_s3a": {
+  "src": "4e717e6e4c",
+  "text": "Le pic du soir"
+ },
+ "PUSSR_sp_centre_s3a_a": {
+  "src": "8dfb7d458e",
+  "text": "Le tableau aux instituts"
+ },
+ "PUSSR_sp_centre_s3a_a_tt": {
+  "src": "f99e58b40b",
+  "text": "Les nouvelles salles seront testées au vrai pic, refroidissement compris"
+ },
+ "PUSSR_sp_centre_s3a_a_bonus": {
+  "src": "4bf79439ce",
+  "text": "Tableau des charges du soir"
+ },
+ "PUSSR_sp_centre_s3b": {
+  "src": "56b2104baf",
+  "text": "Deux machines, une file"
+ },
+ "PUSSR_sp_centre_s3b_a": {
+  "src": "dc8ab5c87b",
+  "text": "Une fiche à tous les postes"
+ },
+ "PUSSR_sp_centre_s3b_a_tt": {
+  "src": "fb8a0690d9",
+  "text": "Les deux machines travaillent sur une file commune"
+ },
+ "PUSSR_sp_centre_s4": {
+  "src": "f12a3c56f3",
+  "text": "Qui reprend à deux heures ?"
+ },
+ "PUSSR_sp_centre_s4_a": {
+  "src": "8f525f60b8",
+  "text": "Un créneau d'entretien chacune"
+ },
+ "PUSSR_sp_centre_s4_b": {
+  "src": "6fba2c06ae",
+  "text": "Passer d'une machine à l'autre"
+ },
+ "PUSSR_sp_centre_s4_a_tt": {
+  "src": "6163d64907",
+  "text": "Pendant qu'une machine est réparée, l'autre prend les tâches"
+ },
+ "PUSSR_sp_centre_s4_a_bonus": {
+  "src": "3d0f07605f",
+  "text": "Entretien préventif des tubes"
+ },
+ "PUSSR_sp_centre_s4_b_tt": {
+  "src": "e0eaebde8d",
+  "text": "Le laboratoire reçoit toutes ses mesures traitées à temps"
+ },
+ "PUSSR_sp_centre_s4_b_bonus": {
+  "src": "89f3367a9d",
+  "text": "Traitement des mesures atomiques"
+ },
+ "pussr.333.t": {
+  "src": "e276deee0e",
+  "text": "Une commande d'une autre ville"
+ },
+ "pussr.333.a": {
+  "src": "715281179a",
+  "text": "Mettre le centre en service"
+ },
+ "PUSSR_sp_centre_s5_tt": {
+  "src": "880a87d986",
+  "text": "Le premier centre de calcul ouvre"
+ },
+ "PUSSR_sp_centre_s5_with_park_tt": {
+  "src": "275fd8fac7",
+  "text": "Le centre de calcul travaille d'emblée avec le parc scientifique"
+ },
+ "PUSSR_sp_urban_s1": {
+  "src": "5a939cd1ed",
+  "text": "Combien de moules par maison ?"
+ },
+ "PUSSR_sp_urban_s1_a": {
+  "src": "0b547fd488",
+  "text": "Commander par quartier"
+ },
+ "PUSSR_sp_urban_s1_a_tt": {
+  "src": "f497aa6855",
+  "text": "Un album d'éléments est lancé pour les prochaines villes"
+ },
+ "PUSSR_sp_urban_s1_a_bonus": {
+  "src": "080b7ef717",
+  "text": "Gamme unique de dimensions"
+ },
+ "PUSSR_sp_urban_s2": {
+  "src": "50d3426920",
+  "text": "Maison reçue. Qui donne les clés ?"
+ },
+ "PUSSR_sp_urban_s2_a": {
+  "src": "ce20171410",
+  "text": "Au QG le droit de planifier"
+ },
+ "PUSSR_sp_urban_s2_b": {
+  "src": "3811ee01de",
+  "text": "Une équipe sur le retard"
+ },
+ "PUSSR_sp_urban_s2_a_tt": {
+  "src": "884e4343c8",
+  "text": "Les services fixent une date d'emménagement et en répondent devant le soviet"
+ },
+ "PUSSR_sp_urban_s2_b_tt": {
+  "src": "7f5eab1d16",
+  "text": "Le réseau de chaleur est fini à temps ; les services signent un calendrier"
+ },
+ "PUSSR_sp_urban_crew": {
+  "src": "c9007316dd",
+  "text": "Équipe de rattrapage"
+ },
+ "PUSSR_sp_urban_crew_desc": {
+  "src": "067c5d1ad3",
+  "text": "Une équipe achève le réseau de chaleur du nouveau quartier avant l'emménagement."
+ },
+ "PUSSR_sp_urban_s3": {
+  "src": "c1b180f547",
+  "text": "Lundi, sept heures"
+ },
+ "PUSSR_sp_urban_s3_a": {
+  "src": "1e4952e60b",
+  "text": "Retirer l'avis favorable"
+ },
+ "PUSSR_sp_urban_s3_a_tt": {
+  "src": "898204145d",
+  "text": "Le quartier passera une épreuve commune : matin d'hiver, poste et courses en même temps"
+ },
+ "PUSSR_sp_urban_s4": {
+  "src": "f73fbda1bb",
+  "text": "Où passera la deuxième rue ?"
+ },
+ "PUSSR_sp_urban_s4_a": {
+  "src": "0d92c8ef14",
+  "text": "La ville le long du tramway"
+ },
+ "PUSSR_sp_urban_s4_b": {
+  "src": "fae1da259e",
+  "text": "Un centre près de l'usine"
+ },
+ "PUSSR_sp_urban_s4_a_tt": {
+  "src": "98026860fe",
+  "text": "Logements aux arrêts, crèches et magasins sur le chemin du travail"
+ },
+ "PUSSR_sp_urban_tram_hub": {
+  "src": "6dc7af9462",
+  "text": "Refonte du nœud de tramway"
+ },
+ "PUSSR_sp_urban_tram_hub_desc": {
+  "src": "4274b297f3",
+  "text": "Une usine réaménage le nœud de transport pour que le quartier croisse le long du tramway."
+ },
+ "PUSSR_sp_urban_tramline": {
+  "src": "0d92c8ef14",
+  "text": "La ville le long du tramway"
+ },
+ "PUSSR_sp_urban_tramline_desc": {
+  "src": "5e0297242e",
+  "text": "De nouveaux blocs en éléments préfabriqués s'ajoutent le long du tramway."
+ },
+ "PUSSR_sp_urban_s4_b_tt": {
+  "src": "081fe28632",
+  "text": "Logements, école, polyclinique à pied ; les ateliers sales derrière une zone tampon"
+ },
+ "PUSSR_sp_urban_centres_dm": {
+  "src": "43000fa3e7",
+  "text": "Cités d'usine"
+ },
+ "PUSSR_sp_urban_centres_dm_desc": {
+  "src": "935a7851ff",
+  "text": "Les ouvriers habitent à pied de l'usine et dépendent moins d'une seule ligne."
+ },
+ "PUSSR_sp_urban_s5": {
+  "src": "bb8b9bbbe9",
+  "text": "Qui appelle-t-on après ?"
+ },
+ "PUSSR_sp_urban_s5_a": {
+  "src": "0c5f9638cc",
+  "text": "Un poste de régulation"
+ },
+ "PUSSR_sp_urban_s5_b": {
+  "src": "4e0d9bd080",
+  "text": "Aux ingénieurs de quartier"
+ },
+ "PUSSR_sp_urban_s5_a_tt": {
+  "src": "a1be3c9292",
+  "text": "La régulation tient un journal horaire de l'eau, de la chaleur, du courant et du transport"
+ },
+ "PUSSR_sp_urban_s5_a_bonus": {
+  "src": "177799ff5d",
+  "text": "Journal des charges communes"
+ },
+ "PUSSR_sp_urban_s5_b_tt": {
+  "src": "5db0bbab64",
+  "text": "Chaque ingénieur a le plan des réseaux et peut exiger la puissance avant l'emménagement"
+ },
+ "PUSSR_sp_urban_district_crews": {
+  "src": "b528aacad7",
+  "text": "Équiper les brigades de quartier"
+ },
+ "PUSSR_sp_urban_district_crews_desc": {
+  "src": "b466d2b7de",
+  "text": "Une usine équipe les brigades des ingénieurs de quartier pour les nouveaux blocs."
+ },
+ "pussr.343.t": {
+  "src": "fe7d9e6604",
+  "text": "Une ville hors du plan de Leningrad"
+ },
+ "pussr.343.a": {
+  "src": "0bef05a034",
+  "text": "L'exemple pour l'Union"
+ },
+ "PUSSR_sp_urban_s6_tt": {
+  "src": "9044bb8b37",
+  "text": "Le premier complexe d'infrastructures urbaines ouvre à Leningrad"
+ },
+ "PUSSR_sp_health_s1": {
+  "src": "f5af1018e8",
+  "text": "Une famille, quatre registres"
+ },
+ "PUSSR_sp_health_s1_a": {
+  "src": "7db4bfd390",
+  "text": "Une fiche unique"
+ },
+ "PUSSR_sp_health_s1_a_tt": {
+  "src": "8efbf40e4f",
+  "text": "La fiche suit la personne ; Arkhangelsk et Tachkent tiennent les mêmes bilans"
+ },
+ "PUSSR_sp_health_s2": {
+  "src": "67c20b93f6",
+  "text": "Avant la maladie"
+ },
+ "PUSSR_sp_health_s2_a": {
+  "src": "b2bb0f5acd",
+  "text": "Commencer par les usines"
+ },
+ "PUSSR_sp_health_s2_b": {
+  "src": "9f56e7688d",
+  "text": "Commencer par les faubourgs"
+ },
+ "PUSSR_sp_health_s2_a_tt": {
+  "src": "6658c91248",
+  "text": "Les médecins relient plaintes et travail ; le poste de soins ouvre le soir"
+ },
+ "PUSSR_sp_health_aid_posts": {
+  "src": "955fcb1514",
+  "text": "Réaménager les postes de soins"
+ },
+ "PUSSR_sp_health_aid_posts_desc": {
+  "src": "bd248825d9",
+  "text": "Une usine réaménage les postes de travail et les infirmeries d'usine."
+ },
+ "PUSSR_sp_health_shifts_dm": {
+  "src": "76e1a7b016",
+  "text": "Moins de postes manqués"
+ },
+ "PUSSR_sp_health_shifts_dm_desc": {
+  "src": "f557dd48eb",
+  "text": "Les médecins d'usine voient tôt les plaintes ; les ouvriers manquent moins de postes."
+ },
+ "PUSSR_sp_health_s2_b_tt": {
+  "src": "8599fc0c05",
+  "text": "L'équipe visite crèches et écoles ; l'infirmière passe chez les absents"
+ },
+ "PUSSR_sp_health_s3": {
+  "src": "2b5ec7775b",
+  "text": "Tous vaccinés, sur le papier"
+ },
+ "PUSSR_sp_health_s3_district": {
+  "src": "2b5ec7775b",
+  "text": "Tous vaccinés, sur le papier"
+ },
+ "PUSSR_sp_health_s3_a": {
+  "src": "0ca05f6aa9",
+  "text": "Une équipe dans le quartier"
+ },
+ "PUSSR_sp_health_s3_b": {
+  "src": "0951f09b79",
+  "text": "Des heures en plus à côté"
+ },
+ "PUSSR_sp_health_s3_a_tt": {
+  "src": "2816d0a407",
+  "text": "Les médecins consultent au cœur du quartier"
+ },
+ "PUSSR_sp_health_field_clinic": {
+  "src": "5e8110f0c9",
+  "text": "Consultation de proximité"
+ },
+ "PUSSR_sp_health_field_clinic_desc": {
+  "src": "da6f90a33a",
+  "text": "Une usine fournit à l'équipe mobile transport et ravitaillement."
+ },
+ "PUSSR_sp_health_s3_b_tt": {
+  "src": "aeb13e378f",
+  "text": "Les familles sont convoquées ; les polycliniques voisines se partagent la charge"
+ },
+ "PUSSR_sp_health_s4": {
+  "src": "7a77841fe2",
+  "text": "La maison hors des listes"
+ },
+ "PUSSR_sp_health_s4_a": {
+  "src": "f68444f82f",
+  "text": "La règle pour les villes"
+ },
+ "PUSSR_sp_health_s4_a_tt": {
+  "src": "660d113450",
+  "text": "La règle d'enregistrement des nouveaux habitants gagne d'autres villes"
+ },
+ "PUSSR_sp_health_s5": {
+  "src": "88a6688cc9",
+  "text": "Où transporter le malade ?"
+ },
+ "PUSSR_sp_health_s5_a": {
+  "src": "98276fcb7c",
+  "text": "Une régulation unique"
+ },
+ "PUSSR_sp_health_s5_b": {
+  "src": "aa20f7482a",
+  "text": "Des postes près des faubourgs"
+ },
+ "PUSSR_sp_health_s5_a_tt": {
+  "src": "cd40d42c18",
+  "text": "La régulation voit les lits libres ; le centre garde les siens aux cas graves"
+ },
+ "PUSSR_sp_health_s5_bonus": {
+  "src": "41c7aea7a5",
+  "text": "Procédure de transport des malades"
+ },
+ "PUSSR_sp_health_s5_b_tt": {
+  "src": "fcd08a9bf6",
+  "text": "L'examen est près de chez soi, l'équipe prévient l'hôpital à l'avance"
+ },
+ "PUSSR_sp_health_duty_posts": {
+  "src": "2ab3d755de",
+  "text": "Postes de garde des faubourgs"
+ },
+ "PUSSR_sp_health_duty_posts_desc": {
+  "src": "ecc000f4bf",
+  "text": "Une usine équipe les postes de garde et le transport des faubourgs."
+ },
+ "pussr.353.t": {
+  "src": "a41ade4fc3",
+  "text": "Qui a vraiment guéri ?"
+ },
+ "pussr.353.a": {
+  "src": "ed29a7de29",
+  "text": "Mettre le pôle en service"
+ },
+ "PUSSR_sp_health_s6_tt": {
+  "src": "e6a47216e1",
+  "text": "Le premier pôle de santé ouvre à Moscou"
+ },
+ "SOV_PUSSR_sergey_lebedev": {
+  "src": "036d3b9cd5",
+  "text": "Sergueï Lebedev"
+ },
+ "PUSSR_scientist_trait_cybernetician": {
+  "src": "fb74631ac7",
+  "text": "Cybernéticien"
+ },
+ "PUSSR_scientist_trait_cybernetician_desc": {
+  "src": "6bbb231420",
+  "text": "Construit des machines à calculer et sait où leur bâtir des maisons."
+ },
+ "modifier_production_speed_PUSSR_computing_centre_factor": {
+  "src": "a6a0da0050",
+  "text": "Vitesse de construction des §Ycentres de calcul§!"
+ },
+ "modifier_production_speed_PUSSR_computing_centre_factor_desc": {
+  "src": "b882637bf9",
+  "text": "Modifie la vitesse de construction des centres de calcul."
+ },
+ "PUSSR_postindustrial_megalopolis": {
+  "src": "636ade4c54",
+  "text": "Mégalopole postindustrielle"
+ },
+ "PUSSR_science_infrastructure": {
+  "src": "ced0f09323",
+  "text": "Infrastructure socio-économique"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "PUSSR_rebuild_the_far_eastern_fleet": {
+  "src": "0216c973bf",
+  "text": "Rebâtir la flotte du Pacifique"
+ },
+ "PUSSR_naval_projects_directorate": {
+  "src": "09239e4d8b",
+  "text": "Direction générale des projets navals"
+ },
+ "PUSSR_floating_airfields_doctrine": {
+  "src": "3a9f8aa624",
+  "text": "Doctrine des aérodromes flottants"
+ },
+ "PUSSR_tskb4_organization": {
+  "src": "4919c6bc06",
+  "text": "TsKB-4"
+ },
+ "PUSSR_mio_trait_carrier_specialists": {
+  "src": "185ceb912a",
+  "text": "Spécialistes des porte-avions"
+ },
+ "PUSSR_mio_trait_escort_series": {
+  "src": "c23dc9e0e4",
+  "text": "Production en série des escorteurs"
+ },
+ "PUSSR_navy_carrier_ns": {
+  "src": "1dd65becd0",
+  "text": "Flotte : porte-avions"
+ },
+ "PUSSR_navy_surface_allowed_tt": {
+  "src": "6c244525dd",
+  "text": "La priorité « $SOV_submarine_warfare$ » n'est pas terminée ou la flotte est diversifiée"
+ },
+ "PUSSR_navy_submarine_allowed_tt": {
+  "src": "8addb2d8bb",
+  "text": "La priorité « $SOV_surface_warfare$ » n'est pas terminée ou la flotte est diversifiée"
+ },
+ "PUSSR_carrier_deck_3_tt": {
+  "src": "bcaae0cdee",
+  "text": "La technologie §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!) est recherchée"
+ },
+ "PUSSR_navy_category": {
+  "src": "4d144b2254",
+  "text": "La flotte"
+ },
+ "PUSSR_diversify_navy": {
+  "src": "958464b537",
+  "text": "Diversifier la flotte"
+ },
+ "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
+  "src": "4360d4a85b",
+  "text": "Coût de la décision : £pol_power  §Y50§! £navy_experience  §Y50§!"
+ },
+ "PUSSR_pacific_expansion": {
+  "src": "727bbee0d6",
+  "text": "Expansion dans le Pacifique"
+ },
+ "SOV_PUSSR_alexey_krylov": {
+  "src": "39d80269d5",
+  "text": "Alekseï Krylov"
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "PUSSR_new_economic_theory": {
+  "src": "3037d8d0d4",
+  "text": "Nouvelle théorie économique"
+ },
+ "PUSSR_socialist_development_plan": {
+  "src": "4e862b71d8",
+  "text": "Plan de développement socialiste"
+ },
+ "PUSSR_privatise_medium_property": {
+  "src": "26e46872cf",
+  "text": "Privatiser la moyenne industrie"
+ },
+ "PUSSR_abolish_kolkhozes": {
+  "src": "c3d8fe4ace",
+  "text": "Abolir les kolkhozes"
+ },
+ "PUSSR_reorganise_gosplan": {
+  "src": "a75165472d",
+  "text": "Réorganiser le Gosplan"
+ },
+ "PUSSR_auction_ownership": {
+  "src": "0ecab6de39",
+  "text": "Propriété aux enchères et fiscalité"
+ },
+ "PUSSR_central_development": {
+  "src": "5463cdb479",
+  "text": "Développement du Centre"
+ },
+ "PUSSR_southern_development": {
+  "src": "f65eae135b",
+  "text": "Développement du Sud"
+ },
+ "PUSSR_ural_development": {
+  "src": "498f74a7b5",
+  "text": "Développement de l'Oural"
+ },
+ "PUSSR_far_east_development": {
+  "src": "6efcfbad2f",
+  "text": "Développement de l'Extrême-Orient"
+ },
+ "PUSSR_heavy_industry_investment": {
+  "src": "768691ae4e",
+  "text": "Investir dans l'industrie lourde"
+ },
+ "PUSSR_performance_wages": {
+  "src": "759da51c26",
+  "text": "Salaire des fonctionnaires au résultat"
+ },
+ "PUSSR_privatise_large_industry": {
+  "src": "8eade900c3",
+  "text": "Privatiser la grande industrie"
+ },
+ "PUSSR_hydropower": {
+  "src": "030dd79b98",
+  "text": "Développer l'hydroélectricité"
+ },
+ "PUSSR_hydropower_idea": {
+  "src": "4e523f861c",
+  "text": "Hydroélectricité"
+ },
+ "PUSSR_hydropower_idea_desc": {
+  "src": "edcdfc9346",
+  "text": "Les barrages de la Volga, du Dniepr et du Don donnent au pays une énergie bon marché et de l'eau aux champs."
+ },
+ "PUSSR_socialist_economy": {
+  "src": "1707fa8456",
+  "text": "Économie socialiste"
+ },
+ "PUSSR_socialist_economy_law_tt": {
+  "src": "88cdd76491",
+  "text": "Possède la loi économique §H$PUSSR_socialist_economy$§!"
+ },
+ "PUSSR_plan_intro": {
+  "src": "d07336cd41",
+  "text": "§Y$PUSSR_development_plan$§! change :"
+ },
+ "PUSSR_plan_kolkhozes_tt": {
+  "src": "72f94c1745",
+  "text": "$PUSSR_plan_intro$\nUsines de biens de consommation : §G-5%§!"
+ },
+ "PUSSR_plan_wages_tt": {
+  "src": "431fa6b29f",
+  "text": "$PUSSR_plan_intro$\n£prod_eff Gain de productivité : §G+5%§!"
+ },
+ "PUSSR_invite_research_group": {
+  "src": "f6ea4b9b22",
+  "text": "Inviter au groupe de recherche commun"
+ },
+ "PUSSR_invite_research_group_tt": {
+  "src": "7ee832fb41",
+  "text": "Tous les pays de notre faction rejoignent le groupe de recherche commun des académies des sciences"
+ },
+ "PUSSR_need_factories_100_tt": {
+  "src": "2fb9262c1e",
+  "text": "Au moins §Y100§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_110_tt": {
+  "src": "3b52efca50",
+  "text": "Au moins §Y110§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_120_tt": {
+  "src": "7cbadb9f5e",
+  "text": "Au moins §Y120§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_130_tt": {
+  "src": "3f872a7b16",
+  "text": "Au moins §Y130§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_140_tt": {
+  "src": "84fd65ad39",
+  "text": "Au moins §Y140§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_150_tt": {
+  "src": "a8d545f9a5",
+  "text": "Au moins §Y150§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_170_tt": {
+  "src": "cb1a19596d",
+  "text": "Au moins §Y170§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_190_tt": {
+  "src": "4209544096",
+  "text": "Au moins §Y190§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_pick_none": {
+  "src": "acd6c3182e",
+  "text": "§Raucun convenable§!"
+ }
+}
