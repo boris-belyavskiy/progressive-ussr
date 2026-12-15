@@ -1,0 +1,1090 @@
+{
+ "PUSSR_annex_tannu_tuva_desc": {
+  "src": "b405205718",
+  "text": "El fraterno pueblo tuvano ha demostrado su lealtad a la causa del socialismo, y ha llegado la hora de consolidar nuestra unión inquebrantable a nivel estatal, admitiendo a Tannu Tuva en la Unión Soviética. Sus habitantes se convertirán en ciudadanos de pleno derecho de la URSS y tendrán amplio acceso a un sistema moderno de educación y sanidad, y ya se han previsto cuantiosas inversiones de la Unión para acelerar el desarrollo industrial y cultural del territorio."
+ },
+ "PUSSR_civilian_attache_corps": {
+  "src": "9ce2048e11",
+  "text": "Ampliar el cuerpo de agregados civiles"
+ },
+ "PUSSR_civilian_attache_corps_desc": {
+  "src": "67f2896813",
+  "text": "Un agregado militar ve cuarteles y polígonos; uno civil, fábricas, universidades y periódicos. Abriremos en las embajadas departamentos de ciencia, cultura y comercio: conocerán el país desde dentro y encontrarán en él amigos."
+ },
+ "PUSSR_intelligence_network": {
+  "src": "b61e8b4a43",
+  "text": "Ampliación de la red de inteligencia"
+ },
+ "PUSSR_intelligence_network_desc": {
+  "src": "aeadfe52fb",
+  "text": "Para ayudar a los amigos en el extranjero, hay que saber qué ocurre allí en realidad. Ampliaremos la red de inteligencia, formaremos nuevos agentes y aprenderemos a actuar con discreción y a bajo coste."
+ },
+ "PUSSR_strategic_security": {
+  "src": "fcb363d6cb",
+  "text": "Prioridad a la seguridad estratégica"
+ },
+ "PUSSR_strategic_security_desc": {
+  "src": "795725486e",
+  "text": "Las fronteras de la Unión son largas, y los vecinos no siempre son amistosos. Revisaremos el sistema de seguridad: dónde hace falta un tratado, dónde bases y dónde una nueva frontera. Para este trabajo necesitamos diplomáticos experimentados de ambas escuelas."
+ },
+ "PUSSR_integrate_mongolia": {
+  "src": "bd715e352a",
+  "text": "Integración de Mongolia"
+ },
+ "PUSSR_integrate_mongolia_desc": {
+  "src": "a23aa65b06",
+  "text": "La República Popular de Mongolia camina desde hace tiempo a nuestro lado. Le propondremos incorporarse al sistema soviético: defensa común, planes comunes y nuevas fábricas en la estepa."
+ },
+ "PUSSR_investments_for_bases": {
+  "src": "6de2c37609",
+  "text": "Inversiones a cambio de bases"
+ },
+ "PUSSR_investments_for_bases_desc": {
+  "src": "3eed98f3b3",
+  "text": "A veces es más ventajoso comprar que conquistar una tierra importante para nuestra seguridad. Estamos dispuestos a pagar con fábricas y mercancías, y un pueblo que sabe por qué lucha soporta con más facilidad las penalidades de la guerra."
+ },
+ "PUSSR_science_culture_grants": {
+  "src": "24822d936b",
+  "text": "Becas para la ciencia y la cultura"
+ },
+ "PUSSR_science_culture_grants_desc": {
+  "src": "387e177ad8",
+  "text": "El mejor agitador es un científico al que hemos ayudado a terminar su trabajo y un artista al que hemos invitado a una exposición. Instituiremos becas internacionales, y del país soviético hablarán aquellos a quienes se escucha."
+ },
+ "PUSSR_liberation_training": {
+  "src": "fe47a0db48",
+  "text": "Instrucción de los movimientos de liberación"
+ },
+ "PUSSR_liberation_training_desc": {
+  "src": "1a7db8ba21",
+  "text": "Los pueblos oprimidos del mundo luchan por su libertad, pero les faltan organización y conocimientos. Abriremos para sus activistas cursos de trabajo político y organizativo."
+ },
+ "PUSSR_liberation_supplies": {
+  "src": "4d79e644b0",
+  "text": "Suministros a los movimientos de liberación"
+ },
+ "PUSSR_liberation_supplies_desc": {
+  "src": "cf7448841c",
+  "text": "Las palabras sin armas significan poco ante los destacamentos punitivos. Estableceremos suministros secretos para los movimientos de resistencia y, de paso, aprenderemos a cerrar esos mismos canales cuando se empleen contra nosotros."
+ },
+ "PUSSR_military_cooperation": {
+  "src": "52432fcf85",
+  "text": "Programa de cooperación militar"
+ },
+ "PUSSR_military_cooperation_desc": {
+  "src": "a32aa3e343",
+  "text": "A los amigos que confían en nosotros les ofreceremos protección: bases soviéticas, maniobras conjuntas y tratados. Y a los gobiernos que van contra la voluntad de su pueblo les recordaremos de quién es este país."
+ },
+ "PUSSR_economic_integration": {
+  "src": "f497635255",
+  "text": "Programa de integración económica"
+ },
+ "PUSSR_economic_integration_desc": {
+  "src": "93e1c84c29",
+  "text": "Los aliados son más fuertes cuando sus economías están unidas por planes comunes. Abriremos las puertas del Comintern y del Consejo de Ayuda Mutua Económica a los países que compartan nuestro camino."
+ },
+ "PUSSR_internationalist_volunteers": {
+  "src": "cead511c51",
+  "text": "Escuela de voluntarios internacionalistas"
+ },
+ "PUSSR_internationalist_volunteers_desc": {
+  "src": "618aa3a2a3",
+  "text": "Miles de soviéticos están listos para ir allí donde un pueblo defiende su libertad. Los formaremos y los enviaremos adonde más falta hagan, sin esperar a que la guerra engulla por completo al mundo."
+ },
+ "PUSSR_integration_protocols": {
+  "src": "98fc50732d",
+  "text": "Protocolos de integración estandarizados"
+ },
+ "PUSSR_integration_protocols_desc": {
+  "src": "3b4ee75a80",
+  "text": "Todo país que quiera avanzar más con nosotros debe saber cómo se hace: qué leyes, qué obligaciones y qué derechos. Redactaremos normas únicas de ingreso en el sistema soviético."
+ },
+ "PUSSR_internationalise_experience": {
+  "src": "5398a638cb",
+  "text": "Internacionalización de la experiencia soviética"
+ },
+ "PUSSR_internationalise_experience_desc": {
+  "src": "434c50ef37",
+  "text": "Nuestra experiencia en la construcción de una nueva sociedad no nos pertenece solo a nosotros. Las repúblicas que sigan nuestro camino la recibirán entera: desde la escuela de gestores hasta las instituciones comunes."
+ },
+ "PUSSR_comintern_intro": {
+  "src": "a7df3990b4",
+  "text": "El espíritu nacional §Y$PUSSR_comintern_dynamic_modifier$§! cambia en:"
+ },
+ "PUSSR_comintern_created_tt": {
+  "src": "5c8298c083",
+  "text": "Añade el espíritu nacional §Y$PUSSR_comintern_dynamic_modifier$§!:\nPaíses comunistas: opinión sobre nosotros §G+25§!"
+ },
+ "PUSSR_comintern_line_opinion": {
+  "src": "42b25241ac",
+  "text": "Países comunistas: opinión sobre nosotros §G+25§!\n"
+ },
+ "PUSSR_comintern_line_opinion_puppets": {
+  "src": "25d8cc0d49",
+  "text": "Países comunistas: opinión sobre nosotros §G+25§!\nCoste de títeres en la conferencia de paz: §G-15%§!\n"
+ },
+ "PUSSR_ci_attaches_tt": {
+  "src": "53d308f1a4",
+  "text": "$PUSSR_comintern_intro$\nEspacios de agente: §G+1§!"
+ },
+ "PUSSR_ci_network_tt": {
+  "src": "b37247f434",
+  "text": "$PUSSR_comintern_intro$\nEspacios de agente: §G+1§!\nCoste de actividades subversivas: §G-75%§!"
+ },
+ "PUSSR_ci_volunteers_tt": {
+  "src": "f4077a1957",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nLímite de tensión al enviar voluntarios: §G-100%§!"
+ },
+ "PUSSR_ci_experience_tt": {
+  "src": "891c5d30ab",
+  "text": "$PUSSR_comintern_intro$\nGanancia diaria de autonomía de súbditos: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nCoste de títeres en la conferencia de paz: §G-15%§!"
+ },
+ "PUSSR_family_of_nations": {
+  "src": "b31dd386f3",
+  "text": "Una sola familia de pueblos"
+ },
+ "PUSSR_family_of_nations_desc": {
+  "src": "ebf2fb3d8d",
+  "text": "Los pueblos que viven en la Unión deben convertirse en ciudadanos de pleno derecho, no en súbditos. Les abriremos el camino a las escuelas, las fábricas y los órganos de poder soviéticos, y cada tierra que adopte el modo de vida soviético entrará en una sola familia de pueblos."
+ },
+ "PUSSR_ci_family_tt": {
+  "src": "249693e0af",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+ },
+ "PUSSR_integration_category": {
+  "src": "b6a841b61a",
+  "text": "Integración internacional"
+ },
+ "PUSSR_integration_category_desc": {
+  "src": "6a40c3253b",
+  "text": "Un pueblo cuyos estados han entrado todos en la Unión y han aceptado el poder soviético (cumplimiento no inferior al §Y80%§!) puede formar parte de una sola familia de pueblos: sus estados pasarán a ser estados esenciales de la URSS. Cuesta §Y5§! de poder político y §Y7§! días por cada uno de esos estados."
+ },
+ "PUSSR_ci_integrate_nation": {
+  "src": "d800fa67ae",
+  "text": "Integración del pueblo: [FROM.GetName]"
+ },
+ "PUSSR_ci_integrate_nation_desc": {
+  "src": "6dffe7c92e",
+  "text": "Todos los estados del pueblo §Y[FROM.GetAdjective]§! ya se han integrado por completo en la vida de la URSS. Es hora de reconocerlos como parte de pleno derecho de una sola familia de pueblos."
+ },
+ "PUSSR_ci_integrate_nation_tt": {
+  "src": "8c5f967682",
+  "text": "Los estados donde vive el pueblo de §Y[FROM.GetNameDef]§! pasarán a ser estados esenciales de la URSS."
+ },
+ "PUSSR_ci_security_unlocked_tt": {
+  "src": "7cf145677d",
+  "text": "Desbloquea en la pestaña de decisiones §Y$SOV_the_comintern$§! el espacio §Y«Revisión del sistema de seguridad»§! y la decisión §Y«Revisión del sistema de seguridad»§!"
+ },
+ "PUSSR_ci_advisors_unlocked_tt": {
+  "src": "b4e18f7027",
+  "text": "§Y$SOV_vyacheslav_molotov$§! y §Y$SOV_maksim_litvinov$§! pasan a estar disponibles como consejeros políticos"
+ },
+ "PUSSR_ci_buyout_unlocked_tt": {
+  "src": "3d0c06f6f9",
+  "text": "Desbloquea la decisión §Y«Comprar un estado estratégico»§!"
+ },
+ "PUSSR_ci_support_unlocked_tt": {
+  "src": "1f24930ace",
+  "text": "Desbloquea la decisión §Y«Apoyo a la influencia soviética»§!"
+ },
+ "PUSSR_ci_resistance_unlocked_tt": {
+  "src": "9e1d983faf",
+  "text": "Desbloquea la decisión §Y«Apoyar la resistencia nacional»§!"
+ },
+ "PUSSR_ci_weapons_unlocked_tt": {
+  "src": "689456fcf7",
+  "text": "Desbloquea la decisión §Y«Suministro de armas a la resistencia»§!"
+ },
+ "PUSSR_ci_bases_unlocked_tt": {
+  "src": "66793ded48",
+  "text": "Desbloquea la decisión §Y«Establecer bases militares»§!"
+ },
+ "PUSSR_ci_pressure_unlocked_tt": {
+  "src": "ac5c199ad7",
+  "text": "Desbloquea la decisión §Y«Presionar al gobierno»§!"
+ },
+ "PUSSR_ci_invite_unlocked_tt": {
+  "src": "dd6bd4780e",
+  "text": "Desbloquea la decisión §Y«Invitar al Comintern»§!"
+ },
+ "PUSSR_ci_comecon_unlocked_tt": {
+  "src": "9e5286e868",
+  "text": "Desbloquea la decisión §Y«Invitar al CAME»§!"
+ },
+ "PUSSR_ci_integration_unlocked_tt": {
+  "src": "a93395e741",
+  "text": "Desbloquea la decisión §Y«Invitación a la integración»§!"
+ },
+ "PUSSR_ci_sovietise_unlocked_tt": {
+  "src": "baa4f6e1a0",
+  "text": "Desbloquea la decisión §Y«Sovietizar la economía»§!"
+ },
+ "PUSSR_comintern_category_desc": {
+  "src": "9414defb5d",
+  "text": "El objetivo de los partidos comunistas de todo el mundo es hacer la Revolución Mundial del proletariado. Pero la elección de los medios en el camino hacia la Revolución no es menos importante que el objetivo final. Cuanta menos sangre se derrame y cuantos menos disparos se oigan, mejor será la sociedad que construimos. Emplearemos todos los métodos a nuestro alcance, pero, sobre todo, procuraremos extender nuestra influencia de forma pacífica."
+ },
+ "PUSSR_ci_slot_o1": {
+  "src": "de882313a8",
+  "text": "Influencia abierta 1"
+ },
+ "PUSSR_ci_slot_o2": {
+  "src": "188d545ff7",
+  "text": "Influencia abierta 2"
+ },
+ "PUSSR_ci_slot_o3": {
+  "src": "cb059b175a",
+  "text": "Influencia abierta 3"
+ },
+ "PUSSR_ci_slot_c1": {
+  "src": "9a1ff3361f",
+  "text": "Influencia encubierta 1"
+ },
+ "PUSSR_ci_slot_c2": {
+  "src": "f8f1d6e0b6",
+  "text": "Influencia encubierta 2"
+ },
+ "PUSSR_ci_slot_s1": {
+  "src": "d4fab13964",
+  "text": "Seguridad"
+ },
+ "PUSSR_ci_select_tt": {
+  "src": "e96413f222",
+  "text": "Haz clic en una fila para dejar bajo la ventana solo las acciones de este país\nHaz clic en la bandera para cambiar el objetivo de la influencia"
+ },
+ "PUSSR_ci_stat_opinion": {
+  "src": "5b23cb6640",
+  "text": "Opinión del país sobre nosotros:\n§Y[?THIS.opinion@SOV|+0]§!"
+ },
+ "PUSSR_ci_stat_power": {
+  "src": "d35dd59d60",
+  "text": "Nuestro poder frente al suyo:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+ },
+ "PUSSR_ci_stat_resistance": {
+  "src": "991bbd2b49",
+  "text": "Objetivo de resistencia:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
+ },
+ "PUSSR_ci_stat_claims": {
+  "src": "e9bf057ed7",
+  "text": "Número de reivindicaciones:\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+ },
+ "PUSSR_ci_stat_opinion_s": {
+  "src": "77a819a515",
+  "text": "Opinión sobre nosotros:\n§Y[?THIS.opinion@SOV|+0]§!"
+ },
+ "PUSSR_ci_stat_power_s": {
+  "src": "b581e72a00",
+  "text": "Poder frente al suyo:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+ },
+ "PUSSR_ci_stat_claims_s": {
+  "src": "623b3bae84",
+  "text": "Reivindicaciones:\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+ },
+ "PUSSR_ci_pick_nation_button": {
+  "src": "0533a30ebc",
+  "text": "Elegir un pueblo"
+ },
+ "PUSSR_ci_pick_nation_tt": {
+  "src": "bb4f565962",
+  "text": "Muestra en el mapa los estados que sirven para elegir un pueblo: el estado de este país con más población de ese pueblo. Las acciones afectarán a todos los estados del pueblo en el país. Gratis."
+ },
+ "PUSSR_ci_nation_wait": {
+  "src": "d3cdbac0b9",
+  "text": "Los pueblos aparecerán en el mapa dentro de un día"
+ },
+ "PUSSR_ci_picking_nation_hint": {
+  "src": "4b7d704d9e",
+  "text": "Haz clic en el mapa en un estado del pueblo que quieras."
+ },
+ "PUSSR_ci_nation_flag_tt": {
+  "src": "1a9a114937",
+  "text": "§Y[THIS.GetName]§!\nHaz clic para cambiar el objetivo del apoyo"
+ },
+ "PUSSR_ci_stat_compliance": {
+  "src": "bed129caca",
+  "text": "Cumplimiento: §Y[?THIS.PUSSR_ci_nat_comp|0]%§!"
+ },
+ "PUSSR_ci_stat_people_resistance": {
+  "src": "b3bf736c46",
+  "text": "Resistencia: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
+ },
+ "PUSSR_ci_pick_nation": {
+  "src": "0533a30ebc",
+  "text": "Elegir un pueblo"
+ },
+ "PUSSR_ci_pick_nation_desc": {
+  "src": "2048f378e0",
+  "text": "El pueblo de este estado ocupará el espacio de apoyo."
+ },
+ "PUSSR_ci_support_cd_tt": {
+  "src": "32198b9706",
+  "text": "Han pasado al menos §Y7§! días desde el final del último apoyo en este país (quedan: §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+ },
+ "PUSSR_ci_weapons_cd_tt": {
+  "src": "d02e15e740",
+  "text": "Han pasado al menos §Y14§! días desde el final del último suministro de armas a este pueblo"
+ },
+ "PUSSR_ci_confirm_title_influence": {
+  "src": "648e8241ca",
+  "text": "Cambiar el objetivo de la influencia"
+ },
+ "PUSSR_ci_confirm_title_support": {
+  "src": "d4c45ee3dc",
+  "text": "Cambiar el objetivo del apoyo"
+ },
+ "PUSSR_ci_confirm_text_influence": {
+  "src": "3ac8af077d",
+  "text": "¿Seguro que quieres poner fin a las operaciones en §Y[?PUSSR_ci_confirm.GetNameDef]§!?"
+ },
+ "PUSSR_ci_confirm_text_support": {
+  "src": "ae4abf3e62",
+  "text": "¿Seguro que quieres dejar de apoyar a §Y[?PUSSR_ci_confirm.GetNameDef]§!?"
+ },
+ "PUSSR_ci_cancel_button": {
+  "src": "716e5371c7",
+  "text": "Cancelar la selección"
+ },
+ "PUSSR_ci_pick_open_tt": {
+  "src": "2c6cf8558e",
+  "text": "Muestra en el mapa los países que se pueden asignar a un espacio de influencia abierta (§Y25§! de poder político)"
+ },
+ "PUSSR_ci_pick_covert_tt": {
+  "src": "a777d268ea",
+  "text": "Muestra en el mapa los países que se pueden asignar a un espacio de influencia encubierta (§Y25§! de poder político)"
+ },
+ "PUSSR_ci_pick_security_tt": {
+  "src": "2143615c17",
+  "text": "Muestra en el mapa los países vecinos y los que se pueden alcanzar por mar (§Y25§! de poder político)"
+ },
+ "PUSSR_ci_picking_hint": {
+  "src": "ef4fc3d157",
+  "text": "Haz clic en el mapa en el icono de la capital del país que quieras."
+ },
+ "PUSSR_ci_flag_tt": {
+  "src": "56b5942e60",
+  "text": "§Y[THIS.GetName]§!\nHaz clic para quitar el país del espacio"
+ },
+ "PUSSR_ci_yes_button": {
+  "src": "8d2fab2d12",
+  "text": "Sí"
+ },
+ "PUSSR_ci_no_button": {
+  "src": "f82a821941",
+  "text": "No"
+ },
+ "PUSSR_ci_pick_open": {
+  "src": "eaa06de8ae",
+  "text": "Asignar a influencia abierta: [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_covert": {
+  "src": "5895f7042a",
+  "text": "Asignar a influencia encubierta: [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_security": {
+  "src": "602260628d",
+  "text": "Asignar a revisión de seguridad: [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_open_desc": {
+  "src": "32bfa1773d",
+  "text": "El espacio de influencia abierta será para §Y[FROM.Owner.GetNameDef]§!."
+ },
+ "PUSSR_ci_pick_covert_desc": {
+  "src": "52975808ca",
+  "text": "El espacio de influencia encubierta será para §Y[FROM.Owner.GetNameDef]§!."
+ },
+ "PUSSR_ci_pick_security_desc": {
+  "src": "b979f66140",
+  "text": "El espacio de revisión de seguridad será para §Y[FROM.Owner.GetNameDef]§!."
+ },
+ "PUSSR_ci_support_influence": {
+  "src": "9777407d88",
+  "text": "Apoyo a la influencia soviética"
+ },
+ "PUSSR_ci_support_influence_desc": {
+  "src": "5b6b3de336",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
+ },
+ "PUSSR_ci_rate_bases": {
+  "src": "a73d7e145b",
+  "text": "§G0,3§! al día (tenemos bases allí)"
+ },
+ "PUSSR_ci_rate_plain": {
+  "src": "654a06cbcd",
+  "text": "§G0,15§! al día (el doble de rápido si tenemos bases allí)"
+ },
+ "PUSSR_ci_wait_red_tt": {
+  "src": "786cb07462",
+  "text": "El país lleva al menos §Y60§! días siendo comunista (quedan: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+ },
+ "PUSSR_ci_wait_ally_tt": {
+  "src": "ebe1c2b245",
+  "text": "El país lleva al menos §Y60§! días en nuestra alianza (quedan: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+ },
+ "PUSSR_ci_wait_comecon_tt": {
+  "src": "7c8f39bf19",
+  "text": "El país lleva al menos §Y60§! días en el CAME (quedan: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+ },
+ "PUSSR_ci_buyout_wait_tt": {
+  "src": "d74a12c191",
+  "text": "El país no se ha negado a vendernos un estado en los últimos §Y180§! días"
+ },
+ "PUSSR_ci_revision_one_tt": {
+  "src": "c4699d0ab8",
+  "text": "No se está tramitando otra reivindicación ahora mismo"
+ },
+ "PUSSR_ci_supply_stock_tt": {
+  "src": "6390a1d843",
+  "text": "En el almacén hay al menos §Y5000§! fusiles, §Y1000§! unidades de equipo de apoyo, §Y500§! de artillería, §Y100§! camiones y §Y10§! trenes"
+ },
+ "PUSSR_ci_support_dynamic_modifier": {
+  "src": "199d8d3bf9",
+  "text": "Influencia soviética"
+ },
+ "PUSSR_ci_cc_c1": {
+  "src": "0342e70def",
+  "text": "[?SOV.PUSSR_ci_c1^0.GetNameDef]"
+ },
+ "PUSSR_ci_cc_c2": {
+  "src": "accbf6151f",
+  "text": "[?SOV.PUSSR_ci_c2^0.GetNameDef]"
+ },
+ "PUSSR_ci_cc_none": {
+  "src": "31f94f6e97",
+  "text": "el país bajo influencia encubierta"
+ },
+ "PUSSR_ci_military_bases": {
+  "src": "ba2f9268a0",
+  "text": "Establecer bases militares"
+ },
+ "PUSSR_ci_military_bases_desc": {
+  "src": "27b8523aaa",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+ },
+ "PUSSR_ci_press_government": {
+  "src": "5583b3090e",
+  "text": "Presionar al gobierno"
+ },
+ "PUSSR_ci_press_government_desc": {
+  "src": "1a4f195610",
+  "text": "En 14 días se celebrará en §Y[FROM.GetNameDef]§! un referéndum popular sobre el cambio de gobierno."
+ },
+ "PUSSR_ci_invite_comintern": {
+  "src": "feec056e81",
+  "text": "Invitar al Comintern"
+ },
+ "PUSSR_ci_invite_comintern_desc": {
+  "src": "681a8aba00",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá una invitación a unirse a nuestra alianza. La probabilidad de que acepte depende de su opinión sobre nosotros."
+ },
+ "PUSSR_ci_invite_comecon": {
+  "src": "b22c799f32",
+  "text": "Invitar al CAME"
+ },
+ "PUSSR_ci_invite_comecon_desc": {
+  "src": "6fc1dd315f",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica."
+ },
+ "PUSSR_ci_invite_integration": {
+  "src": "18d878aad0",
+  "text": "Invitación a la integración"
+ },
+ "PUSSR_ci_invite_integration_desc": {
+  "src": "0488d80d95",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en la URSS, por ahora como miembro asociado."
+ },
+ "PUSSR_ci_sovietise_economy": {
+  "src": "3cecba5b4f",
+  "text": "Sovietizar la economía"
+ },
+ "PUSSR_ci_sovietise_economy_desc": {
+  "src": "8fa643e553",
+  "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
+ },
+ "PUSSR_comecon_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "CAME"
+ },
+ "PUSSR_comecon_subject_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "CAME"
+ },
+ "PUSSR_ci_comecon_joined_tt": {
+  "src": "b8a293cd16",
+  "text": "Obtenemos el modificador §YCAME§!:\nFábricas de bienes de consumo: §G-15%§!"
+ },
+ "pussr.810.t": {
+  "src": "4a3cfba3b7",
+  "text": "Bases soviéticas"
+ },
+ "pussr.810.d": {
+  "src": "3bf0089246",
+  "text": "Moscú nos propone alojar bases militares soviéticas en nuestro país: paso de tropas, aviación y armada, y un pacto de no agresión. La Unión Soviética es fuerte y rechazar la oferta puede salirnos muy caro."
+ },
+ "pussr.810.a": {
+  "src": "2b66adf7ec",
+  "text": "Aceptar"
+ },
+ "pussr.810.b": {
+  "src": "06af88a2e3",
+  "text": "Rechazar"
+ },
+ "pussr.811.t": {
+  "src": "c519427c73",
+  "text": "Bases militares soviéticas"
+ },
+ "pussr.811.d": {
+  "src": "3e930ce879",
+  "text": "Nuestra embajada en [FROM.GetNameDef] nos envía buenas noticias. Tras largas negociaciones, el gobierno local ha aceptado alojar bases militares soviéticas en su territorio y firmar un pacto de no agresión con la URSS.\n\nEl nuevo tratado será una garantía sólida de seguridad para ambos países. Los periódicos no informarán de la llegada de las tropas soviéticas hasta la mañana, pero las primeras divisiones ya se instalan en acantonamientos provisionales a las afueras de [FROM.Capital.GetName], y un transporte militar ha traído desde Moscú a oficiales de estado mayor, que asumen el mando de las unidades locales. Los comunistas locales han compartido las listas de saboteadores y elementos perniciosos que organizaban redadas y pogromos en los barrios obreros. Ahora reinarán en [FROM.GetNameDef] la paz y el orden tan esperados."
+ },
+ "pussr.811.a": {
+  "src": "26784e4fd3",
+  "text": "¡Todo por la seguridad de nuestros pueblos!"
+ },
+ "pussr.812.t": {
+  "src": "f0b5598e62",
+  "text": "Las negociaciones sobre las bases militares han fracasado"
+ },
+ "pussr.812.d": {
+  "src": "53225e7b2e",
+  "text": "A pesar de todos los esfuerzos de nuestros diplomáticos, el gobierno de [FROM.GetNameDef] ha rechazado la propuesta de alojar bases militares soviéticas en su territorio. En su opinión, la presencia del Ejército Rojo podría poner en peligro la soberanía del país.\n\nAunque el ministro de Asuntos Exteriores nos ha asegurado su amistad y su voluntad de cooperar, nuestro embajador ha notado que [FROM.GetNameDef] mantiene conversaciones secretas con agregados de países capitalistas y fascistas. Tendremos que redoblar la vigilancia y prepararnos ante una posible puñalada por la espalda."
+ },
+ "pussr.812.a": {
+  "src": "37af458282",
+  "text": "No debieron rechazar nuestra oferta"
+ },
+ "pussr.820.t": {
+  "src": "ed7dd94cb6",
+  "text": "Referéndum popular"
+ },
+ "pussr.820.d": {
+  "src": "1c951d8158",
+  "text": "Bajo la presión de la calle y de Moscú, el gobierno ha sometido a referéndum el cambio de poder. El pueblo ha votado por un gobierno comunista que celebrará elecciones generales cada cuatro años."
+ },
+ "pussr.820.a": {
+  "src": "ab98b0c864",
+  "text": "La voluntad del pueblo"
+ },
+ "pussr.821.t": {
+  "src": "84cc1077db",
+  "text": "El pueblo ha elegido"
+ },
+ "pussr.821.d": {
+  "src": "b77debcd1e",
+  "text": "En [FROM.GetNameDef] ha concluido el referéndum nacional. La mayoría de los ciudadanos ha votado por entregar el poder al partido comunista. En su primer discurso a la nación, el nuevo gobierno garantizó la libertad de prensa, la inviolabilidad de la propiedad privada y la celebración de elecciones generales cada cuatro años. En los próximos días el parlamento examinará el proyecto de ley de seguro social estatal.\n\nLa víspera de la votación, varios generales y ministros que saboteaban sin cesar la labor del partido comunista local se reunieron a cenar en la residencia de campo del ministro de la Guerra. En caso de victoria comunista, debían acordar la composición de un gobierno militar provisional. Según nos informan los camaradas del NKVD, de todos los presentes en la cena, solo nuestro hombre volvió a casa por la mañana."
+ },
+ "pussr.821.a": {
+  "src": "1596e2050a",
+  "text": "¡La voluntad del pueblo es inviolable!"
+ },
+ "pussr.830.t": {
+  "src": "4da801d9d6",
+  "text": "Invitación al Comintern"
+ },
+ "pussr.830.d": {
+  "src": "4a2f576449",
+  "text": "La Unión Soviética nos invita a unirnos al Comintern. Si pertenecemos a otra alianza, tendremos que abandonarla."
+ },
+ "pussr.830.a": {
+  "src": "324f2e6f62",
+  "text": "Unirse"
+ },
+ "pussr.830.b": {
+  "src": "f8302a49a6",
+  "text": "Rechazar"
+ },
+ "pussr.831.t": {
+  "src": "a936e258bd",
+  "text": "Un nuevo miembro del Comintern"
+ },
+ "pussr.831.d": {
+  "src": "c766b1c71e",
+  "text": "Hoy [FROM.GetNameDef] ha ingresado oficialmente en el Comintern. Desde la tribuna, ante los delegados, el jefe del gobierno recordó cómo, hace apenas unos años, reunía junto a sus camaradas hasta el último céntimo para publicar un periódico obrero clandestino. Hoy, en nombre de su pueblo, firma un tratado de ayuda mutua con la mayor potencia socialista del mundo.\n\nEn la recepción solemne por el ingreso del país en el Comintern, nuestro embajador decidió presentar al ministro de Asuntos Exteriores local al agregado militar soviético. Para cierto bochorno del embajador, ambos se echaron a reír. Resultó que se conocían muy bien desde hacía quince años, aunque bajo otros nombres."
+ },
+ "pussr.831.a": {
+  "src": "6b0baa4e35",
+  "text": "¡Bienvenidos a la alianza, camaradas!"
+ },
+ "pussr.832.t": {
+  "src": "65a5fd12d7",
+  "text": "Cada uno tiene su propio camino al socialismo"
+ },
+ "pussr.832.d": {
+  "src": "bfdca4dd70",
+  "text": "El gobierno de [FROM.GetNameDef] ha rechazado nuestra invitación a ingresar en el Comintern, alegando la necesidad de llevar una política exterior independiente. En su discurso a los ciudadanos, el jefe del gobierno subrayó que cada nación tiene derecho a decidir por sí misma su camino hacia el socialismo.\n\nEn una carta personal a Moscú, el secretario general del partido comunista local nos aseguró que defendió el ingreso hasta el último momento, pero cedió ante la amenaza de una escisión del partido. Al parecer, el camarada secretario general ignoraba que en Moscú ya habían leído la transcripción de la sesión del Politburó. La propuesta de rechazar nuestra invitación la presentó él mismo."
+ },
+ "pussr.832.a": {
+  "src": "a447955dcc",
+  "text": "No lo dejaremos así."
+ },
+ "pussr.840.t": {
+  "src": "0246cb2a3b",
+  "text": "Invitación al CAME"
+ },
+ "pussr.840.d": {
+  "src": "a0664894a4",
+  "text": "La Unión Soviética nos invita al Consejo de Ayuda Mutua Económica: planes comunes, suministros mutuos y ayuda en la producción de bienes de consumo."
+ },
+ "pussr.840.a": {
+  "src": "324f2e6f62",
+  "text": "Unirse"
+ },
+ "pussr.840.b": {
+  "src": "f8302a49a6",
+  "text": "Rechazar"
+ },
+ "pussr.841.t": {
+  "src": "16a492307d",
+  "text": "El CAME amplía sus fronteras"
+ },
+ "pussr.841.d": {
+  "src": "7915c38103",
+  "text": "Nuestra invitación a ingresar en el Consejo de Ayuda Mutua Económica ha sido aceptada por [FROM.GetNameDef]. Ya el año que viene aparecerán en las tiendas soviéticas nuevos productos de la república amiga, y nuestros especialistas viajarán al extranjero para ayudar a construir centrales eléctricas, fábricas y barrios de viviendas para obreros.\n\nLos Gosplan de ambos países ya han empezado a ajustar conjuntamente los planes de desarrollo económico. Las subvenciones soviéticas a la industria pesada se extenderán también a las empresas de [FROM.GetNameDef]. En una declaración conjunta, los jefes de ambos estados aseguraron a la opinión pública que en [FROM.GetNameDef] se mantendrá la propiedad privada, mientras que en las empresas aparecerán comités de fábrica al estilo soviético."
+ },
+ "pussr.841.a": {
+  "src": "2d1a9752c2",
+  "text": "¡Juntos construiremos la economía del futuro!"
+ },
+ "pussr.842.t": {
+  "src": "dde1f75408",
+  "text": "Rechazo a ingresar en el CAME"
+ },
+ "pussr.842.d": {
+  "src": "e01582209d",
+  "text": "Desde [FROM.GetNameDef] nos llega la negativa a ingresar en el Consejo de Ayuda Mutua Económica. Según el ministro de Economía local, las condiciones de cooperación propuestas por Moscú podrían volver la industria nacional excesivamente dependiente de las materias primas y el equipo soviéticos. El gobierno pretende mantener sus relaciones comerciales con las potencias occidentales.\n\nSabemos muy bien cuánto aprecia el señor ministro esas relaciones comerciales. La inteligencia soviética ha obtenido extractos de varios bancos suizos que demuestran que, por cada contrato firmado con industriales extranjeros, el señor ministro recibía una recompensa muy generosa. Mañana por la mañana también los lectores de la prensa local podrán conocer esos documentos."
+ },
+ "pussr.842.a": {
+  "src": "c26f6fe658",
+  "text": "¡Su pueblo no perdonará el saqueo de sus bienes!"
+ },
+ "pussr.850.t": {
+  "src": "9a8f659b13",
+  "text": "Oferta de integración"
+ },
+ "pussr.850.d": {
+  "src": "239c466339",
+  "text": "Moscú nos propone entrar en el sistema soviético: la Unión Soviética asume nuestra defensa y política exterior, y nuestra economía funcionará junto con la soviética."
+ },
+ "pussr.850.a": {
+  "src": "8b9ab48183",
+  "text": "Aceptar"
+ },
+ "pussr.850.b": {
+  "src": "f8302a49a6",
+  "text": "Rechazar"
+ },
+ "pussr.851.t": {
+  "src": "d21dc5ca5a",
+  "text": "Una nueva república hermana"
+ },
+ "pussr.851.d": {
+  "src": "50636b627c",
+  "text": "Hoy, en el Gran Palacio del Kremlin, se ha firmado solemnemente el tratado por el que [FROM.GetNameDef] entra en la Unión Soviética como miembro asociado. Miles de personas han salido a las calles de la capital del nuevo miembro de la Unión con banderas rojas y retratos de los dirigentes de ambos países. Esta tarde se celebrarán por toda la Unión Soviética conciertos festivos dedicados a la amistad de nuestros pueblos.\n\nSegún las disposiciones del tratado, la política exterior y la defensa de [FROM.GetNameDef] pasan a depender del Politburó de la URSS. El gobierno local conserva amplias competencias en política económica, fiscalidad, educación, sanidad y orden público. Los ciudadanos del nuevo miembro de la Unión podrán desplazarse libremente por el territorio de la URSS, ingresar en las universidades soviéticas y disfrutar de todas las ventajas del sistema de seguridad social de toda la Unión."
+ },
+ "pussr.851.a": {
+  "src": "f128e1cb40",
+  "text": "¡Nuestra gran familia crece!"
+ },
+ "pussr.852.t": {
+  "src": "e9e90b97bd",
+  "text": "Ingreso rechazado"
+ },
+ "pussr.852.d": {
+  "src": "7db729d22a",
+  "text": "Tras prolongados debates parlamentarios, [FROM.GetNameDef] ha rechazado nuestra propuesta de ingresar en la URSS como miembro asociado. En su discurso de clausura, el presidente del gobierno declaró que ninguna ventaja económica compensa la pérdida de la soberanía nacional y que los trabajadores locales son perfectamente capaces de decidir por sí mismos su destino.\n\nA la mañana siguiente, los principales sindicatos del país convocaron una huelga general exigiendo que se revisara la decisión del parlamento. Hacia mediodía se detuvieron los ferrocarriles, cesó el trabajo en los puertos y en la mayoría de las empresas industriales. Muy entrada la noche, el presidente del gobierno llamó personalmente a la embajada soviética para pedir encarecidamente que usáramos nuestra influencia sobre la dirección de los sindicatos."
+ },
+ "pussr.852.a": {
+  "src": "4657737416",
+  "text": "¡No podrán detener la unión de los pueblos!"
+ },
+ "PUSSR_ci_support_resistance": {
+  "src": "c0d1acfdb2",
+  "text": "Apoyar la resistencia nacional: [FROM.GetName]"
+ },
+ "PUSSR_ci_support_resistance_desc": {
+  "src": "44f9f668d1",
+  "text": "Reuniremos en Moscú a los líderes del pueblo §Y[FROM.GetAdjective]§! para su formación en el Partido. Después les proporcionaremos fondos y compartiremos los contactos de nuestra red de agentes en §Y[FROM.PUSSR_GetCovertCountry]§!, para ayudar a avivar la llama de un levantamiento nacional."
+ },
+ "PUSSR_ci_cost_cp_25_tooltip": {
+  "src": "e2a63f8498",
+  "text": "Cuesta §Y25§! de poder de mando"
+ },
+ "PUSSR_ci_supply_weapons": {
+  "src": "705d2dd047",
+  "text": "Suministro de armas a la resistencia: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_desc": {
+  "src": "a71adf0d08",
+  "text": "Entregaremos armas y munición a los líderes del pueblo §Y[FROM.GetAdjective]§! y ayudaremos a organizar células de combate. Cuando llegue la hora señalada, esas armas abrirán el camino hacia la victoria de un pueblo que lucha por su libertad."
+ },
+ "PUSSR_ci_security_revision": {
+  "src": "a7df5f14d4",
+  "text": "Revisión del sistema de seguridad: [FROM.GetName]"
+ },
+ "PUSSR_ci_security_revision_desc": {
+  "src": "40ed6b7055",
+  "text": "El Alto Mando estudiará la importancia de §Y[FROM.GetName]§! para la seguridad del país."
+ },
+ "PUSSR_ci_buyout": {
+  "src": "c99d070a68",
+  "text": "Comprar un estado estratégico"
+ },
+ "PUSSR_ci_buyout_desc": {
+  "src": "8550cd31ad",
+  "text": "Propondremos que §Y[FROM.GetNameDef]§! nos venda los estados de importancia estratégica para nuestra seguridad. Más les vale no rechazar nuestra oferta."
+ },
+ "PUSSR_ci_resistance_state_modifier": {
+  "src": "5eab97414d",
+  "text": "Apoyo soviético a la resistencia"
+ },
+ "PUSSR_ci_buyout_buyer_modifier": {
+  "src": "a2d77031c8",
+  "text": "Compra de un estado"
+ },
+ "PUSSR_ci_buyout_seller_modifier": {
+  "src": "a2d77031c8",
+  "text": "Compra de un estado"
+ },
+ "PUSSR_ci_buyout_accepted_tt": {
+  "src": "422a2e18d6",
+  "text": "Todos los estados sobre los que la URSS tiene reivindicaciones pasan a la URSS\nDurante 90 días, §YCompra de un estado§!: fábricas de bienes de consumo de la URSS §Y+5%§! y las nuestras disminuyen en el mismo número"
+ },
+ "pussr.860.t": {
+  "src": "a2d77031c8",
+  "text": "Compra de un estado"
+ },
+ "pussr.860.d": {
+  "src": "c0fb00f19b",
+  "text": "Moscú nos propone comprarnos los territorios que considera importantes para su seguridad. A cambio, la Unión Soviética asumirá durante tres meses parte de nuestros gastos en bienes de consumo. Un rechazo puede acabar en guerra."
+ },
+ "pussr.860.a": {
+  "src": "2b66adf7ec",
+  "text": "Aceptar"
+ },
+ "pussr.860.b": {
+  "src": "06af88a2e3",
+  "text": "Rechazar"
+ },
+ "pussr.861.t": {
+  "src": "e158dd5f5b",
+  "text": "Nuevas fronteras de la Unión Soviética"
+ },
+ "pussr.861.d": {
+  "src": "9aba68885c",
+  "text": "Tras largas negociaciones, [FROM.GetNameDef] ha aceptado ceder a la Unión Soviética territorios de importancia estratégica para la defensa de nuestro país. A cambio de las concesiones territoriales, durante los próximos tres meses la URSS abastecerá de bienes de consumo a la población del país vecino en condiciones muy ventajosas.\n\nLas primeras unidades de guardias fronterizos soviéticos ya han empezado a organizar la nueva frontera estatal. Los habitantes locales recibirán la ciudadanía soviética, conservando sus derechos de propiedad privada y sus parcelas de tierra. Por orden del Consejo de Comisarios del Pueblo, en breve comenzará en los nuevos estados la construcción de escuelas, hospitales e infraestructuras de transporte. El Estado Mayor ya ha presentado sus deseos sobre la anchura y el trazado de las futuras carreteras."
+ },
+ "pussr.861.a": {
+  "src": "df485ed4c7",
+  "text": "¡El comunismo amplía sus fronteras!"
+ },
+ "pussr.862.t": {
+  "src": "3caaeeaf7d",
+  "text": "El estado no está en venta"
+ },
+ "pussr.862.d": {
+  "src": "72c94c8fb7",
+  "text": "Nuestra propuesta de venta de los territorios de importancia estratégica para la Unión Soviética ha sido rechazada categóricamente por [FROM.GetNameDef]. A pesar de los reiterados intentos de la delegación soviética de mejorar las condiciones del trato, los representantes del país vecino se negaron incluso a discutir la cuantía de una posible compensación.\n\nEn la última sesión, el jefe de la delegación extranjera declaró, sin ocultar su irritación, que si la Unión Soviética deseaba tanto esas tierras, tendría que venir a tomarlas por la fuerza. Nuestro embajador pidió al intérprete que confirmara si había oído bien las palabras de su interlocutor y luego ordenó que se consignaran literalmente en el acta de la reunión. Una hora después, la embajada soviética recibió una petición insistente de no tomar la última declaración al pie de la letra."
+ },
+ "pussr.862.a": {
+  "src": "f48f119247",
+  "text": "Han elegido un destino nada envidiable"
+ },
+ "pussr.862.b": {
+  "src": "a919ee16cf",
+  "text": "No es momento de avivar las tensiones"
+ },
+ "PUSSR_ci_buyout_crush_tt": {
+  "src": "798de69c35",
+  "text": "Obtendremos un objetivo de guerra contra §Y[FROM.GetNameDef]§! durante §Y180 días§!\nLas relaciones entre nuestros países empeorarán en §R25§!"
+ },
+ "PUSSR_ci_buyout_calm_tt": {
+  "src": "dcecd57522",
+  "text": "Las relaciones entre nuestros países empeorarán en §R25§!"
+ },
+ "PUSSR_ci_refusal_tt": {
+  "src": "dcecd57522",
+  "text": "Las relaciones entre nuestros países empeorarán en §R25§!"
+ },
+ "PUSSR_ci_buyout_tension": {
+  "src": "67b5d64508",
+  "text": "Disputa por la compra de un estado"
+ },
+ "PUSSR_ci_refusal_tension": {
+  "src": "37f4909676",
+  "text": "Oferta de Moscú rechazada"
+ },
+ "PUSSR_ci_mongolia_offer_tt": {
+  "src": "74c86c3a45",
+  "text": "Se propondrá a §YMongolia§! convertirse en nuestro títere. La probabilidad de que acepte depende de su opinión sobre nosotros."
+ },
+ "PUSSR_ci_mongolia_accepts_tt": {
+  "src": "ca5f65d062",
+  "text": "§YMongolia§! se convierte en nuestro títere\nDos de sus estados reciben §G2§! ranuras de construcción y §G2§! fábricas civiles cada uno\nSi tenemos vigente la ley §Y$PUSSR_socialist_economy$§!, Mongolia la recibe también"
+ },
+ "pussr.800.t": {
+  "src": "67cc2c70a0",
+  "text": "Integración con la URSS"
+ },
+ "pussr.800.d": {
+  "src": "b969bfed13",
+  "text": "Moscú nos propone entrar en el sistema soviético. La Unión Soviética asumirá nuestra defensa y política exterior y, a cambio, promete construir fábricas aquí y ayudar con la economía. Nuestro gobierno debe decidir si acepta la propuesta."
+ },
+ "pussr.800.a": {
+  "src": "2297e00529",
+  "text": "Aceptar la oferta"
+ },
+ "pussr.800.b": {
+  "src": "f8302a49a6",
+  "text": "Rechazar"
+ },
+ "pussr.801.t": {
+  "src": "7384d5d4e9",
+  "text": "Mongolia acepta la oferta"
+ },
+ "pussr.801.d": {
+  "src": "7611f81cd8",
+  "text": "El gobierno de Ulán Bator ha aceptado entrar en el sistema soviético. Nuestros ingenieros ya van de camino para construir fábricas."
+ },
+ "pussr.801.a": {
+  "src": "031669e18a",
+  "text": "Bienvenidos"
+ },
+ "pussr.802.t": {
+  "src": "52337c5dd2",
+  "text": "Mongolia rechaza la oferta"
+ },
+ "pussr.802.d": {
+  "src": "ab6622203e",
+  "text": "El gobierno de Ulán Bator ha rechazado nuestra oferta. Las relaciones con Mongolia se han enfriado notablemente."
+ },
+ "PUSSR_ci_refused_opinion": {
+  "src": "4b49645de5",
+  "text": "Oferta de la URSS rechazada"
+ },
+ "PUSSR_ci_support_influence_o1": {
+  "src": "9777407d88",
+  "text": "Apoyo a la influencia soviética"
+ },
+ "PUSSR_ci_support_influence_o1_desc": {
+  "src": "5b6b3de336",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
+ },
+ "PUSSR_ci_military_bases_o1": {
+  "src": "ba2f9268a0",
+  "text": "Establecer bases militares"
+ },
+ "PUSSR_ci_military_bases_o1_desc": {
+  "src": "27b8523aaa",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+ },
+ "PUSSR_ci_press_government_o1": {
+  "src": "5583b3090e",
+  "text": "Presionar al gobierno"
+ },
+ "PUSSR_ci_press_government_o1_desc": {
+  "src": "1a4f195610",
+  "text": "En 14 días se celebrará en §Y[FROM.GetNameDef]§! un referéndum popular sobre el cambio de gobierno."
+ },
+ "PUSSR_ci_invite_comintern_o1": {
+  "src": "feec056e81",
+  "text": "Invitar al Comintern"
+ },
+ "PUSSR_ci_invite_comintern_o1_desc": {
+  "src": "681a8aba00",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá una invitación a unirse a nuestra alianza. La probabilidad de que acepte depende de su opinión sobre nosotros."
+ },
+ "PUSSR_ci_invite_comecon_o1": {
+  "src": "b22c799f32",
+  "text": "Invitar al CAME"
+ },
+ "PUSSR_ci_invite_comecon_o1_desc": {
+  "src": "6fc1dd315f",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica."
+ },
+ "PUSSR_ci_invite_integration_o1": {
+  "src": "18d878aad0",
+  "text": "Invitación a la integración"
+ },
+ "PUSSR_ci_invite_integration_o1_desc": {
+  "src": "0488d80d95",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en la URSS, por ahora como miembro asociado."
+ },
+ "PUSSR_ci_sovietise_economy_o1": {
+  "src": "3cecba5b4f",
+  "text": "Sovietizar la economía"
+ },
+ "PUSSR_ci_sovietise_economy_o1_desc": {
+  "src": "8fa643e553",
+  "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
+ },
+ "PUSSR_ci_o1_category": {
+  "src": "0323cb02da",
+  "text": "Influencia abierta — 1"
+ },
+ "PUSSR_ci_support_influence_o2": {
+  "src": "9777407d88",
+  "text": "Apoyo a la influencia soviética"
+ },
+ "PUSSR_ci_support_influence_o2_desc": {
+  "src": "5b6b3de336",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
+ },
+ "PUSSR_ci_military_bases_o2": {
+  "src": "ba2f9268a0",
+  "text": "Establecer bases militares"
+ },
+ "PUSSR_ci_military_bases_o2_desc": {
+  "src": "27b8523aaa",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+ },
+ "PUSSR_ci_press_government_o2": {
+  "src": "5583b3090e",
+  "text": "Presionar al gobierno"
+ },
+ "PUSSR_ci_press_government_o2_desc": {
+  "src": "1a4f195610",
+  "text": "En 14 días se celebrará en §Y[FROM.GetNameDef]§! un referéndum popular sobre el cambio de gobierno."
+ },
+ "PUSSR_ci_invite_comintern_o2": {
+  "src": "feec056e81",
+  "text": "Invitar al Comintern"
+ },
+ "PUSSR_ci_invite_comintern_o2_desc": {
+  "src": "681a8aba00",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá una invitación a unirse a nuestra alianza. La probabilidad de que acepte depende de su opinión sobre nosotros."
+ },
+ "PUSSR_ci_invite_comecon_o2": {
+  "src": "b22c799f32",
+  "text": "Invitar al CAME"
+ },
+ "PUSSR_ci_invite_comecon_o2_desc": {
+  "src": "6fc1dd315f",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica."
+ },
+ "PUSSR_ci_invite_integration_o2": {
+  "src": "18d878aad0",
+  "text": "Invitación a la integración"
+ },
+ "PUSSR_ci_invite_integration_o2_desc": {
+  "src": "0488d80d95",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en la URSS, por ahora como miembro asociado."
+ },
+ "PUSSR_ci_sovietise_economy_o2": {
+  "src": "3cecba5b4f",
+  "text": "Sovietizar la economía"
+ },
+ "PUSSR_ci_sovietise_economy_o2_desc": {
+  "src": "8fa643e553",
+  "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
+ },
+ "PUSSR_ci_o2_category": {
+  "src": "5690da6942",
+  "text": "Influencia abierta — 2"
+ },
+ "PUSSR_ci_support_influence_o3": {
+  "src": "9777407d88",
+  "text": "Apoyo a la influencia soviética"
+ },
+ "PUSSR_ci_support_influence_o3_desc": {
+  "src": "5b6b3de336",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
+ },
+ "PUSSR_ci_military_bases_o3": {
+  "src": "ba2f9268a0",
+  "text": "Establecer bases militares"
+ },
+ "PUSSR_ci_military_bases_o3_desc": {
+  "src": "27b8523aaa",
+  "text": "Dentro de 14 días, §Y[FROM.GetNameDef]§! recibirá la propuesta de acoger bases soviéticas: paso de tropas, aviación y flota, y un pacto de no agresión. La probabilidad de que acepte depende de la relación de fuerzas entre nuestra alianza y la suya."
+ },
+ "PUSSR_ci_press_government_o3": {
+  "src": "5583b3090e",
+  "text": "Presionar al gobierno"
+ },
+ "PUSSR_ci_press_government_o3_desc": {
+  "src": "1a4f195610",
+  "text": "Dentro de 14 días se celebrará en §Y[FROM.GetNameDef]§! un referéndum popular sobre el cambio de gobierno."
+ },
+ "PUSSR_ci_invite_comintern_o3": {
+  "src": "feec056e81",
+  "text": "Invitar al Comintern"
+ },
+ "PUSSR_ci_invite_comintern_o3_desc": {
+  "src": "681a8aba00",
+  "text": "Dentro de 14 días, §Y[FROM.GetNameDef]§! recibirá una invitación para unirse a nuestra alianza. La probabilidad de que acepte depende de su opinión sobre nosotros."
+ },
+ "PUSSR_ci_invite_comecon_o3": {
+  "src": "b22c799f32",
+  "text": "Invitar al CAME"
+ },
+ "PUSSR_ci_invite_comecon_o3_desc": {
+  "src": "6fc1dd315f",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica (CAME)."
+ },
+ "PUSSR_ci_invite_integration_o3": {
+  "src": "18d878aad0",
+  "text": "Invitación a la integración"
+ },
+ "PUSSR_ci_invite_integration_o3_desc": {
+  "src": "0488d80d95",
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en la URSS, por ahora como miembro asociado."
+ },
+ "PUSSR_ci_sovietise_economy_o3": {
+  "src": "3cecba5b4f",
+  "text": "Sovietizar la economía"
+ },
+ "PUSSR_ci_sovietise_economy_o3_desc": {
+  "src": "8fa643e553",
+  "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
+ },
+ "PUSSR_ci_o3_category": {
+  "src": "e8279e7e7e",
+  "text": "Influencia abierta — 3"
+ },
+ "PUSSR_ci_support_resistance_c1": {
+  "src": "c0d1acfdb2",
+  "text": "Apoyar la resistencia nacional: [FROM.GetName]"
+ },
+ "PUSSR_ci_support_resistance_c1_desc": {
+  "src": "44f9f668d1",
+  "text": "Reuniremos en Moscú a los líderes del pueblo §Y[FROM.GetAdjective]§! para su formación en el Partido. Después les proporcionaremos fondos y compartiremos los contactos de nuestra red de agentes en §Y[FROM.PUSSR_GetCovertCountry]§!, para ayudar a avivar la llama del levantamiento nacional."
+ },
+ "PUSSR_ci_supply_weapons_c1": {
+  "src": "705d2dd047",
+  "text": "Suministro de armas a la resistencia: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_c1_desc": {
+  "src": "a71adf0d08",
+  "text": "Entregaremos armas y municiones a los líderes del pueblo §Y[FROM.GetAdjective]§! y les ayudaremos a organizar células de combate. A la hora señalada, esas armas abrirán el camino hacia la victoria de un pueblo que lucha por su libertad."
+ },
+ "PUSSR_ci_c1_category": {
+  "src": "1ac359f8da",
+  "text": "Influencia encubierta — 1"
+ },
+ "PUSSR_ci_c1_empty_category": {
+  "src": "1ac359f8da",
+  "text": "Influencia encubierta — 1"
+ },
+ "PUSSR_ci_support_resistance_c2": {
+  "src": "c0d1acfdb2",
+  "text": "Apoyar la resistencia nacional: [FROM.GetName]"
+ },
+ "PUSSR_ci_support_resistance_c2_desc": {
+  "src": "44f9f668d1",
+  "text": "Reuniremos en Moscú a los líderes del pueblo §Y[FROM.GetAdjective]§! para su formación en el Partido. Después les proporcionaremos fondos y compartiremos los contactos de nuestra red de agentes en §Y[FROM.PUSSR_GetCovertCountry]§!, para ayudar a avivar la llama del levantamiento nacional."
+ },
+ "PUSSR_ci_supply_weapons_c2": {
+  "src": "705d2dd047",
+  "text": "Suministro de armas a la resistencia: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_c2_desc": {
+  "src": "a71adf0d08",
+  "text": "Entregaremos armas y municiones a los líderes del pueblo §Y[FROM.GetAdjective]§! y les ayudaremos a organizar células de combate. A la hora señalada, esas armas abrirán el camino hacia la victoria de un pueblo que lucha por su libertad."
+ },
+ "PUSSR_ci_c2_category": {
+  "src": "8ef8560a10",
+  "text": "Influencia encubierta — 2"
+ },
+ "PUSSR_ci_c2_empty_category": {
+  "src": "8ef8560a10",
+  "text": "Influencia encubierta — 2"
+ }
+}

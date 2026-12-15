@@ -1,0 +1,266 @@
+{
+ "PUSSR_new_economic_theory": {
+  "src": "3037d8d0d4",
+  "text": "Nueva teoría económica"
+ },
+ "PUSSR_new_economic_theory_desc": {
+  "src": "641106ec19",
+  "text": "La experiencia de los dos primeros planes quinquenales ha demostrado con claridad que seguir dogmáticamente a los clásicos no funciona. Para construir el comunismo debemos dar prioridad al desarrollo económico y al bienestar de la población. Si para ello hay que devolver la propiedad privada, lo haremos. Para empezar, legalizaremos la pequeña propiedad privada de los medios de producción y el comercio interior. Y todas las empresas estatales pasarán al cálculo económico."
+ },
+ "PUSSR_socialist_development_plan": {
+  "src": "4e862b71d8",
+  "text": "Plan de desarrollo socialista"
+ },
+ "PUSSR_socialist_development_plan_desc": {
+  "src": "112a233de2",
+  "text": "Nuestro nuevo plan para construir el socialismo tiene ahora en cuenta las relaciones entre el Estado, el capital privado y los inversores extranjeros. Nuestros nuevos principios de desarrollo económico son: (1) comprobar los resultados con datos estadísticos, (2) experimentar con formas de gestión en empresas concretas, (3) fomentar la iniciativa por medios de mercado, (4) elevar el bienestar del ciudadano de a pie."
+ },
+ "PUSSR_privatise_medium_property": {
+  "src": "26e46872cf",
+  "text": "Privatización de la industria mediana"
+ },
+ "PUSSR_privatise_medium_property_desc": {
+  "src": "158b416edb",
+  "text": "Privatizaremos las empresas medianas y permitiremos que los propietarios privados creen otras nuevas de ese tamaño. Toda empresa mediana, incluidas las estatales, deberá tener comités de fábrica."
+ },
+ "PUSSR_abolish_kolkhozes": {
+  "src": "c3d8fe4ace",
+  "text": "Abolición de las granjas colectivas"
+ },
+ "PUSSR_abolish_kolkhozes_desc": {
+  "src": "d1a0d020fb",
+  "text": "Abolimos por completo las granjas colectivas: los campesinos podrán trabajar en explotaciones agrícolas propias, crear empresas y cooperativas o trabajar en las granjas estatales. Las granjas estatales funcionarán según los principios del mercado: sus trabajadores cobrarán un sueldo y podrán ser contratados y despedidos en las condiciones habituales. Las granjas estatales gigantes y las estaciones de máquinas y tractores elevarán la productividad del trabajo y nos ayudarán a derrotar el hambre para siempre."
+ },
+ "PUSSR_reorganise_gosplan": {
+  "src": "a75165472d",
+  "text": "Reorganizar el Gosplan"
+ },
+ "PUSSR_reorganise_gosplan_desc": {
+  "src": "3acf34493e",
+  "text": "Durante los dos primeros planes quinquenales, el Gosplan fijó el plan de todas las empresas de la economía. Con el paso a la nueva forma de economía socialista, su tarea es prever los resultados de las empresas, modelar los efectos de las reformas que se introduzcan y de los planes de los organismos estatales, elaborar planes de inversión estatal y determinar los efectos que deben lograr los impuestos y las subvenciones para alcanzar los objetivos de desarrollo económico y social fijados por el Politburó."
+ },
+ "PUSSR_auction_ownership": {
+  "src": "0ecab6de39",
+  "text": "Propiedad por subasta e impuestos"
+ },
+ "PUSSR_auction_ownership_desc": {
+  "src": "8661a7e4e9",
+  "text": "La tierra no se puede comprar, pero sí arrendar. Toda la propiedad privada comercial y todos los arrendamientos de tierras estarán sometidos a subasta de forma permanente. El propietario (y el arrendatario de la tierra) agrupa la propiedad en un único lote y fija su precio. Sobre ese precio se calcula el impuesto estatal, y cualquiera puede presentar una oferta para adquirir el lote al precio fijado. El propietario (y el arrendatario) estará obligado a vender el lote al precio declarado o a subirlo. Las pequeñas parcelas familiares y los pequeños negocios quedan exentos de la subasta: así protegeremos a los ciudadanos corrientes y garantizaremos una tributación justa de los capitalistas."
+ },
+ "PUSSR_central_development": {
+  "src": "5463cdb479",
+  "text": "Desarrollo del centro"
+ },
+ "PUSSR_central_development_desc": {
+  "src": "d179a9e489",
+  "text": "Gran Rusia sigue siendo el corazón de nuestra industria. Las nuevas carreteras, solares y servicios permitirán que las empresas del centro y del noroeste crezcan sin aglomeraciones ni interrupciones."
+ },
+ "PUSSR_southern_development": {
+  "src": "f65eae135b",
+  "text": "Desarrollo del sur"
+ },
+ "PUSSR_southern_development_desc": {
+  "src": "b974328485",
+  "text": "Ucrania y el Cáucaso nos dan pan, carbón, metal y petróleo. Uniremos los estados del sur con carreteras fiables y prepararemos en ellos solares para nuevas industrias."
+ },
+ "PUSSR_ural_development": {
+  "src": "498f74a7b5",
+  "text": "Desarrollo de los Urales"
+ },
+ "PUSSR_ural_development_desc": {
+  "src": "883829b614",
+  "text": "Los Urales son el pilar del país. Invertir en sus carreteras y solares de construcción hará nuestra industria menos vulnerable y acercará las fábricas a las materias primas."
+ },
+ "PUSSR_far_east_development": {
+  "src": "6efcfbad2f",
+  "text": "Desarrollo del Extremo Oriente"
+ },
+ "PUSSR_far_east_development_desc": {
+  "src": "be6064b045",
+  "text": "El Extremo Oriente no debe seguir siendo una periferia. Las carreteras y las nuevas obras atraerán allí a personas y capital y reforzarán nuestra posición en el Pacífico."
+ },
+ "PUSSR_heavy_industry_investment": {
+  "src": "768691ae4e",
+  "text": "Inversión en la industria pesada"
+ },
+ "PUSSR_heavy_industry_investment_desc": {
+  "src": "1f181ef7aa",
+  "text": "Los estados ya tienen su infraestructura, y las escuelas técnicas y las universidades forman personal cualificado. Ahora pasaremos a construir fábricas y plantas. El proyecto del Gosplan abarca obras organizadas en cadenas de valor completas: desde el procesamiento de los recursos hasta la fabricación de máquinas herramienta y bienes de consumo. Para acelerar los plazos, el plan incluye la compra de equipos extranjeros."
+ },
+ "PUSSR_performance_wages": {
+  "src": "759da51c26",
+  "text": "Sueldos de los funcionarios según resultados"
+ },
+ "PUSSR_performance_wages_desc": {
+  "src": "7c6c9dda56",
+  "text": "La lógica del materialismo dialéctico nos dice que el trabajo debe recompensarse en proporción a su resultado, también el de los máximos dirigentes y los representantes elegidos por el pueblo. Al comienzo de cada nueva legislatura y de cada mandato, el Gosplan y las comisiones del Sóviet Supremo elaborarán un modelo del desarrollo inercial del país. Después, los funcionarios y los colectivos prepararán planes de desarrollo para el período de su mandato que superen ese escenario inercial. Al final del período, evaluadores independientes compararán el resultado con el escenario inercial y recompensarán a los ejecutores en proporción al resultado. El Sóviet Supremo evaluará la labor del Politburó y viceversa, pero solo para el 50% de la recompensa. El otro 50% se decidirá por votación popular, junto con la elección de la nueva legislatura de diputados."
+ },
+ "PUSSR_privatise_large_industry": {
+  "src": "8eade900c3",
+  "text": "Privatización de la gran industria"
+ },
+ "PUSSR_privatise_large_industry_desc": {
+  "src": "2166c110eb",
+  "text": "Nuestra economía nacional se ha fortalecido mucho y los métodos de gestión han demostrado su eficacia. Ha llegado el momento de privatizar la gran industria. En cada gran empresa rigen los mismos requisitos: deberá tener comités de fábrica y repartir parte de los beneficios entre sus trabajadores. Además, el Estado conserva, a través del ministerio competente, una participación en cada gran empresa, con derecho de voto y de veto en su consejo de administración. Por supuesto, algunas empresas estratégicas y secretas seguirán bajo el control total del Estado."
+ },
+ "PUSSR_hydropower": {
+  "src": "030dd79b98",
+  "text": "Desarrollo de la energía hidroeléctrica"
+ },
+ "PUSSR_hydropower_desc": {
+  "src": "9d3e27cc8f",
+  "text": "Los grandes ríos del país fluyen sin provecho. Represaremos el Volga, el Dniéper y el Don, y construiremos centrales hidroeléctricas y embalses: la energía barata llegará a las fábricas y el agua, a los campos áridos del sur."
+ },
+ "PUSSR_hydropower_idea": {
+  "src": "4e523f861c",
+  "text": "Energía hidroeléctrica"
+ },
+ "PUSSR_hydropower_idea_desc": {
+  "src": "edcdfc9346",
+  "text": "Las presas del Volga, el Dniéper y el Don dan al país energía barata y a los campos, agua."
+ },
+ "PUSSR_socialist_economy": {
+  "src": "1707fa8456",
+  "text": "Economía socialista"
+ },
+ "PUSSR_socialist_economy_desc": {
+  "src": "bf661f174c",
+  "text": "La pequeña propiedad privada de los medios de producción y el comercio interior están permitidos, y las empresas estatales funcionan con cálculo económico. Esta es la única ley económica de nuestro país."
+ },
+ "PUSSR_socialist_economy_law_tt": {
+  "src": "88cdd76491",
+  "text": "Tiene la ley económica §H$PUSSR_socialist_economy$§!"
+ },
+ "PUSSR_plan_replaces_fyp_tt": {
+  "src": "6fbe50a040",
+  "text": "Reemplaza §Y$SOV_second_five_year_plan_dynamic_modifier$§! por §Y$PUSSR_development_plan$§!\nCoste de la compañía industrial: §G-15%§!"
+ },
+ "PUSSR_plan_new_factory_tt": {
+  "src": "14d7ab13de",
+  "text": "En el estado [SOV.PUSSR_GetPickPlan]: §G+1§! ranura de construcción y §G+1§! fábrica civil"
+ },
+ "PUSSR_plan_intro": {
+  "src": "d07336cd41",
+  "text": "§Y$PUSSR_development_plan$§! cambia en:"
+ },
+ "PUSSR_plan_privatisation_tt": {
+  "src": "7a20d2ea44",
+  "text": "$PUSSR_plan_intro$\nVelocidad de construcción: §G+10%§!\nMáximo de fábricas en un estado: §G+10%§!"
+ },
+ "PUSSR_plan_kolkhozes_tt": {
+  "src": "72f94c1745",
+  "text": "$PUSSR_plan_intro$\nFábricas de bienes de consumo: §G-5%§!"
+ },
+ "PUSSR_plan_auction_tt": {
+  "src": "976d7dc924",
+  "text": "$PUSSR_plan_intro$\n£prod_eff_cap Límite de eficacia de producción: §G+10%§!\nRendimiento de fábrica: §G+10%§!\nRendimiento del astillero: §G+10%§!"
+ },
+ "PUSSR_plan_wages_tt": {
+  "src": "431fa6b29f",
+  "text": "$PUSSR_plan_intro$\n£prod_eff Crecimiento de la eficiencia de producción: §G+5%§!"
+ },
+ "PUSSR_plan_large_privatisation_tt": {
+  "src": "fbe517aaf2",
+  "text": "$PUSSR_plan_intro$\nFábricas de bienes de consumo: §G-5%§!\nRecursos para la venta: §G-20%§!"
+ },
+ "PUSSR_heavy_investment_tt": {
+  "src": "3f73e65912",
+  "text": "Añade una §Yranura de construcción§! y una §Yfábrica civil§! a cada estado desarrollado por los focos anteriores.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
+ },
+ "PUSSR_invite_research_group": {
+  "src": "f6ea4b9b22",
+  "text": "Invitar al grupo de investigación conjunta"
+ },
+ "PUSSR_invite_research_group_desc": {
+  "src": "fb7ed6f96b",
+  "text": "Los demás miembros de nuestra alianza aún no se han unido a nuestro grupo de investigación conjunta de las academias de ciencias. Los invitaremos: la investigación de todos los miembros del grupo avanzará más rápido."
+ },
+ "PUSSR_invite_research_group_tt": {
+  "src": "7ee832fb41",
+  "text": "Todos los países de nuestra alianza se unirán al grupo de investigación conjunta de las academias de ciencias"
+ },
+ "PUSSR_need_factories_100_tt": {
+  "src": "2fb9262c1e",
+  "text": "Al menos §Y100§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_110_tt": {
+  "src": "3b52efca50",
+  "text": "Al menos §Y110§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_120_tt": {
+  "src": "7cbadb9f5e",
+  "text": "Al menos §Y120§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_130_tt": {
+  "src": "3f872a7b16",
+  "text": "Al menos §Y130§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_140_tt": {
+  "src": "84fd65ad39",
+  "text": "Al menos §Y140§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_150_tt": {
+  "src": "a8d545f9a5",
+  "text": "Al menos §Y150§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_170_tt": {
+  "src": "cb1a19596d",
+  "text": "Al menos §Y170§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_need_factories_190_tt": {
+  "src": "4209544096",
+  "text": "Al menos §Y190§! fábricas (ahora §Y[?SOV.num_of_owned_factories|0]§!)"
+ },
+ "PUSSR_steel_states_tt": {
+  "src": "f90e4e109e",
+  "text": "En los estados [SOV.PUSSR_GetPickSteel]: ranura de construcción §G+1§!, fábrica civil §G+1§!, acero §G+5§!"
+ },
+ "PUSSR_reserves_states_tt": {
+  "src": "1e544b2801",
+  "text": "En los estados [SOV.PUSSR_GetPickReserves]: ranura de construcción §G+1§!, §Ydepósito de combustible§! §G+1§!"
+ },
+ "PUSSR_pick_none": {
+  "src": "acd6c3182e",
+  "text": "§Rno hay ninguno adecuado§!"
+ },
+ "PUSSR_block_central_1": {
+  "src": "55f1ab1e99",
+  "text": "§Y[?SOV.PUSSR_pick_central^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_central_2": {
+  "src": "ce531ded7d",
+  "text": "§Y[?SOV.PUSSR_pick_central^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_central^1.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_south_1": {
+  "src": "5feb2aeaee",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_south_2": {
+  "src": "3bdb693e84",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_south_3": {
+  "src": "593311184c",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_south^2.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_south_4": {
+  "src": "407cacfd1d",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_south^2.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_south^3.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_ural_1": {
+  "src": "7e40ad7b6a",
+  "text": "§Y[?SOV.PUSSR_pick_ural^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_ural_2": {
+  "src": "dea3953799",
+  "text": "§Y[?SOV.PUSSR_pick_ural^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_ural^1.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_fareast_1": {
+  "src": "fba755366b",
+  "text": "§Y[?SOV.PUSSR_pick_fareast^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ },
+ "PUSSR_block_fareast_2": {
+  "src": "447ea0d66a",
+  "text": "§Y[?SOV.PUSSR_pick_fareast^0.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!.\n§Y[?SOV.PUSSR_pick_fareast^1.GetName]§!:\n    Añade §G+1§! nivel de §YInfraestructura§!.\n    Ranuras de construcción añadidas: §G1§!."
+ }
+}

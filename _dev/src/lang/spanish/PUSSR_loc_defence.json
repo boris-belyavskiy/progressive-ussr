@@ -1,0 +1,134 @@
+{
+ "PUSSR_defence_commissariat_tt": {
+  "src": "84daa0613c",
+  "text": "Añade §Y$SOV_defense_industry_dynamic_modifier$§!, que proporciona (£PUSSR_prod_eff_ret retención de eficacia de producción: §G+5%§!) \n\n"
+ },
+ "PUSSR_signals_supply_directorate": {
+  "src": "615d3dba57",
+  "text": "Dirección Principal de Señales y Suministro"
+ },
+ "PUSSR_signals_supply_directorate_desc": {
+  "src": "27efdf75d9",
+  "text": "Los mejores tanques y cañones son inútiles si no les llegan proyectiles, gasolina ni órdenes. Crearemos una dirección única que se encargue de las comunicaciones y el abastecimiento de las tropas: estaciones de radio en cada estado mayor, depósitos en cada estación, columnas de camiones con horario."
+ },
+ "PUSSR_machine_building_directorate": {
+  "src": "c7d0c37c8d",
+  "text": "Dirección Principal de Maquinaria"
+ },
+ "PUSSR_land_facility_gorky_tt": {
+  "src": "c91b397fb4",
+  "text": "Se construye una §Yinstalación de guerra terrestre§! en Gorki si no hay allí otra instalación experimental\n"
+ },
+ "PUSSR_theatre_adaptation": {
+  "src": "fe8ff6dc21",
+  "text": "Adaptación al teatro de operaciones"
+ },
+ "PUSSR_cold_regions_troops_tt": {
+  "src": "59614fed7f",
+  "text": "Hay al menos §Y100 mil§! soldados en divisiones desplegados en el campo de batalla en estados de clima frío (ahora §Y[SOV.PUSSR_GetColdTroopsNow]§! mil)"
+ },
+ "PUSSR_hot_regions_troops_tt": {
+  "src": "65f88dc07e",
+  "text": "Hay al menos §Y100 mil§! soldados en divisiones desplegados en el campo de batalla en estados de clima cálido (ahora §Y[SOV.PUSSR_GetHotTroopsNow]§! mil)"
+ },
+ "PUSSR_closed_cities_network": {
+  "src": "edb5d95499",
+  "text": "Red de ciudades cerradas"
+ },
+ "PUSSR_closed_cities_network_desc": {
+  "src": "af5082047a",
+  "text": "Trabajar en los problemas más complejos exige tranquilidad, suministros y personas de confianza. Construiremos una red de ciudades cerradas: cada una con sus laboratorios, viviendas y vigilancia, y todas juntas permitirán llevar a cabo una investigación más al mismo tiempo."
+ },
+ "PUSSR_northern_logistics": {
+  "src": "fb554227d4",
+  "text": "Logística del Norte"
+ },
+ "PUSSR_northern_logistics_desc": {
+  "src": "28b9f43789",
+  "text": "Los puertos, la madera y el níquel del Norte están unidos al resto del país por una única línea del ferrocarril de Múrmansk. La reforzaremos, tenderemos ramales de acceso, crearemos un nudo de abastecimiento y cubriremos Múrmansk con defensa antiaérea."
+ },
+ "PUSSR_far_east_logistics": {
+  "src": "3f1eb5cd6e",
+  "text": "Logística del Extremo Oriente"
+ },
+ "PUSSR_far_east_logistics_desc": {
+  "src": "2b11726e15",
+  "text": "Por el Transiberiano van hacia el este trenes con refuerzos para las guarniciones de la región del Amur y cargamentos para la Flota del Pacífico. Aumentaremos la capacidad de la línea principal, construiremos un nudo de abastecimiento en Albazín y uniremos Jabárovsk por ferrocarril con la nueva base naval de la costa. Desde las estaciones siberianas tenderemos ramales hasta Kizil y Ulán Bator."
+ },
+ "PUSSR_rail_volkhov_murmansk_tt": {
+  "src": "180b0c4f71",
+  "text": "Construir una vía férrea «§YVóljov—Múrmansk§!» de nivel §Y2§!."
+ },
+ "PUSSR_rail_khabarovsk_coast_tt": {
+  "src": "5930fe3044",
+  "text": "Construir una vía férrea «§YJabárovsk—costa§!» de nivel §Y1§!."
+ },
+ "PUSSR_rail_bratsk_tuva_tt": {
+  "src": "dad36037cc",
+  "text": "Construir una vía férrea «§YBratsk—Tannu Tuva§!» de nivel §Y1§!."
+ },
+ "PUSSR_rail_buryatia_ulan_bator_tt": {
+  "src": "90a4f80609",
+  "text": "Construir una vía férrea «§YBuriatia—Ulán Bator§!» de nivel §Y1§!."
+ },
+ "PUSSR_rail_krasnoyarsk_irkutsk_tt": {
+  "src": "1387c42e1a",
+  "text": "Construir una vía férrea «§YKrasnoiarsk—Irkutsk§!» de nivel §Y2§!."
+ },
+ "PUSSR_rail_chita_birobidzhan_tt": {
+  "src": "d15261331c",
+  "text": "Construir una vía férrea «§YChitá—Birobidzhan§!» de nivel §Y2§!."
+ },
+ "PUSSR_rail_tashkent_alma_ata_tt": {
+  "src": "3288e8f331",
+  "text": "Construir una vía férrea «§YTaskent—Alma-Ata§!» de nivel §Y1§!."
+ },
+ "PUSSR_rail_omsk_semipalatinsk_tt": {
+  "src": "1d4b1d9b5e",
+  "text": "Construir una vía férrea «§YOmsk—Semipalátinsk§!» de nivel §Y1§!."
+ },
+ "PUSSR_rail_onega_tt": {
+  "src": "cdf54843fb",
+  "text": "Construir una vía férrea de nivel §Y1§! en el estado §YOnega§!."
+ },
+ "PUSSR_rail_ashkhabad_tt": {
+  "src": "6f3cd72a61",
+  "text": "Construir una vía férrea de nivel §Y1§! en el estado §YAshkhabad§!."
+ },
+ "PUSSR_central_asia_logistics": {
+  "src": "372f2b480e",
+  "text": "Logística de Asia Central"
+ },
+ "PUSSR_central_asia_logistics_desc": {
+  "src": "a509812fd1",
+  "text": "El algodón, el petróleo y el mineral de Asia Central deben viajar más rápido hacia el oeste, y las tropas de las fronteras meridionales, recibir todo lo necesario. Construiremos nudos de abastecimiento, tenderemos ferrocarriles en Turkmenistán, Uzbekistán, Kirguistán y Kazajistán y reforzaremos su vínculo con Siberia."
+ },
+ "PUSSR_three_facilities_tt": {
+  "src": "5ea712ccd7",
+  "text": "Se han construido al menos §Y3§! complejos experimentales"
+ },
+ "PUSSR_defence_line_reliability": {
+  "src": "a17ebad138",
+  "text": "Fiabilidad de blindados y camiones: §G+5%§!"
+ },
+ "PUSSR_defence_line_tank_cost": {
+  "src": "affec87681",
+  "text": "Coste de producción de tanques: §G-10%§!"
+ },
+ "PUSSR_defence_reliability_ns": {
+  "src": "11e9dfafe8",
+  "text": "Industria de defensa: fiabilidad"
+ },
+ "PUSSR_defence_reliability_ns_desc": {
+  "src": "2cab7fab7b",
+  "text": "Espíritu oculto: fiabilidad de blindados y camiones."
+ },
+ "PUSSR_defence_tank_cost_ns": {
+  "src": "30cc0d35b4",
+  "text": "Industria de defensa: coste de los tanques"
+ },
+ "PUSSR_defence_tank_cost_ns_desc": {
+  "src": "b4ca6dd155",
+  "text": "Espíritu oculto: coste de producción de tanques."
+ }
+}

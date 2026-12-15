@@ -1,0 +1,18 @@
+{
+ "pussr.900.t": {
+  "src": "094b0089ef",
+  "text": "Protagonista de la URSS: sorteo"
+ },
+ "pussr.900.d": {
+  "src": "ee1fcb291c",
+  "text": "Evento oculto: al segundo día, si la URSS está bajo control de la IA, el personaje principal sigue siendo el mismo o se sustituye por uno del paquete."
+ },
+ "SOV_PUSSR_hero_screen": {
+  "src": "ba48e7d8e2",
+  "text": "Alla Pervomayskaya"
+ },
+ "PUSSR_operative_klubkova": {
+  "src": "f1c1e1219d",
+  "text": "Yuliya Klubkova"
+ }
+}
