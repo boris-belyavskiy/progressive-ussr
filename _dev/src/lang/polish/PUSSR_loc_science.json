@@ -25,7 +25,7 @@
  },
  "PUSSR_specialization_socioeconomic_speed_factor": {
   "src": "901515c6c9",
-  "text": "Tempo projektów specjalnych ($PUSSR_specialization_socioeconomic$)"
+  "text": "$PUSSR_specialization_socioeconomic$: szybkość projektów specjalnych"
  },
  "PUSSR_specialization_socioeconomic_speed_factor_tt": {
   "src": "145c9a63b4",
@@ -137,7 +137,7 @@
  },
  "PUSSR_sp_scientific_programming_desc": {
   "src": "286c4a07da",
-  "text": "Wzór na ugięcie belki mostowej zajmuje w zeszycie inżyniera jedną linijkę. Żeby zlecić to obliczenie maszynie, programista musi rozpisać każde działanie i przydzielić komórki pamięci na wyniki pośrednie.\n\nOpracujemy FORTRAN – język, w którym inżynier zapisze wzór prawie tak jak w zeszycie i wskaże, dla jakich obciążeń powtórzyć obliczenie. Operator wybije wiersze programu na kartach perforowanych, a translator przełoży je na rozkazy maszynowe. Gdy z biura konstrukcyjnego przyniosą rysunek belki o innym przekroju, wystarczy wymienić karty z danymi wejściowymi. Sprawdzony program posłuży jeszcze raz."
+  "text": "Wzór na ugięcie belki mostowej zajmuje w zeszycie inżyniera jedną linijkę. Żeby zlecić to obliczenie maszynie, programista musi rozpisać każde działanie i przydzielić komórki pamięci na wyniki pośrednie.\n\nOpracujemy FORTRAN – język, w którym inżynier zapisze wzór prawie tak jak w zeszycie i wskaże, dla jakich obciążeń powtórzyć obliczenie. Operator wydziurkuje wiersze programu na kartach perforowanych, a translator przełoży je na rozkazy maszynowe. Gdy z biura konstrukcyjnego przyniosą rysunek belki o innym przekroju, wystarczy wymienić karty z danymi wejściowymi. Sprawdzony program posłuży jeszcze raz."
  },
  "PUSSR_sp_scientific_programming_tt": {
   "src": "447f402011",
@@ -185,11 +185,11 @@
  },
  "PUSSR_sp_park_build_tt": {
   "src": "4e4cefd0df",
-  "text": "[217.GetName]: §G+1§! miejsce budowlane i gotowy §Y$PUSSR_ntk_park$§!"
+  "text": "[217.GetName]: §G+1§! miejsce na budynki i gotowy §Y$PUSSR_ntk_park$§!"
  },
  "PUSSR_sp_centre_build_tt": {
   "src": "1172cb6f27",
-  "text": "[217.GetName]: §G+1§! miejsce budowlane i gotowe §Y$PUSSR_computing_centre$§!"
+  "text": "[217.GetName]: §G+1§! miejsce na budynki i gotowe §Y$PUSSR_computing_centre$§!"
  },
  "PUSSR_sp_urban_build_tt": {
   "src": "b773fb6cd6",
@@ -197,7 +197,7 @@
  },
  "PUSSR_sp_health_build_tt": {
   "src": "1794960768",
-  "text": "Moskwa: §G+1§! miejsce budowlane i gotowy §Y$PUSSR_health_cluster$§!"
+  "text": "Moskwa: §G+1§! miejsce na budynki i gotowy §Y$PUSSR_health_cluster$§!"
  },
  "modifier_production_speed_PUSSR_ntk_park_factor": {
   "src": "c44b5664c5",
@@ -205,7 +205,7 @@
  },
  "modifier_production_speed_PUSSR_ntk_park_factor_desc": {
   "src": "8425b4a17c",
-  "text": "Zmienia tempo budowy parków współpracy naukowo-technicznej."
+  "text": "Zmiana tempa budowy parków współpracy naukowo-technicznej."
  },
  "modifier_production_speed_PUSSR_urban_complex_factor": {
   "src": "347177392f",
@@ -213,11 +213,11 @@
  },
  "modifier_production_speed_PUSSR_urban_complex_factor_desc": {
   "src": "bb9ef848b5",
-  "text": "Zmienia tempo budowy kompleksów infrastruktury miejskiej."
+  "text": "Zmiana tempa budowy kompleksów infrastruktury miejskiej."
  },
  "PUSSR_sp_steam_s1": {
   "src": "a04dcc0084",
-  "text": "Pierwsza para"
+  "text": "Kocioł pod parą"
  },
  "PUSSR_sp_steam_s1_desc": {
   "src": "292e0a9c8d",
@@ -229,7 +229,7 @@
  },
  "PUSSR_sp_steam_s1_b": {
   "src": "b142a57d25",
-  "text": "Stanowisko – przyrządowcom"
+  "text": "Stanowisko – pomiarowcom"
  },
  "PUSSR_sp_steam_s1_a_tt": {
   "src": "c848be8e6b",
@@ -249,7 +249,7 @@
  },
  "PUSSR_sp_steam_s2": {
   "src": "23b9f42d04",
-  "text": "Rura stała się dłuższa"
+  "text": "Rura się wydłużyła"
  },
  "PUSSR_sp_steam_s2_desc": {
   "src": "a37e0d97d9",
@@ -265,7 +265,7 @@
  },
  "PUSSR_sp_steam_s2_a_tt": {
   "src": "6cfa1042a1",
-  "text": "Stanowisko wróci do pracy zgodnie z planem, a zabraną partię uzupełnią zakłady"
+  "text": "Stanowisko wróci do pracy zgodnie z harmonogramem, a zabraną partię uzupełnią zakłady"
  },
  "PUSSR_sp_steam_pipes": {
   "src": "b100a0f65e",
@@ -313,7 +313,7 @@
  },
  "PUSSR_sp_steam_s4_a": {
   "src": "fd17d9d2f3",
-  "text": "Przywieźć wodę ze stacji"
+  "text": "Przywieźć wodę z elektrowni"
  },
  "PUSSR_sp_steam_s4_b": {
   "src": "4d9dda2d58",
@@ -321,7 +321,7 @@
  },
  "PUSSR_sp_steam_s4_a_tt": {
   "src": "b88e73e27f",
-  "text": "Próby trwają zgodnie z planem"
+  "text": "Próby trwają zgodnie z harmonogramem"
  },
  "PUSSR_sp_steam_s4_b_tt": {
   "src": "b5f4fec88d",
@@ -337,7 +337,7 @@
  },
  "PUSSR_sp_steam_s4a_desc": {
   "src": "24f08e1f49",
-  "text": "Stanowisko znów stoi pod parą i powtarza pomiary, które już raz wykonano. Liczby zgadzają się z poprzednimi i zmiana po raz pierwszy ma trochę luzu. Maszyniści z sąsiedniej elektrowni proszą o dopuszczenie do pulpitu: to im przyjdzie pracować na takich blokach. Przyrządowcy proponują co innego: skoro i tak powtarzamy, to gwałtownie zrzucić i podnieść obciążenie i zapisać, jak zniesie to kocioł. Na jedno i drugie przebiegu nie starczy."
+  "text": "Stanowisko znów stoi pod parą i powtarza pomiary, które już raz wykonano. Liczby zgadzają się z poprzednimi i zmiana po raz pierwszy ma trochę luzu. Maszyniści z sąsiedniej elektrowni proszą o dopuszczenie do pulpitu: to im przyjdzie pracować na takich blokach. Pomiarowcy proponują co innego: skoro i tak powtarzamy, to gwałtownie zrzucić i podnieść obciążenie i zapisać, jak zniesie to kocioł. Na jedno i drugie przebiegu nie starczy."
  },
  "PUSSR_sp_steam_s4a_a": {
   "src": "75f470ed9b",
@@ -409,7 +409,7 @@
  },
  "PUSSR_sp_park_s1_desc": {
   "src": "31c26f3fd9",
-  "text": "W poniedziałek do parku przyjadą pierwsi pracownicy. Dyrektor dostał protokół gotowości placu i pęk kluczy, lecz na miejscu okazało się, że prąd jest tylko w budynku administracji. Zakład uważa, że kabel do laboratoriów to sprawa miasta, a miasto – że to pozycja w kosztorysie zakładu. Jeśli nikt się nie wtrąci, przybyli uczeni i inżynierowie wejdą do ciemnych laboratoriów."
+  "text": "W poniedziałek do parku przyjadą pierwsi pracownicy. Dyrektor dostał protokół gotowości placu i pęk kluczy, lecz na miejscu okazało się, że prąd jest tylko w budynku administracji. Zakład uważa, że kabel do laboratoriów to sprawa miasta, a miasto – że to pozycja w kosztorysie zakładu. Jeśli nikt nie zainterweniuje, przybyli uczeni i inżynierowie wejdą do ciemnych laboratoriów."
  },
  "PUSSR_sp_park_s1_a": {
   "src": "43fa98d33e",
@@ -417,7 +417,7 @@
  },
  "PUSSR_sp_park_s1_b": {
   "src": "6b79a26847",
-  "text": "Montaż dla własnej brygady"
+  "text": "Montaż własną brygadą"
  },
  "PUSSR_sp_park_s1_a_tt": {
   "src": "bd9f62bc7b",
@@ -433,7 +433,7 @@
  },
  "PUSSR_sp_park_cable_desc": {
   "src": "5cf2f60034",
-  "text": "Brygada budowlana ciągnie kabel do laboratoriów parku zamiast swojej budowy."
+  "text": "Brygada budowlana ciągnie kabel do laboratoriów parku, zamiast pracować na własnej budowie."
  },
  "PUSSR_sp_park_s2": {
   "src": "7d389caa42",
@@ -461,7 +461,7 @@
  },
  "PUSSR_sp_park_s3_desc": {
   "src": "043d94ad74",
-  "text": "Naukowcy Gławnieftu mają wynik w petrochemii i zainteresował się nim sąsiedni zakład. Termin pierwszej wspólnej próby jest już wyznaczony, gdy przychodzi telegram: \"Wstrzymać przekazywanie materiałów\". W zarządzie głównym boją się ujawnienia tajemnicy państwowej. Zakład jest gotów przyjąć warunki poufności, ale nikt nie ustalił, kto daje dopuszczenie specjaliście z zakładu i kto odpowiada za materiały."
+  "text": "Naukowcy Gławnieftu mają wynik w petrochemii i zainteresował się nim sąsiedni zakład. Termin pierwszej wspólnej próby jest już wyznaczony, gdy przychodzi telegram: \"Wstrzymać przekazywanie materiałów\". W zarządzie głównym boją się ujawnienia tajemnicy państwowej. Zakład jest gotów przyjąć warunki tajności, ale nikt nie ustalił, kto udziela dopuszczenia specjaliście z zakładu i kto odpowiada za materiały."
  },
  "PUSSR_sp_park_s3_a": {
   "src": "51123eb994",
@@ -485,7 +485,7 @@
  },
  "PUSSR_sp_park_s4_desc": {
   "src": "8abc7dbf00",
-  "text": "W połowie pilotażu dyrektor ma na biurku dwie listy. Na pierwszej – zgłoszenia przedsiębiorstw: pod każdym podpis dyrektora zakładu i obietnica przeprowadzenia prób na wydziale. Na drugiej – notatki mieszanych zespołów uczonych i inżynierów, niektóre pisane odręcznie, bez jednej pieczątki. Właśnie tak zaczęła się historia z tuleją. Warsztat doświadczalny jest tylko jeden i czasu dla wszystkich nie starczy."
+  "text": "W połowie pilotażu dyrektor ma na biurku dwie listy. Na pierwszej – zgłoszenia przedsiębiorstw: pod każdym podpis dyrektora zakładu i obietnica przeprowadzenia prób na wydziale. Na drugiej – notatki mieszanych zespołów uczonych i inżynierów, niektóre pisane odręcznie, bez ani jednej pieczątki. Właśnie tak zaczęła się historia z tuleją. Warsztat doświadczalny jest tylko jeden i czasu dla wszystkich nie starczy."
  },
  "PUSSR_sp_park_s4_a": {
   "src": "20b36b8577",
@@ -513,7 +513,7 @@
  },
  "PUSSR_sp_park_s4a_a": {
   "src": "840d826aa9",
-  "text": "Rozebrać korespondencję"
+  "text": "Przeanalizować korespondencję"
  },
  "PUSSR_sp_park_s4a_b": {
   "src": "2093818772",
@@ -525,11 +525,11 @@
  },
  "PUSSR_sp_park_s4a_b_tt": {
   "src": "7c8c8abbbb",
-  "text": "Tryb przeróbki dopracowany i przekazany zakładom chemicznym"
+  "text": "Proces przeróbki dopracowany i przekazany zakładom chemicznym"
  },
  "PUSSR_sp_park_s4a_b_bonus": {
   "src": "800335a741",
-  "text": "Tryb petrochemiczny"
+  "text": "Proces petrochemiczny"
  },
  "PUSSR_sp_park_orders": {
   "src": "aa63d4d051",
@@ -597,11 +597,11 @@
  },
  "PUSSR_sp_prog_s2_a": {
   "src": "fa84a81ada",
-  "text": "Przykład do poradnika"
+  "text": "Przykład do podręcznika"
  },
  "PUSSR_sp_prog_s2_a_tt": {
   "src": "d0eb248c74",
-  "text": "Zespół ma tłumacz wzorów i pierwszy przykład szkoleniowy"
+  "text": "Zespół ma translator wzorów i pierwszy przykład szkoleniowy"
  },
  "PUSSR_sp_prog_s3": {
   "src": "00fc0700a4",
@@ -681,7 +681,7 @@
  },
  "PUSSR_sp_prog_s4a_desc": {
   "src": "50aedee1d0",
-  "text": "Z obcego biura przychodzi telegram: \"Maszyna zgłasza błąd w komórce 0742. W naszym wzorze nie ma komórek. Co poprawić?\" Jeden z autorów języka FORTRAN przez telefon znajduje brakujący nawias. Nazajutrz dzwoni inne biuro, potem trzecie, a każde ma swoją komórkę. Przez tydzień twórcy tracą na takie rozmowy więcej czasu, niż zaoszczędzili na szybkich obliczeniach."
+  "text": "Z zewnętrznego biura przychodzi telegram: \"Maszyna zgłasza błąd w komórce 0742. W naszym wzorze nie ma komórek. Co poprawić?\" Jeden z autorów języka FORTRAN przez telefon znajduje brakujący nawias. Nazajutrz dzwoni inne biuro, potem trzecie, a każde ma swoją komórkę. Przez tydzień twórcy tracą na takie rozmowy więcej czasu, niż zaoszczędzili na szybkich obliczeniach."
  },
  "PUSSR_sp_prog_s4a_a": {
   "src": "6c5cabaf9a",
@@ -717,11 +717,11 @@
  },
  "PUSSR_sp_centre_s1_desc": {
   "src": "89e2e212ac",
-  "text": "Pierwsza maszyna przeszła sprawdzian na kontrolnej talii języka FORTRAN: obliczenie belki mostowej zgodziło się z zeszytem. Teraz dyspozytor ma prawdziwe zgłoszenia. Biuro turbinowe potrzebuje ośmiu godzin z rzędu. Technologowi z zakładu wystarczy dwadzieścia minut, ale odpowiedź musi być przed następnym wytopem – ze zgłoszeniem przyszedł prosto do dyspozytora. Jak dzielić czas maszynowy?"
+  "text": "Pierwsza maszyna przeszła sprawdzian na kontrolnej talii języka FORTRAN: obliczenie belki mostowej zgodziło się z zeszytem. Teraz dyspozytor ma prawdziwe zlecenia. Biuro turbinowe potrzebuje ośmiu godzin z rzędu. Technologowi z zakładu wystarczy dwadzieścia minut, ale odpowiedź musi być przed następnym wytopem – ze zleceniem przyszedł prosto do dyspozytora. Jak dzielić czas maszynowy?"
  },
  "PUSSR_sp_centre_s1_park_desc": {
   "src": "36c7cc4d8a",
-  "text": "Pierwsza maszyna przeszła sprawdzian na kontrolnej talii języka FORTRAN: obliczenie belki mostowej zgodziło się z zeszytem. Teraz dyspozytor ma prawdziwe zgłoszenia. Biuro turbinowe potrzebuje ośmiu godzin z rzędu. Technologowi z zakładu wystarczy dwadzieścia minut, ale odpowiedź musi być przed następnym wytopem – zgłoszenie przekazał przez znajomego inżyniera z parku. Jak dzielić czas maszynowy?"
+  "text": "Pierwsza maszyna przeszła sprawdzian na kontrolnej talii języka FORTRAN: obliczenie belki mostowej zgodziło się z zeszytem. Teraz dyspozytor ma prawdziwe zlecenia. Biuro turbinowe potrzebuje ośmiu godzin z rzędu. Technologowi z zakładu wystarczy dwadzieścia minut, ale odpowiedź musi być przed następnym wytopem – zgłoszenie przekazał przez znajomego inżyniera z parku. Jak dzielić czas maszynowy?"
  },
  "PUSSR_sp_centre_s1_a": {
   "src": "3a03515b44",
@@ -753,7 +753,7 @@
  },
  "PUSSR_sp_centre_s2_a": {
   "src": "0aed545cb8",
-  "text": "Punkt odbioru w centrum obliczeniowym"
+  "text": "Punkt odbioru w centrum"
  },
  "PUSSR_sp_centre_s2_b": {
   "src": "45e1f355c1",
@@ -801,11 +801,11 @@
  },
  "PUSSR_sp_centre_site": {
   "src": "48022b3b4d",
-  "text": "Plac pod drugą maszynę"
+  "text": "Miejsce pod drugą maszynę"
  },
  "PUSSR_sp_centre_site_desc": {
   "src": "cc3b80f412",
-  "text": "Fabryka przygotowuje zasilanie i plac pod drugą maszynę centrum obliczeniowego."
+  "text": "Fabryka przygotowuje zasilanie i miejsce pod drugą maszynę centrum obliczeniowego."
  },
  "PUSSR_sp_centre_s3_b_tt": {
   "src": "46e4d09c40",
@@ -825,7 +825,7 @@
  },
  "PUSSR_sp_centre_s3a_a": {
   "src": "8dfb7d458e",
-  "text": "Tabelę dla instytutów"
+  "text": "Tabelę do instytutów"
  },
  "PUSSR_sp_centre_s3a_a_tt": {
   "src": "f99e58b40b",
@@ -913,7 +913,7 @@
  },
  "PUSSR_sp_urban_s1_a": {
   "src": "082ce31840",
-  "text": "Zamów domy dla kwartału"
+  "text": "Zamówić na cały kwartał"
  },
  "PUSSR_sp_urban_s1_a_tt": {
   "src": "f497aa6855",
@@ -953,7 +953,7 @@
  },
  "PUSSR_sp_urban_crew_desc": {
   "src": "067c5d1ad3",
-  "text": "Brygada budowlana doprowadza sieć ciepłowniczą nowego osiedla przed terminem zasiedlenia."
+  "text": "Brygada budowlana doprowadza sieć ciepłowniczą nowej dzielnicy na termin zasiedlenia."
  },
  "PUSSR_sp_urban_s3": {
   "src": "c1b180f547",
@@ -965,7 +965,7 @@
  },
  "PUSSR_sp_urban_s3_a": {
   "src": "1e4952e60b",
-  "text": "Cofnąć opinię"
+  "text": "Cofnąć orzeczenie"
  },
  "PUSSR_sp_urban_s3_a_tt": {
   "src": "898204145d",
@@ -1009,11 +1009,11 @@
  },
  "PUSSR_sp_urban_s4_b_tt": {
   "src": "081fe28632",
-  "text": "Mieszkania, szkoła i przychodnia blisko, brudne hale za pasem sanitarnym"
+  "text": "Mieszkania, szkoła i przychodnia blisko, uciążliwe wydziały za pasem sanitarnym"
  },
  "PUSSR_sp_urban_centres_dm": {
   "src": "43000fa3e7",
-  "text": "Zakładowe osiedla mieszkaniowe"
+  "text": "Zakładowe ośrodki mieszkalne"
  },
  "PUSSR_sp_urban_centres_dm_desc": {
   "src": "935a7851ff",
@@ -1025,7 +1025,7 @@
  },
  "PUSSR_sp_urban_s5_desc": {
   "src": "f2563da6cc",
-  "text": "Dzielnica przetrwała powtórny zimowy sprawdzian. Przed rozwiązaniem sztabu dyspozytor zadaje proste pytanie: \"W przyszłym roku oddadzą jeszcze dwa domy. Kto zauważy, że zapas pompowni się wyczerpał, i kto zdąży zamówić nową?\" Paszport obciążeń dzielnica będzie mieć tak czy inaczej. Zostaje rozstrzygnąć, kto będzie go prowadzić i odpowiadać za dzielnicę, gdy odejdą budowniczowie."
+  "text": "Dzielnica przetrwała powtórny zimowy sprawdzian. Przed rozwiązaniem sztabu dyspozytor zadaje proste pytanie: \"W przyszłym roku oddadzą jeszcze dwa domy. Kto zauważy, że zapas pompowni się wyczerpał, i kto zdąży zamówić nową?\" Paszport obciążeń dzielnica będzie mieć tak czy inaczej. Pozostaje rozstrzygnąć, kto będzie go prowadzić i odpowiadać za dzielnicę, gdy odejdą budowniczowie."
  },
  "PUSSR_sp_urban_s5_a": {
   "src": "0c5f9638cc",
@@ -1113,11 +1113,11 @@
  },
  "PUSSR_sp_health_aid_posts": {
   "src": "955fcb1514",
-  "text": "Przebudowa punktów medycznych"
+  "text": "Modernizacja punktów medycznych"
  },
  "PUSSR_sp_health_aid_posts_desc": {
   "src": "bd248825d9",
-  "text": "Fabryka przerabia stanowiska pracy i zakładowe punkty medyczne."
+  "text": "Fabryka modernizuje stanowiska pracy i zakładowe punkty medyczne."
  },
  "PUSSR_sp_health_shifts_dm": {
   "src": "76e1a7b016",
@@ -1141,11 +1141,11 @@
  },
  "PUSSR_sp_health_s3_desc": {
   "src": "92d53132d6",
-  "text": "Rejon zameldował o wykonaniu planu szczepień, a po kilku tygodniach szpital dziecięcy donosi o ognisku choroby w nowych domach. Że dzieje się coś złego, pierwszy widzi lekarz zakładowy: wśród chorych są dzieci niedawno przyjętych robotników. Na liście przychodni ich dom jest jeszcze w budowie, a według wykazu zasiedlenia mieszkają w nim dziesiątki rodzin. Sprawozdanie wycofano. Jak pomóc ludziom teraz?"
+  "text": "Rejon zameldował o wykonaniu planu szczepień, a po kilku tygodniach szpital dziecięcy donosi o ognisku choroby w nowych domach. Pierwszy niepokojące sygnały dostrzega lekarz zakładowy: wśród chorych są dzieci niedawno przyjętych robotników. Na liście przychodni ich dom jest jeszcze w budowie, a według wykazu zasiedlenia mieszkają w nim dziesiątki rodzin. Sprawozdanie wycofano. Jak pomóc ludziom teraz?"
  },
  "PUSSR_sp_health_s3_district_desc": {
   "src": "9460164674",
-  "text": "Rejon zameldował o wykonaniu planu szczepień, a po kilku tygodniach szpital dziecięcy donosi o ognisku choroby w nowych domach. Że dzieje się coś złego, pierwsza widzi pielęgniarka rejonowa: cały nowy dom nie należy do żadnego obwodu lekarskiego. Na liście przychodni jest jeszcze w budowie, a według wykazu zasiedlenia mieszkają w nim dziesiątki rodzin. Sprawozdanie wycofano. Jak pomóc ludziom teraz?"
+  "text": "Rejon zameldował o wykonaniu planu szczepień, a po kilku tygodniach szpital dziecięcy donosi o ognisku choroby w nowych domach. Pierwsza niepokojące sygnały dostrzega pielęgniarka rejonowa: cały nowy dom nie należy do żadnego obwodu lekarskiego. Na liście przychodni jest jeszcze w budowie, a według wykazu zasiedlenia mieszkają w nim dziesiątki rodzin. Sprawozdanie wycofano. Jak pomóc ludziom teraz?"
  },
  "PUSSR_sp_health_s3_a": {
   "src": "0ca05f6aa9",
@@ -1153,11 +1153,11 @@
  },
  "PUSSR_sp_health_s3_b": {
   "src": "0951f09b79",
-  "text": "Godziny w sąsiednich klinikach"
+  "text": "Godziny w sąsiednich przychodniach"
  },
  "PUSSR_sp_health_s3_a_tt": {
   "src": "2816d0a407",
-  "text": "Lekarze przyjmują wprost w kwartale"
+  "text": "Lekarze przyjmują na miejscu, w kwartale"
  },
  "PUSSR_sp_health_field_clinic": {
   "src": "5e8110f0c9",
@@ -1269,7 +1269,7 @@
  },
  "PUSSR_postindustrial_megalopolis": {
   "src": "636ade4c54",
-  "text": "Postindustrialny megalopolis"
+  "text": "Postindustrialna megalopolis"
  },
  "PUSSR_science_infrastructure": {
   "src": "ced0f09323",

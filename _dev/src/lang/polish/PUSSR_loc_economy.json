@@ -13,7 +13,7 @@
  },
  "PUSSR_socialist_development_plan_desc": {
   "src": "112a233de2",
-  "text": "Nasz nowy plan budowy socjalizmu uwzględnia teraz relacje między państwem, kapitałem prywatnym i zagranicznymi inwestorami. Nowe zasady rozwoju gospodarczego obejmują: (1) sprawdzanie wyników na danych statystycznych, (2) eksperymentowanie z formami gospodarowania w wybranych przedsiębiorstwach, (3) pobudzanie inicjatywy metodami rynkowymi, (4) wzrost dobrobytu zwykłego obywatela."
+  "text": "Nasz nowy plan budowy socjalizmu uwzględnia teraz relacje między państwem, kapitałem prywatnym i zagranicznymi inwestorami. Nowe zasady rozwoju gospodarczego obejmują: (1) sprawdzanie wyników w oparciu o dane statystyczne, (2) eksperymentowanie z formami gospodarowania w wybranych przedsiębiorstwach, (3) pobudzanie inicjatywy metodami rynkowymi, (4) wzrost dobrobytu zwykłego obywatela."
  },
  "PUSSR_privatise_medium_property": {
   "src": "26e46872cf",
@@ -29,7 +29,7 @@
  },
  "PUSSR_abolish_kolkhozes_desc": {
   "src": "d1a0d020fb",
-  "text": "Całkowicie znosimy kołchozy: chłopi mogą pracować we własnych gospodarstwach, zakładać firmy i spółdzielnie, a także pracować w państwowych sowchozach. Sowchozy działają na zasadach rynkowych, ich pracownicy otrzymują płacę i mogą być zatrudniani i zwalniani na ogólnych warunkach. Sowchozy giganty i stacje maszynowo-traktorowe zapewnią wzrost wydajności pracy i pomogą na zawsze pokonać głód."
+  "text": "Całkowicie znosimy kołchozy: chłopi mogą pracować we własnych gospodarstwach, zakładać firmy i spółdzielnie, a także pracować w państwowych sowchozach. Sowchozy działają na zasadach rynkowych, ich pracownicy otrzymują płacę i mogą być zatrudniani i zwalniani na ogólnych warunkach. Gigantyczne sowchozy i stacje maszynowo-traktorowe zapewnią wzrost wydajności pracy i pomogą na zawsze pokonać głód."
  },
  "PUSSR_reorganise_gosplan": {
   "src": "a75165472d",
@@ -41,11 +41,11 @@
  },
  "PUSSR_auction_ownership": {
   "src": "0ecab6de39",
-  "text": "Własność z aukcji i opodatkowanie"
+  "text": "Własność aukcyjna i opodatkowanie"
  },
  "PUSSR_auction_ownership_desc": {
   "src": "728400c3f7",
-  "text": "Ziemi nie można kupić, można ją tylko dzierżawić. Cała komercyjna własność prywatna i wszystkie dzierżawy ziemi będą stale wystawione na aukcję. Właściciel (lub dzierżawca ziemi) łączy majątek w jeden pakiet i wyznacza cenę. Od tej ceny nalicza się podatek państwowy, a każdy chętny może złożyć ofertę wykupu pakietu po ustalonej cenie. Właściciel (lub dzierżawca ziemi) będzie musiał albo sprzedać pakiet po zadeklarowanej cenie, albo podnieść jego wartość. Z aukcji wyłączone będą drobne gospodarstwa przyzagrodowe i małe przedsiębiorstwa – tak ochronimy zwykłych obywateli i zapewnimy sprawiedliwe opodatkowanie kapitalistów."
+  "text": "Ziemi nie można kupić, można ją tylko dzierżawić. Cała komercyjna własność prywatna i wszystkie dzierżawy ziemi będą stale wystawione na aukcję. Właściciel (lub dzierżawca ziemi) łączy majątek w jeden pakiet i wyznacza cenę. Od tej ceny nalicza się podatek państwowy, a każdy chętny może złożyć ofertę wykupu pakietu po ustalonej cenie. Właściciel (lub dzierżawca ziemi) będzie musiał albo sprzedać pakiet po zadeklarowanej cenie, albo podnieść cenę. Z aukcji wyłączone będą drobne gospodarstwa przyzagrodowe i małe przedsiębiorstwa – tak ochronimy zwykłych obywateli i zapewnimy sprawiedliwe opodatkowanie kapitalistów."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
@@ -61,7 +61,7 @@
  },
  "PUSSR_southern_development_desc": {
   "src": "b974328485",
-  "text": "Ukraina i Kaukaz dają krajowi chleb, węgiel, metal i ropę. Zwiążemy regiony południa solidnymi drogami i przygotujemy w nich miejsca pod nowe zakłady."
+  "text": "Ukraina i Kaukaz dają krajowi chleb, węgiel, metal i ropę. Połączymy regiony południa solidnymi drogami i przygotujemy w nich miejsca pod nowe zakłady."
  },
  "PUSSR_ural_development": {
   "src": "498f74a7b5",
@@ -93,7 +93,7 @@
  },
  "PUSSR_performance_wages_desc": {
   "src": "bd96cc2919",
-  "text": "Logika materializmu dialektycznego podpowiada, że praca każdego, także najwyższych kierowników i wybrańców ludu, powinna być wynagradzana proporcjonalnie do wyniku. Na początku każdej nowej kadencji i okresu urzędowania Gospłan i komisje Rady Najwyższej przygotują model inercyjnego rozwoju kraju. Następnie urzędnicy i kolektywy opracują na czas swoich pełnomocnictw plany rozwoju wykraczające ponad ten inercyjny. Na koniec kadencji niezależni rzeczoznawcy porównają wynik ze scenariuszem inercyjnym i nagrodzą wykonawców proporcjonalnie do osiągnięć. Rada Najwyższa będzie oceniać działalność Politbiura i odwrotnie, lecz tylko w zakresie 50% nagrody. O pozostałych 50% rozstrzygnie głosowanie powszechne, razem z wyborem deputowanych nowej kadencji."
+  "text": "Logika materializmu dialektycznego podpowiada, że praca każdego, także najwyższych kierowników i wybrańców ludu, powinna być wynagradzana proporcjonalnie do wyniku. Na początku każdej nowej kadencji i okresu urzędowania Gospłan i komisje Rady Najwyższej przygotują model inercyjnego rozwoju kraju. Następnie urzędnicy i kolektywy opracują na czas swoich pełnomocnictw plany rozwoju wykraczające poza model inercyjny. Pod koniec kadencji niezależni rzeczoznawcy porównają wynik ze scenariuszem inercyjnym i nagrodzą wykonawców proporcjonalnie do osiągnięć. Rada Najwyższa będzie oceniać działalność Politbiura i odwrotnie, lecz tylko w zakresie 50% nagrody. O pozostałych 50% rozstrzygnie głosowanie powszechne, razem z wyborem deputowanych nowej kadencji."
  },
  "PUSSR_privatise_large_industry": {
   "src": "8eade900c3",
@@ -109,7 +109,7 @@
  },
  "PUSSR_hydropower_desc": {
   "src": "9d3e27cc8f",
-  "text": "Wielkie rzeki kraju płyną bez pożytku. Przegrodzimy tamami Wołgę, Dniepr i Don, zbudujemy elektrownie wodne i zbiorniki retencyjne: tania energia trafi do fabryk, a woda – na wyschnięte pola południa."
+  "text": "Wielkie rzeki kraju płyną bez pożytku. Przegrodzimy tamami Wołgę, Dniepr i Don, zbudujemy elektrownie wodne i zbiorniki retencyjne: tania energia trafi do fabryk, a woda – na suche pola południa."
  },
  "PUSSR_hydropower_idea": {
   "src": "4e523f861c",
@@ -129,7 +129,7 @@
  },
  "PUSSR_socialist_economy_law_tt": {
   "src": "88cdd76491",
-  "text": "Obowiązuje prawo gospodarcze §H$PUSSR_socialist_economy$§!"
+  "text": "Posiada prawo gospodarcze: §H$PUSSR_socialist_economy$§!"
  },
  "PUSSR_plan_replaces_fyp_tt": {
   "src": "6fbe50a040",
@@ -137,7 +137,7 @@
  },
  "PUSSR_plan_new_factory_tt": {
   "src": "14d7ab13de",
-  "text": "W regionie [SOV.PUSSR_GetPickPlan]: §G+1§! miejsce budowlane i §G+1§! fabryka cywilna"
+  "text": "W regionie [SOV.PUSSR_GetPickPlan]: §G+1§! miejsce na budynki i §G+1§! fabryka cywilna"
  },
  "PUSSR_plan_intro": {
   "src": "d07336cd41",
@@ -165,7 +165,7 @@
  },
  "PUSSR_heavy_investment_tt": {
   "src": "fc50e4eb63",
-  "text": "Dodaje §Ymiejsce budowlane§! i §Yfabrykę cywilną§! w każdym regionie rozwiniętym dzięki poprzednim celom.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
+  "text": "Dodaje §Ymiejsce na budynki§! i §Yfabrykę cywilną§! w każdym regionie rozwiniętym dzięki poprzednim celom.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
  },
  "PUSSR_invite_research_group": {
   "src": "f6ea4b9b22",
@@ -213,11 +213,11 @@
  },
  "PUSSR_steel_states_tt": {
   "src": "f90e4e109e",
-  "text": "W regionach [SOV.PUSSR_GetPickSteel]: miejsce budowlane §G+1§!, fabryka cywilna §G+1§!, stal §G+5§!"
+  "text": "W regionach [SOV.PUSSR_GetPickSteel]: miejsce na budynki §G+1§!, fabryka cywilna §G+1§!, stal §G+5§!"
  },
  "PUSSR_reserves_states_tt": {
   "src": "1e544b2801",
-  "text": "W regionach [SOV.PUSSR_GetPickReserves]: miejsce budowlane §G+1§!, §Yzbiornik paliwowy§! §G+1§!"
+  "text": "W regionach [SOV.PUSSR_GetPickReserves]: miejsce na budynki §G+1§!, §Yzbiornik paliwowy§! §G+1§!"
  },
  "PUSSR_pick_none": {
   "src": "acd6c3182e",

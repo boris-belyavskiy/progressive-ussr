@@ -17,11 +17,11 @@
  },
  "PUSSR_officer_amnesty_desc": {
   "src": "e4e16d7da3",
-  "text": "Tysiące dowódców rozstrzelano lub siedzi w łagrach, a ci, którzy pozostali na wolności, boją się podjąć jakąkolwiek decyzję: za nieudany rozkaz można zapłacić życiem. Armia, w której dowódca nie śmie dowodzić, nie zdoła walczyć. Uwolnimy niewinnie skazanych, przywrócimy im stopnie i miejsca w szeregach, a pozostałym powiemy wprost: za błąd w boju dowódcę będą sądzić towarzysze broni, a nie NKWD."
+  "text": "Tysiące dowódców rozstrzelano lub osadzono w łagrach, a ci, którzy pozostali na wolności, boją się podjąć jakąkolwiek decyzję: za nieudany rozkaz można zapłacić życiem. Armia, w której dowódca nie śmie dowodzić, nie zdoła walczyć. Uwolnimy niewinnie skazanych, przywrócimy im stopnie i miejsca w szeregach, a pozostałym powiemy wprost: za błąd w boju dowódcę będą sądzić towarzysze broni, a nie NKWD."
  },
  "PUSSR_officer_amnesty_tt": {
   "src": "8e3b1faaf4",
-  "text": "Modyfikuje §Y$SOV_the_red_army_dynamic_modifier$§! o: \nPrzyrost doświadczenia armii: §G+5%§! \nOrganizacja dywizji: §G+5%§!\nPrzyrost biegłości w doktrynie lądowej: §G+5%§!\n"
+  "text": "Modyfikuje §Y$SOV_the_red_army_dynamic_modifier$§! o: \nPrzyrost doświadczenia armii: §G+5%§! \nOrganizacja dywizji: §G+5%§!\nWzrost biegłości w doktrynie lądowej: §G+5%§!\n"
  },
  "PUSSR_doctrine_review": {
   "src": "e4fe8a78db",
@@ -33,7 +33,7 @@
  },
  "PUSSR_doctrine_review_tt": {
   "src": "055428e711",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \nPrzyrost doświadczenia armii: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nPrzyrost biegłości w doktrynie lądowej: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nPrzyrost doświadczenia armii: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nWzrost biegłości w doktrynie lądowej: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_unity_of_command": {
   "src": "1bfee4f0f1",
@@ -117,7 +117,7 @@
  },
  "PUSSR_new_army_doctrine_tt": {
   "src": "9553e1a68a",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nPrzyrost biegłości w doktrynie lądowej: §G+5%§!\nWielka doktryna lądowa zostanie zrewidowana, a Gieorgij Żukow zostanie ekspertem od wybranej doktryny\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nWzrost biegłości w doktrynie lądowej: §G+5%§!\nWielka doktryna lądowa zostanie zrewidowana, a Gieorgij Żukow zostanie ekspertem od wybranej doktryny\n"
  },
  "PUSSR_army_reorganisation_desc": {
   "src": "2a1e12fd6c",
@@ -125,7 +125,7 @@
  },
  "PUSSR_army_reorganisation_tt": {
   "src": "cc0181c9b1",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \nPrzyrost biegłości w doktrynie lądowej: §G+5%§! \nKoszt projektu jednostki piechoty: §G-10%§! \nKoszt projektu jednostki artylerii: §G-10%§!\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nWzrost biegłości w doktrynie lądowej: §G+5%§! \nKoszt projektu jednostki piechoty: §G-10%§! \nKoszt projektu jednostki artylerii: §G-10%§!\n"
  },
  "PUSSR_junior_officer_courses": {
   "src": "81e5c9c122",
@@ -185,7 +185,7 @@
  },
  "PUSSR_exercise_american_ns": {
   "src": "164aa8105e",
-  "text": "Przebicie pancerza po manewrach w stylu amerykańskim"
+  "text": "Przebicie pancerza po manewrach amerykańskich"
  },
  "PUSSR_exercise_american_ns_desc": {
   "src": "4519ea030b",
@@ -205,7 +205,7 @@
  },
  "PUSSR_exercise_british_desc": {
   "src": "0b655c2893",
-  "text": "Czy trzy dywizje zdołają ruszyć do natarcia o jednej godzinie, skoro każda ma własną drogę na pozycje wyjściowe? Brytyjscy instruktorzy poproszą dowódców o rozłożenie map i zsynchronizowanie zegarków."
+  "text": "Czy trzy dywizje zdołają ruszyć do natarcia o tej samej godzinie, skoro każda ma własną drogę na pozycje wyjściowe? Brytyjscy instruktorzy poproszą dowódców o rozłożenie map i zsynchronizowanie zegarków."
  },
  "PUSSR_exercise_american": {
   "src": "cc2b96d3ce",

@@ -37,7 +37,7 @@
  },
  "PUSSR_humanities_education_reform_desc": {
   "src": "941e5468e5",
-  "text": "W szkołach, technikach i na uczelniach będą wykładane nauki społeczne. Pojawią się tam psychologowie udzielający indywidualnych porad oraz zajęcia praktyczne z psychologii społecznej. Niech obywatele radzieccy już od szkolnej ławy uczą się krytycznej teorii społecznej, a także sztuki budowania przyjaźni, rozwiązywania konfliktów i przewodzenia. Oczywiście rozwój oświaty będzie wymagał inwestycji, ale są one tego warte."
+  "text": "W szkołach, technikach i na uczelniach będą nauczane nauki społeczne. Pojawią się tam psychologowie udzielający indywidualnych porad oraz zajęcia praktyczne z psychologii społecznej. Niech obywatele radzieccy już od szkolnej ławy uczą się krytycznej teorii społecznej, a także sztuki budowania przyjaźni, rozwiązywania konfliktów i przewodzenia. Oczywiście rozwój oświaty będzie wymagał inwestycji, ale są one tego warte."
  },
  "PUSSR_freedom_of_conscience": {
   "src": "8783a7ec48",
@@ -137,11 +137,11 @@
  },
  "PUSSR_cultural_integration_unlocked_tt": {
   "src": "117e977268",
-  "text": "Odblokowuje rodzaj garnizonu §Y$PUSSR_cultural_integration$§!"
+  "text": "Odblokowuje prawo okupacyjne §Y$PUSSR_cultural_integration$§!"
  },
  "PUSSR_cultural_integration_upgraded_tt": {
   "src": "22d838ed31",
-  "text": "Garnizon §Y$PUSSR_cultural_integration$§! zmieni się:\nCel ruchu oporu: §G-15%§!\nLokalne surowce: §G+30%§!\nMiejscowe fabryki: §G+20%§!"
+  "text": "Prawo okupacyjne §Y$PUSSR_cultural_integration$§! zmieni się:\nCel ruchu oporu: §G-15%§!\nLokalne surowce: §G+30%§!\nMiejscowe fabryki: §G+20%§!"
  },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
@@ -161,7 +161,7 @@
  },
  "PUSSR_party_management_reform_desc": {
   "src": "d66fdbfc92",
-  "text": "Politbiuro nie powinno dowiadywać się o sytuacji w kraju z raportów. Jego członkowie będą sami odpowiadać na prośby regionów, bywać w wojsku i usprawniać pracę ministerstw, a agitprop opowie o tej pracy całemu krajowi."
+  "text": "Politbiuro nie powinno dowiadywać się o sytuacji w kraju z raportów. Jego członkowie będą sami odpowiadać na prośby regionów, odwiedzać jednostki wojskowe i usprawniać pracę ministerstw, a agitprop opowie o tej pracy całemu krajowi."
  },
  "PUSSR_wartime_protocols": {
   "src": "02cff864b8",

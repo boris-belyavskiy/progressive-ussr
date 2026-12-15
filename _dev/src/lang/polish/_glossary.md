@@ -65,7 +65,7 @@ kosztuje …», «… zostaje doradcą»). Куски скрипта (`[...]`, `
 | Совнарком | Rada Komisarzy Ludowych | ваниль |
 | Госплан | Gospłan | наш |
 | НКВД | NKWD | ваниль; не склоняется («szef NKWD») |
-| партия (ВКП(б)) | Partia (с заглавной) | наш |
+| партия (ВКП(б)) | partia; с заглавной — только там, где она в русском тексте | как в русском образце |
 | Главк / Главное управление | Zarząd Główny | наш |
 | Главнефть | Gławnieft | наш |
 | наркомат / нарком | komisariat ludowy / komisarz ludowy | ваниль |
@@ -118,7 +118,7 @@ kosztuje …», «… zostaje doradcą»). Куски скрипта (`[...]`, `
 | «Стоимость принятия решения» | Podjęcie tej decyzji kosztuje … | ваниль |
 | «Изменит X на:» | §Y…§! zmieni się: | наш |
 | нанят советником | zostaje doradcą | наш |
-| ячейка строительства | miejsce budowlane | ваниль |
+| ячейка строительства | miejsce na budynki (строки эффектов «Dodaj miejsca budowlane:» — дословно из игры) | ваниль |
 | бронебойность / прорыв (в бою) | przebicie pancerza / przełamanie | ваниль |
 | прогресс прорыва (в науке) | postęp przełomu | ваниль |
 | взаимодействие родов войск | wojska połączone | ваниль |
@@ -186,6 +186,7 @@ kosztuje …», «… zostaje doradcą»). Куски скрипта (`[...]`, `
 | район (здравоохранение / город) | rejon / dzielnica | наш |
 | эксп. комплекс морской / наземной войны | ośrodek inżynierii morskiej / ośrodek doświadczalny wojsk lądowych | ваниль |
 | топливное хранилище | zbiornik paliwowy | ваниль |
+| заявка на машинное время (ЭВМ) | zlecenie | наш |
 | паропровод / пилотный запуск / прогон / сверхкритические параметры | rurociąg parowy / rozruch pilotażowy / przebieg / parametry nadkrytyczne | наш |
 
 ## Решения Бориса для польского (15.12.2026, Д-388, Д-389)

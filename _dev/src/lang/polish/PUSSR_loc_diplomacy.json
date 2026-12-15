@@ -121,7 +121,7 @@
  },
  "PUSSR_comintern_line_opinion_puppets": {
   "src": "25d8cc0d49",
-  "text": "Państwa komunistyczne: opinia o nas §G+25§!\nKoszt państw marionetkowych na konferencji pokojowej: §G-15%§!\n"
+  "text": "Państwa komunistyczne: opinia o nas §G+25§!\nKoszt stworzenia marionetki na konferencji pokojowej: §G-15%§!\n"
  },
  "PUSSR_ci_attaches_tt": {
   "src": "53d308f1a4",
@@ -133,11 +133,11 @@
  },
  "PUSSR_ci_volunteers_tt": {
   "src": "f4077a1957",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nNapięcie na świecie wymagane do wysłania ochotników: §G-100%§!"
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nLimit napięcia - wysłanie ochotników: §G-100%§!"
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",
-  "text": "$PUSSR_comintern_intro$\nCodzienny przyrost autonomii poddanych: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nKoszt państw marionetkowych na konferencji pokojowej: §G-15%§!"
+  "text": "$PUSSR_comintern_intro$\nCodzienny przyrost autonomii poddanych: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nKoszt stworzenia marionetki na konferencji pokojowej: §G-15%§!"
  },
  "PUSSR_family_of_nations": {
   "src": "b31dd386f3",
@@ -273,7 +273,7 @@
  },
  "PUSSR_ci_stat_power_s": {
   "src": "b581e72a00",
-  "text": "Siła wobec ich:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+  "text": "Stosunek sił:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
  },
  "PUSSR_ci_stat_claims_s": {
   "src": "623b3bae84",
@@ -285,11 +285,11 @@
  },
  "PUSSR_ci_pick_nation_tt": {
   "src": "5b7bbe9be2",
-  "text": "Pokaż na mapie regiony, po których można wybrać naród: dla każdego narodu – jego najludniejszy region w tym kraju. Działania obejmą wszystkie regiony tego narodu w kraju. Bezpłatnie."
+  "text": "Pokaż na mapie regiony służące do wyboru narodu: dla każdego narodu – jego najludniejszy region w tym kraju. Działania obejmą wszystkie regiony tego narodu w kraju. Bezpłatnie."
  },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
-  "text": "Narody pojawią się na mapie po dobie"
+  "text": "Narody pojawią się na mapie za dobę"
  },
  "PUSSR_ci_picking_nation_hint": {
   "src": "4b7d704d9e",
@@ -321,7 +321,7 @@
  },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
-  "text": "Od ostatniej dostawy broni dla tego narodu minęło co najmniej §Y14§! dni"
+  "text": "Od zakończenia ostatniej dostawy broni dla tego narodu minęło co najmniej §Y14§! dni"
  },
  "PUSSR_ci_confirm_title_influence": {
   "src": "648e8241ca",
@@ -381,7 +381,7 @@
  },
  "PUSSR_ci_pick_security": {
   "src": "602260628d",
-  "text": "Weź do rewizji bezpieczeństwa: [FROM.Owner.GetName]"
+  "text": "Obejmij rewizją bezpieczeństwa: [FROM.Owner.GetName]"
  },
  "PUSSR_ci_pick_open_desc": {
   "src": "32bfa1773d",
@@ -429,7 +429,7 @@
  },
  "PUSSR_ci_revision_one_tt": {
   "src": "c4699d0ab8",
-  "text": "Nie trwa teraz zgłaszanie innego roszczenia"
+  "text": "W tej chwili nie jest zgłaszane żadne inne roszczenie"
  },
  "PUSSR_ci_supply_stock_tt": {
   "src": "6390a1d843",
@@ -521,11 +521,11 @@
  },
  "pussr.810.a": {
   "src": "2b66adf7ec",
-  "text": "Zgoda"
+  "text": "Zgódź się"
  },
  "pussr.810.b": {
   "src": "06af88a2e3",
-  "text": "Odmowa"
+  "text": "Odmów"
  },
  "pussr.811.t": {
   "src": "c519427c73",
@@ -549,7 +549,7 @@
  },
  "pussr.812.a": {
   "src": "37af458282",
-  "text": "Nie trzeba było odrzucać naszej propozycji"
+  "text": "Nie powinni byli odrzucać naszej propozycji"
  },
  "pussr.820.t": {
   "src": "ed7dd94cb6",
@@ -693,7 +693,7 @@
  },
  "pussr.852.a": {
   "src": "4657737416",
-  "text": "Nie powstrzymają jedności narodów!"
+  "text": "Nie powstrzymają zjednoczenia narodów!"
  },
  "PUSSR_ci_support_resistance": {
   "src": "c0d1acfdb2",
@@ -757,11 +757,11 @@
  },
  "pussr.860.a": {
   "src": "2b66adf7ec",
-  "text": "Zgoda"
+  "text": "Przyjmij propozycję"
  },
  "pussr.860.b": {
   "src": "06af88a2e3",
-  "text": "Odmowa"
+  "text": "Odmów"
  },
  "pussr.861.t": {
   "src": "e158dd5f5b",
@@ -781,7 +781,7 @@
  },
  "pussr.862.d": {
   "src": "72c94c8fb7",
-  "text": "Państwo [FROM.GetNameDef] kategorycznie odrzuciło naszą propozycję sprzedaży terytoriów o strategicznym znaczeniu dla Związku Radzieckiego. Mimo wielokrotnych prób poprawienia warunków transakcji przez radziecką delegację przedstawiciele sąsiedniego państwa nie chcieli nawet rozmawiać o wysokości możliwej rekompensaty.\n\nNa ostatnim posiedzeniu szef zagranicznej delegacji z nieskrywaną irytacją oświadczył, że jeśli Związek Radziecki tak bardzo pragnie zdobyć te ziemie, to będzie musiał przyjść i wziąć je siłą. Nasz ambasador poprosił tłumacza o potwierdzenie, czy dobrze usłyszał słowa rozmówcy, po czym polecił wpisać je dosłownie do protokołu spotkania. Już po godzinie do radzieckiej ambasady wpłynęła usilna prośba, by nie brać ostatniego oświadczenia dosłownie."
+  "text": "Państwo [FROM.GetNameDef] kategorycznie odrzuciło naszą propozycję sprzedaży terytoriów o strategicznym znaczeniu dla Związku Radzieckiego. Mimo wielokrotnych prób poprawienia warunków transakcji przez radziecką delegację przedstawiciele sąsiedniego państwa nie chcieli nawet rozmawiać o wysokości możliwej rekompensaty.\n\nNa ostatnim posiedzeniu szef zagranicznej delegacji z nieskrywaną irytacją oświadczył, że jeśli Związek Radziecki tak bardzo pragnie zdobyć te ziemie, to będzie musiał przyjść i wziąć je siłą. Nasz ambasador poprosił tłumacza o sprawdzenie, czy dobrze usłyszał słowa rozmówcy, po czym polecił wpisać je dosłownie do protokołu spotkania. Już po godzinie do radzieckiej ambasady wpłynęła usilna prośba, by nie brać ostatniego oświadczenia dosłownie."
  },
  "pussr.862.a": {
   "src": "f48f119247",
@@ -817,7 +817,7 @@
  },
  "PUSSR_ci_mongolia_accepts_tt": {
   "src": "ca5f65d062",
-  "text": "§YMongolia§! zostaje naszym państwem marionetkowym\nDwa jej regiony otrzymują po §G2§! miejsca budowlane i po §G2§! fabryki cywilne\nJeśli obowiązuje u nas prawo §Y$PUSSR_socialist_economy$§!, otrzyma je także Mongolia"
+  "text": "§YMongolia§! zostaje naszym państwem marionetkowym\nDwa jej regiony otrzymują po §G2§! miejsca na budynki i po §G2§! fabryki cywilne\nJeśli obowiązuje u nas prawo §Y$PUSSR_socialist_economy$§!, otrzyma je także Mongolia"
  },
  "pussr.800.t": {
   "src": "67cc2c70a0",

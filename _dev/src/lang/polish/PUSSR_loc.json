@@ -185,7 +185,7 @@
  },
  "PUSSR_civic_rating_desc": {
   "src": "59790c8c29",
-  "text": "Kariera partyjna nie zależy już od osobistego oddania – określa ją ranking obywatelski. O miejscu w rankingu decydują wyniki egzaminu oraz na bieżąco uzupełniana lista zasług, w tym wykonanie planów zleconych z góry. Jaki ranking jest potrzebny, by kandydować w wyborach i otrzymać nominację, określimy dla każdego stanowiska."
+  "text": "Kariera partyjna nie zależy już od osobistego oddania – określa ją ranking obywatelski. O miejscu w rankingu decydują wyniki egzaminu oraz na bieżąco uzupełniana lista zasług, w tym wykonanie planów zleconych z góry. Jakie miejsce w rankingu jest potrzebne, by kandydować w wyborach i otrzymać nominację, określimy dla każdego stanowiska."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
@@ -201,7 +201,7 @@
  },
  "PUSSR_local_and_regional_elections_desc": {
   "src": "c2c48ef7b2",
-  "text": "Wybory idą od dołu do góry: najpierw rady miejskie i rejonowe, potem obwodowe. W każdych wyborach obowiązkowo startuje co najmniej dwóch kandydatów, a każdy, kto spełnia kryteria rankingu, ma prawo zgłosić własną kandydaturę. W komitetach wykonawczych zasiadają ludzie, którzy mają coś do stracenia razem z nami. Na Kremlu to zauważają."
+  "text": "Wybory odbywają się od dołu do góry: najpierw rady miejskie i rejonowe, potem obwodowe. W każdych wyborach obowiązkowo startuje co najmniej dwóch kandydatów, a każdy, kto spełnia kryteria rankingu, ma prawo zgłosić własną kandydaturę. W komitetach wykonawczych zasiadają ludzie, którzy mają coś do stracenia razem z nami. Na Kremlu to zauważają."
  },
  "PUSSR_conspiracy_against_stalin": {
   "src": "7325102e73",
@@ -241,7 +241,7 @@
  },
  "PUSSR_adopt_new_constitution_desc": {
   "src": "b1fff0b690",
-  "text": "Rada Najwyższa zatwierdziła cały pakiet reform politycznych. O prawie do kandydowania decyduje ranking obywatelski. Politbiuro i jego Przewodniczący są wybierani na pierwszym posiedzeniu Rady Najwyższej i stoją na czele Rady Ministrów. Rada Najwyższa ma prawo impeachmentu Politbiura. Przewodniczący Politbiura zostaje szefem Partii. Partii przypada wyznaczanie kursu ideologicznego i systemu rankingu obywatelskiego, a także oświata polityczna."
+  "text": "Rada Najwyższa zatwierdziła cały pakiet reform politycznych. O prawie do kandydowania decyduje ranking obywatelski. Politbiuro i jego Przewodniczący są wybierani na pierwszym posiedzeniu Rady Najwyższej i stoją na czele Rady Ministrów. Rada Najwyższa ma prawo impeachmentu Politbiura. Przewodniczący Politbiura zostaje szefem Partii. Partii przypada kształtowanie kursu ideologicznego i systemu rankingu obywatelskiego, a także oświata polityczna."
  },
  "PUSSR_international_investments": {
   "src": "35c9541932",
@@ -433,7 +433,7 @@
  },
  "PUSSR_state_no_opposition_yet_tt": {
   "src": "7165e36a67",
-  "text": "Region nie jest jeszcze pozyskany i nie trwa w nim werbunek"
+  "text": "Region nie jest jeszcze pozyskany i nie trwa jego pozyskiwanie"
  },
  "PUSSR_state_no_terror_tt": {
   "src": "e4ee0135a5",
@@ -473,7 +473,7 @@
  },
  "PUSSR_create_hq_leningrad_desc": {
   "src": "bb907e4a90",
-  "text": "Kolebka rewolucji i druga organizacja partyjna w kraju – dalej od Kremla i bliżej floty."
+  "text": "Kolebka rewolucji i druga co do wielkości organizacja partyjna kraju – dalej od Kremla i bliżej floty."
  },
  "PUSSR_create_hq_tt": {
   "src": "d5dc1ba638",
@@ -793,7 +793,7 @@
  },
  "PUSSR_politburo_elections_tt": {
   "src": "5020d5d734",
-  "text": "Rada Najwyższa wybiera Politbiuro. Jeśli Stalin zginie, głową państwa zostaje §Y[SOV.PUSSR_GetHeroName]§!. Jeśli Stalin żyje, szansa na bezkrwawą zmianę władzy równa się poparciu ludu (teraz §Y[SOV.PUSSR_GetPopularSupport]%§!), w przeciwnym razie wybuchnie §Rwojna domowa§!."
+  "text": "Rada Najwyższa wybiera Politbiuro. Jeśli Stalin nie żyje, głową państwa zostaje §Y[SOV.PUSSR_GetHeroName]§!. Jeśli Stalin żyje, szansa na bezkrwawą zmianę władzy równa się poparciu ludu (teraz §Y[SOV.PUSSR_GetPopularSupport]%§!), w przeciwnym razie wybuchnie §Rwojna domowa§!."
  },
  "PUSSR_inspection_in_the_administration": {
   "src": "9609342b2c",
@@ -861,7 +861,7 @@
  },
  "pussr.1.d": {
   "src": "823c244563",
-  "text": "[ROOT.GetLeader] ma na biurku notatkę służbową NKWD: sekretarz ds. pracy politycznej [SOV.PUSSR_GetHeroName] \"przejawia nadmierną aktywność\" – wokół sekretarza gromadzą się ludzie, wystąpienia są częstsze, niż wypada na tym stanowisku, i pada w nich nie tylko to, co piszą w artykułach wstępnych. Sprawę wniesiono na Politbiuro. Od tego, czym skończy się posiedzenie, zależy cała nasza sprawa."
+  "text": "[ROOT.GetLeader] ma na biurku notatkę służbową NKWD: sekretarz ds. pracy politycznej [SOV.PUSSR_GetHeroName] \"przejawia nadmierną aktywność\" – wokół sekretarza gromadzą się ludzie, wystąpienia są częstsze, niż wypada na tym stanowisku, i pada w nich nie tylko to, co piszą w artykułach wstępnych. Sprawa trafiła pod obrady Politbiura. Od tego, czym skończy się posiedzenie, zależy cała nasza sprawa."
  },
  "pussr.1.a": {
   "src": "311c16b82b",
@@ -913,11 +913,11 @@
  },
  "pussr.10.d": {
   "src": "333099015d",
-  "text": "Rada Najwyższa, wybrana według nowego systemu, zebrała się na pierwszej sesji. W porządku obrad jest jeden punkt: skład Politbiura. Po raz pierwszy od wielu lat sala nie zna z góry wyniku.\n\nTrzy kandydatury przeszły przez ostrą selekcję: egzaminy partyjne, debaty i zabiegi o ranking obywatelski. Największym poparciem deputowanych i ludu cieszy się [SOV.PUSSR_GetHeroName] – te przemówienia porywają całą salę. Prawdopodobnie właśnie ta kandydatura zdobędzie większość głosów.\n\nStalin siedzi w prezydium i milczy. Czy podporządkuje się decyzji Rady, okaże się za kilka godzin."
+  "text": "Rada Najwyższa, wybrana według nowego systemu, zebrała się na pierwszej sesji. W porządku obrad jest jeden punkt: skład Politbiura. Po raz pierwszy od wielu lat sala nie zna z góry wyniku.\n\nTrzy kandydatury przeszły przez ostrą selekcję: egzaminy partyjne, debaty i zabiegi o ranking obywatelski. Największym poparciem deputowanych i ludu cieszy się [SOV.PUSSR_GetHeroName]: każde wystąpienie porywa całą salę. Prawdopodobnie właśnie ta kandydatura zdobędzie większość głosów.\n\nStalin siedzi w prezydium i milczy. Czy podporządkuje się decyzji Rady, okaże się za kilka godzin."
  },
  "pussr.10.d_stalin_dead": {
   "src": "a75836c703",
-  "text": "Rada Najwyższa, wybrana według nowego systemu, zebrała się na pierwszej sesji. W porządku obrad jest jeden punkt: skład Politbiura. Po raz pierwszy od wielu lat sala nie zna z góry wyniku.\n\nPo śmierci Stalina jego najbliżsi współpracownicy nie zdołali uzgodnić jednego kandydata na przywódcę kraju. Przez ostatnie tygodnie na Kremlu bez przerwy trwały zamknięte narady, a wysłannicy Berii bezskutecznie zabiegali o poparcie delegacji republik związkowych.\n\nTymczasem sympatię deputowanych coraz bardziej zdobywa [SOV.PUSSR_GetHeroName]. Szczególnie burzliwymi owacjami sala przyjęła obietnicę zachowania powszechnych wyborów i zagwarantowania deputowanym nietykalności bez względu na poglądy polityczne. Wielu obecnych jeszcze całkiem niedawno nie miało odwagi wyrażać tych poglądów nawet w gronie własnej rodziny."
+  "text": "Rada Najwyższa, wybrana według nowego systemu, zebrała się na pierwszej sesji. W porządku obrad jest jeden punkt: skład Politbiura. Po raz pierwszy od wielu lat sala nie zna z góry wyniku.\n\nPo śmierci Stalina jego najbliżsi współpracownicy nie zdołali uzgodnić jednego kandydata na przywódcę kraju. Przez ostatnie tygodnie na Kremlu bez przerwy trwały zamknięte narady, a wysłannicy Berii bezskutecznie zabiegali o poparcie delegacji republik związkowych.\n\nTymczasem największą sympatię deputowanych zdobywa [SOV.PUSSR_GetHeroName]. Szczególnie burzliwymi owacjami sala przyjęła obietnicę zachowania powszechnych wyborów i zagwarantowania deputowanym nietykalności bez względu na poglądy polityczne. Wielu obecnych jeszcze całkiem niedawno nie miało odwagi wyrażać tych poglądów nawet w gronie własnej rodziny."
  },
  "pussr.10.a": {
   "src": "b8dd632732",
@@ -949,7 +949,7 @@
  },
  "pussr.11.d_stalin_dead": {
   "src": "0017557957",
-  "text": "Po kilku godzinach głosowania komisja skrutacyjna ogłosiła wyniki wyborów. Większością głosów obu izb Rady Najwyższej wybrano nowy skład Politbiura. Na jego czele stanie [SOV.PUSSR_GetHeroName]. Beria jako jeden z pierwszych wstał z miejsca, by pogratulować nowemu przywódcy kraju.\n\nWkrótce jednak na trybunie znów staje [SOV.PUSSR_GetHeroName] z propozycją rozstrzygnięcia jeszcze jednej sprawy. Przed Radą Najwyższą odczytano fragmenty tajnych dokumentów NKWD świadczące o bezpośrednim udziale Berii w fabrykowaniu spraw karnych, stosowaniu tortur i organizowaniu pozasądowych rozpraw z obywatelami radzieckimi.\n\nWniosek o pozbawienie Berii wszystkich stanowisk państwowych i partyjnych oraz osadzenie go w areszcie domowym do zakończenia śledztwa przyjęto przytłaczającą większością głosów. Osobistą ochronę Berii rozbrojono, a jego samego pod eskortą wyprowadzono z sali Rady Najwyższej.\n\nJednak przez długie lata w naszym kraju przywykło się do czci dla wodzów, żywych i umarłych. Co teraz będzie z licznymi pomnikami Stalina? Z miastami, fabrykami, uniwersytetami i kołchozami noszącymi jego imię? Jak ocenią jego rządy radzieccy historycy? I najważniejsze – czy wkrótce na ścianach urzędów państwowych nie pojawią się portrety nowego wodza?"
+  "text": "Po kilku godzinach głosowania komisja skrutacyjna ogłosiła wyniki wyborów. Większością głosów obu izb Rady Najwyższej wybrano nowy skład Politbiura. Na jego czele stanie [SOV.PUSSR_GetHeroName]. Beria jako jeden z pierwszych wstał z miejsca, by pogratulować nowemu przywódcy kraju.\n\nWkrótce jednak na trybunie znów staje [SOV.PUSSR_GetHeroName] z propozycją rozstrzygnięcia jeszcze jednej sprawy. Przed Radą Najwyższą odczytano fragmenty tajnych dokumentów NKWD świadczące o bezpośrednim udziale Berii w fabrykowaniu spraw karnych, stosowaniu tortur i organizowaniu pozasądowych represji wobec obywateli radzieckich.\n\nWniosek o pozbawienie Berii wszystkich stanowisk państwowych i partyjnych oraz osadzenie go w areszcie domowym do zakończenia śledztwa przyjęto przytłaczającą większością głosów. Osobistą ochronę Berii rozbrojono, a jego samego pod eskortą wyprowadzono z sali Rady Najwyższej.\n\nJednak przez długie lata w naszym kraju przywykło się do czci dla wodzów, żywych i umarłych. Co teraz będzie z licznymi pomnikami Stalina? Z miastami, fabrykami, uniwersytetami i kołchozami noszącymi jego imię? Jak ocenią jego rządy radzieccy historycy? I najważniejsze – czy wkrótce na ścianach urzędów państwowych nie pojawią się portrety nowego wodza?"
  },
  "pussr.11.a": {
   "src": "e000dd90bc",
@@ -1009,7 +1009,7 @@
  },
  "pussr.13.d": {
   "src": "5e7d19cff3",
-  "text": "Dziś rano ostatnie duże zgrupowania stalinistów złożyły broń. W całym kraju ludzie gromadzą się przy głośnikach, by usłyszeć długo wyczekiwany komunikat o zakończeniu wojny domowej. Na ulicach Moskwy obcy sobie ludzie padają sobie w ramiona, a na dworcach kolejowych już ustawiają się kolejki chętnych do powrotu do domu.\n\nW ostatnich dniach wojny Stalin próbował uciec, ale został zastrzelony przez dowódcę własnej ochrony. Na przesłuchaniu ten przyznał, że liczył w ten sposób na ułaskawienie ze strony nowego rządu.\n\nNa nadzwyczajnym posiedzeniu Rady Najwyższej postanowiono ogłosić powszechną amnestię dla szeregowych uczestników zbrojnej konfrontacji. Odpowiedzialność za rozpętanie wojny domowej poniosą jej organizatorzy, a także osoby zamieszane w zbrodnie wojenne i rozprawy z ludnością cywilną. Dla milionów obywateli radzieckich, którzy znaleźli się po różnych stronach frontu, pojawiła się nadzieja na powrót do pokojowego życia.\n\nW trakcie posiedzenia jeden z deputowanych zaproponował ustanowienie odznaczenia państwowego za zwycięstwo w wojnie domowej i urządzenie uroczystej defilady na placu Czerwonym. Po krótkiej dyskusji propozycję odrzucono.\n\nNa pytanie korespondenta gazety \"Prawda\", dlaczego rząd zrezygnował z defilady na cześć tak doniosłego zwycięstwa, jeden z członków Politbiura odpowiedział:\n\n\"A nad kim, towarzyszu dziennikarzu, odnieśliśmy zwycięstwo?\""
+  "text": "Dziś rano ostatnie duże zgrupowania stalinistów złożyły broń. W całym kraju ludzie gromadzą się przy głośnikach, by usłyszeć długo wyczekiwany komunikat o zakończeniu wojny domowej. Na ulicach Moskwy nieznajomi padają sobie w ramiona, a na dworcach kolejowych już ustawiają się kolejki chętnych do powrotu do domu.\n\nW ostatnich dniach wojny Stalin próbował uciec, ale został zastrzelony przez dowódcę własnej ochrony. Na przesłuchaniu dowódca przyznał, że liczył w ten sposób na ułaskawienie ze strony nowego rządu.\n\nNa nadzwyczajnym posiedzeniu Rady Najwyższej postanowiono ogłosić powszechną amnestię dla szeregowych uczestników zbrojnej konfrontacji. Odpowiedzialność za rozpętanie wojny domowej poniosą jej organizatorzy, a także osoby zamieszane w zbrodnie wojenne i rozprawy z ludnością cywilną. Dla milionów obywateli radzieckich, którzy znaleźli się po różnych stronach frontu, pojawiła się nadzieja na powrót do pokojowego życia.\n\nW trakcie posiedzenia jeden z deputowanych zaproponował ustanowienie odznaczenia państwowego za zwycięstwo w wojnie domowej i urządzenie uroczystej defilady na placu Czerwonym. Po krótkiej dyskusji propozycję odrzucono.\n\nNa pytanie korespondenta gazety \"Prawda\", dlaczego rząd zrezygnował z defilady na cześć tak doniosłego zwycięstwa, jeden z członków Politbiura odpowiedział:\n\n\"A nad kim, towarzyszu dziennikarzu, odnieśliśmy zwycięstwo?\""
  },
  "pussr.13.a": {
   "src": "e882f284f1",
