@@ -3,41 +3,85 @@
   "src": "fa7a4861eb",
   "text": "Société de solidarité"
  },
+ "PUSSR_society_of_solidarity_desc": {
+  "src": "89a7ed7892",
+  "text": "L'un des grands buts du communisme est de surmonter l'aliénation : de l'homme envers l'homme, du travailleur envers le produit de son travail et le consommateur, du consommateur envers le producteur. Nous bâtirons une société où chacun se sentira inclus, protégé et libre. Pour cela, nous devons vaincre la discrimination, élargir les libertés accessibles et développer une éducation humaniste et socialiste."
+ },
  "PUSSR_gender_equality": {
   "src": "0928910552",
   "text": "Égalité des sexes"
+ },
+ "PUSSR_gender_equality_desc": {
+  "src": "e87a177be4",
+  "text": "Une simple loi sur l'égalité des femmes et des hommes ne suffit pas. Il faut supprimer ce qui rend les femmes vulnérables : protéger contre les violences domestiques, accorder un congé parental obligatoire dont le père doit prendre une part (hommes et femmes seront alors égaux aux yeux de l'employeur), simplifier le divorce, légaliser l'avortement, lever les restrictions au choix du métier, instaurer des quotas de femmes aux postes de direction et organiser pour les hommes des cours du Parti sur la tenue du ménage : toute l'économie soviétique appartient au peuple, et le peuple doit sentir l'égalité des chances."
  },
  "PUSSR_democratise_trade_unions": {
   "src": "1d31a9a152",
   "text": "Démocratiser les syndicats"
  },
+ "PUSSR_democratise_trade_unions_desc": {
+  "src": "59aa5371c7",
+  "text": "Les syndicats deviennent des organisations non gouvernementales à but non lucratif. Avec les structures de l'Académie des sciences de l'URSS, ils proposent les candidats à la chambre haute du Soviet suprême de l'URSS, la Chambre des professionnels. L'adhésion est libre, les syndicats ont le droit de grève, et l'employeur ne peut empêcher les salariés d'y adhérer."
+ },
  "PUSSR_fight_ethnic_discrimination": {
   "src": "51e4dcebd1",
   "text": "Combattre la discrimination nationale"
+ },
+ "PUSSR_fight_ethnic_discrimination_desc": {
+  "src": "4da78482a8",
+  "text": "Il n'y a pas de peuples « aînés » et « cadets », « développés » et « arriérés ». Chacun peut maîtriser les acquis de la science et de la technique si on le forme et lui donne les moyens. Les différences de cultures et de traditions peuvent receler un savoir caché sur la conduite de l'économie et l'adaptation au milieu. Enfin, elles rendent la vie soviétique plus riche et les échanges plus intéressants. Cela vaut pour les nations comme pour les races. De nouvelles lois permettront de saisir les tribunaux contre la discrimination : au travail, au quotidien, dans les médias."
  },
  "PUSSR_humanities_education_reform": {
   "src": "743d8d396e",
   "text": "Réforme de l'enseignement des humanités"
  },
+ "PUSSR_humanities_education_reform_desc": {
+  "src": "941e5468e5",
+  "text": "Les écoles, collèges et universités enseigneront les sciences sociales. Des psychologues y donneront des consultations individuelles, et un cours pratique de psychologie sociale sera créé. Que les citoyens soviétiques apprennent dès l'école la théorie sociale critique et l'art de nouer des amitiés, de régler les conflits et de diriger. Ce système éducatif demandera des investissements, mais il les vaut."
+ },
  "PUSSR_freedom_of_conscience": {
   "src": "8783a7ec48",
   "text": "Liberté de conscience"
+ },
+ "PUSSR_freedom_of_conscience_desc": {
+  "src": "6d847dc891",
+  "text": "Le Parti reste fidèle à l'athéisme scientifique, mais la conversion forcée n'est pas notre méthode. Le Parti intensifiera plutôt la bataille pour l'hégémonie culturelle par la recherche en sciences sociales, l'école et les cours du Parti. Toute foi autre que l'athéisme scientifique reste un motif d'exclusion du Parti et prive du droit d'être élu aux organes représentatifs et d'exercer une charge publique. Mais les institutions religieuses continueront d'œuvrer, et chaque confession garde le droit de prêcher et de s'exprimer. Auprès du Soviet suprême siégera un Conseil de la Foi, où seront élus des représentants de toutes les confessions de l'URSS à titre consultatif."
  },
  "PUSSR_freedom_of_the_press": {
   "src": "2bf262cead",
   "text": "Liberté de la presse"
  },
+ "PUSSR_freedom_of_the_press_desc": {
+  "src": "f6242d6c61",
+  "text": "Nous autoriserons les médias privés, y compris financés par l'étranger. Le Conseil des ministres, dirigé par le Politburo, conserve le pouvoir de réguler les sujets et le ton, et le financement étranger des médias est plafonné."
+ },
  "PUSSR_cultural_hegemony": {
   "src": "3c987e81e7",
   "text": "Lutte pour l'hégémonie culturelle"
+ },
+ "PUSSR_cultural_hegemony_desc": {
+  "src": "b16dedc4e0",
+  "text": "Nous mènerons le travail idéologique selon la théorie du camarade Gramsci. Nous financerons davantage les recherches qui aident à bâtir la société communiste, organiserons des conférences scientifiques et industrielles internationales et étendrons la diffusion des médias d'État. Nous ferons connaître au peuple soviétique et au monde entier les grandes avancées de la science et enseignerons les meilleures façons d'organiser la vie. Nous ferons triompher le communisme non par la violence, mais en prouvant les avantages de notre régime soviétique."
  },
  "PUSSR_factory_committees_law": {
   "src": "b6dd235b56",
   "text": "Loi sur les comités d'usine"
  },
+ "PUSSR_factory_committees_law_desc": {
+  "src": "becce93017",
+  "text": "Toute entreprise moyenne ou grande doit partager une partie de ses bénéfices entre tous ses salariés : au moins 15% pour les moyennes, 7% pour les grandes. Toutes se dotent de comités d'usine, formés de salariés sans poste de direction. Leurs représentants siègent obligatoirement au conseil d'administration, avec voix sur les décisions d'organisation et droit de veto sur les faillites et restructurations. Les membres des comités d'usine doivent être membres du Parti."
+ },
  "PUSSR_soviet_solidarity": {
   "src": "b47e6209a4",
   "text": "Solidarité soviétique"
+ },
+ "PUSSR_soviet_solidarity_desc": {
+  "src": "23aabae051",
+  "text": "Le communisme, c'est quand chacun compatit et pense à autrui, quoi qu'il fasse. Nous ferons de ce slogan une pratique quotidienne : en combattant la discrimination, en élargissant les libertés civiques et en enseignant la théorie sociale critique."
+ },
+ "PUSSR_solidarity_created_tt": {
+  "src": "3413bad53b",
+  "text": "Ajoute l'esprit national §Y$PUSSR_soviet_solidarity$§! :\nPopulation recrutable : §G+1%§!"
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",
@@ -46,6 +90,18 @@
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
   "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Limite de productivité : §G+5%§!"
+ },
+ "PUSSR_solidarity_education_tt": {
+  "src": "69ccc0c3df",
+  "text": "$PUSSR_solidarity_intro$\nVitesse de recherche : §G+4%§!\nCoût des conseillers politiques : §G-50%§!"
+ },
+ "PUSSR_solidarity_committees_tt": {
+  "src": "893d4bf46a",
+  "text": "$PUSSR_solidarity_intro$\nFacteur d'usines de biens de conso. : §R+5%§!\nProduction des usines : §G+5%§!\nProduction des chantiers navals : §G+5%§!"
+ },
+ "PUSSR_solidarity_press_tt": {
+  "src": "b8ff58a39e",
+  "text": "$PUSSR_solidarity_intro$\nTransmission des renseign. civils : §R+20%§!\nLimite de capitulation minimale : §G+10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "78ee2e82bd",
@@ -83,6 +139,10 @@
   "src": "117e977268",
   "text": "Déverrouille la loi d'occupation §Y$PUSSR_cultural_integration$§!"
  },
+ "PUSSR_cultural_integration_upgraded_tt": {
+  "src": "22d838ed31",
+  "text": "La loi d'occupation §Y$PUSSR_cultural_integration$§! change :\nObjectif de la résistance : §G-15%§!\nRessources locales : §G+30%§!\nUsines locales : §G+20%§!"
+ },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
   "text": "Tous les pays : leur opinion de nous §G+40§!"
@@ -91,21 +151,41 @@
   "src": "4aa7dee230",
   "text": "Hégémonie culturelle de l'URSS"
  },
+ "PUSSR_propaganda_requirement_not_met_tt": {
+  "src": "4cf06b006a",
+  "text": "§RLes campagnes de propagande exigent d'avoir achevé la priorité§! « §Y$PUSSR_society_of_solidarity$§! »."
+ },
  "PUSSR_party_management_reform": {
   "src": "397886f43f",
   "text": "Réforme de la direction du Parti"
+ },
+ "PUSSR_party_management_reform_desc": {
+  "src": "d66fdbfc92",
+  "text": "Le Politburo ne doit pas découvrir l'état du pays dans des rapports. Ses membres répondront eux-mêmes aux requêtes des régions, iront dans les troupes et remettront les ministères en ordre, et l'agitprop fera connaître ce travail au pays entier."
  },
  "PUSSR_wartime_protocols": {
   "src": "02cff864b8",
   "text": "Protocoles de travail en temps de guerre"
  },
+ "PUSSR_wartime_protocols_desc": {
+  "src": "d5b9f75572",
+  "text": "Nous réunirons l'expérience des campagnes du Parti dans des protocoles de guerre : qui décide, qui répond et à quelle vitesse le Parti explique au peuple pourquoi il se bat et ce qu'apportera la paix."
+ },
  "PUSSR_open_sessions": {
   "src": "da675f66ca",
   "text": "Instaurer des séances publiques"
  },
+ "PUSSR_open_sessions_desc": {
+  "src": "982193318b",
+  "text": "Pour renforcer le lien vivant entre le Parti et les travailleurs et dissiper l'entre-soi des hautes sphères du pouvoir, le Politburo instaure des séances publiques trimestrielles. Ouvriers, kolkhoziens et journalistes pourront y assister sur inscription : les grandes décisions de l'État s'élaboreront au grand jour, et les citoyens deviendront des acteurs informés et à part entière de la construction du socialisme."
+ },
  "PUSSR_secretary_intro": {
   "src": "b89eb1506d",
   "text": "Le trait §Y$PUSSR_secretary_for_political_work$§! change :"
+ },
+ "PUSSR_secretary_3_tt": {
+  "src": "04b2fbb300",
+  "text": "$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\nCoût des exigences à la conférence de paix : §G-10%§!"
  },
  "PUSSR_secretary_4_tt": {
   "src": "ce6a6ec1d7",
@@ -142,5 +222,9 @@
  "PUSSR_propaganda_ministry_disputes": {
   "src": "f733f6af62",
   "text": "Le Politburo remet les ministères en ordre"
+ },
+ "PUSSR_propaganda_ministry_disputes_desc": {
+  "src": "11a29e11c0",
+  "text": "Le Politburo et les ministères examinent les plans et les délais des chantiers, et les travaux avancent sans retard."
  }
 }

@@ -1,27 +1,59 @@
 {
+ "PUSSR_defence_commissariat_tt": {
+  "src": "84daa0613c",
+  "text": "Confère §Y$SOV_defense_industry_dynamic_modifier$§! (£PUSSR_prod_eff_ret maintien de la productivité : §G+5%§!) \n\n"
+ },
  "PUSSR_signals_supply_directorate": {
   "src": "615d3dba57",
   "text": "Direction transmissions-ravitaillement"
+ },
+ "PUSSR_signals_supply_directorate_desc": {
+  "src": "27efdf75d9",
+  "text": "Les meilleurs chars et canons sont inutiles si les obus, le carburant et les ordres ne leur parviennent pas. Nous créerons une direction unique chargée des transmissions et du ravitaillement : une radio dans chaque état-major, un dépôt à chaque gare, des colonnes de camions à l'horaire."
  },
  "PUSSR_machine_building_directorate": {
   "src": "c7d0c37c8d",
   "text": "Direction des constructions mécaniques"
  },
+ "PUSSR_land_facility_gorky_tt": {
+  "src": "c91b397fb4",
+  "text": "Un §Ybâtiment de combat terrestre§! est construit à Gorki s'il n'y a pas d'autre bâtiment d'expérimentation\n"
+ },
  "PUSSR_theatre_adaptation": {
   "src": "fe8ff6dc21",
   "text": "Adaptation au théâtre d'opérations"
+ },
+ "PUSSR_cold_regions_troops_tt": {
+  "src": "59614fed7f",
+  "text": "Au moins §Y100 milliers§! de soldats en divisions déployés sur le terrain dans les régions froides (actuellement : §Y[SOV.PUSSR_GetColdTroopsNow]§! milliers)"
+ },
+ "PUSSR_hot_regions_troops_tt": {
+  "src": "65f88dc07e",
+  "text": "Au moins §Y100 milliers§! de soldats en divisions déployés sur le terrain dans les régions chaudes (actuellement : §Y[SOV.PUSSR_GetHotTroopsNow]§! milliers)"
  },
  "PUSSR_closed_cities_network": {
   "src": "edb5d95499",
   "text": "Réseau de villes fermées"
  },
+ "PUSSR_closed_cities_network_desc": {
+  "src": "af5082047a",
+  "text": "Les problèmes les plus ardus exigent le calme, le ravitaillement et des gens de confiance. Nous bâtirons un réseau de villes fermées, chacune avec ses laboratoires, ses logements et sa garde ; ensemble, elles permettront de mener une recherche de plus à la fois."
+ },
  "PUSSR_northern_logistics": {
   "src": "fb554227d4",
   "text": "Logistique du Nord"
  },
+ "PUSSR_northern_logistics_desc": {
+  "src": "28b9f43789",
+  "text": "Les ports, le bois et le nickel du Nord ne sont reliés au reste du pays que par l'unique ligne du chemin de fer de Mourmansk. Nous la renforcerons, poserons des voies d'accès, créerons un nœud logistique et couvrirons Mourmansk d'une défense antiaérienne."
+ },
  "PUSSR_far_east_logistics": {
   "src": "3f1eb5cd6e",
   "text": "Logistique de l'Extrême-Orient"
+ },
+ "PUSSR_far_east_logistics_desc": {
+  "src": "2b11726e15",
+  "text": "Les convois de renforts pour les garnisons de la région de l'Amour et les cargaisons pour la flotte du Pacifique filent vers l'est par le Transsibérien. Nous accroîtrons la capacité de la grande ligne, bâtirons un nœud logistique à Albazino et relierons Khabarovsk par voie ferrée à une nouvelle base navale sur la côte. Des gares de Sibérie, des embranchements iront vers Kyzyl et Oulan-Bator."
  },
  "PUSSR_rail_volkhov_murmansk_tt": {
   "src": "180b0c4f71",
@@ -66,6 +98,10 @@
  "PUSSR_central_asia_logistics": {
   "src": "372f2b480e",
   "text": "Logistique d'Asie centrale"
+ },
+ "PUSSR_central_asia_logistics_desc": {
+  "src": "a509812fd1",
+  "text": "Le coton, le pétrole et le minerai d'Asie centrale doivent gagner l'ouest plus vite, et les troupes des frontières méridionales recevoir tout le nécessaire. Nous bâtirons des nœuds logistiques, poserons des voies ferrées en Turkménie, en Ouzbékistan, en Kirghizie et au Kazakhstan et renforcerons leur liaison avec la Sibérie."
  },
  "PUSSR_three_facilities_tt": {
   "src": "5ea712ccd7",

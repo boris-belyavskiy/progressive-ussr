@@ -1,4 +1,12 @@
 {
+ "PUSSR_increase_aircraft_production_tt": {
+  "src": "f915769911",
+  "text": "$SOV_modify_airforce_ns_intro$ \n§YTous les types d'avions§! : £production_cost Coût de production : §G-10%§! \n\n"
+ },
+ "PUSSR_expand_aviation_institutes_tt": {
+  "src": "0f0f641168",
+  "text": "$SOV_modify_airforce_ns_intro$ \nPerte d'exp. de l'escadrille en cas de pertes : §G-15%§! \nGain d'exp. aérienne par l'entraînement : §G+5%§! \nRisque d'accidents aériens : §G-25%§! \nPénalité de mauvaises conditions météo : §G-10%§! \nGain de maîtrise de doctrine aérienne : §G+5%§! \n\n"
+ },
  "PUSSR_air_line_production": {
   "src": "5c8cf83fef",
   "text": "§YTous les types d'avions§! : £production_cost coût de production : §G-10%§!"
@@ -23,9 +31,17 @@
   "src": "f938622f07",
   "text": "Force aérienne"
  },
+ "PUSSR_air_category_desc": {
+  "src": "4f142a5386",
+  "text": "Écoles de pilotage, bureaux d'études et états-majors travaillent pour que notre aviation puisse faire plus d'une chose à la fois."
+ },
  "PUSSR_diversify_air_force": {
   "src": "ab74582292",
   "text": "Diversifier l'aviation"
+ },
+ "PUSSR_diversify_air_force_desc": {
+  "src": "cd7bebb4f6",
+  "text": "Coût : 50 de poids politique et 50 d'expérience aérienne. Après 90 jours, les priorités « $SOV_ground_support$ » et « $SOV_long_range_aircraft$ » seront toutes deux accessibles."
  },
  "PUSSR_cost_air_xp_50_pp_50_tooltip": {
   "src": "7e9ef2d006",

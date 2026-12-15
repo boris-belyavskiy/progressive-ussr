@@ -3,57 +3,113 @@
   "src": "3037d8d0d4",
   "text": "Nouvelle théorie économique"
  },
+ "PUSSR_new_economic_theory_desc": {
+  "src": "641106ec19",
+  "text": "Les deux premiers plans quinquennaux ont clairement montré l'inefficacité d'une application dogmatique des classiques. Pour construire le communisme, nous devons donner la priorité au développement économique et au bien-être de la population. S'il faut pour cela rétablir la propriété privée, nous le ferons. Pour commencer, nous légaliserons la petite propriété privée des moyens de production et le commerce intérieur. Et toutes les entreprises d'État passeront à l'autonomie comptable."
+ },
  "PUSSR_socialist_development_plan": {
   "src": "4e862b71d8",
   "text": "Plan de développement socialiste"
+ },
+ "PUSSR_socialist_development_plan_desc": {
+  "src": "112a233de2",
+  "text": "Notre nouveau plan de construction du socialisme tient désormais compte des rapports entre l'État, le capital privé et les investisseurs étrangers. Nos nouveaux principes de développement économique : (1) vérifier les résultats sur des données statistiques, (2) expérimenter des formes d'exploitation dans certaines entreprises, (3) encourager l'initiative par les moyens du marché, (4) accroître le bien-être du citoyen ordinaire."
  },
  "PUSSR_privatise_medium_property": {
   "src": "26e46872cf",
   "text": "Privatiser la moyenne industrie"
  },
+ "PUSSR_privatise_medium_property_desc": {
+  "src": "158b416edb",
+  "text": "Nous privatiserons les entreprises moyennes et permettrons aux particuliers d'en fonder de nouvelles de cette taille. Toute entreprise moyenne, même publique, doit avoir des comités d'usine."
+ },
  "PUSSR_abolish_kolkhozes": {
   "src": "c3d8fe4ace",
   "text": "Abolir les kolkhozes"
+ },
+ "PUSSR_abolish_kolkhozes_desc": {
+  "src": "d1a0d020fb",
+  "text": "Nous supprimons entièrement les kolkhozes : les paysans peuvent exploiter leur propre ferme, créer des entreprises et des coopératives ou travailler dans les sovkhozes d'État. Les sovkhozes suivent les principes du marché : les employés touchent un salaire et sont embauchés et licenciés comme partout. Les sovkhozes géants et les stations de machines et de tracteurs accroîtront la productivité du travail et aideront à vaincre la faim pour toujours."
  },
  "PUSSR_reorganise_gosplan": {
   "src": "a75165472d",
   "text": "Réorganiser le Gosplan"
  },
+ "PUSSR_reorganise_gosplan_desc": {
+  "src": "3acf34493e",
+  "text": "Durant les deux premiers plans quinquennaux, le Gosplan fixait les plans de toutes les entreprises de l'économie. Dans la nouvelle économie socialiste, sa tâche est de prévoir les résultats des entreprises, de modéliser les effets des réformes et des plans des organes publics, d'élaborer les plans d'investissement de l'État et de définir les effets visés des impôts et des subventions pour atteindre les objectifs de développement économique et social arrêtés par le Politburo."
+ },
  "PUSSR_auction_ownership": {
   "src": "0ecab6de39",
   "text": "Propriété aux enchères et fiscalité"
+ },
+ "PUSSR_auction_ownership_desc": {
+  "src": "8661a7e4e9",
+  "text": "La terre ne peut être achetée, seulement louée. Toute propriété privée commerciale et tout bail foncier seront en permanence aux enchères. Le propriétaire (et le locataire du terrain) réunit ses biens en un seul lot et en fixe le prix. L'impôt d'État est calculé sur ce prix, et chacun peut demander à racheter le lot à ce montant. Le propriétaire (et le locataire) devra alors vendre au prix déclaré ou le relever. Les petites exploitations auxiliaires et les petites entreprises échappent aux enchères : nous protégerons ainsi les simples citoyens et imposerons justement les capitalistes."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
   "text": "Développement du Centre"
  },
+ "PUSSR_central_development_desc": {
+  "src": "d179a9e489",
+  "text": "La Grande Russie reste le cœur de notre industrie. De nouvelles routes, des terrains et des réseaux permettront aux entreprises du Centre et du Nord-Ouest de grandir sans être à l'étroit et sans interruptions."
+ },
  "PUSSR_southern_development": {
   "src": "f65eae135b",
   "text": "Développement du Sud"
+ },
+ "PUSSR_southern_development_desc": {
+  "src": "b974328485",
+  "text": "L'Ukraine et le Caucase donnent au pays le pain, le charbon, le métal et le pétrole. Nous relierons les régions du Sud par des routes fiables et y préparerons des sites pour de nouvelles industries."
  },
  "PUSSR_ural_development": {
   "src": "498f74a7b5",
   "text": "Développement de l'Oural"
  },
+ "PUSSR_ural_development_desc": {
+  "src": "883829b614",
+  "text": "L'Oural est le pilier de la puissance. Investir dans ses routes et ses terrains à bâtir rendra notre industrie moins vulnérable et rapprochera les usines des matières premières."
+ },
  "PUSSR_far_east_development": {
   "src": "6efcfbad2f",
   "text": "Développement de l'Extrême-Orient"
+ },
+ "PUSSR_far_east_development_desc": {
+  "src": "be6064b045",
+  "text": "L'Extrême-Orient ne doit plus rester à l'écart. Des routes et de nouveaux chantiers y attireront des hommes et des capitaux et renforceront nos positions sur le Pacifique."
  },
  "PUSSR_heavy_industry_investment": {
   "src": "768691ae4e",
   "text": "Investir dans l'industrie lourde"
  },
+ "PUSSR_heavy_industry_investment_desc": {
+  "src": "1f181ef7aa",
+  "text": "Les infrastructures sont prêtes dans les régions, et les écoles techniques et les instituts forment des cadres qualifiés. Nous allons maintenant bâtir des usines. Le projet du Gosplan couvre des chaînes de valeur complètes : du traitement des ressources à la fabrication des machines-outils et des biens de consommation. Pour aller plus vite, le plan prévoit d'acheter des équipements à l'étranger."
+ },
  "PUSSR_performance_wages": {
   "src": "759da51c26",
   "text": "Salaire des fonctionnaires au résultat"
+ },
+ "PUSSR_performance_wages_desc": {
+  "src": "7c6c9dda56",
+  "text": "La logique du matérialisme dialectique suggère que le travail doit être récompensé à la mesure de ses résultats, y compris celui des plus hauts dirigeants et des élus du peuple. Au début de chaque législature et de chaque mandat, le Gosplan et les comités du Soviet suprême modéliseront le développement inertiel du pays. Puis les responsables et les collectifs prépareront, pour la durée de leur mandat, des plans qui vont au-delà. À la fin du mandat, des évaluateurs indépendants compareront le résultat au scénario inertiel et récompenseront les exécutants en proportion. Le Soviet suprême évaluera le Politburo et inversement, mais pour 50% seulement de la prime. Les 50% restants seront décidés par un vote populaire, en même temps que l'élection des nouveaux députés."
  },
  "PUSSR_privatise_large_industry": {
   "src": "8eade900c3",
   "text": "Privatiser la grande industrie"
  },
+ "PUSSR_privatise_large_industry_desc": {
+  "src": "2166c110eb",
+  "text": "Notre économie s'est beaucoup renforcée, et nos méthodes de gestion ont prouvé leur efficacité. Le moment est venu de privatiser la grande industrie. Chaque grande entreprise est soumise aux mêmes exigences : avoir des comités d'usine et partager une partie des bénéfices entre les travailleurs. L'État, par le ministère concerné, conserve aussi une part dans chaque grande entreprise, avec droit de vote et de veto au conseil d'administration. Bien entendu, certaines entreprises stratégiques et secrètes restent entièrement sous le contrôle de l'État."
+ },
  "PUSSR_hydropower": {
   "src": "030dd79b98",
   "text": "Développer l'hydroélectricité"
+ },
+ "PUSSR_hydropower_desc": {
+  "src": "9d3e27cc8f",
+  "text": "Les grands fleuves du pays coulent en pure perte. Nous barrerons la Volga, le Dniepr et le Don, bâtirons des centrales hydroélectriques et des lacs de retenue : une énergie bon marché arrivera aux usines, et l'eau aux champs arides du Sud."
  },
  "PUSSR_hydropower_idea": {
   "src": "4e523f861c",
@@ -67,25 +123,57 @@
   "src": "1707fa8456",
   "text": "Économie socialiste"
  },
+ "PUSSR_socialist_economy_desc": {
+  "src": "bf661f174c",
+  "text": "La petite propriété privée des moyens de production et le commerce intérieur sont autorisés, et les entreprises d'État sont passées à l'autonomie comptable. C'est la seule loi économique de notre pays."
+ },
  "PUSSR_socialist_economy_law_tt": {
   "src": "88cdd76491",
   "text": "Possède la loi économique §H$PUSSR_socialist_economy$§!"
+ },
+ "PUSSR_plan_replaces_fyp_tt": {
+  "src": "6fbe50a040",
+  "text": "Remplace §Y$SOV_second_five_year_plan_dynamic_modifier$§! par §Y$PUSSR_development_plan$§!\nCoût des groupes industriels : §G-15%§!"
+ },
+ "PUSSR_plan_new_factory_tt": {
+  "src": "14d7ab13de",
+  "text": "[SOV.PUSSR_GetPickPlan] : §G+1§! emplacement de construction et §G+1§! usine civile"
  },
  "PUSSR_plan_intro": {
   "src": "d07336cd41",
   "text": "§Y$PUSSR_development_plan$§! change :"
  },
+ "PUSSR_plan_privatisation_tt": {
+  "src": "7a20d2ea44",
+  "text": "$PUSSR_plan_intro$\nVitesse de construction : §G+10%§!\nNombre maximal d'usines par État : §G+10%§!"
+ },
  "PUSSR_plan_kolkhozes_tt": {
   "src": "72f94c1745",
   "text": "$PUSSR_plan_intro$\nUsines de biens de consommation : §G-5%§!"
+ },
+ "PUSSR_plan_auction_tt": {
+  "src": "976d7dc924",
+  "text": "$PUSSR_plan_intro$\n£prod_eff_cap Limite de productivité : §G+10%§!\nProduction des usines : §G+10%§!\nProduction des chantiers navals : §G+10%§!"
  },
  "PUSSR_plan_wages_tt": {
   "src": "431fa6b29f",
   "text": "$PUSSR_plan_intro$\n£prod_eff Gain de productivité : §G+5%§!"
  },
+ "PUSSR_plan_large_privatisation_tt": {
+  "src": "fbe517aaf2",
+  "text": "$PUSSR_plan_intro$\nFacteur d'usines de biens de conso. : §G-5%§!\nRessources pour l'export : §G-20%§!"
+ },
+ "PUSSR_heavy_investment_tt": {
+  "src": "3f73e65912",
+  "text": "Ajoute un §Yemplacement de construction§! et une §Yusine civile§! à chaque État développé par les priorités précédentes.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
+ },
  "PUSSR_invite_research_group": {
   "src": "f6ea4b9b22",
   "text": "Inviter au groupe de recherche commun"
+ },
+ "PUSSR_invite_research_group_desc": {
+  "src": "fb7ed6f96b",
+  "text": "Nos alliés de faction n'ont pas encore rejoint notre groupe de recherche commun des académies des sciences. Invitons-les : la recherche ira plus vite pour tous les membres du groupe."
  },
  "PUSSR_invite_research_group_tt": {
   "src": "7ee832fb41",
@@ -123,8 +211,56 @@
   "src": "4209544096",
   "text": "Au moins §Y190§! usines (actuellement §Y[?SOV.num_of_owned_factories|0]§!)"
  },
+ "PUSSR_steel_states_tt": {
+  "src": "f90e4e109e",
+  "text": "[SOV.PUSSR_GetPickSteel] : §G+1§! emplacement de construction, §G+1§! usine civile et §G+5§! d'acier"
+ },
+ "PUSSR_reserves_states_tt": {
+  "src": "1e544b2801",
+  "text": "[SOV.PUSSR_GetPickReserves] : §G+1§! emplacement de construction et §G+1§! §Ycuve à carburant§!"
+ },
  "PUSSR_pick_none": {
   "src": "acd6c3182e",
   "text": "§Raucun convenable§!"
+ },
+ "PUSSR_block_central_1": {
+  "src": "55f1ab1e99",
+  "text": "§Y[?SOV.PUSSR_pick_central^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_central_2": {
+  "src": "ce531ded7d",
+  "text": "§Y[?SOV.PUSSR_pick_central^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_central^1.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_south_1": {
+  "src": "5feb2aeaee",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_south_2": {
+  "src": "3bdb693e84",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_south_3": {
+  "src": "593311184c",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_south^2.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_south_4": {
+  "src": "407cacfd1d",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_south^2.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_south^3.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_ural_1": {
+  "src": "7e40ad7b6a",
+  "text": "§Y[?SOV.PUSSR_pick_ural^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_ural_2": {
+  "src": "dea3953799",
+  "text": "§Y[?SOV.PUSSR_pick_ural^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_ural^1.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_fareast_1": {
+  "src": "fba755366b",
+  "text": "§Y[?SOV.PUSSR_pick_fareast^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
+ },
+ "PUSSR_block_fareast_2": {
+  "src": "447ea0d66a",
+  "text": "§Y[?SOV.PUSSR_pick_fareast^0.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction.\n§Y[?SOV.PUSSR_pick_fareast^1.GetName]§! :\n    Ajoute §G+1§! §YInfrastructure§!.\n    Ajoute §G1§! emplacement de construction."
  }
 }

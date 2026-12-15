@@ -1,15 +1,51 @@
 {
+ "PUSSR_expand_the_red_fleet_desc": {
+  "src": "76443e2451",
+  "text": "La Marine a toujours été un solide appui de la révolution, mais les dures années de la guerre civile et la ruine qui a suivi nous ont laissés loin derrière les grandes puissances navales. Désormais, fort d'une industrie socialiste affermie, l'Union soviétique lance un vaste programme de constructions navales, appelé à faire de la Flotte rouge des ouvriers et des paysans une redoutable force océanique capable de défendre les frontières maritimes de la patrie."
+ },
  "PUSSR_rebuild_the_far_eastern_fleet": {
   "src": "0216c973bf",
   "text": "Rebâtir la flotte du Pacifique"
+ },
+ "PUSSR_rebuild_the_far_eastern_fleet_desc": {
+  "src": "437e9d1cd5",
+  "text": "Si les flottes de la Baltique et de la mer Noire sont restées fidèles à la révolution, le noyau de l'ancienne flotte du Pacifique fut emmené en exil par les amiraux blancs pendant la guerre civile. Mais nous ferons de l'absence de navires dépassés notre principal atout : avec l'aide de spécialistes étrangers invités, les chantiers d'Extrême-Orient seront agrandis, et de leurs cales sortira une flotte de frappe entièrement neuve et moderne, construite sur des plans d'avant-garde pour dominer le Pacifique."
  },
  "PUSSR_naval_projects_directorate": {
   "src": "09239e4d8b",
   "text": "Direction générale des projets navals"
  },
+ "PUSSR_naval_projects_directorate_desc": {
+  "src": "47a554dd41",
+  "text": "Les navires se construisent en des années et se conçoivent plus longtemps encore, et les bureaux d'études dispersés font le travail en double. Nous les réunirons sous un même toit et créerons à Sébastopol un centre où l'on éprouvera les idées nouvelles de la flotte, et les amiraux apprendront plus vite la nouvelle doctrine."
+ },
+ "PUSSR_naval_projects_tt": {
+  "src": "ec06a2a9f7",
+  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! change : \nGain de maîtrise de doctrine navale : §G+10%§!\n"
+ },
+ "PUSSR_navy_facility_sevastopol_tt": {
+  "src": "e49137f871",
+  "text": "Construit à Sébastopol un §Ybâtiment d'ingénierie navale§!, s'il n'y a pas d'autre complexe\n"
+ },
  "PUSSR_floating_airfields_doctrine": {
   "src": "3a9f8aa624",
   "text": "Doctrine des aérodromes flottants"
+ },
+ "PUSSR_floating_airfields_doctrine_desc": {
+  "src": "3b18f74353",
+  "text": "Le porte-avions cesse d'être un auxiliaire de la flotte de ligne : il devient lui-même un aérodrome que l'on peut envoyer là où il n'y a aucune piste. Il faut des ponts plus vastes, et les chantiers doivent apprendre à construire ces navires plus vite et à moindre coût."
+ },
+ "PUSSR_vladimir_lenin_tt": {
+  "src": "8a22101b54",
+  "text": "§Y2§! navires lourds de classe §YVladimir Lenin§! sont mis en chantier (achevés à §Y65%§!), avec les meilleures technologies connues\n"
+ },
+ "PUSSR_karl_marx_tt": {
+  "src": "afde09ad43",
+  "text": "§Y2§! porte-avions de classe §YKarl Marx§! sont mis en chantier (achevés à §Y65%§!), sur un projet du §YTsKB-4§!\n"
+ },
+ "PUSSR_floating_airfields_tt": {
+  "src": "66680a5169",
+  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! change : \n§YPorte-avions§! : £GFX_production_cost coût de production : §G-10%§! \nCapacité du pont d'envol : §G+10§!\n"
  },
  "PUSSR_tskb4_organization": {
   "src": "4919c6bc06",
@@ -22,6 +58,10 @@
  "PUSSR_mio_trait_escort_series": {
   "src": "c23dc9e0e4",
   "text": "Production en série des escorteurs"
+ },
+ "PUSSR_rf_line_carrier": {
+  "src": "1efd4bc7e2",
+  "text": "§YPorte-avions§! : £GFX_production_cost coût de production : §G-10%§!\nCapacité du pont d'envol : §G+10§!"
  },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
@@ -43,9 +83,17 @@
   "src": "4d144b2254",
   "text": "La flotte"
  },
+ "PUSSR_navy_category_desc": {
+  "src": "594cbfab9e",
+  "text": "Les chantiers, les bureaux d'études et les états-majors travaillent pour que notre flotte puisse mener plus d'une tâche à la fois."
+ },
  "PUSSR_diversify_navy": {
   "src": "958464b537",
   "text": "Diversifier la flotte"
+ },
+ "PUSSR_diversify_navy_desc": {
+  "src": "486b3efe64",
+  "text": "Coût : 50 de poids politique et 50 d'expérience navale. Après 90 jours, on pourra prendre les deux priorités « $SOV_surface_warfare$ » et « $SOV_submarine_warfare$ »."
  },
  "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
   "src": "4360d4a85b",
@@ -54,6 +102,10 @@
  "PUSSR_pacific_expansion": {
   "src": "727bbee0d6",
   "text": "Expansion dans le Pacifique"
+ },
+ "PUSSR_pacific_expansion_desc": {
+  "src": "f8fe9f87a2",
+  "text": "La flotte du Pacifique renaissante doit savoir s'éloigner de ses bases. Nous lui apprendrons à aller plus vite et plus loin, pour que l'on voie le drapeau soviétique dans toutes les eaux du Pacifique."
  },
  "SOV_PUSSR_alexey_krylov": {
   "src": "39d80269d5",

@@ -7,9 +7,17 @@
   "src": "da06e63542",
   "text": "Secrétaire au travail politique"
  },
+ "PUSSR_secretary_for_political_work_desc": {
+  "src": "5df62bea12",
+  "text": "Secrétaire du Politburo au travail politique : formation du Parti, examens et certification."
+ },
  "PUSSR_secretary_for_political_work_leader": {
   "src": "da06e63542",
   "text": "Secrétaire au travail politique"
+ },
+ "PUSSR_secretary_for_political_work_leader_desc": {
+  "src": "5df62bea12",
+  "text": "Secrétaire du Politburo au travail politique : formation du Parti, examens et certification."
  },
  "PUSSR_hero_default": {
   "src": "c3e40078fa",
@@ -18,6 +26,10 @@
  "PUSSR_traveller_category": {
   "src": "7d38877a20",
   "text": "Voyageur du temps"
+ },
+ "PUSSR_traveller_category_desc": {
+  "src": "bc44fa7c32",
+  "text": "Un hôte venu du futur ne doit pas devenir un visage familier : il faut parfois changer de pseudonyme et d'apparence pour maîtriser « l'effet papillon ».\n\nNom actuel du personnage principal : §Y[SOV.PUSSR_GetHeroName]§!."
  },
  "PUSSR_change_alias": {
   "src": "2bd9139e99",
@@ -35,6 +47,10 @@
   "src": "27e48918dc",
   "text": "Changer d'apparence"
  },
+ "PUSSR_change_look_desc": {
+  "src": "9a36ad17bc",
+  "text": "Nouvelle apparence, nouvelle vie. Le portrait du personnage principal et toutes les icônes qui le montrent changent aussitôt, partout."
+ },
  "PUSSR_change_look_tt": {
   "src": "b4d5b5fb8a",
   "text": "Ouvre la fenêtre de choix de l'apparence."
@@ -42,6 +58,10 @@
  "PUSSR_look_title": {
   "src": "5e8d48397a",
   "text": "Apparence du Voyageur"
+ },
+ "PUSSR_look_hint": {
+  "src": "53c34e81de",
+  "text": "Choisissez l'apparence de votre personnage. Vous pouvez la changer à tout moment : Décisions, catégorie « Voyageur du temps »."
  },
  "PUSSR_look_name_1": {
   "src": "f8341ee6e6",
@@ -62,6 +82,10 @@
  "PUSSR_name_title": {
   "src": "7f3f10678c",
   "text": "Pseudonyme du Voyageur"
+ },
+ "PUSSR_name_hint": {
+  "src": "cdd8c8eec3",
+  "text": "Cliquez sur un champ et saisissez le prénom et le nom du personnage avec les touches ci-dessous. Vous pouvez changer de pseudonyme à tout moment : Décisions, catégorie « Voyageur du temps »."
  },
  "PUSSR_name_first_label": {
   "src": "aee78fe860",
@@ -119,57 +143,113 @@
   "src": "5a622c7e5b",
   "text": "Développer la théorie critique"
  },
+ "PUSSR_critical_theory_desc": {
+  "src": "a8b6cbc8ea",
+  "text": "Le marxisme se voulait une critique, pas un catéchisme. Le jeune théoricien du Parti [SOV.PUSSR_GetHeroName] propose de rendre au Parti sa méthode : juger les décisions sur les arguments et les résultats, non sur la fidélité au chef. Joseph Staline s'est intéressé à l'énergie du jeune théoricien et à l'idée de développer la théorie comme levier du renouveau du Parti. L'avenir dira si le chef et le nouveau théoricien entendent la même chose par « renouveau du Parti »."
+ },
  "PUSSR_lead_ideological_apparatus": {
   "src": "659450f87a",
   "text": "Prendre la tête de l'appareil idéologique du Parti"
+ },
+ "PUSSR_lead_ideological_apparatus_desc": {
+  "src": "1ee562d730",
+  "text": "L'aile idéologique du Parti (agit-prop, écoles du Parti, presse) recevra un chef unique et un code de formation du Parti. Staline est satisfait de la nouvelle théorie critique du socialisme : sur son ordre, [SOV.PUSSR_GetHeroSurname] prend la tête de l'appareil idéologique, dont le travail s'organisera autour de cette théorie. Il est temps d'agir sur le terrain."
  },
  "PUSSR_infiltrate_the_nkvd": {
   "src": "ed5604b39c",
   "text": "Infiltrer le NKVD"
  },
+ "PUSSR_infiltrate_the_nkvd_desc": {
+  "src": "eaddf40a8b",
+  "text": "Tant que les organes de sécurité appartiennent à un seul homme, tout débat dans le Parti finit à la Loubianka. Un travail politique auprès des tchékistes et des hommes à nous au commissariat nous donneront des yeux et des oreilles, puis, avec le temps, le commissaire du peuple lui-même."
+ },
  "PUSSR_standard_party_exam": {
   "src": "11ae166e12",
   "text": "Examen standard du Parti"
+ },
+ "PUSSR_standard_party_exam_desc": {
+  "src": "10b45d3b98",
+  "text": "L'admission au Parti se fera par un examen unique, et les membres actuels passeront la certification. Nos gens font passer les examens : chaque comité régional reçoit des membres qui doivent leur place au savoir et non à un protecteur. L'organisation des examens nous est confiée, mais Staline mènera des inspections personnelles."
  },
  "PUSSR_political_purge_campaign": {
   "src": "c162a55994",
   "text": "Campagne de purges politiques"
  },
+ "PUSSR_political_purge_campaign_desc": {
+  "src": "e12f5f5b7f",
+  "text": "Si les contrôles sont inévitables, mieux vaut les diriger nous-mêmes. Le Secrétariat au travail politique se charge des inspections de l'administration, de l'armée, de la flotte et de l'aviation : le chef voit de la vigilance, et nous décidons où regarde l'inspecteur."
+ },
  "PUSSR_civic_rating": {
   "src": "fa350272cc",
   "text": "Note civique"
+ },
+ "PUSSR_civic_rating_desc": {
+  "src": "67f26e20ee",
+  "text": "La carrière au Parti ne dépend plus de la dévotion personnelle : la note civique la détermine. Cette note découle des résultats à l'examen et d'une liste de mérites tenue à jour, dont l'exécution des plans fixés. Nous déciderons, poste par poste, qui peut se présenter aux élections et qui peut être nommé."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
   "text": "Nouveau projet de Constitution"
  },
+ "PUSSR_new_constitution_draft_desc": {
+  "src": "6618182359",
+  "text": "Notre projet unit les soviets et le Parti : le Soviet suprême devient l'organe législatif suprême et le Politburo le pouvoir exécutif, élu par le Soviet, qui peut le révoquer. On discute du projet dans tout le pays, et avec lui, on parle de nous."
+ },
  "PUSSR_local_and_regional_elections": {
   "src": "097842f7c6",
   "text": "Élections locales et régionales"
+ },
+ "PUSSR_local_and_regional_elections_desc": {
+  "src": "c2c48ef7b2",
+  "text": "Les élections se font de bas en haut : d'abord les soviets de ville et de district, puis les soviets régionaux. Chaque scrutin oppose au moins deux candidats, et quiconque remplit les critères de la note civique peut se présenter. Les comités exécutifs se remplissent de gens qui ont quelque chose à perdre avec nous. Le Kremlin le remarque."
  },
  "PUSSR_conspiracy_against_stalin": {
   "src": "7325102e73",
   "text": "Complot contre Staline"
  },
+ "PUSSR_conspiracy_against_stalin_desc": {
+  "src": "45390cd5bd",
+  "text": "Dans notre cercle, certains doutent que Staline cède le pouvoir à un congrès ou à un Soviet. Nos hommes au NKVD sont prêts à une mesure extrême. Plus notre soutien dans le pays est large, plus il y a de chances que la main des exécutants ne tremble pas et que personne ne les trahisse."
+ },
  "PUSSR_supreme_soviet_elections": {
   "src": "91e943ffec",
   "text": "Élections au Soviet suprême"
+ },
+ "PUSSR_supreme_soviet_elections_desc": {
+  "src": "cc810286a5",
+  "text": "Troisième étape des élections, à l'échelle de l'Union. Le nouveau Soviet suprême élira d'abord le Politburo et décidera qui dirigera le pays. Staline devra se soumettre au Soviet ou dresser contre lui ceux qui lui sont encore fidèles."
  },
  "PUSSR_denounce_personality_cult": {
   "src": "85fd376dac",
   "text": "Dénoncer le culte de la personnalité"
  },
+ "PUSSR_denounce_personality_cult_desc": {
+  "src": "a379f6992b",
+  "text": "Les portraits sont décrochés, mais l'habitude d'attendre les consignes d'un seul homme demeure. Le rapport sur le culte de la personnalité sera lu en séance publique et imprimé dans les journaux : le pays doit savoir ce qui a été fait en son nom et cesser de donner à des villes le nom de dirigeants vivants."
+ },
  "PUSSR_civilian_control_of_nkvd": {
   "src": "bc7725a9a8",
   "text": "Contrôle civil du NKVD"
+ },
+ "PUSSR_civilian_control_of_nkvd_desc": {
+  "src": "930e3cf086",
+  "text": "Les organes de sécurité rendent désormais compte à une commission du Soviet suprême, et les dossiers du « complot trotskiste » sont révisés puis classés. Les exilés et ceux qu'on a réduits au silence peuvent reprendre le travail."
  },
  "PUSSR_adopt_new_constitution": {
   "src": "bb5e93d400",
   "text": "Adopter la nouvelle Constitution de l'Union"
  },
+ "PUSSR_adopt_new_constitution_desc": {
+  "src": "09f1ac00f2",
+  "text": "Le Soviet suprême a approuvé l'ensemble des réformes politiques. La note civique détermine le droit d'être élu. Le Politburo et son président sont élus à la première séance du Soviet suprême et dirigent le Conseil des ministres. Le Soviet suprême peut destituer le Politburo. Le président du Politburo devient le chef du Parti. Au Parti reviennent le cap idéologique, la formation politique et le système de la note civique."
+ },
  "PUSSR_international_investments": {
   "src": "35c9541932",
   "text": "Investissements de l'Internationale"
+ },
+ "PUSSR_international_investments_desc": {
+  "src": "964db0018c",
+  "text": "Les communistes et les ouvriers sympathisants du monde entier sont prêts à soutenir le premier État ouvrier autrement qu'en paroles. Les fonds qu'ils réunissent serviront à acheter des armes et à bâtir de nouvelles usines."
  },
  "PUSSR_international_investments_idea": {
   "src": "35c9541932",
@@ -179,6 +259,14 @@
   "src": "c69124621b",
   "text": "Les fonds des partis frères affluent vers notre industrie."
  },
+ "PUSSR_home_of_revolution_1_desc": {
+  "src": "065645d535",
+  "text": "Camarades, nous avons vaincu les contre-révolutionnaires et retrouvé la paix. N'oublions pas que le but principal de la Révolution était et reste la liberté et le pouvoir du peuple ! Il est temps de cesser de chercher des ennemis intérieurs et de renforcer la démocratie soviétique ! Nous bâtirons en Union soviétique une société socialiste exemplaire et resserrerons nos liens avec les partis communistes du monde entier."
+ },
+ "PUSSR_hero_advisor_available_tt": {
+  "src": "cc74f13c07",
+  "text": "Conseiller politique désormais disponible : §Y[SOV.PUSSR_GetHeroName]§!."
+ },
  "PUSSR_hq_unlocked_tt": {
   "src": "52660763c0",
   "text": "Déverrouille la décision §YCréer le QG de l'opposition§!."
@@ -186,6 +274,10 @@
  "PUSSR_skip_stalin_constitution_tt": {
   "src": "444892a570",
   "text": "Staline §Gsautera§! la priorité §YLa Constitution Staline§!."
+ },
+ "PUSSR_nkvd_recruitment_unlocked_tt": {
+  "src": "8e40647821",
+  "text": "Déverrouille la décision §YRecruter le chef du NKVD§! et les décisions pour exiler en secret les adversaires de Staline."
  },
  "PUSSR_expand_nkvd_unlocked_tt": {
   "src": "865529cd04",
@@ -202,6 +294,22 @@
  "PUSSR_recruitment_unlocked_tt": {
   "src": "fb82cec1f5",
   "text": "Déverrouille le §Yralliement des États§!."
+ },
+ "PUSSR_inspections_unlocked_tt": {
+  "src": "146205c076",
+  "text": "Déverrouille les décisions §YInspection de l'administration§!, §YInspection de l'armée§!, §YInspection de la flotte§! et §YInspection de l'aviation§!."
+ },
+ "PUSSR_add_five_random_regions_tt": {
+  "src": "f65d206929",
+  "text": "§Y5§! États aléatoires voisins du territoire de l'opposition passent sous son contrôle."
+ },
+ "PUSSR_add_ten_random_regions_tt": {
+  "src": "e309934f4e",
+  "text": "§Y10§! États aléatoires voisins du territoire de l'opposition passent sous son contrôle."
+ },
+ "PUSSR_centre_advisors_civil_war_tt": {
+  "src": "42b579ece5",
+  "text": "En cas de guerre civile, les conseillers politiques du Centre rejoignent l'opposition."
  },
  "PUSSR_assassination_unlocked_tt": {
   "src": "6f9143da58",
@@ -279,6 +387,22 @@
   "src": "d3b2293cae",
   "text": "Soutien à l'opposition dans l'aviation : §G+2%§!"
  },
+ "PUSSR_expand_nkvd_tt": {
+  "src": "cc6d472a56",
+  "text": "Ajoute cinq divisions du NKVD qui resteront avec l'opposition en cas de guerre civile."
+ },
+ "PUSSR_game_over_tt": {
+  "src": "62083a6424",
+  "text": "§R[SOV.PUSSR_GetHeroName] — victime de la purge. Fin de partie :§! le pays reste sous le pouvoir de Staline."
+ },
+ "PUSSR_civil_war_tt": {
+  "src": "51db04606a",
+  "text": "Les staliniens obtiennent tous les États hors du territoire de l'opposition. Les forces armées se partagent selon leur soutien à l'opposition."
+ },
+ "PUSSR_elections_chance_tt": {
+  "src": "b6326cb5cf",
+  "text": "La chance d'une transition sans effusion de sang égale le soutien populaire : §Y[SOV.PUSSR_GetPopularSupport]%§!. Sinon, une §Rguerre civile§! éclate."
+ },
  "PUSSR_elections_stalin_dead_tt": {
   "src": "3117c99fe3",
   "text": "§Y[SOV.PUSSR_GetHeroName]§! devient chef de l'État"
@@ -331,13 +455,25 @@
   "src": "cccae66350",
   "text": "Opposition"
  },
+ "PUSSR_opposition_category_desc": {
+  "src": "9a3c09acbf",
+  "text": "Menée par §Y[SOV.PUSSR_GetHeroName]§!, l'opposition prépare un changement à la tête du Parti.\n\nSoutien populaire : §Y[SOV.PUSSR_GetPopularSupport]%§!\nSoutien de l'armée : §Y[SOV.PUSSR_GetArmySupport]§!\nSoutien de la flotte : §Y[SOV.PUSSR_GetNavySupport]§!\nSoutien de l'aviation : §Y[SOV.PUSSR_GetAirSupport]§!"
+ },
  "PUSSR_create_hq_moscow": {
   "src": "f631ecc0d2",
   "text": "Créer le QG de l'opposition à Moscou"
  },
+ "PUSSR_create_hq_moscow_desc": {
+  "src": "2a8940f8dc",
+  "text": "L'appareil de la capitale, les commissariats du peuple et les journaux centraux : tout est à portée de main. La Loubianka aussi."
+ },
  "PUSSR_create_hq_leningrad": {
   "src": "34d9a4d1f5",
   "text": "Créer le QG de l'opposition à Leningrad"
+ },
+ "PUSSR_create_hq_leningrad_desc": {
+  "src": "bb907e4a90",
+  "text": "Berceau de la révolution et deuxième organisation du Parti du pays : plus loin du Kremlin et plus près de la flotte."
  },
  "PUSSR_create_hq_tt": {
   "src": "d5dc1ba638",
@@ -435,6 +571,10 @@
   "src": "0b06952d5e",
   "text": "Terreur en Ukraine"
  },
+ "PUSSR_terror_ukraine_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
+ },
  "PUSSR_terror_ukraine_tt": {
   "src": "448e00f5ba",
   "text": "Un État non rallié d'Ukraine ne pourra plus être rallié."
@@ -442,6 +582,10 @@
  "PUSSR_terror_belarus": {
   "src": "c0a0d44e1d",
   "text": "Terreur en Biélorussie"
+ },
+ "PUSSR_terror_belarus_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
  },
  "PUSSR_terror_belarus_tt": {
   "src": "d0df759c7d",
@@ -451,6 +595,10 @@
   "src": "e515336c3b",
   "text": "Terreur en Grande Russie"
  },
+ "PUSSR_terror_great_russia_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
+ },
  "PUSSR_terror_great_russia_tt": {
   "src": "fed327a687",
   "text": "Un État non rallié de Grande Russie ne pourra plus être rallié."
@@ -458,6 +606,10 @@
  "PUSSR_terror_north": {
   "src": "6c6575e05d",
   "text": "Terreur dans le Nord"
+ },
+ "PUSSR_terror_north_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
  },
  "PUSSR_terror_north_tt": {
   "src": "2936d4a19e",
@@ -467,6 +619,10 @@
   "src": "4427eb8eac",
   "text": "Terreur dans la région de la Volga"
  },
+ "PUSSR_terror_volga_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
+ },
  "PUSSR_terror_volga_tt": {
   "src": "ee1f4a56e8",
   "text": "Un État non rallié de la région de la Volga ne pourra plus être rallié."
@@ -474,6 +630,10 @@
  "PUSSR_terror_caucasus": {
   "src": "df7a2bf41d",
   "text": "Terreur dans le Caucase"
+ },
+ "PUSSR_terror_caucasus_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
  },
  "PUSSR_terror_caucasus_tt": {
   "src": "763c8eb2eb",
@@ -483,6 +643,10 @@
   "src": "e609aaafca",
   "text": "Terreur dans l'Oural"
  },
+ "PUSSR_terror_urals_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
+ },
  "PUSSR_terror_urals_tt": {
   "src": "27886f0299",
   "text": "Un État non rallié de l'Oural ne pourra plus être rallié."
@@ -490,6 +654,10 @@
  "PUSSR_terror_siberia": {
   "src": "3a280d3682",
   "text": "Terreur en Sibérie"
+ },
+ "PUSSR_terror_siberia_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
  },
  "PUSSR_terror_siberia_tt": {
   "src": "ba26eb5d1b",
@@ -499,6 +667,10 @@
   "src": "38eb57d9dd",
   "text": "Terreur dans la Steppe"
  },
+ "PUSSR_terror_steppe_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
+ },
  "PUSSR_terror_steppe_tt": {
   "src": "b96c65bb2f",
   "text": "Un État non rallié de la Steppe ne pourra plus être rallié."
@@ -506,6 +678,10 @@
  "PUSSR_terror_far_east": {
   "src": "510c629fba",
   "text": "Terreur en Extrême-Orient"
+ },
+ "PUSSR_terror_far_east_desc": {
+  "src": "df5d76dfd6",
+  "text": "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
  },
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
@@ -519,9 +695,29 @@
   "src": "711964d072",
   "text": "La cellule locale du Parti est écrasée ; les survivants ont peur de leur ombre."
  },
+ "PUSSR_left_trial_desc_exiled": {
+  "src": "75ec0a7db2",
+  "text": "$SOV_the_anti_soviet_trotskyist_center_mission_desc$\n\nLes principaux accusés sont déjà à l'étranger. Staline ira tout de même jusqu'au bout : le coup frappera les simples membres du Parti."
+ },
+ "PUSSR_right_trial_desc_exiled": {
+  "src": "facf1da1d0",
+  "text": "$SOV_the_bloc_of_rights_and_trotskyites_mission_desc$\n\nLes principaux accusés sont déjà à l'étranger. Staline ira tout de même jusqu'au bout : le coup frappera les simples membres du Parti."
+ },
  "PUSSR_trial_in_absentia_tt": {
   "src": "98ec9a66e1",
   "text": "Les principaux accusés sont en exil : le procès se tiendra sans eux."
+ },
+ "PUSSR_zinovyevite_trial_desc_exiled": {
+  "src": "08dd20883d",
+  "text": "$SOV_the_zinovyevite_terrorist_center_mission_desc$\n\nLes meneurs zinovievistes sont déjà à l'étranger. Staline ira tout de même jusqu'au bout : le coup frappera les membres du comité régional de Leningrad et les simples membres du Parti."
+ },
+ "PUSSR_recruit_nkvd_yagoda_desc": {
+  "src": "2d82fbd951",
+  "text": "$SOV_genrikh_yagoda$ sent que son heure passe. Un accord est possible : il a beaucoup à perdre."
+ },
+ "PUSSR_recruit_nkvd_yezhov_desc": {
+  "src": "6d2df88a9a",
+  "text": "$SOV_nikolay_yezhov$ est dévoué au chef, mais sait comment ont fini ses prédécesseurs. Le convaincre sera long et dangereux."
  },
  "PUSSR_recruit_nkvd_head_tt": {
   "src": "0033b9092f",
@@ -529,19 +725,55 @@
  },
  "PUSSR_exile_zinovyevites": {
   "src": "6bc9eafdc1",
-  "text": "Exiler en secret les zinovievistes"
+  "text": "Exiler en secret les zinoviévistes"
+ },
+ "PUSSR_exile_zinovyevites_desc": {
+  "src": "991d8d0189",
+  "text": "Staline prépare le procès du « centre terroriste zinoviéviste ». Notre homme au NKVD peut organiser pour les accusés un discret départ à l'étranger."
+ },
+ "PUSSR_exile_zinovyevites_tt": {
+  "src": "4c5d403036",
+  "text": "§YZinoviev§!, §YKamenev§!, §YSmirnov§!, §YSokolnikov§! et §YChliapnikov§!, s'ils ne sont pas encore purgés, partent en exil : §Gils ne peuvent plus être purgés§!."
  },
  "PUSSR_exile_left": {
   "src": "44373d1a6d",
   "text": "Exiler en secret la gauche"
  },
+ "PUSSR_exile_left_desc": {
+  "src": "b43cecbfbc",
+  "text": "Les anciens trotskistes sont les suivants sur la liste. L'exil leur épargnera le procès du « centre antisoviétique trotskiste »."
+ },
+ "PUSSR_exile_left_tt": {
+  "src": "23047d6e40",
+  "text": "§YRadek§!, §YSmilga§!, §YPréobrajenski§!, §YRioutine§! et §YOustrialov§!, s'ils ne sont pas encore purgés, partent en exil : §Gils ne peuvent plus être purgés§!."
+ },
  "PUSSR_exile_right": {
   "src": "40daeccb0d",
   "text": "Exiler en secret la droite"
  },
+ "PUSSR_exile_right_desc": {
+  "src": "252820da5a",
+  "text": "On prépare aux boukhariniens le procès du « Bloc des droites et des trotskistes ». Une mission à l'étranger sans billet de retour est le mieux que nous puissions leur offrir."
+ },
+ "PUSSR_exile_right_tt": {
+  "src": "c3a3b6801e",
+  "text": "§YBoukharine§!, §YRykov§!, §YTomski§! et §YLitvinov§!, s'ils ne sont pas encore purgés, partent en exil : §Gils ne peuvent plus être purgés§!."
+ },
  "PUSSR_assassinate_stalin": {
   "src": "6976d62126",
   "text": "Éliminer Staline"
+ },
+ "PUSSR_assassinate_stalin_desc": {
+  "src": "63b89a444b",
+  "text": "Une mesure extrême qui épargnera au pays une guerre civile, ou perdra tous ceux qui en avaient connaissance."
+ },
+ "PUSSR_assassinate_stalin_chance_tt": {
+  "src": "d4b4423632",
+  "text": "La chance de succès égale le soutien populaire du moment : §Y[SOV.PUSSR_GetPopularSupport]%§!."
+ },
+ "PUSSR_assassinate_stalin_outcome_tt": {
+  "src": "bce62fc252",
+  "text": "§GSuccès§! : Staline meurt, §YBéria§! dirige le pays par intérim.\n§RÉchec§! : paranoïa politique §R+50§!."
  },
  "PUSSR_paranoia_tooltip_beriya_lar": {
   "src": "f64fccb13c",
@@ -559,21 +791,41 @@
   "src": "51c28edca0",
   "text": "Le nouveau Soviet suprême se réunit pour élire le Politburo et le chef de l'État."
  },
+ "PUSSR_politburo_elections_tt": {
+  "src": "5020d5d734",
+  "text": "Le Soviet suprême élit le Politburo. Si Staline est mort, §Y[SOV.PUSSR_GetHeroName]§! devient chef de l'État. Si Staline vit, la chance d'une transition sans effusion de sang égale le soutien populaire (actuellement §Y[SOV.PUSSR_GetPopularSupport]%§!), sinon une §Rguerre civile§! éclate."
+ },
  "PUSSR_inspection_in_the_administration": {
   "src": "9609342b2c",
   "text": "Inspection de l'administration"
+ },
+ "PUSSR_inspection_in_the_administration_desc": {
+  "src": "db6bcea055",
+  "text": "Le Secrétariat au travail politique inspectera l'administration locale et centrale. Staline purge : les gens tirent leurs conclusions."
  },
  "PUSSR_inspection_in_the_army": {
   "src": "a389236616",
   "text": "Inspection de l'armée"
  },
+ "PUSSR_inspection_in_the_army_desc": {
+  "src": "b3928610e4",
+  "text": "Le Secrétariat au travail politique inspectera l'armée. Staline purge : les officiers tirent leurs conclusions."
+ },
  "PUSSR_inspection_in_the_navy": {
   "src": "b79d91a686",
   "text": "Inspection de la flotte"
  },
+ "PUSSR_inspection_in_the_navy_desc": {
+  "src": "917583fcbd",
+  "text": "Le Secrétariat au travail politique inspectera la flotte. Staline purge : les marins tirent leurs conclusions."
+ },
  "PUSSR_inspection_in_the_airforce": {
   "src": "63c33690ed",
   "text": "Inspection de l'aviation"
+ },
+ "PUSSR_inspection_in_the_airforce_desc": {
+  "src": "e49fdcf88d",
+  "text": "Le Secrétariat au travail politique inspectera l'aviation. Staline purge : les aviateurs tirent leurs conclusions."
  },
  "PUSSR_loosen_prohibitions_army": {
   "src": "259b27bcc7",
@@ -606,6 +858,10 @@
  "pussr.1.t": {
   "src": "6da5ab9cf1",
   "text": "[SOV.PUSSR_GetHeroSurname] : accusation d'activité excessive"
+ },
+ "pussr.1.d": {
+  "src": "823c244563",
+  "text": "Sur le bureau de [ROOT.GetLeader], une note du NKVD : le Secrétaire au travail politique [SOV.PUSSR_GetHeroName] « fait preuve d'une activité excessive ». Des gens se rassemblent autour du Secrétaire, les discours sont plus fréquents que la fonction ne le veut et ne répètent pas seulement les éditoriaux. La question est portée devant le Politburo. Toute notre cause dépend de l'issue de la séance."
  },
  "pussr.1.a": {
   "src": "311c16b82b",
@@ -647,13 +903,29 @@
   "src": "c1afc1ef17",
   "text": "Déstalinisation"
  },
+ "pussr.30.d": {
+  "src": "06e1ea2b3b",
+  "text": "Par décision du Soviet suprême, les portraits de l'ancien tyran seront jetés hors des administrations. Sur les places, on abat déjà les monuments, et les sections du Parti organiseront dans tout le pays des cercles de soutien aux victimes de la répression. Il est temps de rendre aux villes des noms sans idolâtrie."
+ },
  "pussr.10.t": {
   "src": "2eec7a1e42",
   "text": "Élections au Politburo"
  },
+ "pussr.10.d": {
+  "src": "333099015d",
+  "text": "Le Soviet suprême, élu selon le nouveau système, se réunit pour sa première session. Un seul point à l'ordre du jour : la composition du Politburo. Pour la première fois depuis de longues années, la salle ne connaît pas le résultat d'avance.\n\nTrois candidats ont franchi la rude sélection des examens du Parti, des débats et du redressement de leur note civique. [SOV.PUSSR_GetHeroName], dont les discours enthousiasment l'assemblée, jouit du plus large soutien des députés et du peuple. Cette candidature devrait réunir la majorité des voix.\n\nStaline siège au présidium sans dire un mot. Se soumettra-t-il à la décision du Soviet ? On le saura dans quelques heures."
+ },
+ "pussr.10.d_stalin_dead": {
+  "src": "a75836c703",
+  "text": "Le Soviet suprême, élu selon le nouveau système, se réunit pour sa première session. Un seul point à l'ordre du jour : la composition du Politburo. Pour la première fois depuis de longues années, la salle ne connaît pas le résultat d'avance.\n\nAprès la mort de Staline, ses plus proches compagnons n'ont jamais pu s'entendre sur un candidat unique à la tête du pays. Ces dernières semaines, les réunions à huis clos se sont enchaînées au Kremlin, tandis que les émissaires de Béria tentaient en vain de s'assurer l'appui des délégations des républiques de l'Union.\n\nPendant ce temps, [SOV.PUSSR_GetHeroName] gagne la plus vive sympathie des députés. La salle a salué d'ovations particulièrement nourries la promesse de maintenir des élections générales et de garantir l'immunité des députés, quelles que soient leurs opinions politiques. Il y a peu encore, bien des présents n'osaient pas exprimer de telles opinions, même en famille."
+ },
  "pussr.10.a": {
   "src": "b8dd632732",
   "text": "Le vote commence."
+ },
+ "pussr.14.d": {
+  "src": "69e1341ab8",
+  "text": "Un nouveau mandat de quatre ans du Politburo s'achève. Ces dernières semaines, les candidats ont parcouru les républiques de l'Union, prenant la parole devant les collectifs de travailleurs et répondant aux questions des citoyens. De vifs débats sur les voies futures du socialisme dans notre pays ont rempli les pages des journaux centraux.\n\nAujourd'hui, le Soviet suprême doit tirer le bilan de la campagne électorale. Les candidats ont prononcé leurs derniers discours et les députés passent au vote à bulletin secret. Qui dirigera l'Union soviétique pendant les quatre prochaines années ?"
  },
  "pussr.14.b": {
   "src": "9a09b59a8a",
@@ -671,6 +943,14 @@
   "src": "216ec4c6d2",
   "text": "L'Union soviétique après Staline"
  },
+ "pussr.11.d": {
+  "src": "76dcea80e7",
+  "text": "Après plusieurs heures de vote, la commission de dépouillement a proclamé les résultats. À la majorité des deux chambres du Soviet suprême, un nouveau Politburo est élu. À sa tête : [SOV.PUSSR_GetHeroName]. La salle accueille le résultat par de longues ovations.\n\nQuand les applaudissements se taisent, [SOV.PUSSR_GetHeroName] monte à la tribune et propose aux députés de trancher encore une question. Dans le silence, Staline est accusé d'avoir usurpé le pouvoir d'État, organisé des répressions illégales et éliminé physiquement ses adversaires politiques. On met aux voix une motion : priver Staline de toutes ses fonctions dans l'État et le Parti et le placer en résidence surveillée jusqu'à la fin de l'enquête.\n\nUne écrasante majorité de députés vote pour. Staline tente de prendre la parole, mais le président de séance déclare le vote acquis. Des agents du NKVD désarment la garde personnelle de l'ancien secrétaire général et le font sortir sous escorte de la salle du Soviet suprême.\n\nLe soir, la radio de l'Union diffuse l'adresse de la nouvelle direction au peuple soviétique. Dans les prochains mois, des milliers d'affaires pénales seront révisées, et les familles des disparus pourront enfin connaître le sort de leurs proches."
+ },
+ "pussr.11.d_stalin_dead": {
+  "src": "be91a0398e",
+  "text": "Après plusieurs heures de vote, la commission de dépouillement a proclamé les résultats. À la majorité des deux chambres du Soviet suprême, un nouveau Politburo est élu. À sa tête : [SOV.PUSSR_GetHeroName]. Béria est parmi les premiers à se lever pour saluer cette élection.\n\nMais bientôt [SOV.PUSSR_GetHeroName] remonte à la tribune et propose aux députés de trancher encore une question. On lit au Soviet suprême des extraits de documents secrets du NKVD prouvant la participation directe de Béria à la fabrication d'affaires pénales, à la torture et à des exécutions extrajudiciaires de citoyens soviétiques.\n\nLa motion visant à priver Béria de toutes ses fonctions dans l'État et le Parti et à le placer en résidence surveillée jusqu'à la fin de l'enquête est adoptée à une écrasante majorité. Sa garde personnelle est désarmée, et Béria quitte sous escorte la salle du Soviet suprême.\n\nPourtant, au fil de longues années, notre pays s'est habitué à vénérer ses chefs, vivants et morts. Que vont devenir les innombrables monuments à Staline ? Les villes, usines, universités et kolkhozes qui portent son nom ? Quel jugement les historiens soviétiques porteront-ils sur son règne ? Et surtout : ne verra-t-on pas bientôt, sur les murs des administrations, le portrait d'un nouveau chef ?"
+ },
  "pussr.11.a": {
   "src": "e000dd90bc",
   "text": "Tout le pouvoir aux soviets !"
@@ -678,6 +958,10 @@
  "pussr.12.t": {
   "src": "f07372285c",
   "text": "La seconde guerre civile"
+ },
+ "pussr.12.d": {
+  "src": "9eb949f43e",
+  "text": "Après plusieurs heures de vote, la commission de dépouillement a proclamé les résultats. À la majorité des deux chambres du Soviet suprême, un nouveau Politburo est élu. À sa tête : [SOV.PUSSR_GetHeroName]. Mais à ce moment-là, la place de Staline au présidium était déjà vide.\n\nQuelques heures plus tard, la radio de l'Union diffusait l'adresse de Staline au peuple soviétique. Le secrétaire général accusait les députés du Soviet suprême d'avoir organisé un coup d'État contre-révolutionnaire avec l'appui de services de renseignement étrangers, et appelait tous les citoyens fidèles aux idéaux de la révolution d'Octobre à défendre la patrie socialiste.\n\nToute la nuit, des télégrammes ont afflué à Moscou depuis les républiques de l'Union et les centres régionaux. Là où les partisans de l'opposition avaient remporté les élections locales, les comités du Parti ont proclamé leur fidélité au Soviet suprême. Ailleurs, le pouvoir est passé aux partisans de Staline. Les deux camps ont commencé à arrêter leurs adversaires politiques. Plusieurs villes signalent déjà les premiers morts.\n\nÀ l'aube, le secrétariat du Soviet suprême a reçu un bref télégramme du commandant d'une division de fusiliers de l'Armée rouge.\n\n« Reçu deux ordres contradictoires. Tous deux enjoignent de défendre le pouvoir soviétique. Prière d'indiquer lequel est authentique. »"
  },
  "pussr.12.a": {
   "src": "c5e65e50c4",
@@ -687,6 +971,10 @@
   "src": "c7afb21854",
   "text": "Premier procès de Moscou"
  },
+ "pussr.21.d": {
+  "src": "220049b0f8",
+  "text": "L'enquête sur le meurtre du camarade Kirov a mené le NKVD à un « centre trotskiste zinoviéviste ». L'acte d'accusation est prêt, le banc des accusés construit, mais Zinoviev et Kamenev n'y sont pas. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les membres du comité régional de Leningrad et les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
+ },
  "pussr.21.a": {
   "src": "1cbca94672",
   "text": "Le Parti se souviendra des partis comme des restés."
@@ -694,6 +982,10 @@
  "pussr.22.t": {
   "src": "836f98562b",
   "text": "Deuxième procès de Moscou"
+ },
+ "pussr.22.d": {
+  "src": "166944207e",
+  "text": "Les enquêteurs du NKVD ont découvert un « centre antisoviétique trotskiste », réseau qui aurait enserré les commissariats et l'armée. Mais Radek et les autres, dont les noms devaient résonner au procès, ne sont plus dans le pays. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
  },
  "pussr.22.a": {
   "src": "1cbca94672",
@@ -703,6 +995,10 @@
   "src": "7406c9c9e2",
   "text": "Troisième procès de Moscou"
  },
+ "pussr.23.d": {
+  "src": "0e1ac7e7c1",
+  "text": "Le troisième procès devait en finir avec le « Bloc des droites et des trotskistes » mené par Boukharine et Rykov. Les aveux sont écrits d'avance, mais il n'y a personne pour les signer. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
+ },
  "pussr.23.a": {
   "src": "1cbca94672",
   "text": "Le Parti se souviendra des partis comme des restés."
@@ -711,6 +1007,10 @@
   "src": "c421784d73",
   "text": "Un pays, un peuple"
  },
+ "pussr.13.d": {
+  "src": "5e7d19cff3",
+  "text": "Ce matin, les dernières grandes unités staliniennes ont déposé les armes. Dans tout le pays, on se rassemble autour des haut-parleurs pour entendre l'annonce tant attendue de la fin de la guerre civile. Dans les rues de Moscou, des inconnus s'embrassent, et dans les gares se forment déjà des files de gens qui veulent rentrer chez eux.\n\nDans les derniers jours de la guerre, Staline a tenté de fuir, mais le chef de sa propre garde l'a abattu. À l'interrogatoire, celui-ci a avoué avoir espéré obtenir ainsi la grâce du nouveau gouvernement.\n\nEn session extraordinaire, le Soviet suprême a décidé une amnistie générale pour les simples participants au conflit armé. Les organisateurs de la guerre civile en répondront, tout comme les personnes impliquées dans des crimes de guerre et des massacres de civils. Des millions de citoyens soviétiques, séparés par le front, peuvent espérer retrouver une vie paisible.\n\nAu cours de la séance, un député a proposé de créer une décoration d'État pour la victoire dans la guerre civile et d'organiser un défilé solennel sur la place Rouge. Après une brève discussion, la proposition a été rejetée.\n\nÀ un correspondant de la Pravda demandant pourquoi le gouvernement renonçait à fêter par un défilé une victoire aussi mémorable, un membre du Politburo a répondu :\n\n« Et sur qui, camarade journaliste, avons-nous remporté la victoire ? »"
+ },
  "pussr.13.a": {
   "src": "e882f284f1",
   "text": "Il est temps de panser les plaies de notre Patrie."
@@ -718,6 +1018,10 @@
  "pussr.16.t": {
   "src": "a9bee72b53",
   "text": "Appel aux Brigades révolutionnaires internationales"
+ },
+ "pussr.16.d": {
+  "src": "0f881ac580",
+  "text": "[SOV.PUSSR_GetHeroName] appelle les volontaires à lutter contre la dictature stalinienne. Divers groupes ont répondu à l'appel, et des Brigades internationales se forment."
  },
  "pussr.16.a": {
   "src": "0d650748c4",
@@ -735,6 +1039,10 @@
   "src": "cb5cbdd8d9",
   "text": "Les Brigades internationales arrivent"
  },
+ "pussr.17.d": {
+  "src": "ddfdeb0b53",
+  "text": "Des révolutionnaires du monde entier sont arrivés pour combattre les ennemis de la vraie révolution. Les volontaires forment des Brigades internationales, qui pourront bientôt être lancées contre les ennemis [ROOT.GetDuDelaDelNP] [ROOT.GetName]."
+ },
  "pussr.17.a": {
   "src": "031669e18a",
   "text": "Bienvenue"
@@ -746,6 +1054,10 @@
  "MAPMODE_PUSSR_OPPOSITION_MAP_MODE_NAME": {
   "src": "cccae66350",
   "text": "Opposition"
+ },
+ "MAPMODE_PUSSR_OPPOSITION_MAP_MODE_DESCRIPTION": {
+  "src": "5daa6e1808",
+  "text": "QG : doré ; États de l'opposition : rouges avec contour ; États sous la terreur : gris foncé ; les autres sont colorés selon leur poids."
  },
  "pussr_opposition_map_mode_tooltip": {
   "src": "cccae66350",

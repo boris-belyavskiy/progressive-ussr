@@ -61,7 +61,7 @@
 | Сталин провёл террор | la terreur stalinienne | наш |
 | Террор в … | Terreur en / au … | наш |
 | выслать / изгнать | exiler | наш |
-| зиновьевцы / левые / правые | les zinovievistes / la gauche / la droite | ваниль «Zinoviev» |
+| зиновьевцы / левые / правые | les zinoviévistes / la gauche / la droite | ваниль «zinoviéviste» |
 | Московский процесс | procès de Moscou («Premier / Deuxième / Troisième procès de Moscou») | ваниль |
 | Десталинизация | Déstalinisation | ваниль |
 | культ личности | culte de la personnalité | ваниль |
@@ -121,6 +121,23 @@
 | Смирнов / Вознесенский | Smirnov / Voznessenski | ваниль |
 | Алла Первомайская, Веньямин Победоносцев, Клод Дымов (герой) | Alla Pervomayskaya, Venyamin Pobedonostsev, Klod Dymov | так имя пишет сама игра (Д-362) |
 | Барыков / Крылов / Лебедев / Клубкова | Nikolaï Barykov / Alekseï Krylov / Sergueï Lebedev / Ioulia Kloubkova | как пишет французская ваниль русские имена |
+| гражданский рейтинг | note civique | из перевода 15.12.2026 |
+| народная поддержка | soutien populaire | из перевода 15.12.2026 |
+| обком | comité régional | из перевода 15.12.2026 |
+| наркомат / нарком / Совнарком | commissariat / commissaire du peuple / Conseil des commissaires du peuple | из перевода 15.12.2026 |
+| союзные республики | républiques de l'Union | из перевода 15.12.2026 |
+| ассоциированный член | membre associé | из перевода 15.12.2026 |
+| подрывная деятельность | activités subversives | из перевода 15.12.2026 |
+| хозрасчёт | autonomie comptable | из перевода 15.12.2026 |
+| смена (время / люди) | poste / équipe | из перевода 15.12.2026 |
+| энергоблок / теплоэлектроцентраль / котельная | groupe / centrale de cogénération / chaufferie | из перевода 15.12.2026 |
+| технопарк | parc technologique | из перевода 15.12.2026 |
+| пульт | pupitre | из перевода 15.12.2026 |
+| Красный флот / Тихоокеанский флот | la Flotte rouge / la flotte du Pacifique | из перевода 15.12.2026 |
+| освоение доктрины (наземной / морской) | maîtrise terrestre / de doctrine navale | из перевода 15.12.2026 |
+| узел снабжения | nœud logistique | из перевода 15.12.2026 |
+| разбор учений | bilan | из перевода 15.12.2026 |
+| «Красные» / «Синие» на манёврах | les « Rouges » / les « Bleus » | из перевода 15.12.2026 |
 
 ## Подстановки стран
 
