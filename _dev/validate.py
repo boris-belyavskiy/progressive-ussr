@@ -1200,6 +1200,16 @@ def check_translations():
         # [FROM.GetNameRuGen] and the like lead to keys that only the Russian localisation has
         if re.search(r'Get\w*Ru\w*\]', text):
             err(f'{rel(path)} has a substitution that only the Russian game has ([...GetName...Ru...])')
+        # the screen of 1939: without the replace file the game shows its own text of the language (the Soviet Union of Stalin)
+        import PUSSR_loc_start as LST
+        rep = os.path.join(MOD, 'localisation', lang, 'replace', f'PUSSR_vanilla_fixes_l_{lang}.yml')
+        got = read(rep) if os.path.isfile(rep) else ''
+        for key in LST.REPLACE_VANILLA['english']:
+            m = re.search(r'(?m)^ %s: "(.*)"\s*$' % key, got)
+            if not m:
+                err(f'{lang}: the replace file {rel(rep)} has no {key} (the screen of 1939 would show the vanilla text) - run build.py')
+            elif key == 'SOV_BLITZKRIEG_DESC' and len(m.group(1)) > 560:
+                warn(f'start 1939: the {lang} SOV_BLITZKRIEG_DESC has {len(m.group(1))} signs, the window holds about 520-560: it may not fit without the mouse wheel')
 
 
 def main():

@@ -53,6 +53,7 @@ DATA_KEYS = re.compile(r'^PUSSR_(?:ch_\w+|key_\d+|key_lang_to_(?:native|lat)|key
 # A substitution that exists in the Russian text only: [FROM.GetNameRuGen] and the like lead to keys that only the Russian
 # localisation has (RU_LOCKEYS_l_russian.yml). The text of any other language must not have them (14.12.2026).
 RU_ONLY = re.compile(r'Get\w*Ru\w*\]$')
+REPLACE_MODULE = 'PUSSR_replace'  # the pseudo source of the texts of the game that the mod writes again (see source())
 
 
 def source():
@@ -66,6 +67,11 @@ def source():
         for _title, section in importlib.import_module(name).SECTIONS:
             rows += [(row[0], row[1], row[2]) for row in section]
         out[name] = rows
+    # The texts of the game itself that the mod writes again (the folder "replace"): the two descriptions of the screen of
+    # 1939 (PUSSR_loc_start.REPLACE_VANILLA). They are translated like the rest; build.py writes them into the replace file of
+    # every started language, the English text where there is no translation yet (14.12.2026).
+    rep = importlib.import_module('PUSSR_loc_start').REPLACE_VANILLA
+    out[REPLACE_MODULE] = [(key, rep['russian'][key], rep['english'][key]) for key in rep['russian'] if key in rep['english']]
     return out
 
 
@@ -141,6 +147,8 @@ def problem(lang, ru, en, text):
         return 'в переводе остались русские буквы'
     if text.count('\n') != ru.count('\n') and text.count('\n') != en.count('\n'):
         return f'число переносов строки другое (в исходном {ru.count(chr(10))}, в переводе {text.count(chr(10))})'
+    if text.count('\\n') != ru.count('\\n') and text.count('\\n') != en.count('\\n'):  # the two signs \ and n: a line break of a replace text
+        return f'число переносов «\\n» другое (в исходном {ru.count(chr(92) + "n")}, в переводе {text.count(chr(92) + "n")})'
     if text.strip() == en.strip() and ' ' in en.strip() and len(en) > 30:
         return 'перевод совпадает с английским текстом'
     if len(text) > 1.5 * len(ru) + 10:
@@ -160,7 +168,7 @@ def pick(module, name):
 
 
 def source_names():
-    return [os.path.splitext(os.path.basename(p))[0] for p in sorted(glob.glob(os.path.join(SRC, 'PUSSR_loc*.py')))]
+    return [os.path.splitext(os.path.basename(p))[0] for p in sorted(glob.glob(os.path.join(SRC, 'PUSSR_loc*.py')))] + [REPLACE_MODULE]
 
 
 def problems():
