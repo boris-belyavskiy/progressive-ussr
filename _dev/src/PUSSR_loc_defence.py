@@ -19,8 +19,8 @@ SECTIONS = [
          'управление, которое возьмёт на себя связь и снабжение войск: радиостанции в каждом штабе, склады на '
          'каждой станции, колонны грузовиков по расписанию.',
          'The best tanks and guns are useless if shells, fuel and orders do not reach them. We will create a '
-         'single directorate to take charge of the signals and supply of the troops: a radio set in every staff, '
-         'a depot at every station, columns of trucks on a timetable.'),
+         'single directorate to take charge of the signals and supply of the troops: a radio set at every '
+         'headquarters, a depot at every station, columns of trucks on a timetable.'),
         ('PUSSR_signals_supply_tt',
          '$SOV_modify_defense_industry_ns_intro$ \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-5%§! '
          '\n$MODIFIER_ARMY_FUEL_CONSUMPTION_FACTOR$: §G-5%§! \n$PUSSR_defence_line_reliability$ '
@@ -30,7 +30,8 @@ SECTIONS = [
          '\n$MODIFIER_OUT_OF_SUPPLY_FACTOR$: §G-10%§!\n'),
         # the author, 13 December: the name is "Главк Машиностроения" as first meant (not the vanilla name, which turns
         # into "Министерство" later); the description stays the vanilla one
-        ('PUSSR_machine_building_directorate', 'Главк Машиностроения', 'Main Directorate of Mechanical Engineering'),
+        ('PUSSR_machine_building_directorate', 'Главк Машиностроения', 'Main Directorate of '
+                                                                                          'Machine Building'),
         ('PUSSR_machine_building_directorate_desc', '$SOV_pc_of_mechanical_engineering_desc$',
          '$SOV_pc_of_mechanical_engineering_desc$'),
         ('PUSSR_machine_building_tt',
@@ -38,7 +39,7 @@ SECTIONS = [
          '$SOV_modify_defense_industry_ns_intro$ \n£PUSSR_prod_eff_ret $MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$: §G+5%§!\n'),
         ('PUSSR_land_facility_gorky_tt',
          'В Горьком строится §Yэкспериментальный комплекс наземной войны§!, если там нет другого комплекса\n',
-         'An §Yexperimental land warfare facility§! is built in Gorky, unless another facility stands there\n'),
+         'A §YLand Warfare Facility§! is built in Gorky if there is no other Experimental Facility there\n'),
         ('PUSSR_military_engineering_university', '$SOV_military_engineering_university$',
          '$SOV_military_engineering_university$'),
         ('PUSSR_military_engineering_university_desc', '$SOV_military_engineering_university_desc$',
@@ -52,7 +53,10 @@ SECTIONS = [
         ('PUSSR_means_to_wage_war_desc', '$SOV_the_means_to_wage_war_desc$', '$SOV_the_means_to_wage_war_desc$'),
         ('PUSSR_experts_in_camouflage', '$SOV_experts_in_camouflage$', '$SOV_experts_in_camouflage$'),
         ('PUSSR_experts_in_camouflage_desc', '$SOV_experts_in_camouflage_desc$', '$SOV_experts_in_camouflage_desc$'),
-        ('PUSSR_theatre_adaptation', 'Адаптация к театру военных действий', 'Adaptation to the Theatre of War'),
+        ('PUSSR_theatre_adaptation', 'Адаптация к театру военных действий', 'Adaptation '
+                                                                                                           'to the '
+                                                                                                           'Theater '
+                                                                                                           'of War'),
         ('PUSSR_theatre_adaptation_desc', '$SOV_an_adaptable_army_desc$', '$SOV_an_adaptable_army_desc$'),
         # the author, 9 December, 00-3 and 00-4: the words, and how many stand there now (build.py counts battalions,
         # a battalion is about a thousand men)
@@ -73,14 +77,14 @@ SECTIONS = [
         ('PUSSR_mortar_directorate_desc', '$SOV_pc_of_mortar_armament_desc$', '$SOV_pc_of_mortar_armament_desc$'),
         ('PUSSR_tankograd', '$SOV_development_of_tankograd$', '$SOV_development_of_tankograd$'),
         ('PUSSR_tankograd_desc', '$SOV_development_of_tankograd_desc$', '$SOV_development_of_tankograd_desc$'),
-        ('PUSSR_closed_cities_network', 'Сеть закрытых городов', 'Closed Cities Network'),
+        ('PUSSR_closed_cities_network', 'Сеть закрытых городов', 'Closed City Network'),
         ('PUSSR_closed_cities_network_desc',
          'Работа над самыми сложными задачами требует тишины, снабжения и людей, которым можно доверять. Мы '
          'построим сеть закрытых городов: каждый со своими лабораториями, жильём и охраной, а все вместе они '
          'позволят вести ещё одно исследование одновременно.',
          'Work on the hardest problems calls for quiet, supplies and people who can be trusted. We will build a '
-         'network of closed cities, each with its own laboratories, housing and guard, and together they will let '
-         'us carry on one more research at a time.'),
+         'network of closed cities, each with its own laboratories, housing and guards, and together they will let '
+         'us run one more research project at a time.'),
         ('PUSSR_atomic_bomb_project', '$SOV_soviet_atomic_bomb_project$', '$SOV_soviet_atomic_bomb_project$'),
         ('PUSSR_atomic_bomb_project_desc', '$SOV_soviet_atomic_bomb_project_desc$',
          '$SOV_soviet_atomic_bomb_project_desc$'),
@@ -100,35 +104,35 @@ SECTIONS = [
          'Порты, лес и никель Севера связаны с остальной страной единственной веткой Мурманской дороги. Мы '
          'усилим её, проложим подъездные пути, создадим узел снабжения и прикроем Мурманск зенитной обороной.',
          'The ports, timber and nickel of the North are tied to the rest of the country by a single branch of the '
-         'Murmansk railway. We will strengthen it, lay approach lines, set up a supply hub and cover Murmansk with '
-         'anti-air defences.'),
+         'Murmansk railway. We will strengthen it, lay spur lines, set up a supply hub and cover Murmansk with '
+         'anti-air defenses.'),
         ('PUSSR_far_east_logistics', 'Логистика Дальнего Востока', 'Logistics of the Far East'),
         ('PUSSR_far_east_logistics_desc',
          'По Транссибу на восток идут эшелоны с пополнением для гарнизонов Приамурья и грузы для Тихоокеанского '
          'флота. Мы увеличим пропускную способность магистрали, построим узел снабжения в Албазино и соединим '
          'Хабаровск железной дорогой с новой морской базой на побережье. От сибирских станций проложим ветки к '
          'Кызылу и Улан-Батору.',
-         'Troop trains for the garrisons of the Amur country and cargo for the Pacific Fleet roll east along the '
-         'Trans-Siberian. We will widen the main line, build a supply hub at Albazino and link Khabarovsk by rail '
-         'with a new naval base on the coast. From the Siberian stations branches will run on to Kyzyl and Ulan '
-         'Bator.'),
+         'Troop trains for the garrisons of the Amur region and cargo for the Pacific Fleet roll east along the '
+         'Trans-Siberian. We will raise the capacity of the main line, build a supply hub at Albazino and link '
+         'Khabarovsk by rail with a new naval base on the coast. From the Siberian stations branches will run on '
+         'to Kyzyl and Ulaanbaatar.'),
         # one line per road, with its small links (the author, 10 December), in the format of EFFECT_BUILD_RAILWAY
         *[(f'PUSSR_rail_{_k}_tt', f'Построить железную дорогу «§Y{_ru}§!» §Y{_lvl}§!-го уровня.',
-           f'Construct level §Y{_lvl}§! railway from §Y{_from}§! to §Y{_to}§!.')
+           f'Build a level §Y{_lvl}§! railway from §Y{_from}§! to {"the " if _to == "coast" else ""}§Y{_to}§!.')
           for _k, _ru, _from, _to, _lvl in (
               ('volkhov_murmansk', 'Волхов—Мурманск', 'Volkhov', 'Murmansk', 2),
-              ('khabarovsk_coast', 'Хабаровск—побережье', 'Khabarovsk', 'the coast', 1),
+              ('khabarovsk_coast', 'Хабаровск—побережье', 'Khabarovsk', 'coast', 1),  # "the" stands outside the colour
               ('bratsk_tuva', 'Братск—Танну-Тува', 'Bratsk', 'Tannu Tuva', 1),
-              ('buryatia_ulan_bator', 'Бурятия—Улан-Батор', 'Buryatia', 'Ulan Bator', 1),
+              ('buryatia_ulan_bator', 'Бурятия—Улан-Батор', 'Buryatia', 'Ulaanbaatar', 1),
               ('krasnoyarsk_irkutsk', 'Красноярск—Иркутск', 'Krasnoyarsk', 'Irkutsk', 2),
               ('chita_birobidzhan', 'Чита—Биробиджан', 'Chita', 'Birobidzhan', 2),
               ('tashkent_alma_ata', 'Ташкент—Алма-Ата', 'Tashkent', 'Alma-Ata', 1),
               ('omsk_semipalatinsk', 'Омск—Семипалатинск', 'Omsk', 'Semipalatinsk', 1))],
         # roads within one region, as EFFECT_BUILD_RAILWAY_IN_STATE
         ('PUSSR_rail_onega_tt', 'Построить железную дорогу §Y1§!-го уровня в регионе §YОнега§!.',
-         'Construct level §Y1§! railway in §YOnega§!.'),
+         'Build a level §Y1§! railway in §YOnega§!.'),
         ('PUSSR_rail_ashkhabad_tt', 'Построить железную дорогу §Y1§!-го уровня в регионе §YАшхабад§!.',
-         'Construct level §Y1§! railway in §YAshkhabad§!.'),
+         'Build a level §Y1§! railway in §YAshkhabad§!.'),
         ('PUSSR_central_asia_logistics', 'Логистика Центральной Азии', 'Logistics of Central Asia'),
         ('PUSSR_central_asia_logistics_desc',
          'Хлопок, нефть и руда Центральной Азии должны идти на запад быстрее, а войска на южных рубежах — получать '
@@ -151,7 +155,7 @@ SECTIONS = [
         # the equipment lines of the spirit (the hidden ideas): [SOV.PUSSR_GetDefenceEquipmentLines]
         ('PUSSR_defence_equipment_tt', '[SOV.PUSSR_GetDefenceEquipmentLines]', '[SOV.PUSSR_GetDefenceEquipmentLines]'),
         ('PUSSR_defence_line_reliability', 'Надёжность бронетехники и автотранспорта: §G+5%§!',
-         'Reliability of armour and trucks: §G+5%§!'),
+         'Reliability of armor and trucks: §G+5%§!'),
         ('PUSSR_defence_line_tank_cost', 'Стоимость производства танков: §G-10%§!',
          'Tank production cost: §G-10%§!'),
         ('PUSSR_defence_lines_both', '$PUSSR_defence_line_reliability$\n$PUSSR_defence_line_tank_cost$',
@@ -160,10 +164,14 @@ SECTIONS = [
          '$PUSSR_defence_line_reliability$'),
         ('PUSSR_defence_lines_tank_cost', '$PUSSR_defence_line_tank_cost$', '$PUSSR_defence_line_tank_cost$'),
         # hidden ideas: the texts are never shown, validate.py asks for them
-        ('PUSSR_defence_reliability_ns', 'Надёжность техники оборонпрома', 'Defence industry: reliability'),
+        ('PUSSR_defence_reliability_ns', 'Надёжность техники оборонпрома', 'Defense '
+                                                                                                       'industry: '
+                                                                                                       'reliability'),
         ('PUSSR_defence_reliability_ns_desc', 'Скрытый дух: надёжность бронетехники и автотранспорта.',
-         'Hidden spirit: reliability of armour and trucks.'),
-        ('PUSSR_defence_tank_cost_ns', 'Стоимость танков оборонпрома', 'Defence industry: tank cost'),
+         'Hidden spirit: reliability of armor and trucks.'),
+        ('PUSSR_defence_tank_cost_ns', 'Стоимость танков оборонпрома', 'Defense '
+                                                                                                 'industry: tank '
+                                                                                                 'cost'),
         ('PUSSR_defence_tank_cost_ns_desc', 'Скрытый дух: стоимость производства танков.',
          'Hidden spirit: production cost of tanks.'),
     ]),

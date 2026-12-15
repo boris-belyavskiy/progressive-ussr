@@ -16,11 +16,11 @@ SECTIONS = [
          'открывать свои офисы в технопарке. Госплан будет выделять гранты на научные исследования по приоритетным '
          'направлениям развития. А хозяйственные предприятия в технопарке, работающие над экспериментальными проектами, '
          'получат налоговые каникулы и послабления в регулирующем законодательстве.',
-         'Above all, science must serve the growth of the national economy and the common good, not war. We will open an '
-         'experimental park for civilian technologies. In the new technology park research facilities and experimental '
-         'workshops of enterprises will stand side by side. Private owners will be able to open offices there too. '
-         'Gosplan will grant funds for research in the priority directions of development. And the enterprises in the '
-         'park that work on experimental projects will get tax holidays and lighter regulation.'),
+         'Above all, science must serve the growth of the national economy and the common good, not war. We will '
+         'open an experimental park for civilian technologies. In the new technology park, research facilities and '
+         'the experimental workshops of enterprises will stand side by side. Private owners will be able to open '
+         'offices there too. Gosplan will award research grants in the priority areas of development. And the '
+         'enterprises in the park that work on experimental projects will get tax holidays and lighter regulation.'),
         ('PUSSR_leningrad_technopark_tt',
          'Строит в Ленинграде: §Y$PUSSR_socioeconomic_facility$§! (если там нет другого комплекса)',
          'Builds a §Y$PUSSR_socioeconomic_facility$§! in Leningrad (if no other facility stands there)'),
@@ -79,15 +79,15 @@ SECTIONS = [
         ('PUSSR_ntk_park_desc',
          'Прогресс прорыва по каждому направлению: §G+0,06%§! в день, а с вычислительным центром в том же '
          'регионе §G+0,08%§!.\nПотребляет энергию, как §Y1,25§! гражданской фабрики.',
-         'Breakthrough progress in every area: §G+0.06%§! a day, §G+0.08%§! with a computing centre in the same '
+         'Breakthrough progress in every area: §G+0.06%§! a day, §G+0.08%§! with a Computing Center in the same '
          'state.\nUses the energy of §Y1.25§! civilian factories.'),
-        ('PUSSR_computing_centre', 'Вычислительный центр', 'Computing Centre'),
-        ('PUSSR_computing_centre_plural', 'Вычислительные центры', 'Computing Centres'),
+        ('PUSSR_computing_centre', 'Вычислительный центр', 'Computing Center'),
+        ('PUSSR_computing_centre_plural', 'Вычислительные центры', 'Computing Centers'),
         ('PUSSR_computing_centre_desc',
          'Ускоряет любые специальные проекты. С парком научно-технической кооперации в том же регионе на четверть '
          'сильнее.\nПотребляет энергию, как §Y1,25§! гражданской фабрики.',
-         'Speeds up every special project. A quarter more with a cooperation park in the same state.\n'
-         'Uses the energy of §Y1.25§! civilian factories.'),
+         'Speeds up every special project. A quarter stronger with a Science and Technology Cooperation Park in '
+         'the same state.\nUses the energy of §Y1.25§! civilian factories.'),
         ('PUSSR_urban_complex', 'Комплекс городской инфраструктуры', 'Urban Infrastructure Complex'),
         ('PUSSR_urban_complex_plural', 'Комплексы городской инфраструктуры', 'Urban Infrastructure Complexes'),
         ('PUSSR_urban_complex_desc',
@@ -100,8 +100,8 @@ SECTIONS = [
         ('PUSSR_health_cluster_desc',
          'За §Y140§! дней после открытия прибавляет к населению региона §G15%§! (от численности в день открытия).\n'
          'Потребляет энергию, как §Y0,5§! гражданской фабрики.',
-         'Over §Y140§! days after opening adds §G15%§! to the population of the state (of the population on the day '
-         'it opened).\nUses the energy of §Y0.5§! civilian factories.'),
+         "Over the §Y140§! days after opening, adds §G15%§! to the state's population (counted from the population "
+         'on the opening day).\nUses the energy of §Y0.5§! civilian factories.'),
     ]),
     ('Projects', [
         ('PUSSR_sp_supercritical_steam', 'Энергетика на сверхкритических параметрах пара',
@@ -114,36 +114,53 @@ SECTIONS = [
         ('PUSSR_sp_ntk_park', '$PUSSR_ntk_park$', '$PUSSR_ntk_park$'),
         ('PUSSR_sp_ntk_park_desc',
          'Заводской инженер знает, какая деталь ломается каждую неделю, но до института ему далеко. Учёный знает, как её улучшить, но ни разу не видел её в работе. По отдельности у них не доходят руки до задач, которые можно решить только вместе, а у их ведомств разные планы, сметы и правила.\n\nВ городе [217.GetName] мы подготовим площадку и поселим под одной крышей инженеров предприятий и учёных институтов. Пилотный запуск покажет, как им начать совместную работу, как довести её до заводских испытаний и кто за что отвечает, когда у участников разные ведомственные правила. Удачный опыт ляжет в положение о новых парках.',
-         'A factory engineer knows which part breaks every week, but the institute is far away. A scientist knows how to improve it but has never seen it at work. On their own, neither gets round to problems they could only solve together, and their ministries have different plans, budgets and rules.\n\nIn [217.GetName] we will prepare a site and put plant engineers and institute scientists under one roof. The pilot will show how they can start working together, how to carry that work through to factory trials, and who answers for what when the partners follow different ministry rules. A successful pilot will shape the regulations for new parks.'),
+         'A factory engineer knows which part breaks every week, but the institute is far away. A scientist knows '
+         'how to improve it but has never seen it at work. On their own, neither gets around to problems they '
+         'could only solve together, and their ministries have different plans, budgets and rules.\n\nIn '
+         '[217.GetName] we will prepare a site and put plant engineers and institute scientists under one roof. '
+         'The pilot will show how they can start working together, how to carry that work through to factory '
+         'trials, and who answers for what when the partners follow different ministry rules. A successful pilot '
+         'will shape the regulations for new parks.'),
         ('PUSSR_sp_scientific_programming', 'Научное программирование', 'Scientific Programming'),
         ('PUSSR_sp_scientific_programming_desc',
          'Формула прогиба мостовой балки занимает в тетради инженера одну строку. Чтобы поручить этот расчёт '
          'машине, программисту приходится расписать каждое действие и отвести ячейки памяти под промежуточные '
          'результаты.\n\n'
-         'Мы разработаем FORTAN — язык, на котором инженер сможет записать формулу почти так же, как в тетради, и '
+         'Мы разработаем FORTRAN — язык, на котором инженер сможет записать формулу почти так же, как в тетради, и '
          'указать, для каких нагрузок повторить расчёт. Оператор пробьёт строки программы на перфокартах, а '
          'транслятор переведёт их в машинные команды. Когда из конструкторского бюро принесут чертёж балки с '
          'другим сечением, достаточно будет заменить карты с исходными данными. Проверенная программа послужит '
          'снова.',
-         'The formula for the deflection of a bridge beam takes up a single line in an engineer’s notebook. To '
-         'put that calculation on a computer, a programmer must spell out every operation and assign memory '
-         'locations for the intermediate results.\n\n'
-         'We will develop FORTAN, a language in which an engineer can write the formula much as it appears on '
-         'paper and specify the loads for which the calculation is to be repeated. An operator will punch the '
-         'program onto cards, and a compiler will translate it into machine instructions. When the design bureau '
-         'sends over a drawing with a different beam section, only the data cards will need replacing. The tested '
-         'program can run again.'),
+         "The formula for the deflection of a bridge beam takes up a single line in an engineer's notebook. To put "
+         'that calculation on a computer, a programmer must spell out every operation and assign memory locations '
+         'for the intermediate results.\n\nWe will develop FORTRAN, a language in which an engineer can write the '
+         'formula much as it appears on paper and specify the loads for which the calculation is to be repeated. '
+         'An operator will punch the program onto cards, and a compiler will translate it into machine '
+         'instructions. When the design bureau sends over a drawing with a different beam section, only the data '
+         'cards will need replacing. The tested program can run again.'),
         ('PUSSR_sp_scientific_programming_tt',
          'Темпы исследований: §G+2%§!\nОткрывает специальный проект «§Y$PUSSR_sp_computing_centre$§!»',
          'Research speed: §G+2%§!\nUnlocks the special project "§Y$PUSSR_sp_computing_centre$§!"'),
         ('PUSSR_sp_computing_centre', '$PUSSR_computing_centre$', '$PUSSR_computing_centre$'),
         ('PUSSR_sp_computing_centre_desc',
-         'Проверенная программа FORTAN нужна не только её авторам. Турбинному бюро машина нужна на целую ночь, заводскому технологу — на двадцать минут до плавки, а институту в Томске — без поездки через полстраны с колодой перфокарт. Одна машина в одном институте всех не обслужит.\n\nВ городе [217.GetName] мы откроем первый вычислительный центр, который будет принимать заказы со всей страны в одном машинном зале. Пилот должен дать четыре документа для следующих центров: правила приёма заявок, порядок работы по телеграфу, условия подключения новых машин и график смен и ремонтов. По этим правилам можно будет открывать новые центры.',
-         'A tested FORTAN program is not just for its authors. A turbine bureau needs the machine for a whole night, a plant technologist for twenty minutes before the next melt, and an institute in Tomsk without hauling a deck of cards halfway across the country. One machine in one institute cannot serve them all.\n\nIn [217.GetName] we will open the first computing centre, taking orders from the whole country in a single machine hall. The pilot must produce four documents for future centres: rules for accepting requests, a procedure for work by telegraph, terms for connecting new machines, and a shift and repair schedule. With these rules new centres can be opened.'),
+         'Проверенная программа FORTRAN нужна не только её авторам. Турбинному бюро машина нужна на целую ночь, заводскому технологу — на двадцать минут до плавки, а институту в Томске — без поездки через полстраны с колодой перфокарт. Одна машина в одном институте всех не обслужит.\n\nВ городе [217.GetName] мы откроем первый вычислительный центр, который будет принимать заказы со всей страны в одном машинном зале. Пилот должен дать четыре документа для следующих центров: правила приёма заявок, порядок работы по телеграфу, условия подключения новых машин и график смен и ремонтов. По этим правилам можно будет открывать новые центры.',
+         'A tested FORTRAN program is not just for its authors. A turbine bureau needs the machine for a whole '
+         'night, a plant technologist for twenty minutes before the next melt, and an institute in Tomsk without '
+         'hauling a deck of cards halfway across the country. One machine in one institute cannot serve them '
+         'all.\n\nIn [217.GetName] we will open the first computing center, taking orders from the whole country '
+         'in a single machine hall. The pilot must produce four documents for future centers: rules for accepting '
+         'requests, a procedure for work by telegraph, terms for connecting new machines, and a shift and repair '
+         'schedule. With these rules new centers can be opened.'),
         ('PUSSR_sp_urban_complex', '$PUSSR_urban_complex$', '$PUSSR_urban_complex$'),
         ('PUSSR_sp_urban_complex_desc',
          'Завод готов поставить вторую смену, но город должен принять ещё несколько тысяч семей. Им нужны квартиры, трамвай до проходной, ясли, школа и поликлиника. Заводу нужны подъездные пути и электричество, городу — вода и тепло. Строить всё это приходится одновременно, а потом повторять в десятках городов.\n\nТехнопарк «Ленинград» испытает проект целого городского района: с известной вместимостью, заранее заказанными строительными деталями и понятной горсовету очерёдностью — что строить сначала и кому передать в эксплуатацию. Проверенный район станет образцом, по которому смогут расти и другие промышленные города Союза.',
-         'The plant is ready to add a second shift, but the city must take in several thousand more families. They need flats, a tram to the plant gate, nurseries, a school and a clinic. The plant needs access lines and electricity, the city needs water and heat. All of it has to be built at once, and then repeated in dozens of cities.\n\nThe Leningrad Technology Park will test the design of a whole city district: with a known capacity, building parts ordered in advance and an order of works the city soviet can follow — what to build first and who takes it over. A proven district will become the model on which other industrial cities of the Union can grow.'),
+         'The plant is ready to add a second shift, but the city must take in several thousand more families. They '
+         'need apartments, a tram to the plant gate, nurseries, a school and a clinic. The plant needs rail '
+         'sidings and electricity, the city needs water and heat. All of it has to be built at once, and then '
+         'repeated in dozens of cities.\n\nThe Leningrad Technology Park will test the design of a whole city '
+         'district: with a known capacity, building parts ordered in advance and an order of works the city soviet '
+         'can follow - what to build first and who takes it over. A proven district will become the model on which '
+         'other industrial cities of the Union can grow.'),
         ('PUSSR_sp_health_cluster', '$PUSSR_health_cluster$', '$PUSSR_health_cluster$'),
         ('PUSSR_sp_health_cluster_desc',
          'Москва растёт быстрее, чем успевают открывать больницы. Ясли, заводской медпункт, поликлиника и больница добросовестно ведут свои журналы, но друг о друге не знают. Стоит семье переехать в новый район, и участковому приходится узнавать всё заново, а больной едет в центральную больницу лишь потому, что ближе ему обратиться некуда.\n\nМы свяжем больницы, поликлиники и медпункты Москвы в один кластер, чтобы теми же врачебными силами сохранить больше людей здоровыми. На приёмке город спросит, кого перестали терять из наблюдения, сколько смен люди пропускают по болезни и как часто больного везут через весь город.',
@@ -152,7 +169,8 @@ SECTIONS = [
     ('Stages of the special projects: common lines (the agent; the effects are counted by the game)', [
         ('PUSSR_sp_park_s4_a_later_tt',
          'При сдаче пилота: прогресс прорыва области «$PUSSR_specialization_socioeconomic_short$» §G+10%§!',
-         'When the pilot is accepted: §G+10%§! breakthrough progress in $PUSSR_specialization_socioeconomic_short$'),
+         'When the pilot is accepted: §G+10%§! breakthrough progress towards '
+         '$PUSSR_specialization_socioeconomic_short$'),
         ('PUSSR_sp_park_s4_b_later_tt',
          'После сдачи пилота: $modifier_production_speed_PUSSR_ntk_park_factor$ §G+20%§! на §Y180§! дней',
          'After the pilot: $modifier_production_speed_PUSSR_ntk_park_factor$ §G+20%§! for §Y180§! days'),
@@ -171,22 +189,22 @@ SECTIONS = [
          'Moscow: $MODIFIER_LOCAL_FACTORIES$ §G+5%§! for §Y120§! days'),
         ('PUSSR_sp_park_build_tt',
          '[217.GetName]: §G+1§! ячейка для строительства и готовый §Y$PUSSR_ntk_park$§!',
-         '[217.GetName]: §G+1§! building slot and a ready §Y$PUSSR_ntk_park$§!'),
+         '[217.GetName]: §G+1§! Building Slot and a completed §Y$PUSSR_ntk_park$§!'),
         ('PUSSR_sp_centre_build_tt',
          '[217.GetName]: §G+1§! ячейка для строительства и готовый §Y$PUSSR_computing_centre$§!',
-         '[217.GetName]: §G+1§! building slot and a ready §Y$PUSSR_computing_centre$§!'),
+         '[217.GetName]: §G+1§! Building Slot and a completed §Y$PUSSR_computing_centre$§!'),
         ('PUSSR_sp_urban_build_tt',
          'Ленинград: готовый уровень §Y$PUSSR_urban_complex$§!, категория региона на ступень выше',
-         'Leningrad: a ready level of §Y$PUSSR_urban_complex$§!, the state category one step up'),
+         'Leningrad: a completed level of §Y$PUSSR_urban_complex$§! and the state category raised one step'),
         ('PUSSR_sp_health_build_tt',
          'Москва: §G+1§! ячейка для строительства и готовый §Y$PUSSR_health_cluster$§!',
-         'Moscow: §G+1§! building slot and a ready §Y$PUSSR_health_cluster$§!'),
+         'Moscow: §G+1§! Building Slot and a completed §Y$PUSSR_health_cluster$§!'),
         ('modifier_production_speed_PUSSR_ntk_park_factor',
          'Скорость строительства §Yпарков научно-технической кооперации§!',
          '§YScience and Technology Cooperation Park§! construction speed'),
         ('modifier_production_speed_PUSSR_ntk_park_factor_desc',
          'Изменяет скорость строительства парков научно-технической кооперации.',
-         'Modifies the speed of cooperation park construction.'),
+         'Modifies the speed of Science and Technology Cooperation Park construction.'),
         ('production_speed_PUSSR_ntk_park_factor_tt',
          ' $modifier_production_speed_PUSSR_ntk_park_factor$: $RIGHT|+=%1$',
          ' $modifier_production_speed_PUSSR_ntk_park_factor$: $RIGHT|+=%1$'),
@@ -195,7 +213,7 @@ SECTIONS = [
          '§YUrban Infrastructure Complex§! construction speed'),
         ('modifier_production_speed_PUSSR_urban_complex_factor_desc',
          'Изменяет скорость строительства комплексов городской инфраструктуры.',
-         'Modifies the speed of urban infrastructure complex construction.'),
+         'Modifies the speed of Urban Infrastructure Complex construction.'),
         ('production_speed_PUSSR_urban_complex_factor_tt',
          ' $modifier_production_speed_PUSSR_urban_complex_factor$: $RIGHT|+=%1$',
          ' $modifier_production_speed_PUSSR_urban_complex_factor$: $RIGHT|+=%1$'),
@@ -212,7 +230,7 @@ SECTIONS = [
          'Let the Works Build One'),
         ('PUSSR_sp_steam_s1_b',
          'Стенд — прибористам',
-         'Rig to the Metering Team'),
+         'Rig to the Instrument Team'),
         ('PUSSR_sp_steam_s1_a_tt',
          'Мастера нашли операции, которые можно упростить в серии',
          'The craftsmen found steps that can be simplified in series production'),
@@ -254,7 +272,10 @@ SECTIONS = [
          'Where Should the Steam Go?'),
         ('PUSSR_sp_steam_s3_desc',
          'Турбина впервые вышла на расчётную нагрузку. Конструкторы предлагают пускать весь пар через турбину и отдавать больше электричества в общую сеть. Соседние заводы просят другого: отбирать часть пара для цехов, которые до сих пор топят собственные котельные. От выбора зависит, что мы построим: энергоблок для крупной электростанции или теплоэлектроцентраль.',
-         'The turbine has reached its design load for the first time. The designers want all the steam to go through the turbine and more power to go to the common grid. The neighbouring plants ask for something else: bleed off part of the steam for workshops that still fire their own boiler houses. The choice decides what we build: a unit for a large power station, or a heat and power plant.'),
+         'The turbine has reached its design load for the first time. The designers want all the steam to go '
+         'through the turbine and more power to go to the common grid. The neighboring plants ask for something '
+         'else: to bleed off part of the steam for workshops that still fire their own boiler houses. The choice '
+         'decides what we build: a unit for a large power station, or a heat and power plant.'),
         ('PUSSR_sp_steam_s3_a',
          'Всю мощность — в сеть',
          'All Power to the Grid'),
@@ -272,7 +293,10 @@ SECTIONS = [
          'White Crust on the Blades'),
         ('PUSSR_sp_steam_s4_desc',
          'После длительного прогона на лопатках турбины нашли солевые отложения: водоочистка пропускает примеси. Испытания можно продолжить на очищенной воде с соседней станции, но для этого нужны внеплановые поставки. Можно и остановить стенд, чтобы довести собственную водоочистку. Новая схема пригодится другим предприятиям, но график сдвинется.',
-         'After a long run, salt deposits turned up on the turbine blades: the water treatment lets impurities through. Testing can go on with purified water from a neighbouring station, but that takes unscheduled deliveries. Or we can halt the rig and finish our own treatment plant. Other enterprises could use the new design, but the schedule will slip.'),
+         'After a long run, salt deposits turned up on the turbine blades: the water treatment lets impurities '
+         'through. Testing can go on with purified water from a neighboring station, but that takes unscheduled '
+         'deliveries. Or we can halt the rig and finish our own treatment plant. Other enterprises could use the '
+         'new design, but the schedule will slip.'),
         ('PUSSR_sp_steam_s4_a',
          'Привезти воду со станции',
          'Ship In Clean Water'),
@@ -294,10 +318,14 @@ SECTIONS = [
          'The Repeat Run'),
         ('PUSSR_sp_steam_s4a_desc',
          'Стенд снова под паром и повторяет замеры, которые однажды уже сняли. Цифры сходятся с прежними, и у смены впервые есть немного свободы. Машинисты соседней электростанции просятся к пульту: им на таких блоках потом работать. Прибористы предлагают другое: раз уж всё равно повторяем, резко сбросить и поднять нагрузку и записать, как это перенесёт котёл. На оба дела прогона не хватит.',
-         'The rig is back under steam, repeating measurements it has already taken once. The figures match the old ones, and for once the shift has room to spare. Drivers from a neighbouring power station ask to take the controls: units like this will be theirs to run. The instrument engineers want something else: since we are repeating anyway, drop the load sharply, bring it back and record how the boiler takes it. The run is too short for both.'),
+         'The rig is back under steam, repeating measurements it has already taken once. The figures match the old '
+         'ones, and for once the shift has room to spare. Operators from a neighboring power station ask to take '
+         'the controls: units like this will be theirs to run. The instrument engineers want something else: since '
+         'we are repeating anyway, drop the load sharply, bring it back and record how the boiler takes it. The '
+         'run is too short for both.'),
         ('PUSSR_sp_steam_s4a_a',
          'Машинистов — к пульту',
-         'Drivers to the Panel'),
+         'Operators to the Panel'),
         ('PUSSR_sp_steam_s4a_b',
          'Сбросить и поднять',
          'Swing the Load'),
@@ -315,13 +343,20 @@ SECTIONS = [
          'Evening Peak'),
         ('pussr.303.t_b',
          'Последняя заводская кочегарка',
-         'The Last Factory Stokehold'),
+         'The Last Factory Boiler Room'),
         ('pussr.303.d_a',
          'Станция проходит первую зиму. Морозным вечером, когда весь город включает свет, диспетчер покрывает пик спроса новым блоком. Резервные котлы остаются холодными, а уголь, запасённый для них, так и лежит на складе. Испытания закончены: энергоблок на сверхкритическом паре готов к серии, и по его образцу можно строить крупные электростанции.',
-         'The station faces its first winter. On a frosty evening, when the whole city switches on its lights, the dispatcher covers the peak with the new unit. The reserve boilers stay cold, and the coal stocked for them stays in the yard. The trials are over: the supercritical unit is ready for series production, and large power stations can be built on its model.'),
+         'The station faces its first winter. On a frosty evening, when the whole city switches on its lights, the '
+         'dispatcher covers the peak with the new unit. The reserve boilers stay cold, and the coal stocked for '
+         'them stays in the yard. The trials are over: the supercritical unit is ready for series production, and '
+         'large power stations can be built to its design.'),
         ('pussr.303.d_b',
          'Станция проходит первую зиму. Морозным утром слесарь открывает задвижку, и пар со станции идёт в заводские цеха. К концу смены рабочие гасят последнюю заводскую кочегарку. Испытания закончены: теплоэлектроцентраль на сверхкритическом паре готова к серии, а промышленный район получает от одной станции и ток, и тепло для своих цехов.',
-         'The station faces its first winter. On a frosty morning a fitter opens the valve, and steam from the station flows into the factory workshops. By the end of the shift the workers put out the last factory stokehold. The trials are over: the supercritical heat and power plant is ready for series production, and an industrial district gets both power and heat for its workshops from one station.'),
+         'The station faces its first winter. On a frosty morning a fitter opens the valve, and steam from the '
+         'station flows into the factory workshops. By the end of the shift the workers put out the fires in the '
+         'last factory boiler room. The trials are over: the supercritical heat and power plant is ready for '
+         'series production, and an industrial district gets both power and heat for its workshops from one '
+         'station.'),
         ('pussr.303.a',
          'Сдать станцию в работу',
          'Commission the Station'),
@@ -330,7 +365,7 @@ SECTIONS = [
          'The new unit carries the evening peak'),
         ('PUSSR_sp_steam_s5_b_tt',
          'Заводы района получают пар со станции вместо своих кочегарок',
-         'District plants take steam from the station instead of their stokeholds'),
+         'District plants take steam from the station instead of their own boiler rooms'),
         ('PUSSR_sp_steam_peak',
          'Вечерний максимум',
          'Evening Peak'),
@@ -350,7 +385,10 @@ SECTIONS = [
          'Keys Handed Over, No Power'),
         ('PUSSR_sp_park_s1_desc',
          'В понедельник в парк приедут первые сотрудники. Директор получил акт о готовности площадки и связку ключей, но на месте выяснилось, что ток есть только в административном корпусе. Кабель к лабораториям завод считает заботой города, а город — частью заводской сметы. Если никто не вмешается, приехавшие учёные и инженеры войдут в тёмные лаборатории.',
-         'The first staff arrive at the park on Monday. The director has the site acceptance certificate and a bunch of keys, but on the spot it turns out only the administration building has power. The plant says the cable to the labs is the city’s job; the city says it belongs in the plant’s budget. Unless someone steps in, the scientists and engineers will walk into dark laboratories.'),
+         'The first staff arrive at the park on Monday. The director has the site acceptance certificate and a '
+         'bunch of keys, but on the spot it turns out only the administration building has power. The plant says '
+         "the cable to the labs is the city's job; the city says it belongs in the plant's budget. Unless someone "
+         'steps in, the scientists and engineers will walk into dark laboratories.'),
         ('PUSSR_sp_park_s1_a',
          'Собрать всех в исполкоме',
          'Meet at the City Soviet'),
@@ -389,7 +427,10 @@ SECTIONS = [
          'Glavneft Objects'),
         ('PUSSR_sp_park_s3_desc',
          'Учёные Главнефти получили результат по нефтехимии, им заинтересовался соседний завод. Первое совместное испытание уже назначено, когда приходит телеграмма: «Передачу материалов прекратить». В главке опасаются разглашения государственной тайны. Завод готов принять условия секретности, но никто не решил, кто допускает заводского специалиста и кто отвечает за материалы.',
-         'Glavneft scientists have a petrochemical result, and a neighbouring plant wants it. The first joint test is already scheduled when a telegram arrives: “Stop all transfer of materials.” The directorate fears a leak of state secrets. The plant will accept any secrecy terms, but no one has decided who may clear a plant specialist and who answers for the materials.'),
+         'Glavneft scientists have a petrochemical result, and a neighboring plant wants it. The first joint test '
+         'is already scheduled when a telegram arrives: "Stop all transfer of materials." The directorate fears a '
+         'leak of state secrets. The plant is ready to accept the secrecy terms, but no one has decided who may '
+         'clear a plant specialist and who answers for the materials.'),
         ('PUSSR_sp_park_s3_a',
          'Согласовать в наркомате',
          'Go to the Commissariat'),
@@ -416,7 +457,7 @@ SECTIONS = [
          'Fixed Dates for Plants'),
         ('PUSSR_sp_park_s4_a_tt',
          'Хватит подписей учёного и инженера, готовых отвечать за опыт',
-         'A scientist’s and an engineer’s signatures are enough to book the shop'),
+         'Signatures from a scientist and an engineer who will answer for the trial are enough'),
         ('PUSSR_sp_park_s4_b_tt',
          'Завод заранее знает свой срок и выделяет смену для испытаний',
          'Each plant knows its slot in advance and assigns a shift for trials'),
@@ -426,7 +467,11 @@ SECTIONS = [
          'Eleven Signatures'),
         ('PUSSR_sp_park_s4a_desc',
          'Пока установка стояла, бумага ходила по кабинетам, и вот ответ: заводского специалиста допускают к испытанию. На листе одиннадцать подписей и два возврата на доработку. Секретарь парка сохранила всю переписку и знает, на каком столе дело лежало дольше всего. Из этого можно составить порядок для следующих парков. А можно не оглядываться и отдать все силы самому испытанию.',
-         'While the unit stood idle, the paper went from office to office, and here is the answer: the plant’s specialist is cleared to join the trial. The sheet carries eleven signatures and has twice been sent back. The park’s secretary kept every letter and knows on whose desk the file lay longest. That could become a procedure for the parks to come. Or we could stop looking back and put everything into the trial itself.'),
+         "While the unit stood idle, the paper went from office to office, and here is the answer: the plant's "
+         'specialist is cleared to join the trial. The sheet carries eleven signatures and has twice been sent '
+         "back. The park's secretary kept every letter and knows on whose desk the file lay longest. That could "
+         'become a procedure for the parks to come. Or we could stop looking back and put everything into the '
+         'trial itself.'),
         ('PUSSR_sp_park_s4a_a',
          'Разобрать переписку',
          'Trace the Paper Trail'),
@@ -444,10 +489,10 @@ SECTIONS = [
          'Petrochemical Process'),
         ('PUSSR_sp_park_orders',
          'Первые заказы парка',
-         'The Park’s First Orders'),
+         "The Park's First Orders"),
         ('PUSSR_sp_park_orders_desc',
          'Предприятия готовят опытную мастерскую парка к первым гарантированным заказам.',
-         'Enterprises fit out the park’s pilot workshop for its first guaranteed orders.'),
+         "Enterprises fit out the park's pilot workshop for its first guaranteed orders."),
         ('PUSSR_sp_park_contract',
          'Типовой договор парка',
          'Standard Park Contract'),
@@ -462,7 +507,10 @@ SECTIONS = [
          'Plant No. 34 brings two bushings to the review: the worn one and the one that passed its trials. Beside them lies the clearance procedure signed by Glavneft. The commission takes away a guide on how to start joint work and an agreement on how to carry it to factory trials. The last line of the report: new parks must keep time for proposals from their own staff.'),
         ('pussr.313.d_b',
          'На приёмку 34-й завод привёз две втулки — изношенную и ту, что прошла испытания. Рядом лежит подписанный Главнефтью порядок допуска. Комиссия увозит методичку о том, как начать совместную работу, и соглашение о том, как довести её до заводских испытаний. Последняя строка заключения: к положению о парке приложить типовой договор с предприятием.',
-         'Plant No. 34 brings two bushings to the review: the worn one and the one that passed its trials. Beside them lies the clearance procedure signed by Glavneft. The commission takes away a guide on how to start joint work and an agreement on how to carry it to factory trials. The last line of the report: a standard contract with enterprises is attached to the park rules.'),
+         'Plant No. 34 brings two bushings to the review: the worn one and the one that passed its trials. Beside '
+         'them lies the clearance procedure signed by Glavneft. The commission takes away a guide on how to start '
+         'joint work and an agreement on how to carry it to factory trials. The last line of the report: a '
+         'standard contract with enterprises must be attached to the park regulations.'),
         ('pussr.313.a',
          'Опыт распространить',
          'Spread the Experience'),
@@ -471,15 +519,18 @@ SECTIONS = [
          'The first science and technology cooperation park opens'),
         ('PUSSR_sp_park_s5_with_centre_tt',
          'Парк и вычислительный центр сразу работают вместе',
-         'The park and the computing centre start working together'),
+         'The park and the computing center work together from the start'),
     ]),
     ('Stages of the project "Scientific Programming" (polished by the editor model from the design of 7 December; events pussr.3xx, rewards of the project)', [
         ('PUSSR_sp_prog_s1',
          'Тетрадь мостовика',
-         'The Bridge Engineer’s Notebook'),
+         "The Bridge Engineer's Notebook"),
         ('PUSSR_sp_prog_s1_desc',
          'В институт приехал инженер мостового бюро. Для новой линии проектируют несколько мостов, и для каждого варианта приходится заново считать прогиб балок под разной нагрузкой. Он раскрывает тетрадь: формула занимает одну строку, рядом — двенадцать страниц однообразных вычислений. «Если ваша машина так быстро считает, почему я не могу просто дать ей эту строку?»',
-         'An engineer from a bridge design bureau has come to the institute. Several bridges are planned for a new line, and for every variant the beam deflection under different loads has to be worked out again. He opens his notebook: the formula takes one line, followed by twelve pages of repetitive arithmetic. “If your machine counts so fast, why can’t I just give it this line?”'),
+         'An engineer from a bridge design bureau has come to the institute. Several bridges are planned for a new '
+         'line, and for every variant the beam deflection under different loads has to be worked out again. He '
+         'opens his notebook: the formula takes one line, followed by twelve pages of repetitive arithmetic. "If '
+         'your machine calculates so fast, why can\'t I just give it this line?"'),
         ('PUSSR_sp_prog_s1_a',
          'Тетрадь и один пример',
          'Leave Us the Notebook'),
@@ -491,7 +542,10 @@ SECTIONS = [
          'A Formula on Punch Cards'),
         ('PUSSR_sp_prog_s2_desc',
          'Оператор пробил формулу на картах, но первый результат разошёлся с тетрадью. Мостовик и программист сели рядом и прочли запись по действиям. Оказалось, черта дроби в тетради охватывала всё выражение, а в машинной записи часть его ушла за скобки. Они условились, как записывать такие формулы однозначно, и следующий прогон дал тот же ответ, что и ручной расчёт.',
-         'The operator punched the formula onto cards, but the first result did not match the notebook. The bridge engineer and the programmer sat side by side and read it step by step. In the notebook the fraction bar covered the whole expression; on the cards part of it had slipped outside the brackets. They agreed how to write such formulas unambiguously, and the next run matched the hand calculation.'),
+         'The operator punched the formula onto cards, but the first result did not match the notebook. The bridge '
+         'engineer and the programmer sat side by side and read it step by step. In the notebook the fraction bar '
+         'covered the whole expression; on the cards part of it had slipped outside the parentheses. They agreed '
+         'how to write such formulas unambiguously, and the next run matched the hand calculation.'),
         ('PUSSR_sp_prog_s2_a',
          'Пример — в руководство',
          'Put It on Page One'),
@@ -503,13 +557,17 @@ SECTIONS = [
          'One Deck or Two?'),
         ('PUSSR_sp_prog_s3_desc',
          'К пятнице бюро ждёт таблицу для первого моста. Оператор предлагает пробить длину балки, её сечение и нагрузки прямо на картах с программой: для нынешнего чертежа это самый быстрый путь. Мостовик напоминает, что размеры второго моста ещё уточняются. Если же отделить данные от программы, всё машинное время до пятницы уйдёт на чтение исходных чисел.',
-         'The bureau expects the table for the first bridge by Friday. The operator suggests punching the beam length, section and loads straight into the program deck: for the current drawing that is the fastest way. The bridge engineer reminds everyone that the second bridge’s sizes are still being settled. Splitting data from program would take all machine time until Friday to read the input.'),
+         'The bureau expects the table for the first bridge by Friday. The operator suggests punching the beam '
+         'length, section and loads straight into the program deck: for the current drawing that is the fastest '
+         "way. The bridge engineer reminds everyone that the second bridge's sizes are still being settled. But if "
+         'the data are split off from the program, all the machine time until Friday will go into reading the '
+         'input numbers.'),
         ('PUSSR_sp_prog_s3_a',
          'Данные — в свою колоду',
          'Data in a Separate Deck'),
         ('PUSSR_sp_prog_s3_b',
          'Сначала таблицу бюро',
-         'The Bureau’s Table First'),
+         "The Bureau's Table First"),
         ('PUSSR_sp_prog_s3_a_tt',
          'Для нового чертежа оператор заменит только карты с числами',
          'For a new drawing the operator swaps only the number cards'),
@@ -535,8 +593,11 @@ SECTIONS = [
          'Что печатать при ошибке?',
          'What to Print on an Error?'),
         ('PUSSR_sp_prog_s4_desc',
-         'Пока программы писали сами авторы FORTAN, сообщения «Останов» хватало: программист помнил, какую строку пробивал перед обедом. Теперь руководство хотят разослать по конструкторским бюро. На последнюю серию испытаний претендуют две группы: одна хочет ускорить вычисления, другая просит время, чтобы машина объясняла инженеру его ошибку.',
-         'While FORTAN’s own authors wrote the programs, a bare “Halt” was enough: the programmer remembered which line he had punched before lunch. Now the manual is to go out to design bureaus. Two groups want the last series of trials: one wants faster calculation, the other asks for time to make the machine explain an engineer’s mistake to him.'),
+         'Пока программы писали сами авторы FORTRAN, сообщения «Останов» хватало: программист помнил, какую строку пробивал перед обедом. Теперь руководство хотят разослать по конструкторским бюро. На последнюю серию испытаний претендуют две группы: одна хочет ускорить вычисления, другая просит время, чтобы машина объясняла инженеру его ошибку.',
+         'While FORTRAN\'s own authors wrote the programs, a bare "Halt" was enough: the programmer remembered '
+         'which line he had punched before lunch. Now the manual is to go out to design bureaus. Two groups want '
+         'the last series of trials: one wants faster calculation, the other asks for time to make the machine '
+         "explain an engineer's mistake to him."),
         ('PUSSR_sp_prog_s4_a',
          'Указать строку и причину',
          'Show the Line and Cause'),
@@ -545,7 +606,7 @@ SECTIONS = [
          'Time to the Speed Team'),
         ('PUSSR_sp_prog_s4_a_tt',
          'Машина пишет: «Строка 12. Не закрыта скобка». Инженер исправит сам',
-         'The machine prints “Line 12. Bracket not closed.” Engineers fix it themselves'),
+         'The machine prints "Line 12. Parenthesis not closed." Engineers fix it themselves'),
         ('PUSSR_sp_prog_s4_b_tt',
          'Расчёты быстрее, а пользователям выдадут справочник кодов остановки',
          'Calculations run faster; users get a handbook of halt codes'),
@@ -556,8 +617,11 @@ SECTIONS = [
          'Ошибка в ячейке 0742',
          'Error in Cell 0742'),
         ('PUSSR_sp_prog_s4a_desc',
-         'Из стороннего бюро приходит телеграмма: «Машина сообщает об ошибке в ячейке 0742. В нашей формуле ячеек нет. Что исправить?» Автор FORTAN по телефону находит пропущенную скобку. Наутро звонит другое бюро, потом третье, и у каждого — своя ячейка. За неделю разработчики тратят на такие разговоры больше времени, чем сэкономили на быстрых расчётах.',
-         'A telegram arrives from an outside bureau: “Machine reports error in cell 0742. Our formula has no cells. What do we fix?” Over the phone, one of FORTAN’s authors finds the missing bracket. Next morning another bureau calls, then a third, each with a cell of its own. In a week the developers spend more time on such calls than the faster calculations ever saved them.'),
+         'Из стороннего бюро приходит телеграмма: «Машина сообщает об ошибке в ячейке 0742. В нашей формуле ячеек нет. Что исправить?» Автор FORTRAN по телефону находит пропущенную скобку. Наутро звонит другое бюро, потом третье, и у каждого — своя ячейка. За неделю разработчики тратят на такие разговоры больше времени, чем сэкономили на быстрых расчётах.',
+         'A telegram arrives from an outside bureau: "Machine reports error in cell 0742. Our formula has no '
+         'cells. What do we fix?" Over the phone, one of FORTRAN\'s authors finds the missing parenthesis. Next '
+         'morning another bureau calls, then a third, each with a cell of its own. In a week the developers spend '
+         'more time on such calls than the faster calculations ever saved them.'),
         ('PUSSR_sp_prog_s4a_a',
          'Ответ — как по телефону',
          'Print the Phone Answer'),
@@ -568,14 +632,17 @@ SECTIONS = [
          'Расчёт без авторов',
          'Without the Authors'),
         ('pussr.323.d',
-         'На приёмку пригласили инженера другого бюро. Ему дали руководство, место у перфоратора и чертёж балки, которого разработчики ещё не видели. Первую колоду машина вернула: в двенадцатой строке пропущена скобка. Инженер сам перепробил карту. Потом комиссия сменила нагрузку — хватило заменить одну карту с числом. Авторы FORTAN за весь день так и не подошли к пульту.',
-         'An engineer from another bureau is invited to the acceptance test. He gets the manual, a seat at the card punch and a beam drawing the developers have never seen. The machine returns his first deck: a bracket is missing in line twelve. He repunches the card himself. Then the commission changes the load, and one number card is enough. FORTAN’s authors never come near the console all day.'),
+         'На приёмку пригласили инженера другого бюро. Ему дали руководство, место у перфоратора и чертёж балки, которого разработчики ещё не видели. Первую колоду машина вернула: в двенадцатой строке пропущена скобка. Инженер сам перепробил карту. Потом комиссия сменила нагрузку — хватило заменить одну карту с числом. Авторы FORTRAN за весь день так и не подошли к пульту.',
+         'An engineer from another bureau is invited to the acceptance test. He gets the manual, a seat at the '
+         'card punch and a beam drawing the developers have never seen. The machine returns his first deck: a '
+         'parenthesis is missing in line twelve. He repunches the card himself. Then the commission changes the '
+         "load, and swapping a single number card is enough. FORTRAN's authors never come near the console all day."),
         ('pussr.323.a',
          'Язык — конструкторам',
          'Release to the Bureaus'),
         ('PUSSR_sp_prog_s5_tt',
-         'FORTAN и руководство уходят в конструкторские бюро',
-         'FORTAN and its manual go out to the design bureaus'),
+         'FORTRAN и руководство уходят в конструкторские бюро',
+         'FORTRAN and its manual go out to the design bureaus'),
     ]),
     ('Stages of the project "Computing Centre" (polished by the editor model from the design of 7 December; events pussr.3xx, rewards of the project)', [
         ('PUSSR_sp_centre_s1',
@@ -585,11 +652,17 @@ SECTIONS = [
          'Кому отдать ночную смену?',
          'Who Gets the Night Shift?'),
         ('PUSSR_sp_centre_s1_desc',
-         'Первая машина прошла проверку на контрольной колоде FORTAN: расчёт мостовой балки сошёлся с тетрадью. Теперь у диспетчера настоящие заявки. Турбинному бюро нужны восемь часов подряд. Заводскому технологу хватит двадцати минут, но ответ нужен до следующей плавки — с заявкой он пришёл прямо к диспетчеру. Как делить машинное время?',
-         'The first machine has passed its check on the FORTAN test deck: the bridge beam matched the notebook. Now the dispatcher has real requests. A turbine bureau needs eight hours in a row. A plant technologist needs only twenty minutes, but before the next melt; he came straight to the dispatcher with his request. How should machine time be shared?'),
+         'Первая машина прошла проверку на контрольной колоде FORTRAN: расчёт мостовой балки сошёлся с тетрадью. Теперь у диспетчера настоящие заявки. Турбинному бюро нужны восемь часов подряд. Заводскому технологу хватит двадцати минут, но ответ нужен до следующей плавки — с заявкой он пришёл прямо к диспетчеру. Как делить машинное время?',
+         'The first machine has passed its check on the FORTRAN test deck: the bridge beam matched the notebook. '
+         'Now the dispatcher has real requests. A turbine bureau needs eight hours in a row. A plant technologist '
+         'needs only twenty minutes, but before the next melt; he came straight to the dispatcher with his '
+         'request. How should machine time be shared?'),
         ('PUSSR_sp_centre_s1_park_desc',
-         'Первая машина прошла проверку на контрольной колоде FORTAN: расчёт мостовой балки сошёлся с тетрадью. Теперь у диспетчера настоящие заявки. Турбинному бюро нужны восемь часов подряд. Заводскому технологу хватит двадцати минут, но ответ нужен до следующей плавки — заявку он принёс через знакомого инженера парка. Как делить машинное время?',
-         'The first machine has passed its check on the FORTAN test deck: the bridge beam matched the notebook. Now the dispatcher has real requests. A turbine bureau needs eight hours in a row. A plant technologist needs only twenty minutes, but before the next melt; he brought his request through an engineer he knows at the park. How should machine time be shared?'),
+         'Первая машина прошла проверку на контрольной колоде FORTRAN: расчёт мостовой балки сошёлся с тетрадью. Теперь у диспетчера настоящие заявки. Турбинному бюро нужны восемь часов подряд. Заводскому технологу хватит двадцати минут, но ответ нужен до следующей плавки — заявку он принёс через знакомого инженера парка. Как делить машинное время?',
+         'The first machine has passed its check on the FORTRAN test deck: the bridge beam matched the notebook. '
+         'Now the dispatcher has real requests. A turbine bureau needs eight hours in a row. A plant technologist '
+         'needs only twenty minutes, but before the next melt; he brought his request through an engineer he knows '
+         'at the park. How should machine time be shared?'),
         ('PUSSR_sp_centre_s1_a',
          'Длинному расчёту — смену',
          'Whole Shift to Long Runs'),
@@ -598,7 +671,7 @@ SECTIONS = [
          'An Hour for Urgent Jobs'),
         ('PUSSR_sp_centre_s1_a_tt',
          'Бюро бронирует смену заранее, срочное принимают до её начала',
-         'Bureaus book whole shifts; urgent jobs are taken before the shift starts'),
+         'Bureaus book whole shifts in advance; urgent jobs are taken before the shift starts'),
         ('PUSSR_sp_centre_s1_a_bonus',
          'Расчёт рабочего колеса',
          'Turbine Impeller Runs'),
@@ -610,7 +683,10 @@ SECTIONS = [
          'A Telegram from Tomsk'),
         ('PUSSR_sp_centre_s2_desc',
          'Из Томска пришла первая дистанционная заявка. Везти колоду через полстраны ради нескольких десятков чисел там не стали и передали данные телеграфом. Центр просит уточнить седьмую строку. Томск отвечает: «В нашем бланке она восьмая». Полдня уходит на выяснение, кто считал заголовок. Проверенные программы решено хранить в центре под номерами.',
-         'The first remote request has come in from Tomsk. Nobody there would haul a deck halfway across the country for a few dozen numbers, so the data came by telegraph. The centre asks them to check line seven. Tomsk replies: “On our form it is line eight.” Half a day goes on working out who counted the header. Tested programs will now be kept at the centre under numbers.'),
+         'The first remote request has come in from Tomsk. Nobody there would haul a deck halfway across the '
+         'country for a few dozen numbers, so the data came by telegraph. The center asks them to check line '
+         'seven. Tomsk replies: "On our form it is line eight." Half a day goes on working out who counted the '
+         'header. Tested programs will now be kept at the center, each under its own number.'),
         ('PUSSR_sp_centre_s2_a',
          'Приёмный пункт в ВЦ',
          'Our Own Telegraph Desk'),
@@ -634,7 +710,10 @@ SECTIONS = [
          'The Second Machine'),
         ('PUSSR_sp_centre_s3_desc',
          'После первых удачных расчётов очередь выросла на две недели, и в зал привезли вторую машину. Энергетик просит проверить, выдержит ли площадка две машины с охлаждением в часы заводского пика. Начальник смены спрашивает о другом: «Допустим, обе работают. Кто решает, на какую пойдёт следующая колода?» Пока машина была одна, такого правила не требовалось.',
-         'After the first successful runs the queue has grown to two weeks, and a second machine has been brought into the hall. The power engineer wants to check whether the site can carry both machines and their cooling at the plant’s peak hours. The shift chief asks something else: “Say both are running. Who decides which one gets the next deck?” With one machine, no such rule was needed.'),
+         'After the first successful runs the queue has grown to two weeks, and a second machine has been brought '
+         'into the hall. The power engineer wants to check whether the site can carry both machines and their '
+         'cooling at the plant\'s peak hours. The shift chief asks something else: "Say both are running. Who '
+         'decides which one gets the next deck?" With one machine, no such rule was needed.'),
         ('PUSSR_sp_centre_s3_a',
          'И питание, и очередь',
          'Prepare Power and Queue'),
@@ -643,7 +722,7 @@ SECTIONS = [
          'Power Now, Queue Later'),
         ('PUSSR_sp_centre_s3_c',
          'Пуск — силами центра',
-         'The Centre Does It Alone'),
+         'The Center Does It Alone'),
         ('PUSSR_sp_centre_s3_a_tt',
          'Обе проверки войдут в основной график',
          'Both checks fit into the main schedule'),
@@ -652,7 +731,7 @@ SECTIONS = [
          'Second Machine Site'),
         ('PUSSR_sp_centre_site_desc',
          'Фабрика готовит питание и площадку для второй машины вычислительного центра.',
-         'A factory prepares power and floor space for the computing centre’s second machine.'),
+         "A factory prepares power and floor space for the computing center's second machine."),
         ('PUSSR_sp_centre_s3_b_tt',
          'Машины выдержат нагрузку, но вторая будет простаивать между заданиями',
          'The machines will hold the load, but the second will idle between jobs'),
@@ -664,10 +743,13 @@ SECTIONS = [
          'The Evening Surge'),
         ('PUSSR_sp_centre_s3a_desc',
          'Утром обе машины прошли испытание. Вечером соседний завод вышел на полную мощность, и дежурному пришлось остановить одну из них. Энергетики неделю за неделей сверяют показания центра с графиком заводских смен. Из этих записей складывается таблица, по которой можно заранее рассчитать питание и охлаждение следующего машинного зала.',
-         'In the morning both machines passed their test. In the evening the neighbouring plant went to full power, and the duty officer had to shut one of them down. Week after week the power engineers compare the centre’s readings with the plant’s shift schedule. From these notes grows a table for working out the power and cooling of the next machine hall in advance.'),
+         'In the morning both machines passed their test. In the evening the neighboring plant went to full power, '
+         'and the duty officer had to shut one of them down. Week after week the power engineers compare the '
+         "center's readings with the plant's shift schedule. From these notes grows a table for working out the "
+         'power and cooling of the next machine hall in advance.'),
         ('PUSSR_sp_centre_s3a_a',
          'Таблицу — в институты',
-         'Send It to the Designers'),
+         'Send It to the Institutes'),
         ('PUSSR_sp_centre_s3a_a_tt',
          'Новые залы будут проверять по реальному пику с учётом охлаждения',
          'New halls will be checked against the real peak, cooling included'),
@@ -679,7 +761,10 @@ SECTIONS = [
          'Two Machines, One Queue'),
         ('PUSSR_sp_centre_s3b_desc',
          'Вторая машина свободна, но продолжить расчёт первой она не может: нужен промежуточный ответ. А в приёмной лежат три независимых заказа. Диспетчеры заводят карточку задания и на деле проверяют, что можно запустить сразу, а что должно ждать. Теперь следующая смена видит, где лежит промежуточный результат и на какой машине продолжить работу.',
-         'The second machine is free, but it cannot pick up the first one’s job: an intermediate answer is still needed. Meanwhile three independent orders wait at the front desk. The dispatchers start a job card and test in practice what can run at once and what must wait. Now the next shift can see where the intermediate result lies and on which machine to carry on.'),
+         "The second machine is free, but it cannot pick up the first one's job: an intermediate answer is still "
+         'needed. Meanwhile three independent orders wait at the front desk. The dispatchers introduce a job card '
+         'and test in practice what can run at once and what must wait. Now the next shift can see where the '
+         'intermediate result lies and on which machine to carry on.'),
         ('PUSSR_sp_centre_s3b_a',
          'Карточку — во все смены',
          'Job Cards on All Shifts'),
@@ -688,10 +773,13 @@ SECTIONS = [
          'Both machines now work from one queue'),
         ('PUSSR_sp_centre_s4',
          'Кто примет машину в два ночи?',
-         'Who Takes Over at 2 a.m.?'),
+         'Who Takes Over at Two A.M.?'),
         ('PUSSR_sp_centre_s4_desc',
          'Лаборатория атомной физики прислала большую серию измерений, машина несколько часов обрабатывает их. В два часа ночи новая смена находит записку: «Если снова загорится вторая лампа — позвать Семёнова». Семёнов ушёл домой. Неясно, какая часть таблицы проверена и можно ли остановить машину для ремонта. Центр вводит сменный журнал.',
-         'The atomic physics lab has sent a long series of measurements, and the machine has been working through them for hours. At two in the morning the new shift finds a note: “If lamp two lights up again, call Semyonov.” Semyonov has gone home. No one knows how much of the table is checked or whether the machine can be stopped for repair. The centre starts a shift log.'),
+         'The atomic physics lab has sent a long series of measurements, and the machine has been working through '
+         'them for hours. At two in the morning the new shift finds a note: "If lamp two lights up again, call '
+         'Semyonov." Semyonov has gone home. No one knows how much of the table is checked or whether the machine '
+         'can be stopped for repair. The center starts a shift log.'),
         ('PUSSR_sp_centre_s4_a',
          'Окно ремонта — каждой',
          'A Repair Slot for Each'),
@@ -703,7 +791,7 @@ SECTIONS = [
          'While one machine is serviced, the other takes the jobs'),
         ('PUSSR_sp_centre_s4_a_bonus',
          'Профилактика электронных узлов',
-         'Preventive Valve Maintenance'),
+         'Preventive Tube Maintenance'),
         ('PUSSR_sp_centre_s4_b_tt',
          'Лаборатория получила все измерения обработанными к сроку',
          'The lab gets all its measurements processed on time'),
@@ -714,25 +802,31 @@ SECTIONS = [
          'Заказ из другого города',
          'An Order from Another City'),
         ('pussr.333.d',
-         'Комиссия проводит обычный заказ от заявки до ответа без вмешательства директора. Томск телеграфирует номер программы FORTAN и новые данные. Диспетчер подтверждает приём и назначает время по правилам центра. Ночная смена принимает задачу у вечерней по журналу. Таблица приходит в обещанный час, и Томск отвечает: «Повторно высылать данные не требуется».',
-         'The commission runs an ordinary order from request to answer without the director stepping in. Tomsk wires a FORTAN program number and new data. The dispatcher confirms receipt and books time by the centre’s rules. The night shift takes the job over from the evening shift by the log. The table arrives at the promised hour, and Tomsk replies: “No need to resend the data.”'),
+         'Комиссия проводит обычный заказ от заявки до ответа без вмешательства директора. Томск телеграфирует номер программы FORTRAN и новые данные. Диспетчер подтверждает приём и назначает время по правилам центра. Ночная смена принимает задачу у вечерней по журналу. Таблица приходит в обещанный час, и Томск отвечает: «Повторно высылать данные не требуется».',
+         'The commission runs an ordinary order from request to answer without the director stepping in. Tomsk '
+         'wires a FORTRAN program number and new data. The dispatcher confirms receipt and books time by the '
+         "center's rules. The night shift takes the job over from the evening shift by the log. The table arrives "
+         'at the promised hour, and Tomsk replies: "No need to resend the data."'),
         ('pussr.333.a',
          'Принять центр в работу',
-         'Commission the Centre'),
+         'Commission the Center'),
         ('PUSSR_sp_centre_s5_tt',
          'Открылся первый вычислительный центр',
-         'The first computing centre opens'),
+         'The first computing center opens'),
         ('PUSSR_sp_centre_s5_with_park_tt',
          'Вычислительный центр сразу работает вместе с парком НТК',
-         'The computing centre starts working with the cooperation park at once'),
+         'The computing center starts working with the cooperation park at once'),
     ]),
     ('Stages of the project "Urban Infrastructure Complex" (polished by the editor model from the design of 7 December; events pussr.3xx, rewards of the project)', [
         ('PUSSR_sp_urban_s1',
          'Сколько форм нужно одному дому?',
-         'How Many Moulds per House?'),
+         'How Many Molds per House?'),
         ('PUSSR_sp_urban_s1_desc',
          'На столе у ленинградских инженеров проекты жилого дома, яслей и поликлиники. Даже лестничные марши в них трёх разных размеров, и заводу сборных конструкций пришлось бы каждый раз менять формы. Инженеры предлагают единый ряд размеров для перекрытий, лестниц и оконных проёмов. Опытная партия из одних и тех же форм подошла и к дому, и к поликлинике.',
-         'On the Leningrad engineers’ desk lie designs for a block of flats, a nursery and a clinic. Even the stair flights come in three different sizes, and the precast works would have to change moulds every time. The engineers propose one range of sizes for floor slabs, stairs and window openings. A trial batch from the same moulds fitted both the house and the clinic.'),
+         "On the Leningrad engineers' desk lie designs for an apartment house, a nursery and a clinic. Even the "
+         'stair flights come in three different sizes, and the precast works would have to change molds every '
+         'time. The engineers propose one range of sizes for floor slabs, stairs and window openings. A trial '
+         'batch from the same molds fitted both the house and the clinic.'),
         ('PUSSR_sp_urban_s1_a',
          'Заказать на квартал',
          'Order by the Block'),
@@ -744,7 +838,7 @@ SECTIONS = [
          'Unified Size Range'),
         ('PUSSR_sp_urban_s2',
          'Дом принят. Кто даст ключи?',
-         'Built, But Who Hands the Keys?'),
+         'Accepted - Who Hands Out the Keys?'),
         ('PUSSR_sp_urban_s2_desc',
          'Первый дом собрали досрочно. Трест предъявил акт приёмки, завод вывесил список семей на переселение. Но тепловая сеть сдаёт участок только в следующем месяце, а трамвайное управление закажет вагоны, лишь получив сведения о новых жителях. Каждое ведомство выполняет свой план, а ключи выдавать некому. Кто-то должен отвечать за дату заселения.',
          'The first house went up ahead of time. The trust has its acceptance certificate, and the plant has posted the list of families moving in. But the heating network hands over its section only next month, and the tram board will order cars only once it has figures on new residents. Each office keeps to its own plan, and no one can hand out the keys. Someone must answer for the move-in date.'),
@@ -765,7 +859,7 @@ SECTIONS = [
          'Catch-Up Crew'),
         ('PUSSR_sp_urban_crew_desc',
          'Строительная бригада доводит тепловую сеть нового района к сроку заселения.',
-         'A construction crew finishes the new district’s heating main in time for move-in.'),
+         "A construction crew finishes the new district's heating main in time for move-in."),
         ('PUSSR_sp_urban_s3',
          'Понедельник, семь утра',
          'Monday, Seven A.M.'),
@@ -780,16 +874,19 @@ SECTIONS = [
          'The district faces one joint test: winter morning, shift start, family errands'),
         ('PUSSR_sp_urban_s4',
          'Где пройдёт вторая улица?',
-         'Where Does the Next Street Go?'),
+         'Where Does the Second Street Go?'),
         ('PUSSR_sp_urban_s4_desc',
          'На макете инженеры прослеживают путь одной семьи: дом, ясли, завод, магазин, дом. Видно, что ясли у остановки разгрузят трамвай быстрее, чем лишний вагон. Но жильё нельзя придвинуть вплотную к проходной: рядом литейный цех, грузовая ветка и дым котельной. Группа готовит два типовых плана: город вдоль трамвая или жилой центр у каждого завода.',
-         'On the model the engineers trace one family’s day: home, nursery, plant, shop, home. A nursery by the tram stop would relieve the tram faster than an extra car. But homes cannot be pushed right up to the gate: there is a foundry, a freight spur and smoke from the boiler house. The group draws up two standard plans: a city along the tramline, or a home centre for each plant.'),
+         "On the model the engineers trace one family's day: home, nursery, plant, shop, home. A nursery by the "
+         'tram stop would relieve the tram faster than an extra car. But homes cannot be pushed right up to the '
+         'gate: there is a foundry, a freight spur and smoke from the boiler house. The group draws up two '
+         'standard plans: a city along the tramline, or a residential center by each plant.'),
         ('PUSSR_sp_urban_s4_a',
          'Город вдоль трамвая',
          'Grow Along the Tramline'),
         ('PUSSR_sp_urban_s4_b',
          'Жилой центр у завода',
-         'A Centre for Each Plant'),
+         'A Center for Each Plant'),
         ('PUSSR_sp_urban_s4_a_tt',
          'Жильё у остановок, ясли и магазины по дороге на работу',
          'Homes by the stops; nurseries and shops on the way to work'),
@@ -807,10 +904,10 @@ SECTIONS = [
          'New blocks are added in ready-made sections along the tramline.'),
         ('PUSSR_sp_urban_s4_b_tt',
          'Жильё, школа и поликлиника рядом, грязные цеха — за санитарной полосой',
-         'Homes, school and clinic within a walk; dirty shops behind a buffer strip'),
+         'Homes, school and clinic within walking distance; polluting shops behind a buffer strip'),
         ('PUSSR_sp_urban_centres_dm',
          'Заводские жилые центры',
-         'Factory Neighbourhoods'),
+         'Factory Neighborhoods'),
         ('PUSSR_sp_urban_centres_dm_desc',
          'Рабочие живут в пешей доступности от завода и меньше зависят от одного маршрута.',
          'Workers live within walking distance of the plant and rely less on a single route.'),
@@ -819,7 +916,10 @@ SECTIONS = [
          'Who Gets the Call Afterwards?'),
         ('PUSSR_sp_urban_s5_desc',
          'Повторное зимнее испытание район выдержал. Перед расформированием штаба диспетчер задаёт простой вопрос: «В следующем году откроют ещё два дома. Кто заметит, что запас насосной исчерпан, и кто успеет заказать новую?» У района в любом случае будет паспорт нагрузок. Осталось решить, кто будет вести его и отвечать за район после ухода строителей.',
-         'The district has passed its second winter test. Before the headquarters is disbanded, the dispatcher asks a simple question: “Two more houses open next year. Who will notice the pumping station has no margin left, and who will order a new one in time?” The district will have a load passport either way. What remains is who keeps it and answers for the district once the builders leave.'),
+         'The district has passed its second winter test. Before the headquarters is disbanded, the dispatcher '
+         'asks a simple question: "Two more houses open next year. Who will notice the pumping station has no '
+         'margin left, and who will order a new one in time?" The district will have a load passport either way. '
+         'What remains is to decide who keeps it and answers for the district once the builders leave.'),
         ('PUSSR_sp_urban_s5_a',
          'Городская диспетчерская',
          'A City Dispatch Office'),
@@ -840,16 +940,22 @@ SECTIONS = [
          'Equipping District Crews'),
         ('PUSSR_sp_urban_district_crews_desc',
          'Фабрика оснащает бригады районных инженеров для работы в новых кварталах.',
-         'A factory equips district engineers’ crews to run the new blocks.'),
+         "A factory equips district engineers' crews for work in the new blocks."),
         ('pussr.343.t',
          'Город вне ленинградского плана',
          'A City Off the Leningrad Map'),
         ('pussr.343.d_a',
          'Для приёмки выбрали другой город, где расширяют завод. Местные инженеры должны сами решить, сколько семей примут и что заказать первым. Их ответ — поэтапный план: сколько домов заселить сразу, перед какой очередью продлить маршрут, какие секции завод может делать уже сейчас. Приложены ведомость материалов, проверка зимнего максимума и фамилия ответственного.',
-         'For the final test another city that is expanding its plant is chosen. Its own engineers must decide how many families they can take and what to order first. Their answer is a staged plan: how many houses to fill at once, before which stage to extend the tram, which sections the plant can make now. Attached are a bill of materials, a winter peak check and the name of the person in charge.'),
+         'For the acceptance test, another city is chosen, one where the plant is being expanded. Its own '
+         'engineers must decide how many families they can take and what to order first. Their answer is a staged '
+         'plan: how many houses to fill at once, before which stage to extend the tram, which sections the plant '
+         'can make now. Attached are a bill of materials, a winter peak check and the name of the person in charge.'),
         ('pussr.343.d_b',
          'Для приёмки выбрали другой город, где расширяют завод. Местные инженеры должны сами решить, сколько семей примут и что заказать первым. Их ответ — место на карте, где поликлиника и школа обслужат сразу два посёлка, а детям не придётся переходить грузовую ветку. Приложены ведомость материалов, проверка зимнего максимума и фамилия ответственного.',
-         'For the final test another city that is expanding its plant is chosen. Its own engineers must decide how many families they can take and what to order first. Their answer is a spot on the map where one clinic and one school serve two settlements and children never cross the freight line. Attached are a bill of materials, a winter peak check and the name of the person in charge.'),
+         'For the acceptance test, another city is chosen, one where the plant is being expanded. Its own '
+         'engineers must decide how many families they can take and what to order first. Their answer is a spot on '
+         'the map where one clinic and one school serve two settlements and children never cross the freight line. '
+         'Attached are a bill of materials, a winter peak check and the name of the person in charge.'),
         ('pussr.343.a',
          'Опыт — городам Союза',
          'Adopt the Leningrad Way'),
@@ -863,7 +969,10 @@ SECTIONS = [
          'A Family in Four Registers'),
         ('PUSSR_sp_health_s1_desc',
          'В Москву приезжает семья. Дочь записывают в яслях, мать проходит осмотр перед выходом на завод, отца после травмы принимает поликлиника, бабушку врач навещает на дому. Все четыре журнала заполнены добросовестно. Но когда семья переезжает из общежития в новый район, участковому приходится узнавать всё заново. Врачи предлагают карточку, которая пойдёт за человеком.',
-         'A family arrives in Moscow. The daughter is enrolled in a nursery, the mother has a check-up before starting at the plant, the father’s injury is treated at a clinic, a doctor visits the grandmother at home. All four registers are kept faithfully. But when the family moves from a hostel to a new district, the local doctor starts from scratch. Doctors propose a record that follows the person.'),
+         'A family arrives in Moscow. The daughter is enrolled in a nursery, the mother has a check-up before '
+         "starting at the plant, the father's injury is treated at a clinic, and a doctor visits the grandmother "
+         'at home. All four registers are kept faithfully. But when the family moves from a hostel to a new '
+         'district, the local doctor has to start from scratch. Doctors propose a record that follows the person.'),
         ('PUSSR_sp_health_s1_a',
          'Завести единую карточку',
          'One Record per Person'),
@@ -881,7 +990,7 @@ SECTIONS = [
          'Start with the Factories'),
         ('PUSSR_sp_health_s2_b',
          'С посёлков и окраин',
-         'Start with the Suburbs'),
+         'Start with the Settlements'),
         ('PUSSR_sp_health_s2_a_tt',
          'Врачи сверяют жалобы с условиями труда, у медпункта вечерний приём',
          'Doctors match complaints to working conditions; the aid post opens evenings'),
@@ -899,7 +1008,7 @@ SECTIONS = [
          'Factory doctors catch complaints early, and workers miss fewer shifts.'),
         ('PUSSR_sp_health_s2_b_tt',
          'Бригада ездит в ясли и школы, сестра навещает тех, кто не пришёл',
-         'The team visits nurseries and schools; the nurse calls on those who miss'),
+         "The team visits nurseries and schools; the nurse calls on those who don't come in"),
         ('PUSSR_sp_health_s3',
          'По отчёту привиты все',
          'All Vaccinated, on Paper'),
@@ -908,10 +1017,16 @@ SECTIONS = [
          'All Vaccinated, on Paper'),
         ('PUSSR_sp_health_s3_desc',
          'Район отчитался о выполнении прививочного плана, а через несколько недель детская больница сообщает о вспышке в новых домах. Первым неладное видит заводской врач: среди заболевших — дети недавно принятых рабочих. По списку поликлиники их дом ещё строится, а по ведомости заселения там живут десятки семей. Отчёт отозван. Как помочь людям сейчас?',
-         'The district reported its vaccination plan fulfilled, and weeks later the children’s hospital reports an outbreak in the new houses. The factory doctor is first to see it: the sick children belong to newly hired workers. On the clinic’s list their house is still being built; on the housing roll dozens of families live there. The report is withdrawn. How do we help people now?'),
+         "A few weeks after the district reported its vaccination plan fulfilled, the children's hospital reports "
+         'an outbreak in the new buildings. The factory doctor is first to see it: the sick children belong to '
+         "newly hired workers. On the clinic's list their building is still under construction; on the housing "
+         'roll dozens of families live there. The report is withdrawn. How do we help people now?'),
         ('PUSSR_sp_health_s3_district_desc',
          'Район отчитался о выполнении прививочного плана, а через несколько недель детская больница сообщает о вспышке в новых домах. Первой неладное видит районная сестра: целый новый дом не приписан ни к одному участку. По списку поликлиники он ещё строится, а по ведомости заселения там живут десятки семей. Отчёт отозван. Как помочь людям сейчас?',
-         'The district reported its vaccination plan fulfilled, and weeks later the children’s hospital reports an outbreak in the new houses. The district nurse is first to see it: a whole new house belongs to no district at all. On the clinic’s list it is still being built; on the housing roll dozens of families live there. The report is withdrawn. How do we help people now?'),
+         "A few weeks after the district reported its vaccination plan fulfilled, the children's hospital reports "
+         'an outbreak in the new buildings. The district nurse is first to see it: a whole new building is not '
+         "assigned to any catchment area. On the clinic's list it is still under construction; on the housing roll "
+         'dozens of families live there. The report is withdrawn. How do we help people now?'),
         ('PUSSR_sp_health_s3_a',
          'Бригаду — в квартал',
          'Send the Mobile Team'),
@@ -926,22 +1041,25 @@ SECTIONS = [
          'Field Clinic in the Block'),
         ('PUSSR_sp_health_field_clinic_desc',
          'Фабрика обеспечивает выездную бригаду транспортом и снабжением.',
-         'A factory supplies the mobile team with transport and stores.'),
+         'A factory provides the mobile team with transport and supplies.'),
         ('PUSSR_sp_health_s3_b_tt',
          'Семьи приглашены на осмотр, соседние поликлиники делят нагрузку',
          'Families are called in; nearby clinics share the load'),
         ('PUSSR_sp_health_s4',
          'Дом, которого нет в списках',
-         'The House Not on the List'),
+         'The Building Not on the List'),
         ('PUSSR_sp_health_s4_desc',
          'Комиссия выбрала другой район, где только начинают заселять рабочие дома. Теперь сестра получает ведомость в день выдачи ключей. Через неделю она знает, кто уже был на приёме, а к кому надо зайти. Родителям, работающим в разные смены, назначают вечерний приём, к пожилой соседке приходит врач. Через месяц комиссия берёт наугад адрес, и сестра находит семью в картотеке.',
-         'The commission picks another district where workers are just moving in. This time the nurse gets the housing roll the day the keys are issued. Within a week she knows who has been seen and whom to visit. Parents on different shifts get an evening appointment; a doctor calls on an elderly neighbour. A month later the commission picks an address at random, and the nurse finds the family in her files.'),
+         'The commission picks another district where workers are just moving in. This time the nurse gets the '
+         'housing roll the day the keys are issued. Within a week she knows who has been seen and whom to visit. '
+         'Parents on different shifts get an evening appointment; a doctor calls on an elderly neighbor. A month '
+         'later the commission picks an address at random, and the nurse finds the family in her files.'),
         ('PUSSR_sp_health_s4_a',
          'Порядок — другим городам',
          'Pass It to Other Cities'),
         ('PUSSR_sp_health_s4_a_tt',
          'Порядок учёта новых жильцов уходит в другие города',
-         'The way to register new residents goes out to other cities'),
+         'The procedure for registering new residents spreads to other cities'),
         ('PUSSR_sp_health_s5',
          'Куда везти больного?',
          'Where to Take the Patient?'),
@@ -956,7 +1074,7 @@ SECTIONS = [
          'Posts Near the Outskirts'),
         ('PUSSR_sp_health_s5_a_tt',
          'Диспетчер видит свободные места, центр бережёт койки для тяжёлых',
-         'Dispatch sees free beds; the centre keeps its beds for the serious cases'),
+         'Dispatch sees free beds; the central hospital keeps its beds for serious cases'),
         ('PUSSR_sp_health_s5_bonus',
          'Порядок перевозки больных',
          'Patient Transfer Procedure'),
@@ -974,16 +1092,22 @@ SECTIONS = [
          'Who Was Really Cured?'),
         ('pussr.353.d_a',
          'На приёмке две клиники предъявляют прекрасные отчёты, но одна пишет диагноз при поступлении, а другая — при выписке. Вернулся ли человек через месяц с той же жалобой, обе узнают случайно. Кластер заводит общий справочник болезней и регистр результатов лечения. В заключение комиссии попадает цех, где после перемен в условиях труда стали реже болеть.',
-         'At the review two clinics present excellent reports, but one records the diagnosis on admission and the other on discharge. Whether a patient came back a month later with the same complaint, both learn only by chance. The cluster starts a common register of diseases and treatment results. The commission’s report cites a workshop where illness fell after working conditions changed.'),
+         'At the review two clinics present excellent reports, but one records the diagnosis on admission and the '
+         'other on discharge. Whether a patient came back a month later with the same complaint, both learn only '
+         "by chance. The cluster starts a common register of diseases and treatment results. The commission's "
+         'report cites a workshop where illness fell after working conditions changed.'),
         ('pussr.353.d_b',
          'На приёмке две клиники предъявляют прекрасные отчёты, но одна пишет диагноз при поступлении, а другая — при выписке. Вернулся ли человек через месяц с той же жалобой, обе узнают случайно. Кластер заводит общий справочник болезней и регистр результатов лечения. В заключение комиссии попадает посёлок, где врач видит детей до первой госпитализации.',
-         'At the review two clinics present excellent reports, but one records the diagnosis on admission and the other on discharge. Whether a patient came back a month later with the same complaint, both learn only by chance. The cluster starts a common register of diseases and treatment results. The commission’s report cites a settlement where the doctor sees children before any hospital does.'),
+         'At the review two clinics present excellent reports, but one records the diagnosis on admission and the '
+         'other on discharge. Whether a patient came back a month later with the same complaint, both learn only '
+         "by chance. The cluster starts a common register of diseases and treatment results. The commission's "
+         'report cites a settlement where the doctor sees children before any hospital does.'),
         ('pussr.353.a',
          'Принять кластер в работу',
          'Commission the Cluster'),
         ('PUSSR_sp_health_s6_tt',
          'В Москве открыт первый кластер здравоохранения',
-         'The first health cluster opens in Moscow'),
+         'The first Health Cluster opens in Moscow'),
     ]),
     ('Hidden technologies of the area', [
         ('PUSSR_socioeconomic_facility_tech', '$PUSSR_socioeconomic_facility$', '$PUSSR_socioeconomic_facility$'),
@@ -1016,10 +1140,13 @@ SECTIONS = [
          'While leading a project or working in an experimental facility:\n'
          '$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!'),
         ('modifier_production_speed_PUSSR_computing_centre_factor',
-         'Скорость строительства §Yвычислительных центров§!', '§YComputing Centre§! construction speed'),
+         'Скорость строительства §Yвычислительных центров§!', '§YComputing '
+                                                                                                          'Center§! '
+                                                                                                          'construction '
+                                                                                                          'speed'),
         ('modifier_production_speed_PUSSR_computing_centre_factor_desc',
          'Изменяет скорость строительства вычислительных центров.',
-         'Modifies the speed of computing centre construction.'),
+         'Modifies the construction speed of Computing Centers.'),
         ('production_speed_PUSSR_computing_centre_factor_tt',
          ' $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$',
          ' $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$'),
@@ -1028,7 +1155,7 @@ SECTIONS = [
         ('PUSSR_science_infrastructure_desc',
          'Расход энергии зданиями социо-экономического развития, прибавка от соседства парков научно-технической '
          'кооперации с вычислительными центрами и работа Сергея Лебедева. Пересчитывается раз в сутки.',
-         'The energy use of the buildings of socio-economic development, the gain of cooperation parks next to '
-         'computing centres and the work of Sergey Lebedev. Counted once a day.'),
+         'Energy used by socio-economic development buildings, the bonus from Science and Technology Cooperation '
+         'Parks next to Computing Centers, and the work of Sergey Lebedev. Recalculated once a day.'),
     ]),
 ]

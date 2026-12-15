@@ -26,8 +26,8 @@ REPLACE_VANILLA = {
     },
     'english': {
         'SOV_BLITZKRIEG_DESC':
-            "The Democratic Soviet Opposition peacefully removed Stalin after the Supreme Soviet elections. The country is recovering from the Great Terror: hunger and shortages are forgotten thanks to broad reforms. Soviet military experts helped defeat the fascists in Spain.\\n\\n"
-            'The borders are restless: the Sino-Japanese War rages in the East, and Germany and Poland near conflict in Europe. The USSR must reform its army and find allies against the fascists, while the Politburo hopes to widen its influence through secret deals with Germany.',
+            "The democratic Soviet opposition peacefully removed Stalin after the Supreme Soviet elections. The country is recovering from the Great Terror: famine and shortages are forgotten thanks to broad reforms. Soviet military experts helped defeat the fascists in Spain.\\n\\n"
+            'The borders are restless: the Sino-Japanese War rages in the East, and in Europe a conflict between Germany and Poland draws near. The USSR must reform its army and find allies against the fascists, while the Politburo hopes to widen its influence through secret deals with Germany.',
         'SPAIN_BLITZKRIEG_DESC':
             'The civil war has ended with the victory of the Republic. The help of the Soviet Union - advisors, arms and '
             'volunteers - was enough to stop the Nationalists, and the government of Azaña has held the country together.'
@@ -40,9 +40,10 @@ REPLACE_VANILLA = {
 
 SECTIONS = [
     ('Start: hero of the pack and the portrait of the screen of 1939', [
-        ('pussr.900.t', 'Герой СССР: жребий', 'Hero of the Soviet Union: the draw'),
+        ('pussr.900.t', 'Герой СССР: жребий', "The USSR's Hero: The Draw"),
         ('pussr.900.d', 'Скрытое событие: на вторые сутки при СССР под управлением ИИ герой остаётся прежним или меняется на одного из пака.',
-         'A hidden event: on the second day, with the Soviet Union under the AI, the hero stays or is replaced by one of the pack.'),
+         'A hidden event: on the second day, if the AI controls the Soviet Union, the hero either stays or is '
+         'replaced by one from the pack.'),
         ('SOV_PUSSR_hero_screen', 'Алла Первомайская', 'Alla Pervomayskaya'),
         # the tooltip of the leader on the screen of the choice of a country (the author, 14 December): the trait of the hero as it is at the start
         # (PUSSR_secretary_for_political_work_leader_2: the focus 124 is done, political power gain +20%, common/country_leader/PUSSR_traits.txt)

@@ -30,10 +30,10 @@ SECTIONS = [
          'разрухи оставили нас далеко позади ведущих морских держав. Теперь, опираясь на окрепшую социалистическую '
          'индустрию, Советский Союз приступает к масштабной судостроительной программе, призванной превратить '
          'рабоче-крестьянский Красный флот в грозную океанскую силу, способную защитить морские рубежи Родины.',
-         'The Navy has always been a loyal pillar of the revolution, but the hard years of the Civil War and the ruin '
-         'that followed left us far behind the great sea powers. Now, leaning on a strengthened socialist industry, '
-         'the Soviet Union begins a great shipbuilding programme that will turn the Workers\' and Peasants\' Red Fleet '
-         'into a formidable ocean force able to guard the sea frontiers of the Motherland.'),
+         'The Navy has always been a loyal pillar of the revolution, but the hard years of the Civil War and the '
+         'ruin that followed left us far behind the great sea powers. Now, leaning on a strengthened socialist '
+         "industry, the Soviet Union begins a great shipbuilding program that will turn the Workers' and Peasants' "
+         'Red Fleet into a formidable ocean force able to guard the sea frontiers of the Motherland.'),
         ('PUSSR_rebuild_the_far_eastern_fleet', 'Возродить Тихоокеанский флот', 'Rebuild the Pacific Fleet'),
         ('PUSSR_rebuild_the_far_eastern_fleet_desc',
          'Если Балтийский и Черноморский флоты сохранили верность революции, то костяк старого Тихоокеанского флота в '
@@ -51,16 +51,16 @@ SECTIONS = [
          'Корабли строятся годами, а проектируются ещё дольше, и разрозненные конструкторские бюро делают двойную '
          'работу. Мы соберём их под одну крышу и создадим в Севастополе центр, где будут испытываться новые идеи '
          'флота, а адмиралы научатся быстрее осваивать новую доктрину.',
-         'Ships are built for years and designed for longer still, and the scattered design bureaus do the same work '
-         'twice. We will gather them under one roof and set up a centre in Sevastopol where the new ideas of the '
-         'fleet will be tried, and the admirals will master a new doctrine faster.'),
+         'Ships take years to build and even longer to design, and the scattered design bureaus do the same work '
+         "twice. We will gather them under one roof and set up a center in Sevastopol where the fleet's new ideas "
+         'will be tested, and the admirals will master a new doctrine faster.'),
         ('PUSSR_naval_projects_tt',
          'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \nПрирост освоения морской доктрины: '
          '§G+10%§!\n',
          'Modify §Y$SOV_the_red_fleet_dynamic_modifier$§! by \nNaval Doctrine Mastery Gain: §G+10%§!\n'),
         ('PUSSR_navy_facility_sevastopol_tt',
          'В Севастополе строится §Yэкспериментальный морской комплекс§!, если там нет другого комплекса\n',
-         'An §Yexperimental naval facility§! is built in Sevastopol, unless another facility stands there\n'),
+         'A §YNaval Engineering Facility§! is built in Sevastopol, unless another facility stands there\n'),
         ('PUSSR_floating_airfields_doctrine', 'Доктрина плавучих аэродромов', 'Floating Airfields Doctrine'),
         ('PUSSR_floating_airfields_doctrine_desc',
          'Авианосец перестаёт быть вспомогательным кораблём при линейном флоте: он сам становится аэродромом, '
@@ -76,7 +76,7 @@ SECTIONS = [
          'technology we have\n'),
         ('PUSSR_karl_marx_tt',
          'На верфях закладываются §Y2§! авианосца типа §YKarl Marx§! (готовность §Y65%§!) по проекту §YЦКБ-4§!\n',
-         '§Y2§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a design of §YTsKB-4§!\n'),
+         '§Y2§! carriers of the §YKarl Marx§! class are laid down (§Y65%§! complete) to a §YTsKB-4§! design\n'),
         ('PUSSR_floating_airfields_tt',
          'Изменить §Y$SOV_the_red_fleet_dynamic_modifier$§! следующим образом: \n§YАвианосец§!: £GFX_production_cost '
          'стоимость производства: §G-10%§! \nВместимость палубы авианосца: §G+10§!\n',
@@ -128,12 +128,12 @@ SECTIONS = [
         ('PUSSR_navy_carrier_ns_desc', '', ''),
         ('PUSSR_navy_surface_allowed_tt',
          'Не выполнен фокус «$SOV_submarine_warfare$» или флот диверсифицирован',
-         'The focus "$SOV_submarine_warfare$" is not done or the Navy has been diversified'),
+         'Has not completed the focus "$SOV_submarine_warfare$", or the Navy has been diversified'),
         ('PUSSR_navy_submarine_allowed_tt',
          'Не выполнен фокус «$SOV_surface_warfare$» или флот диверсифицирован',
-         'The focus "$SOV_surface_warfare$" is not done or the Navy has been diversified'),
+         'Has not completed the focus "$SOV_surface_warfare$", or the Navy has been diversified'),
         ('PUSSR_carrier_deck_3_tt', 'Изучена технология «Улучшенный авианосец» (палуба авианосца 3 типа)',
-         'The technology "Improved Carrier" has been researched (the carrier deck of the third type)'),
+         'Has researched the technology "Improved Carrier" (carrier deck type 3)'),
     ]),
 
     ('Navy: the decision', [
@@ -147,8 +147,8 @@ SECTIONS = [
         ('PUSSR_diversify_navy_desc',
          'Стоимость: 50 политической власти и 50 опыта ВМФ. Через 90 дней можно будет взять и фокус '
          '«$SOV_surface_warfare$», и фокус «$SOV_submarine_warfare$».',
-         'Cost: 50 political power and 50 navy experience. After 90 days both the focus "$SOV_surface_warfare$" '
-         'and the focus "$SOV_submarine_warfare$" can be taken.'),
+         'Cost: 50 Political Power and 50 Navy Experience. After 90 days, both the "$SOV_surface_warfare$" and the '
+         '"$SOV_submarine_warfare$" focuses can be taken.'),
         ('PUSSR_cost_navy_xp_50_pp_50', '£pol_power  §Y50§! £navy_experience  §Y50§!',
          '£pol_power  §Y50§! £navy_experience  §Y50§!'),
         ('PUSSR_cost_navy_xp_50_pp_50_blocked', '£pol_power  §R50§! £navy_experience  §R50§!',
@@ -167,6 +167,6 @@ SECTIONS = [
     ]),
     # the scientist of naval projects (design document, 10 December); his traits are vanilla
     ('Navy scientist', [
-        ('SOV_PUSSR_alexey_krylov', 'Алексей Крылов', 'Alexei Krylov'),
+        ('SOV_PUSSR_alexey_krylov', 'Алексей Крылов', 'Aleksey Krylov'),
     ]),
 ]

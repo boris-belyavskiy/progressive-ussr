@@ -76,25 +76,25 @@ SECTIONS = [
          'At least §Y5§! national academies of sciences have been built'),
         ('PUSSR_air_ground_support_allowed_tt',
          'Не выполнен фокус «$SOV_long_range_aircraft$» или ВВС диверсифицированы',
-         'The focus "$SOV_long_range_aircraft$" is not done or the Air Force has been diversified'),
+         'The focus "$SOV_long_range_aircraft$" has not been completed, or the Air Force has been diversified'),
         ('PUSSR_air_long_range_allowed_tt',
          'Не выполнен фокус «$SOV_ground_support$» или ВВС диверсифицированы',
-         'The focus "$SOV_ground_support$" is not done or the Air Force has been diversified'),
+         'The focus "$SOV_ground_support$" has not been completed, or the Air Force has been diversified'),
     ]),
 
     ('Air force: the decision', [
-        ('PUSSR_air_category', 'Военно-воздушные силы', 'The Air Force'),
+        ('PUSSR_air_category', 'Военно-воздушные силы', 'Air Force'),
         ('PUSSR_air_category_desc',
          'Лётные школы, конструкторские бюро и штабы работают над тем, чтобы наша авиация могла делать больше, чем '
          'одно дело сразу.',
-         'The flying schools, the design bureaus and the staffs work to make our aviation able to do more than one '
-         'thing at once.'),
+         'Flight schools, design bureaus and staffs are working to make our air force capable of more than one '
+         'task at a time.'),
         ('PUSSR_diversify_air_force', 'Диверсифицировать ВВС', 'Diversify the Air Force'),
         ('PUSSR_diversify_air_force_desc',
          'Стоимость: 50 политической власти и 50 опыта ВВС. Через 90 дней можно будет взять и фокус «$SOV_ground_support$», '
          'и фокус «$SOV_long_range_aircraft$».',
-         'Cost: 50 political power and 50 air experience. After 90 days both the focus "$SOV_ground_support$" and the '
-         'focus "$SOV_long_range_aircraft$" can be taken.'),
+         'Cost: 50 Political Power and 50 Air Experience. After 90 days, both the focus "$SOV_ground_support$" and '
+         'the focus "$SOV_long_range_aircraft$" can be taken.'),
         ('PUSSR_cost_air_xp_50_pp_50', '£pol_power  §Y50§! £air_experience  §Y50§!',
          '£pol_power  §Y50§! £air_experience  §Y50§!'),
         ('PUSSR_cost_air_xp_50_pp_50_blocked', '£pol_power  §R50§! £air_experience  §R50§!',

@@ -11,7 +11,7 @@ SECTIONS = [
          'будет чувствовать себя включенным, защищенным и свободным. Для этого нам необходимо победить '
          'дискриминацию, расширять доступные свободы и развивать гуманитарное, социалистическое образование.',
          'One of the main goals of communism is to overcome alienation: of one person from another, of the worker '
-         'from the product of labour and from the consumer, and of the consumer from the producer. We will build a '
+         'from the product of labor and from the consumer, and of the consumer from the producer. We will build a '
          'society in which people feel included, protected and free. To do that we must defeat discrimination, '
          'widen the freedoms within reach and develop a humanist, socialist education.'),
         ('PUSSR_gender_equality', 'Равенство полов', 'Gender Equality'),
@@ -22,23 +22,25 @@ SECTIONS = [
          'аборты, убрать ограничения на выбор профессии, ввести квоты для женщин на руководящие посты, а также '
          'организовать партийные курсы по ведению домашнего хозяйства для мужчин – все советское хозяйство '
          'народное, и народ должен чувствовать равенство возможностей.',
-         'A law on the equality of men and women is not enough. We have to remove what makes women vulnerable: '
-         'protection from domestic violence, a compulsory parental leave part of which the father must take (so '
-         'that men and women are equal in the eyes of an employer), simpler divorce, legal abortion, no limits on '
-         'the choice of profession, quotas for women in leading posts, and Party courses in housekeeping for men. '
-         'The whole Soviet economy belongs to the people, and the people must feel that opportunities are equal.'),
+         'A law on the equality of men and women is not enough. We have to remove what makes women vulnerable. '
+         'That means protection from domestic violence, compulsory parental leave, part of which the father must '
+         'take (so that men and women are equal in the eyes of an employer), simpler divorce, legal abortion, no '
+         'limits on the choice of profession, quotas for women in leading posts, and Party courses in housekeeping '
+         'for men. The whole Soviet economy belongs to the people, and the people must feel that opportunities are '
+         'equal.'),
         ('PUSSR_komsomol', '$SOV_the_komsomol$', '$SOV_the_komsomol$'),
         ('PUSSR_komsomol_desc', '$SOV_the_komsomol_desc$', '$SOV_the_komsomol_desc$'),
-        ('PUSSR_democratise_trade_unions', 'Демократизация профсоюзов', 'Democratise the Trade Unions'),
+        ('PUSSR_democratise_trade_unions', 'Демократизация профсоюзов', 'Democratize the '
+                                                                                                'Trade Unions'),
         ('PUSSR_democratise_trade_unions_desc',
          'Профсоюзы становятся негосударственными некоммерческими организациями. И наряду со структурами Академии '
          'Наук СССР выдвигают кандидатов в верхнюю палату Верховного Совета СССР – палату Профессионалов. Членство '
          'в профсоюзах является добровольным, профсоюзы обладают правом на забастовку, работодатель не может '
          'препятствовать работникам вступать в профсоюзы.',
-         'The trade unions become non-governmental, non-profit organisations. Together with the bodies of the '
+         'The trade unions become non-governmental, non-profit organizations. Together with the bodies of the '
          'Academy of Sciences of the USSR they nominate candidates to the upper house of the Supreme Soviet, the '
-         'House of Professionals. Membership is voluntary, the unions have the right to strike, and no employer may '
-         'keep workers from joining them.'),
+         'House of Professionals. Membership is voluntary, the unions have the right to strike, and no employer '
+         'may keep workers from joining them.'),
         ('PUSSR_fight_ethnic_discrimination', 'Борьба с межнациональной дискриминацией', 'Fight Ethnic Discrimination'),
         ('PUSSR_fight_ethnic_discrimination_desc',
          'Нет никаких «младших» и «старших», «развитых» и «недоразвитых» народов. Каждый человек способен освоить '
@@ -62,8 +64,8 @@ SECTIONS = [
          'стоят.',
          'Schools, colleges and universities will teach the social sciences. They will have psychologists for '
          'individual consultations and a practical course in social psychology. Let Soviet citizens learn critical '
-         'social theory from the school bench, and with it how to make friends, settle conflicts and lead. A better '
-         'system of education will need investment, but it is worth it.'),
+         'social theory from their school days, and with it how to make friends, settle conflicts and lead. A '
+         'better system of education will need investment, but it is worth it.'),
         ('PUSSR_freedom_of_conscience', 'Свобода совести', 'Freedom of Conscience'),
         ('PUSSR_freedom_of_conscience_desc',
          'Партия продолжает придерживаться научного атеизма, но насильное обращение не наш метод. Вместо этого '
@@ -93,11 +95,11 @@ SECTIONS = [
          'промышленные международные конференции и расширять вещание государственных СМИ. Мы будем доносить до '
          'советского народа и всего мира передовые достижения науки и обучим лучшим способам организации жизни. Мы '
          'добьемся победы коммунизма не насилием, а доказательством преимуществ нашего советского строя.',
-         'We will build our ideological work on the theory of comrade Gramsci. We will widen the funding of '
+         'We will build our ideological work on the theory of Comrade Gramsci. We will widen the funding of '
          'research that helps to build a communist society, hold international scientific and industrial '
          'conferences and extend the broadcasting of the state media. We will bring the foremost achievements of '
-         'science to the Soviet people and the whole world and teach better ways of organising life. Communism will '
-         'win not by violence but by proving the advantages of our Soviet system.'),
+         'science to the Soviet people and the whole world and teach better ways of organizing life. Communism '
+         'will win not by violence but by proving the advantages of our Soviet system.'),
         ('PUSSR_factory_committees_law', 'Закон о фабричных комитетах', 'The Law on Factory Committees'),
         ('PUSSR_factory_committees_law_desc',
          'Каждое среднее и крупное предприятие обязано распределять часть прибыли между всеми своими сотрудниками. '
@@ -108,9 +110,9 @@ SECTIONS = [
          'реструктуризации предприятий. Члены фабричных комитетов должны быть членами Партии.',
          'Every medium and large enterprise must share part of its profit among all its employees: medium ones at '
          'least 15%, large ones at least 7%. Factory committees are set up at all of them, made up of workers who '
-         'hold no managerial post. Their representatives sit on the board of directors with a vote on organisational '
-         'decisions and a veto on bankruptcy and restructuring. Members of a factory committee must be members of '
-         'the Party.'),
+         'hold no managerial post. Their representatives sit on the board of directors with a vote on '
+         'organizational decisions and a veto on bankruptcy and restructuring. Members of a factory committee must '
+         'be members of the Party.'),
     ]),
     ('Soviet Solidarity', [
         ('PUSSR_soviet_solidarity', 'Советская солидарность', 'Soviet Solidarity'),
@@ -145,7 +147,7 @@ SECTIONS = [
         ('PUSSR_solidarity_press_tt',
          '$PUSSR_solidarity_intro$\nГражданские разведданные другим: §R+20%§!\n'
          'Минимальный лимит капитуляции: §G+10%§!',
-         '$PUSSR_solidarity_intro$\nCivilian Intel to Others: §R+20%§!\nSurrender Limit: §G+10%§!'),
+         '$PUSSR_solidarity_intro$\nCivilian intelligence to others: §R+20%§!\nMinimum Surrender Limit: §G+10%§!'),
         ('PUSSR_solidarity_hegemony_tt', '$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!',
          '$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!'),
         ('PUSSR_equality_plan_tt',
@@ -153,7 +155,7 @@ SECTIONS = [
          '$SOV_modify_fyp_ns_intro$\n£prod_eff Production Efficiency Growth: §G+5%§!'),
     ]),
     ('Trade unions', [
-        ('PUSSR_union_organizer', 'Организатор профсоюзов', 'Union Organiser'),
+        ('PUSSR_union_organizer', 'Организатор профсоюзов', 'Union Organizer'),
         ('PUSSR_union_leader_tt', '[SOV.GetPUSSRUnionLeaderRequirement]', '[SOV.GetPUSSRUnionLeaderRequirement]'),
         ('PUSSR_union_tomsky_needed', '§Y$SOV_mikhail_tomsky$§! нанят советником',
          '§Y$SOV_mikhail_tomsky$§! is hired as an advisor'),
@@ -183,7 +185,7 @@ SECTIONS = [
         ('PUSSR_slot_locked_komsomol', '\n  $SOV_the_komsomol$', '\n  $SOV_the_komsomol$'),
         ('PUSSR_propaganda_requirement_not_met_tt',
          '§RПропагандистские кампании требуют выполнения фокуса§! «§Y$PUSSR_society_of_solidarity$§!».',
-         '§RPropaganda campaigns require having completed focus§! \'§Y$PUSSR_society_of_solidarity$§!\'.'),
+         '§RPropaganda campaigns require completing the focus§! "§Y$PUSSR_society_of_solidarity$§!".'),
     ]),
     ('Party management (focuses 124-126, 7 December)', [
         ('PUSSR_party_management_reform', 'Реформа партийного управления', 'Reform of Party Management'),
@@ -191,14 +193,15 @@ SECTIONS = [
          'Политбюро не должно узнавать о положении в стране из сводок. Его члены будут сами отвечать на запросы '
          'регионов, бывать в войсках и налаживать работу министерств, а агитпроп расскажет об этой работе всей стране.',
          'The Politburo must not learn about the country from reports. Its members will answer the requests of the '
-         'regions themselves, visit the troops and put the work of the ministries in order, and the agitprop will tell '
+         'regions themselves, visit the troops and put the work of the ministries in order, and agitprop will tell '
          'the whole country about this work.'),
         ('PUSSR_wartime_protocols', 'Протоколы работы военного времени', 'Wartime Work Protocols'),
         ('PUSSR_wartime_protocols_desc',
          'Опыт партийных кампаний мы сведём в протоколы на случай войны: кто решает, кто отвечает и как быстро '
          'партия объясняет народу, за что он сражается и чего добьётся мир.',
-         'We will turn the experience of the party campaigns into protocols for a war: who decides, who answers and '
-         'how quickly the party explains to the people what it fights for and what the peace will bring.'),
+         'We will turn the experience of the Party campaigns into wartime protocols: who decides, who is '
+         'accountable and how quickly the Party explains to the people what they are fighting for and what the '
+         'peace will bring.'),
         ('PUSSR_open_sessions', 'Ввести регулярные открытые заседания', 'Introduce Regular Open Sessions'),
         ('PUSSR_open_sessions_desc',
          'Чтобы укрепить живую связь партии с трудящимися и развеять атмосферу келейности в высших эшелонах власти, '
@@ -212,7 +215,7 @@ SECTIONS = [
          'plain view and citizens become informed and equal partners in building socialism.'),
         ('PUSSR_secretary_intro',
          'Черта героя §Y$PUSSR_secretary_for_political_work$§! изменится на:',
-         'The trait of the hero §Y$PUSSR_secretary_for_political_work$§! changes by:'),
+         "Modify the hero's trait §Y$PUSSR_secretary_for_political_work$§! by:"),
         ('PUSSR_secretary_2_tt',
          '$PUSSR_secretary_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!',
          '$PUSSR_secretary_intro$\n$MODIFIER_POLITICAL_POWER_FACTOR$: §G+5%§!'),
@@ -227,10 +230,10 @@ SECTIONS = [
          'Peace conference demands cost: §G-10%§!'),
         ('PUSSR_party_campaigns_4_tt',
          'Проведено кампаний Политбюро: §Y[?PUSSR_party_campaigns_done]§! из §Y4§!',
-         'Campaigns of the Politburo held: §Y[?PUSSR_party_campaigns_done]§! of §Y4§!'),
+         'Politburo campaigns held: §Y[?PUSSR_party_campaigns_done]§! of §Y4§!'),
         ('PUSSR_party_campaigns_8_tt',
          'Проведено кампаний Политбюро: §Y[?PUSSR_party_campaigns_done]§! из §Y8§!',
-         'Campaigns of the Politburo held: §Y[?PUSSR_party_campaigns_done]§! of §Y8§!'),
+         'Politburo campaigns held: §Y[?PUSSR_party_campaigns_done]§! of §Y8§!'),
         ('PUSSR_secretary_for_political_work_2', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
         ('PUSSR_secretary_for_political_work_3', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
         ('PUSSR_secretary_for_political_work_4', '$PUSSR_secretary_for_political_work$', '$PUSSR_secretary_for_political_work$'),
@@ -254,10 +257,10 @@ SECTIONS = [
          'Члены Политбюро бывают в частях и говорят с бойцами.',
          'Members of the Politburo visit the units and talk to the soldiers.'),
         ('PUSSR_propaganda_ministry_disputes', 'Политбюро налаживает работу министерств',
-         'The Politburo Puts the Work of the Ministries in Order'),
+         'The Politburo Sorts Out the Ministries'),
         ('PUSSR_propaganda_ministry_disputes_desc',
          'Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек.',
-         'The Politburo goes through the drawings and the deadlines of the building sites together with the ministries, '
-         'and the work goes on without delays.'),
+         'The Politburo and the ministries go through the blueprints and construction deadlines together, and the '
+         'work goes on without delays.'),
     ]),
 ]

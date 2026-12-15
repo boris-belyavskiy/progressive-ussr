@@ -11,6 +11,8 @@
     py -I -X utf8 _dev/tools/translate.py audit --dump 3 --out f.txt      one portion as text for a reader
     py -I -X utf8 _dev/tools/translate.py audit --names --out f.txt       the short names, for the glossary
     py -I -X utf8 _dev/tools/translate.py audit --proposals f.json        check proposed English texts {"KEY": "text"}
+    py -I -X utf8 _dev/tools/translate.py audit --apply f.json            check them and write the accepted ones into _dev/src
+    py -I -X utf8 _dev/tools/translate.py audit --extract reply.md --out f.json   the json block of a reader's answer
 
 How it is laid out (project-architect, 2026-12-14; rules for the translator: _dev/rules/translations.md):
   - The source of every text is _dev/src/PUSSR_loc*.py: (key, Russian, English). Russian is the original the
@@ -620,6 +622,13 @@ def write_out(a, text):
 
 
 def cmd_audit(a):
+    if a.extract:  # the answer of a reader (a file): its last ```json block as a file of proposals
+        with open(a.extract, encoding='utf-8-sig') as fh:
+            blocks = re.findall(r'```json\s*(.*?)```', fh.read(), re.S)
+        if not blocks:
+            raise SystemExit('В файле нет блока ```json.')
+        write_out(a, json.dumps(json.loads(blocks[-1]), ensure_ascii=False, indent=1))
+        return
     ru, en, flags, found = audit_state(full=not (a.portions or a.dump or a.lines or a.names or a.proposals or a.apply))
     if a.proposals or a.apply:
         with open(a.apply or a.proposals, encoding='utf-8-sig') as fh:
@@ -728,6 +737,7 @@ def main():
     s.add_argument('--lines', help='A-B: the keys on these lines of the yml files')
     s.add_argument('--names', action='store_true', help='the short names, for the glossary')
     s.add_argument('--proposals', help='a JSON file {"KEY": "English text"}: check it, count what is already in')
+    s.add_argument('--extract', help='an answer file of a reader: write its last ```json block (with --out) as a file of proposals')
     s.add_argument('--apply', help='a JSON file {"KEY": "English text"}: check it and write the accepted texts into the sources')
     s.add_argument('--out', help='write the result to this file (UTF-8)')
     s.add_argument('--all', action='store_true', help='all rows of every group')

@@ -29,11 +29,11 @@ TEMPLATE = os.path.join(HERE, 'PUSSR_decisions_diplomacy.txt')
 # key, kind, number (PUSSR_ci_sel / PUSSR_ci_pick_slot), name of the block (ru, en), priority of the block (the block
 # "Comintern" is 98, the exercises 92, the vanilla propaganda 100)
 SLOTS = [
-    ('o1', 'open', 1, 'Открытое влияние — 1', 'Open Influence — 1', 97),
-    ('o2', 'open', 2, 'Открытое влияние — 2', 'Open Influence — 2', 96),
-    ('o3', 'open', 3, 'Открытое влияние — 3', 'Open Influence — 3', 95),
-    ('c1', 'covert', 4, 'Тайное влияние — 1', 'Covert Influence — 1', 94),
-    ('c2', 'covert', 5, 'Тайное влияние — 2', 'Covert Influence — 2', 93),
+    ('o1', 'open', 1, 'Открытое влияние — 1', 'Open Influence - 1', 97),
+    ('o2', 'open', 2, 'Открытое влияние — 2', 'Open Influence - 2', 96),
+    ('o3', 'open', 3, 'Открытое влияние — 3', 'Open Influence - 3', 95),
+    ('c1', 'covert', 4, 'Тайное влияние — 1', 'Covert Influence - 1', 94),
+    ('c2', 'covert', 5, 'Тайное влияние — 2', 'Covert Influence - 2', 93),
 ]
 ROW_W = 506
 HEAD = ('# =====================================================================\n'

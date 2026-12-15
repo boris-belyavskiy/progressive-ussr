@@ -15,11 +15,13 @@ SECTIONS = [
          'населения. Если для этого потребуется вернуть частную собственность, мы сделаем это. Для начала мы '
          'легализуем малую частную собственность на средства производства и внутреннюю торговлю. А все '
          'государственные предприятия будут переведены на хозрасчет.',
-         'The first two five year plans have shown plainly that following the classics as dogma does not work. To '
+         'The first two Five-Year Plans have shown plainly that following the classics as dogma does not work. To '
          'build communism we must put economic development and the welfare of the people first. If that means '
-         'bringing private property back, we will do it. To begin with, we will legalise small private ownership of '
-         'the means of production and domestic trade, and every state enterprise will move to cost accounting.'),
-        ('PUSSR_socialist_development_plan', 'План социалистического развития', 'Plan of Socialist Development'),
+         'bringing private property back, we will do it. To begin with, we will legalize small private ownership '
+         'of the means of production and domestic trade, and every state enterprise will move to cost accounting.'),
+        ('PUSSR_socialist_development_plan', 'План социалистического развития', 'Socialist '
+                                                                                                             'Development '
+                                                                                                             'Plan'),
         ('PUSSR_socialist_development_plan_desc',
          'Наш новый план построения социализма теперь учитывает отношения между государством, частным капиталом и '
          'иностранными инвесторами. Наши новые принципы экономического развития включают: (1) Проверку результатов '
@@ -32,34 +34,36 @@ SECTIONS = [
         ('PUSSR_ussr_academy_of_sciences', '$SOV_the_ussr_academy_of_sciences$', '$SOV_the_ussr_academy_of_sciences$'),
         ('PUSSR_ussr_academy_of_sciences_desc', '$SOV_the_ussr_academy_of_sciences_desc$',
          '$SOV_the_ussr_academy_of_sciences_desc$'),
-        ('PUSSR_privatise_medium_property', 'Приватизация средней промышленности', 'Privatise Medium Industry'),
+        ('PUSSR_privatise_medium_property', 'Приватизация средней промышленности', 'Privatize '
+                                                                                                                    'Medium '
+                                                                                                                    'Industry'),
         ('PUSSR_privatise_medium_property_desc',
          'Мы приватизируем средние предприятия и позволим частным владельцам создавать новые предприятия среднего '
          'размера. Каждое среднее предприятие обязано иметь фабричные комитеты, включая государственные.',
-         'We will privatise medium enterprises and let private owners found new ones of that size. Every medium '
-         'enterprise, state ones included, must have factory committees.'),
-        ('PUSSR_abolish_kolkhozes', 'Упразднение колхозов', 'Abolish the Kolkhozes'),
+         'We will privatize medium-sized enterprises and let private owners found new ones of that size. Every '
+         'medium-sized enterprise, state-owned ones included, must have factory committees.'),
+        ('PUSSR_abolish_kolkhozes', 'Упразднение колхозов', 'Abolish the Collective Farms'),
         ('PUSSR_abolish_kolkhozes_desc',
          'Мы полностью упраздняем колхозы: крестьяне могут работать на личных фермерских хозяйствах, '
          'организовывать фирмы и кооперативы, а также работать на государственные Совхозы. Совхозы работают по '
          'принципам рынка, работники получают зарплату и могут наниматься и увольняться на общих основаниях. '
          'Совхозы-гиганты и Моторно-Тракторные Станции обеспечат рост производительности труда и помогут навсегда '
          'победить голод.',
-         'We abolish the kolkhozes altogether: peasants may farm for themselves, set up firms and cooperatives, or '
-         'work for the state sovkhozes. The sovkhozes run on market principles: their workers earn wages and are '
-         'hired and dismissed like anyone else. Giant sovkhozes and Machine and Tractor Stations will raise the '
-         'productivity of labour and help to defeat hunger for good.'),
-        ('PUSSR_reorganise_gosplan', 'Реорганизовать Госплан', 'Reorganise Gosplan'),
+         'We abolish the collective farms altogether: peasants may farm for themselves, set up firms and '
+         'cooperatives, or work for the state farms. The state farms run on market principles: their workers earn '
+         'wages and are hired and dismissed like anyone else. Giant state farms and Machine and Tractor Stations '
+         'will raise the productivity of labor and help to defeat hunger for good.'),
+        ('PUSSR_reorganise_gosplan', 'Реорганизовать Госплан', 'Reorganize Gosplan'),
         ('PUSSR_reorganise_gosplan_desc',
          'Первые две Пятилетки Госплан определял планы для всех предприятий в экономике. С переходом к новой форме '
          'социалистической экономики его задача – прогнозировать результаты деятельности предприятий, '
          'моделировать эффекты от вводимых реформ и планов гос. учреждений, а также разрабатывать планы '
          'государственного инвестирования, определять целевые эффекты налогов и субсидий для достижения целевых '
          'показателей экономического и социального развития, заданных Политбюро.',
-         'During the first two five year plans Gosplan set the plan of every enterprise in the economy. In the new '
+         'During the first two Five-Year Plans Gosplan set the plan of every enterprise in the economy. In the new '
          'socialist economy its task is to forecast what enterprises will achieve, to model the effects of reforms '
-         'and of the plans of state bodies, to draw up plans of state investment and to set the taxes and subsidies '
-         'needed to reach the economic and social goals set by the Politburo.'),
+         'and of the plans of state bodies, to draw up plans of state investment and to set the taxes and '
+         'subsidies needed to reach the economic and social goals set by the Politburo.'),
         ('PUSSR_national_academies', '$SOV_national_academies_of_sciences$', '$SOV_national_academies_of_sciences$'),
         ('PUSSR_national_academies_desc', '$SOV_national_academies_of_sciences_desc$',
          '$SOV_national_academies_of_sciences_desc$'),
@@ -73,10 +77,11 @@ SECTIONS = [
          'составят малые подсобные хозяйства и предприятия – так мы защитим простых граждан и обеспечим '
          'справедливое налогообложение капиталистов.',
          'Land cannot be bought, only leased. All commercial private property and every lease of land will be up '
-         'for auction at all times. The owner (or the leaseholder) combines the property into a single lot and names '
-         'its price. The state tax is reckoned from that price, and anyone may offer to buy the lot at it. The owner '
-         'must then either sell at the declared price or raise it. Small household plots and businesses are left out '
-         'of the auction: so we protect ordinary citizens and tax the capitalists fairly.'),
+         'for auction at all times. The owner (or the leaseholder) combines the property into a single lot and '
+         'names its price. The state tax is reckoned from that price, and anyone may bid to buy the lot for that '
+         'amount. The owner must then either sell at the declared price or raise it. Small household plots and '
+         'small businesses are exempt from the auction - this way we protect ordinary citizens and tax the '
+         'capitalists fairly.'),
     ]),
     ('Economy focuses, slides 2 and 3', [
         # as in vanilla: the vanilla names and descriptions
@@ -96,8 +101,8 @@ SECTIONS = [
         ('PUSSR_central_development_desc',
          'Великороссия остается сердцем нашей промышленности. Новые дороги, площадки и коммуникации позволят '
          'предприятиям центра и северо-запада расти без тесноты и перебоев.',
-         'Great Russia remains the heart of our industry. New roads, sites and utilities will let the enterprises of '
-         'the centre and the north-west grow without crowding or disruption.'),
+         'Great Russia remains the heart of our industry. New roads, sites and utilities will let the enterprises '
+         'of the center and the northwest grow without crowding or disruption.'),
         ('PUSSR_southern_development', 'Южное развитие', 'Southern Development'),
         ('PUSSR_southern_development_desc',
          'Украина и Кавказ дают стране хлеб, уголь, металл и нефть. Мы свяжем южные регионы надежными дорогами и '
@@ -123,9 +128,9 @@ SECTIONS = [
          'цепочкам добавленной стоимости: от обработки ресурсов до изготовления станков и товаров народного '
          'потребления. Для ускорения сроков план включает закупку иностранного оборудования.',
          'The regions now have their infrastructure, and the technical schools and universities are turning out '
-         'skilled people. Now we move on to building factories and plants. The Gosplan project covers whole chains '
-         'of added value: from the processing of raw materials to the making of machine tools and consumer goods. '
-         'To save time, the plan includes buying equipment abroad.'),
+         'skilled people. Next, we move on to building factories and plants. The Gosplan project covers whole '
+         'value chains: from the processing of raw materials to the making of machine tools and consumer goods. To '
+         'save time, the plan includes buying equipment abroad.'),
         ('PUSSR_performance_wages', 'Зарплаты госслужащих пропорционально результату',
          'Performance Pay for Civil Servants'),
         ('PUSSR_performance_wages_desc',
@@ -137,15 +142,17 @@ SECTIONS = [
          'пропорционально результату. Верховный Совет будет оценивать деятельность Политбюро и наоборот, но лишь '
          'на 50% от награды. Вторые 50% награды будут решаться на народном голосовании вместе с выбором нового '
          'созыва депутатов.',
-         'The logic of dialectical materialism suggests that labour should be rewarded in proportion to its result. '
-         'That includes the highest leaders and the elected representatives of the people. At the start of every new '
-         'convocation and term of office Gosplan and the committees of the Supreme Soviet will model how the country '
-         'would develop by inertia. Officials and work collectives will then draw up plans for their term that go '
-         'beyond it. At the end of the term independent assessors will compare the result with the inertial scenario '
-         'and reward those who did the work in proportion to what they achieved. The Supreme Soviet will assess the '
-         'Politburo and the other way round, but only for 50% of the reward. The other 50% will be decided by popular '
-         'vote, together with the election of the new convocation of deputies.'),
-        ('PUSSR_privatise_large_industry', 'Приватизация крупной промышленности', 'Privatise Large Industry'),
+         'The logic of dialectical materialism suggests that labor should be rewarded in proportion to its result. '
+         'That includes the highest leaders and the elected representatives of the people. At the start of every '
+         'new convocation and term of office Gosplan and the committees of the Supreme Soviet will model how the '
+         'country would develop by inertia. Officials and work collectives will then draw up plans for their term '
+         'that go beyond it. At the end of the term independent assessors will compare the result with the '
+         'inertial scenario and reward those who did the work in proportion to what they achieved. The Supreme '
+         'Soviet will assess the Politburo and vice versa, but only for 50% of the reward. The other 50% will be '
+         'decided by popular vote, together with the election of the new convocation of deputies.'),
+        ('PUSSR_privatise_large_industry', 'Приватизация крупной промышленности', 'Privatize '
+                                                                                                                   'Large '
+                                                                                                                   'Industry'),
         ('PUSSR_privatise_large_industry_desc',
          'Наше народное хозяйство сильно окрепло, методы управления подтвердили свою эффективность. Пришло время '
          'приватизировать крупную промышленность. На каждом крупном предприятии действуют те же требования к '
@@ -154,10 +161,11 @@ SECTIONS = [
          'совете директоров. Разумеется, некоторые стратегически важные и секретные предприятия остаются под полным '
          'контролем государства.',
          'Our economy has grown much stronger, and our methods of management have proved their worth. The time has '
-         'come to privatise large industry. Every large enterprise is bound by the same requirements: it must have '
+         'come to privatize large industry. Every large enterprise is bound by the same requirements: it must have '
          'factory committees and share out part of the profit among its workers. The state, through the ministry '
-         'concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of directors. '
-         'Naturally, some strategically important and secret enterprises remain wholly in the hands of the state.'),
+         'concerned, also keeps a share in every large enterprise, with a vote and a veto on its board of '
+         'directors. Naturally, some strategically important and secret enterprises remain wholly in the hands of '
+         'the state.'),
         ('PUSSR_hydropower', 'Развитие гидроэнергетики', 'Development of Hydropower'),
         ('PUSSR_hydropower_desc',
          'Великие реки страны текут без пользы. Мы перегородим Волгу, Днепр и Дон плотинами, построим '
@@ -224,19 +232,19 @@ SECTIONS = [
          'Добавляет §Yстройплощадку§! и §Yгражданскую фабрику§! в каждый регион, получивший развитие предыдущими '
          'фокусами.'
          + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES)),
-         'Add §Y1 building slot§! and §Y1 Civilian Factory§! in every state developed by the previous focuses.'
-         + ''.join(f'[SOV.PUSSR_GetDevLine{i}]' for i in range(DEV_LINES))),
+         'Adds a §YBuilding Slot§! and a §YCivilian Factory§! to every state developed by the previous '
+         'focuses.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]'),
         # the decision of the academies (the author, 9 December, 4-2)
         ('PUSSR_invite_research_group', 'Пригласить в группу совместных исследований',
          'Invite to the Joint Research Group'),
         ('PUSSR_invite_research_group_desc',
          'Союзники по альянсу ещё не вошли в нашу группу совместных исследований академий наук. Пригласим их: '
          'исследования участников группы пойдут быстрее.',
-         'Our allies are not yet in our joint research group of the academies of sciences. Let us invite them: the '
-         'research of the members of the group will go faster.'),
+         'Our faction allies have not yet joined our joint research group of the academies of sciences. Let us '
+         'invite them: research will go faster for every member of the group.'),
         ('PUSSR_invite_research_group_tt',
          'Все страны нашего альянса вступят в группу совместных исследований академий наук',
-         'Every country of our faction joins the joint research group of the academies of sciences'),
+         'Every country in our faction joins the joint research group of the academies of sciences'),
         # the condition on the factories (the author, 9 December, 4-1 and 00-4): the number, and how many there are now;
         # (the vanilla form of such a line: nsb_focus_l_russian.yml, "... (now [?ROOT.num_of_controlled_factories])")
         *[(f'PUSSR_need_factories_{n}_tt',
