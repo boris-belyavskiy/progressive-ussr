@@ -194,9 +194,9 @@ SECTIONS = [
         ('PUSSR_ci_integrate_nation', 'Интеграция народа: [FROM.GetName]', 'Integration of the People: [FROM.GetName]'),
         ('PUSSR_ci_integrate_nation_desc',
          'Все регионы народа §Y[FROM.GetNameRuGen]§! уже полностью интегрировались в жизнь СССР. Пора '
-         'дать им больше управленческой автономии.',
+         'признать их полноправной частью единой семьи народов.',
          'Every region of the §Y[FROM.GetAdjective]§! people is now fully woven into the life of the '
-         'USSR. It is time to give them greater administrative autonomy.'),
+         'USSR. It is time to make them a full part of the one family of peoples.'),
         ('PUSSR_ci_integrate_nation_tt',
          'Регионы, где живёт народ §Y[FROM.GetNameDef]§!, станут национальными для СССР.',
          'The states where the people of §Y[FROM.GetNameDef]§! live become cores of the USSR.'),
@@ -719,10 +719,10 @@ SECTIONS = [
         ('PUSSR_ci_buyout_buyer_modifier', 'Выкуп региона', 'Buyout of a Region'),
         ('PUSSR_ci_buyout_seller_modifier', 'Выкуп региона', 'Buyout of a Region'),
         ('PUSSR_ci_buyout_accepted_tt',
-         'Все регионы, на которые у СССР есть претензии, переходят к СССР\nНа 90 дней: §YВыкуп региона§! — '
-         'фабрики, производящие товары народного потребления: меньше на столько фабрик, сколько СССР отдаёт на свои',
-         'Every state the USSR claims goes to the USSR\nFor 90 days: §YBuyout of a Region§! - Consumer Goods '
-         'Factories: reduced by as many factories as the USSR takes over'),
+         'Все регионы, на которые у СССР есть претензии, переходят к СССР\nНа 90 дней §YВыкуп региона§!: у СССР '
+         'фабрики, производящие товары народного потребления, §Y+5%§!, а у нас на столько же фабрик меньше',
+         'Every state the USSR claims goes to the USSR\nFor 90 days, §YBuyout of a Region§!: '
+         "the USSR's Consumer Goods Factories §Y+5%§!, and ours are reduced by the same number of factories"),
         ('pussr.860.t', 'Выкуп региона', 'The Buyout of a Region'),
         ('pussr.860.d',
          'Москва предлагает выкупить у нас земли, которые считает важными для своей безопасности. Взамен Советский '

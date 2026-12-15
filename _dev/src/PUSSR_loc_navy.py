@@ -132,8 +132,8 @@ SECTIONS = [
         ('PUSSR_navy_submarine_allowed_tt',
          'Не выполнен фокус «$SOV_surface_warfare$» или флот диверсифицирован',
          'Has not completed the focus "$SOV_surface_warfare$", or the Navy has been diversified'),
-        ('PUSSR_carrier_deck_3_tt', 'Изучена технология «Улучшенный авианосец» (палуба авианосца 3 типа)',
-         'Has researched the technology "Improved Carrier" (carrier deck type 3)'),
+        ('PUSSR_carrier_deck_3_tt', 'Изучена технология §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!)',
+         'Has researched the technology §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!)'),
     ]),
 
     ('Navy: the decision', [

@@ -711,8 +711,8 @@ SECTIONS = [
          'will organize circles in support of the repressed. The time has come to give the cities back names free '
          'of idolatry.'),
         ('pussr.30.a',
-         'Волгоград — вполне подходящее название.',
-         'Volgograd is a perfectly fitting name.'),
+         '$NSB_soviet_civil_war_common.010.a$',
+         '$NSB_soviet_civil_war_common.010.a$'),
         ('pussr.10.t', 'Выборы в Политбюро', 'The Politburo Elections'),
         ('pussr.10.d',
          'Верховный Совет, избранный по новой системе, собрался на первую сессию. В повестке один '

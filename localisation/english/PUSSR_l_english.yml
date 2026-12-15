@@ -538,7 +538,7 @@
  pussr.31.a:0 "Understood."
  pussr.30.t:0 "De-Stalinization"
  pussr.30.d:0 "By decision of the Supreme Soviet, the portraits of the former tyrant will be thrown out of government offices. Monuments are already being pulled down in the squares, and Party branches across the country will organize circles in support of the repressed. The time has come to give the cities back names free of idolatry."
- pussr.30.a:0 "Volgograd is a perfectly fitting name."
+ pussr.30.a:0 "$NSB_soviet_civil_war_common.010.a$"
  pussr.10.t:0 "The Politburo Elections"
  pussr.10.d:0 "The Supreme Soviet, elected under the new system, has convened for its first session. There is a single item on the agenda: the composition of the Politburo. For the first time in many years, the hall does not know the outcome in advance.\n\nThree candidates have come through a grueling selection of Party examinations, debates and the mending of their public standing. The greatest support among the deputies and the people belongs to [SOV.PUSSR_GetHeroName], whose speeches inspire the assembly. This candidate will most likely carry a majority.\n\nStalin sits in the presidium and says nothing. Whether he will submit to the decision of the Soviet will become clear in a few hours."
  pussr.10.d_stalin_dead:0 "The Supreme Soviet, elected under the new system, has convened for its first session. There is a single item on the agenda: the composition of the Politburo. For the first time in many years, the hall does not know the outcome in advance.\n\nAfter Stalin's death, his closest associates never managed to agree on a single candidate for the leadership of the country. For the past several weeks closed-door meetings have run ceaselessly in the Kremlin, while Beriya's envoys have tried in vain to win over the delegations of the Union republics.\n\nMeanwhile the warmest sympathies of the deputies go to [SOV.PUSSR_GetHeroName]. The hall greeted with particularly stormy applause the promise to keep general elections and to guarantee the immunity of deputies whatever their political views. Only a short time ago, many of those present would not have dared to voice such views even within their own families."
@@ -949,7 +949,7 @@
  PUSSR_integration_category:0 "International Integration"
  PUSSR_integration_category_desc:0 "A people whose every state has joined the Union and accepted Soviet power (compliance §Y80%§! or more) may join the one family of peoples: its states become cores of the USSR. It costs §Y5§! political power and §Y7§! days for each such state."
  PUSSR_ci_integrate_nation:0 "Integration of the People: [FROM.GetName]"
- PUSSR_ci_integrate_nation_desc:0 "Every region of the §Y[FROM.GetAdjective]§! people is now fully woven into the life of the USSR. It is time to give them greater administrative autonomy."
+ PUSSR_ci_integrate_nation_desc:0 "Every region of the §Y[FROM.GetAdjective]§! people is now fully woven into the life of the USSR. It is time to make them a full part of the one family of peoples."
  PUSSR_ci_integrate_nation_tt:0 "The states where the people of §Y[FROM.GetNameDef]§! live become cores of the USSR."
 
  # Diplomacy unlocks
@@ -1106,7 +1106,7 @@
  PUSSR_ci_resistance_state_modifier:0 "Soviet Support for the Resistance"
  PUSSR_ci_buyout_buyer_modifier:0 "Buyout of a Region"
  PUSSR_ci_buyout_seller_modifier:0 "Buyout of a Region"
- PUSSR_ci_buyout_accepted_tt:0 "Every state the USSR claims goes to the USSR\nFor 90 days: §YBuyout of a Region§! - Consumer Goods Factories: reduced by as many factories as the USSR takes over"
+ PUSSR_ci_buyout_accepted_tt:0 "Every state the USSR claims goes to the USSR\nFor 90 days, §YBuyout of a Region§!: the USSR's Consumer Goods Factories §Y+5%§!, and ours are reduced by the same number of factories"
  pussr.860.t:0 "The Buyout of a Region"
  pussr.860.d:0 "Moscow offers to buy from us the lands it considers vital for its security. In return the Soviet Union will take over part of our spending on consumer goods for three months. A refusal may mean war."
  pussr.860.a:0 "Agree"
@@ -1408,7 +1408,7 @@
  PUSSR_navy_carrier_ns_desc:0 ""
  PUSSR_navy_surface_allowed_tt:0 "Has not completed the focus \"$SOV_submarine_warfare$\", or the Navy has been diversified"
  PUSSR_navy_submarine_allowed_tt:0 "Has not completed the focus \"$SOV_surface_warfare$\", or the Navy has been diversified"
- PUSSR_carrier_deck_3_tt:0 "Has researched the technology \"Improved Carrier\" (carrier deck type 3)"
+ PUSSR_carrier_deck_3_tt:0 "Has researched the technology §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!)"
 
  # Navy: the decision
  PUSSR_navy_category:0 "The Navy"
