@@ -1,27 +1,59 @@
 {
+ "PUSSR_defence_commissariat_tt": {
+  "src": "84daa0613c",
+  "text": "Adiciona §Y$SOV_defense_industry_dynamic_modifier$§!, que concede (£PUSSR_prod_eff_ret retenção da eficiência de produção: §G+5%§!) \n\n"
+ },
  "PUSSR_signals_supply_directorate": {
   "src": "615d3dba57",
   "text": "Diretoria de Comunicações e Suprimentos"
+ },
+ "PUSSR_signals_supply_directorate_desc": {
+  "src": "27efdf75d9",
+  "text": "Os melhores tanques e canhões são inúteis se não recebem projéteis, combustível e ordens. Criaremos uma diretoria única, que assumirá as comunicações e o abastecimento das tropas: estações de rádio em cada quartel-general, depósitos em cada estação, colunas de caminhões com horários fixos."
  },
  "PUSSR_machine_building_directorate": {
   "src": "c7d0c37c8d",
   "text": "Diretoria de Construção de Máquinas"
  },
+ "PUSSR_land_facility_gorky_tt": {
+  "src": "c91b397fb4",
+  "text": "Em Gorky será construída uma §YInstalação de guerra terrestre§!, se não houver outra instalação experimental lá\n"
+ },
  "PUSSR_theatre_adaptation": {
   "src": "fe8ff6dc21",
   "text": "Adaptação ao teatro de operações"
+ },
+ "PUSSR_cold_regions_troops_tt": {
+  "src": "59614fed7f",
+  "text": "Há pelo menos §Y100 mil§! soldados em divisões no campo de batalha em estados de clima frio (agora: §Y[SOV.PUSSR_GetColdTroopsNow]§! mil)"
+ },
+ "PUSSR_hot_regions_troops_tt": {
+  "src": "65f88dc07e",
+  "text": "Há pelo menos §Y100 mil§! soldados em divisões no campo de batalha em estados de clima quente (agora: §Y[SOV.PUSSR_GetHotTroopsNow]§! mil)"
  },
  "PUSSR_closed_cities_network": {
   "src": "edb5d95499",
   "text": "Rede de cidades fechadas"
  },
+ "PUSSR_closed_cities_network_desc": {
+  "src": "af5082047a",
+  "text": "O trabalho nos problemas mais difíceis exige silêncio, suprimentos e pessoas em quem se possa confiar. Construiremos uma rede de cidades fechadas, cada uma com seus laboratórios, moradias e guarda, e juntas elas nos permitirão conduzir mais uma pesquisa ao mesmo tempo."
+ },
  "PUSSR_northern_logistics": {
   "src": "fb554227d4",
   "text": "Logística do Norte"
  },
+ "PUSSR_northern_logistics_desc": {
+  "src": "28b9f43789",
+  "text": "Os portos, a madeira e o níquel do Norte estão ligados ao resto do país por um único ramal da ferrovia de Murmansk. Vamos reforçá-lo, construir ramais de acesso, criar uma central de abastecimento e proteger Murmansk com defesa antiaérea."
+ },
  "PUSSR_far_east_logistics": {
   "src": "3f1eb5cd6e",
   "text": "Logística do Extremo Oriente"
+ },
+ "PUSSR_far_east_logistics_desc": {
+  "src": "2b11726e15",
+  "text": "Pela Transiberiana, rumo ao leste, seguem trens militares com reforços para as guarnições da região do Amur e cargas para a Frota do Pacífico. Aumentaremos a capacidade da linha principal, construiremos uma central de abastecimento em Albazino e ligaremos Khabarovsk por ferrovia a uma nova base naval no litoral. Das estações siberianas levaremos ramais até Kyzyl e Ulaanbaatar."
  },
  "PUSSR_rail_volkhov_murmansk_tt": {
   "src": "180b0c4f71",
@@ -66,6 +98,10 @@
  "PUSSR_central_asia_logistics": {
   "src": "372f2b480e",
   "text": "Logística da Ásia Central"
+ },
+ "PUSSR_central_asia_logistics_desc": {
+  "src": "a509812fd1",
+  "text": "O algodão, o petróleo e o minério da Ásia Central precisam seguir para o oeste mais depressa, e as tropas das fronteiras do sul precisam receber tudo o que for necessário. Construiremos centrais de abastecimento, estenderemos ferrovias no Turquemenistão, no Uzbequistão, na Quirguízia e no Cazaquistão e reforçaremos a ligação delas com a Sibéria."
  },
  "PUSSR_three_facilities_tt": {
   "src": "5ea712ccd7",

@@ -15,57 +15,165 @@
   "src": "ae5d350177",
   "text": "Anistia aos oficiais reprimidos"
  },
+ "PUSSR_officer_amnesty_desc": {
+  "src": "e4e16d7da3",
+  "text": "Milhares de comandantes foram fuzilados ou estão nos campos de prisioneiros, e os que continuam em liberdade têm medo de tomar qualquer decisão: um fracasso numa ordem pode custar a vida. Um exército em que o comandante não ousa comandar não é capaz de lutar. Libertaremos os condenados injustamente, devolveremos a eles suas patentes e seus postos nas fileiras, e diremos com franqueza aos que ficaram: o comandante que errar em combate será julgado por seus companheiros de armas, e não pela NKVD."
+ },
+ "PUSSR_officer_amnesty_tt": {
+  "src": "8e3b1faaf4",
+  "text": "Modifica §Y$SOV_the_red_army_dynamic_modifier$§! em: \nExperiência de exército obtida: §G+5%§! \nOrganização de divisão: §G+5%§!\nMaestria de doutrina terrestre obtida: §G+5%§!\n"
+ },
  "PUSSR_doctrine_review": {
   "src": "e4fe8a78db",
   "text": "Revisão da doutrina e da mobilização"
+ },
+ "PUSSR_doctrine_review_desc": {
+  "src": "46907904c3",
+  "text": "Os planos de mobilização e os regulamentos foram escritos para outra guerra. Vamos revisá-los à luz dos exercícios e dos dados de inteligência: quantos homens podemos convocar, como treiná-los e o que ensinar aos comandantes, para que um exército de setecentas e cinquenta mil baionetas deixe de ser uma multidão e se torne uma arma."
+ },
+ "PUSSR_doctrine_review_tt": {
+  "src": "055428e711",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nExperiência de exército obtida: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nMaestria de doutrina terrestre obtida: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_unity_of_command": {
   "src": "1bfee4f0f1",
   "text": "Estabelecimento do comando único no exército"
  },
+ "PUSSR_unity_of_command_desc": {
+  "src": "2d9fa0efb9",
+  "text": "O duplo comando do comandante e do comissário vai minando o exército aos poucos: toda ordem precisa ser combinada, e a responsabilidade, dividida. O comandante receberá plenos poderes, e os oficiais políticos o ajudarão em vez de vigiá-lo."
+ },
+ "PUSSR_unity_of_command_tt": {
+  "src": "cae6c520ad",
+  "text": "Modifica §Y$SOV_politicized_military$§! em: \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10%§! \nCusto das doutrinas: §G-10%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10%§!\n"
+ },
  "PUSSR_study_british_experience": {
   "src": "361a0f4c59",
   "text": "Estudar a experiência britânica"
+ },
+ "PUSSR_study_british_experience_desc": {
+  "src": "9cbba2b0f7",
+  "text": "Os britânicos têm experiência em guerras coloniais, operações anfíbias e planejamento minucioso. Enviaremos observadores, traduziremos os regulamentos deles e veremos o que pode nos ser útil."
+ },
+ "PUSSR_study_british_experience_tt": {
+  "src": "5fccf0a986",
+  "text": "Adiciona ou modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_study_american_experience": {
   "src": "7bd63e7fb8",
   "text": "Estudar a experiência americana"
  },
+ "PUSSR_study_american_experience_desc": {
+  "src": "1c625128ed",
+  "text": "Os americanos são os melhores em abastecer um exército: depósitos, caminhões, estradas, organização da produção. Temos muito a aprender com eles."
+ },
+ "PUSSR_study_american_experience_tt": {
+  "src": "e981754827",
+  "text": "Adiciona ou modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10%§!\n"
+ },
  "PUSSR_study_german_experience": {
   "src": "dfe3f374ff",
   "text": "Estudar a experiência alemã"
+ },
+ "PUSSR_study_german_experience_desc": {
+  "src": "f43cb8d8d6",
+  "text": "O Estado-Maior General alemão é uma escola da qual toda a Europa aprende: a cooperação entre tanques, infantaria e aviação, a disciplina rigorosa e a iniciativa dos comandantes subalternos."
+ },
+ "PUSSR_study_german_experience_tt": {
+  "src": "a3235de7ff",
+  "text": "Adiciona ou modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\n"
  },
  "PUSSR_study_japanese_experience": {
   "src": "390af8f393",
   "text": "Estudar a experiência japonesa"
  },
+ "PUSSR_study_japanese_experience_desc": {
+  "src": "ea3edc37b1",
+  "text": "O exército japonês se recupera rapidamente e suporta privações diante das quais outros recuam. Estudaremos como treina seus soldados e completa os efetivos de suas unidades."
+ },
+ "PUSSR_study_japanese_experience_tt": {
+  "src": "c4c185b96d",
+  "text": "Adiciona ou modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n"
+ },
  "PUSSR_new_army_doctrine": {
   "src": "5492c09f4b",
   "text": "Desenvolvimento de uma nova doutrina do exército"
+ },
+ "PUSSR_new_army_doctrine_desc": {
+  "src": "5c10ee67d0",
+  "text": "Os exercícios segundo métodos estrangeiros revelaram os pontos fracos de nossa doutrina atual. Em compensação, os comandantes demonstraram a alta eficácia de táticas e estratégias estrangeiras nos exercícios de combate. Chegou a hora de levar em conta toda a experiência acumulada e adotar uma nova doutrina de armas combinadas."
  },
  "PUSSR_exercises_two_tt": {
   "src": "4637beeb98",
   "text": "Foram realizados pelo menos §Y2§! jogos de guerra no estilo estrangeiro"
  },
+ "PUSSR_need_manpower_1200_tt": {
+  "src": "3e051b6d8b",
+  "text": "Pelo menos §Y1,2 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
+ },
+ "PUSSR_need_manpower_1500_tt": {
+  "src": "58cb50e347",
+  "text": "Pelo menos §Y1,5 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
+ },
+ "PUSSR_new_army_doctrine_tt": {
+  "src": "9553e1a68a",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nMaestria de doutrina terrestre obtida: §G+5%§!\nA Grande Doutrina Terrestre será revisada; Georgy Zhukov se tornará especialista na doutrina escolhida\n"
+ },
+ "PUSSR_army_reorganisation_desc": {
+  "src": "2a1e12fd6c",
+  "text": "Após sintetizar a experiência única dos exercícios conjuntos com especialistas estrangeiros e aprovar com base nela uma nova doutrina de campo, o Comissariado do Povo da Defesa passa a reformular por completo todo o sistema de preparação de combate do Exército Vermelho. Nas academias e escolas militares, os programas de ensino são totalmente reescritos, deixando de lado os dogmas ultrapassados da guerra de posições do passado em favor dos princípios modernos de manobra, cooperação de fogo e flexibilidade tática. Os novos regulamentos são implantados obrigatoriamente em todas as unidades de linha, das fronteiras ocidentais ao Extremo Oriente, e uma sucessão ininterrupta de grandes manobras distritais permite testar a estrutura de comando renovada em condições o mais próximas possível de uma grande guerra."
+ },
+ "PUSSR_army_reorganisation_tt": {
+  "src": "cc0181c9b1",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nMaestria de doutrina terrestre obtida: §G+5%§! \nCusto do projeto da unidade de infantaria: §G-10%§! \nCusto do projeto da unidade de artilharia: §G-10%§!\n"
+ },
  "PUSSR_junior_officer_courses": {
   "src": "81e5c9c122",
   "text": "Cursos para oficiais subalternos"
+ },
+ "PUSSR_junior_officer_courses_desc": {
+  "src": "1e42ae21fd",
+  "text": "A nova doutrina só é capaz de vencer quando o comandante de pelotão e de companhia sabe tomar decisões por conta própria no caos do combate, sem esperar por diretrizes de cima. Por todo o país se estende uma rede de cursos intensivos para o oficialato subalterno, que absorveu o que há de melhor na experiência mundial: a escola alemã de iniciativa tática no terreno, os padrões americanos de radiocomunicação, de chamada de fogo de morteiros e de organização do abastecimento em campanha, além da comprovada prática soviética de estreita cooperação da infantaria com os meios de reforço designados. Nos campos de treinamento, os tenentes aprendem a pensar de forma não convencional, a reorganizar de imediato a formação de combate quando se perde o contato com o quartel-general e a administrar com competência cada caixa de munição e cada guarnição de morteiro, transformando o escalão inferior do Exército Vermelho na principal força de choque do exército."
  },
  "PUSSR_combined_arms": {
   "src": "2423f6e6e5",
   "text": "Armas combinadas"
  },
+ "PUSSR_combined_arms_desc": {
+  "src": "4a9fc640cc",
+  "text": "A vitória na guerra moderna é impossível sem o trabalho harmonioso de todos os elos do exército, como um único organismo de combate em que infantaria, tanques, artilharia e aviação de ataque agem segundo um plano comum e uma única rede de rádio. O novo programa de preparação de combate derruba as antigas barreiras entre as armas e ensina comandantes de todos os níveis a sincronizar ataques de fogo, avanços dos tanques e apoio aéreo com precisão de minutos. Nas últimas manobras de armas combinadas destacou-se em especial um comandante promissor de corpo de cavalaria mecanizada, Konstantin Rokossovsky, cuja brilhante capacidade de coordenar forças distintas no campo de batalha foi muito elogiada pela direção do Comissariado do Povo da Defesa e lhe rendeu um convite para dar um curso de palestras aos oficiais superiores na Academia do Estado-Maior General."
+ },
+ "PUSSR_combined_arms_tt": {
+  "src": "b2114fc345",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\nKonstantin Rokossovsky fica disponível como conselheiro\n"
+ },
  "PUSSR_special_operations_directorate": {
   "src": "2865dcc98c",
   "text": "Diretoria de Operações Especiais"
+ },
+ "PUSSR_special_operations_directorate_desc": {
+  "src": "f4886cecee",
+  "text": "Sabotadores, batedores e grupos de assalto devem se subordinar a uma única diretoria: treinamento comum, tarefas comuns, contabilidade comum dos troféus de guerra. O equipamento capturado na retaguarda inimiga irá para as nossas unidades."
  },
  "PUSSR_political_instructors": {
   "src": "d49e2f9bf9",
   "text": "Instrutores políticos de preparação de combate"
  },
+ "PUSSR_political_instructors_desc": {
+  "src": "679d5ad23a",
+  "text": "Para superar o antigo abismo entre a educação política e o verdadeiro preparo de combate, a instituição dos comissários militares é remodelada segundo o modelo dos rígidos instrutores de treinamento americanos. Nos campos de treinamento, os instrutores políticos passam a temperar pessoalmente os recrutas com exercícios exaustivos e pressão psicológica em condições o mais próximas possível das de combate, ao mesmo tempo que incluem no programa das aulas os fundamentos da teoria crítica. Em vez da memorização mecânica dos regulamentos, os soldados aprendem a analisar a natureza de classe da guerra, a descobrir os pontos fracos nas doutrinas dos exércitos imperialistas e a pensar de forma não convencional em situações críticas, transformando cada companhia num organismo coeso, ideologicamente temperado e taticamente flexível."
+ },
+ "PUSSR_political_instructors_tt": {
+  "src": "3ba4d3c40e",
+  "text": "Modifica §Y$SOV_politicized_military$§! em: \nCusto das doutrinas: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nAvanço: §G+5%§!\n"
+ },
  "PUSSR_seven_campaigns_tt": {
   "src": "1142a97b19",
   "text": "Foram realizadas pelo menos §Y7§! campanhas de propaganda"
+ },
+ "PUSSR_politicized_army_dynamic_modifier_desc": {
+  "src": "9ad6efd33b",
+  "text": "A preparação política trabalha para fortalecer a capacidade de combate. Os comissários se subordinam aos comandantes militares em todos os níveis. A principal função dos comissários passa a ser a preparação psicológica para as condições de combate, o desenvolvimento da iniciativa e a compreensão da teoria social crítica no nível dos membros do Partido."
  },
  "PUSSR_lessons_of_war_dynamic_modifier": {
   "src": "9ba8ba031c",
@@ -87,65 +195,149 @@
   "src": "03e556535b",
   "text": "Exercícios no estilo estrangeiro"
  },
+ "PUSSR_army_exercises_category_desc": {
+  "src": "64bdd41500",
+  "text": "Cada exército estrangeiro prepara a ofensiva, organiza o rompimento e lança as reservas em combate à sua maneira. Nas manobras, nossos comandantes testarão os métodos estudados no exterior e os compararão com o que prescrevem os nossos regulamentos. A análise dos exercícios mostrará quais normas vale a pena rever e que experiência tomar como base da nova doutrina de armas combinadas."
+ },
  "PUSSR_exercise_british": {
   "src": "a34861601f",
   "text": "Realizar exercícios no estilo britânico"
+ },
+ "PUSSR_exercise_british_desc": {
+  "src": "0b655c2893",
+  "text": "Conseguirão três divisões iniciar a ofensiva na mesma hora se cada uma tem o seu próprio caminho até as posições de partida? Os instrutores britânicos pedirão aos comandantes que desdobrem os mapas e acertem os relógios."
  },
  "PUSSR_exercise_american": {
   "src": "cc2b96d3ce",
   "text": "Realizar exercícios no estilo americano"
  },
+ "PUSSR_exercise_american_desc": {
+  "src": "002530be4c",
+  "text": "Como medir o poder de fogo de um regimento: pelo número de seus canhões ou pela blindagem que eles são capazes de perfurar? Os instrutores americanos propõem adiar a discussão até o fim dos tiros e examinar juntos os alvos."
+ },
  "PUSSR_exercise_german": {
   "src": "2b8da254bb",
   "text": "Realizar exercícios no estilo alemão"
+ },
+ "PUSSR_exercise_german_desc": {
+  "src": "86c317467d",
+  "text": "Quando lançar os tanques em combate e como distribuí-los: reuni-los num único \"punho\" ou designar alguns a cada unidade? Os instrutores alemães prometem mostrar a resposta nas manobras."
  },
  "PUSSR_exercise_japanese": {
   "src": "85be90fa1b",
   "text": "Realizar exercícios no estilo japonês"
  },
+ "PUSSR_exercise_japanese_desc": {
+  "src": "5030d665e4",
+  "text": "O que será da ofensiva se as companhias da vanguarda perderem o fôlego no meio do caminho? Nos exercícios japoneses, um árbitro declarará uma das companhias fora de combate e cronometrará quanto tempo a reserva leva para substituí-la."
+ },
  "PUSSR_army_exercises_dynamic_modifier": {
   "src": "6d9b47e8a2",
   "text": "Exercícios do exército"
+ },
+ "PUSSR_exercise_british_run_tt": {
+  "src": "27d0d80bfc",
+  "text": "Durante os exercícios, §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\n[ENG.GetName] recebe o mesmo número de fábricas por esse período (no mínimo uma)\n"
+ },
+ "PUSSR_exercise_american_run_tt": {
+  "src": "1c27f40772",
+  "text": "Durante os exercícios, §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\n[USA.GetName] recebe o mesmo número de fábricas por esse período (no mínimo uma)\n"
+ },
+ "PUSSR_exercise_german_run_tt": {
+  "src": "da10ec4ee5",
+  "text": "Durante os exercícios, §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\n[GER.GetName] recebe o mesmo número de fábricas por esse período (no mínimo uma)\n"
+ },
+ "PUSSR_exercise_japanese_run_tt": {
+  "src": "22dce49f5a",
+  "text": "Durante os exercícios, §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\n[JAP.GetName] recebe o mesmo número de fábricas por esse período (no mínimo uma)\n"
+ },
+ "PUSSR_exercise_british_low_tt": {
+  "src": "a2c5ba8872",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: velocidade de planejamento §G+10%§!\n"
+ },
+ "PUSSR_exercise_american_low_tt": {
+  "src": "6a5aa9f0d8",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: perfuração §G+10%§!\n"
  },
  "PUSSR_exercise_german_low_tt": {
   "src": "1f218edb1e",
   "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: avanço §G+10%§!\n"
  },
+ "PUSSR_exercise_japanese_low_tt": {
+  "src": "e77dad0e72",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: proporção de reforços §G+3%§!\n"
+ },
  "pussr.500.t": {
   "src": "82b2084066",
   "text": "Nova doutrina do exército"
+ },
+ "pussr.500.d": {
+  "src": "6b27b0f1a8",
+  "text": "O estado-maior concluiu o trabalho sobre a nova doutrina e preparou várias alternativas. Nosso exército não pode ser tudo ao mesmo tempo, por isso nossa decisão determinará em que faremos a aposta principal: o planejamento de operações em larga escala, a condução de uma \"guerra de manobra\" com a cooperação entre as armas, a ênfase em aumentar o poder de fogo ou a realização de grandes operações de armas combinadas. Durante os exercícios, o talento do general Zhukov para o comando brilhou de forma notável. A ele será confiada a elaboração da nova doutrina."
  },
  "pussr.500.a": {
   "src": "8a473ad2af",
   "text": "Grande plano de batalha"
  },
+ "PUSSR_ev500_a_tt": {
+  "src": "6ca2fb1d8f",
+  "text": "A Grande Doutrina Terrestre será substituída por §Y\"Grande plano de batalha\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
  "pussr.500.b": {
   "src": "7794ef1090",
   "text": "Guerra de manobra"
+ },
+ "PUSSR_ev500_b_tt": {
+  "src": "7bb7cc3f60",
+  "text": "A Grande Doutrina Terrestre será substituída por §Y\"Guerra de manobra\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
  },
  "pussr.500.c": {
   "src": "1ef1b22b04",
   "text": "Poder de fogo superior"
  },
+ "PUSSR_ev500_c_tt": {
+  "src": "f3977c5d3d",
+  "text": "A Grande Doutrina Terrestre será substituída por §Y\"Poder de fogo superior\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
  "pussr.500.e": {
   "src": "92b9019423",
   "text": "Aprimorar o ataque em massa"
+ },
+ "PUSSR_ev500_e_tt": {
+  "src": "685809098d",
+  "text": "O ataque em massa continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro.\n"
  },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Relatório dos exercícios"
  },
+ "pussr.501.d": {
+  "src": "c714df8a2f",
+  "text": "Durante as manobras táticas perto de Pskov, o avanço do grupo \"Vermelho\" estancou diante da defesa em profundidade dos \"Azuis\", quando os ataques diurnos, lançados em marcha, davam de cara com um denso fogo de barragem e campos minados. Aplicando o novo método de preparação de estado-maior, o capitão Volkov, chefe do estado-maior de um regimento de fuzileiros, organizou um reconhecimento detalhado das linhas, elaborou um cronograma de cooperação minuto a minuto e, sob o manto da noite, conduziu discretamente os batalhões de assalto por passagens desminadas pelos sapadores. Ao amanhecer, rigorosamente em fases conforme o plano, a infantaria, apoiada por tanques pesados e artilharia, tomou com rapidez as alturas-chave e se entrincheirou de imediato, frustrando o contra-ataque das reservas \"Azuis\" e garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os especialistas militares britânicos convidados elogiaram muito a disciplina das tropas e a precisão com que o plano de estado-maior foi executado, destacando o exemplar entrosamento de todas as armas. Os exercícios levaram a reconhecer que a antiga prática de ataques precipitados, sem reconhecimento, preparação de engenharia e coordenação adequados, leva a perdas injustificadas e à perda de ritmo. A partir de agora, o treinamento do Exército Vermelho passa para o planejamento de operações em estado-maior mais aprofundado, a prática de ações noturnas, a estreita articulação da infantaria com os sapadores e os tanques pesados de apoio e a rápida fortificação por engenharia das linhas conquistadas. Além disso, as marchas noturnas e a transposição de obstáculos durante as manobras permitiram identificar uma série de falhas de projeto e planejar melhorias no equipamento de infantaria e engenharia — em particular, nos instrumentos de orientação noturna, nos meios de comunicação no nível de batalhão e na blindagem dos veículos de assalto."
+ },
  "pussr.501.a": {
   "src": "9d9396a4f3",
   "text": "O exército funciona como um relógio!"
+ },
+ "pussr.502.d": {
+  "src": "4a1ab1e317",
+  "text": "Durante as manobras de artilharia e fuzilaria perto de Luga, o ataque do grupo \"Vermelho\" sufocou diante da profunda zona fortificada dos \"Azuis\", quando a tentativa de romper a defesa com a tradicional barragem de fogo prolongada apenas revelou a direção do golpe e permitiu ao inimigo trazer reservas. Agindo segundo o novo método, o chefe de artilharia da divisão, major Sokolov, redirecionou instantaneamente, por rádio, a partir dos observadores avançados, todos os grupos de artilharia e as baterias de morteiros adicionais, descarregando uma salva simultânea, de várias distâncias, sobre o ponto-chave da defesa dos \"Azuis\". A súbita tempestade de fogo suprimiu por completo, em poucos minutos, as baterias e o quartel-general dos defensores, permitindo que a infantaria e os tanques dos \"Vermelhos\" ocupassem as posições praticamente sem perdas, com o fornecimento ininterrupto de munição por transporte motorizado.\n\nNa análise a portas fechadas, os especialistas militares americanos convidados elogiaram muito a precisão dos cálculos e o entrosamento do trabalho dos artilheiros, destacando a organização exemplar do fogo de destruição. Os exercícios levaram a reconhecer que a antiga prática de preparação de artilharia padronizada por áreas e de um sistema de suprimento inflexível, sobrecarregado de comboios de carroças, leva a um desperdício colossal de projéteis e ao fracasso do ritmo da ofensiva. A partir de agora, o treinamento do Exército Vermelho passa para o controle centralizado do fogo a partir dos chamados dos observadores avançados, a máxima dotação de meios de apoio às tropas e a criação de serviços de retaguarda motorizados. Além disso, o tiro intenso e as marchas durante as manobras permitiram identificar uma série de falhas técnicas e planejar melhorias no projeto dos canhões e dos tratores de artilharia — em particular, no aumento da durabilidade dos canos, na simplificação dos dispositivos de pontaria e na unificação dos componentes do trem de rolamento para acelerar o reparo em campanha."
  },
  "pussr.502.a": {
   "src": "769eb5e850",
   "text": "Lutamos com aço, não com homens!"
  },
+ "pussr.503.d": {
+  "src": "b6b255d5e3",
+  "text": "Durante as manobras perto de Bobruysk, o grupo atacante dos \"Vermelhos\" atolou sob o denso fogo da defesa antitanque dos \"Azuis\", sofrendo perdas ao tentar um ataque frontal na mesma linha da infantaria. Contrariando as instruções anteriores, o comandante da 2ª companhia de tanques, primeiro-tenente Gromov, reuniu por rádio os pelotões em uma única cunha de choque, desgarrou-se das linhas de fuzileiros deitados no chão e, em velocidade máxima, contornou o ponto de resistência pelo flanco. Rompendo velozmente até a retaguarda dos \"Azuis\" com o apoio de bombardeiros de mergulho, a companhia arrasou o quartel-general da divisão e cortou as linhas de comunicação, paralisando o comando do inimigo e garantindo aos \"Vermelhos\" uma vitória antecipada.\n\nNa análise a portas fechadas, os especialistas alemães convidados deram à ação dos tanquistas a mais alta avaliação, destacando a execução exemplar de um avanço em profundidade. Os resultados das manobras levaram a reconhecer que a antiga dispersão dos tanques entre as unidades de fuzileiros lhes tira a principal vantagem: a velocidade e o poder de choque. A partir de agora, o treinamento do Exército Vermelho passa para o emprego maciço de formações de tanques, o equipamento de todos os veículos com rádio, a estreita cooperação com a infantaria motorizada e a aviação, bem como o incentivo à iniciativa dos comandantes no local. Além disso, a exploração rigorosa do equipamento durante os exercícios permitiu identificar pontos fracos e planejar modificações concretas no projeto dos próprios tanques — em particular, na melhoria da visibilidade, na ergonomia da torre e na confiabilidade do trem de rolamento em altas velocidades."
+ },
  "pussr.503.a": {
   "src": "30fd10fbb8",
   "text": "Reunimos os tanques em \"punhos\"!"
+ },
+ "pussr.504.d": {
+  "src": "eac740d919",
+  "text": "Durante as manobras de campo no Primorsky Krai, o ataque do grupo \"Vermelho\" esteve prestes a fracassar: por causa da lama e dos ataques aéreos simulados dos \"Azuis\", as colunas de suprimento ficaram para trás, e as tropas ficaram sem comida quente e sem munição para a artilharia pesada. Agindo segundo o novo método, o capitão Morozov, comandante de um batalhão de fuzileiros, pôs as unidades em estrita economia de cartuchos, organizou uma marcha noturna dissimulada pelas colinas, sem as carroças de suprimento, e infiltrou grupos de assalto nas junções da defesa dos \"Azuis\". Ao amanhecer, o batalhão se reagrupou com rapidez e, num súbito golpe corpo a corpo com granadas, tomou as alturas dominantes e os depósitos do inimigo, garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os instrutores militares japoneses convidados elogiaram muito a resistência, a firmeza e o ímpeto ofensivo dos soldados, destacando a velocidade exemplar do reagrupamento em condições difíceis. Os exercícios levaram a reconhecer que a dependência excessiva das unidades de uma retaguarda pesada e a espera pela chegada de suprimentos tolhem a iniciativa e privam as tropas de mobilidade. A partir de agora, o treinamento do Exército Vermelho é complementado por um condicionamento físico reforçado do pessoal, pelo ensino de ações totalmente isoladas das bases de suprimento, pela prática de assaltos noturnos e pela formação de um espírito de combate elevadíssimo, que permita aos soldados virar o rumo da batalha mesmo diante de grave escassez de recursos. Além disso, a marcha de vários dias por terreno acidentado durante as manobras permitiu identificar uma série de falhas de projeto e planejar melhorias no armamento e no equipamento da infantaria — em particular, na redução do peso da munição transportada, no aumento da confiabilidade das granadas de mão na umidade e na melhoria da ergonomia do equipamento de marcha do soldado."
  },
  "pussr.504.a": {
   "src": "a96bcdf9a0",

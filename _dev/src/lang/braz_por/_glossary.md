@@ -135,6 +135,51 @@ decisão…», «Custo da decisão: …»). Куски скрипта (`[...]`, 
 | Улан-Батор | Ulaanbaatar | ваниль `STATE_330` |
 | города и регионы (рельсы) | Volkhov, Murmansk, Khabarovsk, Bratsk, Tannu Tuva, Buriácia, Ulaanbaatar, Krasnoyarsk, Irkutsk, Chita, Birobidjan, Tashkent, Alma-Ata, Omsk, Semipalatinsk; регионы Onega и Asgabate | ваниль (`state_names_l_braz_por.yml`) |
 
+## Дополнено после перевода порций (15.12.2026; слова из отчётов переводчиков)
+
+| По-русски | Перевод | Откуда или почему так |
+|---|---|---|
+| Наркомат обороны | Comissariado do Povo da Defesa | ваниль «Comissariado do Povo da Indústria de Defesa» |
+| Совнарком | Conselho de Comissários do Povo | ваниль |
+| Совет Министров | Conselho de Ministros | ваниль |
+| Генеральный секретарь / глава партии | secretário-geral | ваниль |
+| Секретариат по политической работе | Secretariado de Trabalho Político | наш, в паре с «Secretário de Trabalho Político» |
+| Председатель Политбюро | Presidente do Politburo | наш |
+| Лубянка / чекисты / обком | Lubianka / tchekistas / comitê regional | наш |
+| зиновьевцы / бухаринцы / троцкисты / сталинисты | zinovievistas / bukharinistas / trotskistas / stalinistas; в названиях судов — как в ванильных фокусах («centro terrorista Zinovyevita») | ваниль / наш |
+| Иосиф Сталин (полное имя) | Iosif Stalin | ваниль `SOV_iosif_stalin` |
+| имена в подсказках | Zinovyev, Kamenev, Smirnov, Sokolnikov, Shlyapnikov, Radek, Smilga, Preobrazhensky, Ryutin, Ustryalov, Rykov, Litvinov, Kirov | ваниль |
+| Красная армия / РККА | Exército Vermelho | ваниль |
+| Красный флот (имя собственное) | Frota Vermelha | наш |
+| «Красные» / «Синие» (манёвры) | "Vermelhos" / "Azuis" | наш |
+| Совет экономической взаимопомощи (полностью) | Conselho para Assistência Econômica Mútua (COMECON) | в ваниле нет; в связном тексте с аббревиатурой в скобках |
+| альянс | facção — когда речь о механике фракции (ваниль `FACTION`); «aliança» — только в свободной прозе и обращениях | ваниль / наш |
+| марионетка / субъект (подчинённая страна) | fantoche / súdito | ваниль |
+| хозрасчёт | autonomia financeira (не «autofinanciamento») | наш |
+| вредители | sabotadores (не «destruidores») | наш |
+| гранты | subsídios | наш, как в названии `PUSSR_science_culture_grants` |
+| ведомство | ministério (прил. «ministeriais») | наш |
+| налоговые каникулы | isenção fiscal temporária | наш |
+| Севастополь | Sevastopol | ваниль |
+| экспериментальный комплекс (ванильный) | instalação de engenharia naval (морской), instalação de guerra terrestre (наземной войны); наши комплексы — «complexo» | ваниль |
+| Прирост опыта армии | Experiência de exército obtida | ваниль `MODIFIER_XP_GAIN_ARMY_FACTOR` |
+| прирост освоения доктрины | ganho de maestria da doutrina (terrestre / aérea / naval) | ваниль «Ganho de maestria de …» |
+| Скорость пополнения / планирования | proporção de reforços / velocidade de planejamento | ваниль |
+| Главная армейская доктрина / подчинённая | Grande Doutrina Terrestre / subdoutrina | ваниль |
+| «Модифицирует X следующим образом:» | «Modifica X em:» (для имён женского рода, где «será alterado» не годится) | ваниль `SOV_modify_fyp_ns_intro` |
+| млн (в подсказках с числом) | mi | наш |
+| штаб (войсковой) / Генеральный штаб | quartel-general / Estado-Maior General | ваниль |
+| политработник / политрук | oficial político / instrutor político | наш |
+| сестра (районная) / участковый врач | enfermeira / médico da área | наш |
+| диспетчер | despachante | наш |
+| пакт о ненападении | pacto de não agressão | ваниль |
+| Мировая Революция | Revolução Mundial | ваниль |
+| совхоз / машинно-тракторные станции | fazenda estatal / Estações de Máquinas e Tratores | наш |
+| фабричные комитеты | comitês de fábrica | наш |
+| Приамурье / Приморье | região do Amur / Primorsky Krai | ваниль |
+| Туркмения / Узбекистан / Киргизия / Казахстан | Turquemenistão / Uzbequistão / Quirguízia / Cazaquistão | ваниль |
+| Монгольская Народная Республика | República Popular da Mongólia | ваниль |
+
 ## Решения Бориса для португальского (15.12.2026)
 
 Язык — бразильский, как в ванильной бразильской игре (папка `braz_por`; европейского португальского у игры нет): к игроку на

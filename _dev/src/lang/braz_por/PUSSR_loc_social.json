@@ -3,41 +3,85 @@
   "src": "fa7a4861eb",
   "text": "Sociedade de Solidariedade"
  },
+ "PUSSR_society_of_solidarity_desc": {
+  "src": "89a7ed7892",
+  "text": "Um dos principais objetivos do comunismo é superar a alienação. A alienação do ser humano em relação ao outro, do trabalhador em relação ao produto do trabalho e ao consumidor, e do consumidor em relação ao produtor. Construiremos uma sociedade em que cada pessoa se sinta incluída, protegida e livre. Para isso, precisamos vencer a discriminação, ampliar as liberdades acessíveis e desenvolver uma educação humanística e socialista."
+ },
  "PUSSR_gender_equality": {
   "src": "0928910552",
   "text": "Igualdade de gênero"
+ },
+ "PUSSR_gender_equality_desc": {
+  "src": "e87a177be4",
+  "text": "Não basta simplesmente editar uma lei sobre a igualdade entre homens e mulheres. É preciso eliminar as vulnerabilidades na experiência da mulher: instituir proteção contra a violência doméstica, conceder licença parental obrigatória, parte da qual deve ser tirada pelo pai (assim, homem e mulher serão iguais perante o empregador), simplificar o divórcio, legalizar o aborto, suprimir as restrições à escolha da profissão, instituir cotas para mulheres em cargos de direção e ainda organizar cursos do Partido de economia doméstica para homens — toda a economia soviética pertence ao povo, e o povo deve sentir a igualdade de oportunidades."
  },
  "PUSSR_democratise_trade_unions": {
   "src": "1d31a9a152",
   "text": "Democratização dos sindicatos"
  },
+ "PUSSR_democratise_trade_unions_desc": {
+  "src": "59aa5371c7",
+  "text": "Os sindicatos se tornam organizações não governamentais e sem fins lucrativos. E, junto com as estruturas da Academia de Ciências da URSS, indicam candidatos à câmara alta do Supremo Soviético da URSS — a Câmara dos Profissionais. A filiação aos sindicatos é voluntária, os sindicatos têm direito de greve, e o empregador não pode impedir os trabalhadores de se filiarem a eles."
+ },
  "PUSSR_fight_ethnic_discrimination": {
   "src": "51e4dcebd1",
   "text": "Combate à discriminação étnica"
+ },
+ "PUSSR_fight_ethnic_discrimination_desc": {
+  "src": "4da78482a8",
+  "text": "Não existem povos \"inferiores\" e \"superiores\", \"desenvolvidos\" e \"atrasados\". Qualquer pessoa é capaz de dominar as conquistas do progresso científico e tecnológico, se for ensinada e receber os recursos materiais. E as diferenças de cultura e de tradições podem guardar conhecimentos ocultos sobre a organização da economia e a adaptação ao meio ambiente. Por fim, as diferenças culturais tornam a vida da pessoa soviética mais rica e a convivência mais interessante. Isso vale tanto para as diferenças entre nações quanto para as diferenças de raça. As novas leis permitirão recorrer à Justiça contra a discriminação: no trabalho, no cotidiano e na mídia."
  },
  "PUSSR_humanities_education_reform": {
   "src": "743d8d396e",
   "text": "Reforma da educação em humanidades"
  },
+ "PUSSR_humanities_education_reform_desc": {
+  "src": "941e5468e5",
+  "text": "Nas escolas, nas escolas técnicas e nas universidades serão ensinadas as ciências sociais. Junto às instituições de ensino haverá psicólogos para consultas individuais e uma disciplina prática de psicologia social. Que os cidadãos soviéticos aprendam, desde os bancos escolares, a teoria social crítica e adquiram habilidades para construir amizades, resolver conflitos e exercer liderança. É claro que o desenvolvimento do sistema de educação exigirá investimentos, mas eles valem a pena."
+ },
  "PUSSR_freedom_of_conscience": {
   "src": "8783a7ec48",
   "text": "Liberdade de consciência"
+ },
+ "PUSSR_freedom_of_conscience_desc": {
+  "src": "6d847dc891",
+  "text": "O Partido continua aderindo ao ateísmo científico, mas a conversão forçada não é o nosso método. Em vez disso, o Partido intensificará a luta pela hegemonia cultural por meio de pesquisas nas ciências sociais, do ensino nas escolas e das aulas do Partido. Qualquer fé que não seja o ateísmo científico é motivo de expulsão do Partido e priva do direito de ser eleito para os órgãos do poder representativo e de ocupar cargos públicos. Mas as instituições religiosas continuarão funcionando, e as confissões mantêm o direito de pregar e de se expressar. E junto ao Supremo Soviético funcionará um Conselho da Fé, para o qual serão eleitos representantes de todas as confissões da URSS, com fins consultivos."
  },
  "PUSSR_freedom_of_the_press": {
   "src": "2bf262cead",
   "text": "Liberdade de imprensa"
  },
+ "PUSSR_freedom_of_the_press_desc": {
+  "src": "f6242d6c61",
+  "text": "Permitiremos o funcionamento de meios de comunicação privados, inclusive com financiamento estrangeiro. O Conselho de Ministros, chefiado pelo Politburo, conserva a função de regular os temas e o tom das manifestações, e o financiamento estrangeiro da mídia passa a ter limites."
+ },
  "PUSSR_cultural_hegemony": {
   "src": "3c987e81e7",
   "text": "Luta pela hegemonia cultural"
+ },
+ "PUSSR_cultural_hegemony_desc": {
+  "src": "b16dedc4e0",
+  "text": "Estruturaremos o trabalho ideológico segundo a teoria do camarada Gramsci. Ampliaremos o financiamento de pesquisas que ajudem a construir a sociedade comunista, organizaremos conferências internacionais científicas e industriais e expandiremos a transmissão da mídia estatal. Levaremos ao povo soviético e ao mundo inteiro as conquistas mais avançadas da ciência e ensinaremos as melhores formas de organizar a vida. Alcançaremos a vitória do comunismo não pela violência, mas pela demonstração das vantagens do nosso sistema soviético."
  },
  "PUSSR_factory_committees_law": {
   "src": "b6dd235b56",
   "text": "Lei dos comitês de fábrica"
  },
+ "PUSSR_factory_committees_law_desc": {
+  "src": "becce93017",
+  "text": "Toda empresa média e grande é obrigada a distribuir parte do lucro entre todos os seus funcionários: as médias, no mínimo 15% do lucro; as grandes, no mínimo 7% do lucro. Em todas as empresas médias e grandes são organizados comitês de fábrica, formados por trabalhadores que não ocupam cargos de direção. Os representantes dos comitês de fábrica integram obrigatoriamente o conselho de administração, com direito a voto nas decisões organizacionais e direito de veto nas decisões sobre falência e reestruturação das empresas. Os membros dos comitês de fábrica devem ser membros do Partido."
+ },
  "PUSSR_soviet_solidarity": {
   "src": "b47e6209a4",
   "text": "Solidariedade soviética"
+ },
+ "PUSSR_soviet_solidarity_desc": {
+  "src": "23aabae051",
+  "text": "O comunismo é quando a pessoa sente empatia e pensa em outra pessoa, seja qual for a sua ocupação. Transformaremos o lema em prática diária: combatendo a discriminação, ampliando as liberdades civis e desenvolvendo o ensino da teoria social crítica."
+ },
+ "PUSSR_solidarity_created_tt": {
+  "src": "3413bad53b",
+  "text": "Adiciona o espírito nacional §Y$PUSSR_soviet_solidarity$§!:\nPopulação recrutável: §G+1%§!"
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",
@@ -46,6 +90,18 @@
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
   "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Eficiência máxima de produção: §G+5%§!"
+ },
+ "PUSSR_solidarity_education_tt": {
+  "src": "69ccc0c3df",
+  "text": "$PUSSR_solidarity_intro$\nVelocidade de pesquisa: §G+4%§!\nCusto dos conselheiros políticos: §G-50%§!"
+ },
+ "PUSSR_solidarity_committees_tt": {
+  "src": "893d4bf46a",
+  "text": "$PUSSR_solidarity_intro$\nFator de fábricas de bens de consumo: §R+5%§!\nProdução das Fábricas: §G+5%§!\nProdução das docas: §G+5%§!"
+ },
+ "PUSSR_solidarity_press_tt": {
+  "src": "b8ff58a39e",
+  "text": "$PUSSR_solidarity_intro$\nInteligência civil para outros: §R+20%§!\nLimite mínimo de rendição: §G+10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "78ee2e82bd",
@@ -83,6 +139,10 @@
   "src": "117e977268",
   "text": "Desbloqueia a política de ocupação §Y$PUSSR_cultural_integration$§!"
  },
+ "PUSSR_cultural_integration_upgraded_tt": {
+  "src": "22d838ed31",
+  "text": "A política de ocupação §Y$PUSSR_cultural_integration$§! será alterada em:\nAlvo da resistência: §G-15%§!\nRecursos locais: §G+30%§!\nFábricas locais: §G+20%§!"
+ },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
   "text": "Todos os países: opinião sobre nós §G+40§!"
@@ -91,21 +151,41 @@
   "src": "4aa7dee230",
   "text": "Hegemonia cultural da URSS"
  },
+ "PUSSR_propaganda_requirement_not_met_tt": {
+  "src": "4cf06b006a",
+  "text": "§RAs campanhas de propaganda exigem a conclusão do foco§! \"§Y$PUSSR_society_of_solidarity$§!\"."
+ },
  "PUSSR_party_management_reform": {
   "src": "397886f43f",
   "text": "Reforma da gestão do Partido"
+ },
+ "PUSSR_party_management_reform_desc": {
+  "src": "d66fdbfc92",
+  "text": "O Politburo não deve conhecer a situação do país por meio de relatórios. Seus membros responderão pessoalmente aos pedidos das regiões, visitarão as tropas e organizarão o trabalho dos ministérios, e o agitprop contará esse trabalho a todo o país."
  },
  "PUSSR_wartime_protocols": {
   "src": "02cff864b8",
   "text": "Protocolos de trabalho em tempo de guerra"
  },
+ "PUSSR_wartime_protocols_desc": {
+  "src": "d5b9f75572",
+  "text": "Reuniremos a experiência das campanhas do Partido em protocolos para o caso de guerra: quem decide, quem responde e com que rapidez o Partido explica ao povo por que ele luta e o que a paz trará."
+ },
  "PUSSR_open_sessions": {
   "src": "da675f66ca",
   "text": "Instituir sessões abertas regulares"
  },
+ "PUSSR_open_sessions_desc": {
+  "src": "982193318b",
+  "text": "Para fortalecer o vínculo vivo entre o Partido e os trabalhadores e dissipar o clima de reserva nas altas esferas do poder, o Politburo introduz a prática de sessões abertas trimestrais. Operários comuns, camponeses das fazendas coletivas e representantes da imprensa serão admitidos a essas reuniões mediante inscrição prévia, o que tornará transparente a elaboração das decisões de Estado fundamentais e fará dos próprios cidadãos participantes plenos e bem informados da construção do socialismo."
+ },
  "PUSSR_secretary_intro": {
   "src": "b89eb1506d",
   "text": "O traço do personagem principal §Y$PUSSR_secretary_for_political_work$§! será alterado em:"
+ },
+ "PUSSR_secretary_3_tt": {
+  "src": "04b2fbb300",
+  "text": "$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\nCusto da oferta na conferência de paz: §G-10%§!"
  },
  "PUSSR_secretary_4_tt": {
   "src": "ce6a6ec1d7",
@@ -142,5 +222,9 @@
  "PUSSR_propaganda_ministry_disputes": {
   "src": "f733f6af62",
   "text": "O Politburo organiza o trabalho dos ministérios"
+ },
+ "PUSSR_propaganda_ministry_disputes_desc": {
+  "src": "11a29e11c0",
+  "text": "O Politburo e os ministérios examinam juntos as plantas e os prazos das obras, e o trabalho segue sem atrasos."
  }
 }

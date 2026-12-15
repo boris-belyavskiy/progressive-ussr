@@ -1,4 +1,12 @@
 {
+ "PUSSR_increase_aircraft_production_tt": {
+  "src": "f915769911",
+  "text": "$SOV_modify_airforce_ns_intro$ \n§YTodos os tipos de aeronaves§!: £production_cost Custo de produção: §G-10%§! \n\n"
+ },
+ "PUSSR_expand_aviation_institutes_tt": {
+  "src": "0f0f641168",
+  "text": "$SOV_modify_airforce_ns_intro$ \nPerda de experiência aérea ao ser morto: §G-15%§! \nGanho de experiência em treino aéreo: §G+5%§! \nChance de acidentes aéreos: §G-25%§! \nPenalidade de mau tempo: §G-10%§! \nGanho de maestria em doutrina aérea: §G+5%§! \n\n"
+ },
  "PUSSR_air_line_production": {
   "src": "5c8cf83fef",
   "text": "§YTodos os tipos de aeronaves§!: £production_cost custo de produção: §G-10%§!"
@@ -23,9 +31,17 @@
   "src": "f938622f07",
   "text": "Força aérea"
  },
+ "PUSSR_air_category_desc": {
+  "src": "4f142a5386",
+  "text": "Escolas de voo, bureaus de projetos e estados-maiores trabalham para que nossa força aérea possa fazer mais de uma coisa ao mesmo tempo."
+ },
  "PUSSR_diversify_air_force": {
   "src": "ab74582292",
   "text": "Diversificar a força aérea"
+ },
+ "PUSSR_diversify_air_force_desc": {
+  "src": "cd7bebb4f6",
+  "text": "Custo: 50 de poder político e 50 de experiência aérea. Após 90 dias, será possível escolher tanto o foco \"$SOV_ground_support$\" quanto o foco \"$SOV_long_range_aircraft$\"."
  },
  "PUSSR_cost_air_xp_50_pp_50_tooltip": {
   "src": "7e9ef2d006",

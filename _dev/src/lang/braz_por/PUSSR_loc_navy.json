@@ -1,15 +1,51 @@
 {
+ "PUSSR_expand_the_red_fleet_desc": {
+  "src": "76443e2451",
+  "text": "A marinha sempre foi um sustentáculo fiel da revolução, mas os duros anos da guerra civil e da ruína do pós-guerra nos deixaram muito atrás das principais potências navais. Agora, apoiando-se na indústria socialista fortalecida, a União Soviética inicia um vasto programa de construção naval, destinado a transformar a Frota Vermelha dos Operários e Camponeses em uma temível força oceânica, capaz de defender as fronteiras marítimas da pátria."
+ },
  "PUSSR_rebuild_the_far_eastern_fleet": {
   "src": "0216c973bf",
   "text": "Reconstruir a Frota do Pacífico"
+ },
+ "PUSSR_rebuild_the_far_eastern_fleet_desc": {
+  "src": "437e9d1cd5",
+  "text": "Se as frotas do Báltico e do Mar Negro permaneceram fiéis à revolução, o núcleo da antiga Frota do Pacífico foi levado ao exílio pelos almirantes do Exército Branco durante a guerra civil. Mas a ausência de navios obsoletos transformaremos em nossa maior vantagem: com o apoio de especialistas estrangeiros convidados, os estaleiros do Extremo Oriente serão ampliados, e de suas carreiras de lançamento sairá uma frota de ataque totalmente nova e moderna, construída segundo projetos de ponta para dominar o oceano Pacífico."
  },
  "PUSSR_naval_projects_directorate": {
   "src": "09239e4d8b",
   "text": "Diretoria de Projetos Navais"
  },
+ "PUSSR_naval_projects_directorate_desc": {
+  "src": "47a554dd41",
+  "text": "Os navios levam anos para ser construídos e ainda mais para ser projetados, e os bureaus de projetos dispersos fazem o trabalho em dobro. Vamos reuni-los sob o mesmo teto e criar em Sevastopol um centro onde as novas ideias da marinha serão testadas e os almirantes aprenderão a dominar mais depressa uma nova doutrina."
+ },
+ "PUSSR_naval_projects_tt": {
+  "src": "ec06a2a9f7",
+  "text": "Modifica §Y$SOV_the_red_fleet_dynamic_modifier$§! em: \nGanho de maestria da doutrina naval: §G+10%§!\n"
+ },
+ "PUSSR_navy_facility_sevastopol_tt": {
+  "src": "e49137f871",
+  "text": "Em Sevastopol é construída uma §Yinstalação de engenharia naval§!, se não houver outra instalação no local\n"
+ },
  "PUSSR_floating_airfields_doctrine": {
   "src": "3a9f8aa624",
   "text": "Doutrina dos aeródromos flutuantes"
+ },
+ "PUSSR_floating_airfields_doctrine_desc": {
+  "src": "3b18f74353",
+  "text": "O porta-aviões deixa de ser um navio auxiliar da frota de batalha: ele próprio se torna um aeródromo, que pode ser enviado aonde não existe nenhuma pista. Precisamos de conveses mais amplos, e os estaleiros devem aprender a construir esses navios mais depressa e a menor custo."
+ },
+ "PUSSR_vladimir_lenin_tt": {
+  "src": "8a22101b54",
+  "text": "Nos estaleiros são postos em construção §Y2§! navios pesados da classe §YVladimir Lenin§! (§Y65%§! concluídos), com as melhores tecnologias pesquisadas\n"
+ },
+ "PUSSR_karl_marx_tt": {
+  "src": "afde09ad43",
+  "text": "Nos estaleiros são postos em construção §Y2§! porta-aviões da classe §YKarl Marx§! (§Y65%§! concluídos), segundo o projeto da §YTsKB-4§!\n"
+ },
+ "PUSSR_floating_airfields_tt": {
+  "src": "66680a5169",
+  "text": "Modifica §Y$SOV_the_red_fleet_dynamic_modifier$§! em: \n§YPorta-aviões§!: £GFX_production_cost custo de produção: §G-10%§! \nCapacidade do convés do porta-aviões: §G+10§!\n"
  },
  "PUSSR_tskb4_organization": {
   "src": "4919c6bc06",
@@ -22,6 +58,10 @@
  "PUSSR_mio_trait_escort_series": {
   "src": "c23dc9e0e4",
   "text": "Construção em série de navios de escolta"
+ },
+ "PUSSR_rf_line_carrier": {
+  "src": "1efd4bc7e2",
+  "text": "§YPorta-aviões§!: £GFX_production_cost custo de produção: §G-10%§!\nCapacidade do convés do porta-aviões: §G+10§!"
  },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
@@ -43,9 +83,17 @@
   "src": "4d144b2254",
   "text": "Marinha"
  },
+ "PUSSR_navy_category_desc": {
+  "src": "594cbfab9e",
+  "text": "Os estaleiros, os bureaus de projetos e os estados-maiores trabalham para que nossa marinha possa fazer mais de uma coisa ao mesmo tempo."
+ },
  "PUSSR_diversify_navy": {
   "src": "958464b537",
   "text": "Diversificar a marinha"
+ },
+ "PUSSR_diversify_navy_desc": {
+  "src": "486b3efe64",
+  "text": "Custo: 50 de poder político e 50 de experiência naval. Após 90 dias, será possível escolher tanto o foco \"$SOV_surface_warfare$\" quanto o foco \"$SOV_submarine_warfare$\"."
  },
  "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
   "src": "4360d4a85b",
@@ -54,6 +102,10 @@
  "PUSSR_pacific_expansion": {
   "src": "727bbee0d6",
   "text": "Expansão no Pacífico"
+ },
+ "PUSSR_pacific_expansion_desc": {
+  "src": "f8fe9f87a2",
+  "text": "A renascida Frota do Pacífico deve ser capaz de se afastar muito de suas bases. Vamos ensiná-la a navegar mais depressa e mais longe, para que a bandeira soviética seja vista em todas as águas do oceano Pacífico."
  },
  "SOV_PUSSR_alexey_krylov": {
   "src": "39d80269d5",
