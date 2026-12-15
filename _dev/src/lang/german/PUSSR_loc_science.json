@@ -1,0 +1,1282 @@
+{
+ "PUSSR_leningrad_technopark": {
+  "src": "5f2ec1b845",
+  "text": "Technologiepark „Leningrad“ eröffnen"
+ },
+ "PUSSR_leningrad_technopark_desc": {
+  "src": "73cf06cbc8",
+  "text": "In erster Linie muss die Wissenschaft den Zielen der Entwicklung der Volkswirtschaft und des Gemeinwohls dienen, nicht dem Krieg. Wir eröffnen einen Versuchspark für Technologien zu zivilen Zwecken. Im neuen Technologiepark werden Forschungskomplexe und Versuchswerkstätten der Betriebe Tür an Tür arbeiten. Auch private Eigentümer können im Technologiepark ihre Büros eröffnen. Gosplan wird Zuschüsse für Forschungsarbeiten in den vorrangigen Entwicklungsrichtungen vergeben. Und die Wirtschaftsbetriebe im Technologiepark, die an Versuchsprojekten arbeiten, erhalten befristete Steuerfreiheit und Erleichterungen bei den gesetzlichen Vorschriften."
+ },
+ "PUSSR_leningrad_technopark_tt": {
+  "src": "1ce60a9337",
+  "text": "Errichtet in Leningrad: §Y$PUSSR_socioeconomic_facility$§! (sofern dort kein anderer Komplex steht)"
+ },
+ "PUSSR_three_national_academies_tt": {
+  "src": "6ae68565c9",
+  "text": "Mindestens §Y3§! nationale Akademien der Wissenschaften gebaut"
+ },
+ "PUSSR_specialization_socioeconomic": {
+  "src": "ac252f5ac4",
+  "text": "Sozioökonomische Entwicklung"
+ },
+ "PUSSR_specialization_socioeconomic_short": {
+  "src": "9c141c86d8",
+  "text": "Entwicklung"
+ },
+ "PUSSR_specialization_socioeconomic_speed_factor": {
+  "src": "901515c6c9",
+  "text": "Geschwindigkeit von Sonderprojekten ($PUSSR_specialization_socioeconomic$)"
+ },
+ "PUSSR_specialization_socioeconomic_speed_factor_tt": {
+  "src": "145c9a63b4",
+  "text": "$PUSSR_specialization_socioeconomic_speed_factor$:  $RIGHT|+=%1$"
+ },
+ "PUSSR_socioeconomic_facility": {
+  "src": "cd263d7cb0",
+  "text": "Komplex für sozioökonomische Entwicklung"
+ },
+ "PUSSR_socioeconomic_facility_plural": {
+  "src": "4e2ff6608b",
+  "text": "Komplexe für sozioökonomische Entwicklung"
+ },
+ "PUSSR_socioeconomic_facility_desc": {
+  "src": "d12f48221a",
+  "text": "Experimentelle Komplexe für sozioökonomische Entwicklung ermöglichen den Start ziviler Projekte: von Energiewirtschaft und Rechentechnik bis zu Städten und Gesundheitswesen."
+ },
+ "PUSSR_parks_ribbon_label": {
+  "src": "7cfed65585",
+  "text": "Parks für wissenschaftlich-technische Kooperation"
+ },
+ "PUSSR_parks_sum_have": {
+  "src": "34252a8cf5",
+  "text": "\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! Durchbruchsfortschritt pro Tag in allen Spezialisierungen"
+ },
+ "PUSSR_parks_sum_none": {
+  "src": "5edc961bf3",
+  "text": "\nKeine Parks gebaut"
+ },
+ "PUSSR_parks_more": {
+  "src": "ca5b39c278",
+  "text": "\nund [?SOV.PUSSR_sci_bt_more|0] weitere"
+ },
+ "PUSSR_parks_ribbon_tt": {
+  "src": "ee4a94a73b",
+  "text": "Parks für wissenschaftlich-technische Kooperation[SOV.PUSSR_GetParksSum]"
+ },
+ "PUSSR_parks_count_tt": {
+  "src": "ceae21aa08",
+  "text": "Gebaute Parks für wissenschaftlich-technische Kooperation: §Y[?SOV.PUSSR_sci_parks_n|0]§![SOV.PUSSR_GetParkLine0][SOV.PUSSR_GetParkLine1][SOV.PUSSR_GetParkLine2][SOV.PUSSR_GetParkLine3][SOV.PUSSR_GetParkLine4][SOV.PUSSR_GetParkLine5][SOV.PUSSR_GetParkLine6][SOV.PUSSR_GetParkLine7][SOV.PUSSR_GetParkLine8][SOV.PUSSR_GetParkLine9][SOV.PUSSR_GetParkLine10][SOV.PUSSR_GetParkLine11][SOV.PUSSR_GetParkLine12][SOV.PUSSR_GetParkLine13][SOV.PUSSR_GetParkLine14][SOV.PUSSR_GetParkLine15][SOV.PUSSR_GetParkLine16][SOV.PUSSR_GetParkLine17][SOV.PUSSR_GetParkLine18][SOV.PUSSR_GetParkLine19][SOV.PUSSR_GetParksMore]"
+ },
+ "PUSSR_ntk_park": {
+  "src": "fc96f7f273",
+  "text": "Park für wissenschaftlich-technische Kooperation"
+ },
+ "PUSSR_ntk_park_plural": {
+  "src": "7cfed65585",
+  "text": "Parks für wissenschaftlich-technische Kooperation"
+ },
+ "PUSSR_ntk_park_desc": {
+  "src": "15eb97cadc",
+  "text": "Durchbruchsfortschritt in jeder Spezialisierung: §G+0,06%§! pro Tag, mit einem Rechenzentrum in derselben Region §G+0,08%§!.\nEnergieverbrauch wie bei §Y1,25§! Zivilfabriken."
+ },
+ "PUSSR_computing_centre": {
+  "src": "bbcc2869e6",
+  "text": "Rechenzentrum"
+ },
+ "PUSSR_computing_centre_plural": {
+  "src": "006c735078",
+  "text": "Rechenzentren"
+ },
+ "PUSSR_computing_centre_desc": {
+  "src": "1575f102f0",
+  "text": "Beschleunigt alle Sonderprojekte. Mit einem Park für wissenschaftlich-technische Kooperation in derselben Region um ein Viertel stärker.\nEnergieverbrauch wie bei §Y1,25§! Zivilfabriken."
+ },
+ "PUSSR_urban_complex": {
+  "src": "e091c1f137",
+  "text": "Komplex für städtische Infrastruktur"
+ },
+ "PUSSR_urban_complex_plural": {
+  "src": "b00f175d8b",
+  "text": "Komplexe für städtische Infrastruktur"
+ },
+ "PUSSR_urban_complex_desc": {
+  "src": "8a02612df0",
+  "text": "Jede Ausbaustufe hebt die Entwicklungskategorie der Region um eine Stufe an. Ein Ballungsraum lässt sich einmal zur postindustriellen Megalopolis aufwerten.\nJede Ausbaustufe verbraucht so viel Energie wie §Y0,5§! Zivilfabriken."
+ },
+ "PUSSR_health_cluster": {
+  "src": "564dd603cc",
+  "text": "Gesundheitscluster"
+ },
+ "PUSSR_health_cluster_plural": {
+  "src": "78519122bb",
+  "text": "Gesundheitscluster"
+ },
+ "PUSSR_health_cluster_desc": {
+  "src": "441f0a3c60",
+  "text": "Im Lauf von §Y140§! Tagen nach der Eröffnung steigt die Bevölkerung der Region um §G15%§! (bezogen auf die Einwohnerzahl am Eröffnungstag).\nEnergieverbrauch wie bei §Y0,5§! Zivilfabriken."
+ },
+ "PUSSR_sp_supercritical_steam": {
+  "src": "6435b27b85",
+  "text": "Energieerzeugung mit überkritischem Dampf"
+ },
+ "PUSSR_sp_supercritical_steam_desc": {
+  "src": "5541f37099",
+  "text": "Ein gewöhnliches Kraftwerk gibt mit dem Dampf mehr Wärme ab, als es ins Netz liefert. Je höher Druck und Temperatur des Dampfes, desto mehr Energie liefert dieselbe Tonne Kohle. Doch jenseits des kritischen Punktes siedet Wasser nicht mehr, sondern verwandelt sich im ganzen Volumen auf einmal in Dampf, und der Stahl von Kessel und Dampfleitung beginnt unter solcher Hitze langsam zu kriechen.\n\nWir bauen einen Versuchskessel samt Turbine für überkritische Dampfparameter. Die Erprobung wird zeigen, welche Stähle der Belastung standhalten, wie das Wasser für eine solche Anlage aufzubereiten ist und wohin der Dampf besser geleitet wird – ins allgemeine Netz oder in die Werkhallen der Fabriken. Der bewährte Kraftwerksblock wird zum Vorbild für neue Kraftwerke im ganzen Land."
+ },
+ "PUSSR_sp_supercritical_steam_tt": {
+  "src": "2bf97fc865",
+  "text": "Energiegewinn pro Einheit Kohle: §G+60%§!"
+ },
+ "PUSSR_sp_ntk_park_desc": {
+  "src": "94110e385d",
+  "text": "Ein Werksingenieur weiß, welches Teil jede Woche kaputtgeht, doch bis zum Institut ist es weit. Ein Wissenschaftler weiß, wie man es verbessern kann, hat es aber nie im Einsatz gesehen. Jeder für sich kommt nicht zu Aufgaben, die sich nur gemeinsam lösen lassen, und ihre Behörden haben unterschiedliche Pläne, Etats und Vorschriften.\n\nIn der Stadt [217.GetName] bereiten wir ein Gelände vor und bringen Betriebsingenieure und Institutswissenschaftler unter einem Dach zusammen. Der Pilotbetrieb wird zeigen, wie sie die Zusammenarbeit aufnehmen, wie sie bis zur Werkserprobung geführt wird und wer wofür verantwortlich ist, wenn die Beteiligten unterschiedlichen Behördenvorschriften unterliegen. Die gelungene Erfahrung geht in das Statut der neuen Parks ein."
+ },
+ "PUSSR_sp_scientific_programming": {
+  "src": "a0309a2124",
+  "text": "Wissenschaftliche Programmierung"
+ },
+ "PUSSR_sp_scientific_programming_desc": {
+  "src": "286c4a07da",
+  "text": "Die Formel für die Durchbiegung eines Brückenbalkens nimmt im Heft des Ingenieurs eine einzige Zeile ein. Um diese Rechnung der Maschine zu übertragen, muss der Programmierer jeden Schritt ausschreiben und Speicherzellen für die Zwischenergebnisse bereitstellen.\n\nWir entwickeln FORTRAN – eine Sprache, in der der Ingenieur die Formel fast so aufschreiben kann wie im Heft und angeben kann, für welche Lasten die Rechnung zu wiederholen ist. Der Bediener stanzt die Programmzeilen auf Lochkarten, und der Compiler übersetzt sie in Maschinenbefehle. Bringt das Konstruktionsbüro die Zeichnung eines Balkens mit anderem Querschnitt, genügt es, die Karten mit den Ausgangsdaten auszutauschen. Das geprüfte Programm wird wieder gebraucht werden."
+ },
+ "PUSSR_sp_scientific_programming_tt": {
+  "src": "447f402011",
+  "text": "Forschungsgeschwindigkeit: §G+2%§!\nSchaltet das Sonderprojekt „§Y$PUSSR_sp_computing_centre$§!“ frei"
+ },
+ "PUSSR_sp_computing_centre_desc": {
+  "src": "6e6f1c6d4c",
+  "text": "Ein bewährtes FORTRAN-Programm brauchen nicht nur seine Autoren. Das Turbinenbüro braucht die Maschine eine ganze Nacht lang, der Werkstechnologe zwanzig Minuten vor der Schmelze, das Institut in Tomsk – ohne Reise quer durchs halbe Land mit einem Kartenpaket. Eine Maschine in einem Institut kann nicht alle bedienen.\n\nIn der Stadt [217.GetName] eröffnen wir das erste Rechenzentrum, das in einem einzigen Maschinensaal Aufträge aus dem ganzen Land annimmt. Der Pilotbetrieb soll vier Dokumente für künftige Zentren liefern: Regeln für die Annahme von Anträgen, Ablauf der Arbeit per Telegraf, Bedingungen für den Anschluss neuer Maschinen sowie Schicht- und Wartungsplan. Nach diesen Regeln lassen sich neue Zentren eröffnen."
+ },
+ "PUSSR_sp_urban_complex_desc": {
+  "src": "14d36e065e",
+  "text": "Das Werk ist bereit, eine zweite Schicht einzuführen, doch die Stadt muss einige tausend weitere Familien aufnehmen. Sie brauchen Wohnungen, eine Straßenbahn bis zum Werkstor, Krippen, eine Schule und eine Poliklinik. Das Werk braucht Gleisanschlüsse und Strom, die Stadt Wasser und Wärme. All das muss gleichzeitig gebaut und später in Dutzenden Städten wiederholt werden.\n\nDer Technologiepark „Leningrad“ erprobt den Entwurf eines ganzen Stadtbezirks: mit bekannter Kapazität, im Voraus bestellten Bauteilen und einer Reihenfolge, die der Stadtsowjet nachvollziehen kann – was zuerst gebaut wird und wer es in Betrieb übernimmt. Ein bewährter Bezirk wird zum Vorbild, nach dem auch andere Industriestädte der Union wachsen können."
+ },
+ "PUSSR_sp_health_cluster_desc": {
+  "src": "1ca7b1d4ae",
+  "text": "Moskau wächst schneller, als Krankenhäuser eröffnet werden können. Krippen, Werkssanitätsstellen, Polikliniken und Krankenhäuser führen gewissenhaft ihre Register, wissen aber nichts voneinander. Zieht eine Familie in einen neuen Bezirk, muss der Bezirksarzt alles von vorn in Erfahrung bringen, und der Kranke fährt nur deshalb ins Zentralkrankenhaus, weil er sich sonst nirgends hinwenden kann.\n\nWir verbinden die Krankenhäuser, Polikliniken und Sanitätsstellen Moskaus zu einem Cluster, um mit denselben Ärztekräften mehr Menschen gesund zu halten. Bei der Abnahme wird die Stadt fragen, wen man nicht mehr aus der Beobachtung verliert, wie viele Schichten die Menschen krankheitsbedingt versäumen und wie oft ein Kranker quer durch die Stadt gefahren wird."
+ },
+ "PUSSR_sp_park_s4_a_later_tt": {
+  "src": "c4a0dd0057",
+  "text": "Bei Abnahme des Pilotprojekts: Durchbruchsfortschritt in der Spezialisierung „$PUSSR_specialization_socioeconomic_short$“ §G+10%§!"
+ },
+ "PUSSR_sp_park_s4_b_later_tt": {
+  "src": "12f1d73a0e",
+  "text": "Nach Abnahme des Pilotprojekts: $modifier_production_speed_PUSSR_ntk_park_factor$ §G+20%§! für §Y180§! Tage"
+ },
+ "PUSSR_sp_urban_s4_a_later_tt": {
+  "src": "116180f8f1",
+  "text": "Nach Abnahme des Pilotprojekts: $modifier_production_speed_PUSSR_urban_complex_factor$ §G+20%§! für §Y180§! Tage"
+ },
+ "PUSSR_sp_urban_s4_b_later_tt": {
+  "src": "d48b9a9ac3",
+  "text": "Nach Abnahme des Pilotprojekts: Leningrad, $MODIFIER_LOCAL_FACTORIES$ §G+10%§! für §Y180§! Tage"
+ },
+ "PUSSR_sp_steam_s5_b_state_tt": {
+  "src": "a507dcb03c",
+  "text": "Region der Versuchsanlage: $MODIFIER_LOCAL_FACTORIES$ §G+10%§! für §Y180§! Tage"
+ },
+ "PUSSR_sp_urban_s6_b_state_tt": {
+  "src": "523be657ff",
+  "text": "Leningrad: $MODIFIER_LOCAL_FACTORIES$ §G+10%§! für §Y180§! Tage"
+ },
+ "PUSSR_sp_health_s2_a_state_tt": {
+  "src": "dd4f3cc9c6",
+  "text": "Moskau: $MODIFIER_LOCAL_FACTORIES$ §G+5%§! für §Y120§! Tage"
+ },
+ "PUSSR_sp_park_build_tt": {
+  "src": "4e4cefd0df",
+  "text": "[217.GetName]: §G+1§! Bauplatz und ein fertiger §Y$PUSSR_ntk_park$§!"
+ },
+ "PUSSR_sp_centre_build_tt": {
+  "src": "1172cb6f27",
+  "text": "[217.GetName]: §G+1§! Bauplatz und ein fertiges §Y$PUSSR_computing_centre$§!"
+ },
+ "PUSSR_sp_urban_build_tt": {
+  "src": "b773fb6cd6",
+  "text": "Leningrad: eine fertige Stufe von §Y$PUSSR_urban_complex$§!, Kategorie der Region um eine Stufe höher"
+ },
+ "PUSSR_sp_health_build_tt": {
+  "src": "1794960768",
+  "text": "Moskau: §G+1§! Bauplatz und ein fertiger §Y$PUSSR_health_cluster$§!"
+ },
+ "modifier_production_speed_PUSSR_ntk_park_factor": {
+  "src": "c44b5664c5",
+  "text": "Baugeschwindigkeit von §YParks für wissenschaftlich-technische Kooperation§!"
+ },
+ "modifier_production_speed_PUSSR_ntk_park_factor_desc": {
+  "src": "8425b4a17c",
+  "text": "Modifiziert die Baugeschwindigkeit von Parks für wissenschaftlich-technische Kooperation."
+ },
+ "modifier_production_speed_PUSSR_urban_complex_factor": {
+  "src": "347177392f",
+  "text": "Baugeschwindigkeit von §YKomplexen für städtische Infrastruktur§!"
+ },
+ "modifier_production_speed_PUSSR_urban_complex_factor_desc": {
+  "src": "bb9ef848b5",
+  "text": "Modifiziert die Baugeschwindigkeit von Komplexen für städtische Infrastruktur."
+ },
+ "PUSSR_sp_steam_s1": {
+  "src": "a04dcc0084",
+  "text": "Der erste Dampf"
+ },
+ "PUSSR_sp_steam_s1_desc": {
+  "src": "292e0a9c8d",
+  "text": "Der Versuchskessel hat eine volle Schicht mit überkritischen Parametern durchgehalten. Meister aus dem Kesselwerk sind gekommen, um sich die Anlage anzusehen. Bis zum Abbau des Prüfstands bleibt eine Woche. Sie reicht für eine von zwei Aufgaben: zu prüfen, ob das Werk eine zweite Heizschlange nach unseren Zeichnungen bauen kann, oder eine weitere Messreihe aufzunehmen. Danach geht die Anlage in die Dauererprobung."
+ },
+ "PUSSR_sp_steam_s1_a": {
+  "src": "e75ee2839c",
+  "text": "Die zweite Heizschlange baut das Werk"
+ },
+ "PUSSR_sp_steam_s1_b": {
+  "src": "b142a57d25",
+  "text": "Prüfstand an die Messgerätegruppe"
+ },
+ "PUSSR_sp_steam_s1_a_tt": {
+  "src": "c848be8e6b",
+  "text": "Die Meister haben Arbeitsgänge gefunden, die sich in der Serienfertigung vereinfachen lassen"
+ },
+ "PUSSR_sp_steam_s1_a_bonus": {
+  "src": "bc00284500",
+  "text": "Vereinfachte Heizschlange"
+ },
+ "PUSSR_sp_steam_s1_b_tt": {
+  "src": "fb69275426",
+  "text": "Aufgezeichnet: wie Druck und Temperatur auf die Brennstoffzufuhr reagieren"
+ },
+ "PUSSR_sp_steam_s1_b_bonus": {
+  "src": "f44b5ac2ea",
+  "text": "Kesselschreiber"
+ },
+ "PUSSR_sp_steam_s2": {
+  "src": "23b9f42d04",
+  "text": "Das Rohr ist länger geworden"
+ },
+ "PUSSR_sp_steam_s2_desc": {
+  "src": "a37e0d97d9",
+  "text": "Nach einem langen Durchlauf bemerkte ein Schlosser, dass die Kontrollmarken an der heißen Dampfleitung auseinandergerückt waren. Das Rohr ist noch heil, doch das Metall dehnt sich unter der Last langsam. Um die Versuche fortzusetzen, wird ein Abschnitt aus hitzebeständigem Stahl gebraucht. Eine fertige Charge solcher Rohre gibt es, doch sie ist einer anderen Baustelle versprochen. Eine neue Schmelze hält den Prüfstand auf, und ein Teil der Messungen muss wiederholt werden."
+ },
+ "PUSSR_sp_steam_s2_a": {
+  "src": "84e9bf5016",
+  "text": "Die fertige Charge abholen"
+ },
+ "PUSSR_sp_steam_s2_b": {
+  "src": "64501b6281",
+  "text": "Auf die nächste Schmelze warten"
+ },
+ "PUSSR_sp_steam_s2_a_tt": {
+  "src": "6cfa1042a1",
+  "text": "Der Prüfstand geht planmäßig wieder in Betrieb, die abgezogene Charge ersetzen die Werke"
+ },
+ "PUSSR_sp_steam_pipes": {
+  "src": "b100a0f65e",
+  "text": "Ersatz hitzebeständiger Rohre"
+ },
+ "PUSSR_sp_steam_pipes_desc": {
+  "src": "ea31cb4a80",
+  "text": "Die Werke ersetzen die Rohrcharge, die einem anderen Auftrag für den Versuchsprüfstand entnommen wurde."
+ },
+ "PUSSR_sp_steam_s2_b_tt": {
+  "src": "ac998e8ee7",
+  "text": "Die Baustellen bekommen ihre Rohre, ein Teil der Versuche muss wiederholt werden"
+ },
+ "PUSSR_sp_steam_s3": {
+  "src": "f20b449066",
+  "text": "Wohin soll der Dampf gehen?"
+ },
+ "PUSSR_sp_steam_s3_desc": {
+  "src": "74efa55c27",
+  "text": "Die Turbine hat zum ersten Mal ihre Auslegungslast erreicht. Die Konstrukteure schlagen vor, den gesamten Dampf durch die Turbine zu leiten und mehr Strom ins allgemeine Netz zu geben. Die benachbarten Werke wollen etwas anderes: einen Teil des Dampfes für Werkhallen abzuzweigen, die bisher eigene Kesselhäuser befeuern. Von der Wahl hängt ab, was wir bauen: einen Kraftwerksblock für ein Großkraftwerk oder ein Heizkraftwerk."
+ },
+ "PUSSR_sp_steam_s3_a": {
+  "src": "b839fbb29e",
+  "text": "Alle Leistung ins Netz"
+ },
+ "PUSSR_sp_steam_s3_b": {
+  "src": "eed574a30c",
+  "text": "Strom und Dampf für die Werke"
+ },
+ "PUSSR_sp_steam_s3_a_tt": {
+  "src": "d3ddc3cbdc",
+  "text": "Die Konstrukteure bereiten einen Kraftwerksblock für Großkraftwerke vor"
+ },
+ "PUSSR_sp_steam_s3_b_tt": {
+  "src": "aa341c8ad3",
+  "text": "Die Konstrukteure bereiten ein Heizkraftwerk für einen Industriebezirk vor"
+ },
+ "PUSSR_sp_steam_s4": {
+  "src": "82e10adcf7",
+  "text": "Weißer Belag auf den Schaufeln"
+ },
+ "PUSSR_sp_steam_s4_desc": {
+  "src": "52f41c43aa",
+  "text": "Nach einem langen Durchlauf fand man auf den Turbinenschaufeln Salzablagerungen: Die Wasseraufbereitung lässt Verunreinigungen durch. Die Versuche lassen sich mit aufbereitetem Wasser aus einem Nachbarkraftwerk fortsetzen, doch dafür sind außerplanmäßige Lieferungen nötig. Man kann den Prüfstand auch anhalten, um die eigene Wasseraufbereitung fertigzustellen. Das neue Schema wird anderen Betrieben nützen, doch der Zeitplan verschiebt sich."
+ },
+ "PUSSR_sp_steam_s4_a": {
+  "src": "fd17d9d2f3",
+  "text": "Sauberes Wasser anliefern"
+ },
+ "PUSSR_sp_steam_s4_b": {
+  "src": "4d9dda2d58",
+  "text": "Die Wasseraufbereitung umbauen"
+ },
+ "PUSSR_sp_steam_s4_a_tt": {
+  "src": "b88e73e27f",
+  "text": "Die Versuche laufen planmäßig weiter"
+ },
+ "PUSSR_sp_steam_s4_b_tt": {
+  "src": "b5f4fec88d",
+  "text": "Das neue Schema der Wasseraufbereitung wird anderen Betrieben nützen"
+ },
+ "PUSSR_sp_steam_s4_b_bonus": {
+  "src": "12727bd64b",
+  "text": "Schema der Wasseraufbereitung"
+ },
+ "PUSSR_sp_steam_s4a": {
+  "src": "46bcc871f4",
+  "text": "Der erneute Durchlauf"
+ },
+ "PUSSR_sp_steam_s4a_desc": {
+  "src": "24f08e1f49",
+  "text": "Der Prüfstand steht wieder unter Dampf und wiederholt Messungen, die bereits einmal aufgenommen wurden. Die Zahlen decken sich mit den früheren, und die Schicht hat erstmals etwas Spielraum. Die Maschinisten des benachbarten Kraftwerks bitten, ans Pult zu dürfen: Sie werden später an solchen Blöcken arbeiten. Die Messtechniker schlagen etwas anderes vor: Wenn wir ohnehin wiederholen, die Last abrupt abzusenken, wieder hochzufahren und aufzuzeichnen, wie der Kessel das verkraftet. Für beides reicht der Durchlauf nicht."
+ },
+ "PUSSR_sp_steam_s4a_a": {
+  "src": "75f470ed9b",
+  "text": "Maschinisten an das Pult"
+ },
+ "PUSSR_sp_steam_s4a_b": {
+  "src": "6957bb963f",
+  "text": "Absenken und Hochfahren"
+ },
+ "PUSSR_sp_steam_s4a_a_tt": {
+  "src": "bb44d00802",
+  "text": "Die künftigen Schichten solcher Blöcke haben bereits an einem echten Kessel gearbeitet"
+ },
+ "PUSSR_sp_steam_s4a_b_tt": {
+  "src": "57810f1cf8",
+  "text": "Aufgezeichnet: wie der Kessel einen abrupten Lastwechsel verkraftet"
+ },
+ "PUSSR_sp_steam_s4a_b_bonus": {
+  "src": "3b51ddaecb",
+  "text": "Wechselnde Kesselbetriebsarten"
+ },
+ "pussr.303.t_a": {
+  "src": "02f85101f1",
+  "text": "Abendmaximum"
+ },
+ "pussr.303.t_b": {
+  "src": "ba543c9d82",
+  "text": "Der letzte Heizraum der Fabrik"
+ },
+ "pussr.303.d_a": {
+  "src": "8ac15ab0b2",
+  "text": "Das Kraftwerk erlebt seinen ersten Winter. An einem frostigen Abend, wenn die ganze Stadt das Licht einschaltet, deckt der Dispatcher die Lastspitze mit dem neuen Block. Die Reservekessel bleiben kalt, und die für sie eingelagerte Kohle liegt unangetastet auf dem Lagerplatz. Die Erprobung ist abgeschlossen: Der Kraftwerksblock mit überkritischem Dampf ist serienreif, und nach seinem Vorbild lassen sich Großkraftwerke bauen."
+ },
+ "pussr.303.d_b": {
+  "src": "962ba06dee",
+  "text": "Das Kraftwerk erlebt seinen ersten Winter. An einem frostigen Morgen öffnet ein Schlosser den Schieber, und der Dampf aus dem Kraftwerk strömt in die Werkhallen der Fabriken. Zum Ende der Schicht löschen die Arbeiter das Feuer im letzten Heizraum der Fabrik. Die Erprobung ist abgeschlossen: Das Heizkraftwerk mit überkritischem Dampf ist serienreif, und ein Industriebezirk erhält von einer einzigen Station Strom und Wärme für seine Werkhallen."
+ },
+ "pussr.303.a": {
+  "src": "e9c0f7e8a7",
+  "text": "Das Kraftwerk in Betrieb nehmen"
+ },
+ "PUSSR_sp_steam_s5_a_tt": {
+  "src": "1d39f22a28",
+  "text": "Der neue Block übernimmt das Abendmaximum"
+ },
+ "PUSSR_sp_steam_s5_b_tt": {
+  "src": "35a87967aa",
+  "text": "Die Werke des Bezirks beziehen Dampf aus dem Kraftwerk statt aus ihren Heizräumen"
+ },
+ "PUSSR_sp_steam_peak": {
+  "src": "02f85101f1",
+  "text": "Abendmaximum"
+ },
+ "PUSSR_sp_steam_peak_desc": {
+  "src": "cc9aa966b7",
+  "text": "Der neue Kraftwerksblock deckt die Lastspitze, die Reservekessel bleiben kalt."
+ },
+ "PUSSR_sp_steam_chp_dm": {
+  "src": "681bb56068",
+  "text": "Dampf für die Werkhallen"
+ },
+ "PUSSR_sp_steam_chp_dm_desc": {
+  "src": "04f41bf99b",
+  "text": "Die Werke des Bezirks beziehen Dampf aus dem Kraftwerk und müssen ihre eigenen Kesselhäuser nicht mehr betreiben."
+ },
+ "PUSSR_sp_park_s1": {
+  "src": "085fd17519",
+  "text": "Schlüssel übergeben, Strom nicht angeschlossen"
+ },
+ "PUSSR_sp_park_s1_desc": {
+  "src": "31c26f3fd9",
+  "text": "Am Montag treffen die ersten Mitarbeiter im Park ein. Der Direktor hat die Abnahmeurkunde für das Gelände und ein Schlüsselbund erhalten, doch vor Ort stellt sich heraus, dass nur im Verwaltungsgebäude Strom anliegt. Das Kabel zu den Labors hält das Werk für Sache der Stadt, die Stadt dagegen für einen Teil des Werkshaushalts. Greift niemand ein, betreten die eingetroffenen Wissenschaftler und Ingenieure dunkle Labors."
+ },
+ "PUSSR_sp_park_s1_a": {
+  "src": "43fa98d33e",
+  "text": "Alle im Exekutivkomitee versammeln"
+ },
+ "PUSSR_sp_park_s1_b": {
+  "src": "6b79a26847",
+  "text": "Montage durch die eigene Brigade"
+ },
+ "PUSSR_sp_park_s1_a_tt": {
+  "src": "bd9f62bc7b",
+  "text": "Stadt und Werk unterzeichnen einen gemeinsamen Zeitplan, die Labors werden rechtzeitig angeschlossen"
+ },
+ "PUSSR_sp_park_s1_b_tt": {
+  "src": "2166db6944",
+  "text": "Die Räume öffnen rechtzeitig, doch die Brigade wurde von einer anderen Baustelle abgezogen"
+ },
+ "PUSSR_sp_park_cable": {
+  "src": "df3b1f6ae0",
+  "text": "Kabel zu den Labors des Parks"
+ },
+ "PUSSR_sp_park_cable_desc": {
+  "src": "5cf2f60034",
+  "text": "Eine Baubrigade verlegt das Kabel zu den Labors des Parks, statt auf ihrer eigenen Baustelle zu arbeiten."
+ },
+ "PUSSR_sp_park_s2": {
+  "src": "7d389caa42",
+  "text": "Ein Gespräch im Raucherzimmer"
+ },
+ "PUSSR_sp_park_s2_desc": {
+  "src": "5984c97c5e",
+  "text": "Im Raucherzimmer klagte ein Ingenieur aus Werk Nr. 34 einem Wissenschaftler des Instituts über eine Buchse, die die Arbeiter ständig auswechseln. Der Wissenschaftler bat um das verschlissene Teil. Eine Woche später standen die beiden gemeinsam an der Werkzeugmaschine, einen Monat danach lief die neue Buchse immer noch. Am wertvollsten erwies sich auf dem Seminar, wie sie gearbeitet hatten: Zeichnung und Teil ins Labor, der Wissenschaftler in die Werkhalle, die Prüfung gemeinsam."
+ },
+ "PUSSR_sp_park_s2_a": {
+  "src": "ddfb7add5f",
+  "text": "Sie sollen eine Anleitung schreiben"
+ },
+ "PUSSR_sp_park_s2_a_tt": {
+  "src": "dfad231b3a",
+  "text": "Ihre Arbeitsweise geht bei jeder Entscheidung in das Statut der Parks ein"
+ },
+ "PUSSR_sp_park_s2_a_bonus": {
+  "src": "84b9230eb0",
+  "text": "Die Buchse von Werk Nr. 34"
+ },
+ "PUSSR_sp_park_s3": {
+  "src": "d46947f0f5",
+  "text": "Glawneft widerspricht"
+ },
+ "PUSSR_sp_park_s3_desc": {
+  "src": "043d94ad74",
+  "text": "Die Wissenschaftler von Glawneft haben ein Ergebnis in der Petrochemie erzielt, ein benachbartes Werk interessiert sich dafür. Die erste gemeinsame Erprobung ist bereits angesetzt, als ein Telegramm eintrifft: „Weitergabe von Materialien einstellen“. In der Hauptverwaltung fürchtet man die Preisgabe von Staatsgeheimnissen. Das Werk ist bereit, die Geheimhaltungsbedingungen zu akzeptieren, doch niemand hat entschieden, wer den Fachmann des Werks zulässt und wer für die Materialien haftet."
+ },
+ "PUSSR_sp_park_s3_a": {
+  "src": "51123eb994",
+  "text": "Im Volkskommissariat abstimmen"
+ },
+ "PUSSR_sp_park_s3_b": {
+  "src": "e63df43253",
+  "text": "Auf dem üblichen Dienstweg"
+ },
+ "PUSSR_sp_park_s3_a_tt": {
+  "src": "3689e910b4",
+  "text": "Glawneft und das Werk billigen eine Zulassungsordnung, die Erprobung wird fortgesetzt"
+ },
+ "PUSSR_sp_park_s3_b_tt": {
+  "src": "18300b5c44",
+  "text": "Die Anlage steht still, doch der Park lernt, so etwas ohne Eingriff von oben zu klären"
+ },
+ "PUSSR_sp_park_s4": {
+  "src": "68268cfc53",
+  "text": "Wessen Aufgaben kommen in den Plan?"
+ },
+ "PUSSR_sp_park_s4_desc": {
+  "src": "8abc7dbf00",
+  "text": "Zur Halbzeit des Pilotprojekts liegen dem Direktor zwei Listen vor. Die erste enthält die Anträge der Betriebe: Jeder trägt die Unterschrift eines Werkdirektors und das Versprechen, die Erprobung in der Werkhalle durchzuführen. Die zweite enthält Notizen gemischter Gruppen aus Wissenschaftlern und Ingenieuren, manche handgeschrieben, ohne einen einzigen Stempel. Genau so hat die Geschichte mit der Buchse begonnen. Es gibt nur eine Versuchswerkstatt, und die Zeit reicht nicht für alle."
+ },
+ "PUSSR_sp_park_s4_a": {
+  "src": "20b36b8577",
+  "text": "Die Hälfte für Initiativen"
+ },
+ "PUSSR_sp_park_s4_b": {
+  "src": "f9f8110310",
+  "text": "Feste Termine für die Werke"
+ },
+ "PUSSR_sp_park_s4_a_tt": {
+  "src": "565eb06630",
+  "text": "Die Unterschriften von Wissenschaftler und Ingenieur, die für den Versuch einstehen, genügen"
+ },
+ "PUSSR_sp_park_s4_b_tt": {
+  "src": "012911fe0c",
+  "text": "Jedes Werk kennt seinen Termin im Voraus und stellt eine Schicht für die Erprobung bereit"
+ },
+ "PUSSR_sp_park_s4a": {
+  "src": "10562c89bb",
+  "text": "Elf Unterschriften"
+ },
+ "PUSSR_sp_park_s4a_desc": {
+  "src": "db85a3519c",
+  "text": "Während die Anlage stillstand, wanderte das Papier von Büro zu Büro, und nun liegt die Antwort vor: Der Fachmann des Werks wird zur Erprobung zugelassen. Auf dem Blatt stehen elf Unterschriften und zwei Rückgaben zur Überarbeitung. Die Sekretärin des Parks hat den gesamten Schriftverkehr aufbewahrt und weiß, auf welchem Tisch die Akte am längsten lag. Daraus lässt sich eine Ordnung für die kommenden Parks ableiten. Man kann aber auch nicht zurückschauen und alle Kraft in die Erprobung selbst stecken."
+ },
+ "PUSSR_sp_park_s4a_a": {
+  "src": "840d826aa9",
+  "text": "Den Schriftverkehr aufarbeiten"
+ },
+ "PUSSR_sp_park_s4a_b": {
+  "src": "2093818772",
+  "text": "Alles für die Erprobung"
+ },
+ "PUSSR_sp_park_s4a_a_tt": {
+  "src": "98cb2a49a3",
+  "text": "Der nächste Park durchläuft denselben Weg ohne unnötige Rückgaben"
+ },
+ "PUSSR_sp_park_s4a_b_tt": {
+  "src": "7c8c8abbbb",
+  "text": "Das Verarbeitungsverfahren ist ausgearbeitet und wird an die Chemiewerke übergeben"
+ },
+ "PUSSR_sp_park_s4a_b_bonus": {
+  "src": "800335a741",
+  "text": "Petrochemischer Betrieb"
+ },
+ "PUSSR_sp_park_orders": {
+  "src": "aa63d4d051",
+  "text": "Die ersten Aufträge des Parks"
+ },
+ "PUSSR_sp_park_orders_desc": {
+  "src": "fe9af4b34f",
+  "text": "Die Betriebe rüsten die Versuchswerkstatt des Parks für die ersten garantierten Aufträge aus."
+ },
+ "PUSSR_sp_park_contract": {
+  "src": "cbc9430505",
+  "text": "Standardvertrag des Parks"
+ },
+ "PUSSR_sp_park_contract_desc": {
+  "src": "5a8eeeb760",
+  "text": "Mit einem Standardvertrag zwischen Institut und Werk starten neue Parks schneller."
+ },
+ "pussr.313.t": {
+  "src": "c3381883dd",
+  "text": "Das Pilotprojekt war erfolgreich"
+ },
+ "pussr.313.d_a": {
+  "src": "e4f5b2ca20",
+  "text": "Zur Abnahme hat Werk Nr. 34 zwei Buchsen mitgebracht – die verschlissene und die, die die Erprobung bestanden hat. Daneben liegt die von Glawneft unterzeichnete Zulassungsordnung. Die Kommission nimmt eine Anleitung dazu mit, wie die gemeinsame Arbeit beginnt, sowie eine Vereinbarung darüber, wie sie bis zur Werkserprobung geführt wird. Die letzte Zeile des Gutachtens lautet: Neue Parks sollen Zeit für Vorschläge der Mitarbeiter selbst vorsehen."
+ },
+ "pussr.313.d_b": {
+  "src": "42c3eba401",
+  "text": "Zur Abnahme hat Werk Nr. 34 zwei Buchsen mitgebracht – die verschlissene und die, die die Erprobung bestanden hat. Daneben liegt die von Glawneft unterzeichnete Zulassungsordnung. Die Kommission nimmt eine Anleitung dazu mit, wie die gemeinsame Arbeit beginnt, sowie eine Vereinbarung darüber, wie sie bis zur Werkserprobung geführt wird. Die letzte Zeile des Gutachtens lautet: Dem Statut des Parks ist ein Standardvertrag mit den Betrieben beizufügen."
+ },
+ "pussr.313.a": {
+  "src": "3a470bd463",
+  "text": "Die Erfahrung verbreiten"
+ },
+ "PUSSR_sp_park_s5_tt": {
+  "src": "f56a3a6a68",
+  "text": "Der erste Park für wissenschaftlich-technische Kooperation wurde eröffnet"
+ },
+ "PUSSR_sp_park_s5_with_centre_tt": {
+  "src": "bfda15c9b9",
+  "text": "Park und Rechenzentrum arbeiten von Anfang an zusammen"
+ },
+ "PUSSR_sp_prog_s1": {
+  "src": "a4dbc2bb1c",
+  "text": "Das Heft des Brückenbauers"
+ },
+ "PUSSR_sp_prog_s1_desc": {
+  "src": "8b343e29c4",
+  "text": "Ein Ingenieur aus einem Brückenbüro ist ins Institut gekommen. Für eine neue Linie werden mehrere Brücken entworfen, und für jede Variante muss die Durchbiegung der Balken unter verschiedenen Lasten neu berechnet werden. Er schlägt sein Heft auf: Die Formel nimmt eine Zeile ein, daneben zwölf Seiten eintöniger Rechnungen. „Wenn Ihre Maschine so schnell rechnet, warum kann ich ihr nicht einfach diese Zeile geben?“"
+ },
+ "PUSSR_sp_prog_s1_a": {
+  "src": "fd1ade80d8",
+  "text": "Das Heft und ein Beispiel"
+ },
+ "PUSSR_sp_prog_s1_a_tt": {
+  "src": "ddb9444453",
+  "text": "Das Heft mit einem geprüften Beispiel bleibt bis zur Abnahme im Institut"
+ },
+ "PUSSR_sp_prog_s2": {
+  "src": "3c9aab1586",
+  "text": "Eine Formel auf Lochkarten"
+ },
+ "PUSSR_sp_prog_s2_desc": {
+  "src": "4038212898",
+  "text": "Der Bediener stanzte die Formel auf Karten, doch das erste Ergebnis wich vom Heft ab. Brückenbauer und Programmierer setzten sich nebeneinander und lasen die Notation Schritt für Schritt durch. Es zeigte sich, dass der Bruchstrich im Heft den ganzen Ausdruck umfasste, in der Maschinenschreibweise aber ein Teil davon außerhalb der Klammern gelandet war. Sie einigten sich darauf, wie solche Formeln eindeutig zu schreiben sind, und der nächste Durchlauf lieferte dasselbe Ergebnis wie die Handrechnung."
+ },
+ "PUSSR_sp_prog_s2_a": {
+  "src": "fa84a81ada",
+  "text": "Das Beispiel ins Handbuch"
+ },
+ "PUSSR_sp_prog_s2_a_tt": {
+  "src": "d0eb248c74",
+  "text": "Die Gruppe verfügt über einen Formelübersetzer und ein erstes Lehrbeispiel"
+ },
+ "PUSSR_sp_prog_s3": {
+  "src": "00fc0700a4",
+  "text": "Ein Kartenpaket oder zwei?"
+ },
+ "PUSSR_sp_prog_s3_desc": {
+  "src": "971d396203",
+  "text": "Bis Freitag erwartet das Büro die Tabelle für die erste Brücke. Der Bediener schlägt vor, Länge, Querschnitt und Lasten des Balkens direkt auf die Karten mit dem Programm zu stanzen: Für die aktuelle Zeichnung ist das der schnellste Weg. Der Brückenbauer erinnert daran, dass die Abmessungen der zweiten Brücke noch festgelegt werden. Trennt man die Daten dagegen vom Programm, geht die gesamte Maschinenzeit bis Freitag für das Einlesen der Ausgangszahlen drauf."
+ },
+ "PUSSR_sp_prog_s3_a": {
+  "src": "ae436f0b4c",
+  "text": "Daten in ein eigenes Kartenpaket"
+ },
+ "PUSSR_sp_prog_s3_b": {
+  "src": "6a6a9f3795",
+  "text": "Zuerst die Tabelle des Büros"
+ },
+ "PUSSR_sp_prog_s3_a_tt": {
+  "src": "4ec8045183",
+  "text": "Für eine neue Zeichnung tauscht der Bediener nur die Zahlenkarten aus"
+ },
+ "PUSSR_sp_prog_s3_b_tt": {
+  "src": "3150bca6b5",
+  "text": "Das Büro erhält die Berechnung rechtzeitig, doch die Abmessungen bleiben im Programm eingebettet"
+ },
+ "PUSSR_sp_prog_s3_b_bonus": {
+  "src": "82ec5d3e3f",
+  "text": "Biegetabellen für Balken"
+ },
+ "PUSSR_sp_prog_s3a": {
+  "src": "883e64c147",
+  "text": "Die zweite Brücke"
+ },
+ "PUSSR_sp_prog_s3a_desc": {
+  "src": "d537a1b62f",
+  "text": "Die Zeichnung der zweiten Brücke ist eingetroffen: Die Spannweite ist länger als bei der ersten. Der Bediener änderte die Länge am Anfang des Kartenpakets, doch weiter hinten blieb eine Karte mit dem alten Querschnitt stecken. Die Maschine druckte eine saubere Tabelle, in der die Hälfte der Zahlen zu der einen Brücke gehört und die Hälfte zu der anderen. Den Fehler bemerkte der Brückenbauer selbst: Zwei Balken mit unterschiedlichem Querschnitt ergaben völlig identische Durchbiegung."
+ },
+ "PUSSR_sp_prog_s3a_a": {
+  "src": "fbc5d2e7e7",
+  "text": "Aufteilen und neu rechnen"
+ },
+ "PUSSR_sp_prog_s3a_a_tt": {
+  "src": "d80ef431cc",
+  "text": "Die Daten sind vom Programm getrennt, beide Brücken werden neu berechnet"
+ },
+ "PUSSR_sp_prog_s4": {
+  "src": "8da3c1668e",
+  "text": "Was soll bei einem Fehler ausgedruckt werden?"
+ },
+ "PUSSR_sp_prog_s4_desc": {
+  "src": "40fa1e2f79",
+  "text": "Solange die Autoren von FORTRAN die Programme selbst schrieben, genügte die Meldung „Halt“: Der Programmierer erinnerte sich, welche Zeile er vor dem Mittagessen gestanzt hatte. Jetzt soll das Handbuch an die Konstruktionsbüros verschickt werden. Auf die letzte Versuchsreihe erheben zwei Gruppen Anspruch: Die eine will die Berechnungen beschleunigen, die andere bittet um Zeit, damit die Maschine dem Ingenieur seinen Fehler erklärt."
+ },
+ "PUSSR_sp_prog_s4_a": {
+  "src": "6f74eb31a0",
+  "text": "Zeile und Ursache angeben"
+ },
+ "PUSSR_sp_prog_s4_b": {
+  "src": "e5b527686e",
+  "text": "Zeit für die Beschleunigungsgruppe"
+ },
+ "PUSSR_sp_prog_s4_a_tt": {
+  "src": "2becad9184",
+  "text": "Die Maschine meldet: „Zeile 12. Klammer nicht geschlossen“. Der Ingenieur behebt den Fehler selbst"
+ },
+ "PUSSR_sp_prog_s4_b_tt": {
+  "src": "492398a8dd",
+  "text": "Die Berechnungen laufen schneller, und die Nutzer erhalten ein Verzeichnis der Haltcodes"
+ },
+ "PUSSR_sp_prog_s4_b_bonus": {
+  "src": "327e2baabc",
+  "text": "Schnellerer Compiler"
+ },
+ "PUSSR_sp_prog_s4a": {
+  "src": "b927da1f8a",
+  "text": "Fehler in Zelle 0742"
+ },
+ "PUSSR_sp_prog_s4a_desc": {
+  "src": "50aedee1d0",
+  "text": "Aus einem fremden Büro trifft ein Telegramm ein: „Maschine meldet Fehler in Zelle 0742. In unserer Formel gibt es keine Zellen. Was ist zu korrigieren?“ Einer der Autoren von FORTRAN findet am Telefon die fehlende Klammer. Am nächsten Morgen ruft ein weiteres Büro an, dann ein drittes, jedes mit seiner eigenen Zelle. In einer Woche verbringen die Entwickler mit solchen Gesprächen mehr Zeit, als sie mit den schnelleren Berechnungen eingespart haben."
+ },
+ "PUSSR_sp_prog_s4a_a": {
+  "src": "6c5cabaf9a",
+  "text": "Die Antwort wie am Telefon ausdrucken"
+ },
+ "PUSSR_sp_prog_s4a_a_tt": {
+  "src": "32fe4f466b",
+  "text": "Der Compiler nennt die Programmzeile und den Grund des Halts"
+ },
+ "pussr.323.t": {
+  "src": "b899306004",
+  "text": "Die Rechnung ohne Autoren"
+ },
+ "pussr.323.d": {
+  "src": "869c656dfd",
+  "text": "Zur Abnahme wurde ein Ingenieur aus einem anderen Büro eingeladen. Man gab ihm das Handbuch, einen Platz am Kartenlocher und die Zeichnung eines Balkens, die die Entwickler noch nie gesehen hatten. Das erste Kartenpaket gab die Maschine zurück: In der zwölften Zeile fehlte eine Klammer. Der Ingenieur stanzte die Karte selbst neu. Dann änderte die Kommission die Last – es genügte, eine einzige Zahlenkarte auszutauschen. Die Autoren von FORTRAN traten den ganzen Tag nicht an das Pult."
+ },
+ "pussr.323.a": {
+  "src": "d57bc5115e",
+  "text": "Die Sprache an die Konstruktionsbüros"
+ },
+ "PUSSR_sp_prog_s5_tt": {
+  "src": "b9573e3d37",
+  "text": "FORTRAN und das Handbuch gehen an die Konstruktionsbüros"
+ },
+ "PUSSR_sp_centre_s1": {
+  "src": "c19a8c3dc5",
+  "text": "Wer bekommt die Nachtschicht?"
+ },
+ "PUSSR_sp_centre_s1_park": {
+  "src": "c19a8c3dc5",
+  "text": "Wer bekommt die Nachtschicht?"
+ },
+ "PUSSR_sp_centre_s1_desc": {
+  "src": "89e2e212ac",
+  "text": "Die erste Maschine hat die Prüfung mit dem FORTRAN-Kontrollpaket bestanden: Die Berechnung des Brückenbalkens stimmte mit dem Heft überein. Jetzt liegen dem Dispatcher echte Anträge vor. Das Turbinenbüro braucht acht Stunden am Stück. Dem Werkstechnologen genügen zwanzig Minuten, doch die Antwort wird vor der nächsten Schmelze gebraucht – mit seinem Antrag kam er direkt zum Dispatcher. Wie soll die Maschinenzeit aufgeteilt werden?"
+ },
+ "PUSSR_sp_centre_s1_park_desc": {
+  "src": "36c7cc4d8a",
+  "text": "Die erste Maschine hat die Prüfung mit dem FORTRAN-Kontrollpaket bestanden: Die Berechnung des Brückenbalkens stimmte mit dem Heft überein. Jetzt liegen dem Dispatcher echte Anträge vor. Das Turbinenbüro braucht acht Stunden am Stück. Dem Werkstechnologen genügen zwanzig Minuten, doch die Antwort wird vor der nächsten Schmelze gebraucht – seinen Antrag brachte er über einen bekannten Ingenieur des Parks. Wie soll die Maschinenzeit aufgeteilt werden?"
+ },
+ "PUSSR_sp_centre_s1_a": {
+  "src": "3a03515b44",
+  "text": "Eine ganze Schicht für lange Rechnungen"
+ },
+ "PUSSR_sp_centre_s1_b": {
+  "src": "cc5896f7e0",
+  "text": "Eine Stunde für dringende Aufträge"
+ },
+ "PUSSR_sp_centre_s1_a_tt": {
+  "src": "7fb608ca95",
+  "text": "Die Büros buchen eine ganze Schicht im Voraus, Dringendes wird vor Schichtbeginn angenommen"
+ },
+ "PUSSR_sp_centre_s1_a_bonus": {
+  "src": "1ebe0c1ea3",
+  "text": "Berechnung des Laufrads"
+ },
+ "PUSSR_sp_centre_s1_b_tt": {
+  "src": "67dfc2a889",
+  "text": "Jede Schicht hält eine Stunde für Dringendes frei, eine ungenutzte Stunde geht an den Nächsten"
+ },
+ "PUSSR_sp_centre_s2": {
+  "src": "c10c3b0ffc",
+  "text": "Ein Telegramm aus Tomsk"
+ },
+ "PUSSR_sp_centre_s2_desc": {
+  "src": "40c394782c",
+  "text": "Aus Tomsk ist die erste Fernanfrage eingegangen. Ein Kartenpaket für ein paar Dutzend Zahlen quer durchs halbe Land zu befördern, wollte man dort nicht und telegrafierte die Daten. Das Zentrum bittet, die siebte Zeile zu klären. Tomsk antwortet: „Auf unserem Formular ist es die achte.“ Einen halben Tag kostet es herauszufinden, wer die Kopfzeile mitgezählt hat. Geprüfte Programme sollen künftig im Zentrum unter Nummern aufbewahrt werden."
+ },
+ "PUSSR_sp_centre_s2_a": {
+  "src": "0aed545cb8",
+  "text": "Eigene Annahmestelle im Rechenzentrum"
+ },
+ "PUSSR_sp_centre_s2_b": {
+  "src": "45e1f355c1",
+  "text": "Lehrgänge für die Institute"
+ },
+ "PUSSR_sp_centre_s2_a_tt": {
+  "src": "de04d895c2",
+  "text": "Fernmelder lernen, Tabellen zu übertragen und verstümmelte Zeilen zu finden"
+ },
+ "PUSSR_sp_centre_s2_a_bonus": {
+  "src": "52b2ea7ece",
+  "text": "Übertragung von Zahlentabellen"
+ },
+ "PUSSR_sp_centre_s2_b_tt": {
+  "src": "c8fe05c660",
+  "text": "In den Instituten gibt es Leute, die eine Anfrage ausfertigen und die Antwort prüfen können"
+ },
+ "PUSSR_sp_centre_s2_b_park_tt": {
+  "src": "064433dae6",
+  "text": "Den ersten Lehrgang für Bevollmächtigte hat der Park für wissenschaftlich-technische Kooperation durchgeführt"
+ },
+ "PUSSR_sp_centre_s3": {
+  "src": "7e79634a7b",
+  "text": "Die zweite Maschine"
+ },
+ "PUSSR_sp_centre_s3_desc": {
+  "src": "fe52a7d6ce",
+  "text": "Nach den ersten gelungenen Berechnungen hat sich die Warteschlange um zwei Wochen verlängert, und in den Saal wurde eine zweite Maschine gebracht. Der Energieingenieur bittet zu prüfen, ob der Standort zwei Maschinen samt Kühlung in den Spitzenstunden des Werks verkraftet. Der Schichtleiter fragt etwas anderes: „Nehmen wir an, beide laufen. Wer entscheidet, auf welche das nächste Kartenpaket kommt?“ Solange es nur eine Maschine gab, brauchte es keine solche Regel."
+ },
+ "PUSSR_sp_centre_s3_a": {
+  "src": "0697fc072c",
+  "text": "Strom und Schlange vorbereiten"
+ },
+ "PUSSR_sp_centre_s3_b": {
+  "src": "c1d3b5e9b1",
+  "text": "Erst Strom, dann die Warteschlange"
+ },
+ "PUSSR_sp_centre_s3_c": {
+  "src": "2b0ee93b77",
+  "text": "Inbetriebnahme durch das Zentrum allein"
+ },
+ "PUSSR_sp_centre_s3_a_tt": {
+  "src": "656c9635b2",
+  "text": "Beide Prüfungen werden in den Hauptzeitplan aufgenommen"
+ },
+ "PUSSR_sp_centre_site": {
+  "src": "48022b3b4d",
+  "text": "Standort der zweiten Maschine"
+ },
+ "PUSSR_sp_centre_site_desc": {
+  "src": "cc3b80f412",
+  "text": "Eine Fabrik bereitet die Stromversorgung und den Standort für die zweite Maschine des Rechenzentrums vor."
+ },
+ "PUSSR_sp_centre_s3_b_tt": {
+  "src": "46e4d09c40",
+  "text": "Die Maschinen halten die Last aus, doch die zweite wird zwischen den Aufgaben leerlaufen"
+ },
+ "PUSSR_sp_centre_s3_c_tt": {
+  "src": "fef43f39e4",
+  "text": "Landesressourcen bleiben unangetastet, doch die Inbetriebnahme erfordert zusätzliche Erprobungen"
+ },
+ "PUSSR_sp_centre_s3a": {
+  "src": "4e717e6e4c",
+  "text": "Die Abendspitze"
+ },
+ "PUSSR_sp_centre_s3a_desc": {
+  "src": "1f21d3f007",
+  "text": "Am Morgen bestanden beide Maschinen ihre Prüfung. Am Abend ging das Nachbarwerk auf volle Leistung, und der Diensthabende musste eine von ihnen abschalten. Woche um Woche gleichen die Energieingenieure die Messwerte des Zentrums mit dem Schichtplan des Werks ab. Aus diesen Aufzeichnungen entsteht eine Tabelle, mit der sich Stromversorgung und Kühlung des nächsten Maschinensaals im Voraus berechnen lassen."
+ },
+ "PUSSR_sp_centre_s3a_a": {
+  "src": "8dfb7d458e",
+  "text": "Die Tabelle an die Institute"
+ },
+ "PUSSR_sp_centre_s3a_a_tt": {
+  "src": "f99e58b40b",
+  "text": "Neue Säle werden anhand der tatsächlichen Spitzenlast samt Kühlung geprüft"
+ },
+ "PUSSR_sp_centre_s3a_a_bonus": {
+  "src": "4bf79439ce",
+  "text": "Tabelle der Abendlasten"
+ },
+ "PUSSR_sp_centre_s3b": {
+  "src": "56b2104baf",
+  "text": "Zwei Maschinen, eine Warteschlange"
+ },
+ "PUSSR_sp_centre_s3b_desc": {
+  "src": "225a0276c2",
+  "text": "Die zweite Maschine ist frei, kann die Rechnung der ersten aber nicht fortsetzen: Dazu fehlt ein Zwischenergebnis. Dabei liegen an der Annahmestelle drei voneinander unabhängige Aufträge. Die Disponenten führen eine Auftragskarte ein und prüfen in der Praxis, was sofort starten kann und was warten muss. Jetzt sieht die nächste Schicht, wo das Zwischenergebnis liegt und auf welcher Maschine die Arbeit weitergeht."
+ },
+ "PUSSR_sp_centre_s3b_a": {
+  "src": "dc8ab5c87b",
+  "text": "Auftragskarte für alle Schichten"
+ },
+ "PUSSR_sp_centre_s3b_a_tt": {
+  "src": "fb8a0690d9",
+  "text": "Beide Maschinen arbeiten aus einer gemeinsamen Warteschlange"
+ },
+ "PUSSR_sp_centre_s4": {
+  "src": "f12a3c56f3",
+  "text": "Wer übernimmt die Maschine um zwei Uhr nachts?"
+ },
+ "PUSSR_sp_centre_s4_desc": {
+  "src": "cf4057d0ec",
+  "text": "Das Labor für Atomphysik hat eine große Messreihe geschickt, die Maschine verarbeitet sie seit mehreren Stunden. Um zwei Uhr nachts findet die neue Schicht einen Zettel: „Wenn die zweite Lampe wieder aufleuchtet – Semjonow rufen.“ Semjonow ist nach Hause gegangen. Unklar ist, welcher Teil der Tabelle geprüft ist und ob die Maschine für eine Reparatur angehalten werden darf. Das Zentrum führt ein Schichtbuch ein."
+ },
+ "PUSSR_sp_centre_s4_a": {
+  "src": "8f525f60b8",
+  "text": "Ein Reparaturfenster für jede"
+ },
+ "PUSSR_sp_centre_s4_b": {
+  "src": "6fba2c06ae",
+  "text": "Von Maschine zu Maschine"
+ },
+ "PUSSR_sp_centre_s4_a_tt": {
+  "src": "6163d64907",
+  "text": "Solange eine Maschine in Reparatur ist, nimmt die andere die Aufgaben an"
+ },
+ "PUSSR_sp_centre_s4_a_bonus": {
+  "src": "3d0f07605f",
+  "text": "Wartung der Röhrenbaugruppen"
+ },
+ "PUSSR_sp_centre_s4_b_tt": {
+  "src": "e0eaebde8d",
+  "text": "Das Labor erhält alle Messungen fristgerecht verarbeitet"
+ },
+ "PUSSR_sp_centre_s4_b_bonus": {
+  "src": "89f3367a9d",
+  "text": "Verarbeitung von Atommessdaten"
+ },
+ "pussr.333.t": {
+  "src": "e276deee0e",
+  "text": "Ein Auftrag aus einer anderen Stadt"
+ },
+ "pussr.333.d": {
+  "src": "99e78b9e36",
+  "text": "Die Kommission führt einen gewöhnlichen Auftrag von der Anfrage bis zur Antwort durch, ohne dass der Direktor eingreift. Tomsk telegrafiert die Nummer eines FORTRAN-Programms und neue Daten. Der Disponent bestätigt den Eingang und legt die Zeit nach den Regeln des Zentrums fest. Die Nachtschicht übernimmt die Aufgabe von der Abendschicht nach dem Schichtbuch. Die Tabelle trifft zur versprochenen Stunde ein, und Tomsk antwortet: „Die Daten müssen nicht erneut gesendet werden.“"
+ },
+ "pussr.333.a": {
+  "src": "715281179a",
+  "text": "Das Zentrum in Betrieb nehmen"
+ },
+ "PUSSR_sp_centre_s5_tt": {
+  "src": "880a87d986",
+  "text": "Das erste Rechenzentrum wurde eröffnet"
+ },
+ "PUSSR_sp_centre_s5_with_park_tt": {
+  "src": "275fd8fac7",
+  "text": "Das Rechenzentrum arbeitet sofort mit dem Kooperationspark zusammen"
+ },
+ "PUSSR_sp_urban_s1": {
+  "src": "5a939cd1ed",
+  "text": "Wie viele Formen braucht ein Haus?"
+ },
+ "PUSSR_sp_urban_s1_desc": {
+  "src": "25840ba925",
+  "text": "Auf dem Tisch der Leningrader Ingenieure liegen Entwürfe für ein Wohnhaus, eine Kinderkrippe und eine Poliklinik. Selbst die Treppenläufe kommen darin in drei verschiedenen Größen vor, und das Fertigteilwerk müsste jedes Mal die Formen wechseln. Die Ingenieure schlagen eine einheitliche Größenreihe für Geschossdecken, Treppen und Fensteröffnungen vor. Eine Versuchsserie aus denselben Formen passte sowohl zum Haus als auch zur Poliklinik."
+ },
+ "PUSSR_sp_urban_s1_a": {
+  "src": "0b547fd488",
+  "text": "Fürs Viertel bestellen"
+ },
+ "PUSSR_sp_urban_s1_a_tt": {
+  "src": "f497aa6855",
+  "text": "Ein Album der Gebäudesektionen für die nächsten Städte ist angelegt"
+ },
+ "PUSSR_sp_urban_s1_a_bonus": {
+  "src": "080b7ef717",
+  "text": "Einheitliche Größenreihe"
+ },
+ "PUSSR_sp_urban_s2": {
+  "src": "50d3426920",
+  "text": "Haus abgenommen. Wer gibt die Schlüssel aus?"
+ },
+ "PUSSR_sp_urban_s2_desc": {
+  "src": "e6b3e5908e",
+  "text": "Das erste Haus wurde vorfristig errichtet. Der Trust hat das Abnahmeprotokoll vorgelegt, das Werk die Liste der umzusiedelnden Familien ausgehängt. Aber das Wärmenetz übergibt seinen Abschnitt erst im nächsten Monat, und die Straßenbahnverwaltung bestellt Wagen erst, wenn sie Angaben über die neuen Bewohner hat. Jede Behörde erfüllt ihren eigenen Plan, nur die Schlüssel kann niemand ausgeben. Jemand muss für den Einzugstermin geradestehen."
+ },
+ "PUSSR_sp_urban_s2_a": {
+  "src": "ce20171410",
+  "text": "Dem Stab die Befugnis über die Zeitpläne"
+ },
+ "PUSSR_sp_urban_s2_b": {
+  "src": "3811ee01de",
+  "text": "Brigade zu den Rückständen schicken"
+ },
+ "PUSSR_sp_urban_s2_a_tt": {
+  "src": "884e4343c8",
+  "text": "Die Dienststellen einigen sich auf einen gemeinsamen Einzugstermin und stehen dafür vor dem Stadtsowjet ein"
+ },
+ "PUSSR_sp_urban_s2_b_tt": {
+  "src": "7f5eab1d16",
+  "text": "Das Wärmenetz wird fristgerecht fertig, die Dienststellen unterzeichnen einen gemeinsamen Zeitplan"
+ },
+ "PUSSR_sp_urban_crew": {
+  "src": "c9007316dd",
+  "text": "Aufholbrigade"
+ },
+ "PUSSR_sp_urban_crew_desc": {
+  "src": "067c5d1ad3",
+  "text": "Eine Baubrigade stellt das Wärmenetz des neuen Bezirks bis zum Einzugstermin fertig."
+ },
+ "PUSSR_sp_urban_s3": {
+  "src": "c1b180f547",
+  "text": "Montag, sieben Uhr morgens"
+ },
+ "PUSSR_sp_urban_s3_desc": {
+  "src": "32573affdc",
+  "text": "Jede Dienststelle hat ihre Prüfung für sich bestanden, und der Stab hat den probeweisen Einzug erlaubt. Am Montag fiel der erste Schnee. Die Eltern bringen die Kinder zuerst in die Krippe abseits der Strecke, und ein Teil der Fahrgäste belegt zweimal einen Platz in derselben Straßenbahn. In derselben halben Stunde steigt die Wasserentnahme, das Pumpwerk zieht mehr Strom. Gegen Mittag ist die Last wieder normal, doch die erste Schicht ist bereits zu spät gekommen."
+ },
+ "PUSSR_sp_urban_s3_a": {
+  "src": "1e4952e60b",
+  "text": "Das Gutachten zurückziehen"
+ },
+ "PUSSR_sp_urban_s3_a_tt": {
+  "src": "898204145d",
+  "text": "Der Bezirk durchläuft eine gemeinsame Prüfung: Wintermorgen, Schichtbeginn und Familienerledigungen zugleich"
+ },
+ "PUSSR_sp_urban_s4": {
+  "src": "f73fbda1bb",
+  "text": "Wo verläuft die zweite Straße?"
+ },
+ "PUSSR_sp_urban_s4_desc": {
+  "src": "56cc7a9f5e",
+  "text": "Am Modell verfolgen die Ingenieure den Weg einer Familie: Haus, Krippe, Werk, Laden, Haus. Es zeigt sich, dass eine Krippe an der Haltestelle die Straßenbahn schneller entlastet als ein zusätzlicher Wagen. Doch Wohnungen lassen sich nicht dicht ans Werktor rücken: Daneben liegen eine Gießerei, eine Güterstrecke und der Rauch des Kesselhauses. Die Gruppe arbeitet zwei Typenpläne aus: eine Stadt entlang der Straßenbahn oder ein Wohnzentrum an jedem Werk."
+ },
+ "PUSSR_sp_urban_s4_a": {
+  "src": "0d92c8ef14",
+  "text": "Entlang der Straßenbahn wachsen"
+ },
+ "PUSSR_sp_urban_s4_b": {
+  "src": "fae1da259e",
+  "text": "Wohnzentrum am Werk"
+ },
+ "PUSSR_sp_urban_s4_a_tt": {
+  "src": "98026860fe",
+  "text": "Wohnungen an den Haltestellen, Krippen und Läden auf dem Arbeitsweg"
+ },
+ "PUSSR_sp_urban_tram_hub": {
+  "src": "6dc7af9462",
+  "text": "Umbau des Straßenbahnknotens"
+ },
+ "PUSSR_sp_urban_tram_hub_desc": {
+  "src": "4274b297f3",
+  "text": "Eine Fabrik baut den Verkehrsknotenpunkt für das Wachstum des Bezirks entlang der Straßenbahnlinie um."
+ },
+ "PUSSR_sp_urban_tramline": {
+  "src": "0d92c8ef14",
+  "text": "Stadt entlang der Straßenbahn"
+ },
+ "PUSSR_sp_urban_tramline_desc": {
+  "src": "5e0297242e",
+  "text": "Neue Viertel werden in fertigen Sektionen entlang der Straßenbahnlinie hinzugefügt."
+ },
+ "PUSSR_sp_urban_s4_b_tt": {
+  "src": "081fe28632",
+  "text": "Wohnungen, Schule und Poliklinik in der Nähe, schmutzige Werkhallen hinter einem Schutzstreifen"
+ },
+ "PUSSR_sp_urban_centres_dm": {
+  "src": "43000fa3e7",
+  "text": "Werkswohnviertel"
+ },
+ "PUSSR_sp_urban_centres_dm_desc": {
+  "src": "935a7851ff",
+  "text": "Die Arbeiter wohnen in Gehweite des Werks und sind weniger von einer einzigen Strecke abhängig."
+ },
+ "PUSSR_sp_urban_s5": {
+  "src": "bb8b9bbbe9",
+  "text": "Wen ruft man nach der Abnahme an?"
+ },
+ "PUSSR_sp_urban_s5_desc": {
+  "src": "f2563da6cc",
+  "text": "Die wiederholte Winterprüfung hat der Bezirk bestanden. Vor der Auflösung des Stabs stellt der Disponent eine einfache Frage: „Im nächsten Jahr werden zwei weitere Häuser eröffnet. Wer bemerkt, dass die Reserve des Pumpwerks erschöpft ist, und wer bestellt rechtzeitig ein neues?“ Einen Lastenpass wird der Bezirk auf jeden Fall bekommen. Offen ist noch, wer ihn führt und nach dem Abzug der Bauleute für den Bezirk geradesteht."
+ },
+ "PUSSR_sp_urban_s5_a": {
+  "src": "0c5f9638cc",
+  "text": "Eine städtische Leitstelle"
+ },
+ "PUSSR_sp_urban_s5_b": {
+  "src": "4e0d9bd080",
+  "text": "An die Bezirksingenieure"
+ },
+ "PUSSR_sp_urban_s5_a_tt": {
+  "src": "a1be3c9292",
+  "text": "Die Leitstelle führt ein Stundenjournal für Wasser, Wärme, Strom und Verkehr"
+ },
+ "PUSSR_sp_urban_s5_a_bonus": {
+  "src": "177799ff5d",
+  "text": "Journal der gemeinsamen Lasten"
+ },
+ "PUSSR_sp_urban_s5_b_tt": {
+  "src": "5db0bbab64",
+  "text": "Der Ingenieur hat eine Netzkarte und das Recht, vor dem Einzug Kapazität zu fordern"
+ },
+ "PUSSR_sp_urban_district_crews": {
+  "src": "b528aacad7",
+  "text": "Ausrüstung der Bezirksbrigaden"
+ },
+ "PUSSR_sp_urban_district_crews_desc": {
+  "src": "b466d2b7de",
+  "text": "Eine Fabrik rüstet die Brigaden der Bezirksingenieure für die Arbeit in den neuen Vierteln aus."
+ },
+ "pussr.343.t": {
+  "src": "fe7d9e6604",
+  "text": "Eine Stadt außerhalb des Leningrader Plans"
+ },
+ "pussr.343.d_a": {
+  "src": "9ad35f3228",
+  "text": "Für die Abnahme wurde eine andere Stadt gewählt, in der ein Werk erweitert wird. Die örtlichen Ingenieure müssen selbst entscheiden, wie viele Familien sie aufnehmen und was zuerst zu bestellen ist. Ihre Antwort ist ein Stufenplan: wie viele Häuser sofort bezogen werden, vor welchem Bauabschnitt die Strecke verlängert wird, welche Sektionen das Werk schon jetzt fertigen kann. Beigefügt sind eine Materialliste, die Prüfung der Winterspitze und der Name des Verantwortlichen."
+ },
+ "pussr.343.d_b": {
+  "src": "31b583a179",
+  "text": "Für die Abnahme wurde eine andere Stadt gewählt, in der ein Werk erweitert wird. Die örtlichen Ingenieure müssen selbst entscheiden, wie viele Familien sie aufnehmen und was zuerst zu bestellen ist. Ihre Antwort ist ein Punkt auf der Karte, an dem Poliklinik und Schule gleich zwei Siedlungen versorgen und die Kinder keine Güterstrecke überqueren müssen. Beigefügt sind eine Materialliste, die Prüfung der Winterspitze und der Name des Verantwortlichen."
+ },
+ "pussr.343.a": {
+  "src": "0bef05a034",
+  "text": "Die Erfahrung an die Städte der Union"
+ },
+ "PUSSR_sp_urban_s6_tt": {
+  "src": "9044bb8b37",
+  "text": "In Leningrad wurde der erste Komplex für städtische Infrastruktur eröffnet"
+ },
+ "PUSSR_sp_health_s1": {
+  "src": "f5af1018e8",
+  "text": "Eine Familie in vier Registern"
+ },
+ "PUSSR_sp_health_s1_desc": {
+  "src": "78bde355cd",
+  "text": "Eine Familie kommt nach Moskau. Die Tochter wird in der Krippe angemeldet, die Mutter vor dem Antritt im Werk untersucht, den Vater behandelt nach einer Verletzung die Poliklinik, die Großmutter besucht der Arzt zu Hause. Alle vier Register sind gewissenhaft geführt. Doch als die Familie aus dem Wohnheim in einen neuen Bezirk zieht, muss der Bezirksarzt alles von vorn in Erfahrung bringen. Die Ärzte schlagen eine Karteikarte vor, die dem Menschen folgt."
+ },
+ "PUSSR_sp_health_s1_a": {
+  "src": "7db4bfd390",
+  "text": "Eine einheitliche Karteikarte anlegen"
+ },
+ "PUSSR_sp_health_s1_a_tt": {
+  "src": "8efbf40e4f",
+  "text": "Die Karteikarte folgt dem Menschen, Archangelsk und Taschkent führen dieselben Berichte"
+ },
+ "PUSSR_sp_health_s2": {
+  "src": "67c20b93f6",
+  "text": "Vor der Krankheit, nicht nach der Schicht"
+ },
+ "PUSSR_sp_health_s2_desc": {
+  "src": "9ba22df8f7",
+  "text": "Der Werksarzt hat bemerkt, dass Arbeiter der Schleiferei Monat für Monat mit denselben Beschwerden kommen. Die Bezirksschwester hat herausgefunden, dass Familien aus der neuen Siedlung Impfungen versäumen: Die Poliklinik hat genau dann Sprechzeit, wenn die Eltern arbeiten. Der Cluster hat bislang nur ein neues mobiles Team. Wem gilt der erste feste Einsatzplan des Teams – dem Werk oder der Siedlung?"
+ },
+ "PUSSR_sp_health_s2_a": {
+  "src": "b2bb0f5acd",
+  "text": "Bei den Betrieben anfangen"
+ },
+ "PUSSR_sp_health_s2_b": {
+  "src": "9f56e7688d",
+  "text": "Bei den Siedlungen anfangen"
+ },
+ "PUSSR_sp_health_s2_a_tt": {
+  "src": "6658c91248",
+  "text": "Die Ärzte gleichen Beschwerden mit den Arbeitsbedingungen ab, die Sanitätsstelle hat abends Sprechstunde"
+ },
+ "PUSSR_sp_health_aid_posts": {
+  "src": "955fcb1514",
+  "text": "Umrüstung der Sanitätsstellen"
+ },
+ "PUSSR_sp_health_aid_posts_desc": {
+  "src": "bd248825d9",
+  "text": "Eine Fabrik baut Arbeitsplätze und Sanitätsstellen der Werke um."
+ },
+ "PUSSR_sp_health_shifts_dm": {
+  "src": "76e1a7b016",
+  "text": "Weniger versäumte Schichten"
+ },
+ "PUSSR_sp_health_shifts_dm_desc": {
+  "src": "f557dd48eb",
+  "text": "Werksärzte erkennen Beschwerden rechtzeitig, und die Arbeiter versäumen seltener Schichten."
+ },
+ "PUSSR_sp_health_s2_b_tt": {
+  "src": "8599fc0c05",
+  "text": "Das Team fährt zu Krippen und Schulen, die Schwester besucht die, die nicht erschienen sind"
+ },
+ "PUSSR_sp_health_s3": {
+  "src": "2b5ec7775b",
+  "text": "Laut Bericht sind alle geimpft"
+ },
+ "PUSSR_sp_health_s3_district": {
+  "src": "2b5ec7775b",
+  "text": "Laut Bericht sind alle geimpft"
+ },
+ "PUSSR_sp_health_s3_desc": {
+  "src": "92d53132d6",
+  "text": "Der Bezirk meldete die Erfüllung des Impfplans, und wenige Wochen später berichtet das Kinderkrankenhaus von einem Ausbruch in den neuen Häusern. Als Erster bemerkt der Werksarzt, dass etwas nicht stimmt: Unter den Erkrankten sind Kinder neu eingestellter Arbeiter. Laut Liste der Poliklinik ist ihr Haus noch im Bau, laut Belegungsliste wohnen dort Dutzende Familien. Der Bericht wurde zurückgezogen. Wie kann den Menschen jetzt geholfen werden?"
+ },
+ "PUSSR_sp_health_s3_district_desc": {
+  "src": "9460164674",
+  "text": "Der Bezirk meldete die Erfüllung des Impfplans, und wenige Wochen später berichtet das Kinderkrankenhaus von einem Ausbruch in den neuen Häusern. Als Erste bemerkt die Bezirksschwester, dass etwas nicht stimmt: Ein ganzes neues Haus ist keinem Einzugsbereich zugeordnet. Laut Liste der Poliklinik ist es noch im Bau, laut Belegungsliste wohnen dort Dutzende Familien. Der Bericht wurde zurückgezogen. Wie kann den Menschen jetzt geholfen werden?"
+ },
+ "PUSSR_sp_health_s3_a": {
+  "src": "0ca05f6aa9",
+  "text": "Mobiles Team ins Viertel schicken"
+ },
+ "PUSSR_sp_health_s3_b": {
+  "src": "0951f09b79",
+  "text": "Zusätzliche Stunden in den Nachbarkliniken"
+ },
+ "PUSSR_sp_health_s3_a_tt": {
+  "src": "2816d0a407",
+  "text": "Die Ärzte halten direkt im Viertel Sprechstunde"
+ },
+ "PUSSR_sp_health_field_clinic": {
+  "src": "5e8110f0c9",
+  "text": "Mobile Sprechstunde im Viertel"
+ },
+ "PUSSR_sp_health_field_clinic_desc": {
+  "src": "da6f90a33a",
+  "text": "Eine Fabrik stellt dem mobilen Team Transportmittel und Material bereit."
+ },
+ "PUSSR_sp_health_s3_b_tt": {
+  "src": "aeb13e378f",
+  "text": "Die Familien werden zur Untersuchung eingeladen, benachbarte Polikliniken teilen sich die Last"
+ },
+ "PUSSR_sp_health_s4": {
+  "src": "7a77841fe2",
+  "text": "Das Haus, das auf keiner Liste steht"
+ },
+ "PUSSR_sp_health_s4_desc": {
+  "src": "839ee9d1af",
+  "text": "Die Kommission hat einen anderen Bezirk gewählt, in dem die Arbeiterhäuser gerade erst bezogen werden. Diesmal erhält die Schwester die Belegungsliste am Tag der Schlüsselübergabe. Eine Woche später weiß sie, wer schon in der Sprechstunde war und wen sie aufsuchen muss. Eltern mit unterschiedlichen Schichten bekommen einen Abendtermin, zur älteren Nachbarin kommt der Arzt. Nach einem Monat greift die Kommission willkürlich eine Adresse heraus, und die Schwester findet die Familie in der Kartei."
+ },
+ "PUSSR_sp_health_s4_a": {
+  "src": "f68444f82f",
+  "text": "Das Verfahren an andere Städte weitergeben"
+ },
+ "PUSSR_sp_health_s4_a_tt": {
+  "src": "660d113450",
+  "text": "Das Verfahren zur Erfassung neuer Bewohner geht an andere Städte weiter"
+ },
+ "PUSSR_sp_health_s5": {
+  "src": "88a6688cc9",
+  "text": "Wohin mit dem Kranken?"
+ },
+ "PUSSR_sp_health_s5_desc": {
+  "src": "978f99e3b0",
+  "text": "Abends wird vom Stadtrand ein Krankenwagen gerufen. Das Rettungsteam fährt den Kranken ins Zentralkrankenhaus und erfährt erst an der Tür, dass die benötigte Abteilung überfüllt ist, obwohl im benachbarten Bezirkskrankenhaus ein Platz frei war. Währenddessen warten an der zentralen Anmeldung Menschen, die quer durch die Stadt zu einer gewöhnlichen Nachuntersuchung gekommen sind. Wer muss wissen, wo ein Patient aufgenommen werden kann?"
+ },
+ "PUSSR_sp_health_s5_a": {
+  "src": "98276fcb7c",
+  "text": "Eine Leitstelle für alle"
+ },
+ "PUSSR_sp_health_s5_b": {
+  "src": "aa20f7482a",
+  "text": "Stellen näher am Stadtrand"
+ },
+ "PUSSR_sp_health_s5_a_tt": {
+  "src": "cd40d42c18",
+  "text": "Der Disponent sieht freie Plätze, das Zentralkrankenhaus hält Betten für Schwerkranke frei"
+ },
+ "PUSSR_sp_health_s5_bonus": {
+  "src": "41c7aea7a5",
+  "text": "Verfahren für den Krankentransport"
+ },
+ "PUSSR_sp_health_s5_b_tt": {
+  "src": "fcd08a9bf6",
+  "text": "Untersuchung in Wohnortnähe, und das Team warnt das Krankenhaus vorab"
+ },
+ "PUSSR_sp_health_duty_posts": {
+  "src": "2ab3d755de",
+  "text": "Bereitschaftsstellen am Stadtrand"
+ },
+ "PUSSR_sp_health_duty_posts_desc": {
+  "src": "ecc000f4bf",
+  "text": "Eine Fabrik rüstet Bereitschaftsstellen und Transport an den Stadträndern aus."
+ },
+ "pussr.353.t": {
+  "src": "a41ade4fc3",
+  "text": "Wer wurde wirklich geheilt?"
+ },
+ "pussr.353.d_a": {
+  "src": "c28339843c",
+  "text": "Bei der Abnahme legen zwei Kliniken ausgezeichnete Berichte vor, doch die eine hält die Diagnose bei der Aufnahme fest, die andere bei der Entlassung. Ob ein Mensch nach einem Monat mit derselben Beschwerde wiederkam, erfahren beide nur zufällig. Der Cluster legt ein gemeinsames Krankheitsverzeichnis und ein Register der Behandlungsergebnisse an. In den Schlussbericht der Kommission gelangt eine Werkhalle, in der die Beschäftigten nach Änderungen der Arbeitsbedingungen seltener krank wurden."
+ },
+ "pussr.353.d_b": {
+  "src": "54399b1631",
+  "text": "Bei der Abnahme legen zwei Kliniken ausgezeichnete Berichte vor, doch die eine hält die Diagnose bei der Aufnahme fest, die andere bei der Entlassung. Ob ein Mensch nach einem Monat mit derselben Beschwerde wiederkam, erfahren beide nur zufällig. Der Cluster legt ein gemeinsames Krankheitsverzeichnis und ein Register der Behandlungsergebnisse an. In den Schlussbericht der Kommission gelangt eine Siedlung, in der der Arzt die Kinder sieht, noch bevor sie zum ersten Mal ins Krankenhaus müssen."
+ },
+ "pussr.353.a": {
+  "src": "ed29a7de29",
+  "text": "Den Cluster in Betrieb nehmen"
+ },
+ "PUSSR_sp_health_s6_tt": {
+  "src": "e6a47216e1",
+  "text": "In Moskau wurde der erste Gesundheitscluster eröffnet"
+ },
+ "SOV_PUSSR_sergey_lebedev": {
+  "src": "036d3b9cd5",
+  "text": "Sergey Lebedev"
+ },
+ "PUSSR_scientist_trait_cybernetician": {
+  "src": "fb74631ac7",
+  "text": "Kybernetiker"
+ },
+ "PUSSR_scientist_trait_cybernetician_desc": {
+  "src": "6bbb231420",
+  "text": "Baut Rechenmaschinen und weiß, wo man für sie Häuser baut."
+ },
+ "PUSSR_scientist_trait_cybernetician_tt": {
+  "src": "69d47d3cb7",
+  "text": "Bei Projektleitung oder Arbeit an einem Experimentellen Standort:\n$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!"
+ },
+ "modifier_production_speed_PUSSR_computing_centre_factor": {
+  "src": "a6a0da0050",
+  "text": "Baugeschwindigkeit von §YRechenzentren§!"
+ },
+ "modifier_production_speed_PUSSR_computing_centre_factor_desc": {
+  "src": "b882637bf9",
+  "text": "Modifiziert die Baugeschwindigkeit von Rechenzentren."
+ },
+ "PUSSR_postindustrial_megalopolis": {
+  "src": "636ade4c54",
+  "text": "Postindustrielle Megalopolis"
+ },
+ "PUSSR_science_infrastructure": {
+  "src": "ced0f09323",
+  "text": "Sozioökonomische Infrastruktur"
+ },
+ "PUSSR_science_infrastructure_desc": {
+  "src": "cb3948a6ea",
+  "text": "Energieverbrauch der Gebäude der sozioökonomischen Entwicklung, Zuschlag durch die Nachbarschaft von Parks für wissenschaftlich-technische Kooperation und Rechenzentren sowie die Arbeit von Sergey Lebedev. Wird einmal täglich neu berechnet."
+ }
+}

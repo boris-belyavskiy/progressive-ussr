@@ -1,0 +1,134 @@
+{
+ "PUSSR_defence_commissariat_tt": {
+  "src": "84daa0613c",
+  "text": "§Y$SOV_defense_industry_dynamic_modifier$§! hinzufügen. Verleiht (£PUSSR_prod_eff_ret Beibehaltung der Produktionsleistung: §G+5%§!) \n\n"
+ },
+ "PUSSR_signals_supply_directorate": {
+  "src": "615d3dba57",
+  "text": "Hauptverwaltung Nachrichten und Nachschub"
+ },
+ "PUSSR_signals_supply_directorate_desc": {
+  "src": "27efdf75d9",
+  "text": "Die besten Panzer und Geschütze nützen nichts, wenn Granaten, Benzin und Befehle sie nicht erreichen. Wir schaffen eine einheitliche Verwaltung, die Nachrichtenverbindungen und Nachschub der Truppen übernimmt: Funkgeräte in jedem Stab, Lager an jedem Bahnhof, LKW-Kolonnen nach Fahrplan."
+ },
+ "PUSSR_machine_building_directorate": {
+  "src": "c7d0c37c8d",
+  "text": "Hauptverwaltung Maschinenbau"
+ },
+ "PUSSR_land_facility_gorky_tt": {
+  "src": "c91b397fb4",
+  "text": "In Gorki wird ein §YStandort für Landkriegsführung§! errichtet, wenn dort kein anderer Experimenteller Standort steht\n"
+ },
+ "PUSSR_theatre_adaptation": {
+  "src": "fe8ff6dc21",
+  "text": "Anpassung an den Kriegsschauplatz"
+ },
+ "PUSSR_cold_regions_troops_tt": {
+  "src": "59614fed7f",
+  "text": "In den kalten Regionen sind mindestens §Y100 Tsd.§! Soldaten in Divisionen auf dem Schlachtfeld stationiert (derzeit §Y[SOV.PUSSR_GetColdTroopsNow]§! Tsd.)"
+ },
+ "PUSSR_hot_regions_troops_tt": {
+  "src": "65f88dc07e",
+  "text": "In den heißen Regionen sind mindestens §Y100 Tsd.§! Soldaten in Divisionen auf dem Schlachtfeld stationiert (derzeit §Y[SOV.PUSSR_GetHotTroopsNow]§! Tsd.)"
+ },
+ "PUSSR_closed_cities_network": {
+  "src": "edb5d95499",
+  "text": "Netzwerk aus geschlossenen Städten"
+ },
+ "PUSSR_closed_cities_network_desc": {
+  "src": "af5082047a",
+  "text": "Die Arbeit an den schwierigsten Aufgaben erfordert Ruhe, Versorgung und Menschen, denen man vertrauen kann. Wir bauen ein Netzwerk aus geschlossenen Städten auf: Jede bekommt ihre eigenen Labore, Wohnungen und Wachen, und zusammen ermöglichen sie ein weiteres Forschungsprojekt gleichzeitig."
+ },
+ "PUSSR_northern_logistics": {
+  "src": "fb554227d4",
+  "text": "Logistik im Norden"
+ },
+ "PUSSR_northern_logistics_desc": {
+  "src": "28b9f43789",
+  "text": "Die Häfen, das Holz und das Nickel des Nordens sind durch eine einzige Strecke der Murmanbahn mit dem Rest des Landes verbunden. Wir werden sie verstärken, Anschlussgleise verlegen, einen Nachschubknoten einrichten und Murmansk durch Flugabwehr schützen."
+ },
+ "PUSSR_far_east_logistics": {
+  "src": "3f1eb5cd6e",
+  "text": "Logistik im Fernen Osten"
+ },
+ "PUSSR_far_east_logistics_desc": {
+  "src": "2b11726e15",
+  "text": "Über die Transsib rollen Truppentransporte mit Verstärkung für die Garnisonen im Amurgebiet und Fracht für die Pazifikflotte nach Osten. Wir erhöhen die Kapazität der Hauptstrecke, errichten einen Nachschubknoten in Albazino und verbinden Chabarowsk per Eisenbahn mit einem neuen Marinestützpunkt an der Küste. Von den sibirischen Bahnhöfen aus verlegen wir Zweigstrecken nach Kysyl und Ulan Bator."
+ },
+ "PUSSR_rail_volkhov_murmansk_tt": {
+  "src": "180b0c4f71",
+  "text": "Eine Eisenbahn der Stufe §Y2§! von §YWolchow§! nach §YMurmansk§! bauen."
+ },
+ "PUSSR_rail_khabarovsk_coast_tt": {
+  "src": "5930fe3044",
+  "text": "Eine Eisenbahn der Stufe §Y1§! von §YChabarowsk§! zur §YKüste§! bauen."
+ },
+ "PUSSR_rail_bratsk_tuva_tt": {
+  "src": "dad36037cc",
+  "text": "Eine Eisenbahn der Stufe §Y1§! von §YBratsk§! nach §YTannu-Tuwa§! bauen."
+ },
+ "PUSSR_rail_buryatia_ulan_bator_tt": {
+  "src": "90a4f80609",
+  "text": "Eine Eisenbahn der Stufe §Y1§! von §YBurjatien§! nach §YUlan Bator§! bauen."
+ },
+ "PUSSR_rail_krasnoyarsk_irkutsk_tt": {
+  "src": "1387c42e1a",
+  "text": "Eine Eisenbahn der Stufe §Y2§! von §YKrasnoyarsk§! nach §YIrkutsk§! bauen."
+ },
+ "PUSSR_rail_chita_birobidzhan_tt": {
+  "src": "d15261331c",
+  "text": "Eine Eisenbahn der Stufe §Y2§! von §YChita§! nach §YBirobidschan§! bauen."
+ },
+ "PUSSR_rail_tashkent_alma_ata_tt": {
+  "src": "3288e8f331",
+  "text": "Eine Eisenbahn der Stufe §Y1§! von §YTaschkent§! nach §YAlma-Ata§! bauen."
+ },
+ "PUSSR_rail_omsk_semipalatinsk_tt": {
+  "src": "1d4b1d9b5e",
+  "text": "Eine Eisenbahn der Stufe §Y1§! von §YOmsk§! nach §YSemipalatinsk§! bauen."
+ },
+ "PUSSR_rail_onega_tt": {
+  "src": "cdf54843fb",
+  "text": "Eine Eisenbahn der Stufe §Y1§! in §YOnega§! bauen."
+ },
+ "PUSSR_rail_ashkhabad_tt": {
+  "src": "6f3cd72a61",
+  "text": "Eine Eisenbahn der Stufe §Y1§! in §YAsgabat§! bauen."
+ },
+ "PUSSR_central_asia_logistics": {
+  "src": "372f2b480e",
+  "text": "Logistik in Zentralasien"
+ },
+ "PUSSR_central_asia_logistics_desc": {
+  "src": "a509812fd1",
+  "text": "Baumwolle, Öl und Erz aus Zentralasien müssen schneller nach Westen gelangen, und die Truppen an den Südgrenzen sollen alles Nötige erhalten. Wir bauen Nachschubknoten, verlegen Eisenbahnen in Turkmenistan, Usbekistan, Kirgisistan und Kasachstan und festigen ihre Verbindung zu Sibirien."
+ },
+ "PUSSR_three_facilities_tt": {
+  "src": "5ea712ccd7",
+  "text": "Es wurden mindestens §Y3§! Experimentelle Standorte errichtet"
+ },
+ "PUSSR_defence_line_reliability": {
+  "src": "a17ebad138",
+  "text": "Zuverlässigkeit von Panzerfahrzeugen und Lastwagen: §G+5%§!"
+ },
+ "PUSSR_defence_line_tank_cost": {
+  "src": "affec87681",
+  "text": "Panzerproduktionskosten: §G-10%§!"
+ },
+ "PUSSR_defence_reliability_ns": {
+  "src": "11e9dfafe8",
+  "text": "Rüstungsindustrie: Zuverlässigkeit"
+ },
+ "PUSSR_defence_reliability_ns_desc": {
+  "src": "2cab7fab7b",
+  "text": "Verborgener Geist: Zuverlässigkeit von Panzerfahrzeugen und Kraftfahrzeugen."
+ },
+ "PUSSR_defence_tank_cost_ns": {
+  "src": "30cc0d35b4",
+  "text": "Rüstungsindustrie: Panzerkosten"
+ },
+ "PUSSR_defence_tank_cost_ns_desc": {
+  "src": "b4ca6dd155",
+  "text": "Verborgener Geist: Produktionskosten von Panzern."
+ }
+}

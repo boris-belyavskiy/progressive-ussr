@@ -1,0 +1,18 @@
+{
+ "pussr.900.t": {
+  "src": "094b0089ef",
+  "text": "Hauptfigur der UdSSR: Das Los"
+ },
+ "pussr.900.d": {
+  "src": "ee1fcb291c",
+  "text": "Verstecktes Ereignis: Am zweiten Tag bleibt die Hauptfigur einer von der KI gesteuerten UdSSR unverändert oder wird durch eine Hauptfigur aus dem Pack ersetzt."
+ },
+ "SOV_PUSSR_hero_screen": {
+  "src": "ba48e7d8e2",
+  "text": "Alla Pervomayskaya"
+ },
+ "PUSSR_operative_klubkova": {
+  "src": "f1c1e1219d",
+  "text": "Yuliya Klubkova"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "PUSSR_expand_the_red_fleet_desc": {
+  "src": "76443e2451",
+  "text": "Die Marine war stets eine treue Stütze der Revolution, doch die schweren Jahre des Bürgerkriegs und der Zerrüttung danach haben uns weit hinter die führenden Seemächte zurückgeworfen. Nun, gestützt auf die erstarkte sozialistische Industrie, geht die Sowjetunion ein gewaltiges Schiffbauprogramm an, das die Rote Flotte der Arbeiter und Bauern in eine gefürchtete Ozeanmacht verwandeln soll, fähig, die Seegrenzen des Mutterlandes zu schützen."
+ },
+ "PUSSR_rebuild_the_far_eastern_fleet": {
+  "src": "0216c973bf",
+  "text": "Die Pazifikflotte wiederaufbauen"
+ },
+ "PUSSR_rebuild_the_far_eastern_fleet_desc": {
+  "src": "437e9d1cd5",
+  "text": "Während die Ostsee- und die Schwarzmeerflotte der Revolution treu geblieben sind, wurde der Kern der alten Pazifikflotte in den Jahren des Bürgerkriegs von weißgardistischen Admiralen ins Exil geführt. Das Fehlen veralteter Schiffe machen wir jedoch zu unserem größten Vorteil: Mit Unterstützung eingeladener ausländischer Fachleute werden die fernöstlichen Werften erweitert, und von ihren Hellingen läuft eine völlig neue, moderne Angriffsflotte vom Stapel, gebaut nach fortschrittlichen Plänen, um den Pazifik zu beherrschen."
+ },
+ "PUSSR_naval_projects_directorate": {
+  "src": "09239e4d8b",
+  "text": "Hauptverwaltung Marineprojekte"
+ },
+ "PUSSR_naval_projects_directorate_desc": {
+  "src": "47a554dd41",
+  "text": "Schiffe werden jahrelang gebaut und noch länger entworfen, und die verstreuten Konstruktionsbüros leisten doppelte Arbeit. Wir führen sie unter einem Dach zusammen und schaffen in Sewastopol ein Zentrum, in dem neue Ideen der Marine erprobt werden und die Admirale lernen, eine neue Doktrin schneller zu meistern."
+ },
+ "PUSSR_naval_projects_tt": {
+  "src": "ec06a2a9f7",
+  "text": "Modifiziert §Y$SOV_the_red_fleet_dynamic_modifier$§! folgendermaßen: \nMeisterschaftszugewinn (Marinedoktrin): §G+10%§!\n"
+ },
+ "PUSSR_navy_facility_sevastopol_tt": {
+  "src": "e49137f871",
+  "text": "In Sewastopol wird ein §YStandort für Schiffsbautechnik§! errichtet, sofern dort kein anderer Standort steht\n"
+ },
+ "PUSSR_floating_airfields_doctrine": {
+  "src": "3a9f8aa624",
+  "text": "Doktrin der schwimmenden Flugplätze"
+ },
+ "PUSSR_floating_airfields_doctrine_desc": {
+  "src": "3b18f74353",
+  "text": "Der Flugzeugträger ist nicht länger ein Hilfsschiff an der Seite der Linienflotte, sondern wird selbst zum Flugplatz, den man dorthin schicken kann, wo es keine einzige Landebahn gibt. Dafür braucht es geräumigere Decks, und die Werften müssen lernen, solche Schiffe schneller und billiger zu bauen."
+ },
+ "PUSSR_vladimir_lenin_tt": {
+  "src": "8a22101b54",
+  "text": "Auf den Werften werden §Y2§! schwere Schiffe der Klasse §YVladimir Lenin§! auf Kiel gelegt (Baufortschritt §Y65%§!), entworfen mit den besten erforschten Technologien\n"
+ },
+ "PUSSR_karl_marx_tt": {
+  "src": "afde09ad43",
+  "text": "Auf den Werften werden §Y2§! Flugzeugträger der Klasse §YKarl Marx§! auf Kiel gelegt (Baufortschritt §Y65%§!) nach einem Entwurf von §YZKB-4§!\n"
+ },
+ "PUSSR_floating_airfields_tt": {
+  "src": "66680a5169",
+  "text": "Modifiziert §Y$SOV_the_red_fleet_dynamic_modifier$§! folgendermaßen: \n§YFlugzeugträger§!: £GFX_production_cost Produktionskosten: §G-10%§! \nDeckgröße der Flugzeugträger: §G+10§!\n"
+ },
+ "PUSSR_tskb4_organization": {
+  "src": "4919c6bc06",
+  "text": "ZKB-4"
+ },
+ "PUSSR_mio_trait_carrier_specialists": {
+  "src": "185ceb912a",
+  "text": "Flugzeugträger-Spezialisten"
+ },
+ "PUSSR_mio_trait_escort_series": {
+  "src": "c23dc9e0e4",
+  "text": "Serienbau von Geleitschiffen"
+ },
+ "PUSSR_rf_line_carrier": {
+  "src": "1efd4bc7e2",
+  "text": "§YFlugzeugträger§!: £GFX_production_cost Produktionskosten: §G-10%§!\nDeckgröße der Flugzeugträger: §G+10§!"
+ },
+ "PUSSR_navy_carrier_ns": {
+  "src": "1dd65becd0",
+  "text": "Marine: Flugzeugträger"
+ },
+ "PUSSR_navy_surface_allowed_tt": {
+  "src": "6c244525dd",
+  "text": "Hat den Schwerpunkt „$SOV_submarine_warfare$“ nicht abgeschlossen oder die Marine wurde diversifiziert"
+ },
+ "PUSSR_navy_submarine_allowed_tt": {
+  "src": "8addb2d8bb",
+  "text": "Hat den Schwerpunkt „$SOV_surface_warfare$“ nicht abgeschlossen oder die Marine wurde diversifiziert"
+ },
+ "PUSSR_carrier_deck_3_tt": {
+  "src": "bcaae0cdee",
+  "text": "Hat die Technologie §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!) erforscht"
+ },
+ "PUSSR_navy_category": {
+  "src": "4d144b2254",
+  "text": "Marine"
+ },
+ "PUSSR_navy_category_desc": {
+  "src": "594cbfab9e",
+  "text": "Werften, Konstruktionsbüros und Stäbe arbeiten daran, dass unsere Marine mehr als nur eine Aufgabe gleichzeitig bewältigen kann."
+ },
+ "PUSSR_diversify_navy": {
+  "src": "958464b537",
+  "text": "Marine diversifizieren"
+ },
+ "PUSSR_diversify_navy_desc": {
+  "src": "486b3efe64",
+  "text": "Kosten: 50 Politische Macht und 50 Marine-Erfahrung. Nach 90 Tagen können sowohl der Schwerpunkt „$SOV_surface_warfare$“ als auch der Schwerpunkt „$SOV_submarine_warfare$“ gewählt werden."
+ },
+ "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
+  "src": "4360d4a85b",
+  "text": "Kosten der Entscheidung: £pol_power §Y50§! £navy_experience §Y50§!"
+ },
+ "PUSSR_pacific_expansion": {
+  "src": "727bbee0d6",
+  "text": "Expansion im Pazifik"
+ },
+ "PUSSR_pacific_expansion_desc": {
+  "src": "f8fe9f87a2",
+  "text": "Die wiedererstandene Pazifikflotte muss sich weit von ihren Stützpunkten entfernen können. Wir bringen ihr bei, schneller und weiter zu fahren, damit die sowjetische Flagge in allen Gewässern des Pazifiks zu sehen ist."
+ },
+ "SOV_PUSSR_alexey_krylov": {
+  "src": "39d80269d5",
+  "text": "Aleksey Krylov"
+ }
+}
