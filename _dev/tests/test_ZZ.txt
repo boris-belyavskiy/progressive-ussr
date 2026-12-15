@@ -1,0 +1,53 @@
+# TEMPORARY scenario (never ships with the mod): the ideas of the branches of other countries that the Soviet Union gets, with the icons of the author (14 December 2026).
+# Run: bash _dev/tests/run_test.sh ZZ SOV 4 120
+# On the first frame the Soviet Union gets the 13 ideas of the group `foreign` of PUSSR_art.MODIFIER_ICONS that stand in the category "country" (add_ideas also gives an
+# idea with allowed = always = no, the way vanilla gives FIN_compensation_for_side_switch_good); on the third day each of them is looked at: lines "PUSSRTEST ZZ ok: ..."
+# and "PUSSRTEST ZZ ERROR: ...". The two spirits of the officer corps (air_crew_surveys_spirit, academy_scholarships_spirit) are chosen in the windows of the academies: not here.
+# What the test cannot see is the icon itself: run it with the speed 5 (the game starts on pause, the ideas are given on the first frame) and look at the panel of the
+# national spirits of the Soviet Union: bash _dev/tests/run_test.sh ZZ SOV 5 600. Then the error log (error.log): the words sprite, texture, PUSSR_.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				add_ideas = {
+					cruiser_submarine_specialization
+					cruiser_submarine_specialization_mtg
+					GER_german_trade_ns
+					SOV_full_focus_on_the_west
+					AUS_aid_austrian_communists
+					BRA_aid_brazilian_communists
+					ETH_aid_ethiopian_communists
+					SPA_spanish_civil_war_commitments
+					SPR_equipment_shipments
+					CZE_machine_tools
+					FIN_compensation_for_side_switch_good
+					FIN_finnish_goods
+					YUG_idea_economic_aid
+				}
+				log = "PUSSRTEST ZZ [GetDateText] first frame: the ideas of other countries are given to the Soviet Union"
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zz_done } date > 1936.1.3 }
+				set_global_flag = PUSSR_zz_done
+				log = "PUSSRTEST ZZ [GetDateText] day 3: the ideas of other countries on the Soviet Union"
+				if = { limit = { has_idea = cruiser_submarine_specialization } log = "PUSSRTEST ZZ ok: idea cruiser_submarine_specialization" } else = { log = "PUSSRTEST ZZ ERROR: idea cruiser_submarine_specialization" }
+				if = { limit = { has_idea = cruiser_submarine_specialization_mtg } log = "PUSSRTEST ZZ ok: idea cruiser_submarine_specialization_mtg" } else = { log = "PUSSRTEST ZZ ERROR: idea cruiser_submarine_specialization_mtg" }
+				if = { limit = { has_idea = GER_german_trade_ns } log = "PUSSRTEST ZZ ok: idea GER_german_trade_ns" } else = { log = "PUSSRTEST ZZ ERROR: idea GER_german_trade_ns" }
+				if = { limit = { has_idea = SOV_full_focus_on_the_west } log = "PUSSRTEST ZZ ok: idea SOV_full_focus_on_the_west" } else = { log = "PUSSRTEST ZZ ERROR: idea SOV_full_focus_on_the_west" }
+				if = { limit = { has_idea = AUS_aid_austrian_communists } log = "PUSSRTEST ZZ ok: idea AUS_aid_austrian_communists" } else = { log = "PUSSRTEST ZZ ERROR: idea AUS_aid_austrian_communists" }
+				if = { limit = { has_idea = BRA_aid_brazilian_communists } log = "PUSSRTEST ZZ ok: idea BRA_aid_brazilian_communists" } else = { log = "PUSSRTEST ZZ ERROR: idea BRA_aid_brazilian_communists" }
+				if = { limit = { has_idea = ETH_aid_ethiopian_communists } log = "PUSSRTEST ZZ ok: idea ETH_aid_ethiopian_communists" } else = { log = "PUSSRTEST ZZ ERROR: idea ETH_aid_ethiopian_communists" }
+				if = { limit = { has_idea = SPA_spanish_civil_war_commitments } log = "PUSSRTEST ZZ ok: idea SPA_spanish_civil_war_commitments" } else = { log = "PUSSRTEST ZZ ERROR: idea SPA_spanish_civil_war_commitments" }
+				if = { limit = { has_idea = SPR_equipment_shipments } log = "PUSSRTEST ZZ ok: idea SPR_equipment_shipments" } else = { log = "PUSSRTEST ZZ ERROR: idea SPR_equipment_shipments" }
+				if = { limit = { has_idea = CZE_machine_tools } log = "PUSSRTEST ZZ ok: idea CZE_machine_tools" } else = { log = "PUSSRTEST ZZ ERROR: idea CZE_machine_tools" }
+				if = { limit = { has_idea = FIN_compensation_for_side_switch_good } log = "PUSSRTEST ZZ ok: idea FIN_compensation_for_side_switch_good" } else = { log = "PUSSRTEST ZZ ERROR: idea FIN_compensation_for_side_switch_good" }
+				if = { limit = { has_idea = FIN_finnish_goods } log = "PUSSRTEST ZZ ok: idea FIN_finnish_goods" } else = { log = "PUSSRTEST ZZ ERROR: idea FIN_finnish_goods" }
+				if = { limit = { has_idea = YUG_idea_economic_aid } log = "PUSSRTEST ZZ ok: idea YUG_idea_economic_aid" } else = { log = "PUSSRTEST ZZ ERROR: idea YUG_idea_economic_aid" }
+			}
+		}
+	}
+}
