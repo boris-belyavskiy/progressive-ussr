@@ -15,57 +15,165 @@
   "src": "ae5d350177",
   "text": "Amnestia dla represjonowanych oficerów"
  },
+ "PUSSR_officer_amnesty_desc": {
+  "src": "e4e16d7da3",
+  "text": "Tysiące dowódców rozstrzelano lub siedzi w łagrach, a ci, którzy pozostali na wolności, boją się podjąć jakąkolwiek decyzję: za nieudany rozkaz można zapłacić życiem. Armia, w której dowódca nie śmie dowodzić, nie zdoła walczyć. Uwolnimy niewinnie skazanych, przywrócimy im stopnie i miejsca w szeregach, a pozostałym powiemy wprost: za błąd w boju dowódcę będą sądzić towarzysze broni, a nie NKWD."
+ },
+ "PUSSR_officer_amnesty_tt": {
+  "src": "8e3b1faaf4",
+  "text": "Modyfikuje §Y$SOV_the_red_army_dynamic_modifier$§! o: \nPrzyrost doświadczenia armii: §G+5%§! \nOrganizacja dywizji: §G+5%§!\nPrzyrost biegłości w doktrynie lądowej: §G+5%§!\n"
+ },
  "PUSSR_doctrine_review": {
   "src": "e4fe8a78db",
   "text": "Rewizja doktryny i mobilizacji"
+ },
+ "PUSSR_doctrine_review_desc": {
+  "src": "46907904c3",
+  "text": "Plany mobilizacyjne i regulaminy pisano z myślą o innej wojnie. Zrewidujemy je w świetle wyników manewrów i danych wywiadu: ilu ludzi możemy powołać, jak ich wyszkolić i czego uczyć dowódców, aby armia licząca siedemset pięćdziesiąt tysięcy bagnetów stała się nie tłumem, lecz orężem."
+ },
+ "PUSSR_doctrine_review_tt": {
+  "src": "055428e711",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nPrzyrost doświadczenia armii: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nPrzyrost biegłości w doktrynie lądowej: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_unity_of_command": {
   "src": "1bfee4f0f1",
   "text": "Wprowadzenie jednoosobowego dowodzenia w armii"
  },
+ "PUSSR_unity_of_command_desc": {
+  "src": "2d9fa0efb9",
+  "text": "Dwuwładza dowódcy i komisarza powoli niszczy armię: każdy rozkaz trzeba uzgadniać, a odpowiedzialność dzielić. Dowódca otrzyma pełnię władzy, a pracownicy polityczni będą mu pomagać, zamiast go sprawdzać."
+ },
+ "PUSSR_unity_of_command_tt": {
+  "src": "cae6c520ad",
+  "text": "Modyfikuje §Y$SOV_politicized_military$§! o: \n$MODIFIER_COMMAND_ABILITIES_COST_FACTOR$: §G-10%§! \nKoszt doktryn: §G-10%§! \n$MODIFIER_COMMAND_POWER_GAIN_MULT$: §G+10%§!\n"
+ },
  "PUSSR_study_british_experience": {
   "src": "361a0f4c59",
   "text": "Studium doświadczeń brytyjskich"
+ },
+ "PUSSR_study_british_experience_desc": {
+  "src": "9cbba2b0f7",
+  "text": "Brytyjczycy mają doświadczenie w wojnach kolonialnych, operacjach desantowych i starannym planowaniu. Wyślemy obserwatorów, przełożymy ich regulaminy i zobaczymy, co z tego może się nam przydać."
+ },
+ "PUSSR_study_british_experience_tt": {
+  "src": "5fccf0a986",
+  "text": "Dodaje lub modyfikuje §Y$PUSSR_lessons_of_war_dynamic_modifier$§! o: \n$MODIFIER_MAX_PLANNING_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_study_american_experience": {
   "src": "7bd63e7fb8",
   "text": "Studium doświadczeń amerykańskich"
  },
+ "PUSSR_study_american_experience_desc": {
+  "src": "1c625128ed",
+  "text": "Amerykanie najlepiej ze wszystkich potrafią zaopatrywać armię: składy, ciężarówki, drogi, organizacja produkcji. Jest się czego od nich uczyć."
+ },
+ "PUSSR_study_american_experience_tt": {
+  "src": "e981754827",
+  "text": "Dodaje lub modyfikuje §Y$PUSSR_lessons_of_war_dynamic_modifier$§! o: \n$MODIFIER_SUPPLY_CONSUMPTION_FACTOR$: §G-10%§!\n"
+ },
  "PUSSR_study_german_experience": {
   "src": "dfe3f374ff",
   "text": "Studium doświadczeń niemieckich"
+ },
+ "PUSSR_study_german_experience_desc": {
+  "src": "f43cb8d8d6",
+  "text": "Niemiecki sztab generalny to szkoła, w której uczy się cała Europa: współdziałanie czołgów, piechoty i lotnictwa, żelazna dyscyplina i inicjatywa młodszych dowódców."
+ },
+ "PUSSR_study_german_experience_tt": {
+  "src": "a3235de7ff",
+  "text": "Dodaje lub modyfikuje §Y$PUSSR_lessons_of_war_dynamic_modifier$§! o: \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\n"
  },
  "PUSSR_study_japanese_experience": {
   "src": "390af8f393",
   "text": "Studium doświadczeń japońskich"
  },
+ "PUSSR_study_japanese_experience_desc": {
+  "src": "ea3edc37b1",
+  "text": "Japońska armia potrafi szybko odbudowywać siły i znosi trudy, przed którymi inni się cofają. Zbadamy, jak szkoli żołnierzy i uzupełnia oddziały."
+ },
+ "PUSSR_study_japanese_experience_tt": {
+  "src": "c4c185b96d",
+  "text": "Dodaje lub modyfikuje §Y$PUSSR_lessons_of_war_dynamic_modifier$§! o: \n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n"
+ },
  "PUSSR_new_army_doctrine": {
   "src": "5492c09f4b",
   "text": "Opracowanie nowej doktryny armii"
+ },
+ "PUSSR_new_army_doctrine_desc": {
+  "src": "5c10ee67d0",
+  "text": "Manewry według obcych metod obnażyły słabe punkty naszej obecnej doktryny. Za to dowódcy pokazali w ćwiczeniach bojowych, jak skuteczne są zagraniczne taktyki i strategie. Czas uwzględnić całe zebrane doświadczenie i zatwierdzić nową doktrynę wojsk połączonych."
  },
  "PUSSR_exercises_two_tt": {
   "src": "4637beeb98",
   "text": "Odbyły się co najmniej §Y2§! gry wojenne według zagranicznej metody"
  },
+ "PUSSR_need_manpower_1200_tt": {
+  "src": "3e051b6d8b",
+  "text": "W dywizjach służy co najmniej §Y1,2 mln§! żołnierzy (teraz: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mln)"
+ },
+ "PUSSR_need_manpower_1500_tt": {
+  "src": "58cb50e347",
+  "text": "W dywizjach służy co najmniej §Y1,5 mln§! żołnierzy (teraz: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mln)"
+ },
+ "PUSSR_new_army_doctrine_tt": {
+  "src": "9553e1a68a",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nPrzyrost biegłości w doktrynie lądowej: §G+5%§!\nWielka doktryna lądowa zostanie zrewidowana, a Gieorgij Żukow zostanie ekspertem od wybranej doktryny\n"
+ },
+ "PUSSR_army_reorganisation_desc": {
+  "src": "2a1e12fd6c",
+  "text": "Po zebraniu unikalnych doświadczeń ze wspólnych manewrów z zagranicznymi specjalistami i przyjęciu na ich podstawie nowej doktryny polowej Komisariat Ludowy Obrony przystępuje do gruntownej przebudowy całego systemu szkolenia bojowego Armii Czerwonej. W akademiach i szkołach wojskowych od nowa pisze się programy nauczania, odrzucając przestarzałe dogmaty minionej wojny pozycyjnej na rzecz nowoczesnych zasad manewru, współdziałania ogniowego i taktycznej elastyczności. Nowe regulaminy obowiązkowo trafiają do wszystkich jednostek liniowych od zachodnich granic po Daleki Wschód, a nieprzerwany ciąg wielkich manewrów okręgowych pozwala sprawdzić odnowiony system dowodzenia w warunkach możliwie najbliższych wielkiej wojnie."
+ },
+ "PUSSR_army_reorganisation_tt": {
+  "src": "cc0181c9b1",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nPrzyrost biegłości w doktrynie lądowej: §G+5%§! \nKoszt projektu jednostki piechoty: §G-10%§! \nKoszt projektu jednostki artylerii: §G-10%§!\n"
+ },
  "PUSSR_junior_officer_courses": {
   "src": "81e5c9c122",
   "text": "Kursy dla młodszych oficerów"
+ },
+ "PUSSR_junior_officer_courses_desc": {
+  "src": "1e42ae21fd",
+  "text": "Nowa doktryna może zwyciężać tylko wtedy, gdy dowódca plutonu i kompanii umie sam podejmować decyzje w chaosie bitwy, nie czekając na dyrektywy z góry. W całym kraju powstaje sieć przyspieszonych kursów dla młodszej kadry dowódczej, czerpiąca z najlepszych światowych doświadczeń: niemieckiej szkoły inicjatywy taktycznej na miejscu, amerykańskich standardów łączności radiowej, wzywania ognia moździerzy i organizacji zaopatrzenia w polu, a także sprawdzonej radzieckiej praktyki ścisłego współdziałania piechoty z przydzielonymi środkami wsparcia. Na poligonach porucznicy uczą się myśleć nieszablonowo, błyskawicznie zmieniać szyk po utracie łączności ze sztabem i mądrze gospodarować każdą skrzynką amunicji i każdą obsługą moździerza, dzięki czemu najniższe ogniwo Armii Czerwonej staje się główną siłą uderzeniową wojska."
  },
  "PUSSR_combined_arms": {
   "src": "2423f6e6e5",
   "text": "Wojska połączone"
  },
+ "PUSSR_combined_arms_desc": {
+  "src": "4a9fc640cc",
+  "text": "Nie sposób zwyciężyć w nowoczesnej wojnie, jeśli wszystkie ogniwa armii nie działają zgodnie jak jeden organizm bojowy, w którym piechota, czołgi, artyleria i lotnictwo szturmowe realizują wspólny zamysł i pracują w jednej sieci radiowej. Nowy program szkolenia bojowego burzy dawne resortowe bariery między rodzajami wojsk i przyzwyczaja dowódców wszystkich szczebli do zgrywania uderzeń ogniowych, przełamań pancernych i wsparcia z powietrza co do minuty. Na odbytych manewrach wojsk połączonych szczególnie wyróżnił się obiecujący dowódca korpusu kawaleryjsko-zmechanizowanego Konstanty Rokossowski. Kierownictwo Komisariatu Ludowego Obrony wysoko oceniło jego świetną umiejętność koordynowania różnorodnych sił na polu walki, dzięki czemu otrzymał zaproszenie do Akademii Sztabu Generalnego, by wygłosić cykl wykładów dla wyższej kadry dowódczej."
+ },
+ "PUSSR_combined_arms_tt": {
+  "src": "b2114fc345",
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_INITIATIVE_FACTOR$: §G+25%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§!\nKonstanty Rokossowski będzie dostępny jako doradca\n"
+ },
  "PUSSR_special_operations_directorate": {
   "src": "2865dcc98c",
   "text": "Zarząd Operacji Specjalnych"
+ },
+ "PUSSR_special_operations_directorate_desc": {
+  "src": "f4886cecee",
+  "text": "Dywersanci, zwiadowcy i grupy szturmowe powinni podlegać jednemu zarządowi: wspólne szkolenie, wspólne zadania, wspólna ewidencja trofeów. Sprzęt zdobyty na tyłach wroga trafi do naszych jednostek."
  },
  "PUSSR_political_instructors": {
   "src": "d49e2f9bf9",
   "text": "Instruktorzy polityczni szkolenia bojowego"
  },
+ "PUSSR_political_instructors_desc": {
+  "src": "679d5ad23a",
+  "text": "Aby zasypać dawną przepaść między oświatą polityczną a prawdziwym wyszkoleniem bojowym, instytucję komisarzy wojskowych przebudowuje się na wzór surowych amerykańskich instruktorów musztry. Odtąd politrucy sami hartują rekrutów na poligonach wyczerpującą musztrą i presją psychiczną w warunkach możliwie najbliższych bojowym, a zarazem wprowadzają do zajęć podstawy teorii krytycznej. Zamiast mechanicznie wkuwać regulaminy, żołnierze uczą się analizować klasową naturę wojny, wykrywać słabe punkty w doktrynach armii imperialistycznych i myśleć nieszablonowo w krytycznym położeniu, tak że każda kompania staje się zwartym, ideologicznie zahartowanym i taktycznie elastycznym organizmem."
+ },
+ "PUSSR_political_instructors_tt": {
+  "src": "3ba4d3c40e",
+  "text": "Modyfikuje §Y$SOV_politicized_military$§! o: \nKoszt doktryn: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nPrzełamanie: §G+5%§!\n"
+ },
  "PUSSR_seven_campaigns_tt": {
   "src": "1142a97b19",
   "text": "Przeprowadzono co najmniej §Y7§! kampanii propagandowych"
+ },
+ "PUSSR_politicized_army_dynamic_modifier_desc": {
+  "src": "9ad6efd33b",
+  "text": "Szkolenie polityczne służy wzmacnianiu zdolności bojowej. Na każdym szczeblu komisarze podlegają dowódcom wojskowym. Głównym obowiązkiem komisarzy staje się przygotowanie psychiczne do warunków walki, rozwijanie inicjatywy i znajomości krytycznej teorii społecznej na poziomie członków Partii."
  },
  "PUSSR_lessons_of_war_dynamic_modifier": {
   "src": "9ba8ba031c",
@@ -87,65 +195,149 @@
   "src": "03e556535b",
   "text": "Manewry według metod zagranicznych"
  },
+ "PUSSR_army_exercises_category_desc": {
+  "src": "64bdd41500",
+  "text": "Obce armie rozmaicie przygotowują natarcie, organizują przełamanie i wprowadzają do walki odwody. Na manewrach nasi dowódcy wypróbują poznane za granicą sposoby i porównają je z tym, co nakazują nasze regulaminy. Omówienie ćwiczeń pokaże, które przepisy warto zrewidować i czyje doświadczenie wziąć za podstawę nowej doktryny wojsk połączonych."
+ },
  "PUSSR_exercise_british": {
   "src": "a34861601f",
   "text": "Manewry metodą brytyjską"
+ },
+ "PUSSR_exercise_british_desc": {
+  "src": "0b655c2893",
+  "text": "Czy trzy dywizje zdołają ruszyć do natarcia o jednej godzinie, skoro każda ma własną drogę na pozycje wyjściowe? Brytyjscy instruktorzy poproszą dowódców o rozłożenie map i zsynchronizowanie zegarków."
  },
  "PUSSR_exercise_american": {
   "src": "cc2b96d3ce",
   "text": "Manewry metodą amerykańską"
  },
+ "PUSSR_exercise_american_desc": {
+  "src": "002530be4c",
+  "text": "Czym mierzyć siłę ognia pułku – liczbą jego dział czy tym, jaki pancerz potrafią przebić? Amerykańscy instruktorzy proponują odłożyć spór do końca strzelań i razem obejrzeć tarcze."
+ },
  "PUSSR_exercise_german": {
   "src": "2b8da254bb",
   "text": "Manewry metodą niemiecką"
+ },
+ "PUSSR_exercise_german_desc": {
+  "src": "86c317467d",
+  "text": "Kiedy wprowadzać do walki czołgi i jak je rozdzielić – zebrać w jedną \"pięść\" czy przydać po trochu każdej jednostce? Niemieccy instruktorzy obiecują pokazać odpowiedź na manewrach."
  },
  "PUSSR_exercise_japanese": {
   "src": "85be90fa1b",
   "text": "Manewry metodą japońską"
  },
+ "PUSSR_exercise_japanese_desc": {
+  "src": "5030d665e4",
+  "text": "Co stanie się z natarciem, jeśli czołowym kompaniom zabraknie tchu w połowie drogi? Na japońskich manewrach rozjemca uzna jedną z kompanii za wyeliminowaną i zmierzy, po jakim czasie zastąpią ją odwody."
+ },
  "PUSSR_army_exercises_dynamic_modifier": {
   "src": "6d9b47e8a2",
   "text": "Manewry armii"
  },
+ "PUSSR_exercise_british_run_tt": {
+  "src": "27d0d80bfc",
+  "text": "Na czas manewrów §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPaństwo [ENG.GetName] otrzymuje na ten czas tyle samo fabryk (co najmniej jedną)\n"
+ },
+ "PUSSR_exercise_american_run_tt": {
+  "src": "1c27f40772",
+  "text": "Na czas manewrów §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPaństwo [USA.GetName] otrzymuje na ten czas tyle samo fabryk (co najmniej jedną)\n"
+ },
+ "PUSSR_exercise_german_run_tt": {
+  "src": "da10ec4ee5",
+  "text": "Na czas manewrów §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPaństwo [GER.GetName] otrzymuje na ten czas tyle samo fabryk (co najmniej jedną)\n"
+ },
+ "PUSSR_exercise_japanese_run_tt": {
+  "src": "22dce49f5a",
+  "text": "Na czas manewrów §Y$PUSSR_army_exercises_dynamic_modifier$§!: $MODIFIER_CONSUMER_GOODS_FACTOR$: §R+5%§!\nPaństwo [JAP.GetName] otrzymuje na ten czas tyle samo fabryk (co najmniej jedną)\n"
+ },
+ "PUSSR_exercise_british_low_tt": {
+  "src": "a2c5ba8872",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! zmienią się o: szybkość planowania §G+10%§!\n"
+ },
+ "PUSSR_exercise_american_low_tt": {
+  "src": "6a5aa9f0d8",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! zmienią się o: przebicie pancerza §G+10%§!\n"
+ },
  "PUSSR_exercise_german_low_tt": {
   "src": "1f218edb1e",
-  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! zmieni się o: przełamanie §G+10%§!\n"
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! zmienią się o: przełamanie §G+10%§!\n"
+ },
+ "PUSSR_exercise_japanese_low_tt": {
+  "src": "e77dad0e72",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! zmienią się o: szansa wsparcia §G+3%§!\n"
  },
  "pussr.500.t": {
   "src": "82b2084066",
   "text": "Nowa doktryna armii"
  },
+ "pussr.500.d": {
+  "src": "168d0ff913",
+  "text": "Sztab zakończył prace nad nową doktryną i przygotował kilka wariantów. Nasza armia nie może być wszystkim naraz, dlatego od naszej decyzji zależy, na co przede wszystkim postawimy: na planowanie operacji na wielką skalę, prowadzenie \"wojny mobilnej\" przy współdziałaniu rodzajów wojsk, nacisk na zwiększanie siły ognia czy na wielkie operacje wojsk połączonych. Podczas manewrów bardzo wyraźnie objawił się talent dowódczy generała Żukowa. To jemu powierzymy opracowanie nowej doktryny."
+ },
  "pussr.500.a": {
   "src": "88e5ce7dc3",
-  "text": "Wielki plan operacji"
+  "text": "Plan wielkiej bitwy"
+ },
+ "PUSSR_ev500_a_tt": {
+  "src": "d58110b41c",
+  "text": "Wielka doktryna lądowa zostanie zastąpiona doktryną §Y\"Plan wielkiej bitwy\"§!. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
  },
  "pussr.500.b": {
   "src": "18f12e0da8",
   "text": "Wojna mobilna"
  },
+ "PUSSR_ev500_b_tt": {
+  "src": "b00d78e154",
+  "text": "Wielka doktryna lądowa zostanie zastąpiona doktryną §Y\"Wojna mobilna\"§!. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
  "pussr.500.c": {
   "src": "1ef1b22b04",
   "text": "Przewaga ogniowa"
+ },
+ "PUSSR_ev500_c_tt": {
+  "src": "f3977c5d3d",
+  "text": "Wielka doktryna lądowa zostanie zastąpiona doktryną §Y\"Przewaga ogniowa\"§!. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
  },
  "pussr.500.e": {
   "src": "92b9019423",
   "text": "Udoskonalenie zmasowanego ataku"
  },
+ "PUSSR_ev500_e_tt": {
+  "src": "9eff66d055",
+  "text": "Zmasowany atak pozostaje wielką doktryną lądową. Będzie można wybrać jedną doktrynę dodatkową. Gieorgij Żukow będzie dostępny jako doradca.\n"
+ },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Raport z manewrów"
+ },
+ "pussr.501.d": {
+  "src": "c714df8a2f",
+  "text": "Podczas manewrów taktycznych pod Pskowem natarcie zgrupowania \"Czerwonych\" ugrzęzło przed głęboko urzutowaną obroną \"Niebieskich\": dzienne ataki z marszu rozbijały się o gęsty ogień zaporowy i pola minowe. Stosując nową metodę pracy sztabowej, szef sztabu pułku strzeleckiego, kapitan Wołkow, zorganizował szczegółowe rozpoznanie rubieży, ułożył co do minuty harmonogram współdziałania i pod osłoną nocy skrycie wyprowadził bataliony uderzeniowe przejściami rozminowanymi przez saperów. O świcie, ściśle według faz planu, piechota wsparta przez czołgi ciężkie i artylerię błyskawicznie zajęła kluczowe wzgórza i natychmiast się na nich umocniła, udaremniając kontratak odwodów \"Niebieskich\" i zapewniając \"Czerwonym\" pełne zwycięstwo.\n\nNa zamkniętym omówieniu zaproszeni brytyjscy specjaliści wojskowi wysoko ocenili dyscyplinę wojsk i precyzję wykonania zamysłu sztabu, podkreślając wzorowe zgranie wszystkich rodzajów wojsk. Po manewrach uznano, że dotychczasowa praktyka pospiesznych ataków bez należytego rozpoznania, przygotowania inżynieryjnego i koordynacji prowadzi do niepotrzebnych strat i utraty tempa. Odtąd szkolenie Armii Czerwonej stawia na pogłębione sztabowe planowanie operacji, ćwiczenie działań nocnych, ścisłe współdziałanie piechoty z saperami i ciężkimi czołgami wsparcia oraz szybkie inżynieryjne umacnianie zdobytych rubieży. Ponadto nocne marsze i pokonywanie zapór podczas manewrów pozwoliły wykryć szereg niedociągnięć konstrukcyjnych i wytyczyć kierunki ulepszenia wyposażenia piechoty i saperów – zwłaszcza przyrządów do orientacji w nocy, środków łączności na szczeblu batalionu i opancerzenia wozów szturmowych."
  },
  "pussr.501.a": {
   "src": "9d9396a4f3",
   "text": "Armia działa jak w zegarku!"
  },
+ "pussr.502.d": {
+  "src": "4a1ab1e317",
+  "text": "Podczas manewrów artyleryjsko-strzeleckich pod Ługą natarcie zgrupowania \"Czerwonych\" załamało się przed głęboko urzutowanym rejonem umocnionym \"Niebieskich\": próba przełamania obrony tradycyjnym, przeciągającym się wałem ogniowym tylko zdradziła kierunek uderzenia i pozwoliła przeciwnikowi ściągnąć odwody. Działając według nowej metody, szef artylerii dywizji, major Sokołow, dzięki łączności radiowej z wysuniętymi obserwatorami błyskawicznie przeniósł ogień wszystkich dywizjonów i przydzielonych baterii moździerzy i zwalił na kluczowy węzeł obrony \"Niebieskich\" jednoczesną salwę z różnych odległości. Nagła nawała ogniowa w kilka minut całkowicie obezwładniła baterie i sztab obrońców, dzięki czemu piechota i czołgi \"Czerwonych\" zajęły pozycje niemal bez strat, przy nieprzerwanym dowozie amunicji ciężarówkami.\n\nNa zamkniętym omówieniu zaproszeni amerykańscy specjaliści wojskowi wysoko ocenili precyzję obliczeń i zgranie artylerzystów, nazywając organizację rażenia ogniowego wzorową. Po manewrach uznano, że dotychczasowa praktyka szablonowego przygotowania artyleryjskiego po powierzchniach oraz niemrawy, obciążony taborami system zaopatrzenia prowadzą do kolosalnego marnotrawstwa pocisków i załamania tempa natarcia. Odtąd szkolenie Armii Czerwonej stawia na scentralizowane kierowanie ogniem na wezwanie wysuniętych obserwatorów, maksymalne nasycenie wojsk środkami wsparcia i tworzenie zmotoryzowanych służb tyłowych. Ponadto intensywne strzelania i marsze podczas manewrów pozwoliły wykryć szereg usterek technicznych i wytyczyć kierunki ulepszenia konstrukcji dział i ciągników – zwłaszcza zwiększenia żywotności luf, uproszczenia przyrządów celowniczych i ujednolicenia zespołów układu jezdnego, by przyspieszyć naprawy polowe."
+ },
  "pussr.502.a": {
   "src": "769eb5e850",
   "text": "Walczymy stalą, nie ludźmi!"
  },
+ "pussr.503.d": {
+  "src": "b6b255d5e3",
+  "text": "Podczas manewrów pod Bobrujskiem nacierające zgrupowanie \"Czerwonych\" utknęło pod gęstym ogniem obrony przeciwpancernej \"Niebieskich\", ponosząc straty przy próbie frontalnego ataku w jednym szyku z piechotą. Wbrew dawnym instrukcjom dowódca 2. kompanii czołgów, starszy porucznik Gromow, przez radio zebrał plutony w jeden klin uderzeniowy, oderwał się od przygwożdżonych tyralier piechoty i z maksymalną prędkością obszedł punkt oporu z flanki. Błyskawicznie wdarłszy się na tyły \"Niebieskich\" przy wsparciu bombowców nurkujących, kompania rozbiła sztab dywizji i przecięła linie łączności, paraliżując dowodzenie przeciwnika i zapewniając \"Czerwonym\" zwycięstwo przed czasem.\n\nNa zamkniętym omówieniu zaproszeni niemieccy specjaliści wystawili czołgistom najwyższą ocenę, uznając wykonanie głębokiego przełamania za wzorowe. Po manewrach uznano, że dotychczasowe rozpraszanie czołgów po jednostkach strzeleckich pozbawia je głównego atutu – szybkości i siły uderzenia. Odtąd szkolenie Armii Czerwonej stawia na masowe użycie związków pancernych, radiostację w każdym wozie, ścisłe współdziałanie z piechotą zmotoryzowaną i lotnictwem oraz zachęcanie dowódców do inicjatywy na miejscu. Ponadto ostra eksploatacja sprzętu podczas ćwiczeń pozwoliła wykryć wąskie gardła i wytyczyć konkretne ulepszenia konstrukcji samych czołgów – zwłaszcza lepszą widoczność, ergonomię wieży i niezawodność układu jezdnego przy dużych prędkościach."
+ },
  "pussr.503.a": {
   "src": "30fd10fbb8",
   "text": "Zbieramy czołgi w \"pięści\"!"
+ },
+ "pussr.504.d": {
+  "src": "eac740d919",
+  "text": "Podczas manewrów polowych w Kraju Nadmorskim natarciu zgrupowania \"Czerwonych\" groziło załamanie: z powodu roztopów i pozorowanych uderzeń lotnictwa \"Niebieskich\" kolumny zaopatrzenia zostały w tyle, a wojskom zabrakło ciepłej strawy i amunicji dla ciężkiej artylerii. Działając według nowej metody, dowódca batalionu strzeleckiego, kapitan Morozow, wprowadził w pododdziałach najsurowsze oszczędzanie nabojów, zorganizował skryty nocny marsz forsowny przez sopki bez taborów i siłami grup szturmowych przeniknął w styki obrony \"Niebieskich\". O świcie batalion błyskawicznie się przegrupował i nagłym uderzeniem z granatami i walką wręcz zdobył dominujące wzgórza oraz składy przeciwnika, zapewniając \"Czerwonym\" pełne zwycięstwo.\n\nNa zamkniętym omówieniu zaproszeni japońscy instruktorzy wojskowi wysoko ocenili wytrzymałość, hart ducha i zapał zaczepny żołnierzy, nazywając tempo przegrupowania w trudnych warunkach wzorowym. Po manewrach uznano, że nadmierne uzależnienie jednostek od ociężałych tyłów i czekanie na dowóz zapasów krępują inicjatywę i pozbawiają wojska ruchliwości. Odtąd do szkolenia Armii Czerwonej dochodzą wzmożona zaprawa fizyczna żołnierzy, nauka działań w całkowitym oderwaniu od baz zaopatrzenia, ćwiczenie nocnych szturmów i kształtowanie najwyższego ducha bojowego, który pozwala odwracać losy walki nawet przy dotkliwym braku zasobów. Ponadto wielodniowy przemarsz przez trudny teren podczas manewrów pozwolił wykryć szereg niedociągnięć konstrukcyjnych i wytyczyć kierunki ulepszenia broni i oporządzenia piechoty – zwłaszcza zmniejszenia wagi noszonego zapasu amunicji, zwiększenia niezawodności granatów ręcznych w wilgoci i poprawy ergonomii ekwipunku marszowego."
  },
  "pussr.504.a": {
   "src": "a96bcdf9a0",

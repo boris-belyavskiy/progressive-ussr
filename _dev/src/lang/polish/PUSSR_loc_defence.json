@@ -1,27 +1,59 @@
 {
+ "PUSSR_defence_commissariat_tt": {
+  "src": "84daa0613c",
+  "text": "Pojawia się §Y$SOV_defense_industry_dynamic_modifier$§!, co zapewnia (£PUSSR_prod_eff_ret utrzymanie wydajności produkcji: §G+5%§!) \n\n"
+ },
  "PUSSR_signals_supply_directorate": {
   "src": "615d3dba57",
   "text": "Zarząd Główny Łączności i Zaopatrzenia"
+ },
+ "PUSSR_signals_supply_directorate_desc": {
+  "src": "27efdf75d9",
+  "text": "Najlepsze czołgi i działa są bezużyteczne, jeśli nie docierają do nich pociski, benzyna i rozkazy. Utworzymy jeden zarząd, który przejmie łączność i zaopatrzenie wojsk: radiostacje w każdym sztabie, składy na każdej stacji, kolumny ciężarówek według rozkładu."
  },
  "PUSSR_machine_building_directorate": {
   "src": "c7d0c37c8d",
   "text": "Zarząd Główny Budowy Maszyn"
  },
+ "PUSSR_land_facility_gorky_tt": {
+  "src": "c91b397fb4",
+  "text": "W Gorkim powstaje §Yośrodek doświadczalny wojsk lądowych§!, jeśli nie ma tam innego ośrodka\n"
+ },
  "PUSSR_theatre_adaptation": {
   "src": "fe8ff6dc21",
   "text": "Adaptacja do teatru działań wojennych"
+ },
+ "PUSSR_cold_regions_troops_tt": {
+  "src": "59614fed7f",
+  "text": "W dywizjach wystawionych w polu w zimnych regionach służy co najmniej §Y100 tys.§! żołnierzy (teraz: §Y[SOV.PUSSR_GetColdTroopsNow]§! tys.)"
+ },
+ "PUSSR_hot_regions_troops_tt": {
+  "src": "65f88dc07e",
+  "text": "W dywizjach wystawionych w polu w gorących regionach służy co najmniej §Y100 tys.§! żołnierzy (teraz: §Y[SOV.PUSSR_GetHotTroopsNow]§! tys.)"
  },
  "PUSSR_closed_cities_network": {
   "src": "edb5d95499",
   "text": "Sieć zamkniętych miast"
  },
+ "PUSSR_closed_cities_network_desc": {
+  "src": "af5082047a",
+  "text": "Praca nad najtrudniejszymi zadaniami wymaga ciszy, zaopatrzenia i ludzi, którym można ufać. Zbudujemy sieć zamkniętych miast: każde z własnymi laboratoriami, mieszkaniami i ochroną, a wszystkie razem pozwolą nam prowadzić jednocześnie o jedno badanie więcej."
+ },
  "PUSSR_northern_logistics": {
   "src": "fb554227d4",
   "text": "Logistyka Północy"
  },
+ "PUSSR_northern_logistics_desc": {
+  "src": "28b9f43789",
+  "text": "Porty, drewno i nikiel Północy łączy z resztą kraju tylko jedna nitka Kolei Murmańskiej. Wzmocnimy ją, doprowadzimy tory dojazdowe, utworzymy punkt zaopatrzenia i osłonimy Murmańsk obroną przeciwlotniczą."
+ },
  "PUSSR_far_east_logistics": {
   "src": "3f1eb5cd6e",
   "text": "Logistyka Dalekiego Wschodu"
+ },
+ "PUSSR_far_east_logistics_desc": {
+  "src": "2b11726e15",
+  "text": "Koleją Transsyberyjską jadą na wschód transporty z uzupełnieniami dla garnizonów Przyamurza i ładunki dla Floty Pacyfiku. Zwiększymy przepustowość magistrali, zbudujemy punkt zaopatrzenia w Ałbazinie i połączymy Chabarowsk koleją z nową bazą morską na wybrzeżu. Od syberyjskich stacji poprowadzimy odgałęzienia do Kyzyłu i Ułan Bator."
  },
  "PUSSR_rail_volkhov_murmansk_tt": {
   "src": "180b0c4f71",
@@ -66,6 +98,10 @@
  "PUSSR_central_asia_logistics": {
   "src": "372f2b480e",
   "text": "Logistyka Azji Środkowej"
+ },
+ "PUSSR_central_asia_logistics_desc": {
+  "src": "a509812fd1",
+  "text": "Bawełna, ropa i ruda Azji Środkowej muszą szybciej płynąć na zachód, a wojska na południowych rubieżach – dostawać wszystko, czego potrzebują. Zbudujemy punkty zaopatrzenia, położymy tory kolejowe w Turkmenii, Uzbekistanie, Kirgizji i Kazachstanie i zacieśnimy ich więź z Syberią."
  },
  "PUSSR_three_facilities_tt": {
   "src": "5ea712ccd7",

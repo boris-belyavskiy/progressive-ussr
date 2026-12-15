@@ -3,41 +3,85 @@
   "src": "fa7a4861eb",
   "text": "Społeczeństwo Solidarności"
  },
+ "PUSSR_society_of_solidarity_desc": {
+  "src": "89a7ed7892",
+  "text": "Jednym z głównych celów komunizmu jest przezwyciężenie alienacji. Alienacji człowieka od człowieka, pracownika od wytworu pracy i od konsumenta, a konsumenta od producenta. Zbudujemy społeczeństwo, w którym człowiek będzie się czuł częścią całości, bezpieczny i wolny. W tym celu musimy pokonać dyskryminację, poszerzać dostępne swobody i rozwijać humanistyczną, socjalistyczną edukację."
+ },
  "PUSSR_gender_equality": {
   "src": "0928910552",
   "text": "Równość płci"
+ },
+ "PUSSR_gender_equality_desc": {
+  "src": "e87a177be4",
+  "text": "Nie wystarczy po prostu wydać ustawy o równości mężczyzny i kobiety. Trzeba usuwać to, co czyni kobiety bezbronnymi: wprowadzić ochronę przed przemocą domową, zapewnić obowiązkowy urlop rodzicielski, którego część musi wziąć ojciec (wtedy w oczach pracodawcy mężczyzna i kobieta będą równi), uprościć rozwody, zalegalizować aborcję, znieść ograniczenia w wyborze zawodu, wprowadzić kwoty dla kobiet na stanowiskach kierowniczych, a także zorganizować partyjne kursy prowadzenia gospodarstwa domowego dla mężczyzn – cała radziecka gospodarka należy do ludu, a lud powinien czuć równość szans."
  },
  "PUSSR_democratise_trade_unions": {
   "src": "1d31a9a152",
   "text": "Demokratyzacja związków zawodowych"
  },
+ "PUSSR_democratise_trade_unions_desc": {
+  "src": "59aa5371c7",
+  "text": "Związki zawodowe stają się pozarządowymi organizacjami non-profit. Wraz ze strukturami Radzieckiej Akademii Nauk wysuwają kandydatów do izby wyższej Rady Najwyższej ZSRR – Izby Profesjonalistów. Członkostwo w związkach jest dobrowolne, związki mają prawo do strajku, a pracodawca nie może przeszkadzać pracownikom we wstępowaniu do nich."
+ },
  "PUSSR_fight_ethnic_discrimination": {
   "src": "51e4dcebd1",
   "text": "Walka z dyskryminacją narodowościową"
+ },
+ "PUSSR_fight_ethnic_discrimination_desc": {
+  "src": "4da78482a8",
+  "text": "Nie ma żadnych narodów \"młodszych\" i \"starszych\", \"rozwiniętych\" i \"niedorozwiniętych\". Każdy człowiek może przyswoić sobie osiągnięcia postępu naukowo-technicznego, jeśli tylko dostanie wykształcenie i środki materialne. A różnice kultur i tradycji mogą skrywać wiedzę o tym, jak gospodarować i przystosowywać się do warunków otoczenia. Wreszcie różnice kultur sprawiają, że życie człowieka radzieckiego jest barwniejsze, a rozmowy – ciekawsze. Dotyczy to zarówno różnic narodowościowych, jak i rasowych. Nowe prawa pozwolą szukać w sądach ochrony przed dyskryminacją: w pracy, na co dzień i w mediach."
  },
  "PUSSR_humanities_education_reform": {
   "src": "743d8d396e",
   "text": "Reforma edukacji humanistycznej"
  },
+ "PUSSR_humanities_education_reform_desc": {
+  "src": "941e5468e5",
+  "text": "W szkołach, technikach i na uczelniach będą wykładane nauki społeczne. Pojawią się tam psychologowie udzielający indywidualnych porad oraz zajęcia praktyczne z psychologii społecznej. Niech obywatele radzieccy już od szkolnej ławy uczą się krytycznej teorii społecznej, a także sztuki budowania przyjaźni, rozwiązywania konfliktów i przewodzenia. Oczywiście rozwój oświaty będzie wymagał inwestycji, ale są one tego warte."
+ },
  "PUSSR_freedom_of_conscience": {
   "src": "8783a7ec48",
   "text": "Wolność sumienia"
+ },
+ "PUSSR_freedom_of_conscience_desc": {
+  "src": "6d847dc891",
+  "text": "Partia nadal trzyma się naukowego ateizmu, ale nawracanie siłą to nie nasza metoda. Zamiast tego Partia nasili walkę o hegemonię kulturową poprzez badania w naukach społecznych, nauczanie w szkołach i na zajęciach partyjnych. Każda wiara poza naukowym ateizmem jest podstawą do wykluczenia z Partii, pozbawia prawa kandydowania do organów przedstawicielskich i zajmowania stanowisk państwowych. Instytucje religijne będą jednak działać dalej, a wyznania zachowują prawo do głoszenia swoich nauk i wyrażania siebie. Przy Radzie Najwyższej zacznie zaś działać Rada Wiary, do której będą wybierani przedstawiciele wszystkich wyznań ZSRR, by służyć radą."
  },
  "PUSSR_freedom_of_the_press": {
   "src": "2bf262cead",
   "text": "Wolność prasy"
  },
+ "PUSSR_freedom_of_the_press_desc": {
+  "src": "f6242d6c61",
+  "text": "Pozwolimy działać prywatnym środkom masowego przekazu, także finansowanym z zagranicy. Rada Ministrów z Politbiurem na czele zachowuje prawo do regulowania tematów i tonu wypowiedzi, a dla zagranicznego finansowania mediów ustala się limity."
+ },
  "PUSSR_cultural_hegemony": {
   "src": "3c987e81e7",
   "text": "Walka o hegemonię kulturową"
+ },
+ "PUSSR_cultural_hegemony_desc": {
+  "src": "b16dedc4e0",
+  "text": "Ułożymy pracę ideologiczną zgodnie z teorią towarzysza Gramsciego. Zwiększymy finansowanie badań, które pomagają budować społeczeństwo komunistyczne, będziemy organizować międzynarodowe konferencje naukowe i przemysłowe oraz rozszerzać nadawanie państwowych mediów. Będziemy nieść narodowi radzieckiemu i całemu światu najnowsze osiągnięcia nauki i uczyć lepszych sposobów urządzania życia. Zwycięstwo komunizmu osiągniemy nie przemocą, lecz dowodząc wyższości naszego radzieckiego ustroju."
  },
  "PUSSR_factory_committees_law": {
   "src": "b6dd235b56",
   "text": "Ustawa o komitetach fabrycznych"
  },
+ "PUSSR_factory_committees_law_desc": {
+  "src": "becce93017",
+  "text": "Każde średnie i duże przedsiębiorstwo ma obowiązek dzielić część zysku między wszystkich swoich pracowników. Średnie – co najmniej 15% zysku, duże – co najmniej 7% zysku. We wszystkich średnich i dużych przedsiębiorstwach powstają komitety fabryczne. Tworzą je pracownicy niezajmujący stanowisk dyrektorskich. Przedstawiciele komitetów fabrycznych obowiązkowo wchodzą do rady dyrektorów i mają prawo głosu przy decyzjach organizacyjnych oraz prawo weta przy decyzjach o upadłości i restrukturyzacji przedsiębiorstw. Członkowie komitetów fabrycznych muszą należeć do Partii."
+ },
  "PUSSR_soviet_solidarity": {
   "src": "b47e6209a4",
   "text": "Radziecka solidarność"
+ },
+ "PUSSR_soviet_solidarity_desc": {
+  "src": "23aabae051",
+  "text": "Komunizm jest wtedy, gdy człowiek współczuje drugiemu i myśli o nim, bez względu na to, czym się zajmuje. Przełożymy to hasło na codzienną praktykę: walcząc z dyskryminacją, poszerzając swobody obywatelskie i rozwijając nauczanie krytycznej teorii społecznej."
+ },
+ "PUSSR_solidarity_created_tt": {
+  "src": "3413bad53b",
+  "text": "Dodaje ducha narodowego §Y$PUSSR_soviet_solidarity$§!:\nLudność w wieku poborowym: §G+1%§!"
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",
@@ -46,6 +90,18 @@
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
   "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Limit wydajności produkcji: §G+5%§!"
+ },
+ "PUSSR_solidarity_education_tt": {
+  "src": "69ccc0c3df",
+  "text": "$PUSSR_solidarity_intro$\nSzybkość rozwoju: §G+4%§!\nKoszt doradcy politycznego: §G-50%§!"
+ },
+ "PUSSR_solidarity_committees_tt": {
+  "src": "893d4bf46a",
+  "text": "$PUSSR_solidarity_intro$\nFabryki dóbr konsumpcyjnych: §R+5%§!\nMoc przerobowa fabryk: §G+5%§!\nWydajność stoczni: §G+5%§!"
+ },
+ "PUSSR_solidarity_press_tt": {
+  "src": "b8ff58a39e",
+  "text": "$PUSSR_solidarity_intro$\nInformacje cywilne dla innych: §R+20%§!\nMinimalny limit kapitulacji: §G+10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "78ee2e82bd",
@@ -83,6 +139,10 @@
   "src": "117e977268",
   "text": "Odblokowuje rodzaj garnizonu §Y$PUSSR_cultural_integration$§!"
  },
+ "PUSSR_cultural_integration_upgraded_tt": {
+  "src": "22d838ed31",
+  "text": "Garnizon §Y$PUSSR_cultural_integration$§! zmieni się:\nCel ruchu oporu: §G-15%§!\nLokalne surowce: §G+30%§!\nMiejscowe fabryki: §G+20%§!"
+ },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
   "text": "Wszystkie państwa: opinia o nas §G+40§!"
@@ -91,21 +151,41 @@
   "src": "4aa7dee230",
   "text": "Radziecka hegemonia kulturowa"
  },
+ "PUSSR_propaganda_requirement_not_met_tt": {
+  "src": "4cf06b006a",
+  "text": "§RKampanie propagandowe wymagają wypełnienia celu§! \"§Y$PUSSR_society_of_solidarity$§!\"."
+ },
  "PUSSR_party_management_reform": {
   "src": "397886f43f",
   "text": "Reforma zarządzania partyjnego"
+ },
+ "PUSSR_party_management_reform_desc": {
+  "src": "d66fdbfc92",
+  "text": "Politbiuro nie powinno dowiadywać się o sytuacji w kraju z raportów. Jego członkowie będą sami odpowiadać na prośby regionów, bywać w wojsku i usprawniać pracę ministerstw, a agitprop opowie o tej pracy całemu krajowi."
  },
  "PUSSR_wartime_protocols": {
   "src": "02cff864b8",
   "text": "Protokoły pracy czasu wojny"
  },
+ "PUSSR_wartime_protocols_desc": {
+  "src": "d5b9f75572",
+  "text": "Doświadczenie kampanii partyjnych spiszemy w protokoły na wypadek wojny: kto decyduje, kto odpowiada i jak szybko Partia wyjaśni narodowi, o co walczy i jakie owoce przyniesie pokój."
+ },
  "PUSSR_open_sessions": {
   "src": "da675f66ca",
   "text": "Wprowadzenie regularnych otwartych posiedzeń"
  },
+ "PUSSR_open_sessions_desc": {
+  "src": "982193318b",
+  "text": "Aby umocnić żywą więź Partii z ludem pracującym i rozwiać atmosferę zakulisowości na najwyższych szczeblach władzy, Politbiuro wprowadza praktykę cokwartalnych otwartych posiedzeń. Na te spotkania, po wcześniejszym zapisie, będą wpuszczani zwykli robotnicy, kołchoźnicy i przedstawiciele prasy, dzięki czemu kluczowe decyzje państwowe będą zapadać przejrzyście, a sami obywatele staną się pełnoprawnymi i świadomymi uczestnikami budowy socjalizmu."
+ },
  "PUSSR_secretary_intro": {
   "src": "b89eb1506d",
   "text": "Cecha postaci §Y$PUSSR_secretary_for_political_work$§! zmieni się:"
+ },
+ "PUSSR_secretary_3_tt": {
+  "src": "04b2fbb300",
+  "text": "$PUSSR_secretary_intro$\n$MODIFIER_JUSTIFY_WAR_GOAL_TIME$: §G-15%§!\nKoszt żądań na konferencji pokojowej: §G-10%§!"
  },
  "PUSSR_secretary_4_tt": {
   "src": "ce6a6ec1d7",
@@ -142,5 +222,9 @@
  "PUSSR_propaganda_ministry_disputes": {
   "src": "f733f6af62",
   "text": "Politbiuro porządkuje pracę ministerstw"
+ },
+ "PUSSR_propaganda_ministry_disputes_desc": {
+  "src": "11a29e11c0",
+  "text": "Politbiuro wraz z ministerstwami przegląda rysunki i terminy budów, a prace idą bez opóźnień."
  }
 }

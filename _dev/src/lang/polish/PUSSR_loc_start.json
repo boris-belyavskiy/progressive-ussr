@@ -3,6 +3,10 @@
   "src": "094b0089ef",
   "text": "Główna postać ZSRR: losowanie"
  },
+ "pussr.900.d": {
+  "src": "ee1fcb291c",
+  "text": "Ukryte wydarzenie: drugiego dnia, jeśli ZSRR jest sterowany przez SI, postać pozostaje ta sama albo zastępuje ją jedna z zestawu."
+ },
  "SOV_PUSSR_hero_screen": {
   "src": "ba48e7d8e2",
   "text": "Alla Pervomayskaya"

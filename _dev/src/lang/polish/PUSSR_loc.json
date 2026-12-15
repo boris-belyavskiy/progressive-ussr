@@ -7,9 +7,17 @@
   "src": "da06e63542",
   "text": "Sekretarz ds. pracy politycznej"
  },
+ "PUSSR_secretary_for_political_work_desc": {
+  "src": "5df62bea12",
+  "text": "Sekretarz Politbiura ds. pracy politycznej: oświata partyjna, egzaminy i atestacja."
+ },
  "PUSSR_secretary_for_political_work_leader": {
   "src": "da06e63542",
   "text": "Sekretarz ds. pracy politycznej"
+ },
+ "PUSSR_secretary_for_political_work_leader_desc": {
+  "src": "5df62bea12",
+  "text": "Sekretarz Politbiura ds. pracy politycznej: oświata partyjna, egzaminy i atestacja."
  },
  "PUSSR_hero_default": {
   "src": "c3e40078fa",
@@ -18,6 +26,10 @@
  "PUSSR_traveller_category": {
   "src": "7d38877a20",
   "text": "Podróżnik w czasie"
+ },
+ "PUSSR_traveller_category_desc": {
+  "src": "bc44fa7c32",
+  "text": "Gość z przyszłości nie może się nikomu opatrzyć: pseudonimy i wygląd trzeba od czasu do czasu zmieniać – to pomaga trzymać w ryzach \"efekt motyla\".\n\nObecny pseudonim postaci: §Y[SOV.PUSSR_GetHeroName]§!."
  },
  "PUSSR_change_alias": {
   "src": "2bd9139e99",
@@ -35,6 +47,10 @@
   "src": "27e48918dc",
   "text": "Zmień wygląd"
  },
+ "PUSSR_change_look_desc": {
+  "src": "9a36ad17bc",
+  "text": "Nowy wygląd – nowe życie. Portret postaci i wszystkie ikony z jej wizerunkiem zmieniają się od razu i wszędzie."
+ },
  "PUSSR_change_look_tt": {
   "src": "b4d5b5fb8a",
   "text": "Otwiera okno wyboru wyglądu postaci."
@@ -42,6 +58,10 @@
  "PUSSR_look_title": {
   "src": "5e8d48397a",
   "text": "Wygląd Podróżnika"
+ },
+ "PUSSR_look_hint": {
+  "src": "53c34e81de",
+  "text": "Wybierz, jak wygląda twoja postać. Wygląd można zmienić w każdej chwili: Decyzje, kategoria \"Podróżnik w czasie\"."
  },
  "PUSSR_look_name_1": {
   "src": "f8341ee6e6",
@@ -62,6 +82,10 @@
  "PUSSR_name_title": {
   "src": "7f3f10678c",
   "text": "Pseudonim Podróżnika"
+ },
+ "PUSSR_name_hint": {
+  "src": "cdd8c8eec3",
+  "text": "Kliknij pole i wpisz imię i nazwisko postaci klawiszami poniżej. Pseudonim można zmienić w każdej chwili: Decyzje, kategoria \"Podróżnik w czasie\"."
  },
  "PUSSR_name_first_label": {
   "src": "aee78fe860",
@@ -119,57 +143,113 @@
   "src": "5a622c7e5b",
   "text": "Rozwój teorii krytycznej"
  },
+ "PUSSR_critical_theory_desc": {
+  "src": "a8b6cbc8ea",
+  "text": "Marksizm miał być krytyką, a nie katechizmem. Młody teoretyk partyjny [SOV.PUSSR_GetHeroName] proponuje przywrócić partii jej metodę: sprawdzać decyzje argumentem i wynikiem, a nie wiernością wodzowi. Józef Stalin zainteresował się energią młodego teoretyka i pomysłem, by rozwój teorii stał się dźwignią odnowy partii. Czas pokaże, czy wódz i nowy teoretyk tak samo rozumieją \"odnowę partii\"."
+ },
  "PUSSR_lead_ideological_apparatus": {
   "src": "659450f87a",
   "text": "Przejęcie aparatu ideologicznego partii"
+ },
+ "PUSSR_lead_ideological_apparatus_desc": {
+  "src": "1ee562d730",
+  "text": "Ideologiczne skrzydło partii – agitprop, szkoły partyjne, prasa – zyska jednego kierownika i kodeks oświaty partyjnej. Stalin jest zadowolony z nowej krytycznej teorii socjalizmu: z jego polecenia aparatem ideologicznym partii pokieruje [SOV.PUSSR_GetHeroSurname], a cała praca aparatu będzie się opierać na nowej teorii. Czas zacząć pracę w terenie."
  },
  "PUSSR_infiltrate_the_nkvd": {
   "src": "ed5604b39c",
   "text": "Infiltracja NKWD"
  },
+ "PUSSR_infiltrate_the_nkvd_desc": {
+  "src": "eaddf40a8b",
+  "text": "Dopóki organy bezpieczeństwa należą do jednego człowieka, każda dyskusja w partii kończy się na Łubiance. Praca polityczna wśród czekistów i swoi ludzie w komisariacie dadzą nam oczy i uszy – a z czasem i samego komisarza ludowego."
+ },
  "PUSSR_standard_party_exam": {
   "src": "11ae166e12",
   "text": "Standardowy egzamin partyjny"
+ },
+ "PUSSR_standard_party_exam_desc": {
+  "src": "10b45d3b98",
+  "text": "Przyjęcia do partii będą się odbywać na podstawie jednolitego egzaminu, a obecni członkowie przejdą atestację. Egzaminy przeprowadzają nasi ludzie: w każdym komitecie obwodowym pojawiają się ci, którzy swoją pozycję zawdzięczają wiedzy, a nie protektorowi. Organizację egzaminów powierzono nam, ale Stalin będzie prowadził osobiste inspekcje."
  },
  "PUSSR_political_purge_campaign": {
   "src": "c162a55994",
   "text": "Kampania czystek politycznych"
  },
+ "PUSSR_political_purge_campaign_desc": {
+  "src": "e12f5f5b7f",
+  "text": "Skoro kontroli nie da się uniknąć, lepiej stanąć na ich czele. Sekretariat ds. pracy politycznej bierze na siebie inspekcje administracji, armii, marynarki i lotnictwa: wódz widzi czujność, a my decydujemy, gdzie patrzy kontroler."
+ },
  "PUSSR_civic_rating": {
   "src": "fa350272cc",
   "text": "Ranking obywatelski"
+ },
+ "PUSSR_civic_rating_desc": {
+  "src": "59790c8c29",
+  "text": "Kariera partyjna nie zależy już od osobistego oddania – określa ją ranking obywatelski. O miejscu w rankingu decydują wyniki egzaminu oraz na bieżąco uzupełniana lista zasług, w tym wykonanie planów zleconych z góry. Jaki ranking jest potrzebny, by kandydować w wyborach i otrzymać nominację, określimy dla każdego stanowiska."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
   "text": "Nowy projekt konstytucji"
  },
+ "PUSSR_new_constitution_draft_desc": {
+  "src": "6618182359",
+  "text": "Nasz projekt łączy Rady i partię: Rada Najwyższa staje się najwyższym organem ustawodawczym, a Politbiuro – władzą wykonawczą, którą Rada wybiera i może odwołać. O projekcie dyskutuje cały kraj – a przy okazji także o nas."
+ },
  "PUSSR_local_and_regional_elections": {
   "src": "097842f7c6",
   "text": "Wybory lokalne i regionalne"
+ },
+ "PUSSR_local_and_regional_elections_desc": {
+  "src": "c2c48ef7b2",
+  "text": "Wybory idą od dołu do góry: najpierw rady miejskie i rejonowe, potem obwodowe. W każdych wyborach obowiązkowo startuje co najmniej dwóch kandydatów, a każdy, kto spełnia kryteria rankingu, ma prawo zgłosić własną kandydaturę. W komitetach wykonawczych zasiadają ludzie, którzy mają coś do stracenia razem z nami. Na Kremlu to zauważają."
  },
  "PUSSR_conspiracy_against_stalin": {
   "src": "7325102e73",
   "text": "Spisek przeciwko Stalinowi"
  },
+ "PUSSR_conspiracy_against_stalin_desc": {
+  "src": "45390cd5bd",
+  "text": "Nie wszyscy w naszym kręgu wierzą, że Stalin odda władzę zjazdowi albo Radzie. Nasi ludzie w NKWD są gotowi na ostateczność. Im szersze poparcie w kraju, tym większa szansa, że wykonawcom nie zadrży ręka – i że nikt ich nie wyda."
+ },
  "PUSSR_supreme_soviet_elections": {
   "src": "91e943ffec",
   "text": "Wybory do Rady Najwyższej"
+ },
+ "PUSSR_supreme_soviet_elections_desc": {
+  "src": "85fd17a080",
+  "text": "Trzeci, ogólnozwiązkowy etap wyborów. Nowa Rada Najwyższa najpierw wybierze Politbiuro – i zdecyduje, kto stanie na czele kraju. Stalin albo podporządkuje się Radzie, albo poderwie przeciw niej tych, którzy wciąż są wierni wodzowi."
  },
  "PUSSR_denounce_personality_cult": {
   "src": "85fd376dac",
   "text": "Potępienie kultu jednostki"
  },
+ "PUSSR_denounce_personality_cult_desc": {
+  "src": "a379f6992b",
+  "text": "Portrety zdjęto, ale został nawyk czekania na wskazówki od jednego człowieka. Referat o kulcie jednostki zostanie odczytany na otwartym posiedzeniu i wydrukowany w gazetach: kraj musi się dowiedzieć, co robiono w jego imieniu, i przestać nazywać miasta na cześć żyjących wodzów."
+ },
  "PUSSR_civilian_control_of_nkvd": {
   "src": "bc7725a9a8",
   "text": "Obywatelska kontrola nad NKWD"
+ },
+ "PUSSR_civilian_control_of_nkvd_desc": {
+  "src": "930e3cf086",
+  "text": "Organy bezpieczeństwa odpowiadają przed komisją Rady Najwyższej, a sprawy o \"spisek trockistowski\" są rewidowane i umarzane. Ci, których wygnano lub zmuszono do milczenia, mogą wrócić do pracy."
  },
  "PUSSR_adopt_new_constitution": {
   "src": "bb5e93d400",
   "text": "Przyjęcie nowej Konstytucji Związku"
  },
+ "PUSSR_adopt_new_constitution_desc": {
+  "src": "b1fff0b690",
+  "text": "Rada Najwyższa zatwierdziła cały pakiet reform politycznych. O prawie do kandydowania decyduje ranking obywatelski. Politbiuro i jego Przewodniczący są wybierani na pierwszym posiedzeniu Rady Najwyższej i stoją na czele Rady Ministrów. Rada Najwyższa ma prawo impeachmentu Politbiura. Przewodniczący Politbiura zostaje szefem Partii. Partii przypada wyznaczanie kursu ideologicznego i systemu rankingu obywatelskiego, a także oświata polityczna."
+ },
  "PUSSR_international_investments": {
   "src": "35c9541932",
   "text": "Inwestycje Międzynarodówki"
+ },
+ "PUSSR_international_investments_desc": {
+  "src": "964db0018c",
+  "text": "Komuniści i sympatyzujący robotnicy z całego świata są gotowi wesprzeć pierwsze państwo robotników nie tylko słowem. Zebrane przez nich środki pójdą na broń i nowe fabryki."
  },
  "PUSSR_international_investments_idea": {
   "src": "35c9541932",
@@ -179,6 +259,14 @@
   "src": "c69124621b",
   "text": "Środki bratnich partii płyną do naszego przemysłu."
  },
+ "PUSSR_home_of_revolution_1_desc": {
+  "src": "065645d535",
+  "text": "Towarzysze, pokonaliśmy kontrrewolucjonistów i przeszliśmy do pokojowego życia. Musimy pamiętać, że głównym celem Rewolucji była i pozostaje wolność i władza ludu! Czas skończyć z szukaniem wrogów wewnętrznych i zająć się umacnianiem radzieckiej demokracji! Zbudujemy w Związku Radzieckim wzorowe społeczeństwo socjalistyczne i będziemy zacieśniać więzi z partiami komunistycznymi na całym świecie."
+ },
+ "PUSSR_hero_advisor_available_tt": {
+  "src": "cc74f13c07",
+  "text": "Dostępny nowy doradca polityczny: §Y[SOV.PUSSR_GetHeroName]§!."
+ },
  "PUSSR_hq_unlocked_tt": {
   "src": "52660763c0",
   "text": "Odblokowuje decyzję §YUtworzenie sztabu opozycji§!."
@@ -186,6 +274,10 @@
  "PUSSR_skip_stalin_constitution_tt": {
   "src": "444892a570",
   "text": "Stalin §Gpominie§! cel §YKonstytucja stalinowska§!."
+ },
+ "PUSSR_nkvd_recruitment_unlocked_tt": {
+  "src": "8e40647821",
+  "text": "Odblokowuje decyzję §YZwerbowanie szefa NKWD§! oraz decyzje o potajemnym wygnaniu przeciwników Stalina."
  },
  "PUSSR_expand_nkvd_unlocked_tt": {
   "src": "865529cd04",
@@ -202,6 +294,22 @@
  "PUSSR_recruitment_unlocked_tt": {
   "src": "fb82cec1f5",
   "text": "Odblokowuje §Ypozyskiwanie regionów§!."
+ },
+ "PUSSR_inspections_unlocked_tt": {
+  "src": "146205c076",
+  "text": "Odblokowuje decyzje §YInspekcja w administracji§!, §YInspekcja w armii§!, §YInspekcja w marynarce§! i §YInspekcja w lotnictwie§!."
+ },
+ "PUSSR_add_five_random_regions_tt": {
+  "src": "f65d206929",
+  "text": "§Y5§! losowych regionów przylegających do terytorium opozycji przechodzi pod jej kontrolę."
+ },
+ "PUSSR_add_ten_random_regions_tt": {
+  "src": "e309934f4e",
+  "text": "§Y10§! losowych regionów przylegających do terytorium opozycji przechodzi pod jej kontrolę."
+ },
+ "PUSSR_centre_advisors_civil_war_tt": {
+  "src": "42b579ece5",
+  "text": "W razie wojny domowej doradcy polityczni Centrum przechodzą na stronę opozycji."
  },
  "PUSSR_assassination_unlocked_tt": {
   "src": "6f9143da58",
@@ -279,6 +387,22 @@
   "src": "d3b2293cae",
   "text": "Poparcie lotnictwa dla opozycji: §G+2%§!"
  },
+ "PUSSR_expand_nkvd_tt": {
+  "src": "cc6d472a56",
+  "text": "Dodaje pięć dywizji NKWD, które w razie wojny domowej zostaną z opozycją."
+ },
+ "PUSSR_game_over_tt": {
+  "src": "62083a6424",
+  "text": "§R[SOV.PUSSR_GetHeroName] – ofiara czystki. Koniec gry:§! kraj pozostaje pod władzą Stalina."
+ },
+ "PUSSR_civil_war_tt": {
+  "src": "51db04606a",
+  "text": "Staliniści przejmują wszystkie regiony poza terytorium opozycji. Siły zbrojne dzielą się według poziomu poparcia dla opozycji."
+ },
+ "PUSSR_elections_chance_tt": {
+  "src": "b6326cb5cf",
+  "text": "Szansa na bezkrwawą zmianę władzy równa się poparciu ludu: §Y[SOV.PUSSR_GetPopularSupport]%§!. W przeciwnym razie wybuchnie §Rwojna domowa§!."
+ },
  "PUSSR_elections_stalin_dead_tt": {
   "src": "3117c99fe3",
   "text": "Głową państwa zostaje §Y[SOV.PUSSR_GetHeroName]§!"
@@ -331,13 +455,25 @@
   "src": "cccae66350",
   "text": "Opozycja"
  },
+ "PUSSR_opposition_category_desc": {
+  "src": "9a3c09acbf",
+  "text": "Opozycja, na której czele stoi §Y[SOV.PUSSR_GetHeroName]§!, przygotowuje zmianę kierownictwa partii.\n\nPoparcie ludu: §Y[SOV.PUSSR_GetPopularSupport]%§!\nPoparcie armii: §Y[SOV.PUSSR_GetArmySupport]§!\nPoparcie marynarki: §Y[SOV.PUSSR_GetNavySupport]§!\nPoparcie lotnictwa: §Y[SOV.PUSSR_GetAirSupport]§!"
+ },
  "PUSSR_create_hq_moscow": {
   "src": "f631ecc0d2",
   "text": "Utworzenie sztabu opozycji w Moskwie"
  },
+ "PUSSR_create_hq_moscow_desc": {
+  "src": "2a8940f8dc",
+  "text": "Stołeczny aparat, komisariaty ludowe i redakcje centralnych gazet – wszystko pod ręką. Łubianka też."
+ },
  "PUSSR_create_hq_leningrad": {
   "src": "34d9a4d1f5",
   "text": "Utworzenie sztabu opozycji w Leningradzie"
+ },
+ "PUSSR_create_hq_leningrad_desc": {
+  "src": "bb907e4a90",
+  "text": "Kolebka rewolucji i druga organizacja partyjna w kraju – dalej od Kremla i bliżej floty."
  },
  "PUSSR_create_hq_tt": {
   "src": "d5dc1ba638",
@@ -435,6 +571,10 @@
   "src": "0b06952d5e",
   "text": "Terror na Ukrainie"
  },
+ "PUSSR_terror_ukraine_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
+ },
  "PUSSR_terror_ukraine_tt": {
   "src": "448e00f5ba",
   "text": "Jeden wolny region (Ukraina) przestaje być dostępny do pozyskania."
@@ -442,6 +582,10 @@
  "PUSSR_terror_belarus": {
   "src": "c0a0d44e1d",
   "text": "Terror na Białorusi"
+ },
+ "PUSSR_terror_belarus_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
  },
  "PUSSR_terror_belarus_tt": {
   "src": "d0df759c7d",
@@ -451,6 +595,10 @@
   "src": "e515336c3b",
   "text": "Terror na Wielkorusi"
  },
+ "PUSSR_terror_great_russia_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
+ },
  "PUSSR_terror_great_russia_tt": {
   "src": "fed327a687",
   "text": "Jeden wolny region (Wielkoruś) przestaje być dostępny do pozyskania."
@@ -458,6 +606,10 @@
  "PUSSR_terror_north": {
   "src": "6c6575e05d",
   "text": "Terror na Północy"
+ },
+ "PUSSR_terror_north_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
  },
  "PUSSR_terror_north_tt": {
   "src": "2936d4a19e",
@@ -467,6 +619,10 @@
   "src": "4427eb8eac",
   "text": "Terror na Powołżu"
  },
+ "PUSSR_terror_volga_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
+ },
  "PUSSR_terror_volga_tt": {
   "src": "ee1f4a56e8",
   "text": "Jeden wolny region (Powołże) przestaje być dostępny do pozyskania."
@@ -474,6 +630,10 @@
  "PUSSR_terror_caucasus": {
   "src": "df7a2bf41d",
   "text": "Terror na Kaukazie"
+ },
+ "PUSSR_terror_caucasus_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
  },
  "PUSSR_terror_caucasus_tt": {
   "src": "763c8eb2eb",
@@ -483,6 +643,10 @@
   "src": "e609aaafca",
   "text": "Terror na Uralu"
  },
+ "PUSSR_terror_urals_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
+ },
  "PUSSR_terror_urals_tt": {
   "src": "27886f0299",
   "text": "Jeden wolny region (Ural) przestaje być dostępny do pozyskania."
@@ -490,6 +654,10 @@
  "PUSSR_terror_siberia": {
   "src": "3a280d3682",
   "text": "Terror na Syberii"
+ },
+ "PUSSR_terror_siberia_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
  },
  "PUSSR_terror_siberia_tt": {
   "src": "ba26eb5d1b",
@@ -499,6 +667,10 @@
   "src": "38eb57d9dd",
   "text": "Terror na Stepie"
  },
+ "PUSSR_terror_steppe_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
+ },
  "PUSSR_terror_steppe_tt": {
   "src": "b96c65bb2f",
   "text": "Jeden wolny region (Step) przestaje być dostępny do pozyskania."
@@ -506,6 +678,10 @@
  "PUSSR_terror_far_east": {
   "src": "510c629fba",
   "text": "Terror na Dalekim Wschodzie"
+ },
+ "PUSSR_terror_far_east_desc": {
+  "src": "df5d76dfd6",
+  "text": "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
  },
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
@@ -519,9 +695,29 @@
   "src": "711964d072",
   "text": "Miejscowa organizacja partyjna rozbita, ocaleni boją się własnego cienia."
  },
+ "PUSSR_left_trial_desc_exiled": {
+  "src": "75ec0a7db2",
+  "text": "$SOV_the_anti_soviet_trotskyist_center_mission_desc$\n\nGłówni oskarżeni są już za granicą. Stalin i tak doprowadzi sprawę do końca: cios spadnie na szeregowych członków partii."
+ },
+ "PUSSR_right_trial_desc_exiled": {
+  "src": "facf1da1d0",
+  "text": "$SOV_the_bloc_of_rights_and_trotskyites_mission_desc$\n\nGłówni oskarżeni są już za granicą. Stalin i tak doprowadzi sprawę do końca: cios spadnie na szeregowych członków partii."
+ },
  "PUSSR_trial_in_absentia_tt": {
   "src": "98ec9a66e1",
   "text": "Główni oskarżeni są na wygnaniu: proces odbędzie się bez nich."
+ },
+ "PUSSR_zinovyevite_trial_desc_exiled": {
+  "src": "08dd20883d",
+  "text": "$SOV_the_zinovyevite_terrorist_center_mission_desc$\n\nPrzywódcy zinowiewowców są już za granicą. Stalin i tak doprowadzi sprawę do końca: cios spadnie na członków komitetu obwodowego w Leningradzie i na szeregowych członków partii."
+ },
+ "PUSSR_recruit_nkvd_yagoda_desc": {
+  "src": "2d82fbd951",
+  "text": "$SOV_genrikh_yagoda$ czuje, że jego czas mija. Można się z nim dogadać – ma co stracić."
+ },
+ "PUSSR_recruit_nkvd_yezhov_desc": {
+  "src": "6d2df88a9a",
+  "text": "$SOV_nikolay_yezhov$ jest oddany wodzowi, ale wie, jak skończyli jego poprzednicy. Przekonywanie go będzie długie i niebezpieczne."
  },
  "PUSSR_recruit_nkvd_head_tt": {
   "src": "0033b9092f",
@@ -531,17 +727,53 @@
   "src": "6bc9eafdc1",
   "text": "Potajemne wygnanie zinowiewowców"
  },
+ "PUSSR_exile_zinovyevites_desc": {
+  "src": "d79afd9d72",
+  "text": "Stalin szykuje proces w sprawie \"spisku terrorystycznego zinowiewowców\". Nasz człowiek w NKWD może załatwić oskarżonym cichy wyjazd za granicę."
+ },
+ "PUSSR_exile_zinovyevites_tt": {
+  "src": "4c5d403036",
+  "text": "§YZinowiew§!, §YKamieniew§!, §YSmirnow§!, §YSokolnikow§! i §YSzlapnikow§! – ci z nich, których czystka jeszcze nie dosięgła – udają się na wygnanie: §Gnie można ich objąć czystką§!."
+ },
  "PUSSR_exile_left": {
   "src": "44373d1a6d",
   "text": "Potajemne wygnanie lewicy"
+ },
+ "PUSSR_exile_left_desc": {
+  "src": "b43cecbfbc",
+  "text": "Dawni trockiści są następni na liście. Wygnanie uratuje ich przed procesem w sprawie \"antyradzieckiego spisku trockistów\"."
+ },
+ "PUSSR_exile_left_tt": {
+  "src": "23047d6e40",
+  "text": "§YRadek§!, §YSmilga§!, §YPrieobrażenski§!, §YRiutin§! i §YUstriałow§! – ci z nich, których czystka jeszcze nie dosięgła – udają się na wygnanie: §Gnie można ich objąć czystką§!."
  },
  "PUSSR_exile_right": {
   "src": "40daeccb0d",
   "text": "Potajemne wygnanie prawicy"
  },
+ "PUSSR_exile_right_desc": {
+  "src": "81be790c23",
+  "text": "Dla bucharinowców szykuje się proces \"bloku prawicy i trockistów\". Wyjazd służbowy za granicę bez biletu powrotnego to najlepsze, co możemy im zaproponować."
+ },
+ "PUSSR_exile_right_tt": {
+  "src": "c3a3b6801e",
+  "text": "§YBucharin§!, §YRykow§!, §YTomski§! i §YLitwinow§! – ci z nich, których czystka jeszcze nie dosięgła – udają się na wygnanie: §Gnie można ich objąć czystką§!."
+ },
  "PUSSR_assassinate_stalin": {
   "src": "6976d62126",
   "text": "Usunięcie Stalina"
+ },
+ "PUSSR_assassinate_stalin_desc": {
+  "src": "63b89a444b",
+  "text": "Ostateczność, która uchroni kraj przed wojną domową – albo zgubi wszystkich, którzy o niej wiedzieli."
+ },
+ "PUSSR_assassinate_stalin_chance_tt": {
+  "src": "d4b4423632",
+  "text": "Szansa powodzenia równa się obecnemu poparciu ludu: §Y[SOV.PUSSR_GetPopularSupport]%§!."
+ },
+ "PUSSR_assassinate_stalin_outcome_tt": {
+  "src": "bce62fc252",
+  "text": "§GSukces§!: Stalin nie żyje, krajem tymczasowo pokieruje §YBeria§!.\n§RPorażka§!: paranoja polityczna §R+50§!."
  },
  "PUSSR_paranoia_tooltip_beriya_lar": {
   "src": "f64fccb13c",
@@ -559,21 +791,41 @@
   "src": "51c28edca0",
   "text": "Nowa Rada Najwyższa zbiera się, by wybrać Politbiuro i głowę państwa."
  },
+ "PUSSR_politburo_elections_tt": {
+  "src": "5020d5d734",
+  "text": "Rada Najwyższa wybiera Politbiuro. Jeśli Stalin zginie, głową państwa zostaje §Y[SOV.PUSSR_GetHeroName]§!. Jeśli Stalin żyje, szansa na bezkrwawą zmianę władzy równa się poparciu ludu (teraz §Y[SOV.PUSSR_GetPopularSupport]%§!), w przeciwnym razie wybuchnie §Rwojna domowa§!."
+ },
  "PUSSR_inspection_in_the_administration": {
   "src": "9609342b2c",
   "text": "Inspekcja w administracji"
+ },
+ "PUSSR_inspection_in_the_administration_desc": {
+  "src": "db6bcea055",
+  "text": "Sekretariat ds. pracy politycznej przeprowadzi inspekcję administracji lokalnej i centralnej. Stalin urządza czystki – ludzie wyciągają wnioski."
  },
  "PUSSR_inspection_in_the_army": {
   "src": "a389236616",
   "text": "Inspekcja w armii"
  },
+ "PUSSR_inspection_in_the_army_desc": {
+  "src": "b3928610e4",
+  "text": "Sekretariat ds. pracy politycznej przeprowadzi inspekcję armii. Stalin urządza czystki – dowódcy wyciągają wnioski."
+ },
  "PUSSR_inspection_in_the_navy": {
   "src": "b79d91a686",
   "text": "Inspekcja w marynarce"
  },
+ "PUSSR_inspection_in_the_navy_desc": {
+  "src": "917583fcbd",
+  "text": "Sekretariat ds. pracy politycznej przeprowadzi inspekcję marynarki. Stalin urządza czystki – marynarze wyciągają wnioski."
+ },
  "PUSSR_inspection_in_the_airforce": {
   "src": "63c33690ed",
   "text": "Inspekcja w lotnictwie"
+ },
+ "PUSSR_inspection_in_the_airforce_desc": {
+  "src": "e49fdcf88d",
+  "text": "Sekretariat ds. pracy politycznej przeprowadzi inspekcję lotnictwa. Stalin urządza czystki – lotnicy wyciągają wnioski."
  },
  "PUSSR_loosen_prohibitions_army": {
   "src": "259b27bcc7",
@@ -606,6 +858,10 @@
  "pussr.1.t": {
   "src": "6da5ab9cf1",
   "text": "[SOV.PUSSR_GetHeroSurname]: zarzut nadmiernej aktywności"
+ },
+ "pussr.1.d": {
+  "src": "823c244563",
+  "text": "[ROOT.GetLeader] ma na biurku notatkę służbową NKWD: sekretarz ds. pracy politycznej [SOV.PUSSR_GetHeroName] \"przejawia nadmierną aktywność\" – wokół sekretarza gromadzą się ludzie, wystąpienia są częstsze, niż wypada na tym stanowisku, i pada w nich nie tylko to, co piszą w artykułach wstępnych. Sprawę wniesiono na Politbiuro. Od tego, czym skończy się posiedzenie, zależy cała nasza sprawa."
  },
  "pussr.1.a": {
   "src": "311c16b82b",
@@ -647,13 +903,29 @@
   "src": "c1afc1ef17",
   "text": "Destalinizacja"
  },
+ "pussr.30.d": {
+  "src": "06e1ea2b3b",
+  "text": "Decyzją Rady Najwyższej portrety byłego tyrana zostaną wyrzucone z urzędów państwowych. Na placach zaczęto już burzyć pomniki, a w organizacjach partyjnych w całym kraju powstaną koła wsparcia dla represjonowanych. Czas przywrócić miastom nazwy wolne od bałwochwalstwa."
+ },
  "pussr.10.t": {
   "src": "2eec7a1e42",
   "text": "Wybory do Politbiura"
  },
+ "pussr.10.d": {
+  "src": "333099015d",
+  "text": "Rada Najwyższa, wybrana według nowego systemu, zebrała się na pierwszej sesji. W porządku obrad jest jeden punkt: skład Politbiura. Po raz pierwszy od wielu lat sala nie zna z góry wyniku.\n\nTrzy kandydatury przeszły przez ostrą selekcję: egzaminy partyjne, debaty i zabiegi o ranking obywatelski. Największym poparciem deputowanych i ludu cieszy się [SOV.PUSSR_GetHeroName] – te przemówienia porywają całą salę. Prawdopodobnie właśnie ta kandydatura zdobędzie większość głosów.\n\nStalin siedzi w prezydium i milczy. Czy podporządkuje się decyzji Rady, okaże się za kilka godzin."
+ },
+ "pussr.10.d_stalin_dead": {
+  "src": "a75836c703",
+  "text": "Rada Najwyższa, wybrana według nowego systemu, zebrała się na pierwszej sesji. W porządku obrad jest jeden punkt: skład Politbiura. Po raz pierwszy od wielu lat sala nie zna z góry wyniku.\n\nPo śmierci Stalina jego najbliżsi współpracownicy nie zdołali uzgodnić jednego kandydata na przywódcę kraju. Przez ostatnie tygodnie na Kremlu bez przerwy trwały zamknięte narady, a wysłannicy Berii bezskutecznie zabiegali o poparcie delegacji republik związkowych.\n\nTymczasem sympatię deputowanych coraz bardziej zdobywa [SOV.PUSSR_GetHeroName]. Szczególnie burzliwymi owacjami sala przyjęła obietnicę zachowania powszechnych wyborów i zagwarantowania deputowanym nietykalności bez względu na poglądy polityczne. Wielu obecnych jeszcze całkiem niedawno nie miało odwagi wyrażać tych poglądów nawet w gronie własnej rodziny."
+ },
  "pussr.10.a": {
   "src": "b8dd632732",
   "text": "Rozpoczyna się głosowanie."
+ },
+ "pussr.14.d": {
+  "src": "69e1341ab8",
+  "text": "Minęła kolejna czteroletnia kadencja Politbiura. Przez ostatnie tygodnie kandydaci jeździli po republikach związkowych, przemawiali do załóg zakładów pracy i odpowiadali na pytania obywateli. Na łamach centralnych gazet rozgorzały zażarte dyskusje o dalszych drogach rozwoju socjalizmu w naszym kraju.\n\nDziś Rada Najwyższa ma podsumować kampanię wyborczą. Kandydaci wygłosili przemówienia końcowe i deputowani przystępują do tajnego głosowania. Kto stanie na czele Związku Radzieckiego na następne cztery lata?"
  },
  "pussr.14.b": {
   "src": "9a09b59a8a",
@@ -671,6 +943,14 @@
   "src": "216ec4c6d2",
   "text": "Związek Radziecki po Stalinie"
  },
+ "pussr.11.d": {
+  "src": "f28e2ed691",
+  "text": "Po kilku godzinach głosowania komisja skrutacyjna ogłosiła wyniki wyborów. Większością głosów obu izb Rady Najwyższej wybrano nowy skład Politbiura. Na jego czele stanie [SOV.PUSSR_GetHeroName]. Sala przyjęła wyniki głosowania długą owacją.\n\nGdy oklaski ucichły, na trybunie staje [SOV.PUSSR_GetHeroName] z propozycją rozstrzygnięcia jeszcze jednej sprawy. W zapadłej ciszy padły oskarżenia pod adresem Stalina: o uzurpację władzy państwowej, organizowanie bezprawnych represji i fizyczną likwidację przeciwników politycznych. Pod głosowanie poddano wniosek o pozbawienie Stalina wszystkich stanowisk państwowych i partyjnych oraz osadzenie go w areszcie domowym do zakończenia śledztwa.\n\nPrzytłaczająca większość deputowanych zagłosowała \"za\". Stalin próbował zabrać głos, lecz przewodniczący obrad ogłosił, że sprawa jest już przegłosowana. Funkcjonariusze NKWD rozbroili osobistą ochronę byłego sekretarza generalnego i pod eskortą wyprowadzili go z sali Rady Najwyższej.\n\nWieczorem w ogólnozwiązkowym radiu nadano orędzie nowych władz kraju do narodu radzieckiego. W najbliższych miesiącach tysiące spraw karnych zostaną zrewidowane, a krewni zaginionych będą mogli wreszcie poznać los swoich bliskich."
+ },
+ "pussr.11.d_stalin_dead": {
+  "src": "0017557957",
+  "text": "Po kilku godzinach głosowania komisja skrutacyjna ogłosiła wyniki wyborów. Większością głosów obu izb Rady Najwyższej wybrano nowy skład Politbiura. Na jego czele stanie [SOV.PUSSR_GetHeroName]. Beria jako jeden z pierwszych wstał z miejsca, by pogratulować nowemu przywódcy kraju.\n\nWkrótce jednak na trybunie znów staje [SOV.PUSSR_GetHeroName] z propozycją rozstrzygnięcia jeszcze jednej sprawy. Przed Radą Najwyższą odczytano fragmenty tajnych dokumentów NKWD świadczące o bezpośrednim udziale Berii w fabrykowaniu spraw karnych, stosowaniu tortur i organizowaniu pozasądowych rozpraw z obywatelami radzieckimi.\n\nWniosek o pozbawienie Berii wszystkich stanowisk państwowych i partyjnych oraz osadzenie go w areszcie domowym do zakończenia śledztwa przyjęto przytłaczającą większością głosów. Osobistą ochronę Berii rozbrojono, a jego samego pod eskortą wyprowadzono z sali Rady Najwyższej.\n\nJednak przez długie lata w naszym kraju przywykło się do czci dla wodzów, żywych i umarłych. Co teraz będzie z licznymi pomnikami Stalina? Z miastami, fabrykami, uniwersytetami i kołchozami noszącymi jego imię? Jak ocenią jego rządy radzieccy historycy? I najważniejsze – czy wkrótce na ścianach urzędów państwowych nie pojawią się portrety nowego wodza?"
+ },
  "pussr.11.a": {
   "src": "e000dd90bc",
   "text": "Cała władza w ręce Rad!"
@@ -678,6 +958,10 @@
  "pussr.12.t": {
   "src": "f07372285c",
   "text": "Druga wojna domowa"
+ },
+ "pussr.12.d": {
+  "src": "9eb949f43e",
+  "text": "Po kilku godzinach głosowania komisja skrutacyjna ogłosiła wyniki wyborów. Większością głosów obu izb Rady Najwyższej wybrano nowy skład Politbiura. Na jego czele stanie [SOV.PUSSR_GetHeroName]. Jednak miejsce Stalina w prezydium było już wtedy puste.\n\nKilka godzin później na falach ogólnozwiązkowego radia zabrzmiało orędzie Stalina do narodu radzieckiego. Sekretarz generalny oskarżył deputowanych Rady Najwyższej o zorganizowanie kontrrewolucyjnego przewrotu przy wsparciu obcych wywiadów i wezwał wszystkich obywateli wiernych ideałom Rewolucji Październikowej, by stanęli w obronie socjalistycznej Ojczyzny.\n\nPrzez całą noc do Moskwy napływały telegramy z republik związkowych i ośrodków obwodowych. W regionach, w których wybory lokalne wygrali zwolennicy opozycji, komitety partyjne ogłosiły wierność Radzie Najwyższej. W pozostałych władza przeszła w ręce zwolenników Stalina. Obie strony przystąpiły do aresztowania przeciwników politycznych. Z kilku miast nadchodzą już doniesienia o pierwszych ofiarach.\n\nNad ranem do sekretariatu Rady Najwyższej wpłynął krótki telegram od dowódcy jednej z dywizji strzeleckich Armii Czerwonej.\n\n\"Otrzymaliśmy dwa wykluczające się rozkazy. Oba nakazują wystąpić w obronie władzy radzieckiej. Proszę o wyjaśnienie, który z nich uznać za autentyczny\"."
  },
  "pussr.12.a": {
   "src": "c5e65e50c4",
@@ -687,6 +971,10 @@
   "src": "c7afb21854",
   "text": "Pierwszy proces moskiewski"
  },
+ "pussr.21.d": {
+  "src": "9d870c1c21",
+  "text": "Śledztwo w sprawie zabójstwa towarzysza Kirowa doprowadziło śledczych NKWD do \"spisku terrorystycznego zinowiewowców\". Akt oskarżenia gotowy, ława oskarżonych zbudowana – ale Zinowiewa i Kamieniewa na niej nie ma. Głównym prowodyrom udało się uciec za granicę, więc czystki dotknęły członków komitetu obwodowego w Leningradzie i szeregowych członków partii. Wszystko to tylko wzmacnia wpływy opozycji w partii."
+ },
  "pussr.21.a": {
   "src": "1cbca94672",
   "text": "Partia zapamięta i tych, co wyjechali, i tych, co zostali."
@@ -694,6 +982,10 @@
  "pussr.22.t": {
   "src": "836f98562b",
   "text": "Drugi proces moskiewski"
+ },
+ "pussr.22.d": {
+  "src": "e16679ce17",
+  "text": "Śledczy NKWD wykryli \"antyradziecki spisek trockistów\" – siatkę, która rzekomo oplotła komisariaty ludowe i armię. Ale Radka i innych, których nazwiska miały paść na procesie, nie ma już w kraju. Głównym prowodyrom udało się uciec za granicę, więc czystki dotknęły szeregowych członków partii. Wszystko to tylko wzmacnia wpływy opozycji w partii."
  },
  "pussr.22.a": {
   "src": "1cbca94672",
@@ -703,6 +995,10 @@
   "src": "7406c9c9e2",
   "text": "Trzeci proces moskiewski"
  },
+ "pussr.23.d": {
+  "src": "e6e9346179",
+  "text": "Trzeci proces miał skończyć z \"blokiem prawicy i trockistów\" z Bucharinem i Rykowem na czele. Przyznania do winy napisano z góry, ale nie ma komu ich podpisać. Głównym prowodyrom udało się uciec za granicę, więc czystki dotknęły szeregowych członków partii. Wszystko to tylko wzmacnia wpływy opozycji w partii."
+ },
  "pussr.23.a": {
   "src": "1cbca94672",
   "text": "Partia zapamięta i tych, co wyjechali, i tych, co zostali."
@@ -711,6 +1007,10 @@
   "src": "c421784d73",
   "text": "Jeden kraj, jeden naród"
  },
+ "pussr.13.d": {
+  "src": "5e7d19cff3",
+  "text": "Dziś rano ostatnie duże zgrupowania stalinistów złożyły broń. W całym kraju ludzie gromadzą się przy głośnikach, by usłyszeć długo wyczekiwany komunikat o zakończeniu wojny domowej. Na ulicach Moskwy obcy sobie ludzie padają sobie w ramiona, a na dworcach kolejowych już ustawiają się kolejki chętnych do powrotu do domu.\n\nW ostatnich dniach wojny Stalin próbował uciec, ale został zastrzelony przez dowódcę własnej ochrony. Na przesłuchaniu ten przyznał, że liczył w ten sposób na ułaskawienie ze strony nowego rządu.\n\nNa nadzwyczajnym posiedzeniu Rady Najwyższej postanowiono ogłosić powszechną amnestię dla szeregowych uczestników zbrojnej konfrontacji. Odpowiedzialność za rozpętanie wojny domowej poniosą jej organizatorzy, a także osoby zamieszane w zbrodnie wojenne i rozprawy z ludnością cywilną. Dla milionów obywateli radzieckich, którzy znaleźli się po różnych stronach frontu, pojawiła się nadzieja na powrót do pokojowego życia.\n\nW trakcie posiedzenia jeden z deputowanych zaproponował ustanowienie odznaczenia państwowego za zwycięstwo w wojnie domowej i urządzenie uroczystej defilady na placu Czerwonym. Po krótkiej dyskusji propozycję odrzucono.\n\nNa pytanie korespondenta gazety \"Prawda\", dlaczego rząd zrezygnował z defilady na cześć tak doniosłego zwycięstwa, jeden z członków Politbiura odpowiedział:\n\n\"A nad kim, towarzyszu dziennikarzu, odnieśliśmy zwycięstwo?\""
+ },
  "pussr.13.a": {
   "src": "e882f284f1",
   "text": "Pora leczyć rany naszej Ojczyzny."
@@ -718,6 +1018,10 @@
  "pussr.16.t": {
   "src": "a9bee72b53",
   "text": "Apel do międzynarodowych brygad rewolucyjnych"
+ },
+ "pussr.16.d": {
+  "src": "0f881ac580",
+  "text": "[SOV.PUSSR_GetHeroName] wzywa ochotników do walki z dyktaturą Stalina. Na wezwanie odpowiedziały różne ugrupowania i rozpoczęło się formowanie Brygad Międzynarodowych."
  },
  "pussr.16.a": {
   "src": "0d650748c4",
@@ -735,6 +1039,10 @@
   "src": "cb5cbdd8d9",
   "text": "Przybywają Brygady Międzynarodowe"
  },
+ "pussr.17.d": {
+  "src": "ddfdeb0b53",
+  "text": "Rewolucjoniści z całego świata przybyli, by walczyć z wrogami prawdziwej rewolucji. Ochotnicy łączą się w Brygady Międzynarodowe, które wkrótce ruszą na wojnę z wrogami kraju [ROOT.GetNameDef]."
+ },
  "pussr.17.a": {
   "src": "031669e18a",
   "text": "Witajcie!"
@@ -746,6 +1054,10 @@
  "MAPMODE_PUSSR_OPPOSITION_MAP_MODE_NAME": {
   "src": "cccae66350",
   "text": "Opozycja"
+ },
+ "MAPMODE_PUSSR_OPPOSITION_MAP_MODE_DESCRIPTION": {
+  "src": "5daa6e1808",
+  "text": "Sztab – złoty, regiony opozycji – czerwone z obwódką, regiony terroru – ciemnoszare; pozostałe są pokolorowane według wagi regionu."
  },
  "pussr_opposition_map_mode_tooltip": {
   "src": "cccae66350",

@@ -1,71 +1,151 @@
 {
+ "PUSSR_annex_tannu_tuva_desc": {
+  "src": "b405205718",
+  "text": "Bratni naród tuwiński dowiódł wierności sprawie socjalizmu i nadszedł czas, by nasz nierozerwalny sojusz utrwalić na szczeblu państwowym, przyjmując Tannu-Tuwę w skład Związku Radzieckiego. Jej mieszkańcy staną się pełnoprawnymi obywatelami ZSRR i zyskają szeroki dostęp do nowoczesnej oświaty i opieki zdrowotnej, a wielkie inwestycje ogólnozwiązkowe są już zaplanowane, by przyspieszyć przemysłowy i kulturalny rozwój regionu."
+ },
  "PUSSR_civilian_attache_corps": {
   "src": "9ce2048e11",
   "text": "Rozbudowa korpusu attaché cywilnych"
+ },
+ "PUSSR_civilian_attache_corps_desc": {
+  "src": "67f2896813",
+  "text": "Attaché wojskowy widzi koszary i poligony, a cywilny – fabryki, uniwersytety i gazety. Otworzymy przy ambasadach wydziały nauki, kultury i handlu: będą znać kraj od środka i znajdować w nim przyjaciół."
  },
  "PUSSR_intelligence_network": {
   "src": "b61e8b4a43",
   "text": "Rozbudowa siatki wywiadowczej"
  },
+ "PUSSR_intelligence_network_desc": {
+  "src": "aeadfe52fb",
+  "text": "Żeby pomagać przyjaciołom za granicą, trzeba wiedzieć, co się tam naprawdę dzieje. Rozbudujemy siatkę wywiadu, wyszkolimy nowych agentów i nauczymy się działać cicho i tanio."
+ },
  "PUSSR_strategic_security": {
   "src": "fcb363d6cb",
   "text": "Nacisk na bezpieczeństwo strategiczne"
+ },
+ "PUSSR_strategic_security_desc": {
+  "src": "795725486e",
+  "text": "Granice Związku są długie, a sąsiedzi nie zawsze przyjaźni. Zrewidujemy system bezpieczeństwa: gdzie potrzebny jest traktat, gdzie bazy, a gdzie nowa granica. Do tej pracy potrzebujemy doświadczonych dyplomatów obu szkół."
  },
  "PUSSR_integrate_mongolia": {
   "src": "bd715e352a",
   "text": "Integracja Mongolii"
  },
+ "PUSSR_integrate_mongolia_desc": {
+  "src": "a23aa65b06",
+  "text": "Mongolska Republika Ludowa od dawna idzie z nami ramię w ramię. Zaproponujemy jej wejście do systemu radzieckiego: wspólną obronę, wspólne plany i nowe fabryki na stepie."
+ },
  "PUSSR_investments_for_bases": {
   "src": "6de2c37609",
   "text": "Inwestycje w zamian za bazy"
+ },
+ "PUSSR_investments_for_bases_desc": {
+  "src": "7785e63a28",
+  "text": "Czasem ziemię ważną dla naszego bezpieczeństwa bardziej opłaca się kupić niż zdobyć. Jesteśmy gotowi płacić fabrykami i towarami – to taniej, niż płacić życiem."
  },
  "PUSSR_science_culture_grants": {
   "src": "24822d936b",
   "text": "Granty na naukę i kulturę"
  },
+ "PUSSR_science_culture_grants_desc": {
+  "src": "387e177ad8",
+  "text": "Najlepszy agitator to uczony, któremu pomogliśmy dokończyć pracę, i artysta, którego zaprosiliśmy na wystawę. Ustanowimy międzynarodowe granty, a o radzieckim kraju zaczną mówić ci, których się słucha."
+ },
  "PUSSR_liberation_training": {
   "src": "fe47a0db48",
   "text": "Szkolenie ruchów wyzwoleńczych"
+ },
+ "PUSSR_liberation_training_desc": {
+  "src": "1a7db8ba21",
+  "text": "Uciskane narody świata walczą o wolność, ale brakuje im organizacji i wiedzy. Otworzymy dla ich aktywistów kursy pracy politycznej i organizacyjnej."
  },
  "PUSSR_liberation_supplies": {
   "src": "4d79e644b0",
   "text": "Dostawy surowców dla ruchów wyzwoleńczych"
  },
+ "PUSSR_liberation_supplies_desc": {
+  "src": "cf7448841c",
+  "text": "Słowa bez broni niewiele znaczą wobec ekspedycji karnych. Uruchomimy tajne dostawy dla ruchów oporu, a przy okazji nauczymy się zamykać takie same kanały wymierzone przeciwko nam."
+ },
  "PUSSR_military_cooperation": {
   "src": "52432fcf85",
   "text": "Program współpracy wojskowej"
+ },
+ "PUSSR_military_cooperation_desc": {
+  "src": "a32aa3e343",
+  "text": "Przyjaciołom, którzy nam ufają, zaproponujemy ochronę: radzieckie bazy, wspólne manewry i traktaty. A rządom, które idą wbrew woli swojego narodu, przypomnimy, czyj to kraj."
  },
  "PUSSR_economic_integration": {
   "src": "f497635255",
   "text": "Program integracji gospodarczej"
  },
+ "PUSSR_economic_integration_desc": {
+  "src": "93e1c84c29",
+  "text": "Sojusznicy są silniejsi, gdy ich gospodarki łączą wspólne plany. Otworzymy drzwi Kominternu i Rady Wzajemnej Pomocy Gospodarczej dla krajów, które idą naszą drogą."
+ },
  "PUSSR_internationalist_volunteers": {
   "src": "cead511c51",
   "text": "Szkoła ochotników internacjonalistów"
+ },
+ "PUSSR_internationalist_volunteers_desc": {
+  "src": "618aa3a2a3",
+  "text": "Tysiące ludzi radzieckich są gotowe jechać tam, gdzie naród broni swojej wolności. Przeszkolimy ich i będziemy wysyłać tam, gdzie są najbardziej potrzebni, nie czekając, aż wojna na dobre ogarnie świat."
  },
  "PUSSR_integration_protocols": {
   "src": "98fc50732d",
   "text": "Ujednolicone protokoły integracji"
  },
+ "PUSSR_integration_protocols_desc": {
+  "src": "3b4ee75a80",
+  "text": "Każde państwo, które chce iść z nami dalej, musi wiedzieć, jak to się odbywa: jakie ustawy, jakie zobowiązania i jakie prawa. Spiszemy jednolite zasady wstępowania do radzieckiego systemu."
+ },
  "PUSSR_internationalise_experience": {
   "src": "5398a638cb",
   "text": "Internacjonalizacja doświadczeń radzieckich"
+ },
+ "PUSSR_internationalise_experience_desc": {
+  "src": "434c50ef37",
+  "text": "Nasze doświadczenie w budowie nowego społeczeństwa należy nie tylko do nas. Republiki idące naszą drogą otrzymają je w całości: od szkoły kadr zarządzających po wspólne instytucje."
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
   "text": "Duch narodowy §Y$PUSSR_comintern_dynamic_modifier$§! zmieni się:"
  },
+ "PUSSR_comintern_created_tt": {
+  "src": "5c8298c083",
+  "text": "Dodaje ducha narodowego §Y$PUSSR_comintern_dynamic_modifier$§!:\nPaństwa komunistyczne: opinia o nas §G+25§!"
+ },
  "PUSSR_comintern_line_opinion": {
   "src": "42b25241ac",
   "text": "Państwa komunistyczne: opinia o nas §G+25§!\n"
+ },
+ "PUSSR_comintern_line_opinion_puppets": {
+  "src": "25d8cc0d49",
+  "text": "Państwa komunistyczne: opinia o nas §G+25§!\nKoszt państw marionetkowych na konferencji pokojowej: §G-15%§!\n"
  },
  "PUSSR_ci_attaches_tt": {
   "src": "53d308f1a4",
   "text": "$PUSSR_comintern_intro$\nMiejsca dla agentów: §G+1§!"
  },
+ "PUSSR_ci_network_tt": {
+  "src": "b37247f434",
+  "text": "$PUSSR_comintern_intro$\nMiejsca dla agentów: §G+1§!\nKoszt działalności wywrotowej: §G-75%§!"
+ },
+ "PUSSR_ci_volunteers_tt": {
+  "src": "f4077a1957",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nNapięcie na świecie wymagane do wysłania ochotników: §G-100%§!"
+ },
+ "PUSSR_ci_experience_tt": {
+  "src": "891c5d30ab",
+  "text": "$PUSSR_comintern_intro$\nCodzienny przyrost autonomii poddanych: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nKoszt państw marionetkowych na konferencji pokojowej: §G-15%§!"
+ },
  "PUSSR_family_of_nations": {
   "src": "b31dd386f3",
   "text": "Jedna rodzina narodów"
+ },
+ "PUSSR_family_of_nations_desc": {
+  "src": "ebf2fb3d8d",
+  "text": "Ludy żyjące w Związku powinny stać się jego pełnoprawnymi obywatelami, a nie poddanymi. Otworzymy im drogę do radzieckich szkół, zakładów i organów władzy, a każda kraina, która przyjęła radziecki ład, wejdzie do jednej rodziny narodów."
  },
  "PUSSR_ci_family_tt": {
   "src": "249693e0af",
@@ -75,13 +155,29 @@
   "src": "b6a841b61a",
   "text": "Integracja internacjonalistyczna"
  },
+ "PUSSR_integration_category_desc": {
+  "src": "6a40c3253b",
+  "text": "Naród, którego wszystkie regiony weszły w skład Związku i uznały władzę radziecką (posłuszeństwo co najmniej §Y80%§!), może stać się częścią jednej rodziny narodów: jego regiony zostaną regionami narodowymi ZSRR. Koszt – §Y5§! siły politycznej i §Y7§! dni za każdy taki region."
+ },
  "PUSSR_ci_integrate_nation": {
   "src": "d800fa67ae",
   "text": "Integracja narodu: [FROM.GetName]"
  },
+ "PUSSR_ci_integrate_nation_desc": {
+  "src": "6dffe7c92e",
+  "text": "Wszystkie regiony ludu §Y[FROM.GetAdjective]§! w pełni wrosły już w życie ZSRR. Czas uznać ten lud za pełnoprawną część jednej rodziny narodów."
+ },
  "PUSSR_ci_integrate_nation_tt": {
   "src": "2c4da9f400",
   "text": "Regiony, w których mieszka lud kraju §Y[FROM.GetNameDef]§!, stają się regionami narodowymi ZSRR."
+ },
+ "PUSSR_ci_security_unlocked_tt": {
+  "src": "ee91352df0",
+  "text": "Odblokowuje w zakładce decyzji §Y$SOV_the_comintern$§! miejsce §Y\"Wzmocnienie bezpieczeństwa\"§! i decyzję §Y\"Rewizja systemu bezpieczeństwa\"§!"
+ },
+ "PUSSR_ci_advisors_unlocked_tt": {
+  "src": "b4e18f7027",
+  "text": "§Y$SOV_vyacheslav_molotov$§! i §Y$SOV_maksim_litvinov$§! są dostępni jako doradcy polityczni"
  },
  "PUSSR_ci_buyout_unlocked_tt": {
   "src": "3d0c06f6f9",
@@ -123,6 +219,10 @@
   "src": "baa4f6e1a0",
   "text": "Odblokowuje decyzję §Y\"Sowietyzacja gospodarki\"§!"
  },
+ "PUSSR_comintern_category_desc": {
+  "src": "682df394c6",
+  "text": "Celem partii komunistycznych całego świata jest wzniecenie Światowej Rewolucji proletariatu. Jednak wybór środków na drodze do Rewolucji jest nie mniej ważny niż sam cel. Im mniej krwi się przeleje i im mniej padnie strzałów, tym lepsze będzie społeczeństwo, które budujemy. Będziemy działać wszelkimi dostępnymi metodami, lecz przede wszystkim będziemy dążyć do pokojowego szerzenia naszych wpływów."
+ },
  "PUSSR_ci_slot_o1": {
   "src": "de882313a8",
   "text": "Otwarty wpływ 1"
@@ -146,6 +246,10 @@
  "PUSSR_ci_slot_s1": {
   "src": "8d8136d09d",
   "text": "Wzmocnienie bezpieczeństwa"
+ },
+ "PUSSR_ci_select_tt": {
+  "src": "e96413f222",
+  "text": "Kliknij wiersz, aby pod oknem zostały tylko działania dla tego kraju\nKliknięcie flagi – zmiana celu wpływu"
  },
  "PUSSR_ci_stat_opinion": {
   "src": "5b23cb6640",
@@ -179,6 +283,10 @@
   "src": "0533a30ebc",
   "text": "Wybierz naród"
  },
+ "PUSSR_ci_pick_nation_tt": {
+  "src": "5b7bbe9be2",
+  "text": "Pokaż na mapie regiony, po których można wybrać naród: dla każdego narodu – jego najludniejszy region w tym kraju. Działania obejmą wszystkie regiony tego narodu w kraju. Bezpłatnie."
+ },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
   "text": "Narody pojawią się na mapie po dobie"
@@ -207,6 +315,10 @@
   "src": "2048f378e0",
   "text": "Naród tego regionu zajmie miejsce wsparcia."
  },
+ "PUSSR_ci_support_cd_tt": {
+  "src": "32198b9706",
+  "text": "Od końca ostatniego wsparcia w tym kraju minęło co najmniej §Y7§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+ },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
   "text": "Od ostatniej dostawy broni dla tego narodu minęło co najmniej §Y14§! dni"
@@ -219,6 +331,10 @@
   "src": "d4c45ee3dc",
   "text": "Zmień cel wsparcia"
  },
+ "PUSSR_ci_confirm_text_influence": {
+  "src": "3ac8af077d",
+  "text": "Czy na pewno chcesz przerwać operacje w państwie §Y[?PUSSR_ci_confirm.GetNameDef]§!?"
+ },
  "PUSSR_ci_confirm_text_support": {
   "src": "ae4abf3e62",
   "text": "Czy na pewno chcesz przerwać wsparcie: §Y[?PUSSR_ci_confirm.GetNameDef]§!?"
@@ -226,6 +342,18 @@
  "PUSSR_ci_cancel_button": {
   "src": "716e5371c7",
   "text": "Anuluj wybór"
+ },
+ "PUSSR_ci_pick_open_tt": {
+  "src": "2c6cf8558e",
+  "text": "Pokaż na mapie państwa, które można umieścić w miejscu otwartego wpływu (§Y25§! siły politycznej)"
+ },
+ "PUSSR_ci_pick_covert_tt": {
+  "src": "a777d268ea",
+  "text": "Pokaż na mapie państwa, które można umieścić w miejscu tajnego wpływu (§Y25§! siły politycznej)"
+ },
+ "PUSSR_ci_pick_security_tt": {
+  "src": "2143615c17",
+  "text": "Pokaż na mapie naszych sąsiadów i państwa, do których można dotrzeć morzem (§Y25§! siły politycznej)"
  },
  "PUSSR_ci_picking_hint": {
   "src": "ef4fc3d157",
@@ -271,6 +399,10 @@
   "src": "9777407d88",
   "text": "Wsparcie wpływów radzieckich"
  },
+ "PUSSR_ci_support_influence_desc": {
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+ },
  "PUSSR_ci_rate_bases": {
   "src": "a73d7e145b",
   "text": "§G0,3§! dziennie (stoją tam nasze bazy)"
@@ -279,6 +411,18 @@
   "src": "654a06cbcd",
   "text": "§G0,15§! dziennie (dwa razy szybciej, gdy stoją tam nasze bazy)"
  },
+ "PUSSR_ci_wait_red_tt": {
+  "src": "786cb07462",
+  "text": "Państwo jest komunistyczne od co najmniej §Y60§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+ },
+ "PUSSR_ci_wait_ally_tt": {
+  "src": "ebe1c2b245",
+  "text": "Państwo jest w naszym sojuszu od co najmniej §Y60§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+ },
+ "PUSSR_ci_wait_comecon_tt": {
+  "src": "7c8f39bf19",
+  "text": "Państwo należy do RWPG od co najmniej §Y60§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+ },
  "PUSSR_ci_buyout_wait_tt": {
   "src": "d74a12c191",
   "text": "Ten kraj nie odmówił nam sprzedaży regionu w ostatnich §Y180§! dniach"
@@ -286,6 +430,10 @@
  "PUSSR_ci_revision_one_tt": {
   "src": "c4699d0ab8",
   "text": "Nie trwa teraz zgłaszanie innego roszczenia"
+ },
+ "PUSSR_ci_supply_stock_tt": {
+  "src": "6390a1d843",
+  "text": "W magazynie jest co najmniej: §Y5000§! karabinów, §Y1000§! sztuk sprzętu wsparcia, §Y500§! dział artylerii, §Y100§! ciężarówek i §Y10§! pociągów"
  },
  "PUSSR_ci_support_dynamic_modifier": {
   "src": "199d8d3bf9",
@@ -307,21 +455,41 @@
   "src": "ba2f9268a0",
   "text": "Rozmieszczenie baz wojskowych"
  },
+ "PUSSR_ci_military_bases_desc": {
+  "src": "27b8523aaa",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
+ },
  "PUSSR_ci_press_government": {
   "src": "5583b3090e",
   "text": "Nacisk na rząd"
+ },
+ "PUSSR_ci_press_government_desc": {
+  "src": "1a4f195610",
+  "text": "Za 14 dni w państwie §Y[FROM.GetNameDef]§! odbędzie się referendum ludowe w sprawie zmiany rządu."
  },
  "PUSSR_ci_invite_comintern": {
   "src": "feec056e81",
   "text": "Zaproszenie do Kominternu"
  },
+ "PUSSR_ci_invite_comintern_desc": {
+  "src": "681a8aba00",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma zaproszenie do naszego sojuszu. Szansa na zgodę zależy od jego opinii o nas."
+ },
  "PUSSR_ci_invite_comecon": {
   "src": "b22c799f32",
   "text": "Zaproszenie do RWPG"
  },
+ "PUSSR_ci_invite_comecon_desc": {
+  "src": "4b74d2c532",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie przystąpienia do Rady Wzajemnej Pomocy Gospodarczej."
+ },
  "PUSSR_ci_invite_integration": {
   "src": "18d878aad0",
   "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_invite_integration_desc": {
+  "src": "06f813e3e9",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie wejścia w skład ZSRR, na razie na prawach członka stowarzyszonego."
  },
  "PUSSR_ci_sovietise_economy": {
   "src": "3cecba5b4f",
@@ -339,9 +507,17 @@
   "src": "fbb9a3dbc6",
   "text": "RWPG"
  },
+ "PUSSR_ci_comecon_joined_tt": {
+  "src": "b8a293cd16",
+  "text": "Otrzymujemy modyfikator §YRWPG§!:\nFabryki dóbr konsumpcyjnych: §G-15%§!"
+ },
  "pussr.810.t": {
   "src": "4a3cfba3b7",
   "text": "Bazy radzieckie"
+ },
+ "pussr.810.d": {
+  "src": "3bf0089246",
+  "text": "Moskwa proponuje rozmieścić w naszym kraju radzieckie bazy wojskowe: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Związek Radziecki jest potężny i odmowa może nas drogo kosztować."
  },
  "pussr.810.a": {
   "src": "2b66adf7ec",
@@ -355,6 +531,10 @@
   "src": "c519427c73",
   "text": "Radzieckie bazy wojskowe"
  },
+ "pussr.811.d": {
+  "src": "3e930ce879",
+  "text": "Z naszej ambasady w państwie [FROM.GetNameDef] nadeszły dobre wieści. Po długich negocjacjach miejscowy rząd zgodził się na rozmieszczenie radzieckich baz wojskowych na swoim terytorium i na zawarcie paktu o nieagresji z ZSRR.\n\nNowy układ będzie pewną gwarancją bezpieczeństwa dla obu krajów. O przybyciu wojsk radzieckich gazety napiszą dopiero rano, lecz pierwsze dywizje urządzają już tymczasowe kwatery w okolicach miasta [FROM.Capital.GetName], a wojskowy transport przywiózł z Moskwy oficerów sztabowych, którzy przejmują dowodzenie miejscowymi jednostkami. Miejscowi komuniści podzielili się listami sabotażystów i szkodników, którzy urządzali obławy i pogromy w dzielnicach robotniczych. Teraz w państwie [FROM.GetNameDef] zapanują długo wyczekiwane pokój i porządek."
+ },
  "pussr.811.a": {
   "src": "26784e4fd3",
   "text": "Wszystko dla bezpieczeństwa naszych narodów!"
@@ -362,6 +542,10 @@
  "pussr.812.t": {
   "src": "f0b5598e62",
   "text": "Rozmowy o bazach wojskowych zakończone fiaskiem"
+ },
+ "pussr.812.d": {
+  "src": "53225e7b2e",
+  "text": "Mimo wszelkich starań naszych dyplomatów rząd państwa [FROM.GetNameDef] odrzucił propozycję rozmieszczenia radzieckich baz wojskowych na swoim terytorium. Zdaniem tamtejszych władz obecność Armii Czerwonej może zagrozić suwerenności kraju.\n\nMinister spraw zagranicznych zapewniał o woli przyjaźni i współpracy, jednak nasz ambasador zauważył, że państwo [FROM.GetNameDef] prowadzi tajne rozmowy z attaché państw kapitalistycznych i faszystowskich. Musimy wzmóc czujność i przygotować się na możliwy cios w plecy."
  },
  "pussr.812.a": {
   "src": "37af458282",
@@ -371,6 +555,10 @@
   "src": "ed7dd94cb6",
   "text": "Referendum ludowe"
  },
+ "pussr.820.d": {
+  "src": "1c951d8158",
+  "text": "Pod naciskiem ulicy i Moskwy rząd poddał sprawę zmiany władzy pod referendum. Naród opowiedział się za rządem komunistów, który będzie przeprowadzać wybory powszechne raz na cztery lata."
+ },
  "pussr.820.a": {
   "src": "ab98b0c864",
   "text": "Wola ludu"
@@ -379,6 +567,10 @@
   "src": "84cc1077db",
   "text": "Lud dokonał wyboru"
  },
+ "pussr.821.d": {
+  "src": "b77debcd1e",
+  "text": "W państwie [FROM.GetNameDef] zakończyło się ogólnonarodowe referendum. Większość obywateli opowiedziała się za przekazaniem władzy partii komunistycznej. W pierwszym orędziu do narodu nowy rząd zagwarantował wolność prasy, nienaruszalność własności prywatnej i wybory powszechne co cztery lata. Już w najbliższych dniach parlament rozpatrzy projekt ustawy o państwowym ubezpieczeniu społecznym.\n\nW przededniu głosowania kilku generałów i ministrów, którzy stale sabotowali działalność miejscowej partii komunistycznej, spotkało się na kolacji w podmiejskiej rezydencji ministra wojny. Na wypadek zwycięstwa komunistów mieli uzgodnić skład tymczasowego rządu wojskowego. Jak donieśli nam towarzysze z NKWD, ze wszystkich uczestników kolacji do rana wrócił do domu tylko nasz człowiek."
+ },
  "pussr.821.a": {
   "src": "1596e2050a",
   "text": "Wola ludu jest nienaruszalna!"
@@ -386,6 +578,10 @@
  "pussr.830.t": {
   "src": "4da801d9d6",
   "text": "Zaproszenie do Kominternu"
+ },
+ "pussr.830.d": {
+  "src": "4a2f576449",
+  "text": "Związek Radziecki zaprasza nas do Kominternu. Jeśli należymy do innego sojuszu, będziemy musieli go opuścić."
  },
  "pussr.830.a": {
   "src": "324f2e6f62",
@@ -399,6 +595,10 @@
   "src": "a936e258bd",
   "text": "Nowy członek Kominternu"
  },
+ "pussr.831.d": {
+  "src": "c766b1c71e",
+  "text": "Dziś państwo [FROM.GetNameDef] oficjalnie wstąpiło do Kominternu. Przemawiając z trybuny przed delegatami, szef rządu wspominał, jak jeszcze kilka lat temu razem z towarzyszami zbierał ostatnie grosze na wydanie podziemnej gazety robotniczej. Dziś w imieniu swojego narodu podpisuje układ o wzajemnej pomocy z największym socjalistycznym mocarstwem świata.\n\nNa uroczystym przyjęciu z okazji wstąpienia kraju do Kominternu nasz ambasador postanowił przedstawić miejscowemu ministrowi spraw zagranicznych radzieckiego attaché wojskowego. Ku pewnemu zakłopotaniu ambasadora obaj się roześmiali. Jak się okazało, przez ostatnie piętnaście lat znali się doskonale, choć pod innymi nazwiskami."
+ },
  "pussr.831.a": {
   "src": "6b0baa4e35",
   "text": "Witamy w sojuszu, towarzysze!"
@@ -407,6 +607,10 @@
   "src": "65a5fd12d7",
   "text": "Każdy naród ma swoją drogę do socjalizmu"
  },
+ "pussr.832.d": {
+  "src": "bfdca4dd70",
+  "text": "Rząd państwa [FROM.GetNameDef] odrzucił nasze zaproszenie do Kominternu, powołując się na konieczność prowadzenia samodzielnej polityki zagranicznej. W orędziu do obywateli szef rządu podkreślił, że każdy naród ma prawo sam wytyczać swoją drogę do socjalizmu.\n\nW osobistym liście do Moskwy sekretarz generalny miejscowej partii komunistycznej zapewnił nas, że do końca bronił wstąpienia do Kominternu, lecz ustąpił wobec groźby rozłamu w partii. Najwyraźniej towarzysz sekretarz generalny nie wiedział, że w Moskwie zdążono już zapoznać się ze stenogramem posiedzenia politbiura. Wniosek o odrzucenie naszego zaproszenia zgłosił on sam."
+ },
  "pussr.832.a": {
   "src": "a447955dcc",
   "text": "Nie puścimy tego płazem."
@@ -414,6 +618,10 @@
  "pussr.840.t": {
   "src": "0246cb2a3b",
   "text": "Zaproszenie do RWPG"
+ },
+ "pussr.840.d": {
+  "src": "a0664894a4",
+  "text": "Związek Radziecki zaprasza nas do Rady Wzajemnej Pomocy Gospodarczej: wspólne plany, wzajemne dostawy i pomoc w produkcji towarów dla ludności."
  },
  "pussr.840.a": {
   "src": "324f2e6f62",
@@ -427,6 +635,10 @@
   "src": "16a492307d",
   "text": "Rada Wzajemnej Pomocy Gospodarczej poszerza granice"
  },
+ "pussr.841.d": {
+  "src": "7915c38103",
+  "text": "Państwo [FROM.GetNameDef] przyjęło nasze zaproszenie do Rady Wzajemnej Pomocy Gospodarczej. Już w przyszłym roku na półkach radzieckich sklepów pojawią się nowe towary z zaprzyjaźnionej republiki, a nasi specjaliści wyjadą za granicę, by pomagać w budowie elektrowni, fabryk i osiedli dla robotników.\n\nGospłany obu krajów przystąpiły już do wspólnego korygowania planów rozwoju gospodarczego. Radzieckie dotacje na rozwój przemysłu ciężkiego obejmą także przedsiębiorstwa państwa [FROM.GetNameDef]. We wspólnym oświadczeniu przywódcy obu państw zapewnili opinię publiczną, że w państwie [FROM.GetNameDef] własność prywatna zostanie zachowana, a w przedsiębiorstwach powstaną komitety fabryczne na wzór radziecki."
+ },
  "pussr.841.a": {
   "src": "2d1a9752c2",
   "text": "Razem zbudujemy gospodarkę przyszłości!"
@@ -435,6 +647,10 @@
   "src": "dde1f75408",
   "text": "Odmowa przystąpienia do RWPG"
  },
+ "pussr.842.d": {
+  "src": "e01582209d",
+  "text": "Państwo [FROM.GetNameDef] odmówiło wstąpienia do Rady Wzajemnej Pomocy Gospodarczej. Zdaniem miejscowego ministra gospodarki zaproponowane przez Moskwę warunki współpracy mogą nadmiernie uzależnić przemysł krajowy od radzieckich surowców i sprzętu. Rząd zamierza zachować dotychczasowe stosunki handlowe z mocarstwami zachodnimi.\n\nDobrze wiemy, jak drogie są panu ministrowi te stosunki handlowe. W ręce radzieckiego wywiadu trafiły wyciągi z kilku szwajcarskich banków, z których wynika, że za każdy kontrakt zawarty z zagranicznymi przemysłowcami pan minister otrzymywał nader hojne wynagrodzenie. Jutro rano z tymi dokumentami będą mogli zapoznać się także czytelnicy miejscowych gazet."
+ },
  "pussr.842.a": {
   "src": "c26f6fe658",
   "text": "Jego naród nie wybaczy rozkradania własności!"
@@ -442,6 +658,10 @@
  "pussr.850.t": {
   "src": "9a8f659b13",
   "text": "Propozycja integracji"
+ },
+ "pussr.850.d": {
+  "src": "239c466339",
+  "text": "Moskwa proponuje nam wejście do radzieckiego systemu: obronę i politykę zagraniczną przejmuje Związek Radziecki, a nasza gospodarka będzie działać razem z radziecką."
  },
  "pussr.850.a": {
   "src": "8b9ab48183",
@@ -455,6 +675,10 @@
   "src": "d21dc5ca5a",
   "text": "Nowa bratnia republika"
  },
+ "pussr.851.d": {
+  "src": "50636b627c",
+  "text": "Dziś w Wielkim Pałacu Kremlowskim uroczyście podpisano układ, na mocy którego państwo [FROM.GetNameDef] wchodzi w skład Związku Radzieckiego na prawach członka stowarzyszonego. Tysiące ludzi wyszły na ulice stolicy nowego członka Związku z czerwonymi sztandarami i portretami przywódców obu krajów. Wieczorem w całym Związku Radzieckim odbędą się świąteczne koncerty poświęcone przyjaźni naszych narodów.\n\nZgodnie z postanowieniami układu sprawy polityki zagranicznej i obrony państwa [FROM.GetNameDef] przechodzą w gestię Politbiura ZSRR. Miejscowy rząd zachowuje szerokie uprawnienia w dziedzinie polityki gospodarczej, podatków, oświaty, ochrony zdrowia i porządku publicznego. Obywatele nowego członka Związku zyskają prawo swobodnego przemieszczania się po terytorium ZSRR, wstępowania na radzieckie uniwersytety i korzystania ze wszystkich dobrodziejstw ogólnozwiązkowego systemu zabezpieczenia społecznego."
+ },
  "pussr.851.a": {
   "src": "f128e1cb40",
   "text": "Nasza wielka rodzina rośnie!"
@@ -462,6 +686,10 @@
  "pussr.852.t": {
   "src": "e9e90b97bd",
   "text": "Odmowa członkostwa"
+ },
+ "pussr.852.d": {
+  "src": "7db729d22a",
+  "text": "Po długiej debacie parlamentarnej państwo [FROM.GetNameDef] odrzuciło naszą propozycję wejścia w skład ZSRR na prawach członka stowarzyszonego. W przemówieniu końcowym szef rządu oświadczył, że żadne korzyści gospodarcze nie są warte utraty suwerenności narodowej, a miejscowi ludzie pracy potrafią sami decydować o swoim losie.\n\nJuż następnego ranka największe związki zawodowe w kraju ogłosiły strajk generalny, żądając rewizji decyzji parlamentu. Do południa stanęły koleje, przestały pracować porty i większość zakładów przemysłowych. Późnym wieczorem szef rządu osobiście zadzwonił do radzieckiej ambasady z usilną prośbą, byśmy użyli naszych wpływów u kierownictwa związków."
  },
  "pussr.852.a": {
   "src": "4657737416",
@@ -471,6 +699,10 @@
   "src": "c0d1acfdb2",
   "text": "Poparcie narodowego ruchu oporu: [FROM.GetName]"
  },
+ "PUSSR_ci_support_resistance_desc": {
+  "src": "44f9f668d1",
+  "text": "Zaprosimy przywódców ludu §Y[FROM.GetAdjective]§! do Moskwy na szkolenie partyjne. Następnie zaopatrzymy ich w środki i przekażemy im kontakty naszej siatki agentów w państwie §Y[FROM.PUSSR_GetCovertCountry]§!, aby pomóc rozpalić płomień powstania narodowego."
+ },
  "PUSSR_ci_cost_cp_25_tooltip": {
   "src": "e2a63f8498",
   "text": "Kosztuje §Y25§! siły dowodzenia"
@@ -478,6 +710,10 @@
  "PUSSR_ci_supply_weapons": {
   "src": "705d2dd047",
   "text": "Dostawy broni dla ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_desc": {
+  "src": "a71adf0d08",
+  "text": "Przekażemy broń i amunicję przywódcom ludu §Y[FROM.GetAdjective]§! i pomożemy zorganizować komórki bojowe. W wyznaczonej godzinie ta broń utoruje drogę do zwycięstwa ludu walczącego o swoją wolność."
  },
  "PUSSR_ci_security_revision": {
   "src": "a7df5f14d4",
@@ -491,6 +727,10 @@
   "src": "c99d070a68",
   "text": "Wykup regionu strategicznego"
  },
+ "PUSSR_ci_buyout_desc": {
+  "src": "8550cd31ad",
+  "text": "Zaproponujemy państwu §Y[FROM.GetNameDef]§! sprzedaż nam regionów o strategicznym znaczeniu dla naszego bezpieczeństwa. Lepiej, żeby nasza oferta nie została odrzucona."
+ },
  "PUSSR_ci_resistance_state_modifier": {
   "src": "5eab97414d",
   "text": "Radzieckie wsparcie dla ruchu oporu"
@@ -503,9 +743,17 @@
   "src": "a2d77031c8",
   "text": "Wykup regionu"
  },
+ "PUSSR_ci_buyout_accepted_tt": {
+  "src": "3724a194ce",
+  "text": "Wszystkie regiony, do których ZSRR ma roszczenia, przechodzą do ZSRR\nNa 90 dni §YWykup regionu§!: w ZSRR fabryki dóbr konsumpcyjnych §Y+5%§!, a u nas idzie na nie o tyle samo fabryk mniej"
+ },
  "pussr.860.t": {
   "src": "a2d77031c8",
   "text": "Wykup regionu"
+ },
+ "pussr.860.d": {
+  "src": "c0fb00f19b",
+  "text": "Moskwa proponuje wykupić od nas ziemie, które uważa za ważne dla swojego bezpieczeństwa. W zamian Związek Radziecki przez trzy miesiące przejmie część naszych wydatków na towary dla ludności. Odmowa może oznaczać wojnę."
  },
  "pussr.860.a": {
   "src": "2b66adf7ec",
@@ -519,6 +767,10 @@
   "src": "e158dd5f5b",
   "text": "Nowe rubieże Związku Radzieckiego"
  },
+ "pussr.861.d": {
+  "src": "9aba68885c",
+  "text": "Po długich rozmowach państwo [FROM.GetNameDef] zgodziło się odstąpić Związkowi Radzieckiemu terytoria o strategicznym znaczeniu dla obrony naszego kraju. W zamian za ustępstwa terytorialne ZSRR przez najbliższe trzy miesiące będzie zaopatrywać ludność sąsiedniego państwa w dobra konsumpcyjne na bardzo korzystnych warunkach.\n\nPierwsze pododdziały radzieckich pograniczników już urządzają nową granicę państwową. Miejscowi mieszkańcy otrzymają radzieckie obywatelstwo z zachowaniem prawa do własności prywatnej i działek ziemi. Na mocy rozporządzenia Rady Komisarzy Ludowych w nowych regionach wkrótce ruszy budowa szkół, szpitali i infrastruktury transportowej. Sztab Generalny przedstawił już swoje życzenia co do szerokości i kierunku przyszłych dróg samochodowych."
+ },
  "pussr.861.a": {
   "src": "df485ed4c7",
   "text": "Komunizm poszerza granice!"
@@ -527,6 +779,10 @@
   "src": "3caaeeaf7d",
   "text": "Odmowa sprzedaży regionu"
  },
+ "pussr.862.d": {
+  "src": "72c94c8fb7",
+  "text": "Państwo [FROM.GetNameDef] kategorycznie odrzuciło naszą propozycję sprzedaży terytoriów o strategicznym znaczeniu dla Związku Radzieckiego. Mimo wielokrotnych prób poprawienia warunków transakcji przez radziecką delegację przedstawiciele sąsiedniego państwa nie chcieli nawet rozmawiać o wysokości możliwej rekompensaty.\n\nNa ostatnim posiedzeniu szef zagranicznej delegacji z nieskrywaną irytacją oświadczył, że jeśli Związek Radziecki tak bardzo pragnie zdobyć te ziemie, to będzie musiał przyjść i wziąć je siłą. Nasz ambasador poprosił tłumacza o potwierdzenie, czy dobrze usłyszał słowa rozmówcy, po czym polecił wpisać je dosłownie do protokołu spotkania. Już po godzinie do radzieckiej ambasady wpłynęła usilna prośba, by nie brać ostatniego oświadczenia dosłownie."
+ },
  "pussr.862.a": {
   "src": "f48f119247",
   "text": "Wybrali dla siebie los nie do pozazdroszczenia"
@@ -534,6 +790,10 @@
  "pussr.862.b": {
   "src": "a919ee16cf",
   "text": "Nie warto teraz zaostrzać sytuacji"
+ },
+ "PUSSR_ci_buyout_crush_tt": {
+  "src": "798de69c35",
+  "text": "Zyskamy cel wojenny przeciwko państwu §Y[FROM.GetNameDef]§! na §Y180 dni§!\nStosunki między naszymi krajami pogorszą się o §R25§!"
  },
  "PUSSR_ci_buyout_calm_tt": {
   "src": "dcecd57522",
@@ -551,9 +811,21 @@
   "src": "37f4909676",
   "text": "Odrzucenie propozycji Moskwy"
  },
+ "PUSSR_ci_mongolia_offer_tt": {
+  "src": "74c86c3a45",
+  "text": "§YMongolii§! zaproponujemy, by została naszym państwem marionetkowym. Szansa na zgodę zależy od jej opinii o nas."
+ },
+ "PUSSR_ci_mongolia_accepts_tt": {
+  "src": "ca5f65d062",
+  "text": "§YMongolia§! zostaje naszym państwem marionetkowym\nDwa jej regiony otrzymują po §G2§! miejsca budowlane i po §G2§! fabryki cywilne\nJeśli obowiązuje u nas prawo §Y$PUSSR_socialist_economy$§!, otrzyma je także Mongolia"
+ },
  "pussr.800.t": {
   "src": "67cc2c70a0",
   "text": "Integracja z ZSRR"
+ },
+ "pussr.800.d": {
+  "src": "b969bfed13",
+  "text": "Moskwa proponuje nam wejście do radzieckiego systemu. Związek Radziecki bierze na siebie obronę i politykę zagraniczną, a w zamian obiecuje zbudować u nas fabryki i pomóc w gospodarce. Nasz rząd musi zdecydować, czy przyjąć tę propozycję."
  },
  "pussr.800.a": {
   "src": "2297e00529",
@@ -567,6 +839,10 @@
   "src": "7384d5d4e9",
   "text": "Mongolia przyjęła propozycję"
  },
+ "pussr.801.d": {
+  "src": "7611f81cd8",
+  "text": "Rząd w Ułan Bator zgodził się wejść do radzieckiego systemu. Nasi inżynierowie już jadą budować fabryki."
+ },
  "pussr.801.a": {
   "src": "031669e18a",
   "text": "Witajcie!"
@@ -574,6 +850,10 @@
  "pussr.802.t": {
   "src": "52337c5dd2",
   "text": "Mongolia odmówiła"
+ },
+ "pussr.802.d": {
+  "src": "ab6622203e",
+  "text": "Rząd w Ułan Bator odrzucił naszą propozycję. Stosunki z Mongolią wyraźnie ochłodły."
  },
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
@@ -583,25 +863,49 @@
   "src": "9777407d88",
   "text": "Wsparcie wpływów radzieckich"
  },
+ "PUSSR_ci_support_influence_o1_desc": {
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+ },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
   "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_military_bases_o1_desc": {
+  "src": "27b8523aaa",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
  },
  "PUSSR_ci_press_government_o1": {
   "src": "5583b3090e",
   "text": "Nacisk na rząd"
  },
+ "PUSSR_ci_press_government_o1_desc": {
+  "src": "1a4f195610",
+  "text": "Za 14 dni w państwie §Y[FROM.GetNameDef]§! odbędzie się referendum ludowe w sprawie zmiany rządu."
+ },
  "PUSSR_ci_invite_comintern_o1": {
   "src": "feec056e81",
   "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comintern_o1_desc": {
+  "src": "681a8aba00",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma zaproszenie do naszego sojuszu. Szansa na zgodę zależy od jego opinii o nas."
  },
  "PUSSR_ci_invite_comecon_o1": {
   "src": "b22c799f32",
   "text": "Zaproszenie do RWPG"
  },
+ "PUSSR_ci_invite_comecon_o1_desc": {
+  "src": "4b74d2c532",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie przystąpienia do Rady Wzajemnej Pomocy Gospodarczej."
+ },
  "PUSSR_ci_invite_integration_o1": {
   "src": "18d878aad0",
   "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_invite_integration_o1_desc": {
+  "src": "06f813e3e9",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie wejścia w skład ZSRR, na razie na prawach członka stowarzyszonego."
  },
  "PUSSR_ci_sovietise_economy_o1": {
   "src": "3cecba5b4f",
@@ -619,25 +923,49 @@
   "src": "9777407d88",
   "text": "Wsparcie wpływów radzieckich"
  },
+ "PUSSR_ci_support_influence_o2_desc": {
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+ },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
   "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_military_bases_o2_desc": {
+  "src": "27b8523aaa",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
  },
  "PUSSR_ci_press_government_o2": {
   "src": "5583b3090e",
   "text": "Nacisk na rząd"
  },
+ "PUSSR_ci_press_government_o2_desc": {
+  "src": "1a4f195610",
+  "text": "Za 14 dni w państwie §Y[FROM.GetNameDef]§! odbędzie się referendum ludowe w sprawie zmiany rządu."
+ },
  "PUSSR_ci_invite_comintern_o2": {
   "src": "feec056e81",
   "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comintern_o2_desc": {
+  "src": "681a8aba00",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma zaproszenie do naszego sojuszu. Szansa na zgodę zależy od jego opinii o nas."
  },
  "PUSSR_ci_invite_comecon_o2": {
   "src": "b22c799f32",
   "text": "Zaproszenie do RWPG"
  },
+ "PUSSR_ci_invite_comecon_o2_desc": {
+  "src": "4b74d2c532",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie przystąpienia do Rady Wzajemnej Pomocy Gospodarczej."
+ },
  "PUSSR_ci_invite_integration_o2": {
   "src": "18d878aad0",
   "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_invite_integration_o2_desc": {
+  "src": "06f813e3e9",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie wejścia w skład ZSRR, na razie na prawach członka stowarzyszonego."
  },
  "PUSSR_ci_sovietise_economy_o2": {
   "src": "3cecba5b4f",
@@ -655,25 +983,49 @@
   "src": "9777407d88",
   "text": "Wsparcie wpływów radzieckich"
  },
+ "PUSSR_ci_support_influence_o3_desc": {
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+ },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",
   "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_military_bases_o3_desc": {
+  "src": "27b8523aaa",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",
   "text": "Nacisk na rząd"
  },
+ "PUSSR_ci_press_government_o3_desc": {
+  "src": "1a4f195610",
+  "text": "Za 14 dni w państwie §Y[FROM.GetNameDef]§! odbędzie się referendum ludowe w sprawie zmiany rządu."
+ },
  "PUSSR_ci_invite_comintern_o3": {
   "src": "feec056e81",
   "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comintern_o3_desc": {
+  "src": "681a8aba00",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma zaproszenie do naszego sojuszu. Szansa na zgodę zależy od jego opinii o nas."
  },
  "PUSSR_ci_invite_comecon_o3": {
   "src": "b22c799f32",
   "text": "Zaproszenie do RWPG"
  },
+ "PUSSR_ci_invite_comecon_o3_desc": {
+  "src": "4b74d2c532",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie przystąpienia do Rady Wzajemnej Pomocy Gospodarczej."
+ },
  "PUSSR_ci_invite_integration_o3": {
   "src": "18d878aad0",
   "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_invite_integration_o3_desc": {
+  "src": "06f813e3e9",
+  "text": "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie wejścia w skład ZSRR, na razie na prawach członka stowarzyszonego."
  },
  "PUSSR_ci_sovietise_economy_o3": {
   "src": "3cecba5b4f",
@@ -691,9 +1043,17 @@
   "src": "c0d1acfdb2",
   "text": "Poparcie narodowego ruchu oporu: [FROM.GetName]"
  },
+ "PUSSR_ci_support_resistance_c1_desc": {
+  "src": "44f9f668d1",
+  "text": "Zaprosimy przywódców ludu §Y[FROM.GetAdjective]§! do Moskwy na szkolenie partyjne. Następnie zaopatrzymy ich w środki i przekażemy im kontakty naszej siatki agentów w państwie §Y[FROM.PUSSR_GetCovertCountry]§!, aby pomóc rozpalić płomień powstania narodowego."
+ },
  "PUSSR_ci_supply_weapons_c1": {
   "src": "705d2dd047",
   "text": "Dostawy broni dla ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_c1_desc": {
+  "src": "a71adf0d08",
+  "text": "Przekażemy broń i amunicję przywódcom ludu §Y[FROM.GetAdjective]§! i pomożemy zorganizować komórki bojowe. W wyznaczonej godzinie ta broń utoruje drogę do zwycięstwa ludu walczącego o swoją wolność."
  },
  "PUSSR_ci_c1_category": {
   "src": "1ac359f8da",
@@ -707,9 +1067,17 @@
   "src": "c0d1acfdb2",
   "text": "Poparcie narodowego ruchu oporu: [FROM.GetName]"
  },
+ "PUSSR_ci_support_resistance_c2_desc": {
+  "src": "44f9f668d1",
+  "text": "Zaprosimy przywódców ludu §Y[FROM.GetAdjective]§! do Moskwy na szkolenie partyjne. Następnie zaopatrzymy ich w środki i przekażemy im kontakty naszej siatki agentów w państwie §Y[FROM.PUSSR_GetCovertCountry]§!, aby pomóc rozpalić płomień powstania narodowego."
+ },
  "PUSSR_ci_supply_weapons_c2": {
   "src": "705d2dd047",
   "text": "Dostawy broni dla ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_c2_desc": {
+  "src": "a71adf0d08",
+  "text": "Przekażemy broń i amunicję przywódcom ludu §Y[FROM.GetAdjective]§! i pomożemy zorganizować komórki bojowe. W wyznaczonej godzinie ta broń utoruje drogę do zwycięstwa ludu walczącego o swoją wolność."
  },
  "PUSSR_ci_c2_category": {
   "src": "8ef8560a10",

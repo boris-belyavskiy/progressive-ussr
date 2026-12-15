@@ -3,57 +3,113 @@
   "src": "3037d8d0d4",
   "text": "Nowa teoria ekonomiczna"
  },
+ "PUSSR_new_economic_theory_desc": {
+  "src": "641106ec19",
+  "text": "Doświadczenie dwóch pierwszych planów pięcioletnich dobitnie pokazało, że dogmatyczne trzymanie się klasyków nie działa. Aby zbudować komunizm, musimy stawiać na pierwszym miejscu rozwój gospodarczy i dobrobyt ludności. Jeśli będzie to wymagało przywrócenia własności prywatnej, zrobimy to. Na początek zalegalizujemy drobną prywatną własność środków produkcji i handel wewnętrzny. A wszystkie przedsiębiorstwa państwowe przejdą na rozrachunek gospodarczy."
+ },
  "PUSSR_socialist_development_plan": {
   "src": "4e862b71d8",
   "text": "Plan rozwoju socjalistycznego"
+ },
+ "PUSSR_socialist_development_plan_desc": {
+  "src": "112a233de2",
+  "text": "Nasz nowy plan budowy socjalizmu uwzględnia teraz relacje między państwem, kapitałem prywatnym i zagranicznymi inwestorami. Nowe zasady rozwoju gospodarczego obejmują: (1) sprawdzanie wyników na danych statystycznych, (2) eksperymentowanie z formami gospodarowania w wybranych przedsiębiorstwach, (3) pobudzanie inicjatywy metodami rynkowymi, (4) wzrost dobrobytu zwykłego obywatela."
  },
  "PUSSR_privatise_medium_property": {
   "src": "26e46872cf",
   "text": "Prywatyzacja średniego przemysłu"
  },
+ "PUSSR_privatise_medium_property_desc": {
+  "src": "2a552a44ff",
+  "text": "Sprywatyzujemy średnie przedsiębiorstwa i pozwolimy prywatnym właścicielom zakładać nowe tej wielkości. Każde średnie przedsiębiorstwo, także państwowe, musi mieć komitety fabryczne."
+ },
  "PUSSR_abolish_kolkhozes": {
   "src": "c3d8fe4ace",
   "text": "Likwidacja kołchozów"
+ },
+ "PUSSR_abolish_kolkhozes_desc": {
+  "src": "d1a0d020fb",
+  "text": "Całkowicie znosimy kołchozy: chłopi mogą pracować we własnych gospodarstwach, zakładać firmy i spółdzielnie, a także pracować w państwowych sowchozach. Sowchozy działają na zasadach rynkowych, ich pracownicy otrzymują płacę i mogą być zatrudniani i zwalniani na ogólnych warunkach. Sowchozy giganty i stacje maszynowo-traktorowe zapewnią wzrost wydajności pracy i pomogą na zawsze pokonać głód."
  },
  "PUSSR_reorganise_gosplan": {
   "src": "a75165472d",
   "text": "Reorganizacja Gospłanu"
  },
+ "PUSSR_reorganise_gosplan_desc": {
+  "src": "fbf05c505e",
+  "text": "Przez dwa pierwsze plany pięcioletnie Gospłan ustalał plany wszystkim przedsiębiorstwom w gospodarce. Wraz z przejściem do nowej formy gospodarki socjalistycznej jego zadaniem jest prognozować wyniki przedsiębiorstw, modelować skutki wprowadzanych reform i planów instytucji państwowych, a także układać plany inwestycji państwowych i określać, jaki efekt mają dać podatki i dotacje, by osiągnąć wyznaczone przez Politbiuro cele rozwoju gospodarczego i społecznego."
+ },
  "PUSSR_auction_ownership": {
   "src": "0ecab6de39",
   "text": "Własność z aukcji i opodatkowanie"
+ },
+ "PUSSR_auction_ownership_desc": {
+  "src": "728400c3f7",
+  "text": "Ziemi nie można kupić, można ją tylko dzierżawić. Cała komercyjna własność prywatna i wszystkie dzierżawy ziemi będą stale wystawione na aukcję. Właściciel (lub dzierżawca ziemi) łączy majątek w jeden pakiet i wyznacza cenę. Od tej ceny nalicza się podatek państwowy, a każdy chętny może złożyć ofertę wykupu pakietu po ustalonej cenie. Właściciel (lub dzierżawca ziemi) będzie musiał albo sprzedać pakiet po zadeklarowanej cenie, albo podnieść jego wartość. Z aukcji wyłączone będą drobne gospodarstwa przyzagrodowe i małe przedsiębiorstwa – tak ochronimy zwykłych obywateli i zapewnimy sprawiedliwe opodatkowanie kapitalistów."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
   "text": "Rozwój Centrum"
  },
+ "PUSSR_central_development_desc": {
+  "src": "d179a9e489",
+  "text": "Wielkoruś pozostaje sercem naszego przemysłu. Nowe drogi, tereny przemysłowe i sieci pozwolą zakładom Centrum i północnego zachodu rosnąć bez ciasnoty i przestojów."
+ },
  "PUSSR_southern_development": {
   "src": "f65eae135b",
   "text": "Rozwój Południa"
+ },
+ "PUSSR_southern_development_desc": {
+  "src": "b974328485",
+  "text": "Ukraina i Kaukaz dają krajowi chleb, węgiel, metal i ropę. Zwiążemy regiony południa solidnymi drogami i przygotujemy w nich miejsca pod nowe zakłady."
  },
  "PUSSR_ural_development": {
   "src": "498f74a7b5",
   "text": "Rozwój Uralu"
  },
+ "PUSSR_ural_development_desc": {
+  "src": "883829b614",
+  "text": "Ural to ostoja państwa. Inwestycje w jego drogi i place budowy sprawią, że nasz przemysł będzie mniej narażony, a fabryki znajdą się bliżej surowców."
+ },
  "PUSSR_far_east_development": {
   "src": "6efcfbad2f",
   "text": "Rozwój Dalekiego Wschodu"
+ },
+ "PUSSR_far_east_development_desc": {
+  "src": "be6064b045",
+  "text": "Daleki Wschód nie może pozostawać peryferiami. Drogi i nowe budowy przyciągną tam ludzi i kapitał oraz umocnią naszą pozycję nad Pacyfikiem."
  },
  "PUSSR_heavy_industry_investment": {
   "src": "768691ae4e",
   "text": "Inwestycje w przemysł ciężki"
  },
+ "PUSSR_heavy_industry_investment_desc": {
+  "src": "1f181ef7aa",
+  "text": "W regionach czeka już gotowa infrastruktura, a szkoły techniczne i uczelnie wypuszczają wykwalifikowane kadry. Teraz przejdziemy do budowy fabryk i zakładów. Projekt Gospłanu obejmuje inwestycje w całych łańcuchach wartości dodanej: od przetwórstwa surowców po produkcję obrabiarek i dóbr konsumpcyjnych. Dla przyspieszenia prac plan przewiduje zakup zagranicznych urządzeń."
+ },
  "PUSSR_performance_wages": {
   "src": "759da51c26",
   "text": "Płace urzędników zależne od wyników"
+ },
+ "PUSSR_performance_wages_desc": {
+  "src": "bd96cc2919",
+  "text": "Logika materializmu dialektycznego podpowiada, że praca każdego, także najwyższych kierowników i wybrańców ludu, powinna być wynagradzana proporcjonalnie do wyniku. Na początku każdej nowej kadencji i okresu urzędowania Gospłan i komisje Rady Najwyższej przygotują model inercyjnego rozwoju kraju. Następnie urzędnicy i kolektywy opracują na czas swoich pełnomocnictw plany rozwoju wykraczające ponad ten inercyjny. Na koniec kadencji niezależni rzeczoznawcy porównają wynik ze scenariuszem inercyjnym i nagrodzą wykonawców proporcjonalnie do osiągnięć. Rada Najwyższa będzie oceniać działalność Politbiura i odwrotnie, lecz tylko w zakresie 50% nagrody. O pozostałych 50% rozstrzygnie głosowanie powszechne, razem z wyborem deputowanych nowej kadencji."
  },
  "PUSSR_privatise_large_industry": {
   "src": "8eade900c3",
   "text": "Prywatyzacja wielkiego przemysłu"
  },
+ "PUSSR_privatise_large_industry_desc": {
+  "src": "3476724ade",
+  "text": "Nasza gospodarka narodowa mocno okrzepła, a metody zarządzania dowiodły swojej skuteczności. Przyszedł czas, by sprywatyzować wielki przemysł. W każdym dużym przedsiębiorstwie obowiązują te same wymogi: muszą w nim działać komitety fabryczne, a część zysku dzieli się między pracowników. Ponadto państwo poprzez właściwe resorty zachowuje udział w każdym dużym przedsiębiorstwie, a także prawo głosu i weta w radzie dyrektorów. Rzecz jasna, niektóre przedsiębiorstwa tajne i o znaczeniu strategicznym pozostają pod pełną kontrolą państwa."
+ },
  "PUSSR_hydropower": {
   "src": "030dd79b98",
   "text": "Rozwój energetyki wodnej"
+ },
+ "PUSSR_hydropower_desc": {
+  "src": "9d3e27cc8f",
+  "text": "Wielkie rzeki kraju płyną bez pożytku. Przegrodzimy tamami Wołgę, Dniepr i Don, zbudujemy elektrownie wodne i zbiorniki retencyjne: tania energia trafi do fabryk, a woda – na wyschnięte pola południa."
  },
  "PUSSR_hydropower_idea": {
   "src": "4e523f861c",
@@ -67,25 +123,57 @@
   "src": "1707fa8456",
   "text": "Gospodarka socjalistyczna"
  },
+ "PUSSR_socialist_economy_desc": {
+  "src": "bf661f174c",
+  "text": "Drobna prywatna własność środków produkcji i handel wewnętrzny są dozwolone, a przedsiębiorstwa państwowe przeszły na rozrachunek gospodarczy. To jedyne prawo gospodarcze naszego kraju."
+ },
  "PUSSR_socialist_economy_law_tt": {
   "src": "88cdd76491",
   "text": "Obowiązuje prawo gospodarcze §H$PUSSR_socialist_economy$§!"
+ },
+ "PUSSR_plan_replaces_fyp_tt": {
+  "src": "6fbe50a040",
+  "text": "§Y$SOV_second_five_year_plan_dynamic_modifier$§! zostaje zastąpiony przez §Y$PUSSR_development_plan$§!\nKoszt koncernu przemysłowego: §G-15%§!"
+ },
+ "PUSSR_plan_new_factory_tt": {
+  "src": "14d7ab13de",
+  "text": "W regionie [SOV.PUSSR_GetPickPlan]: §G+1§! miejsce budowlane i §G+1§! fabryka cywilna"
  },
  "PUSSR_plan_intro": {
   "src": "d07336cd41",
   "text": "§Y$PUSSR_development_plan$§! zmieni się:"
  },
+ "PUSSR_plan_privatisation_tt": {
+  "src": "7a20d2ea44",
+  "text": "$PUSSR_plan_intro$\nTempo budowy: §G+10%§!\nMaksimum fabryk w regionie: §G+10%§!"
+ },
  "PUSSR_plan_kolkhozes_tt": {
   "src": "72f94c1745",
   "text": "$PUSSR_plan_intro$\nFabryki dóbr konsumpcyjnych: §G-5%§!"
+ },
+ "PUSSR_plan_auction_tt": {
+  "src": "976d7dc924",
+  "text": "$PUSSR_plan_intro$\n£prod_eff_cap Limit wydajności produkcji: §G+10%§!\nMoc przerobowa fabryk: §G+10%§!\nWydajność stoczni: §G+10%§!"
  },
  "PUSSR_plan_wages_tt": {
   "src": "431fa6b29f",
   "text": "$PUSSR_plan_intro$\n£prod_eff Wzrost wydajności produkcji: §G+5%§!"
  },
+ "PUSSR_plan_large_privatisation_tt": {
+  "src": "fbe517aaf2",
+  "text": "$PUSSR_plan_intro$\nFabryki dóbr konsumpcyjnych: §G-5%§!\nSurowce na rynek: §G-20%§!"
+ },
+ "PUSSR_heavy_investment_tt": {
+  "src": "fc50e4eb63",
+  "text": "Dodaje §Ymiejsce budowlane§! i §Yfabrykę cywilną§! w każdym regionie rozwiniętym dzięki poprzednim celom.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
+ },
  "PUSSR_invite_research_group": {
   "src": "f6ea4b9b22",
   "text": "Zaproszenie do grupy wspólnych badań"
+ },
+ "PUSSR_invite_research_group_desc": {
+  "src": "fb7ed6f96b",
+  "text": "Państwa naszego sojuszu nie dołączyły jeszcze do naszej grupy wspólnych badań akademii nauk. Zaprośmy je: prace uczestników grupy pójdą szybciej."
  },
  "PUSSR_invite_research_group_tt": {
   "src": "7ee832fb41",
@@ -123,8 +211,56 @@
   "src": "4209544096",
   "text": "Co najmniej §Y190§! fabryk (teraz §Y[?SOV.num_of_owned_factories|0]§!)"
  },
+ "PUSSR_steel_states_tt": {
+  "src": "f90e4e109e",
+  "text": "W regionach [SOV.PUSSR_GetPickSteel]: miejsce budowlane §G+1§!, fabryka cywilna §G+1§!, stal §G+5§!"
+ },
+ "PUSSR_reserves_states_tt": {
+  "src": "1e544b2801",
+  "text": "W regionach [SOV.PUSSR_GetPickReserves]: miejsce budowlane §G+1§!, §Yzbiornik paliwowy§! §G+1§!"
+ },
  "PUSSR_pick_none": {
   "src": "acd6c3182e",
   "text": "§Rbrak odpowiedniego§!"
+ },
+ "PUSSR_block_central_1": {
+  "src": "55f1ab1e99",
+  "text": "§Y[?SOV.PUSSR_pick_central^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_central_2": {
+  "src": "ce531ded7d",
+  "text": "§Y[?SOV.PUSSR_pick_central^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_central^1.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_south_1": {
+  "src": "5feb2aeaee",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_south_2": {
+  "src": "3bdb693e84",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_south_3": {
+  "src": "593311184c",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_south^2.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_south_4": {
+  "src": "407cacfd1d",
+  "text": "§Y[?SOV.PUSSR_pick_south^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_south^1.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_south^2.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_south^3.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_ural_1": {
+  "src": "7e40ad7b6a",
+  "text": "§Y[?SOV.PUSSR_pick_ural^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_ural_2": {
+  "src": "dea3953799",
+  "text": "§Y[?SOV.PUSSR_pick_ural^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_ural^1.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_fareast_1": {
+  "src": "fba755366b",
+  "text": "§Y[?SOV.PUSSR_pick_fareast^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
+ },
+ "PUSSR_block_fareast_2": {
+  "src": "447ea0d66a",
+  "text": "§Y[?SOV.PUSSR_pick_fareast^0.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!.\n§Y[?SOV.PUSSR_pick_fareast^1.GetName]§!:\n    Dodaj: §G+1§! §YInfrastruktura§!.\n    Dodaj miejsca budowlane: §G1§!."
  }
 }

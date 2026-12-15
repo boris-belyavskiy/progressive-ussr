@@ -3,6 +3,14 @@
   "src": "5f2ec1b845",
   "text": "Otwarcie technoparku \"Leningrad\""
  },
+ "PUSSR_leningrad_technopark_desc": {
+  "src": "73cf06cbc8",
+  "text": "Nauka powinna służyć przede wszystkim rozwojowi gospodarki narodowej i dobrobytowi społeczeństwa, a nie wojnie. Otworzymy park doświadczalny dla rozwoju technologii cywilnych. W nowym technoparku staną obok siebie ośrodki naukowe i warsztaty doświadczalne przedsiębiorstw. Także prywatni właściciele będą mogli otwierać w nim swoje biura. Gospłan będzie przyznawać granty na badania naukowe w priorytetowych kierunkach rozwoju. A przedsiębiorstwa z technoparku pracujące nad projektami doświadczalnymi otrzymają wakacje podatkowe i ulgi w przepisach."
+ },
+ "PUSSR_leningrad_technopark_tt": {
+  "src": "1ce60a9337",
+  "text": "Buduje w Leningradzie: §Y$PUSSR_socioeconomic_facility$§! (o ile nie ma tam innego ośrodka)"
+ },
  "PUSSR_three_national_academies_tt": {
   "src": "6ae68565c9",
   "text": "Powstały co najmniej §Y3§! narodowe akademie nauk"
@@ -31,6 +39,10 @@
   "src": "4e2ff6608b",
   "text": "Kompleksy rozwoju społeczno-gospodarczego"
  },
+ "PUSSR_socioeconomic_facility_desc": {
+  "src": "d12f48221a",
+  "text": "Ośrodki doświadczalne rozwoju społeczno-gospodarczego pozwalają uruchamiać projekty cywilne: od energetyki i techniki obliczeniowej po miasta i ochronę zdrowia."
+ },
  "PUSSR_parks_ribbon_label": {
   "src": "7cfed65585",
   "text": "Parki współpracy naukowo-technicznej"
@@ -51,6 +63,10 @@
   "src": "ee4a94a73b",
   "text": "Parki współpracy naukowo-technicznej[SOV.PUSSR_GetParksSum]"
  },
+ "PUSSR_parks_count_tt": {
+  "src": "ceae21aa08",
+  "text": "Zbudowane parki współpracy naukowo-technicznej: §Y[?SOV.PUSSR_sci_parks_n|0]§![SOV.PUSSR_GetParkLine0][SOV.PUSSR_GetParkLine1][SOV.PUSSR_GetParkLine2][SOV.PUSSR_GetParkLine3][SOV.PUSSR_GetParkLine4][SOV.PUSSR_GetParkLine5][SOV.PUSSR_GetParkLine6][SOV.PUSSR_GetParkLine7][SOV.PUSSR_GetParkLine8][SOV.PUSSR_GetParkLine9][SOV.PUSSR_GetParkLine10][SOV.PUSSR_GetParkLine11][SOV.PUSSR_GetParkLine12][SOV.PUSSR_GetParkLine13][SOV.PUSSR_GetParkLine14][SOV.PUSSR_GetParkLine15][SOV.PUSSR_GetParkLine16][SOV.PUSSR_GetParkLine17][SOV.PUSSR_GetParkLine18][SOV.PUSSR_GetParkLine19][SOV.PUSSR_GetParksMore]"
+ },
  "PUSSR_ntk_park": {
   "src": "fc96f7f273",
   "text": "Park współpracy naukowo-technicznej"
@@ -58,6 +74,10 @@
  "PUSSR_ntk_park_plural": {
   "src": "7cfed65585",
   "text": "Parki współpracy naukowo-technicznej"
+ },
+ "PUSSR_ntk_park_desc": {
+  "src": "15eb97cadc",
+  "text": "Postęp przełomu w każdej dziedzinie: §G+0,06%§! dziennie, a z centrum obliczeniowym w tym samym regionie §G+0,08%§!.\nZużywa tyle energii, co §Y1,25§! fabryki cywilnej."
  },
  "PUSSR_computing_centre": {
   "src": "bbcc2869e6",
@@ -67,6 +87,10 @@
   "src": "006c735078",
   "text": "Centra obliczeniowe"
  },
+ "PUSSR_computing_centre_desc": {
+  "src": "1575f102f0",
+  "text": "Przyspiesza wszelkie projekty specjalne. Z parkiem współpracy naukowo-technicznej w tym samym regionie działa o jedną czwartą silniej.\nZużywa tyle energii, co §Y1,25§! fabryki cywilnej."
+ },
  "PUSSR_urban_complex": {
   "src": "e091c1f137",
   "text": "Kompleks infrastruktury miejskiej"
@@ -74,6 +98,10 @@
  "PUSSR_urban_complex_plural": {
   "src": "b00f175d8b",
   "text": "Kompleksy infrastruktury miejskiej"
+ },
+ "PUSSR_urban_complex_desc": {
+  "src": "8a02612df0",
+  "text": "Każdy poziom podnosi kategorię rozwoju regionu o jeden stopień. Megalopolis można raz podnieść do postindustrialnego megalopolis.\nKażdy poziom zużywa tyle energii, co §Y0,5§! fabryki cywilnej."
  },
  "PUSSR_health_cluster": {
   "src": "564dd603cc",
@@ -83,17 +111,65 @@
   "src": "78519122bb",
   "text": "Klastry zdrowia"
  },
+ "PUSSR_health_cluster_desc": {
+  "src": "441f0a3c60",
+  "text": "W ciągu §Y140§! dni po otwarciu dodaje do ludności regionu §G15%§! (liczone od liczby mieszkańców w dniu otwarcia).\nZużywa tyle energii, co §Y0,5§! fabryki cywilnej."
+ },
  "PUSSR_sp_supercritical_steam": {
   "src": "6435b27b85",
   "text": "Energetyka na nadkrytycznych parametrach pary"
+ },
+ "PUSSR_sp_supercritical_steam_desc": {
+  "src": "5541f37099",
+  "text": "Zwykła elektrownia wyrzuca z parą więcej ciepła, niż oddaje do sieci. Im wyższe ciśnienie i temperatura pary, tym więcej energii daje ta sama tona węgla. Lecz za punktem krytycznym woda już nie wrze, tylko od razu w całej objętości zamienia się w parę, a stal kotła i rurociągu parowego w takim żarze zaczyna powoli pełzać.\n\nZbudujemy doświadczalny kocioł i turbinę na parametry nadkrytyczne. Próby pokażą, które stale wytrzymają obciążenie, jak oczyszczać wodę dla takiej instalacji i dokąd lepiej skierować parę – do sieci ogólnej czy do hal fabrycznych. Sprawdzony blok energetyczny stanie się wzorem dla nowych elektrowni w całym kraju."
  },
  "PUSSR_sp_supercritical_steam_tt": {
   "src": "2bf97fc865",
   "text": "Przyrost energii z jednostki węgla: §G+60%§!"
  },
+ "PUSSR_sp_ntk_park_desc": {
+  "src": "94110e385d",
+  "text": "Inżynier w fabryce wie, która część psuje się co tydzień, ale do instytutu mu daleko. Uczony wie, jak ją ulepszyć, lecz ani razu nie widział jej przy pracy. W pojedynkę nie mają kiedy zabrać się do zadań, które da się rozwiązać tylko razem, a ich resorty mają różne plany, kosztorysy i przepisy.\n\nW mieście [217.GetName] przygotujemy plac i umieścimy pod jednym dachem inżynierów z przedsiębiorstw oraz uczonych z instytutów. Rozruch pilotażowy pokaże, jak mają zacząć wspólną pracę, jak doprowadzić ją do prób fabrycznych i kto za co odpowiada, gdy uczestników obowiązują różne przepisy resortowe. Udane doświadczenie trafi do regulaminu nowych parków."
+ },
  "PUSSR_sp_scientific_programming": {
   "src": "a0309a2124",
   "text": "Programowanie naukowe"
+ },
+ "PUSSR_sp_scientific_programming_desc": {
+  "src": "286c4a07da",
+  "text": "Wzór na ugięcie belki mostowej zajmuje w zeszycie inżyniera jedną linijkę. Żeby zlecić to obliczenie maszynie, programista musi rozpisać każde działanie i przydzielić komórki pamięci na wyniki pośrednie.\n\nOpracujemy FORTRAN – język, w którym inżynier zapisze wzór prawie tak jak w zeszycie i wskaże, dla jakich obciążeń powtórzyć obliczenie. Operator wybije wiersze programu na kartach perforowanych, a translator przełoży je na rozkazy maszynowe. Gdy z biura konstrukcyjnego przyniosą rysunek belki o innym przekroju, wystarczy wymienić karty z danymi wejściowymi. Sprawdzony program posłuży jeszcze raz."
+ },
+ "PUSSR_sp_scientific_programming_tt": {
+  "src": "447f402011",
+  "text": "Szybkość rozwoju: §G+2%§!\nOdblokowuje projekt specjalny \"§Y$PUSSR_sp_computing_centre$§!\""
+ },
+ "PUSSR_sp_computing_centre_desc": {
+  "src": "6e6f1c6d4c",
+  "text": "Sprawdzony program w języku FORTRAN potrzebny jest nie tylko jego autorom. Biuru turbin maszyna potrzebna jest na całą noc, technologowi z fabryki – na dwadzieścia minut przed wytopem, a instytutowi w Tomsku – bez podróży przez pół kraju z talią kart perforowanych. Jedna maszyna w jednym instytucie nie obsłuży wszystkich.\n\nW mieście [217.GetName] otworzymy pierwsze centrum obliczeniowe, które w jednej sali maszyn będzie przyjmować zlecenia z całego kraju. Pilotaż ma dać kolejnym centrom cztery dokumenty: zasady przyjmowania zgłoszeń, tryb pracy przez telegraf, warunki podłączania nowych maszyn oraz grafik zmian i napraw. Według tych zasad będzie można otwierać nowe centra."
+ },
+ "PUSSR_sp_urban_complex_desc": {
+  "src": "14d36e065e",
+  "text": "Zakład jest gotów uruchomić drugą zmianę, ale miasto musi przyjąć jeszcze kilka tysięcy rodzin. Trzeba im mieszkań, tramwaju pod bramę zakładu, żłobków, szkoły i przychodni. Zakładowi potrzebne są bocznice i prąd, miastu – woda i ciepło. Wszystko to trzeba budować jednocześnie, a potem powtórzyć w dziesiątkach miast.\n\nTechnopark \"Leningrad\" wypróbuje projekt całej dzielnicy miejskiej: o znanej pojemności, z zamówionymi zawczasu elementami budowlanymi i jasną dla rady miejskiej kolejnością – co budować najpierw i komu przekazać do eksploatacji. Sprawdzona dzielnica stanie się wzorem, według którego będą mogły rosnąć także inne przemysłowe miasta Związku."
+ },
+ "PUSSR_sp_health_cluster_desc": {
+  "src": "1ca7b1d4ae",
+  "text": "Moskwa rośnie szybciej, niż udaje się otwierać szpitale. Żłobek, zakładowy punkt medyczny, przychodnia i szpital sumiennie prowadzą swoje rejestry, ale nic o sobie nawzajem nie wiedzą. Wystarczy, że rodzina przeniesie się do nowej dzielnicy, a lekarz rejonowy musi dowiadywać się wszystkiego od nowa, chory zaś jedzie do szpitala centralnego tylko dlatego, że bliżej nie ma do kogo pójść.\n\nPołączymy szpitale, przychodnie i punkty medyczne Moskwy w jeden klaster, by tymi samymi siłami lekarskimi utrzymać w zdrowiu więcej ludzi. Przy odbiorze miasto zapyta, kto przestał znikać lekarzom z oczu, ile zmian ludzie opuszczają z powodu choroby i jak często chorego wiezie się przez całe miasto."
+ },
+ "PUSSR_sp_park_s4_a_later_tt": {
+  "src": "c4a0dd0057",
+  "text": "Przy odbiorze pilotażu: postęp przełomu w dziedzinie \"$PUSSR_specialization_socioeconomic_short$\" §G+10%§!"
+ },
+ "PUSSR_sp_park_s4_b_later_tt": {
+  "src": "12f1d73a0e",
+  "text": "Po odbiorze pilotażu: $modifier_production_speed_PUSSR_ntk_park_factor$ §G+20%§! na §Y180§! dni"
+ },
+ "PUSSR_sp_urban_s4_a_later_tt": {
+  "src": "116180f8f1",
+  "text": "Po odbiorze pilotażu: $modifier_production_speed_PUSSR_urban_complex_factor$ §G+20%§! na §Y180§! dni"
+ },
+ "PUSSR_sp_urban_s4_b_later_tt": {
+  "src": "d48b9a9ac3",
+  "text": "Po odbiorze pilotażu: Leningrad, $MODIFIER_LOCAL_FACTORIES$ §G+10%§! na §Y180§! dni"
  },
  "PUSSR_sp_steam_s5_b_state_tt": {
   "src": "a507dcb03c",
@@ -110,6 +186,14 @@
  "PUSSR_sp_park_build_tt": {
   "src": "4e4cefd0df",
   "text": "[217.GetName]: §G+1§! miejsce budowlane i gotowy §Y$PUSSR_ntk_park$§!"
+ },
+ "PUSSR_sp_centre_build_tt": {
+  "src": "1172cb6f27",
+  "text": "[217.GetName]: §G+1§! miejsce budowlane i gotowe §Y$PUSSR_computing_centre$§!"
+ },
+ "PUSSR_sp_urban_build_tt": {
+  "src": "b773fb6cd6",
+  "text": "Leningrad: §Y$PUSSR_urban_complex$§! – gotowy poziom, kategoria regionu o stopień wyżej"
  },
  "PUSSR_sp_health_build_tt": {
   "src": "1794960768",
@@ -134,6 +218,10 @@
  "PUSSR_sp_steam_s1": {
   "src": "a04dcc0084",
   "text": "Pierwsza para"
+ },
+ "PUSSR_sp_steam_s1_desc": {
+  "src": "292e0a9c8d",
+  "text": "Doświadczalny kocioł przepracował pełną zmianę na parametrach nadkrytycznych. Obejrzeć instalację przyjechali mistrzowie z fabryki kotłów. Do rozbiórki stanowiska został tydzień. Starczy go na jedną z dwóch rzeczy: sprawdzić, czy zakład zdoła zmontować drugą wężownicę według naszych rysunków, albo wykonać dodatkową serię pomiarów. Potem instalacja pójdzie na próby długotrwałe."
  },
  "PUSSR_sp_steam_s1_a": {
   "src": "e75ee2839c",
@@ -163,6 +251,10 @@
   "src": "23b9f42d04",
   "text": "Rura stała się dłuższa"
  },
+ "PUSSR_sp_steam_s2_desc": {
+  "src": "a37e0d97d9",
+  "text": "Po długim przebiegu ślusarz zauważył, że znaki kontrolne na gorącym rurociągu parowym się rozsunęły. Rura jest jeszcze cała, ale metal pod obciążeniem powoli się wyciąga. Do dalszych prób potrzebny jest odcinek ze stali żaroodpornej. Gotowa partia takich rur istnieje, lecz obiecano ją innej budowie. Nowy wytop wstrzyma stanowisko i część pomiarów trzeba będzie powtórzyć."
+ },
  "PUSSR_sp_steam_s2_a": {
   "src": "84e9bf5016",
   "text": "Weź gotową partię"
@@ -191,6 +283,10 @@
   "src": "f20b449066",
   "text": "Dokąd pójdzie para?"
  },
+ "PUSSR_sp_steam_s3_desc": {
+  "src": "74efa55c27",
+  "text": "Turbina po raz pierwszy osiągnęła obciążenie obliczeniowe. Konstruktorzy proponują puścić całą parę przez turbinę i oddawać więcej prądu do sieci ogólnej. Sąsiednie zakłady proszą o co innego: odbierać część pary dla hal, które wciąż palą we własnych kotłowniach. Od tego wyboru zależy, co zbudujemy: blok energetyczny dla wielkiej elektrowni czy elektrociepłownię."
+ },
  "PUSSR_sp_steam_s3_a": {
   "src": "b839fbb29e",
   "text": "Cała moc do sieci"
@@ -210,6 +306,10 @@
  "PUSSR_sp_steam_s4": {
   "src": "82e10adcf7",
   "text": "Biały nalot na łopatkach"
+ },
+ "PUSSR_sp_steam_s4_desc": {
+  "src": "52f41c43aa",
+  "text": "Po długim przebiegu na łopatkach turbiny znaleziono osady soli: uzdatnianie wody przepuszcza zanieczyszczenia. Próby można prowadzić dalej na oczyszczonej wodzie z sąsiedniej elektrowni, ale wymaga to pozaplanowych dostaw. Można też zatrzymać stanowisko, żeby dopracować własne uzdatnianie. Nowy układ przyda się innym przedsiębiorstwom, ale harmonogram się przesunie."
  },
  "PUSSR_sp_steam_s4_a": {
   "src": "fd17d9d2f3",
@@ -234,6 +334,10 @@
  "PUSSR_sp_steam_s4a": {
   "src": "46bcc871f4",
   "text": "Powtórny przebieg"
+ },
+ "PUSSR_sp_steam_s4a_desc": {
+  "src": "24f08e1f49",
+  "text": "Stanowisko znów stoi pod parą i powtarza pomiary, które już raz wykonano. Liczby zgadzają się z poprzednimi i zmiana po raz pierwszy ma trochę luzu. Maszyniści z sąsiedniej elektrowni proszą o dopuszczenie do pulpitu: to im przyjdzie pracować na takich blokach. Przyrządowcy proponują co innego: skoro i tak powtarzamy, to gwałtownie zrzucić i podnieść obciążenie i zapisać, jak zniesie to kocioł. Na jedno i drugie przebiegu nie starczy."
  },
  "PUSSR_sp_steam_s4a_a": {
   "src": "75f470ed9b",
@@ -262,6 +366,14 @@
  "pussr.303.t_b": {
   "src": "ba543c9d82",
   "text": "Ostatnia fabryczna kotłownia"
+ },
+ "pussr.303.d_a": {
+  "src": "8ac15ab0b2",
+  "text": "Elektrownia przechodzi pierwszą zimę. W mroźny wieczór, gdy całe miasto zapala światło, dyspozytor pokrywa szczyt zapotrzebowania nowym blokiem. Kotły rezerwowe stoją zimne, a zgromadzony dla nich węgiel dalej leży na składzie. Próby zakończone: blok energetyczny na parę nadkrytyczną jest gotów do produkcji seryjnej i na jego wzór można budować wielkie elektrownie."
+ },
+ "pussr.303.d_b": {
+  "src": "962ba06dee",
+  "text": "Elektrownia przechodzi pierwszą zimę. W mroźny poranek ślusarz otwiera zasuwę i para z elektrowni płynie do hal fabrycznych. Pod koniec zmiany robotnicy wygaszają ostatnią fabryczną kotłownię. Próby zakończone: elektrociepłownia na parę nadkrytyczną jest gotowa do produkcji seryjnej, a okręg przemysłowy dostaje z jednej elektrowni i prąd, i ciepło dla swoich hal."
  },
  "pussr.303.a": {
   "src": "e9c0f7e8a7",
@@ -295,6 +407,10 @@
   "src": "085fd17519",
   "text": "Klucze wydane, prądu brak"
  },
+ "PUSSR_sp_park_s1_desc": {
+  "src": "31c26f3fd9",
+  "text": "W poniedziałek do parku przyjadą pierwsi pracownicy. Dyrektor dostał protokół gotowości placu i pęk kluczy, lecz na miejscu okazało się, że prąd jest tylko w budynku administracji. Zakład uważa, że kabel do laboratoriów to sprawa miasta, a miasto – że to pozycja w kosztorysie zakładu. Jeśli nikt się nie wtrąci, przybyli uczeni i inżynierowie wejdą do ciemnych laboratoriów."
+ },
  "PUSSR_sp_park_s1_a": {
   "src": "43fa98d33e",
   "text": "Zbierz wszystkich w komitecie wykonawczym"
@@ -323,6 +439,10 @@
   "src": "7d389caa42",
   "text": "Rozmowa w palarni"
  },
+ "PUSSR_sp_park_s2_desc": {
+  "src": "5984c97c5e",
+  "text": "Inżynier z zakładu nr 34 poskarżył się w palarni uczonemu z instytutu na tuleję, którą robotnicy bez przerwy wymieniają. Uczony poprosił o zużytą część. Po tygodniu stali razem przy obrabiarce, po miesiącu nowa tuleja wciąż pracowała. Na seminarium najcenniejsze okazało się to, jak pracowali: rysunek i część – do laboratorium, uczony – na halę, sprawdzian – wspólnie."
+ },
  "PUSSR_sp_park_s2_a": {
   "src": "ddfb7add5f",
   "text": "Niech napiszą poradnik"
@@ -338,6 +458,10 @@
  "PUSSR_sp_park_s3": {
   "src": "d46947f0f5",
   "text": "Gławnieft sprzeciwia się"
+ },
+ "PUSSR_sp_park_s3_desc": {
+  "src": "043d94ad74",
+  "text": "Naukowcy Gławnieftu mają wynik w petrochemii i zainteresował się nim sąsiedni zakład. Termin pierwszej wspólnej próby jest już wyznaczony, gdy przychodzi telegram: \"Wstrzymać przekazywanie materiałów\". W zarządzie głównym boją się ujawnienia tajemnicy państwowej. Zakład jest gotów przyjąć warunki poufności, ale nikt nie ustalił, kto daje dopuszczenie specjaliście z zakładu i kto odpowiada za materiały."
  },
  "PUSSR_sp_park_s3_a": {
   "src": "51123eb994",
@@ -359,6 +483,10 @@
   "src": "68268cfc53",
   "text": "Czyje zadania trafią do planu?"
  },
+ "PUSSR_sp_park_s4_desc": {
+  "src": "8abc7dbf00",
+  "text": "W połowie pilotażu dyrektor ma na biurku dwie listy. Na pierwszej – zgłoszenia przedsiębiorstw: pod każdym podpis dyrektora zakładu i obietnica przeprowadzenia prób na wydziale. Na drugiej – notatki mieszanych zespołów uczonych i inżynierów, niektóre pisane odręcznie, bez jednej pieczątki. Właśnie tak zaczęła się historia z tuleją. Warsztat doświadczalny jest tylko jeden i czasu dla wszystkich nie starczy."
+ },
  "PUSSR_sp_park_s4_a": {
   "src": "20b36b8577",
   "text": "Połowę dla inicjatyw"
@@ -378,6 +506,10 @@
  "PUSSR_sp_park_s4a": {
   "src": "10562c89bb",
   "text": "Jedenaście podpisów"
+ },
+ "PUSSR_sp_park_s4a_desc": {
+  "src": "db85a3519c",
+  "text": "Instalacja stała bezczynnie, a pismo wędrowało po gabinetach, i oto jest odpowiedź: specjalista z zakładu dostaje dopuszczenie do próby. Na arkuszu jedenaście podpisów i dwa zwroty do poprawki. Sekretarka parku zachowała całą korespondencję i wie, na czyim biurku sprawa leżała najdłużej. Można z tego ułożyć tryb postępowania dla następnych parków. A można nie oglądać się za siebie i rzucić wszystkie siły na samą próbę."
  },
  "PUSSR_sp_park_s4a_a": {
   "src": "840d826aa9",
@@ -419,6 +551,14 @@
   "src": "c3381883dd",
   "text": "Pilotaż uznany za udany"
  },
+ "pussr.313.d_a": {
+  "src": "e4f5b2ca20",
+  "text": "Na odbiór zakład nr 34 przywiózł dwie tuleje – zużytą i tę, która przeszła próby. Obok leży podpisany przez Gławnieft tryb dopuszczenia. Komisja zabiera ze sobą poradnik o tym, jak zacząć wspólną pracę, i porozumienie o tym, jak doprowadzić ją do prób fabrycznych. Ostatni wiersz orzeczenia: nowym parkom zostawiać czas na propozycje własnych pracowników."
+ },
+ "pussr.313.d_b": {
+  "src": "42c3eba401",
+  "text": "Na odbiór zakład nr 34 przywiózł dwie tuleje – zużytą i tę, która przeszła próby. Obok leży podpisany przez Gławnieft tryb dopuszczenia. Komisja zabiera ze sobą poradnik o tym, jak zacząć wspólną pracę, i porozumienie o tym, jak doprowadzić ją do prób fabrycznych. Ostatni wiersz orzeczenia: do regulaminu parku dołączyć wzór umowy z przedsiębiorstwem."
+ },
  "pussr.313.a": {
   "src": "3a470bd463",
   "text": "Rozpowszechnić doświadczenie"
@@ -435,6 +575,10 @@
   "src": "a4dbc2bb1c",
   "text": "Zeszyt mostowca"
  },
+ "PUSSR_sp_prog_s1_desc": {
+  "src": "8b343e29c4",
+  "text": "Do instytutu przyjechał inżynier z biura projektującego mosty. Dla nowej linii powstaje kilka mostów i w każdym wariancie trzeba od nowa liczyć ugięcie belek przy różnych obciążeniach. Otwiera zeszyt: wzór zajmuje jedną linijkę, a obok dwanaście stron monotonnych rachunków. \"Skoro wasza maszyna tak szybko liczy, to czemu nie mogę po prostu dać jej tej linijki?\""
+ },
  "PUSSR_sp_prog_s1_a": {
   "src": "fd1ade80d8",
   "text": "Zeszyt i jeden przykład"
@@ -447,6 +591,10 @@
   "src": "3c9aab1586",
   "text": "Wzór na kartach perforowanych"
  },
+ "PUSSR_sp_prog_s2_desc": {
+  "src": "4038212898",
+  "text": "Operator wydziurkował wzór na kartach, ale pierwszy wynik nie zgodził się z zeszytem. Mostowiec i programista usiedli obok siebie i przeczytali zapis działanie po działaniu. Okazało się, że w zeszycie kreska ułamkowa obejmowała całe wyrażenie, a w zapisie maszynowym jego część wypadła poza nawias. Ustalili, jak jednoznacznie zapisywać takie wzory, i następny przebieg dał ten sam wynik co rachunek ręczny."
+ },
  "PUSSR_sp_prog_s2_a": {
   "src": "fa84a81ada",
   "text": "Przykład do poradnika"
@@ -458,6 +606,10 @@
  "PUSSR_sp_prog_s3": {
   "src": "00fc0700a4",
   "text": "Jedna talia czy dwie?"
+ },
+ "PUSSR_sp_prog_s3_desc": {
+  "src": "971d396203",
+  "text": "Na piątek biuro czeka na tabelę dla pierwszego mostu. Operator proponuje wydziurkować długość belki, jej przekrój i obciążenia wprost na kartach z programem: przy obecnym rysunku to najszybsza droga. Mostowiec przypomina, że wymiary drugiego mostu są jeszcze uściślane. Jeśli zaś oddzielić dane od programu, cały czas maszynowy do piątku pójdzie na wczytywanie liczb wejściowych."
  },
  "PUSSR_sp_prog_s3_a": {
   "src": "ae436f0b4c",
@@ -483,6 +635,10 @@
   "src": "883e64c147",
   "text": "Drugi most"
  },
+ "PUSSR_sp_prog_s3a_desc": {
+  "src": "d537a1b62f",
+  "text": "Przyszedł rysunek drugiego mostu: przęsło dłuższe niż w pierwszym. Operator zmienił długość na początku talii, ale bliżej końca została karta ze starym przekrojem. Maszyna wydrukowała schludną tabelę, w której połowa liczb dotyczy jednego mostu, a połowa drugiego. Błąd wychwycił sam mostowiec: dwie belki o różnym przekroju dały identyczne ugięcie."
+ },
  "PUSSR_sp_prog_s3a_a": {
   "src": "fbc5d2e7e7",
   "text": "Rozdzielić i przeliczyć"
@@ -494,6 +650,10 @@
  "PUSSR_sp_prog_s4": {
   "src": "8da3c1668e",
   "text": "Co drukować przy błędzie?"
+ },
+ "PUSSR_sp_prog_s4_desc": {
+  "src": "40fa1e2f79",
+  "text": "Dopóki programy pisali sami twórcy języka FORTRAN, wystarczał komunikat \"Stop\": programista pamiętał, który wiersz dziurkował przed obiadem. Teraz podręcznik ma trafić do biur konstrukcyjnych. O ostatnią serię prób ubiegają się dwa zespoły: jeden chce przyspieszyć obliczenia, drugi prosi o czas, żeby maszyna objaśniała inżynierowi jego błąd."
  },
  "PUSSR_sp_prog_s4_a": {
   "src": "6f74eb31a0",
@@ -519,6 +679,10 @@
   "src": "b927da1f8a",
   "text": "Błąd w komórce 0742"
  },
+ "PUSSR_sp_prog_s4a_desc": {
+  "src": "50aedee1d0",
+  "text": "Z obcego biura przychodzi telegram: \"Maszyna zgłasza błąd w komórce 0742. W naszym wzorze nie ma komórek. Co poprawić?\" Jeden z autorów języka FORTRAN przez telefon znajduje brakujący nawias. Nazajutrz dzwoni inne biuro, potem trzecie, a każde ma swoją komórkę. Przez tydzień twórcy tracą na takie rozmowy więcej czasu, niż zaoszczędzili na szybkich obliczeniach."
+ },
  "PUSSR_sp_prog_s4a_a": {
   "src": "6c5cabaf9a",
   "text": "Odpowiedź jak przez telefon"
@@ -530,6 +694,10 @@
  "pussr.323.t": {
   "src": "b899306004",
   "text": "Obliczenia bez autorów"
+ },
+ "pussr.323.d": {
+  "src": "869c656dfd",
+  "text": "Na odbiór zaproszono inżyniera z innego biura. Dostał podręcznik, miejsce przy dziurkarce i rysunek belki, którego twórcy jeszcze nie widzieli. Pierwszą talię maszyna zwróciła: w dwunastym wierszu brakuje nawiasu. Inżynier sam wydziurkował kartę od nowa. Potem komisja zmieniła obciążenie – wystarczyło wymienić jedną kartę z liczbą. Autorzy języka FORTRAN przez cały dzień nawet nie podeszli do pulpitu."
  },
  "pussr.323.a": {
   "src": "d57bc5115e",
@@ -546,6 +714,14 @@
  "PUSSR_sp_centre_s1_park": {
   "src": "c19a8c3dc5",
   "text": "Komu oddać nocną zmianę?"
+ },
+ "PUSSR_sp_centre_s1_desc": {
+  "src": "89e2e212ac",
+  "text": "Pierwsza maszyna przeszła sprawdzian na kontrolnej talii języka FORTRAN: obliczenie belki mostowej zgodziło się z zeszytem. Teraz dyspozytor ma prawdziwe zgłoszenia. Biuro turbinowe potrzebuje ośmiu godzin z rzędu. Technologowi z zakładu wystarczy dwadzieścia minut, ale odpowiedź musi być przed następnym wytopem – ze zgłoszeniem przyszedł prosto do dyspozytora. Jak dzielić czas maszynowy?"
+ },
+ "PUSSR_sp_centre_s1_park_desc": {
+  "src": "36c7cc4d8a",
+  "text": "Pierwsza maszyna przeszła sprawdzian na kontrolnej talii języka FORTRAN: obliczenie belki mostowej zgodziło się z zeszytem. Teraz dyspozytor ma prawdziwe zgłoszenia. Biuro turbinowe potrzebuje ośmiu godzin z rzędu. Technologowi z zakładu wystarczy dwadzieścia minut, ale odpowiedź musi być przed następnym wytopem – zgłoszenie przekazał przez znajomego inżyniera z parku. Jak dzielić czas maszynowy?"
  },
  "PUSSR_sp_centre_s1_a": {
   "src": "3a03515b44",
@@ -570,6 +746,10 @@
  "PUSSR_sp_centre_s2": {
   "src": "c10c3b0ffc",
   "text": "Telegram z Tomska"
+ },
+ "PUSSR_sp_centre_s2_desc": {
+  "src": "40c394782c",
+  "text": "Z Tomska przyszło pierwsze zdalne zlecenie. Nikt tam nie miał zamiaru wieźć talii przez pół kraju dla kilkudziesięciu liczb, więc dane przekazano telegraficznie. Centrum prosi o sprawdzenie siódmego wiersza. Tomsk odpowiada: \"Na naszym formularzu to wiersz ósmy\". Pół dnia schodzi na ustalenie, kto policzył nagłówek. Postanowiono przechowywać sprawdzone programy w centrum, każdy pod własnym numerem."
  },
  "PUSSR_sp_centre_s2_a": {
   "src": "0aed545cb8",
@@ -598,6 +778,10 @@
  "PUSSR_sp_centre_s3": {
   "src": "7e79634a7b",
   "text": "Druga maszyna"
+ },
+ "PUSSR_sp_centre_s3_desc": {
+  "src": "fe52a7d6ce",
+  "text": "Po pierwszych udanych obliczeniach kolejka urosła do dwóch tygodni i do hali przywieziono drugą maszynę. Energetyk chce sprawdzić, czy obiekt udźwignie dwie maszyny z chłodzeniem w godzinach fabrycznego szczytu. Kierownik zmiany pyta o co innego: \"Załóżmy, że obie działają. Kto decyduje, na którą trafi następna talia?\" Dopóki maszyna była jedna, taka zasada nie była potrzebna."
  },
  "PUSSR_sp_centre_s3_a": {
   "src": "0697fc072c",
@@ -635,6 +819,10 @@
   "src": "4e717e6e4c",
   "text": "Wieczorny szczyt"
  },
+ "PUSSR_sp_centre_s3a_desc": {
+  "src": "1f21d3f007",
+  "text": "Rano obie maszyny przeszły próbę. Wieczorem sąsiedni zakład ruszył pełną mocą i dyżurny musiał zatrzymać jedną z nich. Energetycy tydzień po tygodniu porównują wskazania centrum z grafikiem fabrycznych zmian. Z tych zapisków powstaje tabela, dzięki której można zawczasu obliczyć zasilanie i chłodzenie następnej hali maszyn."
+ },
  "PUSSR_sp_centre_s3a_a": {
   "src": "8dfb7d458e",
   "text": "Tabelę dla instytutów"
@@ -651,6 +839,10 @@
   "src": "56b2104baf",
   "text": "Dwie maszyny, jedna kolejka"
  },
+ "PUSSR_sp_centre_s3b_desc": {
+  "src": "225a0276c2",
+  "text": "Druga maszyna stoi wolna, ale nie może dokończyć obliczeń pierwszej: potrzebny jest wynik pośredni. A w punkcie przyjęć leżą trzy niezależne zlecenia. Dyspozytorzy zakładają kartę zlecenia i w praktyce sprawdzają, co można puścić od razu, a co musi poczekać. Teraz następna zmiana widzi, gdzie leży wynik pośredni i na której maszynie pracować dalej."
+ },
  "PUSSR_sp_centre_s3b_a": {
   "src": "dc8ab5c87b",
   "text": "Karta zlecenia na wszystkich zmianach"
@@ -662,6 +854,10 @@
  "PUSSR_sp_centre_s4": {
   "src": "f12a3c56f3",
   "text": "Kto przejmie maszynę o drugiej w nocy?"
+ },
+ "PUSSR_sp_centre_s4_desc": {
+  "src": "cf4057d0ec",
+  "text": "Laboratorium fizyki atomowej przysłało dużą serię pomiarów i maszyna już od kilku godzin je opracowuje. O drugiej w nocy nowa zmiana znajduje kartkę: \"Jeśli znowu zapali się druga lampka – wezwać Siemionowa\". Siemionow poszedł do domu. Nie wiadomo, która część tabeli jest sprawdzona i czy można zatrzymać maszynę do naprawy. Centrum wprowadza dziennik zmianowy."
  },
  "PUSSR_sp_centre_s4_a": {
   "src": "8f525f60b8",
@@ -691,6 +887,10 @@
   "src": "e276deee0e",
   "text": "Zlecenie z innego miasta"
  },
+ "pussr.333.d": {
+  "src": "99e78b9e36",
+  "text": "Komisja przeprowadza zwykłe zlecenie od zgłoszenia do odpowiedzi bez udziału dyrektora. Tomsk telegrafuje numer programu w języku FORTRAN i nowe dane. Dyspozytor potwierdza przyjęcie i wyznacza czas według zasad centrum. Nocna zmiana przejmuje zadanie od wieczornej na podstawie dziennika. Tabela dociera o obiecanej godzinie, a Tomsk odpowiada: \"Ponowne przesyłanie danych zbędne\"."
+ },
  "pussr.333.a": {
   "src": "715281179a",
   "text": "Przyjąć centrum do użytku"
@@ -707,6 +907,10 @@
   "src": "5a939cd1ed",
   "text": "Ile form potrzebuje jeden dom?"
  },
+ "PUSSR_sp_urban_s1_desc": {
+  "src": "25840ba925",
+  "text": "Na biurku leningradzkich inżynierów leżą projekty domu mieszkalnego, żłobka i przychodni. Nawet biegi schodów mają w nich trzy różne wymiary i wytwórnia prefabrykatów musiałaby za każdym razem zmieniać formy. Inżynierowie proponują jednolity szereg wymiarów dla stropów, schodów i otworów okiennych. Próbna partia z tych samych form pasowała i do domu, i do przychodni."
+ },
  "PUSSR_sp_urban_s1_a": {
   "src": "082ce31840",
   "text": "Zamów domy dla kwartału"
@@ -722,6 +926,10 @@
  "PUSSR_sp_urban_s2": {
   "src": "50d3426920",
   "text": "Dom odebrany. Kto wyda klucze?"
+ },
+ "PUSSR_sp_urban_s2_desc": {
+  "src": "e6b3e5908e",
+  "text": "Pierwszy dom zmontowano przed terminem. Trust przedstawił protokół odbioru, zakład wywiesił listę rodzin do przeprowadzki. Ale sieć ciepłownicza odda swój odcinek dopiero w przyszłym miesiącu, a zarząd tramwajów zamówi wagony dopiero, gdy dostanie dane o nowych mieszkańcach. Każda instytucja wykonuje własny plan, a kluczy nie ma komu wydać. Ktoś musi odpowiadać za datę zasiedlenia."
  },
  "PUSSR_sp_urban_s2_a": {
   "src": "ce20171410",
@@ -751,6 +959,10 @@
   "src": "c1b180f547",
   "text": "Poniedziałek, siódma rano"
  },
+ "PUSSR_sp_urban_s3_desc": {
+  "src": "2c40cf22a9",
+  "text": "Każda służba z osobna przeszła próby i sztab zezwolił na próbne zasiedlenie. W poniedziałek spadł pierwszy śnieg. Rodzice najpierw wiozą dzieci do żłobka z dala od trasy i wielu dwa razy wsiada do tego samego tramwaju. W tym samym półgodzinnym oknie rośnie pobór wody, pompownia ciągnie więcej prądu. Do południa obciążenie wraca do normy, ale pierwsza zmiana już się spóźniła."
+ },
  "PUSSR_sp_urban_s3_a": {
   "src": "1e4952e60b",
   "text": "Cofnąć opinię"
@@ -762,6 +974,10 @@
  "PUSSR_sp_urban_s4": {
   "src": "f73fbda1bb",
   "text": "Którędy poprowadzić drugą ulicę?"
+ },
+ "PUSSR_sp_urban_s4_desc": {
+  "src": "56cc7a9f5e",
+  "text": "Na makiecie inżynierowie śledzą drogę jednej rodziny: dom, żłobek, zakład, sklep, dom. Widać, że żłobek przy przystanku odciąży tramwaj szybciej niż dodatkowy wagon. Ale mieszkań nie można przysunąć pod samą bramę zakładu: obok odlewnia, bocznica towarowa i dym z kotłowni. Zespół przygotowuje dwa typowe plany: miasto wzdłuż tramwaju albo ośrodek mieszkalny przy każdym zakładzie."
  },
  "PUSSR_sp_urban_s4_a": {
   "src": "0d92c8ef14",
@@ -807,6 +1023,10 @@
   "src": "bb8b9bbbe9",
   "text": "Do kogo dzwonić po odbiorze?"
  },
+ "PUSSR_sp_urban_s5_desc": {
+  "src": "f2563da6cc",
+  "text": "Dzielnica przetrwała powtórny zimowy sprawdzian. Przed rozwiązaniem sztabu dyspozytor zadaje proste pytanie: \"W przyszłym roku oddadzą jeszcze dwa domy. Kto zauważy, że zapas pompowni się wyczerpał, i kto zdąży zamówić nową?\" Paszport obciążeń dzielnica będzie mieć tak czy inaczej. Zostaje rozstrzygnąć, kto będzie go prowadzić i odpowiadać za dzielnicę, gdy odejdą budowniczowie."
+ },
  "PUSSR_sp_urban_s5_a": {
   "src": "0c5f9638cc",
   "text": "Miejska dyspozytornia"
@@ -839,6 +1059,14 @@
   "src": "fe7d9e6604",
   "text": "Miasto poza leningradzkim planem"
  },
+ "pussr.343.d_a": {
+  "src": "9ad35f3228",
+  "text": "Do odbioru wybrano inne miasto, w którym rozbudowuje się zakład. Miejscowi inżynierowie mają sami zdecydować, ile rodzin przyjmą i co zamówić najpierw. Ich odpowiedź to plan etapowy: ile domów zasiedlić od razu, przed którym etapem przedłużyć trasę tramwaju, które sekcje zakład może robić już teraz. Załączono zestawienie materiałów, sprawdzenie zimowego szczytu i nazwisko osoby odpowiedzialnej."
+ },
+ "pussr.343.d_b": {
+  "src": "31b583a179",
+  "text": "Do odbioru wybrano inne miasto, w którym rozbudowuje się zakład. Miejscowi inżynierowie mają sami zdecydować, ile rodzin przyjmą i co zamówić najpierw. Ich odpowiedź to miejsce na mapie, z którego przychodnia i szkoła obsłużą od razu dwa osiedla, a dzieci nie będą musiały przechodzić przez bocznicę towarową. Załączono zestawienie materiałów, sprawdzenie zimowego szczytu i nazwisko osoby odpowiedzialnej."
+ },
  "pussr.343.a": {
   "src": "0bef05a034",
   "text": "Doświadczenie dla miast Związku"
@@ -851,6 +1079,10 @@
   "src": "f5af1018e8",
   "text": "Rodzina w czterech rejestrach"
  },
+ "PUSSR_sp_health_s1_desc": {
+  "src": "78bde355cd",
+  "text": "Do Moskwy przyjeżdża rodzina. Córkę zapisują do żłobka, matka przechodzi badania przed pójściem do pracy w zakładzie, ojca po urazie przyjmuje przychodnia, babcię lekarz odwiedza w domu. Wszystkie cztery rejestry są prowadzone sumiennie. Ale gdy rodzina przenosi się z hotelu robotniczego do nowej dzielnicy, lekarz rejonowy musi wszystkiego dowiadywać się od nowa. Lekarze proponują kartę, która pójdzie za człowiekiem."
+ },
  "PUSSR_sp_health_s1_a": {
   "src": "7db4bfd390",
   "text": "Założyć jedną kartę"
@@ -862,6 +1094,10 @@
  "PUSSR_sp_health_s2": {
   "src": "67c20b93f6",
   "text": "Przed chorobą, a nie po zmianie"
+ },
+ "PUSSR_sp_health_s2_desc": {
+  "src": "9ba22df8f7",
+  "text": "Lekarz zakładowy zauważył, że robotnicy z wydziału szlifierskiego z miesiąca na miesiąc przychodzą z tymi samymi skargami. Pielęgniarka rejonowa ustaliła, że rodziny z nowego osiedla opuszczają szczepienia: przychodnia przyjmuje akurat wtedy, gdy rodzice są w pracy. Klaster ma na razie jedną nową brygadę wyjazdową. Komu dać jej pierwszy stały grafik – zakładowi czy osiedlu?"
  },
  "PUSSR_sp_health_s2_a": {
   "src": "b2bb0f5acd",
@@ -903,6 +1139,14 @@
   "src": "2b5ec7775b",
   "text": "Według sprawozdania wszyscy zaszczepieni"
  },
+ "PUSSR_sp_health_s3_desc": {
+  "src": "92d53132d6",
+  "text": "Rejon zameldował o wykonaniu planu szczepień, a po kilku tygodniach szpital dziecięcy donosi o ognisku choroby w nowych domach. Że dzieje się coś złego, pierwszy widzi lekarz zakładowy: wśród chorych są dzieci niedawno przyjętych robotników. Na liście przychodni ich dom jest jeszcze w budowie, a według wykazu zasiedlenia mieszkają w nim dziesiątki rodzin. Sprawozdanie wycofano. Jak pomóc ludziom teraz?"
+ },
+ "PUSSR_sp_health_s3_district_desc": {
+  "src": "9460164674",
+  "text": "Rejon zameldował o wykonaniu planu szczepień, a po kilku tygodniach szpital dziecięcy donosi o ognisku choroby w nowych domach. Że dzieje się coś złego, pierwsza widzi pielęgniarka rejonowa: cały nowy dom nie należy do żadnego obwodu lekarskiego. Na liście przychodni jest jeszcze w budowie, a według wykazu zasiedlenia mieszkają w nim dziesiątki rodzin. Sprawozdanie wycofano. Jak pomóc ludziom teraz?"
+ },
  "PUSSR_sp_health_s3_a": {
   "src": "0ca05f6aa9",
   "text": "Brygadę do kwartału"
@@ -931,6 +1175,10 @@
   "src": "7a77841fe2",
   "text": "Dom, którego nie ma w spisach"
  },
+ "PUSSR_sp_health_s4_desc": {
+  "src": "839ee9d1af",
+  "text": "Komisja wybrała inny rejon, gdzie domy robotnicze dopiero zaczynają się zapełniać. Teraz pielęgniarka dostaje wykaz w dniu wydania kluczy. Po tygodniu wie, kto już był na wizycie, a do kogo trzeba zajść. Rodzicom pracującym na różne zmiany wyznacza się przyjęcia wieczorem, do starszej sąsiadki przychodzi lekarz. Po miesiącu komisja bierze na chybił trafił adres i pielęgniarka znajduje tę rodzinę w kartotece."
+ },
  "PUSSR_sp_health_s4_a": {
   "src": "f68444f82f",
   "text": "Zasady dla innych miast"
@@ -942,6 +1190,10 @@
  "PUSSR_sp_health_s5": {
   "src": "88a6688cc9",
   "text": "Dokąd wieźć chorego?"
+ },
+ "PUSSR_sp_health_s5_desc": {
+  "src": "978f99e3b0",
+  "text": "Wieczorem z przedmieścia ktoś wzywa pogotowie. Brygada wiezie chorego do szpitala centralnego i dopiero u drzwi dowiaduje się, że potrzebny oddział jest przepełniony, choć w sąsiednim szpitalu rejonowym było miejsce. Tymczasem w centralnej rejestracji czekają ludzie, którzy przejechali przez całe miasto na zwykłą wizytę kontrolną. Kto powinien wiedzieć, gdzie mogą przyjąć pacjenta?"
  },
  "PUSSR_sp_health_s5_a": {
   "src": "98276fcb7c",
@@ -975,6 +1227,14 @@
   "src": "a41ade4fc3",
   "text": "Kogo naprawdę wyleczono?"
  },
+ "pussr.353.d_a": {
+  "src": "c28339843c",
+  "text": "Przy odbiorze dwie kliniki pokazują znakomite sprawozdania, ale jedna wpisuje diagnozę przy przyjęciu, a druga – przy wypisie. Czy człowiek po miesiącu wrócił z tą samą skargą, obie dowiadują się przypadkiem. Klaster zakłada wspólny spis chorób i rejestr wyników leczenia. Do orzeczenia komisji trafia wydział fabryczny, w którym po zmianie warunków pracy ludzie zaczęli rzadziej chorować."
+ },
+ "pussr.353.d_b": {
+  "src": "54399b1631",
+  "text": "Przy odbiorze dwie kliniki pokazują znakomite sprawozdania, ale jedna wpisuje diagnozę przy przyjęciu, a druga – przy wypisie. Czy człowiek po miesiącu wrócił z tą samą skargą, obie dowiadują się przypadkiem. Klaster zakłada wspólny spis chorób i rejestr wyników leczenia. Do orzeczenia komisji trafia osiedle, w którym lekarz widzi dzieci, zanim trafią do szpitala."
+ },
  "pussr.353.a": {
   "src": "ed29a7de29",
   "text": "Przyjąć klaster do użytku"
@@ -995,6 +1255,10 @@
   "src": "6bbb231420",
   "text": "Buduje maszyny liczące i wie, gdzie budować dla nich domy."
  },
+ "PUSSR_scientist_trait_cybernetician_tt": {
+  "src": "69d47d3cb7",
+  "text": "Gdy prowadzi projekt lub pracuje w ośrodku doświadczalnym:\n$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!"
+ },
  "modifier_production_speed_PUSSR_computing_centre_factor": {
   "src": "a6a0da0050",
   "text": "Tempo budowy §Ycentrów obliczeniowych§!"
@@ -1010,5 +1274,9 @@
  "PUSSR_science_infrastructure": {
   "src": "ced0f09323",
   "text": "Infrastruktura społeczno-gospodarcza"
+ },
+ "PUSSR_science_infrastructure_desc": {
+  "src": "cb3948a6ea",
+  "text": "Zużycie energii przez budynki rozwoju społeczno-gospodarczego, premia za sąsiedztwo parków współpracy naukowo-technicznej z centrami obliczeniowymi oraz praca Siergieja Lebiediewa. Przeliczane raz na dobę."
  }
 }

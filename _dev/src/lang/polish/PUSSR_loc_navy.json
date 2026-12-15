@@ -1,15 +1,51 @@
 {
+ "PUSSR_expand_the_red_fleet_desc": {
+  "src": "76443e2451",
+  "text": "Marynarka wojenna zawsze była wierną podporą rewolucji, lecz ciężkie lata wojny domowej i powojennej ruiny zostawiły nas daleko w tyle za czołowymi potęgami morskimi. Teraz, wsparty na okrzepłym przemyśle socjalistycznym, Związek Radziecki przystępuje do wielkiego programu budowy okrętów, który ma przemienić Robotniczo-Chłopską Flotę Czerwoną w groźną siłę oceaniczną, zdolną bronić morskich granic Ojczyzny."
+ },
  "PUSSR_rebuild_the_far_eastern_fleet": {
   "src": "0216c973bf",
   "text": "Odbudowa Floty Pacyfiku"
+ },
+ "PUSSR_rebuild_the_far_eastern_fleet_desc": {
+  "src": "437e9d1cd5",
+  "text": "Floty Bałtycka i Czarnomorska dochowały wierności rewolucji, lecz trzon dawnej Floty Pacyfiku biali admirałowie uprowadzili w czasie wojny domowej na emigrację. Brak przestarzałych okrętów obrócimy jednak w nasz największy atut: przy wsparciu zaproszonych specjalistów z zagranicy rozbudujemy stocznie Dalekiego Wschodu, z których pochylni zejdzie zupełnie nowa, nowoczesna flota uderzeniowa, zbudowana według przodujących projektów, by panować na Pacyfiku."
  },
  "PUSSR_naval_projects_directorate": {
   "src": "09239e4d8b",
   "text": "Zarząd Główny Projektów Morskich"
  },
+ "PUSSR_naval_projects_directorate_desc": {
+  "src": "47a554dd41",
+  "text": "Okręty buduje się latami, a projektuje jeszcze dłużej, a rozproszone biura konstrukcyjne wykonują tę samą pracę podwójnie. Zbierzemy je pod jednym dachem i stworzymy w Sewastopolu ośrodek, w którym będą sprawdzane nowe pomysły floty, a admirałowie szybciej opanują nową doktrynę."
+ },
+ "PUSSR_naval_projects_tt": {
+  "src": "ec06a2a9f7",
+  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! zmieni się: \nWzrost biegłości w doktrynie morskiej: §G+10%§!\n"
+ },
+ "PUSSR_navy_facility_sevastopol_tt": {
+  "src": "e49137f871",
+  "text": "W Sewastopolu powstaje §Yośrodek inżynierii morskiej§!, o ile nie ma tam innego ośrodka\n"
+ },
  "PUSSR_floating_airfields_doctrine": {
   "src": "3a9f8aa624",
   "text": "Doktryna pływających lotnisk"
+ },
+ "PUSSR_floating_airfields_doctrine_desc": {
+  "src": "3b18f74353",
+  "text": "Lotniskowiec przestaje być okrętem pomocniczym floty liniowej: sam staje się lotniskiem, które można wysłać tam, gdzie nie ma ani jednego pasa startowego. Potrzeba przestronniejszych pokładów, a stocznie muszą nauczyć się budować takie okręty szybciej i taniej."
+ },
+ "PUSSR_vladimir_lenin_tt": {
+  "src": "8a22101b54",
+  "text": "Stocznie kładą stępki pod §Y2§! ciężkie okręty typu §YVladimir Lenin§! (gotowość §Y65%§!), z użyciem najlepszych zbadanych technologii\n"
+ },
+ "PUSSR_karl_marx_tt": {
+  "src": "afde09ad43",
+  "text": "Stocznie kładą stępki pod §Y2§! lotniskowce typu §YKarl Marx§! (gotowość §Y65%§!) według projektu §YCKB-4§!\n"
+ },
+ "PUSSR_floating_airfields_tt": {
+  "src": "66680a5169",
+  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! zmieni się: \n§YLotniskowce§!: £GFX_production_cost Koszt produkcji: §G-10%§! \nPojemność pokładu lotniskowca: §G+10§!\n"
  },
  "PUSSR_tskb4_organization": {
   "src": "4919c6bc06",
@@ -22,6 +58,10 @@
  "PUSSR_mio_trait_escort_series": {
   "src": "c23dc9e0e4",
   "text": "Seryjna budowa okrętów eskorty"
+ },
+ "PUSSR_rf_line_carrier": {
+  "src": "1efd4bc7e2",
+  "text": "§YLotniskowce§!: £GFX_production_cost Koszt produkcji: §G-10%§!\nPojemność pokładu lotniskowca: §G+10§!"
  },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
@@ -43,9 +83,17 @@
   "src": "4d144b2254",
   "text": "Marynarka wojenna"
  },
+ "PUSSR_navy_category_desc": {
+  "src": "594cbfab9e",
+  "text": "Stocznie, biura konstrukcyjne i sztaby pracują nad tym, by nasza flota umiała robić więcej niż jedną rzecz naraz."
+ },
  "PUSSR_diversify_navy": {
   "src": "958464b537",
   "text": "Dywersyfikacja floty"
+ },
+ "PUSSR_diversify_navy_desc": {
+  "src": "486b3efe64",
+  "text": "Koszt: 50 siły politycznej i 50 doświadczenia marynarki. Po 90 dniach będzie można wybrać zarówno cel \"$SOV_surface_warfare$\", jak i cel \"$SOV_submarine_warfare$\"."
  },
  "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
   "src": "4360d4a85b",
@@ -54,6 +102,10 @@
  "PUSSR_pacific_expansion": {
   "src": "727bbee0d6",
   "text": "Ekspansja na Pacyfiku"
+ },
+ "PUSSR_pacific_expansion_desc": {
+  "src": "f8fe9f87a2",
+  "text": "Odrodzona Flota Pacyfiku musi umieć zapuszczać się daleko od swoich baz. Nauczymy ją pływać szybciej i dalej, by radziecką banderę widziano na wszystkich wodach Pacyfiku."
  },
  "SOV_PUSSR_alexey_krylov": {
   "src": "39d80269d5",

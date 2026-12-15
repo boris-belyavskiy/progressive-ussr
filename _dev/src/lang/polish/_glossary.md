@@ -122,7 +122,7 @@ kosztuje …», «… zostaje doradcą»). Куски скрипта (`[...]`, `
 | бронебойность / прорыв (в бою) | przebicie pancerza / przełamanie | ваниль |
 | прогресс прорыва (в науке) | postęp przełomu | ваниль |
 | взаимодействие родов войск | wojska połączone | ваниль |
-| доктрины (Маневренная война / Превосходство огневой мощи / Массированный штурм / Большой план операции) | Wojna mobilna / Przewaga ogniowa / Zmasowany atak / Wielki plan operacji | ваниль / наш |
+| доктрины (Маневренная война / Превосходство огневой мощи / Массированный штурм / Большой план операции) | Wojna mobilna / Przewaga ogniowa / Zmasowany atak / Plan wielkiej bitwy | ваниль |
 | учения по … методике | manewry metodą brytyjską (amerykańską, niemiecką, japońską) | наш |
 | военная игра | gra wojenna | ваниль |
 | колхозы / совхозы | kołchozy / sowchozy | наш |
@@ -151,6 +151,42 @@ kosztuje …», «… zostaje doradcą»). Куски скрипта (`[...]`, `
 | пятилетка | plan pięcioletni | ваниль |
 | Транссиб | Kolej Transsyberyjska | наш |
 | города | Murmańsk, Wołchow, Chabarowsk, Brack, Tannu-Tuwa, Buriacja, Ułan Bator, Krasnojarsk, Irkuck, Czyta, Birobidżan, Taszkient, Ałma-Ata, Omsk, Semipałatyńsk, Aszchabad, Onega, Tomsk | ваниль |
+
+## Дополнено после перевода порций (15.12.2026; слова из отчётов переводчиков)
+
+| По-русски | Перевод | Откуда или почему так |
+|---|---|---|
+| партийное просвещение / аттестация | oświata partyjna / atestacja | наш |
+| обком | komitet obwodowy | наш |
+| народная поддержка | poparcie ludu | наш |
+| счётная комиссия | komisja skrutacyjna | наш |
+| гражданский рейтинг | ranking obywatelski | как в названии фокуса |
+| подвергнуть чистке | objąć czystką | наш |
+| освоение доктрины / прирост освоения | biegłość w doktrynie / wzrost biegłości | ваниль |
+| главная / второстепенная доктрина | wielka doktryna / doktryna dodatkowa | ваниль |
+| скорость пополнения | szansa wsparcia | ваниль (так в польской игре) |
+| узел снабжения | punkt zaopatrzenia | ваниль |
+| Наркомат обороны | Komisariat Ludowy Obrony | ваниль |
+| «Красные» / «Синие» (манёвры) | "Czerwoni" / "Niebiescy" | наш |
+| разбор (учений) | omówienie | наш |
+| Приморье / Приамурье / Албазино / Кызыл | Kraj Nadmorski / Przyamurze / Ałbazino / Kyzył | наш |
+| созыв / комитеты Верховного Совета | kadencja / komisje Rady Najwyższej | наш |
+| народное хозяйство / хозрасчет | gospodarka narodowa / rozrachunek gospodarczy | наш |
+| лот (аукцион) | pakiet | наш |
+| вместимость палубы | pojemność pokładu | ваниль |
+| ассоциированный член | członek stowarzyszony | наш |
+| пакт о ненападении / проход войск / цель войны | pakt o nieagresji / prawo przemarszu / cel wojenny | ваниль / наш |
+| вкладка решений | zakładka decyzji | наш |
+| скорость исследований / темпы исследований | Szybkość rozwoju | ваниль (так игра называет модификатор) |
+| Академии наук СССР | Radziecka Akademia Nauk | ваниль |
+| палата Профессионалов / Совет Веры | Izba Profesjonalistów / Rada Wiary | наш |
+| приёмка / заключение комиссии / порядок допуска | odbiór / orzeczenie / tryb dopuszczenia | наш |
+| методичка / руководство к программе / перфоратор / цех | poradnik / podręcznik / dziurkarka / wydział | наш |
+| участковый / врачебный участок | lekarz rejonowy / obwód lekarski | наш |
+| район (здравоохранение / город) | rejon / dzielnica | наш |
+| эксп. комплекс морской / наземной войны | ośrodek inżynierii morskiej / ośrodek doświadczalny wojsk lądowych | ваниль |
+| топливное хранилище | zbiornik paliwowy | ваниль |
+| паропровод / пилотный запуск / прогон / сверхкритические параметры | rurociąg parowy / rozruch pilotażowy / przebieg / parametry nadkrytyczne | наш |
 
 ## Решения Бориса для польского (15.12.2026, Д-388, Д-389)
 
