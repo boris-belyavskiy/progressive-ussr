@@ -1851,6 +1851,37 @@ def main():
         for group, detail in TR.row_flags(key, TR.unesc(ru_rows[key][1]), TR.unesc(raw)):
             if group in ('cyr', 'empty', 'pieces', 'colour', 'newline'):
                 err(f'english text {key} (localisation/{loc_file}:{line_no}): {TR.GROUPS[group]}' + (f' ({detail})' if detail else ''))
+    # the text lines of two hidden ideas (14.12.2026): the spirits "Soviet Air Force" and "Red Fleet" show the discount of the
+    # aircraft (focus 77) and of the carriers (focus 106) as a text, because a dynamic modifier cannot hold a bonus of equipment.
+    # The text is written by hand, so its numbers must be those of the idea (a changed idea with an old text would lie)
+    hidden_ideas = {}
+    for p, tree in ours('common/ideas').items():
+        for cat, o, body, l in first(tree, 'ideas', []):
+            if cat == 'hidden_ideas' and isinstance(body, list):
+                hidden_ideas.update({idea: b2 for idea, o2, b2, l2 in body if isinstance(b2, list)})
+
+    def idea_values(idea, field):
+        if idea not in hidden_ideas:
+            err(f'hidden idea {idea} is not found: its text line in the spirit must show its numbers')
+            return set()
+        return {float(v) for k, o, v, l in walk(first(hidden_ideas[idea], 'equipment_bonus', [])) if k == field}
+
+    deck_step = re.search(r'\bCARRIER_SIZE_STAT_INCREMENT\s*=\s*(\d+)', read(os.path.join(game, 'common', 'defines', '00_defines.lua')))
+    deck_step = int(deck_step.group(1)) if deck_step else 10
+    shown = {'PUSSR_air_line_production': [], 'PUSSR_rf_line_carrier': []}
+    for idea, key, field, make in (('PUSSR_air_production_ns', 'PUSSR_air_line_production', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
+                                   ('PUSSR_navy_carrier_ns', 'PUSSR_rf_line_carrier', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
+                                   ('PUSSR_navy_carrier_ns', 'PUSSR_rf_line_carrier', 'carrier_size', lambda v: f'§G{round(v * deck_step):+d}§!')):
+        values = idea_values(idea, field)
+        if len(values) != 1:
+            err(f'{idea}: the {field} of the equipment bonus must be one number (the text line {key} shows it), found {sorted(values)}')
+        else:
+            shown[key].append(make(next(iter(values))))
+    for lang in ('russian', 'english'):
+        for key, parts in shown.items():
+            for part in parts:
+                if part not in loc[lang].get(key, ''):
+                    err(f'loc {lang}: {key} must show {part} (the hidden idea gives it, the text line is written by hand)')
     generated = re.compile(r'^PUSSR_(ch_\d+|key_\d+|macro_[a-z_]+)$')  # picked by generated scripts
     unused = sorted(k for k in loc['russian']
                     if k not in need and k not in replaced and not k.endswith('_desc') and not generated.match(k))
