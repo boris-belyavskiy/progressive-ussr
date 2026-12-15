@@ -20,7 +20,7 @@
   "text": "Privatización de la industria mediana"
  },
  "PUSSR_privatise_medium_property_desc": {
-  "src": "158b416edb",
+  "src": "2a552a44ff",
   "text": "Privatizaremos las empresas medianas y permitiremos que los propietarios privados creen otras nuevas de ese tamaño. Toda empresa mediana, incluidas las estatales, deberá tener comités de fábrica."
  },
  "PUSSR_abolish_kolkhozes": {
@@ -36,7 +36,7 @@
   "text": "Reorganizar el Gosplan"
  },
  "PUSSR_reorganise_gosplan_desc": {
-  "src": "3acf34493e",
+  "src": "fbf05c505e",
   "text": "Durante los dos primeros planes quinquenales, el Gosplan fijó el plan de todas las empresas de la economía. Con el paso a la nueva forma de economía socialista, su tarea es prever los resultados de las empresas, modelar los efectos de las reformas que se introduzcan y de los planes de los organismos estatales, elaborar planes de inversión estatal y determinar los efectos que deben lograr los impuestos y las subvenciones para alcanzar los objetivos de desarrollo económico y social fijados por el Politburó."
  },
  "PUSSR_auction_ownership": {
@@ -44,8 +44,8 @@
   "text": "Propiedad por subasta e impuestos"
  },
  "PUSSR_auction_ownership_desc": {
-  "src": "8661a7e4e9",
-  "text": "La tierra no se puede comprar, pero sí arrendar. Toda la propiedad privada comercial y todos los arrendamientos de tierras estarán sometidos a subasta de forma permanente. El propietario (y el arrendatario de la tierra) agrupa la propiedad en un único lote y fija su precio. Sobre ese precio se calcula el impuesto estatal, y cualquiera puede presentar una oferta para adquirir el lote al precio fijado. El propietario (y el arrendatario) estará obligado a vender el lote al precio declarado o a subirlo. Las pequeñas parcelas familiares y los pequeños negocios quedan exentos de la subasta: así protegeremos a los ciudadanos corrientes y garantizaremos una tributación justa de los capitalistas."
+  "src": "728400c3f7",
+  "text": "La tierra no se puede comprar, pero sí arrendar. Toda la propiedad privada comercial y todos los arrendamientos de tierras estarán sometidos a subasta de forma permanente. El propietario (o el arrendatario de la tierra) agrupa la propiedad en un único lote y fija su precio. Sobre ese precio se calcula el impuesto estatal, y cualquiera puede presentar una oferta para adquirir el lote al precio fijado. El propietario (o el arrendatario) estará obligado a vender el lote al precio declarado o a subirlo. Las pequeñas parcelas familiares y los pequeños negocios quedan exentos de la subasta: así protegeremos a los ciudadanos corrientes y garantizaremos una tributación justa de los capitalistas."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
@@ -100,7 +100,7 @@
   "text": "Privatización de la gran industria"
  },
  "PUSSR_privatise_large_industry_desc": {
-  "src": "2166c110eb",
+  "src": "3476724ade",
   "text": "Nuestra economía nacional se ha fortalecido mucho y los métodos de gestión han demostrado su eficacia. Ha llegado el momento de privatizar la gran industria. En cada gran empresa rigen los mismos requisitos: deberá tener comités de fábrica y repartir parte de los beneficios entre sus trabajadores. Además, el Estado conserva, a través del ministerio competente, una participación en cada gran empresa, con derecho de voto y de veto en su consejo de administración. Por supuesto, algunas empresas estratégicas y secretas seguirán bajo el control total del Estado."
  },
  "PUSSR_hydropower": {

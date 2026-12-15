@@ -39,7 +39,7 @@ SECTIONS = [
                                                                                                                     'Industry'),
         ('PUSSR_privatise_medium_property_desc',
          'Мы приватизируем средние предприятия и позволим частным владельцам создавать новые предприятия среднего '
-         'размера. Каждое среднее предприятие обязано иметь фабричные комитеты, включая государственные.',
+         'размера. Каждое среднее предприятие, включая государственные, обязано иметь фабричные комитеты.',
          'We will privatize medium-sized enterprises and let private owners found new ones of that size. Every '
          'medium-sized enterprise, state-owned ones included, must have factory committees.'),
         ('PUSSR_abolish_kolkhozes', 'Упразднение колхозов', 'Abolish the Collective Farms'),
@@ -55,25 +55,25 @@ SECTIONS = [
          'will raise the productivity of labor and help to defeat hunger for good.'),
         ('PUSSR_reorganise_gosplan', 'Реорганизовать Госплан', 'Reorganize Gosplan'),
         ('PUSSR_reorganise_gosplan_desc',
-         'Первые две Пятилетки Госплан определял планы для всех предприятий в экономике. С переходом к новой форме '
+         'Первые две пятилетки Госплан определял планы для всех предприятий в экономике. С переходом к новой форме '
          'социалистической экономики его задача – прогнозировать результаты деятельности предприятий, '
-         'моделировать эффекты от вводимых реформ и планов гос. учреждений, а также разрабатывать планы '
-         'государственного инвестирования, определять целевые эффекты налогов и субсидий для достижения целевых '
+         'моделировать эффекты от вводимых реформ и планов государственных учреждений, а также разрабатывать планы '
+         'государственного инвестирования, определять, какой эффект должны давать налоги и субсидии для достижения целевых '
          'показателей экономического и социального развития, заданных Политбюро.',
          'During the first two Five-Year Plans Gosplan set the plan of every enterprise in the economy. In the new '
          'socialist economy its task is to forecast what enterprises will achieve, to model the effects of reforms '
-         'and of the plans of state bodies, to draw up plans of state investment and to set the taxes and '
-         'subsidies needed to reach the economic and social goals set by the Politburo.'),
+         'and of the plans of state bodies, to draw up plans of state investment and to decide what effect '
+         'taxes and subsidies should have to reach the economic and social goals set by the Politburo.'),
         ('PUSSR_national_academies', '$SOV_national_academies_of_sciences$', '$SOV_national_academies_of_sciences$'),
         ('PUSSR_national_academies_desc', '$SOV_national_academies_of_sciences_desc$',
          '$SOV_national_academies_of_sciences_desc$'),
         ('PUSSR_auction_ownership', 'Аукционное владение и налогообложение', 'Auction Ownership and Taxation'),
         ('PUSSR_auction_ownership_desc',
          'Землю нельзя покупать, но можно арендовать. Вся коммерческая частная собственность и вся аренда земли '
-         'будут постоянно находиться в состоянии аукциона. Собственник (и арендатор земли) комбинирует '
+         'будут постоянно находиться в состоянии аукциона. Собственник (или арендатор земли) комбинирует '
          'собственность в единый лот и назначает цену. По этой цене рассчитывается государственный налог, а любой '
-         'желающий может подать заявку на выкуп лота по установленной цене. Собственник (и арендатор земли) будет '
-         'обязан либо продать лот по заявленной цене, либо увеличить стоимость. Исключение для аукциона '
+         'желающий может подать заявку на выкуп лота по установленной цене. Собственник (или арендатор земли) будет '
+         'обязан либо продать лот по заявленной цене, либо увеличить стоимость. Исключение из аукциона '
          'составят малые подсобные хозяйства и предприятия – так мы защитим простых граждан и обеспечим '
          'справедливое налогообложение капиталистов.',
          'Land cannot be bought, only leased. All commercial private property and every lease of land will be up '
@@ -156,8 +156,8 @@ SECTIONS = [
         ('PUSSR_privatise_large_industry_desc',
          'Наше народное хозяйство сильно окрепло, методы управления подтвердили свою эффективность. Пришло время '
          'приватизировать крупную промышленность. На каждом крупном предприятии действуют те же требования к '
-         'наличию фабричных комитетов и распределению части прибыли среди работников. Также у государства по '
-         'профильным министерствам сохраняется доля в каждом крупном предприятии, а также право голоса и вета в '
+         'наличию фабричных комитетов и распределению части прибыли среди работников. Кроме того, у государства '
+         'по профильным министерствам сохраняется доля в каждом крупном предприятии, а также право голоса и вета в '
          'совете директоров. Разумеется, некоторые стратегически важные и секретные предприятия остаются под полным '
          'контролем государства.',
          'Our economy has grown much stronger, and our methods of management have proved their worth. The time has '

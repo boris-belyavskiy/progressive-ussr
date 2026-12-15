@@ -186,11 +186,11 @@ SECTIONS = [
         ('PUSSR_civic_rating_desc',
          'Партийная карьера больше не зависит от личной преданности, а определяется гражданским рейтингом. '
          'Рейтинг будет определяться по результатам экзамена, а также по обновляемому списку заслуг, включая '
-         'выполнение спускаемых планов. Возможность выдвигаться на выборы и быть назначаемым на должности '
-         'будет определяться нами для каждой должности.',
+         'выполнение спускаемых планов. Какой рейтинг нужен для выборов и назначений, '
+         'мы определим для каждой должности.',
          'A Party career no longer depends on personal devotion: it is determined by the civic rating. The rating '
          'follows from the exam results and from a running record of merits, including the fulfillment of the '
-         'plans handed down. Who may stand for election and who may be appointed is decided by us, post by post.'),
+         'plans handed down. What rating is needed to stand for election or to be appointed, we will set post by post.'),
         ('PUSSR_new_constitution_draft', 'Новый проект Конституции', 'New Draft of the Constitution'),
         ('PUSSR_new_constitution_draft_desc',
          'Наш проект объединяет Советы и партию: Верховный Совет становится высшим законодательным '
@@ -221,8 +221,8 @@ SECTIONS = [
         ('PUSSR_supreme_soviet_elections', 'Выборы в Верховный Совет', 'Elections to the Supreme Soviet'),
         ('PUSSR_supreme_soviet_elections_desc',
          'Третий, союзный этап выборов. Новый Верховный Совет первым делом изберёт Политбюро — и '
-         'решит, кто возглавит страну. Сталин либо подчинится Совету, либо поднимет против него тех, кто '
-         'ещё верен ему.',
+         'решит, кто возглавит страну. Сталин либо подчинится Совету, либо поднимет против Совета тех, '
+         'кто ещё верен вождю.',
          'The third, all-Union stage of the elections. The first thing the new Supreme Soviet does is elect '
          'the Politburo - and decide who leads the country. Stalin will either submit to the Soviet or '
          'raise against it those who are still loyal to him.'),
@@ -724,7 +724,7 @@ SECTIONS = [
          'The Supreme Soviet, elected under the new system, has convened for its first session. There is a single '
          'item on the agenda: the composition of the Politburo. For the first time in many years, the hall does '
          'not know the outcome in advance.\n\nThree candidates have come through a grueling selection of Party '
-         'examinations, debates and the mending of their public standing. The greatest support among the deputies '
+         'examinations, debates and the effort to raise their civic rating. The greatest support among the deputies '
          'and the people belongs to [SOV.PUSSR_GetHeroName], whose speeches inspire the assembly. This candidate '
          'will most likely carry a majority.\n\nStalin sits in the presidium and says nothing. Whether he will '
          'submit to the decision of the Soviet will become clear in a few hours.'),

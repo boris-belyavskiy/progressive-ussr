@@ -184,8 +184,8 @@
   "text": "Calificación cívica"
  },
  "PUSSR_civic_rating_desc": {
-  "src": "67f26e20ee",
-  "text": "La carrera en el Partido ya no depende de la lealtad personal, sino de la calificación cívica. La calificación se determinará según los resultados del examen y según una lista de méritos que se actualiza, incluido el cumplimiento de los planes impuestos desde arriba. Nosotros decidiremos, cargo por cargo, quién puede presentarse a las elecciones y quién puede ser nombrado."
+  "src": "59790c8c29",
+  "text": "La carrera en el Partido ya no depende de la lealtad personal, sino de la calificación cívica. La calificación se determinará según los resultados del examen y según una lista de méritos que se actualiza, incluido el cumplimiento de los planes impuestos desde arriba. Fijaremos, cargo por cargo, qué calificación hace falta para presentarse a las elecciones o ser nombrado."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
@@ -216,7 +216,7 @@
   "text": "Elecciones al Sóviet Supremo"
  },
  "PUSSR_supreme_soviet_elections_desc": {
-  "src": "cc810286a5",
+  "src": "85fd17a080",
   "text": "La tercera etapa de las elecciones, a escala de toda la Unión. Lo primero que hará el nuevo Sóviet Supremo será elegir al Politburó y decidir quién dirigirá el país. Stalin se someterá al Sóviet o alzará contra él a quienes aún le son leales."
  },
  "PUSSR_denounce_personality_cult": {
@@ -913,7 +913,7 @@
  },
  "pussr.10.d": {
   "src": "333099015d",
-  "text": "El Sóviet Supremo, elegido según el nuevo sistema, se ha reunido en su primera sesión. En el orden del día hay un solo asunto: la composición del Politburó. Por primera vez en muchos años, la sala no conoce el resultado de antemano.\n\nTres candidaturas han superado la dura selección de los exámenes del Partido, los debates y el ajuste de la calificación cívica. [SOV.PUSSR_GetHeroName] cuenta con el mayor apoyo de los diputados y del pueblo, y sus discursos inspiran a los reunidos. Lo más probable es que obtenga la mayoría de los votos.\n\nStalin está sentado en el presídium y no dice nada. Si se someterá a la decisión del Sóviet se sabrá en unas horas."
+  "text": "El Sóviet Supremo, elegido según el nuevo sistema, se ha reunido en su primera sesión. En el orden del día hay un solo asunto: la composición del Politburó. Por primera vez en muchos años, la sala no conoce el resultado de antemano.\n\nTres candidaturas han superado la dura selección de los exámenes del Partido, los debates y la mejora de la calificación cívica. [SOV.PUSSR_GetHeroName] cuenta con el mayor apoyo de los diputados y del pueblo, y sus discursos inspiran a los reunidos. Lo más probable es que obtenga la mayoría de los votos.\n\nStalin está sentado en el presídium y no dice nada. Si se someterá a la decisión del Sóviet se sabrá en unas horas."
  },
  "pussr.10.d_stalin_dead": {
   "src": "a75836c703",

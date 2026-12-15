@@ -20,7 +20,7 @@
   "text": "Privatiser la moyenne industrie"
  },
  "PUSSR_privatise_medium_property_desc": {
-  "src": "158b416edb",
+  "src": "2a552a44ff",
   "text": "Nous privatiserons les entreprises moyennes et permettrons aux particuliers d'en fonder de nouvelles de cette taille. Toute entreprise moyenne, même publique, doit avoir des comités d'usine."
  },
  "PUSSR_abolish_kolkhozes": {
@@ -36,7 +36,7 @@
   "text": "Réorganiser le Gosplan"
  },
  "PUSSR_reorganise_gosplan_desc": {
-  "src": "3acf34493e",
+  "src": "fbf05c505e",
   "text": "Durant les deux premiers plans quinquennaux, le Gosplan fixait les plans de toutes les entreprises de l'économie. Dans la nouvelle économie socialiste, sa tâche est de prévoir les résultats des entreprises, de modéliser les effets des réformes et des plans des organes publics, d'élaborer les plans d'investissement de l'État et de définir les effets visés des impôts et des subventions pour atteindre les objectifs de développement économique et social arrêtés par le Politburo."
  },
  "PUSSR_auction_ownership": {
@@ -44,8 +44,8 @@
   "text": "Propriété aux enchères et fiscalité"
  },
  "PUSSR_auction_ownership_desc": {
-  "src": "8661a7e4e9",
-  "text": "La terre ne peut être achetée, seulement louée. Toute propriété privée commerciale et tout bail foncier seront en permanence aux enchères. Le propriétaire (et le locataire du terrain) réunit ses biens en un seul lot et en fixe le prix. L'impôt d'État est calculé sur ce prix, et chacun peut demander à racheter le lot à ce montant. Le propriétaire (et le locataire) devra alors vendre au prix déclaré ou le relever. Les petites exploitations auxiliaires et les petites entreprises échappent aux enchères : nous protégerons ainsi les simples citoyens et imposerons équitablement les capitalistes."
+  "src": "728400c3f7",
+  "text": "La terre ne peut être achetée, seulement louée. Toute propriété privée commerciale et tout bail foncier seront en permanence aux enchères. Le propriétaire (ou le locataire du terrain) réunit ses biens en un seul lot et en fixe le prix. L'impôt d'État est calculé sur ce prix, et chacun peut demander à racheter le lot à ce montant. Le propriétaire (ou le locataire) devra alors vendre au prix déclaré ou le relever. Les petites exploitations auxiliaires et les petites entreprises échappent aux enchères : nous protégerons ainsi les simples citoyens et imposerons équitablement les capitalistes."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
@@ -100,7 +100,7 @@
   "text": "Privatiser la grande industrie"
  },
  "PUSSR_privatise_large_industry_desc": {
-  "src": "2166c110eb",
+  "src": "3476724ade",
   "text": "Notre économie s'est beaucoup renforcée, et nos méthodes de gestion ont prouvé leur efficacité. Le moment est venu de privatiser la grande industrie. Chaque grande entreprise est soumise aux mêmes exigences : avoir des comités d'usine et partager une partie des bénéfices entre les travailleurs. L'État, par le ministère concerné, conserve aussi une part dans chaque grande entreprise, avec droit de vote et de veto au conseil d'administration. Bien entendu, certaines entreprises stratégiques et secrètes restent entièrement sous le contrôle de l'État."
  },
  "PUSSR_hydropower": {

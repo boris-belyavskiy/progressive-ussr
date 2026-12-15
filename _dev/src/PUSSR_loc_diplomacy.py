@@ -63,10 +63,10 @@ SECTIONS = [
          'system: a common defense, common plans and new factories in the steppe.'),
         ('PUSSR_investments_for_bases', 'Инвестиции в обмен на базы', 'Investments in Exchange for Bases'),
         ('PUSSR_investments_for_bases_desc',
-         'Иногда землю, важную для нашей безопасности, выгоднее купить, чем завоевать. Мы готовы платить фабриками '
-         'и товарами, а народ, который знает, за что воюет, легче переносит тяготы войны.',
-         'Sometimes land that matters to our security is cheaper to buy than to conquer. We are ready to pay in '
-         'factories and goods, and a people that knows what it fights for bears the burden of war more easily.'),
+         'Иногда землю, важную для нашей безопасности, выгоднее купить, чем завоевать. Мы готовы платить '
+         'фабриками и товарами — это дешевле, чем платить жизнями.',
+         'Sometimes land that matters to our security is cheaper to buy than to conquer. We are ready '
+         'to pay in factories and goods: that is cheaper than paying in lives.'),
         ('PUSSR_science_culture_grants', 'Гранты на науку и культуру', 'Grants for Science and Culture'),
         ('PUSSR_science_culture_grants_desc',
          'Лучший агитатор — учёный, которому мы помогли закончить работу, и художник, которого мы пригласили на '
@@ -234,7 +234,7 @@ SECTIONS = [
     ('Comintern tab', [
         ('PUSSR_comintern_category', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_comintern_category_desc',
-         'Цель Коммунистических партий всего мира — устроить Мировую Революцию пролетариата. Но выбор средств на пути '
+         'Цель коммунистических партий всего мира — устроить Мировую Революцию пролетариата. Но выбор средств на пути '
          'к Революции не менее важен, чем конечная цель. Чем меньше крови прольётся и чем меньше выстрелов прогремит, '
          'тем лучше будет общество, которое мы строим. Мы будем действовать всеми доступными методами, но в первую '
          'очередь — будем стремиться мирно распространять наше влияние.',
@@ -272,10 +272,10 @@ SECTIONS = [
         # resistance of the people (p. 8-8)
         ('PUSSR_ci_pick_nation_button', 'Выбрать народ', 'Choose a People'),
         ('PUSSR_ci_pick_nation_tt',
-         'Показать на карте регионы, по которым можно выбрать народ: регион с наибольшим населением народа в этой стране. '
+         'Показать на карте регионы, по которым можно выбрать народ: для каждого народа — его самый населённый регион в этой стране. '
          'Действия пойдут на все регионы народа в стране. Бесплатно.',
-         'Show on the map the states for choosing a people: for each people, the state in this country where most '
-         "of it lives. Actions apply to all of that people's states in the country. Free."),
+         'Show on the map the states for choosing a people: for each people, its most populous state '
+         "in this country. Actions apply to all of that people's states in the country. Free."),
         ('PUSSR_ci_nation_wait', 'Народы появятся на карте через сутки', 'The '
                                                                                                         'peoples '
                                                                                                         'will '
@@ -720,9 +720,9 @@ SECTIONS = [
         ('PUSSR_ci_buyout_seller_modifier', 'Выкуп региона', 'Buyout of a Region'),
         ('PUSSR_ci_buyout_accepted_tt',
          'Все регионы, на которые у СССР есть претензии, переходят к СССР\nНа 90 дней §YВыкуп региона§!: у СССР '
-         'фабрики, производящие товары народного потребления, §Y+5%§!, а у нас на столько же фабрик меньше',
+         'фабрики, производящие товары народного потребления, §Y+5%§!, а у нас на них уходит на столько же фабрик меньше',
          'Every state the USSR claims goes to the USSR\nFor 90 days, §YBuyout of a Region§!: '
-         "the USSR's Consumer Goods Factories §Y+5%§!, and ours are reduced by the same number of factories"),
+         "the USSR's Consumer Goods Factories §Y+5%§!, and that many fewer of our factories go into consumer goods"),
         ('pussr.860.t', 'Выкуп региона', 'The Buyout of a Region'),
         ('pussr.860.d',
          'Москва предлагает выкупить у нас земли, которые считает важными для своей безопасности. Взамен Советский '

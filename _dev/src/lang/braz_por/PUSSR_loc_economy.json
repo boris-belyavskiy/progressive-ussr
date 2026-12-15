@@ -20,7 +20,7 @@
   "text": "Privatizar a indústria média"
  },
  "PUSSR_privatise_medium_property_desc": {
-  "src": "158b416edb",
+  "src": "2a552a44ff",
   "text": "Privatizaremos as empresas de médio porte e permitiremos que proprietários privados criem novas empresas desse porte. Toda empresa de médio porte, inclusive as estatais, deverá ter comitês de fábrica."
  },
  "PUSSR_abolish_kolkhozes": {
@@ -36,7 +36,7 @@
   "text": "Reorganizar o Gosplan"
  },
  "PUSSR_reorganise_gosplan_desc": {
-  "src": "3acf34493e",
+  "src": "fbf05c505e",
   "text": "Durante os dois primeiros planos quinquenais, o Gosplan definia os planos de todas as empresas da economia. Com a passagem a uma nova forma de economia socialista, sua tarefa é prever os resultados da atividade das empresas, modelar os efeitos das reformas introduzidas e dos planos dos órgãos estatais, além de elaborar planos de investimento estatal e determinar os efeitos desejados de impostos e subsídios para alcançar as metas de desenvolvimento econômico e social estabelecidas pelo Politburo."
  },
  "PUSSR_auction_ownership": {
@@ -44,8 +44,8 @@
   "text": "Propriedade por leilão e tributação"
  },
  "PUSSR_auction_ownership_desc": {
-  "src": "8661a7e4e9",
-  "text": "A terra não pode ser comprada, mas pode ser arrendada. Toda a propriedade privada comercial e todos os arrendamentos de terra estarão permanentemente em leilão. O proprietário (e o arrendatário da terra) reúne os bens em um único lote e fixa o preço. É a partir desse preço que se calcula o imposto estatal, e qualquer interessado pode apresentar uma oferta para comprar o lote pelo preço fixado. O proprietário (e o arrendatário da terra) será obrigado a vender o lote pelo preço declarado ou a aumentar o valor. Ficam fora do leilão as pequenas propriedades familiares e as pequenas empresas — assim protegeremos os cidadãos comuns e garantiremos uma tributação justa dos capitalistas."
+  "src": "728400c3f7",
+  "text": "A terra não pode ser comprada, mas pode ser arrendada. Toda a propriedade privada comercial e todos os arrendamentos de terra estarão permanentemente em leilão. O proprietário (ou o arrendatário da terra) reúne os bens em um único lote e fixa o preço. É a partir desse preço que se calcula o imposto estatal, e qualquer interessado pode apresentar uma oferta para comprar o lote pelo preço fixado. O proprietário (ou o arrendatário da terra) será obrigado a vender o lote pelo preço declarado ou a aumentar o valor. Ficam fora do leilão as pequenas propriedades familiares e as pequenas empresas — assim protegeremos os cidadãos comuns e garantiremos uma tributação justa dos capitalistas."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
@@ -100,7 +100,7 @@
   "text": "Privatizar a grande indústria"
  },
  "PUSSR_privatise_large_industry_desc": {
-  "src": "2166c110eb",
+  "src": "3476724ade",
   "text": "Nossa economia nacional se fortaleceu muito, e os métodos de gestão comprovaram sua eficácia. Chegou a hora de privatizar a grande indústria. Em cada grande empresa valem as mesmas exigências quanto à existência de comitês de fábrica e à distribuição de parte do lucro entre os trabalhadores. Além disso, o Estado mantém, por meio dos ministérios competentes, uma participação em cada grande empresa, com direito a voto e a veto no conselho de administração. É claro que algumas empresas estratégicas e secretas continuam sob controle total do Estado."
  },
  "PUSSR_hydropower": {

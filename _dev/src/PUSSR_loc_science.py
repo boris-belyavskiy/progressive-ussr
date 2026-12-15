@@ -828,7 +828,7 @@ SECTIONS = [
          'time. The engineers propose one range of sizes for floor slabs, stairs and window openings. A trial '
          'batch from the same molds fitted both the house and the clinic.'),
         ('PUSSR_sp_urban_s1_a',
-         'Заказать на квартал',
+         'Заказать на квартал домов',
          'Order by the Block'),
         ('PUSSR_sp_urban_s1_a_tt',
          'Начат альбом строительных секций для следующих городов',
@@ -864,7 +864,7 @@ SECTIONS = [
          'Понедельник, семь утра',
          'Monday, Seven A.M.'),
         ('PUSSR_sp_urban_s3_desc',
-         'Каждая служба по отдельности испытания прошла, и штаб разрешил пробное заселение. В понедельник выпал первый снег. Родители сначала везут детей в ясли в стороне от маршрута, и часть пассажиров дважды занимает место в одном трамвае. В те же полчаса растёт разбор воды, насосная тянет больше тока. К полудню нагрузка в норме, но первая смена уже опоздала.',
+         'Каждая служба по отдельности испытания прошла, и штаб разрешил пробное заселение. В понедельник выпал первый снег. Родители сначала везут детей в ясли в стороне от маршрута, и многие дважды садятся в один и тот же трамвай. В те же полчаса растёт разбор воды, насосная тянет больше тока. К полудню нагрузка в норме, но первая смена уже опоздала.',
          'Every service passed its own test, and the headquarters allowed a trial move-in. On Monday the first snow fell. Parents first take children to a nursery off the route, and some passengers take up a seat on the same tram twice. In the same half hour water use rises and the pumping station draws more power. By noon the load is back to normal, but the first shift is already late.'),
         ('PUSSR_sp_urban_s3_a',
          'Отозвать заключение',

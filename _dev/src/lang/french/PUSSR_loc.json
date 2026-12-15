@@ -184,8 +184,8 @@
   "text": "Note civique"
  },
  "PUSSR_civic_rating_desc": {
-  "src": "67f26e20ee",
-  "text": "La carrière au Parti ne dépend plus de la dévotion personnelle : la note civique la détermine. Cette note découle des résultats à l'examen et d'une liste de mérites tenue à jour, dont l'exécution des plans fixés. Nous déciderons, poste par poste, qui peut se présenter aux élections et qui peut être nommé."
+  "src": "59790c8c29",
+  "text": "La carrière au Parti ne dépend plus de la dévotion personnelle : la note civique la détermine. Cette note découle des résultats à l'examen et d'une liste de mérites tenue à jour, dont l'exécution des plans fixés. Nous fixerons, poste par poste, la note requise pour se présenter aux élections ou être nommé."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
@@ -216,7 +216,7 @@
   "text": "Élections au Soviet suprême"
  },
  "PUSSR_supreme_soviet_elections_desc": {
-  "src": "cc810286a5",
+  "src": "85fd17a080",
   "text": "Troisième étape des élections, à l'échelle de l'Union. Le nouveau Soviet suprême élira d'abord le Politburo et décidera qui dirigera le pays. Staline devra se soumettre au Soviet ou dresser contre lui ceux qui lui sont encore fidèles."
  },
  "PUSSR_denounce_personality_cult": {
@@ -913,7 +913,7 @@
  },
  "pussr.10.d": {
   "src": "333099015d",
-  "text": "Le Soviet suprême, élu selon le nouveau système, se réunit pour sa première session. Un seul point à l'ordre du jour : la composition du Politburo. Pour la première fois depuis de longues années, la salle ne connaît pas le résultat d'avance.\n\nTrois candidats ont franchi la rude sélection des examens du Parti, des débats et du redressement de leur note civique. [SOV.PUSSR_GetHeroName], dont les discours enthousiasment l'assemblée, jouit du plus large soutien des députés et du peuple. Cette candidature devrait réunir la majorité des voix.\n\nStaline siège au présidium sans dire un mot. Se soumettra-t-il à la décision du Soviet ? On le saura dans quelques heures."
+  "text": "Le Soviet suprême, élu selon le nouveau système, se réunit pour sa première session. Un seul point à l'ordre du jour : la composition du Politburo. Pour la première fois depuis de longues années, la salle ne connaît pas le résultat d'avance.\n\nTrois candidats ont franchi la rude sélection des examens du Parti, des débats et de l'amélioration de leur note civique. [SOV.PUSSR_GetHeroName], dont les discours enthousiasment l'assemblée, jouit du plus large soutien des députés et du peuple. Cette candidature devrait réunir la majorité des voix.\n\nStaline siège au présidium sans dire un mot. Se soumettra-t-il à la décision du Soviet ? On le saura dans quelques heures."
  },
  "pussr.10.d_stalin_dead": {
   "src": "a75836c703",

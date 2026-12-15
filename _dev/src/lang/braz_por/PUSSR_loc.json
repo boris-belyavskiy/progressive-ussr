@@ -184,8 +184,8 @@
   "text": "Classificação cívica"
  },
  "PUSSR_civic_rating_desc": {
-  "src": "67f26e20ee",
-  "text": "A carreira no Partido deixa de depender da lealdade pessoal e passa a ser definida pela classificação cívica. A classificação será calculada com base no resultado do exame e em uma lista de méritos atualizada, incluindo o cumprimento dos planos determinados de cima. Quem pode se candidatar às eleições e ser nomeado para cada cargo será definido por nós, cargo a cargo."
+  "src": "59790c8c29",
+  "text": "A carreira no Partido deixa de depender da lealdade pessoal e passa a ser definida pela classificação cívica. A classificação será calculada com base no resultado do exame e em uma lista de méritos atualizada, incluindo o cumprimento dos planos determinados de cima. Definiremos, cargo a cargo, qual classificação é necessária para se candidatar às eleições ou ser nomeado."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
@@ -216,7 +216,7 @@
   "text": "Eleições para o Supremo Soviético"
  },
  "PUSSR_supreme_soviet_elections_desc": {
-  "src": "cc810286a5",
+  "src": "85fd17a080",
   "text": "A terceira etapa das eleições, a de toda a União. O novo Supremo Soviético elegerá primeiro o Politburo — e decidirá quem liderará o país. Stalin se submeterá ao Supremo Soviético ou levantará contra a nova assembleia os que ainda lhe são fiéis."
  },
  "PUSSR_denounce_personality_cult": {

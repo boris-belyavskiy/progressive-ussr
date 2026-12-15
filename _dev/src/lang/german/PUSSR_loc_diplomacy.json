@@ -40,8 +40,8 @@
   "text": "Investitionen im Austausch gegen Stützpunkte"
  },
  "PUSSR_investments_for_bases_desc": {
-  "src": "3eed98f3b3",
-  "text": "Manchmal ist es günstiger, Land, das für unsere Sicherheit wichtig ist, zu kaufen, als es zu erobern. Wir sind bereit, mit Fabriken und Waren zu zahlen, und ein Volk, das weiß, wofür es kämpft, erträgt die Last des Krieges leichter."
+  "src": "7785e63a28",
+  "text": "Manchmal ist es günstiger, Land, das für unsere Sicherheit wichtig ist, zu kaufen, als es zu erobern. Wir sind bereit, mit Fabriken und Waren zu zahlen – das ist billiger, als mit Menschenleben zu zahlen."
  },
  "PUSSR_science_culture_grants": {
   "src": "24822d936b",
@@ -220,7 +220,7 @@
   "text": "Schaltet die Entscheidung §Y„Wirtschaft sowjetisieren“§! frei"
  },
  "PUSSR_comintern_category_desc": {
-  "src": "9414defb5d",
+  "src": "682df394c6",
   "text": "Das Ziel der Kommunistischen Parteien der ganzen Welt ist es, die Weltrevolution des Proletariats herbeizuführen. Doch die Wahl der Mittel auf dem Weg zur Revolution ist nicht weniger wichtig als das Endziel. Je weniger Blut vergossen wird und je weniger Schüsse fallen, desto besser wird die Gesellschaft sein, die wir aufbauen. Wir werden alle verfügbaren Methoden einsetzen, aber vor allem danach streben, unseren Einfluss friedlich auszubreiten."
  },
  "PUSSR_ci_slot_o1": {
@@ -284,8 +284,8 @@
   "text": "Volk auswählen"
  },
  "PUSSR_ci_pick_nation_tt": {
-  "src": "bb4f565962",
-  "text": "Auf der Karte die Regionen anzeigen, über die ein Volk gewählt werden kann: für jedes Volk die Region dieses Landes, in der die meisten seiner Angehörigen leben. Die Aktionen gelten für alle Regionen des Volkes im Land. Kostenlos."
+  "src": "5b7bbe9be2",
+  "text": "Auf der Karte die Regionen anzeigen, über die ein Volk gewählt werden kann: für jedes Volk dessen bevölkerungsreichste Region in diesem Land. Die Aktionen gelten für alle Regionen des Volkes im Land. Kostenlos."
  },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
@@ -744,8 +744,8 @@
   "text": "Aufkauf einer Region"
  },
  "PUSSR_ci_buyout_accepted_tt": {
-  "src": "422a2e18d6",
-  "text": "Alle Regionen, auf die die UdSSR Anspruch erhebt, gehen an die UdSSR über\nFür 90 Tage §YAufkauf einer Region§!: Konsumgüterfabriken der UdSSR §Y+5%§!, bei uns um genauso viele Fabriken weniger"
+  "src": "3724a194ce",
+  "text": "Alle Regionen, auf die die UdSSR Anspruch erhebt, gehen an die UdSSR über\nFür 90 Tage §YAufkauf einer Region§!: Konsumgüterfabriken der UdSSR §Y+5%§!, bei uns sind dafür genauso viele Fabriken weniger nötig"
  },
  "pussr.860.t": {
   "src": "a2d77031c8",

@@ -40,8 +40,8 @@
   "text": "Des investissements contre des bases"
  },
  "PUSSR_investments_for_bases_desc": {
-  "src": "3eed98f3b3",
-  "text": "Il est parfois plus avantageux d'acheter une terre importante pour notre sécurité que de la conquérir. Nous sommes prêts à payer en usines et en marchandises, et un peuple qui sait pourquoi il se bat supporte mieux le poids de la guerre."
+  "src": "7785e63a28",
+  "text": "Il est parfois plus avantageux d'acheter une terre importante pour notre sécurité que de la conquérir. Nous sommes prêts à payer en usines et en marchandises : cela coûte moins cher que de payer en vies humaines."
  },
  "PUSSR_science_culture_grants": {
   "src": "24822d936b",
@@ -220,7 +220,7 @@
   "text": "Déverrouille la décision §Y« Soviétiser l'économie »§!"
  },
  "PUSSR_comintern_category_desc": {
-  "src": "9414defb5d",
+  "src": "682df394c6",
   "text": "Le but des partis communistes du monde entier est d'accomplir la Révolution mondiale du prolétariat. Mais le choix des moyens sur la voie de la Révolution n'importe pas moins que le but final. Moins le sang coulera et moins les coups de feu retentiront, meilleure sera la société que nous bâtissons. Nous agirons par toutes les méthodes disponibles, mais nous chercherons avant tout à étendre notre influence pacifiquement."
  },
  "PUSSR_ci_slot_o1": {
@@ -284,8 +284,8 @@
   "text": "Choisir un peuple"
  },
  "PUSSR_ci_pick_nation_tt": {
-  "src": "bb4f565962",
-  "text": "Afficher sur la carte les États permettant de choisir un peuple : pour chacun, l'État de ce pays où il est le plus nombreux. Les actions visent tous les États du peuple dans le pays. Gratuit."
+  "src": "5b7bbe9be2",
+  "text": "Afficher sur la carte les États permettant de choisir un peuple : pour chacun, son État le plus peuplé dans ce pays. Les actions visent tous les États du peuple dans le pays. Gratuit."
  },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
@@ -744,8 +744,8 @@
   "text": "Rachat d'un État"
  },
  "PUSSR_ci_buyout_accepted_tt": {
-  "src": "422a2e18d6",
-  "text": "Tous les États revendiqués par l'URSS passent à l'URSS\nPendant 90 jours, §YRachat d'un État§! : pour l'URSS, usines de biens de consommation §Y+5%§!, et pour nous, autant d'usines en moins"
+  "src": "3724a194ce",
+  "text": "Tous les États revendiqués par l'URSS passent à l'URSS\nPendant 90 jours, §YRachat d'un État§! : pour l'URSS, usines de biens de consommation §Y+5%§!, et chez nous, autant d'usines en moins y sont consacrées"
  },
  "pussr.860.t": {
   "src": "a2d77031c8",

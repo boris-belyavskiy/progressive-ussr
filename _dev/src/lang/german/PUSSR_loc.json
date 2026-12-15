@@ -184,8 +184,8 @@
   "text": "Bürgerbewertung"
  },
  "PUSSR_civic_rating_desc": {
-  "src": "67f26e20ee",
-  "text": "Die Parteikarriere hängt nicht mehr von persönlicher Ergebenheit ab, sondern wird durch die Bürgerbewertung bestimmt. Die Bewertung ergibt sich aus den Prüfungsergebnissen und aus einer laufend aktualisierten Liste von Verdiensten, einschließlich der Erfüllung der vorgegebenen Pläne. Wer sich zur Wahl stellen und wer auf Posten berufen werden darf, legen wir für jeden Posten einzeln fest."
+  "src": "59790c8c29",
+  "text": "Die Parteikarriere hängt nicht mehr von persönlicher Ergebenheit ab, sondern wird durch die Bürgerbewertung bestimmt. Die Bewertung ergibt sich aus den Prüfungsergebnissen und aus einer laufend aktualisierten Liste von Verdiensten, einschließlich der Erfüllung der vorgegebenen Pläne. Welche Bewertung für Wahl und Berufung nötig ist, legen wir für jeden Posten einzeln fest."
  },
  "PUSSR_new_constitution_draft": {
   "src": "86603f6d66",
@@ -216,7 +216,7 @@
   "text": "Wahlen zum Obersten Sowjet"
  },
  "PUSSR_supreme_soviet_elections_desc": {
-  "src": "cc810286a5",
+  "src": "85fd17a080",
   "text": "Die dritte, gesamtsowjetische Wahlstufe. Der neue Oberste Sowjet wählt als Erstes das Politbüro – und entscheidet, wer das Land führt. Stalin wird sich dem Sowjet entweder unterordnen oder seine letzten Getreuen gegen ihn aufbringen."
  },
  "PUSSR_denounce_personality_cult": {
@@ -913,7 +913,7 @@
  },
  "pussr.10.d": {
   "src": "333099015d",
-  "text": "Der Oberste Sowjet, nach dem neuen System gewählt, ist zu seiner ersten Sitzung zusammengetreten. Auf der Tagesordnung steht ein einziger Punkt: die Zusammensetzung des Politbüros. Zum ersten Mal seit vielen Jahren kennt der Saal das Ergebnis nicht im Voraus.\n\nDrei Kandidaten haben die harte Auslese aus Parteiprüfungen, Debatten und der Korrektur der Bürgerbewertung durchlaufen. Die größte Unterstützung der Abgeordneten und des Volkes genießt [SOV.PUSSR_GetHeroName] – die Reden reißen die Versammelten mit. Wahrscheinlich werden die meisten Stimmen auf diese Kandidatur entfallen.\n\nStalin sitzt im Präsidium und schweigt. Ob er sich dem Beschluss des Sowjets beugt, wird sich in wenigen Stunden zeigen."
+  "text": "Der Oberste Sowjet, nach dem neuen System gewählt, ist zu seiner ersten Sitzung zusammengetreten. Auf der Tagesordnung steht ein einziger Punkt: die Zusammensetzung des Politbüros. Zum ersten Mal seit vielen Jahren kennt der Saal das Ergebnis nicht im Voraus.\n\nDrei Kandidaten haben die harte Auslese aus Parteiprüfungen, Debatten und der Verbesserung der Bürgerbewertung durchlaufen. Die größte Unterstützung der Abgeordneten und des Volkes genießt [SOV.PUSSR_GetHeroName] – die Reden reißen die Versammelten mit. Wahrscheinlich werden die meisten Stimmen auf diese Kandidatur entfallen.\n\nStalin sitzt im Präsidium und schweigt. Ob er sich dem Beschluss des Sowjets beugt, wird sich in wenigen Stunden zeigen."
  },
  "pussr.10.d_stalin_dead": {
   "src": "a75836c703",

@@ -40,8 +40,8 @@
   "text": "Inversiones a cambio de bases"
  },
  "PUSSR_investments_for_bases_desc": {
-  "src": "3eed98f3b3",
-  "text": "A veces es más ventajoso comprar que conquistar una tierra importante para nuestra seguridad. Estamos dispuestos a pagar con fábricas y mercancías, y un pueblo que sabe por qué lucha soporta con más facilidad las penalidades de la guerra."
+  "src": "7785e63a28",
+  "text": "A veces es más ventajoso comprar que conquistar una tierra importante para nuestra seguridad. Estamos dispuestos a pagar con fábricas y mercancías: sale más barato que pagar con vidas."
  },
  "PUSSR_science_culture_grants": {
   "src": "24822d936b",
@@ -220,7 +220,7 @@
   "text": "Desbloquea la decisión §Y«Sovietizar la economía»§!"
  },
  "PUSSR_comintern_category_desc": {
-  "src": "9414defb5d",
+  "src": "682df394c6",
   "text": "El objetivo de los partidos comunistas de todo el mundo es hacer la Revolución Mundial del proletariado. Pero la elección de los medios en el camino hacia la Revolución no es menos importante que el objetivo final. Cuanta menos sangre se derrame y cuantos menos disparos se oigan, mejor será la sociedad que construimos. Emplearemos todos los métodos a nuestro alcance, pero, sobre todo, procuraremos extender nuestra influencia de forma pacífica."
  },
  "PUSSR_ci_slot_o1": {
@@ -284,8 +284,8 @@
   "text": "Elegir un pueblo"
  },
  "PUSSR_ci_pick_nation_tt": {
-  "src": "bb4f565962",
-  "text": "Muestra en el mapa los estados que sirven para elegir un pueblo: el estado de este país con más población de ese pueblo. Las acciones afectarán a todos los estados del pueblo en el país. Gratis."
+  "src": "5b7bbe9be2",
+  "text": "Muestra en el mapa los estados que sirven para elegir un pueblo: para cada pueblo, su estado más poblado de este país. Las acciones afectarán a todos los estados del pueblo en el país. Gratis."
  },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
@@ -744,8 +744,8 @@
   "text": "Compra de un estado"
  },
  "PUSSR_ci_buyout_accepted_tt": {
-  "src": "422a2e18d6",
-  "text": "Todos los estados sobre los que la URSS tiene reivindicaciones pasan a la URSS\nDurante 90 días, §YCompra de un estado§!: fábricas de bienes de consumo de la URSS §Y+5%§! y las nuestras disminuyen en el mismo número"
+  "src": "3724a194ce",
+  "text": "Todos los estados sobre los que la URSS tiene reivindicaciones pasan a la URSS\nDurante 90 días, §YCompra de un estado§!: fábricas de bienes de consumo de la URSS §Y+5%§! y nosotros les dedicamos ese mismo número de fábricas menos"
  },
  "pussr.860.t": {
   "src": "a2d77031c8",

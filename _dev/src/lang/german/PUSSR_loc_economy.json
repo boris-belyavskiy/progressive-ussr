@@ -20,7 +20,7 @@
   "text": "Mittlere Industrie privatisieren"
  },
  "PUSSR_privatise_medium_property_desc": {
-  "src": "158b416edb",
+  "src": "2a552a44ff",
   "text": "Wir privatisieren die mittleren Unternehmen und erlauben privaten Eigentümern, neue Unternehmen mittlerer Größe zu gründen. Jedes mittlere Unternehmen, auch das staatliche, muss Fabrikkomitees haben."
  },
  "PUSSR_abolish_kolkhozes": {
@@ -36,7 +36,7 @@
   "text": "Gosplan umstrukturieren"
  },
  "PUSSR_reorganise_gosplan_desc": {
-  "src": "3acf34493e",
+  "src": "fbf05c505e",
   "text": "In den ersten beiden Fünfjahresplänen legte Gosplan die Pläne für alle Unternehmen der Wirtschaft fest. Mit dem Übergang zu einer neuen Form der sozialistischen Wirtschaft besteht seine Aufgabe darin, die Ergebnisse der Unternehmenstätigkeit vorherzusagen, die Auswirkungen eingeführter Reformen und der Pläne staatlicher Einrichtungen zu modellieren, Pläne für staatliche Investitionen auszuarbeiten und die Zielwirkungen von Steuern und Subventionen festzulegen, damit die vom Politbüro gesetzten Ziele der wirtschaftlichen und sozialen Entwicklung erreicht werden."
  },
  "PUSSR_auction_ownership": {
@@ -44,8 +44,8 @@
   "text": "Versteigerungseigentum und Besteuerung"
  },
  "PUSSR_auction_ownership_desc": {
-  "src": "8661a7e4e9",
-  "text": "Land kann nicht gekauft, wohl aber gepachtet werden. Das gesamte gewerbliche Privateigentum und jede Landpacht stehen dauerhaft zur Versteigerung. Der Eigentümer (und Landpächter) fasst sein Eigentum zu einem einzigen Los zusammen und legt den Preis fest. Nach diesem Preis wird die Staatssteuer berechnet, und jeder Interessent kann beantragen, das Los zum festgelegten Preis zu erwerben. Der Eigentümer (und Landpächter) muss das Los dann entweder zum erklärten Preis verkaufen oder den Preis erhöhen. Von der Versteigerung ausgenommen sind kleine Nebenwirtschaften und Kleinbetriebe – so schützen wir einfache Bürger und sichern eine gerechte Besteuerung der Kapitalisten."
+  "src": "728400c3f7",
+  "text": "Land kann nicht gekauft, wohl aber gepachtet werden. Das gesamte gewerbliche Privateigentum und jede Landpacht stehen dauerhaft zur Versteigerung. Der Eigentümer (oder Landpächter) fasst sein Eigentum zu einem einzigen Los zusammen und legt den Preis fest. Nach diesem Preis wird die Staatssteuer berechnet, und jeder Interessent kann beantragen, das Los zum festgelegten Preis zu erwerben. Der Eigentümer (oder Landpächter) muss das Los dann entweder zum erklärten Preis verkaufen oder den Preis erhöhen. Von der Versteigerung ausgenommen sind kleine Nebenwirtschaften und Kleinbetriebe – so schützen wir einfache Bürger und sichern eine gerechte Besteuerung der Kapitalisten."
  },
  "PUSSR_central_development": {
   "src": "5463cdb479",
@@ -100,7 +100,7 @@
   "text": "Großindustrie privatisieren"
  },
  "PUSSR_privatise_large_industry_desc": {
-  "src": "2166c110eb",
+  "src": "3476724ade",
   "text": "Unsere Volkswirtschaft ist stark gewachsen, und die Methoden der Leitung haben ihre Wirksamkeit bewiesen. Die Zeit ist gekommen, die Großindustrie zu privatisieren. In jedem Großbetrieb gelten dieselben Vorgaben zu Fabrikkomitees und zur Beteiligung der Beschäftigten an einem Teil des Gewinns. Außerdem behält der Staat über die jeweiligen Fachministerien einen Anteil an jedem Großunternehmen sowie Stimmrecht und Vetorecht im Verwaltungsrat. Selbstverständlich bleiben einige strategisch wichtige und geheime Betriebe vollständig unter staatlicher Kontrolle."
  },
  "PUSSR_hydropower": {
