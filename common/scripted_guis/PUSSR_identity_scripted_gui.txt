@@ -527,14 +527,14 @@ scripted_gui = {
 	}
 
 	# The alias of the hero: an on-screen keyboard (the game has no text input for mods).
-	# Shown at game start after the look and by the decision "Change the alias"; this window is for the games where the layout number of the language > 2.
+	# Shown at game start after the look and by the decision "Change the alias"; this window is for the games where the layout number of the language = 3.
 	PUSSR_name_gui_ext = {
 		context_type = player_context
 		window_name = "PUSSR_name_window_ext"
 
 		visible = {
 			has_country_flag = PUSSR_name_window_open
-			check_variable = { PUSSR_kb_native > 2 }
+			check_variable = { PUSSR_kb_native = 3 }
 		}
 
 		ai_enabled = { always = no }
@@ -815,6 +815,306 @@ scripted_gui = {
 			}
 			key_30_visible = {
 				check_variable = { PUSSR_kb_lang = 3 }
+			}
+		}
+	}
+
+	# The alias of the hero: an on-screen keyboard (the game has no text input for mods).
+	# Shown at game start after the look and by the decision "Change the alias"; this window is for the games where the layout number of the language = 5.
+	PUSSR_name_gui_es = {
+		context_type = player_context
+		window_name = "PUSSR_name_window_es"
+
+		visible = {
+			has_country_flag = PUSSR_name_window_open
+			check_variable = { PUSSR_kb_native = 5 }
+		}
+
+		ai_enabled = { always = no }
+
+		effects = {
+			key_1_click = {
+				set_temp_variable = { pussr_key = 1 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_2_click = {
+				set_temp_variable = { pussr_key = 2 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_3_click = {
+				set_temp_variable = { pussr_key = 3 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_4_click = {
+				set_temp_variable = { pussr_key = 4 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_5_click = {
+				set_temp_variable = { pussr_key = 5 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_6_click = {
+				set_temp_variable = { pussr_key = 6 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_7_click = {
+				set_temp_variable = { pussr_key = 7 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_8_click = {
+				set_temp_variable = { pussr_key = 8 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_9_click = {
+				set_temp_variable = { pussr_key = 9 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_10_click = {
+				set_temp_variable = { pussr_key = 10 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_11_click = {
+				set_temp_variable = { pussr_key = 11 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_12_click = {
+				set_temp_variable = { pussr_key = 12 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_13_click = {
+				set_temp_variable = { pussr_key = 13 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_14_click = {
+				set_temp_variable = { pussr_key = 14 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_15_click = {
+				set_temp_variable = { pussr_key = 15 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_16_click = {
+				set_temp_variable = { pussr_key = 16 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_17_click = {
+				set_temp_variable = { pussr_key = 17 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_18_click = {
+				set_temp_variable = { pussr_key = 18 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_19_click = {
+				set_temp_variable = { pussr_key = 19 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_20_click = {
+				set_temp_variable = { pussr_key = 20 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_21_click = {
+				set_temp_variable = { pussr_key = 21 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_22_click = {
+				set_temp_variable = { pussr_key = 22 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_23_click = {
+				set_temp_variable = { pussr_key = 23 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_24_click = {
+				set_temp_variable = { pussr_key = 24 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_25_click = {
+				set_temp_variable = { pussr_key = 25 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_26_click = {
+				set_temp_variable = { pussr_key = 26 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_29_click = {
+				set_temp_variable = { pussr_key = 29 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_64_click = {
+				set_temp_variable = { pussr_key = 64 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_75_click = {
+				set_temp_variable = { pussr_key = 75 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_76_click = {
+				set_temp_variable = { pussr_key = 76 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_77_click = {
+				set_temp_variable = { pussr_key = 77 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_78_click = {
+				set_temp_variable = { pussr_key = 78 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_79_click = {
+				set_temp_variable = { pussr_key = 79 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_90_click = {
+				set_temp_variable = { pussr_key = 90 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_91_click = {
+				set_temp_variable = { pussr_key = 91 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_92_click = {
+				set_temp_variable = { pussr_key = 92 }
+				PUSSR_kb_type_effect = yes
+			}
+			key_lang_to_native_click = {
+				PUSSR_kb_native_effect = yes
+			}
+			key_lang_to_lat_click = {
+				PUSSR_kb_latin_effect = yes
+			}
+			key_caps_click = {
+				PUSSR_kb_toggle_caps_effect = yes
+			}
+			key_backspace_click = {
+				PUSSR_kb_backspace_effect = yes
+			}
+			key_clear_click = {
+				PUSSR_kb_clear_effect = yes
+			}
+			field_first_click = {
+				PUSSR_kb_select_first_effect = yes
+			}
+			field_last_click = {
+				PUSSR_kb_select_last_effect = yes
+			}
+			name_done_click = {
+				PUSSR_close_name_window_effect = yes
+			}
+		}
+
+		triggers = {
+			field_first_active_visible = {
+				check_variable = { PUSSR_kb_field = 1 }
+			}
+			field_last_active_visible = {
+				check_variable = { PUSSR_kb_field = 2 }
+			}
+			key_lang_to_native_visible = {
+				check_variable = { PUSSR_kb_lang = 1 }
+				check_variable = { PUSSR_kb_native > 1 }
+			}
+			key_lang_to_lat_visible = {
+				NOT = { check_variable = { PUSSR_kb_lang = 1 } }
+			}
+			key_17_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_23_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_5_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_18_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_20_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_25_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_21_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_9_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_15_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_16_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_1_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_19_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_4_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_6_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_7_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_8_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_10_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_11_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_12_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_26_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_24_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_3_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_22_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_2_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_14_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_13_visible = {
+				PUSSR_kb_is_latin = yes
+			}
+			key_79_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
+			}
+			key_75_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
+			}
+			key_64_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
+			}
+			key_76_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
+			}
+			key_77_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
+			}
+			key_78_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
+			}
+			key_29_visible = {
+				check_variable = { PUSSR_kb_lang = 5 }
 			}
 		}
 	}

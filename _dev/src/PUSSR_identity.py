@@ -9,16 +9,19 @@ through scripted localisation, one tiny "letter N of the name" text per position
 
 Letter codes: Latin 1..26, German 27..30 (a-umlaut, o-umlaut, u-umlaut, sharp s), Cyrillic 31..63, +100 = capital letter;
 90 space, 91 hyphen, 92 apostrophe. The codes 64..89 are kept for the letters of the other languages (the author, 14
-December 2026: French 64..74, Spanish 75..79, Polish 80..87, Portuguese 88..89), see RESERVED_CODES.
+December 2026: French 64..74, Spanish 75..79, Polish 80..87, Portuguese 88..89), see RESERVED_CODES. Spanish (15 December 2026):
+A-acute I-acute O-acute U-acute N-tilde 75..79, E-acute is the first letter of the French block (64), U-umlaut is the German 29.
 
 The keyboard always has the Latin layout (QWERTY) and, if the language of the game has a layout of its own, that layout
 too, and a button switches between the two (the author, 14 December 2026: English - Latin only, Russian - Russian first,
-Latin second; German - German first (QWERTZ and a row of a-umlaut, o-umlaut, u-umlaut, sharp s), English QWERTY second).
+Latin second; German - German first (QWERTZ and a row of a-umlaut, o-umlaut, u-umlaut, sharp s), English QWERTY second;
+Spanish - Spanish first (QWERTY with N-tilde and a row of the accented vowels and u-umlaut), English QWERTY second).
 Scripts do not know the language of the game, its localisation does: the string PUSSR_kb_native_id is the number of the
 layout of the language (NATIVE_LAYOUT), and PUSSR_open_name_window_effect reads it into the variable PUSSR_kb_native
 through meta_effect. The variable PUSSR_kb_lang is the number of the layout shown now: 1 English QWERTY, 2 Russian
-(JCUKEN), 3 German (QWERTZ + the row). A game with a layout of its own that has a row of letters (3) gets the taller
-window PUSSR_name_window_ext; the Russian and the English game keep PUSSR_name_window.
+(JCUKEN), 3 German (QWERTZ + the row), 5 Spanish (QWERTY + N-tilde + the row). A game with a layout of its own that has a
+row of letters gets a taller window of its own (NAME_WINDOWS): PUSSR_name_window_ext for German, PUSSR_name_window_es for
+Spanish; the Russian and the English game keep PUSSR_name_window.
 
 This module is the single source for the alphabet; _dev/build.py turns it into
     interface/PUSSR_identity.gui                                   the windows
@@ -37,24 +40,27 @@ LOOKS = ('male', 'female', 'robot')   # PUSSR_look = 1, 2, 3 (country flags PUSS
 
 # The layout that a language of the game adds to the Latin one = the number in LAYOUTS (below): 0 - Latin only. The value
 # of a language goes into the string PUSSR_kb_native_id of its localisation (lang_data). The languages that are not here
-# have 0: one Latin keyboard, like English. Only Russian, English and German have layouts so far; the numbers 4..7 are kept
-# for French, Spanish, Polish and Portuguese (Д-361). What the game shows in a language without a file of the mod is not
-# checked (rules/translations.md).
-NATIVE_LAYOUT = {'russian': 2, 'english': 0, 'german': 3}
-NATIVE_WINDOW_EXT_FROM = 3        # the layouts from this number have a row of letters: the taller window
+# have 0: one Latin keyboard, like English. Only Russian, English, German and Spanish have layouts so far; the numbers 4, 6, 7
+# are kept for French, Polish and Portuguese (Д-361; Spanish took 5). What the game shows in a language without a file of the
+# mod is not checked (rules/translations.md).
+NATIVE_LAYOUT = {'russian': 2, 'english': 0, 'german': 3, 'spanish': 5}
 # The labels of the two buttons that switch the layout (to the layout of the language / to English QWERTY). Russian and
 # English have theirs in PUSSR_loc.py; a language that is not here has the English ones.
-LANG_BUTTONS = {'german': ('DE', 'EN')}
+LANG_BUTTONS = {'german': ('DE', 'EN'), 'spanish': ('ES', 'EN')}
 # Codes kept for the letters of the other languages (not built until their languages have a keyboard).
 RESERVED_CODES = {'french': (64, 74), 'spanish': (75, 79), 'polish': (80, 87), 'braz_por': (88, 89)}
 
 GERMAN = 'ÄÖÜß'                   # sharp s has no capital in the fonts of the game: it stays itself
+SPANISH = 'ÁÍÓÚÑ'                 # codes 75..79 (Д-361); E-acute is the first letter of the French block (64), U-umlaut is German
 
 LETTERS = {}                      # code -> capital letter
 for _n, _c in enumerate(LATIN):
     LETTERS[1 + _n] = _c
 for _n, _c in enumerate(GERMAN):
     LETTERS[27 + _n] = _c
+LETTERS[64] = 'É'                 # the first letter of the French block (Д-361), typed on the Spanish keyboard
+for _n, _c in enumerate(SPANISH):
+    LETTERS[75 + _n] = _c
 for _n, _c in enumerate(CYRILLIC):
     LETTERS[31 + _n] = _c
 
@@ -194,19 +200,39 @@ KEY_W, KEY_H, KEY_GAP = 38, 36, 4
 NAME_W, NAME_H = 600, 426
 LOOK_W, LOOK_H = 600, 400
 # One layout at a time, in the standard keyboard layouts; a button switches between them
-# (PUSSR_kb_lang: 1 Latin / QWERTY, 2 Cyrillic / JCUKEN, 3 German / QWERTZ and the row of umlauts). Only the layouts that the
-# language of the game allows are offered (NATIVE_LAYOUT above): QWERTY always, the layout of the language as the second one.
+# (PUSSR_kb_lang: 1 Latin / QWERTY, 2 Cyrillic / JCUKEN, 3 German / QWERTZ and the row of umlauts, 5 Spanish / QWERTY with
+# N-tilde and the row of the accented vowels). Only the layouts that the language of the game allows are offered
+# (NATIVE_LAYOUT above): QWERTY always, the layout of the language as the second one.
 LAYOUTS = {
     1: ('QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'),
     2: ('ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮЁ'),
     3: ('QWERTZUIOP', 'ASDFGHJKL', 'YXCVBNM', GERMAN),
+    5: ('QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM', 'ÁÉÍÓÚÜ'),
 }
-# The windows and the layouts they offer. A layout with a fourth row makes the window taller (by one row of keys), so the
-# games that have one get their own window and the others keep the old one: the window by the number of the layout of the
-# language (PUSSR_kb_native < NATIVE_WINDOW_EXT_FROM: the first, otherwise the second); the height does not depend on the layout
-# shown now, so it does not jump.
-NAME_WINDOWS = (('PUSSR_name_window', (1, 2)), ('PUSSR_name_window_ext', (1, 3)))
-ROW_SHIFT = (0, 21, 63, 126)      # the rows are staggered like on a real keyboard; the fourth is centred
+# The windows: (window, scripted GUI, the layouts it offers, the condition on the number of the layout of the language
+# PUSSR_kb_native under which the game gets this window). A layout with a fourth row makes the window taller (by one row of
+# keys), so the games that have one get a window of their own and the others keep the old one; the height does not depend on
+# the layout shown now, so it does not jump. Every number of NATIVE_LAYOUT must be covered by exactly one window (validate.py).
+NAME_WINDOWS = (('PUSSR_name_window', 'PUSSR_name_gui', (1, 2), '< 3'),
+                ('PUSSR_name_window_ext', 'PUSSR_name_gui_ext', (1, 3), '= 3'),
+                ('PUSSR_name_window_es', 'PUSSR_name_gui_es', (1, 5), '= 5'))
+ROW_SHIFT = (0, 21, 63)           # the rows are staggered like on a real keyboard; the fourth row is centred (row_shift)
+
+
+def window_shows(condition, native):
+    """Does the window with this condition ('< 3', '= 3') on PUSSR_kb_native show in a game whose layout number is native?"""
+    op, value = condition.split()
+    return {'<': native < int(value), '=': native == int(value), '>': native > int(value)}[op]
+
+
+def row_shift(rows, r):
+    """The shift of the row r of a layout: the three rows are staggered like on a real keyboard, the fourth is centred under
+    the first (German 126, Spanish 84)."""
+    if r < len(ROW_SHIFT):
+        return ROW_SHIFT[r]
+    return (len(rows[0]) - len(rows[r])) * (KEY_W + KEY_GAP) // 2
+
+
 KEYS_Y = 178
 CODE_OF = {ch: code for code, ch in LETTERS.items()}
 
@@ -260,7 +286,7 @@ def key_positions(layouts):
         x0 = (NAME_W - (len(rows[0]) * step - KEY_GAP)) // 2
         for r, row in enumerate(rows):
             for n, ch in enumerate(row):
-                spot = (CODE_OF[ch], x0 + ROW_SHIFT[r] + n * step, KEYS_Y + r * (KEY_H + 2))
+                spot = (CODE_OF[ch], x0 + row_shift(rows, r) + n * step, KEYS_Y + r * (KEY_H + 2))
                 if spot not in where:
                     where[spot] = []
                     order.append(spot)
@@ -300,7 +326,7 @@ def gen_gui():
 
     # --- the alias: one window per set of layouts (NAME_WINDOWS)
     names = ''
-    for window, layouts in NAME_WINDOWS:
+    for window, _gui, layouts, _native in NAME_WINDOWS:
         rows = max(len(LAYOUTS[n]) for n in layouts)
         body = _text('name_title', 20, 16, 'PUSSR_name_title', NAME_W - 40, 'hoi_24header', 'center', 30)
         body += _text('name_hint', 30, 50, 'PUSSR_name_hint', NAME_W - 60, 'hoi_16mbs', 'center', 40)
@@ -346,9 +372,8 @@ def gen_scripted_gui():
 
     # The alias of the hero: an on-screen keyboard (the game has no text input for mods). One scripted GUI per window: the
     # window follows the number of the layout of the language of the game (see NAME_WINDOWS).
-    for n, (window, layouts) in enumerate(NAME_WINDOWS):
-        gui = 'PUSSR_name_gui' if n == 0 else 'PUSSR_name_gui_ext'
-        which = ('PUSSR_kb_native < %d' % NATIVE_WINDOW_EXT_FROM) if n == 0 else ('PUSSR_kb_native > %d' % (NATIVE_WINDOW_EXT_FROM - 1))
+    for window, gui, layouts, native in NAME_WINDOWS:
+        which = 'PUSSR_kb_native %s' % native
         buttons = key_positions(layouts)
         out += ['\t# The alias of the hero: an on-screen keyboard (the game has no text input for mods).',
                 '\t# Shown at game start after the look and by the decision "Change the alias"; this window is for the games '

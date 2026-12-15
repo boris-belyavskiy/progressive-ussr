@@ -768,10 +768,26 @@ def check_identity(own_text):
         if not re.search(r'(?m)^ PUSSR_kb_native_id:\d* "%s"\s*$' % value, read(yml)):
             err(f'identity: {rel(yml)} has no PUSSR_kb_native_id: "{value}" - run make_loc.py')
     # the keyboard of a started language: the number of its layout and the labels of its buttons are what ID.lang_data says
-    # (German: 3, DE, EN); every other language is Latin only until it has a keyboard of its own
-    if any(n not in (0, 2, 3) for n in ID.NATIVE_LAYOUT.values()) or any(n not in ID.LAYOUTS for n in ID.NATIVE_LAYOUT.values() if n):
-        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German; 4..7 are '
-            'kept for French, Spanish, Polish and Portuguese)')
+    # (German: 3, DE, EN; Spanish: 5, ES, EN); every other language is Latin only until it has a keyboard of its own
+    if any(n == 1 or (n and n not in ID.LAYOUTS) for n in ID.NATIVE_LAYOUT.values()):
+        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German, 5 Spanish; '
+            '4, 6, 7 are kept for French, Polish and Portuguese)')
+    # every layout number of a language is covered by exactly one alias window (a game with a layout of its own and no window
+    # would show none, one with two would show two at once)
+    for number in sorted(set(ID.NATIVE_LAYOUT.values())):
+        shown = [w[0] for w in ID.NAME_WINDOWS if ID.window_shows(w[3], number)]
+        if len(shown) != 1:
+            err(f'identity: the layout number {number} must be shown by exactly one alias window (NAME_WINDOWS), now: {shown}')
+    for lang, number in ID.NATIVE_LAYOUT.items():
+        window = [w for w in ID.NAME_WINDOWS if ID.window_shows(w[3], number)]
+        if number > 1 and window and (number not in window[0][2] or window[0][2][0] != 1):
+            err(f'identity: the window {window[0][0]} of the language {lang} does not offer its layout {number} next to QWERTY')
+    # the letters 64..89 stand strictly where Д-361 put them: E-acute first of the French block, A I O U-acute N-tilde of Spanish
+    for code, letter in sorted(ID.LETTERS.items()):
+        if 64 <= code <= 89 and (code, letter) not in ((64, 'É'), (75, 'Á'), (76, 'Í'), (77, 'Ó'), (78, 'Ú'), (79, 'Ñ')):
+            err(f'identity: the letter {letter} has the code {code}, which Д-361 keeps for another letter')
+    if sorted(c for c in ID.LETTERS if 64 <= c <= 89) != [64, 75, 76, 77, 78, 79]:
+        err('identity: the codes 64..89 hold other letters than E-acute (64) and A I O U-acute N-tilde (75..79) of Д-361')
     sys.path.insert(0, os.path.join(HERE, 'tools'))
     import translate as TR
     for lang in TR.started():
@@ -807,11 +823,10 @@ def check_identity(own_text):
             err(f'identity: {rel(path)} is not what PUSSR_identity.py makes - run build.py')
     # the windows: each is shown by the number of the layout of the language, and the keys visible on every layout it offers
     # are exactly the keys of that layout, each once, on its place (QWERTZ: Y and Z are keys of their own)
-    for n, (window, layouts) in enumerate(ID.NAME_WINDOWS):
-        name = 'PUSSR_name_gui' if n == 0 else 'PUSSR_name_gui_ext'
+    for window, name, layouts, native in ID.NAME_WINDOWS:
         block = re.search(r'(?ms)^\t%s = \{.*?^\t\}\n' % name, gui)
         b = block.group(0) if block else ''
-        which = 'PUSSR_kb_native < 3' if n == 0 else 'PUSSR_kb_native > 2'
+        which = 'PUSSR_kb_native %s' % native
         if not b or f'window_name = "{window}"' not in b or f'check_variable = {{ {which} }}' not in b.split('effects')[0]:
             err(f'identity: {name} must show the window {window} where {which} (the layout number of the language of the game)')
             continue

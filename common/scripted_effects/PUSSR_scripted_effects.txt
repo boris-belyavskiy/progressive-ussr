@@ -1132,8 +1132,8 @@ PUSSR_game_over_effect = {
 #   PUSSR_first, PUSSR_last   arrays of letter codes: first name and surname
 #   PUSSR_kb_field         the field being typed into: 1 first name, 2 surname
 #   PUSSR_kb_lang          the layout of the keyboard shown now: 1 Latin (QWERTY), 2 Cyrillic, 3 German (QWERTZ + the row of
-#                          umlauts)
-#   PUSSR_kb_native        the layout that the language of the game adds to Latin: 0 none, 2 Cyrillic, 3 German (read from
+#                          umlauts), 5 Spanish (QWERTY + N-tilde + the row of the accented vowels)
+#   PUSSR_kb_native        the layout that the language of the game adds to Latin: 0 none, 2 Cyrillic, 3 German, 5 Spanish (read from
 #                          the localisation when the window opens, PUSSR_open_name_window_effect)
 #   PUSSR_kb_caps          1 = the next letter is a capital
 #   PUSSR_kb_boundary      1 = the field is empty or ends with a space / hyphen / apostrophe
@@ -1324,7 +1324,7 @@ PUSSR_kb_native_effect = {
 	set_variable = { PUSSR_kb_lang = PUSSR_kb_native }
 }
 
-# The keyboard. The buttons set the temp variable pussr_key (letter 1..63, or 90 space, 91 hyphen,
+# The keyboard. The buttons set the temp variable pussr_key (letter 1..89, or 90 space, 91 hyphen,
 # 92 apostrophe) and call this effect.
 PUSSR_kb_type_effect = {
 	if = { # a letter
