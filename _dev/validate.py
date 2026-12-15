@@ -768,10 +768,11 @@ def check_identity(own_text):
         if not re.search(r'(?m)^ PUSSR_kb_native_id:\d* "%s"\s*$' % value, read(yml)):
             err(f'identity: {rel(yml)} has no PUSSR_kb_native_id: "{value}" - run make_loc.py')
     # the keyboard of a started language: the number of its layout and the labels of its buttons are what ID.lang_data says
-    # (German: 3, DE, EN; Spanish: 5, ES, EN); every other language is Latin only until it has a keyboard of its own
+    # (German: 3, DE, EN; Spanish: 5, ES, EN; Portuguese: 7, PT, EN); every other language is Latin only until it has a keyboard
+    # of its own
     if any(n == 1 or (n and n not in ID.LAYOUTS) for n in ID.NATIVE_LAYOUT.values()):
-        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German, 5 Spanish; '
-            '4, 6, 7 are kept for French, Polish and Portuguese)')
+        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German, 5 Spanish, '
+            '7 Portuguese; 4 and 6 are kept for French and Polish)')
     # every layout number of a language is covered by exactly one alias window (a game with a layout of its own and no window
     # would show none, one with two would show two at once)
     for number in sorted(set(ID.NATIVE_LAYOUT.values())):
@@ -782,12 +783,26 @@ def check_identity(own_text):
         window = [w for w in ID.NAME_WINDOWS if ID.window_shows(w[3], number)]
         if number > 1 and window and (number not in window[0][2] or window[0][2][0] != 1):
             err(f'identity: the window {window[0][0]} of the language {lang} does not offer its layout {number} next to QWERTY')
-    # the letters 64..89 stand strictly where Д-361 put them: E-acute first of the French block, A I O U-acute N-tilde of Spanish
+    # the letters 64..89 stand strictly where Д-361 put them: the French block 64..74 in the order of the list of the author
+    # (É È Ê Ë À Â Ç Î Ï Ô Û; built so far: É 64, Ê 66, À 68, Â 69, Ç 70, Ô 73, which Spanish and Portuguese type), A I O U-acute
+    # N-tilde of Spanish 75..79, A-tilde and O-tilde of Portuguese 88..89 (the Polish 80..87 are not built yet)
+    d361 = {64: 'É', 66: 'Ê', 68: 'À', 69: 'Â', 70: 'Ç', 73: 'Ô', 75: 'Á', 76: 'Í', 77: 'Ó', 78: 'Ú', 79: 'Ñ', 88: 'Ã', 89: 'Õ'}
     for code, letter in sorted(ID.LETTERS.items()):
-        if 64 <= code <= 89 and (code, letter) not in ((64, 'É'), (75, 'Á'), (76, 'Í'), (77, 'Ó'), (78, 'Ú'), (79, 'Ñ')):
+        if 64 <= code <= 89 and d361.get(code) != letter:
             err(f'identity: the letter {letter} has the code {code}, which Д-361 keeps for another letter')
-    if sorted(c for c in ID.LETTERS if 64 <= c <= 89) != [64, 75, 76, 77, 78, 79]:
-        err('identity: the codes 64..89 hold other letters than E-acute (64) and A I O U-acute N-tilde (75..79) of Д-361')
+    # the codes built are exactly the letters that stand on a keyboard (a built letter that no keyboard types is dead weight)
+    typed = sorted({ID.CODE_OF[ch] for layout in ID.LAYOUTS.values() for row in layout for ch in row if 64 <= ID.CODE_OF[ch] <= 89})
+    if sorted(c for c in ID.LETTERS if 64 <= c <= 89) != typed:
+        err(f'identity: the codes 64..89 built ({sorted(c for c in ID.LETTERS if 64 <= c <= 89)}) are not the letters of the keyboards ({typed})')
+    for number, layout in sorted(ID.LAYOUTS.items()):
+        letters = ''.join(layout)
+        if len(set(letters)) != len(letters):
+            err(f'identity: the layout {number} has a letter twice')
+    for alias_window, _gui, alias_layouts, _native in ID.NAME_WINDOWS:   # every key lies inside the window, with a margin of 10
+        for button, key_code, key_x, _y, _l in ID.key_positions(alias_layouts):
+            if not 10 <= key_x <= ID.NAME_W - 10 - ID.KEY_W:
+                err(f'identity: the key {button} ({ID.LETTERS.get(key_code, key_code)}) of the window {alias_window} sticks out of it '
+                    f'(x = {key_x}, the window is {ID.NAME_W} wide)')
     sys.path.insert(0, os.path.join(HERE, 'tools'))
     import translate as TR
     for lang in TR.started():
