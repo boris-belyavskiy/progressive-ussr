@@ -1,0 +1,398 @@
+{
+ "SOV_PUSSR_nikolay_barykov": {
+  "src": "edad35df99",
+  "text": "Nikołaj Barykow"
+ },
+ "PUSSR_scientist_trait_superheavy_designer": {
+  "src": "fcf72786b2",
+  "text": "Konstruktor czołgów superciężkich"
+ },
+ "PUSSR_scientist_trait_superheavy_designer_desc": {
+  "src": "b6166443ca",
+  "text": "Projektuje maszyny, dla których bramy fabryk są za ciasne, a zwykłe mosty za słabe."
+ },
+ "PUSSR_officer_amnesty": {
+  "src": "ae5d350177",
+  "text": "Amnestia dla represjonowanych oficerów"
+ },
+ "PUSSR_doctrine_review": {
+  "src": "e4fe8a78db",
+  "text": "Rewizja doktryny i mobilizacji"
+ },
+ "PUSSR_unity_of_command": {
+  "src": "1bfee4f0f1",
+  "text": "Wprowadzenie jednoosobowego dowodzenia w armii"
+ },
+ "PUSSR_study_british_experience": {
+  "src": "361a0f4c59",
+  "text": "Studium doświadczeń brytyjskich"
+ },
+ "PUSSR_study_american_experience": {
+  "src": "7bd63e7fb8",
+  "text": "Studium doświadczeń amerykańskich"
+ },
+ "PUSSR_study_german_experience": {
+  "src": "dfe3f374ff",
+  "text": "Studium doświadczeń niemieckich"
+ },
+ "PUSSR_study_japanese_experience": {
+  "src": "390af8f393",
+  "text": "Studium doświadczeń japońskich"
+ },
+ "PUSSR_new_army_doctrine": {
+  "src": "5492c09f4b",
+  "text": "Opracowanie nowej doktryny armii"
+ },
+ "PUSSR_exercises_two_tt": {
+  "src": "4637beeb98",
+  "text": "Odbyły się co najmniej §Y2§! gry wojenne według zagranicznej metody"
+ },
+ "PUSSR_junior_officer_courses": {
+  "src": "81e5c9c122",
+  "text": "Kursy dla młodszych oficerów"
+ },
+ "PUSSR_combined_arms": {
+  "src": "2423f6e6e5",
+  "text": "Wojska połączone"
+ },
+ "PUSSR_special_operations_directorate": {
+  "src": "2865dcc98c",
+  "text": "Zarząd Operacji Specjalnych"
+ },
+ "PUSSR_political_instructors": {
+  "src": "d49e2f9bf9",
+  "text": "Instruktorzy polityczni szkolenia bojowego"
+ },
+ "PUSSR_seven_campaigns_tt": {
+  "src": "1142a97b19",
+  "text": "Przeprowadzono co najmniej §Y7§! kampanii propagandowych"
+ },
+ "PUSSR_lessons_of_war_dynamic_modifier": {
+  "src": "9ba8ba031c",
+  "text": "Lekcje wojny"
+ },
+ "PUSSR_lessons_line_ap": {
+  "src": "ca65737c92",
+  "text": "Przebicie pancerza: §G+10%§!"
+ },
+ "PUSSR_exercise_american_ns": {
+  "src": "164aa8105e",
+  "text": "Przebicie pancerza po manewrach w stylu amerykańskim"
+ },
+ "PUSSR_exercise_american_ns_desc": {
+  "src": "4519ea030b",
+  "text": "Ukryty duch: przebicie pancerza broni +10%."
+ },
+ "PUSSR_army_exercises_category": {
+  "src": "03e556535b",
+  "text": "Manewry według metod zagranicznych"
+ },
+ "PUSSR_exercise_british": {
+  "src": "a34861601f",
+  "text": "Manewry metodą brytyjską"
+ },
+ "PUSSR_exercise_american": {
+  "src": "cc2b96d3ce",
+  "text": "Manewry metodą amerykańską"
+ },
+ "PUSSR_exercise_german": {
+  "src": "2b8da254bb",
+  "text": "Manewry metodą niemiecką"
+ },
+ "PUSSR_exercise_japanese": {
+  "src": "85be90fa1b",
+  "text": "Manewry metodą japońską"
+ },
+ "PUSSR_army_exercises_dynamic_modifier": {
+  "src": "6d9b47e8a2",
+  "text": "Manewry armii"
+ },
+ "PUSSR_exercise_german_low_tt": {
+  "src": "1f218edb1e",
+  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! zmieni się o: przełamanie §G+10%§!\n"
+ },
+ "pussr.500.t": {
+  "src": "82b2084066",
+  "text": "Nowa doktryna armii"
+ },
+ "pussr.500.a": {
+  "src": "88e5ce7dc3",
+  "text": "Wielki plan operacji"
+ },
+ "pussr.500.b": {
+  "src": "18f12e0da8",
+  "text": "Wojna mobilna"
+ },
+ "pussr.500.c": {
+  "src": "1ef1b22b04",
+  "text": "Przewaga ogniowa"
+ },
+ "pussr.500.e": {
+  "src": "92b9019423",
+  "text": "Udoskonalenie zmasowanego ataku"
+ },
+ "PUSSR_report_title": {
+  "src": "983758e846",
+  "text": "Raport z manewrów"
+ },
+ "pussr.501.a": {
+  "src": "9d9396a4f3",
+  "text": "Armia działa jak w zegarku!"
+ },
+ "pussr.502.a": {
+  "src": "769eb5e850",
+  "text": "Walczymy stalą, nie ludźmi!"
+ },
+ "pussr.503.a": {
+  "src": "30fd10fbb8",
+  "text": "Zbieramy czołgi w \"pięści\"!"
+ },
+ "pussr.504.a": {
+  "src": "a96bcdf9a0",
+  "text": "Ducha czerwonoarmisty nie da się złamać!"
+ },
+ "PUSSR_mln_0": {
+  "src": "e499ce7a21",
+  "text": "0,0"
+ },
+ "PUSSR_mln_1": {
+  "src": "fa58364503",
+  "text": "0,1"
+ },
+ "PUSSR_mln_2": {
+  "src": "84320eb8db",
+  "text": "0,2"
+ },
+ "PUSSR_mln_3": {
+  "src": "ccb85bbc7c",
+  "text": "0,3"
+ },
+ "PUSSR_mln_4": {
+  "src": "fb4452b449",
+  "text": "0,4"
+ },
+ "PUSSR_mln_5": {
+  "src": "dcafc4b03e",
+  "text": "0,5"
+ },
+ "PUSSR_mln_6": {
+  "src": "9aee513a5c",
+  "text": "0,6"
+ },
+ "PUSSR_mln_7": {
+  "src": "ebc4174c1f",
+  "text": "0,7"
+ },
+ "PUSSR_mln_8": {
+  "src": "277f4551c8",
+  "text": "0,8"
+ },
+ "PUSSR_mln_9": {
+  "src": "1a6d37f372",
+  "text": "0,9"
+ },
+ "PUSSR_mln_10": {
+  "src": "86b918c65b",
+  "text": "1,0"
+ },
+ "PUSSR_mln_11": {
+  "src": "a6322dae6e",
+  "text": "1,1"
+ },
+ "PUSSR_mln_12": {
+  "src": "2219fecb86",
+  "text": "1,2"
+ },
+ "PUSSR_mln_13": {
+  "src": "1f02f98cf7",
+  "text": "1,3"
+ },
+ "PUSSR_mln_14": {
+  "src": "df1ff7aea6",
+  "text": "1,4"
+ },
+ "PUSSR_mln_15": {
+  "src": "2fab71430b",
+  "text": "1,5"
+ },
+ "PUSSR_mln_16": {
+  "src": "b600dfd21a",
+  "text": "1,6"
+ },
+ "PUSSR_mln_17": {
+  "src": "5ad2275237",
+  "text": "1,7"
+ },
+ "PUSSR_mln_18": {
+  "src": "9de45206b2",
+  "text": "1,8"
+ },
+ "PUSSR_mln_19": {
+  "src": "896c741e6a",
+  "text": "1,9"
+ },
+ "PUSSR_mln_20": {
+  "src": "a42730ffad",
+  "text": "2,0"
+ },
+ "PUSSR_mln_21": {
+  "src": "ce0cc58f2d",
+  "text": "2,1"
+ },
+ "PUSSR_mln_22": {
+  "src": "d8d680a0ae",
+  "text": "2,2"
+ },
+ "PUSSR_mln_23": {
+  "src": "c0e3a7e072",
+  "text": "2,3"
+ },
+ "PUSSR_mln_24": {
+  "src": "877ae9bc5b",
+  "text": "2,4"
+ },
+ "PUSSR_mln_25": {
+  "src": "3ecc5e014d",
+  "text": "2,5"
+ },
+ "PUSSR_mln_26": {
+  "src": "e8d43e2490",
+  "text": "2,6"
+ },
+ "PUSSR_mln_27": {
+  "src": "84cebe9fb5",
+  "text": "2,7"
+ },
+ "PUSSR_mln_28": {
+  "src": "cbf4c25f7f",
+  "text": "2,8"
+ },
+ "PUSSR_mln_29": {
+  "src": "61988b5fbc",
+  "text": "2,9"
+ },
+ "PUSSR_mln_30": {
+  "src": "cc7e74b6ed",
+  "text": "3,0"
+ },
+ "PUSSR_mln_31": {
+  "src": "cc12cf3aa7",
+  "text": "3,1"
+ },
+ "PUSSR_mln_32": {
+  "src": "df954c59f1",
+  "text": "3,2"
+ },
+ "PUSSR_mln_33": {
+  "src": "831b183eaa",
+  "text": "3,3"
+ },
+ "PUSSR_mln_34": {
+  "src": "f10e95f0fb",
+  "text": "3,4"
+ },
+ "PUSSR_mln_35": {
+  "src": "95ac051be5",
+  "text": "3,5"
+ },
+ "PUSSR_mln_36": {
+  "src": "b07139e9fe",
+  "text": "3,6"
+ },
+ "PUSSR_mln_37": {
+  "src": "afe5e4525b",
+  "text": "3,7"
+ },
+ "PUSSR_mln_38": {
+  "src": "23242515c3",
+  "text": "3,8"
+ },
+ "PUSSR_mln_39": {
+  "src": "155a8a47a1",
+  "text": "3,9"
+ },
+ "PUSSR_mln_40": {
+  "src": "1978494401",
+  "text": "4,0"
+ },
+ "PUSSR_mln_41": {
+  "src": "dd51740a49",
+  "text": "4,1"
+ },
+ "PUSSR_mln_42": {
+  "src": "e16ea3d886",
+  "text": "4,2"
+ },
+ "PUSSR_mln_43": {
+  "src": "4743a25023",
+  "text": "4,3"
+ },
+ "PUSSR_mln_44": {
+  "src": "b18615a006",
+  "text": "4,4"
+ },
+ "PUSSR_mln_45": {
+  "src": "299fb75279",
+  "text": "4,5"
+ },
+ "PUSSR_mln_46": {
+  "src": "22cf745663",
+  "text": "4,6"
+ },
+ "PUSSR_mln_47": {
+  "src": "e2f2c0f551",
+  "text": "4,7"
+ },
+ "PUSSR_mln_48": {
+  "src": "7327971cbb",
+  "text": "4,8"
+ },
+ "PUSSR_mln_49": {
+  "src": "65cced0580",
+  "text": "4,9"
+ },
+ "PUSSR_mln_50": {
+  "src": "b8a2ac4d08",
+  "text": "5,0"
+ },
+ "PUSSR_mln_51": {
+  "src": "b345798867",
+  "text": "5,1"
+ },
+ "PUSSR_mln_52": {
+  "src": "38fee875c8",
+  "text": "5,2"
+ },
+ "PUSSR_mln_53": {
+  "src": "61aa079b62",
+  "text": "5,3"
+ },
+ "PUSSR_mln_54": {
+  "src": "a3a9ad0674",
+  "text": "5,4"
+ },
+ "PUSSR_mln_55": {
+  "src": "39fb17f6b6",
+  "text": "5,5"
+ },
+ "PUSSR_mln_56": {
+  "src": "409a1639a5",
+  "text": "5,6"
+ },
+ "PUSSR_mln_57": {
+  "src": "4bd13ad4b4",
+  "text": "5,7"
+ },
+ "PUSSR_mln_58": {
+  "src": "ae959e70e5",
+  "text": "5,8"
+ },
+ "PUSSR_mln_59": {
+  "src": "bd558cfb82",
+  "text": "5,9"
+ },
+ "PUSSR_mln_60": {
+  "src": "be549cb34e",
+  "text": "6,0"
+ }
+}

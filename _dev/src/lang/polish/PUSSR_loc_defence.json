@@ -1,0 +1,98 @@
+{
+ "PUSSR_signals_supply_directorate": {
+  "src": "615d3dba57",
+  "text": "Zarząd Główny Łączności i Zaopatrzenia"
+ },
+ "PUSSR_machine_building_directorate": {
+  "src": "c7d0c37c8d",
+  "text": "Zarząd Główny Budowy Maszyn"
+ },
+ "PUSSR_theatre_adaptation": {
+  "src": "fe8ff6dc21",
+  "text": "Adaptacja do teatru działań wojennych"
+ },
+ "PUSSR_closed_cities_network": {
+  "src": "edb5d95499",
+  "text": "Sieć zamkniętych miast"
+ },
+ "PUSSR_northern_logistics": {
+  "src": "fb554227d4",
+  "text": "Logistyka Północy"
+ },
+ "PUSSR_far_east_logistics": {
+  "src": "3f1eb5cd6e",
+  "text": "Logistyka Dalekiego Wschodu"
+ },
+ "PUSSR_rail_volkhov_murmansk_tt": {
+  "src": "180b0c4f71",
+  "text": "Budowa kolei \"§YWołchow–Murmańsk§!\" poziomu §Y2§!."
+ },
+ "PUSSR_rail_khabarovsk_coast_tt": {
+  "src": "5930fe3044",
+  "text": "Budowa kolei \"§YChabarowsk–wybrzeże§!\" poziomu §Y1§!."
+ },
+ "PUSSR_rail_bratsk_tuva_tt": {
+  "src": "dad36037cc",
+  "text": "Budowa kolei \"§YBrack–Tannu-Tuwa§!\" poziomu §Y1§!."
+ },
+ "PUSSR_rail_buryatia_ulan_bator_tt": {
+  "src": "90a4f80609",
+  "text": "Budowa kolei \"§YBuriacja–Ułan Bator§!\" poziomu §Y1§!."
+ },
+ "PUSSR_rail_krasnoyarsk_irkutsk_tt": {
+  "src": "1387c42e1a",
+  "text": "Budowa kolei \"§YKrasnojarsk–Irkuck§!\" poziomu §Y2§!."
+ },
+ "PUSSR_rail_chita_birobidzhan_tt": {
+  "src": "d15261331c",
+  "text": "Budowa kolei \"§YCzyta–Birobidżan§!\" poziomu §Y2§!."
+ },
+ "PUSSR_rail_tashkent_alma_ata_tt": {
+  "src": "3288e8f331",
+  "text": "Budowa kolei \"§YTaszkient–Ałma-Ata§!\" poziomu §Y1§!."
+ },
+ "PUSSR_rail_omsk_semipalatinsk_tt": {
+  "src": "1d4b1d9b5e",
+  "text": "Budowa kolei \"§YOmsk–Semipałatyńsk§!\" poziomu §Y1§!."
+ },
+ "PUSSR_rail_onega_tt": {
+  "src": "cdf54843fb",
+  "text": "Budowa kolei poziomu §Y1§! w regionie §YOnega§!."
+ },
+ "PUSSR_rail_ashkhabad_tt": {
+  "src": "6f3cd72a61",
+  "text": "Budowa kolei poziomu §Y1§! w regionie §YAszchabad§!."
+ },
+ "PUSSR_central_asia_logistics": {
+  "src": "372f2b480e",
+  "text": "Logistyka Azji Środkowej"
+ },
+ "PUSSR_three_facilities_tt": {
+  "src": "5ea712ccd7",
+  "text": "Powstały co najmniej §Y3§! ośrodki doświadczalne"
+ },
+ "PUSSR_defence_line_reliability": {
+  "src": "a17ebad138",
+  "text": "Niezawodność broni pancernej i pojazdów: §G+5%§!"
+ },
+ "PUSSR_defence_line_tank_cost": {
+  "src": "affec87681",
+  "text": "Koszt produkcji czołgów: §G-10%§!"
+ },
+ "PUSSR_defence_reliability_ns": {
+  "src": "11e9dfafe8",
+  "text": "Niezawodność sprzętu przemysłu obronnego"
+ },
+ "PUSSR_defence_reliability_ns_desc": {
+  "src": "2cab7fab7b",
+  "text": "Ukryty duch: niezawodność broni pancernej i pojazdów."
+ },
+ "PUSSR_defence_tank_cost_ns": {
+  "src": "30cc0d35b4",
+  "text": "Koszt czołgów przemysłu obronnego"
+ },
+ "PUSSR_defence_tank_cost_ns_desc": {
+  "src": "b4ca6dd155",
+  "text": "Ukryty duch: koszt produkcji czołgów."
+ }
+}

@@ -1,0 +1,1014 @@
+{
+ "PUSSR_leningrad_technopark": {
+  "src": "5f2ec1b845",
+  "text": "Otwarcie technoparku \"Leningrad\""
+ },
+ "PUSSR_three_national_academies_tt": {
+  "src": "6ae68565c9",
+  "text": "Powstały co najmniej §Y3§! narodowe akademie nauk"
+ },
+ "PUSSR_specialization_socioeconomic": {
+  "src": "ac252f5ac4",
+  "text": "Rozwój społeczno-gospodarczy"
+ },
+ "PUSSR_specialization_socioeconomic_short": {
+  "src": "9c141c86d8",
+  "text": "Rozwój"
+ },
+ "PUSSR_specialization_socioeconomic_speed_factor": {
+  "src": "901515c6c9",
+  "text": "Tempo projektów specjalnych ($PUSSR_specialization_socioeconomic$)"
+ },
+ "PUSSR_specialization_socioeconomic_speed_factor_tt": {
+  "src": "145c9a63b4",
+  "text": "$PUSSR_specialization_socioeconomic_speed_factor$: $RIGHT|+=%1$"
+ },
+ "PUSSR_socioeconomic_facility": {
+  "src": "cd263d7cb0",
+  "text": "Kompleks rozwoju społeczno-gospodarczego"
+ },
+ "PUSSR_socioeconomic_facility_plural": {
+  "src": "4e2ff6608b",
+  "text": "Kompleksy rozwoju społeczno-gospodarczego"
+ },
+ "PUSSR_parks_ribbon_label": {
+  "src": "7cfed65585",
+  "text": "Parki współpracy naukowo-technicznej"
+ },
+ "PUSSR_parks_sum_have": {
+  "src": "34252a8cf5",
+  "text": "\n§G+[?SOV.PUSSR_sci_bt_day|2]%§! postępu przełomu dziennie we wszystkich dziedzinach"
+ },
+ "PUSSR_parks_sum_none": {
+  "src": "5edc961bf3",
+  "text": "\nBrak zbudowanych parków"
+ },
+ "PUSSR_parks_more": {
+  "src": "ca5b39c278",
+  "text": "\ni jeszcze [?SOV.PUSSR_sci_bt_more|0]"
+ },
+ "PUSSR_parks_ribbon_tt": {
+  "src": "ee4a94a73b",
+  "text": "Parki współpracy naukowo-technicznej[SOV.PUSSR_GetParksSum]"
+ },
+ "PUSSR_ntk_park": {
+  "src": "fc96f7f273",
+  "text": "Park współpracy naukowo-technicznej"
+ },
+ "PUSSR_ntk_park_plural": {
+  "src": "7cfed65585",
+  "text": "Parki współpracy naukowo-technicznej"
+ },
+ "PUSSR_computing_centre": {
+  "src": "bbcc2869e6",
+  "text": "Centrum obliczeniowe"
+ },
+ "PUSSR_computing_centre_plural": {
+  "src": "006c735078",
+  "text": "Centra obliczeniowe"
+ },
+ "PUSSR_urban_complex": {
+  "src": "e091c1f137",
+  "text": "Kompleks infrastruktury miejskiej"
+ },
+ "PUSSR_urban_complex_plural": {
+  "src": "b00f175d8b",
+  "text": "Kompleksy infrastruktury miejskiej"
+ },
+ "PUSSR_health_cluster": {
+  "src": "564dd603cc",
+  "text": "Klaster zdrowia"
+ },
+ "PUSSR_health_cluster_plural": {
+  "src": "78519122bb",
+  "text": "Klastry zdrowia"
+ },
+ "PUSSR_sp_supercritical_steam": {
+  "src": "6435b27b85",
+  "text": "Energetyka na nadkrytycznych parametrach pary"
+ },
+ "PUSSR_sp_supercritical_steam_tt": {
+  "src": "2bf97fc865",
+  "text": "Przyrost energii z jednostki węgla: §G+60%§!"
+ },
+ "PUSSR_sp_scientific_programming": {
+  "src": "a0309a2124",
+  "text": "Programowanie naukowe"
+ },
+ "PUSSR_sp_steam_s5_b_state_tt": {
+  "src": "a507dcb03c",
+  "text": "Region instalacji doświadczalnej: $MODIFIER_LOCAL_FACTORIES$ §G+10%§! na §Y180§! dni"
+ },
+ "PUSSR_sp_urban_s6_b_state_tt": {
+  "src": "523be657ff",
+  "text": "Leningrad: $MODIFIER_LOCAL_FACTORIES$ §G+10%§! na §Y180§! dni"
+ },
+ "PUSSR_sp_health_s2_a_state_tt": {
+  "src": "dd4f3cc9c6",
+  "text": "Moskwa: $MODIFIER_LOCAL_FACTORIES$ §G+5%§! na §Y120§! dni"
+ },
+ "PUSSR_sp_park_build_tt": {
+  "src": "4e4cefd0df",
+  "text": "[217.GetName]: §G+1§! miejsce budowlane i gotowy §Y$PUSSR_ntk_park$§!"
+ },
+ "PUSSR_sp_health_build_tt": {
+  "src": "1794960768",
+  "text": "Moskwa: §G+1§! miejsce budowlane i gotowy §Y$PUSSR_health_cluster$§!"
+ },
+ "modifier_production_speed_PUSSR_ntk_park_factor": {
+  "src": "c44b5664c5",
+  "text": "Tempo budowy §Yparków współpracy naukowo-technicznej§!"
+ },
+ "modifier_production_speed_PUSSR_ntk_park_factor_desc": {
+  "src": "8425b4a17c",
+  "text": "Zmienia tempo budowy parków współpracy naukowo-technicznej."
+ },
+ "modifier_production_speed_PUSSR_urban_complex_factor": {
+  "src": "347177392f",
+  "text": "Tempo budowy §Ykompleksów infrastruktury miejskiej§!"
+ },
+ "modifier_production_speed_PUSSR_urban_complex_factor_desc": {
+  "src": "bb9ef848b5",
+  "text": "Zmienia tempo budowy kompleksów infrastruktury miejskiej."
+ },
+ "PUSSR_sp_steam_s1": {
+  "src": "a04dcc0084",
+  "text": "Pierwsza para"
+ },
+ "PUSSR_sp_steam_s1_a": {
+  "src": "e75ee2839c",
+  "text": "Drugą wężownicę – zakładowi"
+ },
+ "PUSSR_sp_steam_s1_b": {
+  "src": "b142a57d25",
+  "text": "Stanowisko – przyrządowcom"
+ },
+ "PUSSR_sp_steam_s1_a_tt": {
+  "src": "c848be8e6b",
+  "text": "Mistrzowie znaleźli operacje, które da się uprościć w produkcji seryjnej"
+ },
+ "PUSSR_sp_steam_s1_a_bonus": {
+  "src": "bc00284500",
+  "text": "Uproszczona wężownica"
+ },
+ "PUSSR_sp_steam_s1_b_tt": {
+  "src": "fb69275426",
+  "text": "Zapisano, jak ciśnienie i temperatura reagują na podawanie paliwa"
+ },
+ "PUSSR_sp_steam_s1_b_bonus": {
+  "src": "f44b5ac2ea",
+  "text": "Rejestratory kotła"
+ },
+ "PUSSR_sp_steam_s2": {
+  "src": "23b9f42d04",
+  "text": "Rura stała się dłuższa"
+ },
+ "PUSSR_sp_steam_s2_a": {
+  "src": "84e9bf5016",
+  "text": "Weź gotową partię"
+ },
+ "PUSSR_sp_steam_s2_b": {
+  "src": "64501b6281",
+  "text": "Poczekaj na nowy wytop"
+ },
+ "PUSSR_sp_steam_s2_a_tt": {
+  "src": "6cfa1042a1",
+  "text": "Stanowisko wróci do pracy zgodnie z planem, a zabraną partię uzupełnią zakłady"
+ },
+ "PUSSR_sp_steam_pipes": {
+  "src": "b100a0f65e",
+  "text": "Uzupełnienie rur żaroodpornych"
+ },
+ "PUSSR_sp_steam_pipes_desc": {
+  "src": "ea31cb4a80",
+  "text": "Zakłady uzupełniają partię rur, zabraną z innego zamówienia na stanowisko doświadczalne."
+ },
+ "PUSSR_sp_steam_s2_b_tt": {
+  "src": "ac998e8ee7",
+  "text": "Budowy dostały swoje rury, część prób trzeba będzie powtórzyć"
+ },
+ "PUSSR_sp_steam_s3": {
+  "src": "f20b449066",
+  "text": "Dokąd pójdzie para?"
+ },
+ "PUSSR_sp_steam_s3_a": {
+  "src": "b839fbb29e",
+  "text": "Cała moc do sieci"
+ },
+ "PUSSR_sp_steam_s3_b": {
+  "src": "eed574a30c",
+  "text": "Prąd i para dla zakładów"
+ },
+ "PUSSR_sp_steam_s3_a_tt": {
+  "src": "d3ddc3cbdc",
+  "text": "Konstruktorzy przygotowują blok energetyczny dla dużych elektrowni"
+ },
+ "PUSSR_sp_steam_s3_b_tt": {
+  "src": "aa341c8ad3",
+  "text": "Konstruktorzy przygotowują elektrociepłownię dla okręgu przemysłowego"
+ },
+ "PUSSR_sp_steam_s4": {
+  "src": "82e10adcf7",
+  "text": "Biały nalot na łopatkach"
+ },
+ "PUSSR_sp_steam_s4_a": {
+  "src": "fd17d9d2f3",
+  "text": "Przywieźć wodę ze stacji"
+ },
+ "PUSSR_sp_steam_s4_b": {
+  "src": "4d9dda2d58",
+  "text": "Przerobić uzdatnianie wody"
+ },
+ "PUSSR_sp_steam_s4_a_tt": {
+  "src": "b88e73e27f",
+  "text": "Próby trwają zgodnie z planem"
+ },
+ "PUSSR_sp_steam_s4_b_tt": {
+  "src": "b5f4fec88d",
+  "text": "Nowy układ uzdatniania wody przyda się innym przedsiębiorstwom"
+ },
+ "PUSSR_sp_steam_s4_b_bonus": {
+  "src": "12727bd64b",
+  "text": "Schemat uzdatniania wody"
+ },
+ "PUSSR_sp_steam_s4a": {
+  "src": "46bcc871f4",
+  "text": "Powtórny przebieg"
+ },
+ "PUSSR_sp_steam_s4a_a": {
+  "src": "75f470ed9b",
+  "text": "Maszynistów do pulpitu"
+ },
+ "PUSSR_sp_steam_s4a_b": {
+  "src": "6957bb963f",
+  "text": "Zrzucić i podnieść obciążenie"
+ },
+ "PUSSR_sp_steam_s4a_a_tt": {
+  "src": "bb44d00802",
+  "text": "Przyszłe zmiany takich bloków już popracowały na prawdziwym kotle"
+ },
+ "PUSSR_sp_steam_s4a_b_tt": {
+  "src": "57810f1cf8",
+  "text": "Zapisano, jak kocioł znosi gwałtowną zmianę obciążenia"
+ },
+ "PUSSR_sp_steam_s4a_b_bonus": {
+  "src": "3b51ddaecb",
+  "text": "Zmienne tryby kotła"
+ },
+ "pussr.303.t_a": {
+  "src": "02f85101f1",
+  "text": "Wieczorny szczyt"
+ },
+ "pussr.303.t_b": {
+  "src": "ba543c9d82",
+  "text": "Ostatnia fabryczna kotłownia"
+ },
+ "pussr.303.a": {
+  "src": "e9c0f7e8a7",
+  "text": "Oddać elektrownię do użytku"
+ },
+ "PUSSR_sp_steam_s5_a_tt": {
+  "src": "1d39f22a28",
+  "text": "Nowy blok przejął wieczorny szczyt"
+ },
+ "PUSSR_sp_steam_s5_b_tt": {
+  "src": "35a87967aa",
+  "text": "Zakłady w okręgu dostają parę z elektrowni zamiast z własnych kotłowni"
+ },
+ "PUSSR_sp_steam_peak": {
+  "src": "02f85101f1",
+  "text": "Wieczorny szczyt"
+ },
+ "PUSSR_sp_steam_peak_desc": {
+  "src": "cc9aa966b7",
+  "text": "Nowy blok energetyczny pokrywa szczyt zapotrzebowania, a kotły rezerwowe stoją zimne."
+ },
+ "PUSSR_sp_steam_chp_dm": {
+  "src": "681bb56068",
+  "text": "Para dla hal fabrycznych"
+ },
+ "PUSSR_sp_steam_chp_dm_desc": {
+  "src": "04f41bf99b",
+  "text": "Zakłady w okręgu dostają parę z elektrowni i nie tracą sił na własne kotłownie."
+ },
+ "PUSSR_sp_park_s1": {
+  "src": "085fd17519",
+  "text": "Klucze wydane, prądu brak"
+ },
+ "PUSSR_sp_park_s1_a": {
+  "src": "43fa98d33e",
+  "text": "Zbierz wszystkich w komitecie wykonawczym"
+ },
+ "PUSSR_sp_park_s1_b": {
+  "src": "6b79a26847",
+  "text": "Montaż dla własnej brygady"
+ },
+ "PUSSR_sp_park_s1_a_tt": {
+  "src": "bd9f62bc7b",
+  "text": "Miasto i zakład podpisały wspólny harmonogram, laboratoria zostaną podłączone na czas"
+ },
+ "PUSSR_sp_park_s1_b_tt": {
+  "src": "2166db6944",
+  "text": "Lokale otworzą na czas, ale brygadę zdjęto z innej budowy"
+ },
+ "PUSSR_sp_park_cable": {
+  "src": "df3b1f6ae0",
+  "text": "Kabel do laboratoriów parku"
+ },
+ "PUSSR_sp_park_cable_desc": {
+  "src": "5cf2f60034",
+  "text": "Brygada budowlana ciągnie kabel do laboratoriów parku zamiast swojej budowy."
+ },
+ "PUSSR_sp_park_s2": {
+  "src": "7d389caa42",
+  "text": "Rozmowa w palarni"
+ },
+ "PUSSR_sp_park_s2_a": {
+  "src": "ddfb7add5f",
+  "text": "Niech napiszą poradnik"
+ },
+ "PUSSR_sp_park_s2_a_tt": {
+  "src": "dfad231b3a",
+  "text": "Ich sposób pracy trafi do regulaminu parków przy każdym wyborze"
+ },
+ "PUSSR_sp_park_s2_a_bonus": {
+  "src": "84b9230eb0",
+  "text": "Tuleja z zakładu nr 34"
+ },
+ "PUSSR_sp_park_s3": {
+  "src": "d46947f0f5",
+  "text": "Gławnieft sprzeciwia się"
+ },
+ "PUSSR_sp_park_s3_a": {
+  "src": "51123eb994",
+  "text": "Uzgodnić w komisariacie ludowym"
+ },
+ "PUSSR_sp_park_s3_b": {
+  "src": "e63df43253",
+  "text": "Zwykłymi kanałami"
+ },
+ "PUSSR_sp_park_s3_a_tt": {
+  "src": "3689e910b4",
+  "text": "Gławnieft i zakład zatwierdziły tryb dopuszczenia, próbę wznowiono"
+ },
+ "PUSSR_sp_park_s3_b_tt": {
+  "src": "18300b5c44",
+  "text": "Instalacja stoi, ale park uczy się rozwiązywać takie sprawy bez interwencji z góry"
+ },
+ "PUSSR_sp_park_s4": {
+  "src": "68268cfc53",
+  "text": "Czyje zadania trafią do planu?"
+ },
+ "PUSSR_sp_park_s4_a": {
+  "src": "20b36b8577",
+  "text": "Połowę dla inicjatyw"
+ },
+ "PUSSR_sp_park_s4_b": {
+  "src": "f9f8110310",
+  "text": "Zakładom twarde terminy"
+ },
+ "PUSSR_sp_park_s4_a_tt": {
+  "src": "565eb06630",
+  "text": "Wystarczą podpisy uczonego i inżyniera, którzy odpowiedzą za doświadczenie"
+ },
+ "PUSSR_sp_park_s4_b_tt": {
+  "src": "012911fe0c",
+  "text": "Zakład z góry zna swój termin i wydziela zmianę na próby"
+ },
+ "PUSSR_sp_park_s4a": {
+  "src": "10562c89bb",
+  "text": "Jedenaście podpisów"
+ },
+ "PUSSR_sp_park_s4a_a": {
+  "src": "840d826aa9",
+  "text": "Rozebrać korespondencję"
+ },
+ "PUSSR_sp_park_s4a_b": {
+  "src": "2093818772",
+  "text": "Wszystko na próbę"
+ },
+ "PUSSR_sp_park_s4a_a_tt": {
+  "src": "98cb2a49a3",
+  "text": "Następny park przejdzie tę samą drogę bez zbędnych poprawek"
+ },
+ "PUSSR_sp_park_s4a_b_tt": {
+  "src": "7c8c8abbbb",
+  "text": "Tryb przeróbki dopracowany i przekazany zakładom chemicznym"
+ },
+ "PUSSR_sp_park_s4a_b_bonus": {
+  "src": "800335a741",
+  "text": "Tryb petrochemiczny"
+ },
+ "PUSSR_sp_park_orders": {
+  "src": "aa63d4d051",
+  "text": "Pierwsze zamówienia parku"
+ },
+ "PUSSR_sp_park_orders_desc": {
+  "src": "fe9af4b34f",
+  "text": "Przedsiębiorstwa przygotowują warsztat doświadczalny parku na pierwsze gwarantowane zamówienia."
+ },
+ "PUSSR_sp_park_contract": {
+  "src": "cbc9430505",
+  "text": "Wzorcowa umowa parku"
+ },
+ "PUSSR_sp_park_contract_desc": {
+  "src": "5a8eeeb760",
+  "text": "Dzięki wzorcowej umowie instytutu i zakładu nowe parki otwierają się szybciej."
+ },
+ "pussr.313.t": {
+  "src": "c3381883dd",
+  "text": "Pilotaż uznany za udany"
+ },
+ "pussr.313.a": {
+  "src": "3a470bd463",
+  "text": "Rozpowszechnić doświadczenie"
+ },
+ "PUSSR_sp_park_s5_tt": {
+  "src": "f56a3a6a68",
+  "text": "Otwarto pierwszy park współpracy naukowo-technicznej"
+ },
+ "PUSSR_sp_park_s5_with_centre_tt": {
+  "src": "bfda15c9b9",
+  "text": "Park i centrum obliczeniowe od razu pracują razem"
+ },
+ "PUSSR_sp_prog_s1": {
+  "src": "a4dbc2bb1c",
+  "text": "Zeszyt mostowca"
+ },
+ "PUSSR_sp_prog_s1_a": {
+  "src": "fd1ade80d8",
+  "text": "Zeszyt i jeden przykład"
+ },
+ "PUSSR_sp_prog_s1_a_tt": {
+  "src": "ddb9444453",
+  "text": "Zeszyt ze sprawdzonym przykładem zostanie w instytucie do odbioru"
+ },
+ "PUSSR_sp_prog_s2": {
+  "src": "3c9aab1586",
+  "text": "Wzór na kartach perforowanych"
+ },
+ "PUSSR_sp_prog_s2_a": {
+  "src": "fa84a81ada",
+  "text": "Przykład do poradnika"
+ },
+ "PUSSR_sp_prog_s2_a_tt": {
+  "src": "d0eb248c74",
+  "text": "Zespół ma tłumacz wzorów i pierwszy przykład szkoleniowy"
+ },
+ "PUSSR_sp_prog_s3": {
+  "src": "00fc0700a4",
+  "text": "Jedna talia czy dwie?"
+ },
+ "PUSSR_sp_prog_s3_a": {
+  "src": "ae436f0b4c",
+  "text": "Dane w osobnej talii"
+ },
+ "PUSSR_sp_prog_s3_b": {
+  "src": "6a6a9f3795",
+  "text": "Najpierw tabela dla biura"
+ },
+ "PUSSR_sp_prog_s3_a_tt": {
+  "src": "4ec8045183",
+  "text": "Dla nowego rysunku operator wymieni tylko karty z liczbami"
+ },
+ "PUSSR_sp_prog_s3_b_tt": {
+  "src": "3150bca6b5",
+  "text": "Biuro dostało obliczenie na czas, ale wymiary zostały w programie"
+ },
+ "PUSSR_sp_prog_s3_b_bonus": {
+  "src": "82ec5d3e3f",
+  "text": "Tabele ugięć belek"
+ },
+ "PUSSR_sp_prog_s3a": {
+  "src": "883e64c147",
+  "text": "Drugi most"
+ },
+ "PUSSR_sp_prog_s3a_a": {
+  "src": "fbc5d2e7e7",
+  "text": "Rozdzielić i przeliczyć"
+ },
+ "PUSSR_sp_prog_s3a_a_tt": {
+  "src": "d80ef431cc",
+  "text": "Dane oddzielono od programu, oba mosty przeliczono od nowa"
+ },
+ "PUSSR_sp_prog_s4": {
+  "src": "8da3c1668e",
+  "text": "Co drukować przy błędzie?"
+ },
+ "PUSSR_sp_prog_s4_a": {
+  "src": "6f74eb31a0",
+  "text": "Wskazać wiersz i przyczynę"
+ },
+ "PUSSR_sp_prog_s4_b": {
+  "src": "e5b527686e",
+  "text": "Czas dla zespołu od przyspieszenia"
+ },
+ "PUSSR_sp_prog_s4_a_tt": {
+  "src": "2becad9184",
+  "text": "Maszyna pisze: \"Wiersz 12. Nawias niezamknięty\". Inżynier poprawi sam"
+ },
+ "PUSSR_sp_prog_s4_b_tt": {
+  "src": "492398a8dd",
+  "text": "Obliczenia szybsze, a użytkownikom wydadzą spis kodów zatrzymania"
+ },
+ "PUSSR_sp_prog_s4_b_bonus": {
+  "src": "327e2baabc",
+  "text": "Przyspieszony translator"
+ },
+ "PUSSR_sp_prog_s4a": {
+  "src": "b927da1f8a",
+  "text": "Błąd w komórce 0742"
+ },
+ "PUSSR_sp_prog_s4a_a": {
+  "src": "6c5cabaf9a",
+  "text": "Odpowiedź jak przez telefon"
+ },
+ "PUSSR_sp_prog_s4a_a_tt": {
+  "src": "32fe4f466b",
+  "text": "Translator wskazuje wiersz programu i przyczynę zatrzymania"
+ },
+ "pussr.323.t": {
+  "src": "b899306004",
+  "text": "Obliczenia bez autorów"
+ },
+ "pussr.323.a": {
+  "src": "d57bc5115e",
+  "text": "Język dla konstruktorów"
+ },
+ "PUSSR_sp_prog_s5_tt": {
+  "src": "b9573e3d37",
+  "text": "FORTRAN i podręcznik trafiają do biur konstrukcyjnych"
+ },
+ "PUSSR_sp_centre_s1": {
+  "src": "c19a8c3dc5",
+  "text": "Komu oddać nocną zmianę?"
+ },
+ "PUSSR_sp_centre_s1_park": {
+  "src": "c19a8c3dc5",
+  "text": "Komu oddać nocną zmianę?"
+ },
+ "PUSSR_sp_centre_s1_a": {
+  "src": "3a03515b44",
+  "text": "Długiemu obliczeniu całą zmianę"
+ },
+ "PUSSR_sp_centre_s1_b": {
+  "src": "cc5896f7e0",
+  "text": "Godzina na pilne zlecenia"
+ },
+ "PUSSR_sp_centre_s1_a_tt": {
+  "src": "7fb608ca95",
+  "text": "Biura rezerwują zmianę z wyprzedzeniem, pilne przyjmuje się przed jej rozpoczęciem"
+ },
+ "PUSSR_sp_centre_s1_a_bonus": {
+  "src": "1ebe0c1ea3",
+  "text": "Obliczenia wirnika"
+ },
+ "PUSSR_sp_centre_s1_b_tt": {
+  "src": "67dfc2a889",
+  "text": "W każdej zmianie godzina na pilne, a wolna godzina przypada następnemu"
+ },
+ "PUSSR_sp_centre_s2": {
+  "src": "c10c3b0ffc",
+  "text": "Telegram z Tomska"
+ },
+ "PUSSR_sp_centre_s2_a": {
+  "src": "0aed545cb8",
+  "text": "Punkt odbioru w centrum obliczeniowym"
+ },
+ "PUSSR_sp_centre_s2_b": {
+  "src": "45e1f355c1",
+  "text": "Kursy dla instytutów"
+ },
+ "PUSSR_sp_centre_s2_a_tt": {
+  "src": "de04d895c2",
+  "text": "Łącznościowcy uczą się przesyłać tabele i wyłapywać zniekształcone wiersze"
+ },
+ "PUSSR_sp_centre_s2_a_bonus": {
+  "src": "52b2ea7ece",
+  "text": "Przesyłanie tabel liczbowych"
+ },
+ "PUSSR_sp_centre_s2_b_tt": {
+  "src": "c8fe05c660",
+  "text": "W instytutach są ludzie, którzy umieją złożyć zlecenie i sprawdzić odpowiedź"
+ },
+ "PUSSR_sp_centre_s2_b_park_tt": {
+  "src": "064433dae6",
+  "text": "Pierwszy kurs pełnomocników przeprowadził park współpracy naukowo-technicznej"
+ },
+ "PUSSR_sp_centre_s3": {
+  "src": "7e79634a7b",
+  "text": "Druga maszyna"
+ },
+ "PUSSR_sp_centre_s3_a": {
+  "src": "0697fc072c",
+  "text": "Przygotować zasilanie i kolejkę"
+ },
+ "PUSSR_sp_centre_s3_b": {
+  "src": "c1d3b5e9b1",
+  "text": "Teraz zasilanie, kolejka później"
+ },
+ "PUSSR_sp_centre_s3_c": {
+  "src": "2b0ee93b77",
+  "text": "Uruchomienie siłami centrum"
+ },
+ "PUSSR_sp_centre_s3_a_tt": {
+  "src": "656c9635b2",
+  "text": "Obie kontrole zmieszczą się w głównym harmonogramie"
+ },
+ "PUSSR_sp_centre_site": {
+  "src": "48022b3b4d",
+  "text": "Plac pod drugą maszynę"
+ },
+ "PUSSR_sp_centre_site_desc": {
+  "src": "cc3b80f412",
+  "text": "Fabryka przygotowuje zasilanie i plac pod drugą maszynę centrum obliczeniowego."
+ },
+ "PUSSR_sp_centre_s3_b_tt": {
+  "src": "46e4d09c40",
+  "text": "Maszyny wytrzymają obciążenie, ale druga będzie stała bez pracy między zadaniami"
+ },
+ "PUSSR_sp_centre_s3_c_tt": {
+  "src": "fef43f39e4",
+  "text": "Zasoby kraju nietknięte, ale rozruch będzie wymagał dodatkowych prób"
+ },
+ "PUSSR_sp_centre_s3a": {
+  "src": "4e717e6e4c",
+  "text": "Wieczorny szczyt"
+ },
+ "PUSSR_sp_centre_s3a_a": {
+  "src": "8dfb7d458e",
+  "text": "Tabelę dla instytutów"
+ },
+ "PUSSR_sp_centre_s3a_a_tt": {
+  "src": "f99e58b40b",
+  "text": "Nowe hale będą sprawdzane według rzeczywistego szczytu, z uwzględnieniem chłodzenia"
+ },
+ "PUSSR_sp_centre_s3a_a_bonus": {
+  "src": "4bf79439ce",
+  "text": "Tabela wieczornych obciążeń"
+ },
+ "PUSSR_sp_centre_s3b": {
+  "src": "56b2104baf",
+  "text": "Dwie maszyny, jedna kolejka"
+ },
+ "PUSSR_sp_centre_s3b_a": {
+  "src": "dc8ab5c87b",
+  "text": "Karta zlecenia na wszystkich zmianach"
+ },
+ "PUSSR_sp_centre_s3b_a_tt": {
+  "src": "fb8a0690d9",
+  "text": "Obie maszyny pracują we wspólnej kolejce"
+ },
+ "PUSSR_sp_centre_s4": {
+  "src": "f12a3c56f3",
+  "text": "Kto przejmie maszynę o drugiej w nocy?"
+ },
+ "PUSSR_sp_centre_s4_a": {
+  "src": "8f525f60b8",
+  "text": "Okno naprawcze dla każdej"
+ },
+ "PUSSR_sp_centre_s4_b": {
+  "src": "6fba2c06ae",
+  "text": "Z maszyny na maszynę"
+ },
+ "PUSSR_sp_centre_s4_a_tt": {
+  "src": "6163d64907",
+  "text": "Gdy jedna maszyna jest w naprawie, druga przyjmuje zadania"
+ },
+ "PUSSR_sp_centre_s4_a_bonus": {
+  "src": "3d0f07605f",
+  "text": "Konserwacja zespołów elektronicznych"
+ },
+ "PUSSR_sp_centre_s4_b_tt": {
+  "src": "e0eaebde8d",
+  "text": "Laboratorium dostało wszystkie pomiary opracowane w terminie"
+ },
+ "PUSSR_sp_centre_s4_b_bonus": {
+  "src": "89f3367a9d",
+  "text": "Opracowanie pomiarów atomowych"
+ },
+ "pussr.333.t": {
+  "src": "e276deee0e",
+  "text": "Zlecenie z innego miasta"
+ },
+ "pussr.333.a": {
+  "src": "715281179a",
+  "text": "Przyjąć centrum do użytku"
+ },
+ "PUSSR_sp_centre_s5_tt": {
+  "src": "880a87d986",
+  "text": "Otwarto pierwsze centrum obliczeniowe"
+ },
+ "PUSSR_sp_centre_s5_with_park_tt": {
+  "src": "275fd8fac7",
+  "text": "Centrum obliczeniowe od razu pracuje razem z parkiem"
+ },
+ "PUSSR_sp_urban_s1": {
+  "src": "5a939cd1ed",
+  "text": "Ile form potrzebuje jeden dom?"
+ },
+ "PUSSR_sp_urban_s1_a": {
+  "src": "082ce31840",
+  "text": "Zamów domy dla kwartału"
+ },
+ "PUSSR_sp_urban_s1_a_tt": {
+  "src": "f497aa6855",
+  "text": "Rozpoczęto album sekcji budowlanych dla kolejnych miast"
+ },
+ "PUSSR_sp_urban_s1_a_bonus": {
+  "src": "080b7ef717",
+  "text": "Jednolity szereg wymiarów"
+ },
+ "PUSSR_sp_urban_s2": {
+  "src": "50d3426920",
+  "text": "Dom odebrany. Kto wyda klucze?"
+ },
+ "PUSSR_sp_urban_s2_a": {
+  "src": "ce20171410",
+  "text": "Sztabowi prawo do harmonogramów"
+ },
+ "PUSSR_sp_urban_s2_b": {
+  "src": "3811ee01de",
+  "text": "Brygadę na zaległe prace"
+ },
+ "PUSSR_sp_urban_s2_a_tt": {
+  "src": "884e4343c8",
+  "text": "Służby uzgadniają wspólny termin zasiedlenia i odpowiadają za niego przed radą miejską"
+ },
+ "PUSSR_sp_urban_s2_b_tt": {
+  "src": "7f5eab1d16",
+  "text": "Sieć ciepłownicza zostanie doprowadzona w terminie, służby podpiszą wspólny harmonogram"
+ },
+ "PUSSR_sp_urban_crew": {
+  "src": "c9007316dd",
+  "text": "Brygada od zaległych robót"
+ },
+ "PUSSR_sp_urban_crew_desc": {
+  "src": "067c5d1ad3",
+  "text": "Brygada budowlana doprowadza sieć ciepłowniczą nowego osiedla przed terminem zasiedlenia."
+ },
+ "PUSSR_sp_urban_s3": {
+  "src": "c1b180f547",
+  "text": "Poniedziałek, siódma rano"
+ },
+ "PUSSR_sp_urban_s3_a": {
+  "src": "1e4952e60b",
+  "text": "Cofnąć opinię"
+ },
+ "PUSSR_sp_urban_s3_a_tt": {
+  "src": "898204145d",
+  "text": "Dzielnica przejdzie wspólny sprawdzian: zimowy poranek, zmiana i sprawy rodzinne naraz"
+ },
+ "PUSSR_sp_urban_s4": {
+  "src": "f73fbda1bb",
+  "text": "Którędy poprowadzić drugą ulicę?"
+ },
+ "PUSSR_sp_urban_s4_a": {
+  "src": "0d92c8ef14",
+  "text": "Miasto wzdłuż tramwaju"
+ },
+ "PUSSR_sp_urban_s4_b": {
+  "src": "fae1da259e",
+  "text": "Ośrodek mieszkalny przy zakładzie"
+ },
+ "PUSSR_sp_urban_s4_a_tt": {
+  "src": "98026860fe",
+  "text": "Mieszkania przy przystankach, żłobki i sklepy po drodze do pracy"
+ },
+ "PUSSR_sp_urban_tram_hub": {
+  "src": "6dc7af9462",
+  "text": "Przebudowa węzła tramwajowego"
+ },
+ "PUSSR_sp_urban_tram_hub_desc": {
+  "src": "4274b297f3",
+  "text": "Fabryka przebudowuje węzeł komunikacyjny pod rozrost dzielnicy wzdłuż linii tramwajowej."
+ },
+ "PUSSR_sp_urban_tramline": {
+  "src": "0d92c8ef14",
+  "text": "Miasto wzdłuż tramwaju"
+ },
+ "PUSSR_sp_urban_tramline_desc": {
+  "src": "5e0297242e",
+  "text": "Nowe kwartały dokłada się gotowymi sekcjami wzdłuż linii tramwajowej."
+ },
+ "PUSSR_sp_urban_s4_b_tt": {
+  "src": "081fe28632",
+  "text": "Mieszkania, szkoła i przychodnia blisko, brudne hale za pasem sanitarnym"
+ },
+ "PUSSR_sp_urban_centres_dm": {
+  "src": "43000fa3e7",
+  "text": "Zakładowe osiedla mieszkaniowe"
+ },
+ "PUSSR_sp_urban_centres_dm_desc": {
+  "src": "935a7851ff",
+  "text": "Robotnicy mieszkają w zasięgu spaceru od zakładu i mniej zależą od jednej trasy."
+ },
+ "PUSSR_sp_urban_s5": {
+  "src": "bb8b9bbbe9",
+  "text": "Do kogo dzwonić po odbiorze?"
+ },
+ "PUSSR_sp_urban_s5_a": {
+  "src": "0c5f9638cc",
+  "text": "Miejska dyspozytornia"
+ },
+ "PUSSR_sp_urban_s5_b": {
+  "src": "4e0d9bd080",
+  "text": "Inżynierom dzielnicowym"
+ },
+ "PUSSR_sp_urban_s5_a_tt": {
+  "src": "a1be3c9292",
+  "text": "Dyspozytornia prowadzi godzinowy dziennik wody, ciepła, prądu i transportu"
+ },
+ "PUSSR_sp_urban_s5_a_bonus": {
+  "src": "177799ff5d",
+  "text": "Dziennik łącznych obciążeń"
+ },
+ "PUSSR_sp_urban_s5_b_tt": {
+  "src": "5db0bbab64",
+  "text": "Inżynier ma mapę sieci i prawo żądać mocy przed zasiedleniem"
+ },
+ "PUSSR_sp_urban_district_crews": {
+  "src": "b528aacad7",
+  "text": "Wyposażenie brygad dzielnicowych"
+ },
+ "PUSSR_sp_urban_district_crews_desc": {
+  "src": "b466d2b7de",
+  "text": "Fabryka wyposaża brygady inżynierów dzielnicowych do pracy w nowych kwartałach."
+ },
+ "pussr.343.t": {
+  "src": "fe7d9e6604",
+  "text": "Miasto poza leningradzkim planem"
+ },
+ "pussr.343.a": {
+  "src": "0bef05a034",
+  "text": "Doświadczenie dla miast Związku"
+ },
+ "PUSSR_sp_urban_s6_tt": {
+  "src": "9044bb8b37",
+  "text": "W Leningradzie otwarto pierwszy kompleks infrastruktury miejskiej"
+ },
+ "PUSSR_sp_health_s1": {
+  "src": "f5af1018e8",
+  "text": "Rodzina w czterech rejestrach"
+ },
+ "PUSSR_sp_health_s1_a": {
+  "src": "7db4bfd390",
+  "text": "Założyć jedną kartę"
+ },
+ "PUSSR_sp_health_s1_a_tt": {
+  "src": "8efbf40e4f",
+  "text": "Karta idzie za człowiekiem, Archangielsk i Taszkient prowadzą te same zestawienia"
+ },
+ "PUSSR_sp_health_s2": {
+  "src": "67c20b93f6",
+  "text": "Przed chorobą, a nie po zmianie"
+ },
+ "PUSSR_sp_health_s2_a": {
+  "src": "b2bb0f5acd",
+  "text": "Zacząć od przedsiębiorstw"
+ },
+ "PUSSR_sp_health_s2_b": {
+  "src": "9f56e7688d",
+  "text": "Od osiedli i przedmieść"
+ },
+ "PUSSR_sp_health_s2_a_tt": {
+  "src": "6658c91248",
+  "text": "Lekarze porównują skargi z warunkami pracy, punkt medyczny przyjmuje wieczorami"
+ },
+ "PUSSR_sp_health_aid_posts": {
+  "src": "955fcb1514",
+  "text": "Przebudowa punktów medycznych"
+ },
+ "PUSSR_sp_health_aid_posts_desc": {
+  "src": "bd248825d9",
+  "text": "Fabryka przerabia stanowiska pracy i zakładowe punkty medyczne."
+ },
+ "PUSSR_sp_health_shifts_dm": {
+  "src": "76e1a7b016",
+  "text": "Mniej opuszczonych zmian"
+ },
+ "PUSSR_sp_health_shifts_dm_desc": {
+  "src": "f557dd48eb",
+  "text": "Lekarze zakładowi w porę zauważają skargi i robotnicy rzadziej opuszczają zmiany."
+ },
+ "PUSSR_sp_health_s2_b_tt": {
+  "src": "8599fc0c05",
+  "text": "Brygada jeździ do żłobków i szkół, pielęgniarka odwiedza tych, którzy nie przyszli"
+ },
+ "PUSSR_sp_health_s3": {
+  "src": "2b5ec7775b",
+  "text": "Według sprawozdania wszyscy zaszczepieni"
+ },
+ "PUSSR_sp_health_s3_district": {
+  "src": "2b5ec7775b",
+  "text": "Według sprawozdania wszyscy zaszczepieni"
+ },
+ "PUSSR_sp_health_s3_a": {
+  "src": "0ca05f6aa9",
+  "text": "Brygadę do kwartału"
+ },
+ "PUSSR_sp_health_s3_b": {
+  "src": "0951f09b79",
+  "text": "Godziny w sąsiednich klinikach"
+ },
+ "PUSSR_sp_health_s3_a_tt": {
+  "src": "2816d0a407",
+  "text": "Lekarze przyjmują wprost w kwartale"
+ },
+ "PUSSR_sp_health_field_clinic": {
+  "src": "5e8110f0c9",
+  "text": "Przychodnia wyjazdowa w kwartale"
+ },
+ "PUSSR_sp_health_field_clinic_desc": {
+  "src": "da6f90a33a",
+  "text": "Fabryka zapewnia brygadzie wyjazdowej transport i zaopatrzenie."
+ },
+ "PUSSR_sp_health_s3_b_tt": {
+  "src": "aeb13e378f",
+  "text": "Rodziny zaproszono na badania, sąsiednie przychodnie dzielą obciążenie"
+ },
+ "PUSSR_sp_health_s4": {
+  "src": "7a77841fe2",
+  "text": "Dom, którego nie ma w spisach"
+ },
+ "PUSSR_sp_health_s4_a": {
+  "src": "f68444f82f",
+  "text": "Zasady dla innych miast"
+ },
+ "PUSSR_sp_health_s4_a_tt": {
+  "src": "660d113450",
+  "text": "Zasady ewidencji nowych mieszkańców trafiają do innych miast"
+ },
+ "PUSSR_sp_health_s5": {
+  "src": "88a6688cc9",
+  "text": "Dokąd wieźć chorego?"
+ },
+ "PUSSR_sp_health_s5_a": {
+  "src": "98276fcb7c",
+  "text": "Wspólna dyspozytornia"
+ },
+ "PUSSR_sp_health_s5_b": {
+  "src": "aa20f7482a",
+  "text": "Punkty bliżej przedmieść"
+ },
+ "PUSSR_sp_health_s5_a_tt": {
+  "src": "cd40d42c18",
+  "text": "Dyspozytor widzi wolne miejsca, centrum trzyma łóżka dla ciężko chorych"
+ },
+ "PUSSR_sp_health_s5_bonus": {
+  "src": "41c7aea7a5",
+  "text": "Tryb przewozu chorych"
+ },
+ "PUSSR_sp_health_s5_b_tt": {
+  "src": "fcd08a9bf6",
+  "text": "Badania blisko domu, a brygada zawczasu uprzedza szpital"
+ },
+ "PUSSR_sp_health_duty_posts": {
+  "src": "2ab3d755de",
+  "text": "Punkty dyżurne na przedmieściach"
+ },
+ "PUSSR_sp_health_duty_posts_desc": {
+  "src": "ecc000f4bf",
+  "text": "Fabryka wyposaża punkty dyżurne i transport na przedmieściach."
+ },
+ "pussr.353.t": {
+  "src": "a41ade4fc3",
+  "text": "Kogo naprawdę wyleczono?"
+ },
+ "pussr.353.a": {
+  "src": "ed29a7de29",
+  "text": "Przyjąć klaster do użytku"
+ },
+ "PUSSR_sp_health_s6_tt": {
+  "src": "e6a47216e1",
+  "text": "W Moskwie otwarto pierwszy klaster zdrowia"
+ },
+ "SOV_PUSSR_sergey_lebedev": {
+  "src": "036d3b9cd5",
+  "text": "Siergiej Lebiediew"
+ },
+ "PUSSR_scientist_trait_cybernetician": {
+  "src": "fb74631ac7",
+  "text": "Cybernetyk"
+ },
+ "PUSSR_scientist_trait_cybernetician_desc": {
+  "src": "6bbb231420",
+  "text": "Buduje maszyny liczące i wie, gdzie budować dla nich domy."
+ },
+ "modifier_production_speed_PUSSR_computing_centre_factor": {
+  "src": "a6a0da0050",
+  "text": "Tempo budowy §Ycentrów obliczeniowych§!"
+ },
+ "modifier_production_speed_PUSSR_computing_centre_factor_desc": {
+  "src": "b882637bf9",
+  "text": "Zmienia tempo budowy centrów obliczeniowych."
+ },
+ "PUSSR_postindustrial_megalopolis": {
+  "src": "636ade4c54",
+  "text": "Postindustrialny megalopolis"
+ },
+ "PUSSR_science_infrastructure": {
+  "src": "ced0f09323",
+  "text": "Infrastruktura społeczno-gospodarcza"
+ }
+}

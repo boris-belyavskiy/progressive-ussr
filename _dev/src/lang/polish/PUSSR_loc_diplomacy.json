@@ -1,0 +1,722 @@
+{
+ "PUSSR_civilian_attache_corps": {
+  "src": "9ce2048e11",
+  "text": "Rozbudowa korpusu attaché cywilnych"
+ },
+ "PUSSR_intelligence_network": {
+  "src": "b61e8b4a43",
+  "text": "Rozbudowa siatki wywiadowczej"
+ },
+ "PUSSR_strategic_security": {
+  "src": "fcb363d6cb",
+  "text": "Nacisk na bezpieczeństwo strategiczne"
+ },
+ "PUSSR_integrate_mongolia": {
+  "src": "bd715e352a",
+  "text": "Integracja Mongolii"
+ },
+ "PUSSR_investments_for_bases": {
+  "src": "6de2c37609",
+  "text": "Inwestycje w zamian za bazy"
+ },
+ "PUSSR_science_culture_grants": {
+  "src": "24822d936b",
+  "text": "Granty na naukę i kulturę"
+ },
+ "PUSSR_liberation_training": {
+  "src": "fe47a0db48",
+  "text": "Szkolenie ruchów wyzwoleńczych"
+ },
+ "PUSSR_liberation_supplies": {
+  "src": "4d79e644b0",
+  "text": "Dostawy surowców dla ruchów wyzwoleńczych"
+ },
+ "PUSSR_military_cooperation": {
+  "src": "52432fcf85",
+  "text": "Program współpracy wojskowej"
+ },
+ "PUSSR_economic_integration": {
+  "src": "f497635255",
+  "text": "Program integracji gospodarczej"
+ },
+ "PUSSR_internationalist_volunteers": {
+  "src": "cead511c51",
+  "text": "Szkoła ochotników internacjonalistów"
+ },
+ "PUSSR_integration_protocols": {
+  "src": "98fc50732d",
+  "text": "Ujednolicone protokoły integracji"
+ },
+ "PUSSR_internationalise_experience": {
+  "src": "5398a638cb",
+  "text": "Internacjonalizacja doświadczeń radzieckich"
+ },
+ "PUSSR_comintern_intro": {
+  "src": "a7df3990b4",
+  "text": "Duch narodowy §Y$PUSSR_comintern_dynamic_modifier$§! zmieni się:"
+ },
+ "PUSSR_comintern_line_opinion": {
+  "src": "42b25241ac",
+  "text": "Państwa komunistyczne: opinia o nas §G+25§!\n"
+ },
+ "PUSSR_ci_attaches_tt": {
+  "src": "53d308f1a4",
+  "text": "$PUSSR_comintern_intro$\nMiejsca dla agentów: §G+1§!"
+ },
+ "PUSSR_family_of_nations": {
+  "src": "b31dd386f3",
+  "text": "Jedna rodzina narodów"
+ },
+ "PUSSR_ci_family_tt": {
+  "src": "249693e0af",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+ },
+ "PUSSR_integration_category": {
+  "src": "b6a841b61a",
+  "text": "Integracja internacjonalistyczna"
+ },
+ "PUSSR_ci_integrate_nation": {
+  "src": "d800fa67ae",
+  "text": "Integracja narodu: [FROM.GetName]"
+ },
+ "PUSSR_ci_integrate_nation_tt": {
+  "src": "2c4da9f400",
+  "text": "Regiony, w których mieszka lud kraju §Y[FROM.GetNameDef]§!, stają się regionami narodowymi ZSRR."
+ },
+ "PUSSR_ci_buyout_unlocked_tt": {
+  "src": "3d0c06f6f9",
+  "text": "Odblokowuje decyzję §Y\"Wykup regionu strategicznego\"§!"
+ },
+ "PUSSR_ci_support_unlocked_tt": {
+  "src": "1f24930ace",
+  "text": "Odblokowuje decyzję §Y\"Wsparcie wpływów radzieckich\"§!"
+ },
+ "PUSSR_ci_resistance_unlocked_tt": {
+  "src": "9e1d983faf",
+  "text": "Odblokowuje decyzję §Y\"Poparcie narodowego ruchu oporu\"§!"
+ },
+ "PUSSR_ci_weapons_unlocked_tt": {
+  "src": "689456fcf7",
+  "text": "Odblokowuje decyzję §Y\"Dostawy broni dla ruchu oporu\"§!"
+ },
+ "PUSSR_ci_bases_unlocked_tt": {
+  "src": "66793ded48",
+  "text": "Odblokowuje decyzję §Y\"Rozmieszczenie baz wojskowych\"§!"
+ },
+ "PUSSR_ci_pressure_unlocked_tt": {
+  "src": "ac5c199ad7",
+  "text": "Odblokowuje decyzję §Y\"Nacisk na rząd\"§!"
+ },
+ "PUSSR_ci_invite_unlocked_tt": {
+  "src": "dd6bd4780e",
+  "text": "Odblokowuje decyzję §Y\"Zaproszenie do Kominternu\"§!"
+ },
+ "PUSSR_ci_comecon_unlocked_tt": {
+  "src": "9e5286e868",
+  "text": "Odblokowuje decyzję §Y\"Zaproszenie do RWPG\"§!"
+ },
+ "PUSSR_ci_integration_unlocked_tt": {
+  "src": "a93395e741",
+  "text": "Odblokowuje decyzję §Y\"Zaproszenie do integracji\"§!"
+ },
+ "PUSSR_ci_sovietise_unlocked_tt": {
+  "src": "baa4f6e1a0",
+  "text": "Odblokowuje decyzję §Y\"Sowietyzacja gospodarki\"§!"
+ },
+ "PUSSR_ci_slot_o1": {
+  "src": "de882313a8",
+  "text": "Otwarty wpływ 1"
+ },
+ "PUSSR_ci_slot_o2": {
+  "src": "188d545ff7",
+  "text": "Otwarty wpływ 2"
+ },
+ "PUSSR_ci_slot_o3": {
+  "src": "cb059b175a",
+  "text": "Otwarty wpływ 3"
+ },
+ "PUSSR_ci_slot_c1": {
+  "src": "9a1ff3361f",
+  "text": "Tajny wpływ 1"
+ },
+ "PUSSR_ci_slot_c2": {
+  "src": "f8f1d6e0b6",
+  "text": "Tajny wpływ 2"
+ },
+ "PUSSR_ci_slot_s1": {
+  "src": "8d8136d09d",
+  "text": "Wzmocnienie bezpieczeństwa"
+ },
+ "PUSSR_ci_stat_opinion": {
+  "src": "5b23cb6640",
+  "text": "Opinia tego kraju o nas:\n§Y[?THIS.opinion@SOV|+0]§!"
+ },
+ "PUSSR_ci_stat_power": {
+  "src": "d35dd59d60",
+  "text": "Nasza siła wobec ich siły:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+ },
+ "PUSSR_ci_stat_resistance": {
+  "src": "991bbd2b49",
+  "text": "Cel ruchu oporu:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
+ },
+ "PUSSR_ci_stat_claims": {
+  "src": "e9bf057ed7",
+  "text": "Liczba roszczeń:\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+ },
+ "PUSSR_ci_stat_opinion_s": {
+  "src": "77a819a515",
+  "text": "Opinia o nas:\n§Y[?THIS.opinion@SOV|+0]§!"
+ },
+ "PUSSR_ci_stat_power_s": {
+  "src": "b581e72a00",
+  "text": "Siła wobec ich:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+ },
+ "PUSSR_ci_stat_claims_s": {
+  "src": "623b3bae84",
+  "text": "Roszczenia:\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+ },
+ "PUSSR_ci_pick_nation_button": {
+  "src": "0533a30ebc",
+  "text": "Wybierz naród"
+ },
+ "PUSSR_ci_nation_wait": {
+  "src": "d3cdbac0b9",
+  "text": "Narody pojawią się na mapie po dobie"
+ },
+ "PUSSR_ci_picking_nation_hint": {
+  "src": "4b7d704d9e",
+  "text": "Kliknij na mapie region wybranego narodu."
+ },
+ "PUSSR_ci_nation_flag_tt": {
+  "src": "1a9a114937",
+  "text": "§Y[THIS.GetName]§!\nKliknij, aby zmienić cel wsparcia"
+ },
+ "PUSSR_ci_stat_compliance": {
+  "src": "bed129caca",
+  "text": "Posłuszeństwo: §Y[?THIS.PUSSR_ci_nat_comp|0]%§!"
+ },
+ "PUSSR_ci_stat_people_resistance": {
+  "src": "b3bf736c46",
+  "text": "Ruch oporu: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
+ },
+ "PUSSR_ci_pick_nation": {
+  "src": "0533a30ebc",
+  "text": "Wybierz naród"
+ },
+ "PUSSR_ci_pick_nation_desc": {
+  "src": "2048f378e0",
+  "text": "Naród tego regionu zajmie miejsce wsparcia."
+ },
+ "PUSSR_ci_weapons_cd_tt": {
+  "src": "d02e15e740",
+  "text": "Od ostatniej dostawy broni dla tego narodu minęło co najmniej §Y14§! dni"
+ },
+ "PUSSR_ci_confirm_title_influence": {
+  "src": "648e8241ca",
+  "text": "Zmień cel wpływu"
+ },
+ "PUSSR_ci_confirm_title_support": {
+  "src": "d4c45ee3dc",
+  "text": "Zmień cel wsparcia"
+ },
+ "PUSSR_ci_confirm_text_support": {
+  "src": "ae4abf3e62",
+  "text": "Czy na pewno chcesz przerwać wsparcie: §Y[?PUSSR_ci_confirm.GetNameDef]§!?"
+ },
+ "PUSSR_ci_cancel_button": {
+  "src": "716e5371c7",
+  "text": "Anuluj wybór"
+ },
+ "PUSSR_ci_picking_hint": {
+  "src": "ef4fc3d157",
+  "text": "Kliknij na mapie ikonę na stolicy wybranego państwa."
+ },
+ "PUSSR_ci_flag_tt": {
+  "src": "56b5942e60",
+  "text": "§Y[THIS.GetName]§!\nKliknij, aby usunąć państwo z miejsca"
+ },
+ "PUSSR_ci_yes_button": {
+  "src": "8d2fab2d12",
+  "text": "Tak"
+ },
+ "PUSSR_ci_no_button": {
+  "src": "f82a821941",
+  "text": "Nie"
+ },
+ "PUSSR_ci_pick_open": {
+  "src": "eaa06de8ae",
+  "text": "Obejmij otwartym wpływem: [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_covert": {
+  "src": "5895f7042a",
+  "text": "Obejmij tajnym wpływem: [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_security": {
+  "src": "602260628d",
+  "text": "Weź do rewizji bezpieczeństwa: [FROM.Owner.GetName]"
+ },
+ "PUSSR_ci_pick_open_desc": {
+  "src": "32bfa1773d",
+  "text": "Państwo §Y[FROM.Owner.GetNameDef]§! zajmie miejsce otwartego wpływu."
+ },
+ "PUSSR_ci_pick_covert_desc": {
+  "src": "52975808ca",
+  "text": "Państwo §Y[FROM.Owner.GetNameDef]§! zajmie miejsce tajnego wpływu."
+ },
+ "PUSSR_ci_pick_security_desc": {
+  "src": "bb41cd78fc",
+  "text": "Państwo §Y[FROM.Owner.GetNameDef]§! zajmie miejsce wzmocnienia bezpieczeństwa."
+ },
+ "PUSSR_ci_support_influence": {
+  "src": "9777407d88",
+  "text": "Wsparcie wpływów radzieckich"
+ },
+ "PUSSR_ci_rate_bases": {
+  "src": "a73d7e145b",
+  "text": "§G0,3§! dziennie (stoją tam nasze bazy)"
+ },
+ "PUSSR_ci_rate_plain": {
+  "src": "654a06cbcd",
+  "text": "§G0,15§! dziennie (dwa razy szybciej, gdy stoją tam nasze bazy)"
+ },
+ "PUSSR_ci_buyout_wait_tt": {
+  "src": "d74a12c191",
+  "text": "Ten kraj nie odmówił nam sprzedaży regionu w ostatnich §Y180§! dniach"
+ },
+ "PUSSR_ci_revision_one_tt": {
+  "src": "c4699d0ab8",
+  "text": "Nie trwa teraz zgłaszanie innego roszczenia"
+ },
+ "PUSSR_ci_support_dynamic_modifier": {
+  "src": "199d8d3bf9",
+  "text": "Wpływy radzieckie"
+ },
+ "PUSSR_ci_cc_c1": {
+  "src": "0342e70def",
+  "text": "[?SOV.PUSSR_ci_c1^0.GetNameDef]"
+ },
+ "PUSSR_ci_cc_c2": {
+  "src": "accbf6151f",
+  "text": "[?SOV.PUSSR_ci_c2^0.GetNameDef]"
+ },
+ "PUSSR_ci_cc_none": {
+  "src": "31f94f6e97",
+  "text": "pod tajnym wpływem"
+ },
+ "PUSSR_ci_military_bases": {
+  "src": "ba2f9268a0",
+  "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_press_government": {
+  "src": "5583b3090e",
+  "text": "Nacisk na rząd"
+ },
+ "PUSSR_ci_invite_comintern": {
+  "src": "feec056e81",
+  "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comecon": {
+  "src": "b22c799f32",
+  "text": "Zaproszenie do RWPG"
+ },
+ "PUSSR_ci_invite_integration": {
+  "src": "18d878aad0",
+  "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_sovietise_economy": {
+  "src": "3cecba5b4f",
+  "text": "Sowietyzacja gospodarki"
+ },
+ "PUSSR_ci_sovietise_economy_desc": {
+  "src": "8fa643e553",
+  "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ },
+ "PUSSR_comecon_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "RWPG"
+ },
+ "PUSSR_comecon_subject_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "RWPG"
+ },
+ "pussr.810.t": {
+  "src": "4a3cfba3b7",
+  "text": "Bazy radzieckie"
+ },
+ "pussr.810.a": {
+  "src": "2b66adf7ec",
+  "text": "Zgoda"
+ },
+ "pussr.810.b": {
+  "src": "06af88a2e3",
+  "text": "Odmowa"
+ },
+ "pussr.811.t": {
+  "src": "c519427c73",
+  "text": "Radzieckie bazy wojskowe"
+ },
+ "pussr.811.a": {
+  "src": "26784e4fd3",
+  "text": "Wszystko dla bezpieczeństwa naszych narodów!"
+ },
+ "pussr.812.t": {
+  "src": "f0b5598e62",
+  "text": "Rozmowy o bazach wojskowych zakończone fiaskiem"
+ },
+ "pussr.812.a": {
+  "src": "37af458282",
+  "text": "Nie trzeba było odrzucać naszej propozycji"
+ },
+ "pussr.820.t": {
+  "src": "ed7dd94cb6",
+  "text": "Referendum ludowe"
+ },
+ "pussr.820.a": {
+  "src": "ab98b0c864",
+  "text": "Wola ludu"
+ },
+ "pussr.821.t": {
+  "src": "84cc1077db",
+  "text": "Lud dokonał wyboru"
+ },
+ "pussr.821.a": {
+  "src": "1596e2050a",
+  "text": "Wola ludu jest nienaruszalna!"
+ },
+ "pussr.830.t": {
+  "src": "4da801d9d6",
+  "text": "Zaproszenie do Kominternu"
+ },
+ "pussr.830.a": {
+  "src": "324f2e6f62",
+  "text": "Przystąp"
+ },
+ "pussr.830.b": {
+  "src": "f8302a49a6",
+  "text": "Odmów"
+ },
+ "pussr.831.t": {
+  "src": "a936e258bd",
+  "text": "Nowy członek Kominternu"
+ },
+ "pussr.831.a": {
+  "src": "6b0baa4e35",
+  "text": "Witamy w sojuszu, towarzysze!"
+ },
+ "pussr.832.t": {
+  "src": "65a5fd12d7",
+  "text": "Każdy naród ma swoją drogę do socjalizmu"
+ },
+ "pussr.832.a": {
+  "src": "a447955dcc",
+  "text": "Nie puścimy tego płazem."
+ },
+ "pussr.840.t": {
+  "src": "0246cb2a3b",
+  "text": "Zaproszenie do RWPG"
+ },
+ "pussr.840.a": {
+  "src": "324f2e6f62",
+  "text": "Przystąp"
+ },
+ "pussr.840.b": {
+  "src": "f8302a49a6",
+  "text": "Odmów"
+ },
+ "pussr.841.t": {
+  "src": "16a492307d",
+  "text": "Rada Wzajemnej Pomocy Gospodarczej poszerza granice"
+ },
+ "pussr.841.a": {
+  "src": "2d1a9752c2",
+  "text": "Razem zbudujemy gospodarkę przyszłości!"
+ },
+ "pussr.842.t": {
+  "src": "dde1f75408",
+  "text": "Odmowa przystąpienia do RWPG"
+ },
+ "pussr.842.a": {
+  "src": "c26f6fe658",
+  "text": "Jego naród nie wybaczy rozkradania własności!"
+ },
+ "pussr.850.t": {
+  "src": "9a8f659b13",
+  "text": "Propozycja integracji"
+ },
+ "pussr.850.a": {
+  "src": "8b9ab48183",
+  "text": "Przyjmij"
+ },
+ "pussr.850.b": {
+  "src": "f8302a49a6",
+  "text": "Odmów"
+ },
+ "pussr.851.t": {
+  "src": "d21dc5ca5a",
+  "text": "Nowa bratnia republika"
+ },
+ "pussr.851.a": {
+  "src": "f128e1cb40",
+  "text": "Nasza wielka rodzina rośnie!"
+ },
+ "pussr.852.t": {
+  "src": "e9e90b97bd",
+  "text": "Odmowa członkostwa"
+ },
+ "pussr.852.a": {
+  "src": "4657737416",
+  "text": "Nie powstrzymają jedności narodów!"
+ },
+ "PUSSR_ci_support_resistance": {
+  "src": "c0d1acfdb2",
+  "text": "Poparcie narodowego ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_cost_cp_25_tooltip": {
+  "src": "e2a63f8498",
+  "text": "Kosztuje §Y25§! siły dowodzenia"
+ },
+ "PUSSR_ci_supply_weapons": {
+  "src": "705d2dd047",
+  "text": "Dostawy broni dla ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_security_revision": {
+  "src": "a7df5f14d4",
+  "text": "Rewizja systemu bezpieczeństwa: [FROM.GetName]"
+ },
+ "PUSSR_ci_security_revision_desc": {
+  "src": "40ed6b7055",
+  "text": "Dowództwo zbada znaczenie regionu §Y[FROM.GetName]§! dla bezpieczeństwa kraju."
+ },
+ "PUSSR_ci_buyout": {
+  "src": "c99d070a68",
+  "text": "Wykup regionu strategicznego"
+ },
+ "PUSSR_ci_resistance_state_modifier": {
+  "src": "5eab97414d",
+  "text": "Radzieckie wsparcie dla ruchu oporu"
+ },
+ "PUSSR_ci_buyout_buyer_modifier": {
+  "src": "a2d77031c8",
+  "text": "Wykup regionu"
+ },
+ "PUSSR_ci_buyout_seller_modifier": {
+  "src": "a2d77031c8",
+  "text": "Wykup regionu"
+ },
+ "pussr.860.t": {
+  "src": "a2d77031c8",
+  "text": "Wykup regionu"
+ },
+ "pussr.860.a": {
+  "src": "2b66adf7ec",
+  "text": "Zgoda"
+ },
+ "pussr.860.b": {
+  "src": "06af88a2e3",
+  "text": "Odmowa"
+ },
+ "pussr.861.t": {
+  "src": "e158dd5f5b",
+  "text": "Nowe rubieże Związku Radzieckiego"
+ },
+ "pussr.861.a": {
+  "src": "df485ed4c7",
+  "text": "Komunizm poszerza granice!"
+ },
+ "pussr.862.t": {
+  "src": "3caaeeaf7d",
+  "text": "Odmowa sprzedaży regionu"
+ },
+ "pussr.862.a": {
+  "src": "f48f119247",
+  "text": "Wybrali dla siebie los nie do pozazdroszczenia"
+ },
+ "pussr.862.b": {
+  "src": "a919ee16cf",
+  "text": "Nie warto teraz zaostrzać sytuacji"
+ },
+ "PUSSR_ci_buyout_calm_tt": {
+  "src": "dcecd57522",
+  "text": "Stosunki między naszymi krajami pogorszą się o §R25§!"
+ },
+ "PUSSR_ci_refusal_tt": {
+  "src": "dcecd57522",
+  "text": "Stosunki między naszymi krajami pogorszą się o §R25§!"
+ },
+ "PUSSR_ci_buyout_tension": {
+  "src": "67b5d64508",
+  "text": "Spór o wykup regionu"
+ },
+ "PUSSR_ci_refusal_tension": {
+  "src": "37f4909676",
+  "text": "Odrzucenie propozycji Moskwy"
+ },
+ "pussr.800.t": {
+  "src": "67cc2c70a0",
+  "text": "Integracja z ZSRR"
+ },
+ "pussr.800.a": {
+  "src": "2297e00529",
+  "text": "Przyjmij propozycję"
+ },
+ "pussr.800.b": {
+  "src": "f8302a49a6",
+  "text": "Odmów"
+ },
+ "pussr.801.t": {
+  "src": "7384d5d4e9",
+  "text": "Mongolia przyjęła propozycję"
+ },
+ "pussr.801.a": {
+  "src": "031669e18a",
+  "text": "Witajcie!"
+ },
+ "pussr.802.t": {
+  "src": "52337c5dd2",
+  "text": "Mongolia odmówiła"
+ },
+ "PUSSR_ci_refused_opinion": {
+  "src": "4b49645de5",
+  "text": "Odrzucenie propozycji ZSRR"
+ },
+ "PUSSR_ci_support_influence_o1": {
+  "src": "9777407d88",
+  "text": "Wsparcie wpływów radzieckich"
+ },
+ "PUSSR_ci_military_bases_o1": {
+  "src": "ba2f9268a0",
+  "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_press_government_o1": {
+  "src": "5583b3090e",
+  "text": "Nacisk na rząd"
+ },
+ "PUSSR_ci_invite_comintern_o1": {
+  "src": "feec056e81",
+  "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comecon_o1": {
+  "src": "b22c799f32",
+  "text": "Zaproszenie do RWPG"
+ },
+ "PUSSR_ci_invite_integration_o1": {
+  "src": "18d878aad0",
+  "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_sovietise_economy_o1": {
+  "src": "3cecba5b4f",
+  "text": "Sowietyzacja gospodarki"
+ },
+ "PUSSR_ci_sovietise_economy_o1_desc": {
+  "src": "8fa643e553",
+  "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ },
+ "PUSSR_ci_o1_category": {
+  "src": "0323cb02da",
+  "text": "Otwarty wpływ – 1"
+ },
+ "PUSSR_ci_support_influence_o2": {
+  "src": "9777407d88",
+  "text": "Wsparcie wpływów radzieckich"
+ },
+ "PUSSR_ci_military_bases_o2": {
+  "src": "ba2f9268a0",
+  "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_press_government_o2": {
+  "src": "5583b3090e",
+  "text": "Nacisk na rząd"
+ },
+ "PUSSR_ci_invite_comintern_o2": {
+  "src": "feec056e81",
+  "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comecon_o2": {
+  "src": "b22c799f32",
+  "text": "Zaproszenie do RWPG"
+ },
+ "PUSSR_ci_invite_integration_o2": {
+  "src": "18d878aad0",
+  "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_sovietise_economy_o2": {
+  "src": "3cecba5b4f",
+  "text": "Sowietyzacja gospodarki"
+ },
+ "PUSSR_ci_sovietise_economy_o2_desc": {
+  "src": "8fa643e553",
+  "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ },
+ "PUSSR_ci_o2_category": {
+  "src": "5690da6942",
+  "text": "Otwarty wpływ – 2"
+ },
+ "PUSSR_ci_support_influence_o3": {
+  "src": "9777407d88",
+  "text": "Wsparcie wpływów radzieckich"
+ },
+ "PUSSR_ci_military_bases_o3": {
+  "src": "ba2f9268a0",
+  "text": "Rozmieszczenie baz wojskowych"
+ },
+ "PUSSR_ci_press_government_o3": {
+  "src": "5583b3090e",
+  "text": "Nacisk na rząd"
+ },
+ "PUSSR_ci_invite_comintern_o3": {
+  "src": "feec056e81",
+  "text": "Zaproszenie do Kominternu"
+ },
+ "PUSSR_ci_invite_comecon_o3": {
+  "src": "b22c799f32",
+  "text": "Zaproszenie do RWPG"
+ },
+ "PUSSR_ci_invite_integration_o3": {
+  "src": "18d878aad0",
+  "text": "Zaproszenie do integracji"
+ },
+ "PUSSR_ci_sovietise_economy_o3": {
+  "src": "3cecba5b4f",
+  "text": "Sowietyzacja gospodarki"
+ },
+ "PUSSR_ci_sovietise_economy_o3_desc": {
+  "src": "8fa643e553",
+  "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ },
+ "PUSSR_ci_o3_category": {
+  "src": "e8279e7e7e",
+  "text": "Otwarty wpływ – 3"
+ },
+ "PUSSR_ci_support_resistance_c1": {
+  "src": "c0d1acfdb2",
+  "text": "Poparcie narodowego ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_c1": {
+  "src": "705d2dd047",
+  "text": "Dostawy broni dla ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_c1_category": {
+  "src": "1ac359f8da",
+  "text": "Tajny wpływ – 1"
+ },
+ "PUSSR_ci_c1_empty_category": {
+  "src": "1ac359f8da",
+  "text": "Tajny wpływ – 1"
+ },
+ "PUSSR_ci_support_resistance_c2": {
+  "src": "c0d1acfdb2",
+  "text": "Poparcie narodowego ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_supply_weapons_c2": {
+  "src": "705d2dd047",
+  "text": "Dostawy broni dla ruchu oporu: [FROM.GetName]"
+ },
+ "PUSSR_ci_c2_category": {
+  "src": "8ef8560a10",
+  "text": "Tajny wpływ – 2"
+ },
+ "PUSSR_ci_c2_empty_category": {
+  "src": "8ef8560a10",
+  "text": "Tajny wpływ – 2"
+ }
+}
