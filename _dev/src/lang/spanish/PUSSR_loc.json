@@ -29,7 +29,7 @@
  },
  "PUSSR_traveller_category_desc": {
   "src": "bc44fa7c32",
-  "text": "Un visitante del futuro no puede hacerse demasiado familiar: de vez en cuando hay que cambiar de seudónimo y de aspecto, lo que ayuda a mantener bajo control el «efecto mariposa».\n\nAhora el personaje principal se llama §Y[SOV.PUSSR_GetHeroName]§!."
+  "text": "Un visitante del futuro no puede dejarse ver demasiado: de vez en cuando hay que cambiar de seudónimo y de aspecto, lo que ayuda a mantener bajo control el «efecto mariposa».\n\nAhora el personaje principal se llama §Y[SOV.PUSSR_GetHeroName]§!."
  },
  "PUSSR_change_alias": {
   "src": "2bd9139e99",
@@ -53,7 +53,7 @@
  },
  "PUSSR_change_look_tt": {
   "src": "b4d5b5fb8a",
-  "text": "Abre la ventana para elegir el aspecto."
+  "text": "Abre la ventana para elegir el aspecto del protagonista."
  },
  "PUSSR_look_title": {
   "src": "5e8d48397a",
@@ -125,7 +125,7 @@
  },
  "PUSSR_key_clear": {
   "src": "98b2073ed1",
-  "text": "Vaciar"
+  "text": "Borrar todo"
  },
  "PUSSR_kb_caps_line": {
   "src": "44266a41f9",
@@ -153,7 +153,7 @@
  },
  "PUSSR_lead_ideological_apparatus_desc": {
   "src": "1ee562d730",
-  "text": "El ala ideológica del Partido (agitprop, escuelas del Partido, prensa) tendrá una dirección única y un código de educación del Partido. Stalin está satisfecho con la nueva teoría crítica del socialismo: por encargo suyo, [SOV.PUSSR_GetHeroSurname] dirigirá el aparato ideológico del Partido, y su trabajo se construirá en torno a la nueva teoría. Es hora de empezar a trabajar sobre el terreno."
+  "text": "El ala ideológica del Partido (agitprop, escuelas del Partido, prensa) tendrá una dirección única y un código de educación del Partido. Stalin está satisfecho con la nueva teoría crítica del socialismo: por encargo suyo, [SOV.PUSSR_GetHeroSurname] dirigirá el aparato ideológico del Partido, y el trabajo del aparato se organizará en torno a la nueva teoría. Es hora de empezar a trabajar sobre el terreno."
  },
  "PUSSR_infiltrate_the_nkvd": {
   "src": "ed5604b39c",
@@ -169,7 +169,7 @@
  },
  "PUSSR_standard_party_exam_desc": {
   "src": "10b45d3b98",
-  "text": "Se ingresará en el Partido mediante un examen único, y los miembros actuales pasarán por una certificación. Los exámenes los toma nuestra gente: en cada comité regional aparecen personas que deben su puesto a sus conocimientos y no a un protector. La organización de los exámenes se nos ha encomendado a nosotros, pero Stalin realizará inspecciones personales."
+  "text": "Se ingresará en el Partido mediante un examen único, y los miembros actuales pasarán por una certificación. Los examinadores son de los nuestros: en cada comité regional aparecen personas que deben su puesto a sus conocimientos y no a un protector. La organización de los exámenes se nos ha encomendado a nosotros, pero Stalin realizará inspecciones personales."
  },
  "PUSSR_political_purge_campaign": {
   "src": "c162a55994",
@@ -193,7 +193,7 @@
  },
  "PUSSR_new_constitution_draft_desc": {
   "src": "6618182359",
-  "text": "Nuestro proyecto une los sóviets y el Partido: el Sóviet Supremo pasa a ser el órgano legislativo supremo, y el Politburó, el poder ejecutivo, que el Sóviet elige y puede destituir. El proyecto se debate en todo el país, y con él se nos debate a nosotros."
+  "text": "Nuestro proyecto une los sóviets y el Partido: el Sóviet Supremo pasa a ser el órgano legislativo supremo, y el Politburó, el poder ejecutivo, que el Sóviet elige y puede destituir. El proyecto se debate en todo el país, y con él se habla también de nosotros."
  },
  "PUSSR_local_and_regional_elections": {
   "src": "097842f7c6",
@@ -217,7 +217,7 @@
  },
  "PUSSR_supreme_soviet_elections_desc": {
   "src": "cc810286a5",
-  "text": "La tercera etapa de las elecciones, a escala de toda la Unión. Lo primero que hará el nuevo Sóviet Supremo es elegir al Politburó y decidir quién dirigirá el país. Stalin se someterá al Sóviet o alzará contra él a quienes aún le son leales."
+  "text": "La tercera etapa de las elecciones, a escala de toda la Unión. Lo primero que hará el nuevo Sóviet Supremo será elegir al Politburó y decidir quién dirigirá el país. Stalin se someterá al Sóviet o alzará contra él a quienes aún le son leales."
  },
  "PUSSR_denounce_personality_cult": {
   "src": "85fd376dac",
@@ -241,7 +241,7 @@
  },
  "PUSSR_adopt_new_constitution_desc": {
   "src": "09f1ac00f2",
-  "text": "El Sóviet Supremo ha aprobado todo el paquete de reformas políticas. El derecho a ser elegido se determina por la calificación cívica. El Politburó y su presidente se eligen en la primera sesión del Sóviet Supremo y encabezan el Consejo de Ministros. El Sóviet Supremo tiene derecho a destituir al Politburó mediante impeachment. El presidente del Politburó pasa a ser jefe del Partido. Al Partido se le asigna el papel de fijar el rumbo ideológico, la educación política y el sistema de calificación cívica."
+  "text": "El Sóviet Supremo ha aprobado todo el paquete de reformas políticas. El derecho a ser elegido se determina por la calificación cívica. El Politburó y su presidente se eligen en la primera sesión del Sóviet Supremo y encabezan el Consejo de Ministros. El Sóviet Supremo tiene derecho a destituir al Politburó mediante juicio político. El presidente del Politburó pasa a ser jefe del Partido. Al Partido se le asigna el papel de fijar el rumbo ideológico, dirigir la educación política y definir el sistema de calificación cívica."
  },
  "PUSSR_international_investments": {
   "src": "35c9541932",
@@ -577,7 +577,7 @@
  },
  "PUSSR_terror_ukraine_tt": {
   "src": "448e00f5ba",
-  "text": "Ya no se podrá reclutar un estado libre (Ucrania)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Ucrania)."
  },
  "PUSSR_terror_belarus": {
   "src": "c0a0d44e1d",
@@ -589,7 +589,7 @@
  },
  "PUSSR_terror_belarus_tt": {
   "src": "d0df759c7d",
-  "text": "Ya no se podrá reclutar un estado libre (Bielorrusia)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Bielorrusia)."
  },
  "PUSSR_terror_great_russia": {
   "src": "e515336c3b",
@@ -601,7 +601,7 @@
  },
  "PUSSR_terror_great_russia_tt": {
   "src": "fed327a687",
-  "text": "Ya no se podrá reclutar un estado libre (Gran Rusia)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Gran Rusia)."
  },
  "PUSSR_terror_north": {
   "src": "6c6575e05d",
@@ -613,7 +613,7 @@
  },
  "PUSSR_terror_north_tt": {
   "src": "2936d4a19e",
-  "text": "Ya no se podrá reclutar un estado libre (Norte)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Norte)."
  },
  "PUSSR_terror_volga": {
   "src": "4427eb8eac",
@@ -625,7 +625,7 @@
  },
  "PUSSR_terror_volga_tt": {
   "src": "ee1f4a56e8",
-  "text": "Ya no se podrá reclutar un estado libre (Región del Volga)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Región del Volga)."
  },
  "PUSSR_terror_caucasus": {
   "src": "df7a2bf41d",
@@ -637,7 +637,7 @@
  },
  "PUSSR_terror_caucasus_tt": {
   "src": "763c8eb2eb",
-  "text": "Ya no se podrá reclutar un estado libre (Cáucaso)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Cáucaso)."
  },
  "PUSSR_terror_urals": {
   "src": "e609aaafca",
@@ -649,7 +649,7 @@
  },
  "PUSSR_terror_urals_tt": {
   "src": "27886f0299",
-  "text": "Ya no se podrá reclutar un estado libre (Urales)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Urales)."
  },
  "PUSSR_terror_siberia": {
   "src": "3a280d3682",
@@ -661,7 +661,7 @@
  },
  "PUSSR_terror_siberia_tt": {
   "src": "ba26eb5d1b",
-  "text": "Ya no se podrá reclutar un estado libre (Siberia)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Siberia)."
  },
  "PUSSR_terror_steppe": {
   "src": "38eb57d9dd",
@@ -673,7 +673,7 @@
  },
  "PUSSR_terror_steppe_tt": {
   "src": "b96c65bb2f",
-  "text": "Ya no se podrá reclutar un estado libre (Estepa)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Estepa)."
  },
  "PUSSR_terror_far_east": {
   "src": "510c629fba",
@@ -685,7 +685,7 @@
  },
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
-  "text": "Ya no se podrá reclutar un estado libre (Extremo Oriente)."
+  "text": "Ya no se podrá reclutar uno de los estados libres (Extremo Oriente)."
  },
  "PUSSR_terror_marker": {
   "src": "6a38e4d7ca",
@@ -721,7 +721,7 @@
  },
  "PUSSR_recruit_nkvd_head_tt": {
   "src": "0033b9092f",
-  "text": "El jefe del NKVD es §Greclutado por la oposición§!."
+  "text": "El jefe del NKVD queda §Greclutado por la oposición§!."
  },
  "PUSSR_exile_zinovyevites": {
   "src": "6bc9eafdc1",
@@ -765,7 +765,7 @@
  },
  "PUSSR_assassinate_stalin_desc": {
   "src": "63b89a444b",
-  "text": "Una medida extrema que librará al país de una guerra civil, o acabará con todos los que la conocían."
+  "text": "Una medida extrema que librará al país de una guerra civil, o acabará con todos los que sabían de ella."
  },
  "PUSSR_assassinate_stalin_chance_tt": {
   "src": "d4b4423632",
@@ -861,7 +861,7 @@
  },
  "pussr.1.d": {
   "src": "823c244563",
-  "text": "Sobre la mesa de [ROOT.GetLeader] ha aparecido un informe del NKVD: el Secretario de Trabajo Político [SOV.PUSSR_GetHeroName] «muestra una actividad excesiva». En torno al secretario se reúne gente, los discursos son más frecuentes de lo que corresponde al cargo y en ellos se dice algo más que lo que aparece en los editoriales. El asunto se ha llevado al Politburó. De cómo termine la sesión depende toda nuestra causa."
+  "text": "Sobre la mesa de [ROOT.GetLeader] ha aparecido un informe del NKVD: el Secretario de Trabajo Político [SOV.PUSSR_GetHeroName] «muestra una actividad excesiva». A su alrededor se reúne gente, los discursos son más frecuentes de lo que corresponde al cargo y en ellos se dice más de lo que aparece en los editoriales. El asunto se ha llevado al Politburó. De cómo termine la sesión depende toda nuestra causa."
  },
  "pussr.1.a": {
   "src": "311c16b82b",
@@ -945,7 +945,7 @@
  },
  "pussr.11.d": {
   "src": "76dcea80e7",
-  "text": "Tras varias horas de votación, la comisión de escrutinio ha anunciado los resultados de las elecciones. Por mayoría de votos de ambas cámaras del Sóviet Supremo se ha elegido un nuevo Politburó. Lo encabezará [SOV.PUSSR_GetHeroName]. La sala recibió los resultados de la votación con una larga ovación.\n\nCuando se apagan los aplausos, [SOV.PUSSR_GetHeroName] sube a la tribuna y propone a los diputados resolver una cuestión más. En el silencio que sigue resuenan acusaciones contra Stalin: usurpación del poder del Estado, organización de represiones ilegales y eliminación física de sus oponentes políticos. Se somete a votación la propuesta de despojar a Stalin de todos sus cargos estatales y del Partido y ponerlo bajo arresto domiciliario hasta que concluya la investigación.\n\nLa abrumadora mayoría de los diputados votó «a favor». Stalin intentó tomar la palabra, pero el presidente de la sesión declaró celebrada la votación. Agentes del NKVD desarmaron a la guardia personal del antiguo secretario general y lo sacaron escoltado del salón del Sóviet Supremo.\n\nPor la tarde, la radio de toda la Unión emitió el discurso del nuevo liderazgo del país al pueblo soviético. En los próximos meses se revisarán miles de causas penales, y los familiares de los ciudadanos desaparecidos podrán por fin conocer el destino de sus seres queridos."
+  "text": "Tras varias horas de votación, la comisión de escrutinio ha anunciado los resultados de las elecciones. Por mayoría de votos de ambas cámaras del Sóviet Supremo se ha elegido un nuevo Politburó. Lo encabezará [SOV.PUSSR_GetHeroName]. La sala recibió los resultados de la votación con una larga ovación.\n\nCuando se apagan los aplausos, [SOV.PUSSR_GetHeroName] sube a la tribuna y propone a los diputados resolver una cuestión más. En el silencio que sigue resuenan acusaciones contra Stalin: usurpación del poder del Estado, organización de represiones ilegales y eliminación física de sus oponentes políticos. Se somete a votación la propuesta de despojar a Stalin de todos sus cargos estatales y del Partido y ponerlo bajo arresto domiciliario hasta que concluya la investigación.\n\nLa abrumadora mayoría de los diputados votó «a favor». Stalin intentó tomar la palabra, pero el presidente de la sesión dio por concluida la votación. Agentes del NKVD desarmaron a la guardia personal del antiguo secretario general y lo sacaron escoltado del salón del Sóviet Supremo.\n\nPor la tarde, la radio de toda la Unión emitió el discurso de la nueva dirección del país al pueblo soviético. En los próximos meses se revisarán miles de causas penales, y los familiares de los ciudadanos desaparecidos podrán por fin conocer el destino de sus seres queridos."
  },
  "pussr.11.d_stalin_dead": {
   "src": "be91a0398e",
@@ -973,7 +973,7 @@
  },
  "pussr.21.d": {
   "src": "220049b0f8",
-  "text": "La investigación del asesinato del camarada Kírov ha llevado a los investigadores del NKVD al «centro terrorista de Zinóviev». La acusación está lista y el banquillo, montado, pero Zinóviev y Kámenev no están en él. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre miembros del comité regional de Leningrado y sobre militantes de base. Lo cual no hace sino reforzar la influencia de la oposición en el Partido."
+  "text": "La investigación del asesinato del camarada Kírov ha llevado a los investigadores del NKVD al «centro terrorista de Zinóviev». La acusación está lista y el banquillo, montado, pero Zinóviev y Kámenev no están en él. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre miembros del comité regional de Leningrado y sobre militantes de base. Esto no hace sino reforzar la influencia de la oposición en el Partido."
  },
  "pussr.21.a": {
   "src": "1cbca94672",
@@ -985,7 +985,7 @@
  },
  "pussr.22.d": {
   "src": "166944207e",
-  "text": "Los investigadores del NKVD han desmantelado el «centro trotskista antisoviético», una red que supuestamente se extendía por los comisariados y el ejército. Pero Radek y los demás, cuyos nombres debían sonar en el juicio, ya no están en el país. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre militantes de base. Lo cual no hace sino reforzar la influencia de la oposición en el Partido."
+  "text": "Los investigadores del NKVD han descubierto el «centro trotskista antisoviético», una red que supuestamente se extendía por los comisariados y el ejército. Pero Radek y los demás, cuyos nombres debían sonar en el juicio, ya no están en el país. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre militantes de base. Esto no hace sino reforzar la influencia de la oposición en el Partido."
  },
  "pussr.22.a": {
   "src": "1cbca94672",
@@ -997,7 +997,7 @@
  },
  "pussr.23.d": {
   "src": "0e1ac7e7c1",
-  "text": "El tercer juicio debía acabar con el «bloque de derechas y los trotskistas», encabezado por Bujarin y Rýkov. Las confesiones están escritas de antemano, pero no hay nadie que las firme. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre militantes de base. Lo cual no hace sino reforzar la influencia de la oposición en el Partido."
+  "text": "El tercer juicio debía acabar con el «bloque de derechas y los trotskistas», encabezado por Bujarin y Rýkov. Las confesiones están escritas de antemano, pero no hay nadie que las firme. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre militantes de base. Esto no hace sino reforzar la influencia de la oposición en el Partido."
  },
  "pussr.23.a": {
   "src": "1cbca94672",
@@ -1009,7 +1009,7 @@
  },
  "pussr.13.d": {
   "src": "5e7d19cff3",
-  "text": "Esta mañana, las últimas grandes formaciones de los estalinistas han depuesto las armas. Por todo el país la gente se reúne junto a los altavoces para oír el esperado comunicado sobre el fin de la guerra civil. En las calles de Moscú, desconocidos se abrazan, y en las estaciones de ferrocarril ya se forman colas de personas que quieren volver a casa.\n\nEn los últimos días de la guerra, Stalin intentó huir, pero lo abatió a tiros el jefe de su propia escolta. En el interrogatorio, este confesó que esperaba ganarse así el indulto del nuevo gobierno.\n\nEn una sesión extraordinaria del Sóviet Supremo se decidió conceder una amnistía general a los participantes de base en el enfrentamiento armado. Responderán por haber desatado la guerra civil sus organizadores, así como quienes estén implicados en crímenes de guerra y en represalias contra la población civil. Para millones de ciudadanos soviéticos que quedaron en bandos opuestos del frente, ha surgido la esperanza de volver a la vida en paz.\n\nDurante la sesión, uno de los diputados propuso instituir una condecoración estatal por la victoria en la guerra civil y celebrar un desfile solemne en la Plaza Roja. Tras un breve debate, la propuesta fue rechazada.\n\nCuando un corresponsal del diario «Pravda» preguntó por qué el gobierno había renunciado a celebrar un desfile en honor de una victoria tan trascendental, uno de los miembros del Politburó respondió:\n\n«¿Y sobre quién, camarada periodista, hemos vencido?»"
+  "text": "Esta mañana, las últimas grandes formaciones de los estalinistas han depuesto las armas. Por todo el país la gente se reúne junto a los altavoces para oír el esperado comunicado sobre el fin de la guerra civil. En las calles de Moscú, desconocidos se abrazan, y en las estaciones de ferrocarril ya se forman colas de personas que quieren volver a casa.\n\nEn los últimos días de la guerra, Stalin intentó huir, pero lo abatió a tiros el jefe de su propia escolta. En el interrogatorio, este confesó que esperaba ganarse así el indulto del nuevo gobierno.\n\nEn una sesión extraordinaria del Sóviet Supremo se decidió conceder una amnistía general a los participantes de base en el enfrentamiento armado. Responderán por haber desatado la guerra civil sus organizadores, así como quienes estén implicados en crímenes de guerra y en represalias contra la población civil. Para millones de ciudadanos soviéticos que quedaron a uno y otro lado del frente, ha surgido la esperanza de volver a la vida en paz.\n\nDurante la sesión, uno de los diputados propuso instituir una condecoración estatal por la victoria en la guerra civil y celebrar un desfile solemne en la Plaza Roja. Tras un breve debate, la propuesta fue rechazada.\n\nCuando un corresponsal del diario «Pravda» preguntó por qué el gobierno había renunciado a celebrar un desfile en honor de una victoria tan trascendental, uno de los miembros del Politburó respondió:\n\n«¿Y a quién, camarada periodista, hemos vencido?»"
  },
  "pussr.13.a": {
   "src": "e882f284f1",

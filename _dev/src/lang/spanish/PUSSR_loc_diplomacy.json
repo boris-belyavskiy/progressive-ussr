@@ -9,7 +9,7 @@
  },
  "PUSSR_civilian_attache_corps_desc": {
   "src": "67f2896813",
-  "text": "Un agregado militar ve cuarteles y polígonos; uno civil, fábricas, universidades y periódicos. Abriremos en las embajadas departamentos de ciencia, cultura y comercio: conocerán el país desde dentro y encontrarán en él amigos."
+  "text": "Un agregado militar ve cuarteles y campos de tiro; uno civil, fábricas, universidades y periódicos. Abriremos en las embajadas departamentos de ciencia, cultura y comercio: conocerán el país desde dentro y encontrarán en él amigos."
  },
  "PUSSR_intelligence_network": {
   "src": "b61e8b4a43",
@@ -53,7 +53,7 @@
  },
  "PUSSR_liberation_training": {
   "src": "fe47a0db48",
-  "text": "Instrucción de los movimientos de liberación"
+  "text": "Instrucción de movimientos de liberación"
  },
  "PUSSR_liberation_training_desc": {
   "src": "1a7db8ba21",
@@ -97,11 +97,11 @@
  },
  "PUSSR_integration_protocols_desc": {
   "src": "3b4ee75a80",
-  "text": "Todo país que quiera avanzar más con nosotros debe saber cómo se hace: qué leyes, qué obligaciones y qué derechos. Redactaremos normas únicas de ingreso en el sistema soviético."
+  "text": "Todo país que quiera avanzar más con nosotros debe saber cómo se hace: qué leyes, qué obligaciones y qué derechos. Redactaremos normas comunes de ingreso en el sistema soviético."
  },
  "PUSSR_internationalise_experience": {
   "src": "5398a638cb",
-  "text": "Internacionalización de la experiencia soviética"
+  "text": "Internacionalizar la experiencia soviética"
  },
  "PUSSR_internationalise_experience_desc": {
   "src": "434c50ef37",
@@ -137,7 +137,7 @@
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",
-  "text": "$PUSSR_comintern_intro$\nGanancia diaria de autonomía de súbditos: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nCoste de títeres en la conferencia de paz: §G-15%§!"
+  "text": "$PUSSR_comintern_intro$\nGanancia diaria de avance de autonomía de súbditos: §G-0,50§!\n$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nCoste de títeres en la conferencia de paz: §G-15%§!"
  },
  "PUSSR_family_of_nations": {
   "src": "b31dd386f3",
@@ -541,7 +541,7 @@
  },
  "pussr.812.t": {
   "src": "f0b5598e62",
-  "text": "Las negociaciones sobre las bases militares han fracasado"
+  "text": "Fracasan las negociaciones sobre las bases"
  },
  "pussr.812.d": {
   "src": "53225e7b2e",
@@ -605,11 +605,11 @@
  },
  "pussr.832.t": {
   "src": "65a5fd12d7",
-  "text": "Cada uno tiene su propio camino al socialismo"
+  "text": "A cada cual su camino al socialismo"
  },
  "pussr.832.d": {
   "src": "bfdca4dd70",
-  "text": "El gobierno de [FROM.GetNameDef] ha rechazado nuestra invitación a ingresar en el Comintern, alegando la necesidad de llevar una política exterior independiente. En su discurso a los ciudadanos, el jefe del gobierno subrayó que cada nación tiene derecho a decidir por sí misma su camino hacia el socialismo.\n\nEn una carta personal a Moscú, el secretario general del partido comunista local nos aseguró que defendió el ingreso hasta el último momento, pero cedió ante la amenaza de una escisión del partido. Al parecer, el camarada secretario general ignoraba que en Moscú ya habían leído la transcripción de la sesión del Politburó. La propuesta de rechazar nuestra invitación la presentó él mismo."
+  "text": "El gobierno de [FROM.GetNameDef] ha rechazado nuestra invitación a ingresar en el Comintern, alegando la necesidad de llevar una política exterior independiente. En su discurso a los ciudadanos, el jefe del gobierno subrayó que cada nación tiene derecho a decidir por sí misma su camino hacia el socialismo.\n\nEn una carta personal a Moscú, el secretario general del partido comunista local nos aseguró que defendió el ingreso hasta el último momento, pero cedió ante la amenaza de una escisión del partido. Al parecer, el camarada secretario general ignoraba que en Moscú ya habían leído la transcripción de la sesión del politburó local. La propuesta de rechazar nuestra invitación la presentó él mismo."
  },
  "pussr.832.a": {
   "src": "a447955dcc",
@@ -637,7 +637,7 @@
  },
  "pussr.841.d": {
   "src": "7915c38103",
-  "text": "Nuestra invitación a ingresar en el Consejo de Ayuda Mutua Económica ha sido aceptada por [FROM.GetNameDef]. Ya el año que viene aparecerán en las tiendas soviéticas nuevos productos de la república amiga, y nuestros especialistas viajarán al extranjero para ayudar a construir centrales eléctricas, fábricas y barrios de viviendas para obreros.\n\nLos Gosplan de ambos países ya han empezado a ajustar conjuntamente los planes de desarrollo económico. Las subvenciones soviéticas a la industria pesada se extenderán también a las empresas de [FROM.GetNameDef]. En una declaración conjunta, los jefes de ambos estados aseguraron a la opinión pública que en [FROM.GetNameDef] se mantendrá la propiedad privada, mientras que en las empresas aparecerán comités de fábrica al estilo soviético."
+  "text": "Nuestra invitación a ingresar en el Consejo de Ayuda Mutua Económica ha sido aceptada por [FROM.GetNameDef]. Ya el año que viene aparecerán en las tiendas soviéticas nuevos productos de la república amiga, y nuestros especialistas viajarán al extranjero para ayudar a construir centrales eléctricas, fábricas y barrios de viviendas para obreros.\n\nLos Gosplan de ambos países ya han empezado a ajustar conjuntamente los planes de desarrollo económico. Las subvenciones soviéticas a la industria pesada se extenderán también a las empresas de [FROM.GetNameDef]. En una declaración conjunta, los jefes de ambos Estados aseguraron a la opinión pública que en [FROM.GetNameDef] se mantendrá la propiedad privada, mientras que en las empresas aparecerán comités de fábrica al estilo soviético."
  },
  "pussr.841.a": {
   "src": "2d1a9752c2",
@@ -701,7 +701,7 @@
  },
  "PUSSR_ci_support_resistance_desc": {
   "src": "44f9f668d1",
-  "text": "Reuniremos en Moscú a los líderes del pueblo §Y[FROM.GetAdjective]§! para su formación en el Partido. Después les proporcionaremos fondos y compartiremos los contactos de nuestra red de agentes en §Y[FROM.PUSSR_GetCovertCountry]§!, para ayudar a avivar la llama de un levantamiento nacional."
+  "text": "Reuniremos en Moscú a los líderes del pueblo §Y[FROM.GetAdjective]§! para su formación en el Partido. Después les proporcionaremos fondos y compartiremos los contactos de nuestra red de agentes en §Y[FROM.PUSSR_GetCovertCountry]§!, para ayudar a avivar la llama del levantamiento nacional."
  },
  "PUSSR_ci_cost_cp_25_tooltip": {
   "src": "e2a63f8498",
@@ -713,7 +713,7 @@
  },
  "PUSSR_ci_supply_weapons_desc": {
   "src": "a71adf0d08",
-  "text": "Entregaremos armas y munición a los líderes del pueblo §Y[FROM.GetAdjective]§! y ayudaremos a organizar células de combate. Cuando llegue la hora señalada, esas armas abrirán el camino hacia la victoria de un pueblo que lucha por su libertad."
+  "text": "Entregaremos armas y municiones a los líderes del pueblo §Y[FROM.GetAdjective]§! y les ayudaremos a organizar células de combate. A la hora señalada, esas armas abrirán el camino hacia la victoria de un pueblo que lucha por su libertad."
  },
  "PUSSR_ci_security_revision": {
   "src": "a7df5f14d4",
@@ -897,7 +897,7 @@
  },
  "PUSSR_ci_invite_comecon_o1_desc": {
   "src": "6fc1dd315f",
-  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica."
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica (CAME)."
  },
  "PUSSR_ci_invite_integration_o1": {
   "src": "18d878aad0",
@@ -957,7 +957,7 @@
  },
  "PUSSR_ci_invite_comecon_o2_desc": {
   "src": "6fc1dd315f",
-  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica."
+  "text": "Iniciamos negociaciones con §Y[FROM.GetNameDef]§! para su ingreso en el Consejo de Ayuda Mutua Económica (CAME)."
  },
  "PUSSR_ci_invite_integration_o2": {
   "src": "18d878aad0",
@@ -993,7 +993,7 @@
  },
  "PUSSR_ci_military_bases_o3_desc": {
   "src": "27b8523aaa",
-  "text": "Dentro de 14 días, §Y[FROM.GetNameDef]§! recibirá la propuesta de acoger bases soviéticas: paso de tropas, aviación y flota, y un pacto de no agresión. La probabilidad de que acepte depende de la relación de fuerzas entre nuestra alianza y la suya."
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",
@@ -1001,7 +1001,7 @@
  },
  "PUSSR_ci_press_government_o3_desc": {
   "src": "1a4f195610",
-  "text": "Dentro de 14 días se celebrará en §Y[FROM.GetNameDef]§! un referéndum popular sobre el cambio de gobierno."
+  "text": "En 14 días se celebrará en §Y[FROM.GetNameDef]§! un referéndum popular sobre el cambio de gobierno."
  },
  "PUSSR_ci_invite_comintern_o3": {
   "src": "feec056e81",
@@ -1009,7 +1009,7 @@
  },
  "PUSSR_ci_invite_comintern_o3_desc": {
   "src": "681a8aba00",
-  "text": "Dentro de 14 días, §Y[FROM.GetNameDef]§! recibirá una invitación para unirse a nuestra alianza. La probabilidad de que acepte depende de su opinión sobre nosotros."
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá una invitación a unirse a nuestra alianza. La probabilidad de que acepte depende de su opinión sobre nosotros."
  },
  "PUSSR_ci_invite_comecon_o3": {
   "src": "b22c799f32",

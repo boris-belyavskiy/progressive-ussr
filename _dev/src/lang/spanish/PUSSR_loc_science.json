@@ -9,7 +9,7 @@
  },
  "PUSSR_leningrad_technopark_tt": {
   "src": "1ce60a9337",
-  "text": "Construye en Leningrado: §Y$PUSSR_socioeconomic_facility$§! (si no hay allí otra instalación)"
+  "text": "Construye en Leningrado: §Y$PUSSR_socioeconomic_facility$§! (si no hay allí otro complejo)"
  },
  "PUSSR_three_national_academies_tt": {
   "src": "6ae68565c9",
@@ -153,7 +153,7 @@
  },
  "PUSSR_sp_health_cluster_desc": {
   "src": "1ca7b1d4ae",
-  "text": "Moscú crece más deprisa de lo que se pueden abrir hospitales. Las guarderías, el puesto sanitario de la fábrica, la policlínica y el hospital llevan sus registros con diligencia, pero no saben nada unos de otros. En cuanto una familia se muda a un barrio nuevo, el médico de distrito tiene que enterarse de todo de nuevo, y el enfermo va al hospital central solo porque no tiene adónde acudir más cerca.\n\nUniremos los hospitales, las policlínicas y los puestos sanitarios de Moscú en un solo clúster, para mantener sanas a más personas con los mismos médicos. En la evaluación final, la ciudad preguntará a quién se ha dejado de perder de vista, cuántos turnos pierde la gente por enfermedad y con qué frecuencia se traslada a un enfermo de un extremo a otro de la ciudad."
+  "text": "Moscú crece más deprisa de lo que se pueden abrir hospitales. Las guarderías, el puesto sanitario de la fábrica, la policlínica y el hospital llevan sus registros con diligencia, pero no saben nada unos de otros. En cuanto una familia se muda a un barrio nuevo, el médico de zona tiene que enterarse de todo de nuevo, y el enfermo va al hospital central solo porque no tiene adónde acudir más cerca.\n\nUniremos los hospitales, las policlínicas y los puestos sanitarios de Moscú en un solo clúster, para mantener sanas a más personas con los mismos médicos. En la evaluación final, la ciudad preguntará a quién se ha dejado de perder de vista, cuántos turnos pierde la gente por enfermedad y con qué frecuencia se traslada a un enfermo de un extremo a otro de la ciudad."
  },
  "PUSSR_sp_park_s4_a_later_tt": {
   "src": "c4a0dd0057",
@@ -169,7 +169,7 @@
  },
  "PUSSR_sp_urban_s4_b_later_tt": {
   "src": "d48b9a9ac3",
-  "text": "Tras la recepción del piloto: Leningrado, $MODIFIER_LOCAL_FACTORIES$ §G+10%§! durante §Y180§! días"
+  "text": "Tras aceptar el piloto: Leningrado, $MODIFIER_LOCAL_FACTORIES$ §G+10%§! durante §Y180§! días"
  },
  "PUSSR_sp_steam_s5_b_state_tt": {
   "src": "a507dcb03c",
@@ -225,7 +225,7 @@
  },
  "PUSSR_sp_steam_s1_a": {
   "src": "e75ee2839c",
-  "text": "El segundo serpentín, para la fábrica"
+  "text": "Que la fábrica monte el segundo"
  },
  "PUSSR_sp_steam_s1_b": {
   "src": "b142a57d25",
@@ -329,7 +329,7 @@
  },
  "PUSSR_sp_steam_s4_b_bonus": {
   "src": "12727bd64b",
-  "text": "Esquema de preparación del agua"
+  "text": "Esquema de tratamiento del agua"
  },
  "PUSSR_sp_steam_s4a": {
   "src": "46bcc871f4",
@@ -345,7 +345,7 @@
  },
  "PUSSR_sp_steam_s4a_b": {
   "src": "6957bb963f",
-  "text": "Soltar y volver a subir"
+  "text": "Bajar y volver a subir"
  },
  "PUSSR_sp_steam_s4a_a_tt": {
   "src": "bb44d00802",
@@ -369,11 +369,11 @@
  },
  "pussr.303.d_a": {
   "src": "8ac15ab0b2",
-  "text": "La central pasa su primer invierno. En una tarde helada, cuando toda la ciudad enciende la luz, el despachador cubre el pico de demanda con la unidad nueva. Las calderas de reserva siguen frías y el carbón almacenado para ellas sigue en el almacén. Las pruebas han terminado: la unidad de vapor supercrítico está lista para la serie y, siguiendo su modelo, se pueden construir grandes centrales eléctricas."
+  "text": "La central pasa su primer invierno. En una tarde helada, cuando toda la ciudad enciende la luz, el despachador cubre el pico de demanda con la unidad nueva. Las calderas de reserva siguen frías y el carbón acopiado para ellas no sale del depósito. Las pruebas han terminado: la unidad de vapor supercrítico está lista para la producción en serie y, siguiendo su modelo, se pueden construir grandes centrales eléctricas."
  },
  "pussr.303.d_b": {
   "src": "962ba06dee",
-  "text": "La central pasa su primer invierno. En una mañana helada, un mecánico abre la válvula y el vapor de la central pasa a los talleres de las fábricas. Al final del turno los obreros apagan la última sala de calderas de la fábrica. Las pruebas han terminado: la central de cogeneración de vapor supercrítico está lista para la serie, y un distrito industrial recibe de una sola central corriente y calor para sus talleres."
+  "text": "La central pasa su primer invierno. En una mañana helada, un mecánico abre la válvula y el vapor de la central llega a los talleres de las fábricas. Al final del turno los obreros apagan la última sala de calderas de la fábrica. Las pruebas han terminado: la central de cogeneración de vapor supercrítico está lista para la producción en serie, y una zona industrial recibe corriente y calor para sus talleres de una sola central."
  },
  "pussr.303.a": {
   "src": "e9c0f7e8a7",
@@ -413,7 +413,7 @@
  },
  "PUSSR_sp_park_s1_a": {
   "src": "43fa98d33e",
-  "text": "Reunirse en el sóviet municipal"
+  "text": "Reunir a todos en el comité ejecutivo"
  },
  "PUSSR_sp_park_s1_b": {
   "src": "6b79a26847",
@@ -441,7 +441,7 @@
  },
  "PUSSR_sp_park_s2_desc": {
   "src": "5984c97c5e",
-  "text": "En el fumadero, un ingeniero de la planta n.º 34 se quejó a un científico del instituto de un casquillo que los obreros cambian a cada rato. El científico pidió una pieza desgastada. Una semana después estaban juntos junto a la máquina; un mes después, el casquillo nuevo seguía funcionando. En el seminario lo más valioso resultó ser cómo trabajaron: el plano y la pieza, al laboratorio; el científico, al taller; la comprobación, juntos."
+  "text": "En el fumadero, un ingeniero de la planta n.º 34 se quejó a un científico del instituto de un casquillo que los obreros cambian a cada rato. El científico pidió una pieza desgastada. Una semana después estaban los dos junto a la máquina; un mes después, el casquillo nuevo seguía funcionando. En el seminario lo más valioso resultó ser cómo trabajaron: el plano y la pieza, al laboratorio; el científico, al taller; la comprobación, juntos."
  },
  "PUSSR_sp_park_s2_a": {
   "src": "ddfb7add5f",
@@ -481,7 +481,7 @@
  },
  "PUSSR_sp_park_s4": {
   "src": "68268cfc53",
-  "text": "¿Las tareas de quién entran en el plan?"
+  "text": "¿De quién serán las tareas del plan?"
  },
  "PUSSR_sp_park_s4_desc": {
   "src": "8abc7dbf00",
@@ -517,7 +517,7 @@
  },
  "PUSSR_sp_park_s4a_b": {
   "src": "2093818772",
-  "text": "Todos, a la prueba"
+  "text": "Todo, a la prueba"
  },
  "PUSSR_sp_park_s4a_a_tt": {
   "src": "98cb2a49a3",
@@ -537,7 +537,7 @@
  },
  "PUSSR_sp_park_orders_desc": {
   "src": "fe9af4b34f",
-  "text": "Las empresas preparan el taller piloto del parque para los primeros pedidos garantizados."
+  "text": "Las empresas preparan el taller experimental del parque para los primeros pedidos garantizados."
  },
  "PUSSR_sp_park_contract": {
   "src": "cbc9430505",
@@ -553,11 +553,11 @@
  },
  "pussr.313.d_a": {
   "src": "e4f5b2ca20",
-  "text": "A la recepción la planta n.º 34 trajo dos casquillos: el desgastado y el que superó las pruebas. Al lado está el procedimiento de acceso firmado por Glavneft. La comisión se lleva un manual sobre cómo iniciar el trabajo conjunto y un acuerdo sobre cómo llevarlo hasta las pruebas de fábrica. Última línea de las conclusiones: los parques nuevos deben dejar tiempo para las propuestas de los propios empleados."
+  "text": "Para la recepción del piloto, la planta n.º 34 trajo dos casquillos: el desgastado y el que superó las pruebas. Al lado está el procedimiento de acceso firmado por Glavneft. La comisión se lleva un manual sobre cómo iniciar el trabajo conjunto y un acuerdo sobre cómo llevarlo hasta las pruebas de fábrica. Última línea de las conclusiones: los parques nuevos deben dejar tiempo para las propuestas de los propios empleados."
  },
  "pussr.313.d_b": {
   "src": "42c3eba401",
-  "text": "A la recepción la planta n.º 34 trajo dos casquillos: el desgastado y el que superó las pruebas. Al lado está el procedimiento de acceso firmado por Glavneft. La comisión se lleva un manual sobre cómo iniciar el trabajo conjunto y un acuerdo sobre cómo llevarlo hasta las pruebas de fábrica. Última línea de las conclusiones: anexar al reglamento del parque un contrato tipo con la empresa."
+  "text": "Para la recepción del piloto, la planta n.º 34 trajo dos casquillos: el desgastado y el que superó las pruebas. Al lado está el procedimiento de acceso firmado por Glavneft. La comisión se lleva un manual sobre cómo iniciar el trabajo conjunto y un acuerdo sobre cómo llevarlo hasta las pruebas de fábrica. Última línea de las conclusiones: anexar al reglamento del parque un contrato tipo con la empresa."
  },
  "pussr.313.a": {
   "src": "3a470bd463",
@@ -609,7 +609,7 @@
  },
  "PUSSR_sp_prog_s3_desc": {
   "src": "971d396203",
-  "text": "Para el viernes la oficina espera la tabla del primer puente. El operador propone perforar la longitud de la viga, su sección y las cargas directamente en las tarjetas del programa: para el plano actual es el camino más rápido. El puentista recuerda que las dimensiones del segundo puente aún se están precisando. Y si se separan los datos del programa, todo el tiempo de máquina hasta el viernes se irá en leer los números de entrada."
+  "text": "Para el viernes la oficina espera la tabla del primer puente. El operador propone perforar la longitud de la viga, su sección y las cargas directamente en las tarjetas del programa: para el plano actual es el camino más rápido. El puentista recuerda que las dimensiones del segundo puente aún se están precisando. Pero si se separan los datos del programa, todo el tiempo de máquina hasta el viernes se irá en leer los números de entrada."
  },
  "PUSSR_sp_prog_s3_a": {
   "src": "ae436f0b4c",
@@ -661,11 +661,11 @@
  },
  "PUSSR_sp_prog_s4_b": {
   "src": "e5b527686e",
-  "text": "Tiempo para el equipo de aceleración"
+  "text": "Tiempo para el grupo de aceleración"
  },
  "PUSSR_sp_prog_s4_a_tt": {
   "src": "2becad9184",
-  "text": "La máquina imprime: «Línea 12. Paréntesis sin cerrar». El ingeniero lo corrige solo"
+  "text": "La máquina imprime: «Línea 12. Paréntesis sin cerrar». El ingeniero lo corregirá por su cuenta"
  },
  "PUSSR_sp_prog_s4_b_tt": {
   "src": "492398a8dd",
@@ -697,7 +697,7 @@
  },
  "pussr.323.d": {
   "src": "869c656dfd",
-  "text": "A la recepción se invitó a un ingeniero de otra oficina. Le dieron el manual, un sitio junto a la perforadora y el plano de una viga que los desarrolladores nunca habían visto. La máquina devolvió el primer mazo: falta un paréntesis en la línea doce. El ingeniero volvió a perforar la tarjeta él mismo. Luego la comisión cambió la carga: bastó sustituir una tarjeta con un número. Los autores de FORTRAN no se acercaron al pupitre en todo el día."
+  "text": "A la prueba de recepción se invitó a un ingeniero de otra oficina. Le dieron el manual, un sitio junto a la perforadora y el plano de una viga que los desarrolladores nunca habían visto. La máquina devolvió el primer mazo: falta un paréntesis en la línea doce. El ingeniero volvió a perforar la tarjeta él mismo. Luego la comisión cambió la carga: bastó sustituir una tarjeta con un número. Los autores de FORTRAN no se acercaron al pupitre en todo el día."
  },
  "pussr.323.a": {
   "src": "d57bc5115e",
@@ -729,7 +729,7 @@
  },
  "PUSSR_sp_centre_s1_b": {
   "src": "cc5896f7e0",
-  "text": "Una hora para pedidos urgentes"
+  "text": "Una hora para solicitudes urgentes"
  },
  "PUSSR_sp_centre_s1_a_tt": {
   "src": "7fb608ca95",
@@ -741,7 +741,7 @@
  },
  "PUSSR_sp_centre_s1_b_tt": {
   "src": "67dfc2a889",
-  "text": "Cada turno reserva una hora para lo urgente; la hora libre pasa al siguiente"
+  "text": "Cada turno reserva una hora para lo urgente; la hora libre pasa al siguiente de la cola"
  },
  "PUSSR_sp_centre_s2": {
   "src": "c10c3b0ffc",
@@ -805,7 +805,7 @@
  },
  "PUSSR_sp_centre_site_desc": {
   "src": "cc3b80f412",
-  "text": "Una fábrica prepara la energía y el espacio para la segunda máquina del centro de computación."
+  "text": "Una fábrica prepara la energía y el emplazamiento para la segunda máquina del centro de computación."
  },
  "PUSSR_sp_centre_s3_b_tt": {
   "src": "46e4d09c40",
@@ -909,7 +909,7 @@
  },
  "PUSSR_sp_urban_s1_desc": {
   "src": "25840ba925",
-  "text": "En la mesa de los ingenieros de Leningrado hay proyectos de una casa de viviendas, una guardería y una policlínica. Hasta los tramos de escalera son de tres tamaños distintos, y la fábrica de elementos prefabricados tendría que cambiar los moldes cada vez. Los ingenieros proponen una serie única de tamaños para forjados, escaleras y huecos de ventana. Un lote de prueba hecho con los mismos moldes sirvió tanto para la casa como para la policlínica."
+  "text": "En la mesa de los ingenieros de Leningrado hay proyectos de un edificio de viviendas, una guardería y una policlínica. Hasta los tramos de escalera son de tres tamaños distintos, y la fábrica de elementos prefabricados tendría que cambiar los moldes cada vez. Los ingenieros proponen una serie única de tamaños para forjados, escaleras y huecos de ventana. Un lote de prueba hecho con los mismos moldes sirvió tanto para el edificio como para la policlínica."
  },
  "PUSSR_sp_urban_s1_a": {
   "src": "0b547fd488",
@@ -977,7 +977,7 @@
  },
  "PUSSR_sp_urban_s4_desc": {
   "src": "56cc7a9f5e",
-  "text": "En la maqueta los ingenieros siguen el recorrido de una familia: casa, guardería, fábrica, tienda, casa. Se ve que una guardería junto a la parada descargaría el tranvía más rápido que un vagón adicional. Pero no se puede acercar la vivienda a la entrada de la fábrica: al lado hay una fundición, un ramal de carga y el humo de la sala de calderas. El grupo prepara dos planes tipo: una ciudad a lo largo del tranvía o un centro residencial junto a cada fábrica."
+  "text": "En la maqueta los ingenieros siguen el recorrido de una familia: casa, guardería, fábrica, tienda, casa. Se ve que una guardería junto a la parada descargaría el tranvía más rápido que un vagón adicional. Pero no se puede acercar la vivienda hasta la misma entrada de la fábrica: al lado hay una fundición, un ramal de carga y el humo de la sala de calderas. El grupo prepara dos planes tipo: una ciudad a lo largo del tranvía o un centro residencial junto a cada fábrica."
  },
  "PUSSR_sp_urban_s4_a": {
   "src": "0d92c8ef14",
@@ -1017,7 +1017,7 @@
  },
  "PUSSR_sp_urban_centres_dm_desc": {
   "src": "935a7851ff",
-  "text": "Los obreros viven a pie de la fábrica y dependen menos de una sola ruta."
+  "text": "Los obreros viven a poca distancia a pie de la fábrica y dependen menos de una sola ruta."
  },
  "PUSSR_sp_urban_s5": {
   "src": "bb8b9bbbe9",
@@ -1061,11 +1061,11 @@
  },
  "pussr.343.d_a": {
   "src": "9ad35f3228",
-  "text": "Para la recepción se eligió otra ciudad, donde se está ampliando una fábrica. Los ingenieros locales deben decidir por sí mismos cuántas familias aceptar y qué encargar primero. Su respuesta es un plan por etapas: cuántas casas ocupar de inmediato, antes de qué etapa prolongar la ruta, qué secciones puede fabricar ya la fábrica. Se adjuntan la relación de materiales, la comprobación del máximo de invierno y el apellido del responsable."
+  "text": "Para la recepción se eligió otra ciudad, donde se está ampliando una fábrica. Los ingenieros locales deben decidir por sí mismos cuántas familias aceptar y qué encargar primero. Su respuesta es un plan por etapas: cuántas casas ocupar de inmediato, antes de qué etapa prolongar la ruta, qué secciones puede fabricar ya la fábrica. Se adjuntan la relación de materiales, la comprobación del pico de invierno y el apellido del responsable."
  },
  "pussr.343.d_b": {
   "src": "31b583a179",
-  "text": "Para la recepción se eligió otra ciudad, donde se está ampliando una fábrica. Los ingenieros locales deben decidir por sí mismos cuántas familias aceptar y qué encargar primero. Su respuesta es un lugar en el mapa donde la policlínica y la escuela darán servicio a dos poblados a la vez y los niños no tendrán que cruzar el ramal de carga. Se adjuntan la relación de materiales, la comprobación del máximo de invierno y el apellido del responsable."
+  "text": "Para la recepción se eligió otra ciudad, donde se está ampliando una fábrica. Los ingenieros locales deben decidir por sí mismos cuántas familias aceptar y qué encargar primero. Su respuesta es un lugar en el mapa donde la policlínica y la escuela darán servicio a dos poblados a la vez y los niños no tendrán que cruzar el ramal de carga. Se adjuntan la relación de materiales, la comprobación del pico de invierno y el apellido del responsable."
  },
  "pussr.343.a": {
   "src": "0bef05a034",
@@ -1081,7 +1081,7 @@
  },
  "PUSSR_sp_health_s1_desc": {
   "src": "78bde355cd",
-  "text": "A Moscú llega una familia. La hija se inscribe en la guardería, la madre pasa un reconocimiento antes de empezar en la fábrica, al padre, tras una lesión, lo atiende la policlínica, y a la abuela la visita un médico a domicilio. Los cuatro registros están bien llenados. Pero cuando la familia se traslada de la residencia a un barrio nuevo, el médico de zona tiene que averiguarlo todo de nuevo. Los médicos proponen una ficha que siga a la persona."
+  "text": "A Moscú llega una familia. La hija se inscribe en la guardería, la madre pasa un reconocimiento antes de empezar en la fábrica, al padre, tras una lesión, lo atiende la policlínica, y a la abuela la visita un médico a domicilio. Los cuatro registros se han cumplimentado a conciencia. Pero cuando la familia se traslada de la residencia a un barrio nuevo, el médico de zona tiene que averiguarlo todo de nuevo. Los médicos proponen una ficha que siga a la persona."
  },
  "PUSSR_sp_health_s1_a": {
   "src": "7db4bfd390",
@@ -1089,7 +1089,7 @@
  },
  "PUSSR_sp_health_s1_a_tt": {
   "src": "8efbf40e4f",
-  "text": "La ficha sigue a la persona; Arjánguelsk y Taskent llevan los mismos informes"
+  "text": "La ficha sigue a la persona; Arcángel y Taskent llevan los mismos informes"
  },
  "PUSSR_sp_health_s2": {
   "src": "67c20b93f6",
@@ -1165,7 +1165,7 @@
  },
  "PUSSR_sp_health_field_clinic_desc": {
   "src": "da6f90a33a",
-  "text": "Una fábrica proporciona transporte y suministros al equipo ambulante."
+  "text": "Una fábrica proporciona transporte y suministros a la brigada ambulante."
  },
  "PUSSR_sp_health_s3_b_tt": {
   "src": "aeb13e378f",
@@ -1193,7 +1193,7 @@
  },
  "PUSSR_sp_health_s5_desc": {
   "src": "978f99e3b0",
-  "text": "Al anochecer llaman a una ambulancia desde las afueras. La brigada lleva al enfermo al hospital central y solo en la puerta se entera de que la sala necesaria está llena, aunque en el hospital de distrito vecino había sitio. Mientras tanto, ante el registro central esperan personas que han cruzado toda la ciudad para una revisión de control corriente. ¿Quién debe saber dónde están dispuestos a recibir a un paciente?"
+  "text": "Al anochecer llaman a una ambulancia desde las afueras. La brigada lleva al enfermo al hospital central y solo en la puerta se entera de que la sala necesaria está llena, aunque en el hospital de distrito vecino había sitio. Mientras tanto, en la admisión central esperan personas que han cruzado toda la ciudad para una revisión de control corriente. ¿Quién debe saber dónde están dispuestos a recibir a un paciente?"
  },
  "PUSSR_sp_health_s5_a": {
   "src": "98276fcb7c",
@@ -1229,11 +1229,11 @@
  },
  "pussr.353.d_a": {
   "src": "c28339843c",
-  "text": "En la recepción dos clínicas presentan informes excelentes, pero una anota el diagnóstico al ingreso y la otra, al alta. Si la persona volvió al cabo de un mes con la misma dolencia, ambas se enteran por casualidad. El clúster crea un clasificador común de enfermedades y un registro de resultados del tratamiento. En las conclusiones de la comisión entra un taller donde, tras cambiar las condiciones de trabajo, la gente enferma menos."
+  "text": "En la recepción dos clínicas presentan informes excelentes, pero una anota el diagnóstico al ingreso y la otra, al alta. Si la persona volvió al cabo de un mes con la misma dolencia, ambas se enteran por casualidad. El clúster crea un clasificador común de enfermedades y un registro de resultados del tratamiento. En las conclusiones de la comisión figura un taller donde, tras cambiar las condiciones de trabajo, la gente enferma menos."
  },
  "pussr.353.d_b": {
   "src": "54399b1631",
-  "text": "En la recepción dos clínicas presentan informes excelentes, pero una anota el diagnóstico al ingreso y la otra, al alta. Si la persona volvió al cabo de un mes con la misma dolencia, ambas se enteran por casualidad. El clúster crea un clasificador común de enfermedades y un registro de resultados del tratamiento. En las conclusiones de la comisión entra un poblado donde el médico ve a los niños antes de su primera hospitalización."
+  "text": "En la recepción dos clínicas presentan informes excelentes, pero una anota el diagnóstico al ingreso y la otra, al alta. Si la persona volvió al cabo de un mes con la misma dolencia, ambas se enteran por casualidad. El clúster crea un clasificador común de enfermedades y un registro de resultados del tratamiento. En las conclusiones de la comisión figura un poblado donde el médico ve a los niños antes de su primera hospitalización."
  },
  "pussr.353.a": {
   "src": "ed29a7de29",
@@ -1257,7 +1257,7 @@
  },
  "PUSSR_scientist_trait_cybernetician_tt": {
   "src": "69d47d3cb7",
-  "text": "Mientras dirige un proyecto o trabaja en un complejo experimental:\n$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!"
+  "text": "Mientras dirige un proyecto o trabaja en una instalación experimental:\n$modifier_production_speed_PUSSR_computing_centre_factor$: §G+20%§!"
  },
  "modifier_production_speed_PUSSR_computing_centre_factor": {
   "src": "a6a0da0050",

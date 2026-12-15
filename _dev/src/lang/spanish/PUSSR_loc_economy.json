@@ -93,7 +93,7 @@
  },
  "PUSSR_performance_wages_desc": {
   "src": "7c6c9dda56",
-  "text": "La lógica del materialismo dialéctico nos dice que el trabajo debe recompensarse en proporción a su resultado, también el de los máximos dirigentes y los representantes elegidos por el pueblo. Al comienzo de cada nueva legislatura y de cada mandato, el Gosplan y las comisiones del Sóviet Supremo elaborarán un modelo del desarrollo inercial del país. Después, los funcionarios y los colectivos prepararán planes de desarrollo para el período de su mandato que superen ese escenario inercial. Al final del período, evaluadores independientes compararán el resultado con el escenario inercial y recompensarán a los ejecutores en proporción al resultado. El Sóviet Supremo evaluará la labor del Politburó y viceversa, pero solo para el 50% de la recompensa. El otro 50% se decidirá por votación popular, junto con la elección de la nueva legislatura de diputados."
+  "text": "La lógica del materialismo dialéctico nos dice que el trabajo debe recompensarse en proporción a su resultado, también el de los máximos dirigentes y los representantes elegidos por el pueblo. Al comienzo de cada nueva legislatura y de cada mandato, el Gosplan y las comisiones del Sóviet Supremo elaborarán un modelo del desarrollo inercial del país. Después, los funcionarios y los colectivos prepararán planes de desarrollo para el período de su mandato que superen ese escenario inercial. Al final del período, evaluadores independientes compararán el resultado con el escenario inercial y recompensarán a los responsables en proporción al resultado. El Sóviet Supremo evaluará la labor del Politburó y viceversa, pero solo en lo que respecta al 50% de la recompensa. El otro 50% se decidirá por votación popular, junto con la elección de la nueva legislatura de diputados."
  },
  "PUSSR_privatise_large_industry": {
   "src": "8eade900c3",
@@ -129,7 +129,7 @@
  },
  "PUSSR_socialist_economy_law_tt": {
   "src": "88cdd76491",
-  "text": "Tiene la ley económica §H$PUSSR_socialist_economy$§!"
+  "text": "Tiene la ley de economía §H$PUSSR_socialist_economy$§!"
  },
  "PUSSR_plan_replaces_fyp_tt": {
   "src": "6fbe50a040",
@@ -157,7 +157,7 @@
  },
  "PUSSR_plan_wages_tt": {
   "src": "431fa6b29f",
-  "text": "$PUSSR_plan_intro$\n£prod_eff Crecimiento de la eficiencia de producción: §G+5%§!"
+  "text": "$PUSSR_plan_intro$\n£prod_eff Crecimiento de eficacia de producción: §G+5%§!"
  },
  "PUSSR_plan_large_privatisation_tt": {
   "src": "fbe517aaf2",

@@ -5,11 +5,11 @@
  },
  "PUSSR_rebuild_the_far_eastern_fleet": {
   "src": "0216c973bf",
-  "text": "Restaurar la flota del Pacífico"
+  "text": "Restaurar la Flota del Pacífico"
  },
  "PUSSR_rebuild_the_far_eastern_fleet_desc": {
   "src": "437e9d1cd5",
-  "text": "Si las flotas del Báltico y del mar Negro siguieron fieles a la revolución, el núcleo de la antigua flota del Pacífico fue llevado al exilio por los almirantes blancos durante la guerra civil. Pero la ausencia de buques anticuados la convertiremos en nuestra mayor ventaja: con el apoyo de especialistas extranjeros invitados se ampliarán los astilleros del Extremo Oriente, de cuyas gradas saldrá una flota de ataque completamente nueva y moderna, construida según planos de vanguardia para dominar el Pacífico."
+  "text": "Si las flotas del Báltico y del mar Negro siguieron fieles a la revolución, el núcleo de la antigua Flota del Pacífico fue llevado al exilio por los almirantes blancos durante la guerra civil. Pero la ausencia de buques anticuados la convertiremos en nuestra mayor ventaja: con el apoyo de especialistas extranjeros invitados se ampliarán los astilleros del Extremo Oriente, de cuyas gradas saldrá una flota de ataque completamente nueva y moderna, construida según planos de vanguardia para dominar el Pacífico."
  },
  "PUSSR_naval_projects_directorate": {
   "src": "09239e4d8b",
@@ -17,11 +17,11 @@
  },
  "PUSSR_naval_projects_directorate_desc": {
   "src": "47a554dd41",
-  "text": "Los buques se construyen durante años y se diseñan durante aún más tiempo, y las oficinas de diseño dispersas duplican el trabajo. Las reuniremos bajo un mismo techo y crearemos en Sebastopol un centro donde se pondrán a prueba las nuevas ideas de la flota y los almirantes aprenderán a dominar más rápido una nueva doctrina."
+  "text": "Construir un buque lleva años, y diseñarlo, todavía más; además, las oficinas de diseño dispersas duplican el trabajo. Las reuniremos bajo un mismo techo y crearemos en Sebastopol un centro donde se pondrán a prueba las nuevas ideas de la flota y los almirantes aprenderán a dominar más rápido una nueva doctrina."
  },
  "PUSSR_naval_projects_tt": {
   "src": "ec06a2a9f7",
-  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! cambia en:\nFactor de ganancia de maestría naval: §G+10%§!\n"
+  "text": "Modificar §Y$SOV_the_red_fleet_dynamic_modifier$§! por\nGanancia de maestría de doctrina naval: §G+10%§!\n"
  },
  "PUSSR_navy_facility_sevastopol_tt": {
   "src": "e49137f871",
@@ -45,7 +45,7 @@
  },
  "PUSSR_floating_airfields_tt": {
   "src": "66680a5169",
-  "text": "§Y$SOV_the_red_fleet_dynamic_modifier$§! cambia en:\n§YPortaaviones§!: £GFX_production_cost Coste de producción: §G-10%§!\nTamaño de cubierta del portaaviones: §G+10§!\n"
+  "text": "Modificar §Y$SOV_the_red_fleet_dynamic_modifier$§! por\n§YPortaaviones§!: £GFX_production_cost Coste de producción: §G-10%§!\nTamaño de cubierta del portaaviones: §G+10§!\n"
  },
  "PUSSR_tskb4_organization": {
   "src": "4919c6bc06",
@@ -105,7 +105,7 @@
  },
  "PUSSR_pacific_expansion_desc": {
   "src": "f8fe9f87a2",
-  "text": "La renacida flota del Pacífico debe ser capaz de alejarse mucho de sus bases. Le enseñaremos a navegar más rápido y más lejos, para que la bandera soviética se vea en todas las aguas del Pacífico."
+  "text": "La renacida Flota del Pacífico debe ser capaz de alejarse mucho de sus bases. Le enseñaremos a navegar más rápido y más lejos, para que la bandera soviética se vea en todas las aguas del Pacífico."
  },
  "SOV_PUSSR_alexey_krylov": {
   "src": "39d80269d5",

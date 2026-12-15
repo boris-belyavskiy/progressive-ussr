@@ -45,7 +45,7 @@
  },
  "PUSSR_northern_logistics_desc": {
   "src": "28b9f43789",
-  "text": "Los puertos, la madera y el níquel del Norte están unidos al resto del país por una única línea del ferrocarril de Múrmansk. La reforzaremos, tenderemos ramales de acceso, crearemos un nudo de abastecimiento y cubriremos Múrmansk con defensa antiaérea."
+  "text": "Los puertos, la madera y el níquel del Norte están unidos al resto del país por una única línea del ferrocarril de Múrmansk. La reforzaremos, tenderemos ramales de acceso, crearemos un centro de suministros y cubriremos Múrmansk con defensa antiaérea."
  },
  "PUSSR_far_east_logistics": {
   "src": "3f1eb5cd6e",
@@ -53,7 +53,7 @@
  },
  "PUSSR_far_east_logistics_desc": {
   "src": "2b11726e15",
-  "text": "Por el Transiberiano van hacia el este trenes con refuerzos para las guarniciones de la región del Amur y cargamentos para la Flota del Pacífico. Aumentaremos la capacidad de la línea principal, construiremos un nudo de abastecimiento en Albazín y uniremos Jabárovsk por ferrocarril con la nueva base naval de la costa. Desde las estaciones siberianas tenderemos ramales hasta Kizil y Ulán Bator."
+  "text": "Por el Transiberiano van hacia el este trenes con refuerzos para las guarniciones de la región del Amur y cargamentos para la Flota del Pacífico. Aumentaremos la capacidad de la línea principal, construiremos un centro de suministros en Albazín y uniremos Jabárovsk por ferrocarril con la nueva base naval de la costa. Desde las estaciones siberianas tenderemos ramales hasta Kizil y Ulán Bator."
  },
  "PUSSR_rail_volkhov_murmansk_tt": {
   "src": "180b0c4f71",
@@ -101,7 +101,7 @@
  },
  "PUSSR_central_asia_logistics_desc": {
   "src": "a509812fd1",
-  "text": "El algodón, el petróleo y el mineral de Asia Central deben viajar más rápido hacia el oeste, y las tropas de las fronteras meridionales, recibir todo lo necesario. Construiremos nudos de abastecimiento, tenderemos ferrocarriles en Turkmenistán, Uzbekistán, Kirguistán y Kazajistán y reforzaremos su vínculo con Siberia."
+  "text": "El algodón, el petróleo y el mineral de Asia Central deben viajar más rápido hacia el oeste, y las tropas de las fronteras meridionales, recibir todo lo necesario. Construiremos centros de suministros, tenderemos ferrocarriles en Turkmenistán, Uzbekistán, Kirguistán y Kazajistán y reforzaremos su vínculo con Siberia."
  },
  "PUSSR_three_facilities_tt": {
   "src": "5ea712ccd7",
