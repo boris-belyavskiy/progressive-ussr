@@ -768,11 +768,11 @@ def check_identity(own_text):
         if not re.search(r'(?m)^ PUSSR_kb_native_id:\d* "%s"\s*$' % value, read(yml)):
             err(f'identity: {rel(yml)} has no PUSSR_kb_native_id: "{value}" - run make_loc.py')
     # the keyboard of a started language: the number of its layout and the labels of its buttons are what ID.lang_data says
-    # (German: 3, DE, EN; Spanish: 5, ES, EN; Portuguese: 7, PT, EN); every other language is Latin only until it has a keyboard
-    # of its own
+    # (German: 3, DE, EN; French: 4, FR, EN; Spanish: 5, ES, EN; Portuguese: 7, PT, EN); every other language is Latin only until
+    # it has a keyboard of its own
     if any(n == 1 or (n and n not in ID.LAYOUTS) for n in ID.NATIVE_LAYOUT.values()):
-        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German, 5 Spanish, '
-            '7 Portuguese; 4 and 6 are kept for French and Polish)')
+        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German, 4 French, '
+            '5 Spanish, 7 Portuguese; 6 is kept for Polish)')
     # every layout number of a language is covered by exactly one alias window (a game with a layout of its own and no window
     # would show none, one with two would show two at once)
     for number in sorted(set(ID.NATIVE_LAYOUT.values())):
@@ -784,9 +784,10 @@ def check_identity(own_text):
         if number > 1 and window and (number not in window[0][2] or window[0][2][0] != 1):
             err(f'identity: the window {window[0][0]} of the language {lang} does not offer its layout {number} next to QWERTY')
     # the letters 64..89 stand strictly where Д-361 put them: the French block 64..74 in the order of the list of the author
-    # (É È Ê Ë À Â Ç Î Ï Ô Û; built so far: É 64, Ê 66, À 68, Â 69, Ç 70, Ô 73, which Spanish and Portuguese type), A I O U-acute
-    # N-tilde of Spanish 75..79, A-tilde and O-tilde of Portuguese 88..89 (the Polish 80..87 are not built yet)
-    d361 = {64: 'É', 66: 'Ê', 68: 'À', 69: 'Â', 70: 'Ç', 73: 'Ô', 75: 'Á', 76: 'Í', 77: 'Ó', 78: 'Ú', 79: 'Ñ', 88: 'Ã', 89: 'Õ'}
+    # (É È Ê Ë À Â Ç Î Ï Ô Û, all built for French; Spanish and Portuguese type some of them), A I O U-acute N-tilde of Spanish
+    # 75..79, A-tilde and O-tilde of Portuguese 88..89 (the Polish 80..87 are not built yet)
+    d361 = {64: 'É', 65: 'È', 66: 'Ê', 67: 'Ë', 68: 'À', 69: 'Â', 70: 'Ç', 71: 'Î', 72: 'Ï', 73: 'Ô', 74: 'Û', 75: 'Á',
+            76: 'Í', 77: 'Ó', 78: 'Ú', 79: 'Ñ', 88: 'Ã', 89: 'Õ'}
     for code, letter in sorted(ID.LETTERS.items()):
         if 64 <= code <= 89 and d361.get(code) != letter:
             err(f'identity: the letter {letter} has the code {code}, which Д-361 keeps for another letter')

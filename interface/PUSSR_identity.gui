@@ -2203,4 +2203,538 @@ guiTypes = {
 			clicksound = click_default
 		}
 	}
+
+	containerWindowType = {
+		name = "PUSSR_name_window_fr"
+		position = { x = -300 y = -232 }
+		size = { width = 600 height = 464 }
+		orientation = center
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_thin_border2"
+		}
+
+		instantTextBoxType = {
+			name = "name_title"
+			position = { x = 20 y = 16 }
+			font = "hoi_24header"
+			text = "PUSSR_name_title"
+			format = center
+			maxWidth = 560
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "name_hint"
+			position = { x = 30 y = 50 }
+			font = "hoi_16mbs"
+			text = "PUSSR_name_hint"
+			format = center
+			maxWidth = 540
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "label_first"
+			position = { x = 40 y = 92 }
+			font = "hoi_16mbs"
+			text = "PUSSR_name_first_label"
+			format = left
+			maxWidth = 230
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "field_first"
+			position = { x = 40 y = 112 }
+			quadTextureSprite = "GFX_PUSSR_field"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "PUSSR_name_field_tt"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "field_first_active"
+			position = { x = 40 y = 112 }
+			spriteType = "GFX_PUSSR_field_active"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "text_first"
+			position = { x = 48 y = 117 }
+			font = "hoi_18mbs"
+			text = "PUSSR_kb_first_text"
+			format = left
+			maxWidth = 216
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "label_last"
+			position = { x = 330 y = 92 }
+			font = "hoi_16mbs"
+			text = "PUSSR_name_last_label"
+			format = left
+			maxWidth = 230
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "field_last"
+			position = { x = 330 y = 112 }
+			quadTextureSprite = "GFX_PUSSR_field"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "PUSSR_name_field_tt"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "field_last_active"
+			position = { x = 330 y = 112 }
+			spriteType = "GFX_PUSSR_field_active"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "text_last"
+			position = { x = 338 y = 117 }
+			font = "hoi_18mbs"
+			text = "PUSSR_kb_last_text"
+			format = left
+			maxWidth = 216
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "name_preview"
+			position = { x = 30 y = 150 }
+			font = "hoi_18mbs"
+			text = "PUSSR_name_preview"
+			format = center
+			maxWidth = 540
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "key_17"
+			position = { x = 92 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_17"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_23"
+			position = { x = 134 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_23"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_5"
+			position = { x = 176 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_5"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_18"
+			position = { x = 218 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_18"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_20"
+			position = { x = 260 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_20"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_25"
+			position = { x = 302 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_25"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_21"
+			position = { x = 344 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_21"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_9"
+			position = { x = 386 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_9"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_15"
+			position = { x = 428 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_15"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_16"
+			position = { x = 470 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_16"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_1"
+			position = { x = 113 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_1"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_19"
+			position = { x = 155 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_19"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_4"
+			position = { x = 197 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_4"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_6"
+			position = { x = 239 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_6"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_7"
+			position = { x = 281 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_7"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_8"
+			position = { x = 323 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_8"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_10"
+			position = { x = 365 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_10"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_11"
+			position = { x = 407 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_11"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_12"
+			position = { x = 449 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_12"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_26"
+			position = { x = 155 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_26"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_24"
+			position = { x = 197 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_24"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_3"
+			position = { x = 239 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_3"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_22"
+			position = { x = 281 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_22"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_2"
+			position = { x = 323 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_2"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_14"
+			position = { x = 365 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_14"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_13"
+			position = { x = 407 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_13"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_1_2"
+			position = { x = 92 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_1"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_26_2"
+			position = { x = 134 y = 178 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_26"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_17_2"
+			position = { x = 113 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_17"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_13_2"
+			position = { x = 491 y = 216 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_13"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_23_2"
+			position = { x = 155 y = 254 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_23"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_64"
+			position = { x = 71 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_64"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_65"
+			position = { x = 113 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_65"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_66"
+			position = { x = 155 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_66"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_67"
+			position = { x = 197 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_67"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_68"
+			position = { x = 239 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_68"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_69"
+			position = { x = 281 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_69"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_70"
+			position = { x = 323 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_70"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_71"
+			position = { x = 365 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_71"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_72"
+			position = { x = 407 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_72"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_73"
+			position = { x = 449 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_73"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_74"
+			position = { x = 491 y = 292 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_74"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_lang_to_native"
+			position = { x = 48 y = 342 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "PUSSR_key_lang_to_native"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "PUSSR_key_lang_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_lang_to_lat"
+			position = { x = 48 y = 342 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "PUSSR_key_lang_to_lat"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "PUSSR_key_lang_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_caps"
+			position = { x = 175 y = 342 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_caps"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "PUSSR_key_caps_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_90"
+			position = { x = 217 y = 342 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "PUSSR_key_space"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_91"
+			position = { x = 344 y = 342 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_hyphen"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_92"
+			position = { x = 386 y = 342 }
+			quadTextureSprite = "GFX_PUSSR_key"
+			buttonText = "PUSSR_key_apostrophe"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "key_backspace"
+			position = { x = 428 y = 342 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "PUSSR_key_backspace"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "caps_line"
+			position = { x = 30 y = 382 }
+			font = "hoi_16mbs"
+			text = "PUSSR_kb_caps_line"
+			format = center
+			maxWidth = 540
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "key_clear"
+			position = { x = 70 y = 406 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "PUSSR_key_clear"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "name_done"
+			position = { x = 407 y = 406 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "PUSSR_identity_done"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+	}
 }
