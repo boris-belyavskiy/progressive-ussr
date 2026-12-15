@@ -1120,7 +1120,7 @@
  pussr.862.b:0 "This is no time to heat things up"
  PUSSR_ci_buyout_crush_tt:0 "We will gain a war goal against §Y[FROM.GetNameDef]§! for §Y180 days§!\nRelations between our countries will worsen by §R25§!"
  PUSSR_ci_buyout_calm_tt:0 "Relations between our countries will worsen by §R25§!"
- PUSSR_ci_refusal_tt:0 "Relations between our countries will worsen by §R25§!."
+ PUSSR_ci_refusal_tt:0 "Relations between our countries will worsen by §R25§!"
  PUSSR_ci_buyout_tension:0 "The dispute over the buyout of a region"
  PUSSR_ci_refusal_tension:0 "A refused Soviet offer"
 

@@ -28,7 +28,7 @@ SECTIONS = [
          'At least §Y3§! national academies of sciences have been built'),
     ]),
     ('The area and its facility', [
-        ('PUSSR_specialization_socioeconomic', 'Социо-экономическое развитие', 'Socio-Economic Development'),
+        ('PUSSR_specialization_socioeconomic', 'Социально-экономическое развитие', 'Socio-Economic Development'),
         ('PUSSR_specialization_socioeconomic_short', 'Развитие', 'Development'),
         ('PUSSR_specialization_socioeconomic_speed_factor',
          'Скорость специального проекта ($PUSSR_specialization_socioeconomic$)',
@@ -36,18 +36,18 @@ SECTIONS = [
         ('PUSSR_specialization_socioeconomic_speed_factor_tt',
          '$PUSSR_specialization_socioeconomic_speed_factor$: $RIGHT|+=%1$',
          ' $PUSSR_specialization_socioeconomic_speed_factor$: $RIGHT|+=%1$'),
-        ('PUSSR_socioeconomic_facility', 'Комплекс социо-экономического развития',
+        ('PUSSR_socioeconomic_facility', 'Комплекс социально-экономического развития',
          'Socio-Economic Development Research Facility'),
-        ('PUSSR_socioeconomic_facility_plural', 'Комплексы социо-экономического развития',
+        ('PUSSR_socioeconomic_facility_plural', 'Комплексы социально-экономического развития',
          'Socio-Economic Development Research Facilities'),
         ('PUSSR_socioeconomic_facility_desc',
-         'Экспериментальные комплексы социо-экономического развития позволяют запускать гражданские проекты: от '
+         'Экспериментальные комплексы социально-экономического развития позволяют запускать гражданские проекты: от '
          'энергетики и вычислительной техники до городов и здравоохранения.',
          'Experimental facilities of socio-economic development allow you to start civilian research projects: from '
          'power generation and computing to cities and health care.'),
     ]),
     ('The ribbon of the technology parks (window of the experimental facilities; the list lines are generated)', [
-        ('PUSSR_parks_ribbon_label', 'Парки Научно-Технической Кооперации', 'Science and Technology Cooperation Parks'),
+        ('PUSSR_parks_ribbon_label', 'Парки научно-технической кооперации', 'Science and Technology Cooperation Parks'),
         ('PUSSR_parks_ribbon_num', '[SOV.PUSSR_GetParksDay]', '[SOV.PUSSR_GetParksDay]'),
         ('PUSSR_parks_day_fmt', '+[?SOV.PUSSR_sci_bt_day|2]%', '+[?SOV.PUSSR_sci_bt_day|2]%'),
         # from 10% a day the ribbon shows whole percents only (the author, 05.12.2026)
@@ -63,7 +63,7 @@ SECTIONS = [
         # the tooltip of the ribbon: the progress of the parks a day only; the list of the parks is in the tooltip of
         # the box with their number, to the left of the ribbon (the author, 05.12.2026)
         ('PUSSR_parks_ribbon_tt',
-         'Парки Научно-Технической Кооперации[SOV.PUSSR_GetParksSum]',
+         'Парки научно-технической кооперации[SOV.PUSSR_GetParksSum]',
          'Science and Technology Cooperation Parks[SOV.PUSSR_GetParksSum]'),
         ('PUSSR_parks_count_tt',
          'Построено парков научно-технической кооперации: §Y[?SOV.PUSSR_sci_parks_n|0]§!' + ''.join(
@@ -1151,9 +1151,9 @@ SECTIONS = [
          ' $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$',
          ' $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$'),
         ('PUSSR_postindustrial_megalopolis', 'Постиндустриальный мегалополис', 'Post-Industrial Megalopolis'),
-        ('PUSSR_science_infrastructure', 'Социо-экономическая инфраструктура', 'Socio-Economic Infrastructure'),
+        ('PUSSR_science_infrastructure', 'Социально-экономическая инфраструктура', 'Socio-Economic Infrastructure'),
         ('PUSSR_science_infrastructure_desc',
-         'Расход энергии зданиями социо-экономического развития, прибавка от соседства парков научно-технической '
+         'Расход энергии зданиями социально-экономического развития, прибавка от соседства парков научно-технической '
          'кооперации с вычислительными центрами и работа Сергея Лебедева. Пересчитывается раз в сутки.',
          'Energy used by socio-economic development buildings, the bonus from Science and Technology Cooperation '
          'Parks next to Computing Centers, and the work of Sergey Lebedev. Recalculated once a day.'),

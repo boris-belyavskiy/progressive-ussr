@@ -245,8 +245,8 @@ SECTIONS = [
         ('PUSSR_adopt_new_constitution', 'Принять новую Конституцию Союза', 'Adopt the New Constitution of the Union'),
         ('PUSSR_adopt_new_constitution_desc',
          'Верховный Совет утвердил весь пакет политических реформ. Право избираться определяется по '
-         'гражданскому рейтингу. Политбюро и его Председатель избирается на первом заседании Верховного '
-         'Совета и возглавляет Совет Министров. Верховный Совет обладает правом импичмента Политбюро. '
+         'гражданскому рейтингу. Политбюро и его Председатель избираются на первом заседании Верховного '
+         'Совета и возглавляют Совет Министров. Верховный Совет обладает правом импичмента Политбюро. '
          'Председатель Политбюро становится главой Партии. За Партией закрепляется роль определения '
          'идеологического курса, политического просвещения, определения системы гражданского рейтинга.',
          'The Supreme Soviet has approved the whole package of political reforms. The right to stand for election '
@@ -832,7 +832,7 @@ SECTIONS = [
          'collective farms that bear his name? What verdict will Soviet historians pass on his rule? And most '
          'important of all - will portraits of a new leader soon appear on the walls of government offices?'),
         ('pussr.11.a',
-         'Вся власть советам!',
+         'Вся власть Советам!',
          'All power to the Soviets!'),
         ('pussr.12.t',
          'Вторая гражданская война',

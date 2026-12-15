@@ -793,8 +793,8 @@ SECTIONS = [
          'Отношения между нашими странами ухудшатся на §R25§!',
          'Relations between our countries will worsen by §R25§!'),
         ('PUSSR_ci_refusal_tt',
-         'Отношения между нашими странами ухудшатся на §R25§!.',
-         'Relations between our countries will worsen by §R25§!.'),
+         'Отношения между нашими странами ухудшатся на §R25§!',
+         'Relations between our countries will worsen by §R25§!'),
         ('PUSSR_ci_buyout_tension', 'Спор о выкупе региона', 'The dispute over the buyout of a '
                                                                                'region'),
         ('PUSSR_ci_refusal_tension',
@@ -807,7 +807,7 @@ SECTIONS = [
          '§YMongolia§! will be asked to become our puppet. The chance it accepts depends on its opinion of us.'),
         ('PUSSR_ci_mongolia_accepts_tt',
          '§YМонголия§! становится нашей марионеткой\nДва её региона получают по §G2§! ячейки строительства и по '
-         '§G2§! гражданские фабрики\nЕсли у нас был закон §Y$PUSSR_socialist_economy$§!, Монголия получает его',
+         '§G2§! гражданские фабрики\nЕсли у нас действует закон §Y$PUSSR_socialist_economy$§!, Монголия получает его',
          '§YMongolia§! becomes our puppet\nTwo of its states get §G2§! building slots and §G2§! civilian factories '
          'each\nIf we have the law §Y$PUSSR_socialist_economy$§!, Mongolia gets it too'),
         ('pussr.800.t', 'Интеграция с СССР', 'Integration with the USSR'),
