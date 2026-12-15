@@ -221,7 +221,7 @@
  },
  "PUSSR_comintern_category_desc": {
   "src": "9414defb5d",
-  "text": "O objetivo dos Partidos Comunistas do mundo inteiro é realizar a Revolução Mundial do proletariado. Mas a escolha dos meios no caminho até a Revolução não é menos importante do que o objetivo final. Quanto menos sangue for derramado e quanto menos tiros forem disparados, melhor será a sociedade que estamos construindo. Agiremos por todos os métodos disponíveis, mas, antes de tudo, buscaremos espalhar a nossa influência de forma pacífica."
+  "text": "O objetivo dos Partidos Comunistas do mundo inteiro é realizar a Revolução Mundial do proletariado. Mas a escolha dos meios no caminho até a Revolução não é menos importante do que o objetivo final. Quanto menos sangue for derramado e quanto menos tiros forem disparados, melhor será a sociedade que estamos construindo. Usaremos todos os métodos disponíveis, mas, antes de tudo, buscaremos espalhar a nossa influência de forma pacífica."
  },
  "PUSSR_ci_slot_o1": {
   "src": "de882313a8",
@@ -285,7 +285,7 @@
  },
  "PUSSR_ci_pick_nation_tt": {
   "src": "bb4f565962",
-  "text": "Mostrar no mapa os estados para escolher um povo: para cada povo, o estado deste país com a maior população dele. As ações valem para todos os estados do povo no país. Gratuito."
+  "text": "Mostrar no mapa os estados para escolher um povo: para cada povo, o estado deste país onde ele é mais numeroso. As ações valem para todos os estados do povo no país. Gratuito."
  },
  "PUSSR_ci_nation_wait": {
   "src": "d3cdbac0b9",
@@ -533,7 +533,7 @@
  },
  "pussr.811.d": {
   "src": "3e930ce879",
-  "text": "Boas notícias chegaram da nossa embaixada: após longas negociações, [FROM.GetNameDef] concordou em receber bases militares soviéticas em seu território e em firmar um pacto de não agressão com a URSS.\n\nO novo tratado servirá como uma garantia sólida de segurança para os dois países. As notícias da chegada das tropas soviéticas só sairão nos jornais pela manhã, mas as primeiras divisões já estão montando acampamentos provisórios nos arredores de [FROM.Capital.GetName], e um transporte militar trouxe de Moscou oficiais de estado-maior, que assumem o comando das unidades locais. Os comunistas locais compartilharam listas de sabotadores e destruidores que promoviam batidas e pogroms nos bairros operários. Agora, finalmente, [FROM.GetNameDef] conhecerá a paz e a ordem tão aguardadas."
+  "text": "Boas notícias chegaram da nossa embaixada: após longas negociações, [FROM.GetNameDef] concordou em receber bases militares soviéticas em seu território e em firmar um pacto de não agressão com a URSS.\n\nO novo tratado servirá como uma garantia sólida de segurança para os dois países. As notícias da chegada das tropas soviéticas só sairão nos jornais pela manhã, mas as primeiras divisões já estão montando acampamentos provisórios nos arredores de [FROM.Capital.GetName], e um transporte militar trouxe de Moscou oficiais de estado-maior, que assumem o comando das unidades locais. Os comunistas locais compartilharam listas de sabotadores e elementos nocivos que promoviam batidas e pogroms nos bairros operários. Agora, finalmente, [FROM.GetNameDef] conhecerá a paz e a ordem tão aguardadas."
  },
  "pussr.811.a": {
   "src": "26784e4fd3",
@@ -689,7 +689,7 @@
  },
  "pussr.852.d": {
   "src": "7db729d22a",
-  "text": "Após longos debates parlamentares, [FROM.GetNameDef] rejeitou a nossa proposta de ingresso na URSS como membro associado. Em seu discurso final, o chefe de governo declarou que nenhuma vantagem econômica vale a perda da soberania nacional e que os trabalhadores locais são perfeitamente capazes de decidir o próprio destino.\n\nJá na manhã seguinte, os maiores sindicatos do país convocaram uma greve geral exigindo que o parlamento revisse a sua decisão. Até o meio-dia, as ferrovias pararam, os portos interromperam as atividades, assim como a maior parte das empresas industriais. Tarde da noite, o chefe de governo telefonou pessoalmente à embaixada soviética, pedindo com insistência que usássemos a nossa influência sobre a direção dos sindicatos."
+  "text": "Após longos debates parlamentares, [FROM.GetNameDef] rejeitou a nossa proposta de ingresso na URSS como membro associado. Em seu discurso final, o chefe de governo declarou que nenhuma vantagem econômica vale a perda da soberania nacional e que os trabalhadores locais são perfeitamente capazes de decidir o próprio destino.\n\nJá na manhã seguinte, os maiores sindicatos do país convocaram uma greve geral exigindo que o parlamento revisse a sua decisão. Ao meio-dia, as ferrovias já estavam paradas, e os portos e a maior parte das empresas industriais tinham interrompido as atividades. Tarde da noite, o chefe de governo telefonou pessoalmente à embaixada soviética, pedindo com insistência que usássemos a nossa influência sobre a direção dos sindicatos."
  },
  "pussr.852.a": {
   "src": "4657737416",
@@ -805,7 +805,7 @@
  },
  "PUSSR_ci_buyout_tension": {
   "src": "67b5d64508",
-  "text": "A disputa pela compra do estado"
+  "text": "Disputa sobre a compra de um estado"
  },
  "PUSSR_ci_refusal_tension": {
   "src": "37f4909676",

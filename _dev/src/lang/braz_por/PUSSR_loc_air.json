@@ -5,7 +5,7 @@
  },
  "PUSSR_expand_aviation_institutes_tt": {
   "src": "0f0f641168",
-  "text": "$SOV_modify_airforce_ns_intro$ \nPerda de experiência aérea ao ser morto: §G-15%§! \nGanho de experiência em treino aéreo: §G+5%§! \nChance de acidentes aéreos: §G-25%§! \nPenalidade de mau tempo: §G-10%§! \nGanho de maestria em doutrina aérea: §G+5%§! \n\n"
+  "text": "$SOV_modify_airforce_ns_intro$ \nPerda de experiência aérea ao ser morto: §G-15%§! \nGanho de experiência em treino aéreo: §G+5%§! \nChance de acidentes aéreos: §G-25%§! \nPenalidade de mau tempo: §G-10%§! \nGanho de maestria da doutrina aérea: §G+5%§! \n\n"
  },
  "PUSSR_air_line_production": {
   "src": "5c8cf83fef",

@@ -9,7 +9,7 @@
  },
  "PUSSR_rebuild_the_far_eastern_fleet_desc": {
   "src": "437e9d1cd5",
-  "text": "Se as frotas do Báltico e do Mar Negro permaneceram fiéis à revolução, o núcleo da antiga Frota do Pacífico foi levado ao exílio pelos almirantes do Exército Branco durante a guerra civil. Mas a ausência de navios obsoletos transformaremos em nossa maior vantagem: com o apoio de especialistas estrangeiros convidados, os estaleiros do Extremo Oriente serão ampliados, e de suas carreiras de lançamento sairá uma frota de ataque totalmente nova e moderna, construída segundo projetos de ponta para dominar o oceano Pacífico."
+  "text": "Se as frotas do Báltico e do Mar Negro permaneceram fiéis à revolução, o núcleo da antiga Frota do Pacífico foi levado ao exílio pelos almirantes do Exército Branco durante a guerra civil. Mas transformaremos a ausência de navios obsoletos em nossa maior vantagem: com o apoio de especialistas estrangeiros convidados, os estaleiros do Extremo Oriente serão ampliados, e de suas carreiras de lançamento sairá uma frota de ataque totalmente nova e moderna, construída segundo projetos de ponta para dominar o oceano Pacífico."
  },
  "PUSSR_naval_projects_directorate": {
   "src": "09239e4d8b",
@@ -41,7 +41,7 @@
  },
  "PUSSR_karl_marx_tt": {
   "src": "afde09ad43",
-  "text": "Nos estaleiros são postos em construção §Y2§! porta-aviões da classe §YKarl Marx§! (§Y65%§! concluídos), segundo o projeto da §YTsKB-4§!\n"
+  "text": "Nos estaleiros são postos em construção §Y2§! porta-aviões da classe §YKarl Marx§! (§Y65%§! concluídos), segundo o projeto do §YTsKB-4§!\n"
  },
  "PUSSR_floating_airfields_tt": {
   "src": "66680a5169",

@@ -168,6 +168,20 @@ decisão…», «Custo da decisão: …»). Куски скрипта (`[...]`, 
 | Главная армейская доктрина / подчинённая | Grande Doutrina Terrestre / subdoutrina | ваниль |
 | «Модифицирует X следующим образом:» | «Modifica X em:» (для имён женского рода, где «será alterado» не годится) | ваниль `SOV_modify_fyp_ns_intro` |
 | млн (в подсказках с числом) | mi | наш |
+| вид гарнизона (закон об оккупации) | lei de ocupação (не «política de ocupação») | ваниль |
+| Стоимость требований на мирной конференции | Custo da oferta na conferência de paz | ваниль |
+| Макс. эффективность производства (£prod_eff_cap) | Capacidade de eficiência de produção | ваниль |
+| Скорость специального проекта | Velocidade de projetos especiais de … | ваниль |
+| диспетчерская | central de despacho | наш |
+| энергоблок | unidade geradora (коротко «unidade») | наш |
+| прогиб (балок) | deflexão | наш |
+| методичка | guia (слово «manual» занято под руководство FORTRAN) | наш |
+| машинный зал | sala de máquinas | наш |
+| плавка | fundição | наш |
+| главные обвиняемые | acusados | наш |
+| «Красные» (группа учений) | grupo dos "Vermelhos" (рядом «Azuis») | наш |
+| название войны | Guerra Sino-Japonesa (заглавные, как в ваниле) | ваниль |
+| герой в описаниях: «молодой партийный теоретик» | jovem teórico — мужской род как обобщающий, как и в русском оригинале (Борис 15.12.2026) | наш |
 | штаб (войсковой) / Генеральный штаб | quartel-general / Estado-Maior General | ваниль |
 | политработник / политрук | oficial político / instrutor político | наш |
 | сестра (районная) / участковый врач | enfermeira / médico da área | наш |

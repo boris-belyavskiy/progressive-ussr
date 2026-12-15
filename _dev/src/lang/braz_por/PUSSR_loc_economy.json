@@ -5,7 +5,7 @@
  },
  "PUSSR_new_economic_theory_desc": {
   "src": "641106ec19",
-  "text": "A experiência dos dois primeiros planos quinquenais mostrou claramente a ineficiência de seguir os clássicos de forma dogmática. Para construir o comunismo, devemos dar prioridade ao desenvolvimento econômico e ao bem-estar da população. Se for preciso restabelecer a propriedade privada para isso, nós o faremos. Para começar, legalizaremos a pequena propriedade privada dos meios de produção e o comércio interno. E todas as empresas estatais passarão ao regime de autofinanciamento."
+  "text": "A experiência dos dois primeiros planos quinquenais mostrou claramente a ineficiência de seguir os clássicos de forma dogmática. Para construir o comunismo, devemos dar prioridade ao desenvolvimento econômico e ao bem-estar da população. Se for preciso restabelecer a propriedade privada para isso, nós o faremos. Para começar, legalizaremos a pequena propriedade privada dos meios de produção e o comércio interno. E todas as empresas estatais passarão ao regime de autonomia financeira."
  },
  "PUSSR_socialist_development_plan": {
   "src": "4e862b71d8",
@@ -13,7 +13,7 @@
  },
  "PUSSR_socialist_development_plan_desc": {
   "src": "112a233de2",
-  "text": "O nosso novo plano de construção do socialismo agora leva em conta as relações entre o Estado, o capital privado e os investidores estrangeiros. Os nossos novos princípios de desenvolvimento econômico incluem: (1) verificação dos resultados por meio de dados estatísticos, (2) experimentação com formas de gestão em empresas isoladas, (3) estímulo à iniciativa por meios de mercado, (4) aumento do bem-estar do cidadão comum."
+  "text": "O nosso novo plano de construção do socialismo agora leva em conta as relações entre o Estado, o capital privado e os investidores estrangeiros. Os nossos novos princípios de desenvolvimento econômico incluem: (1) verificação dos resultados por meio de dados estatísticos, (2) experimentação com formas de gestão em empresas específicas, (3) estímulo à iniciativa por meios de mercado, (4) aumento do bem-estar do cidadão comum."
  },
  "PUSSR_privatise_medium_property": {
   "src": "26e46872cf",
@@ -29,7 +29,7 @@
  },
  "PUSSR_abolish_kolkhozes_desc": {
   "src": "d1a0d020fb",
-  "text": "Abolimos por completo as fazendas coletivas: os camponeses podem trabalhar em fazendas próprias, organizar empresas e cooperativas ou trabalhar nas fazendas estatais. As fazendas estatais operam segundo os princípios de mercado: os trabalhadores recebem salário e podem ser contratados e demitidos em condições comuns. As fazendas estatais gigantes e as Estações de Máquinas e Tratores garantirão o aumento da produtividade do trabalho e ajudarão a vencer a fome para sempre."
+  "text": "Abolimos por completo as fazendas coletivas: os camponeses podem trabalhar em fazendas próprias, organizar empresas e cooperativas ou trabalhar nas fazendas estatais. As fazendas estatais operam segundo os princípios de mercado: os trabalhadores recebem salário e podem ser contratados e se demitir como quaisquer outros trabalhadores. As fazendas estatais gigantes e as Estações de Máquinas e Tratores garantirão o aumento da produtividade do trabalho e ajudarão a vencer a fome para sempre."
  },
  "PUSSR_reorganise_gosplan": {
   "src": "a75165472d",
@@ -93,7 +93,7 @@
  },
  "PUSSR_performance_wages_desc": {
   "src": "7c6c9dda56",
-  "text": "A lógica do materialismo dialético indica que o trabalho deve ser recompensado em proporção ao resultado, inclusive o dos altos dirigentes e dos representantes eleitos pelo povo. O Gosplan e os comitês do Supremo Soviético elaborarão um modelo de desenvolvimento inercial do país no início de cada nova legislatura e de cada mandato. Depois, os funcionários e os coletivos elaborarão planos de desenvolvimento para o período de seus poderes, acima do cenário inercial. Ao fim do mandato, avaliadores independentes compararão o resultado com o cenário inercial e premiarão os executores em proporção ao resultado. O Supremo Soviético avaliará a atuação do Politburo e vice-versa, mas apenas em 50% da recompensa. Os outros 50% serão decididos por voto popular, junto com a eleição da nova legislatura de deputados."
+  "text": "A lógica do materialismo dialético indica que o trabalho deve ser recompensado em proporção ao resultado, inclusive o dos altos dirigentes e dos representantes eleitos pelo povo. O Gosplan e os comitês do Supremo Soviético elaborarão um modelo de desenvolvimento inercial do país no início de cada nova legislatura e de cada mandato. Depois, os funcionários e os coletivos elaborarão planos de desenvolvimento para o seu mandato, acima do cenário inercial. Ao fim do mandato, avaliadores independentes compararão o resultado com o cenário inercial e premiarão os executores em proporção ao resultado. O Supremo Soviético avaliará a atuação do Politburo e vice-versa, mas apenas em 50% da recompensa. Os outros 50% serão decididos por voto popular, junto com a eleição da nova legislatura de deputados."
  },
  "PUSSR_privatise_large_industry": {
   "src": "8eade900c3",
@@ -129,7 +129,7 @@
  },
  "PUSSR_socialist_economy_law_tt": {
   "src": "88cdd76491",
-  "text": "Possui a lei de economia §H$PUSSR_socialist_economy$§!"
+  "text": "Tem lei de economia §H$PUSSR_socialist_economy$§!"
  },
  "PUSSR_plan_replaces_fyp_tt": {
   "src": "6fbe50a040",
@@ -173,11 +173,11 @@
  },
  "PUSSR_invite_research_group_desc": {
   "src": "fb7ed6f96b",
-  "text": "Nossos aliados na aliança ainda não ingressaram em nosso grupo de pesquisa conjunta das academias de ciências. Vamos convidá-los: a pesquisa de todos os membros do grupo andará mais rápido."
+  "text": "Os aliados da nossa facção ainda não ingressaram em nosso grupo de pesquisa conjunta das academias de ciências. Vamos convidá-los: a pesquisa de todos os membros do grupo andará mais rápido."
  },
  "PUSSR_invite_research_group_tt": {
   "src": "7ee832fb41",
-  "text": "Todos os países da nossa aliança entrarão no grupo de pesquisa conjunta das academias de ciências"
+  "text": "Todos os países da nossa facção entrarão no grupo de pesquisa conjunta das academias de ciências"
  },
  "PUSSR_need_factories_100_tt": {
   "src": "2fb9262c1e",

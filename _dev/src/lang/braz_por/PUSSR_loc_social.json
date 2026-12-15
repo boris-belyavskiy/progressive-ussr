@@ -89,7 +89,7 @@
  },
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
-  "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Eficiência máxima de produção: §G+5%§!"
+  "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Capacidade de eficiência de produção: §G+5%§!"
  },
  "PUSSR_solidarity_education_tt": {
   "src": "69ccc0c3df",
@@ -137,11 +137,11 @@
  },
  "PUSSR_cultural_integration_unlocked_tt": {
   "src": "117e977268",
-  "text": "Desbloqueia a política de ocupação §Y$PUSSR_cultural_integration$§!"
+  "text": "Desbloqueia a lei de ocupação §Y$PUSSR_cultural_integration$§!"
  },
  "PUSSR_cultural_integration_upgraded_tt": {
   "src": "22d838ed31",
-  "text": "A política de ocupação §Y$PUSSR_cultural_integration$§! será alterada em:\nAlvo da resistência: §G-15%§!\nRecursos locais: §G+30%§!\nFábricas locais: §G+20%§!"
+  "text": "Modifica a lei de ocupação §Y$PUSSR_cultural_integration$§! em:\nAlvo da resistência: §G-15%§!\nRecursos locais: §G+30%§!\nFábricas locais: §G+20%§!"
  },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
@@ -193,7 +193,7 @@
  },
  "PUSSR_secretary_peace_tt": {
   "src": "92081bdb81",
-  "text": "Custo das exigências na conferência de paz: §G-10%§!"
+  "text": "Custo da oferta na conferência de paz: §G-10%§!"
  },
  "PUSSR_party_campaigns_4_tt": {
   "src": "df41158ab1",

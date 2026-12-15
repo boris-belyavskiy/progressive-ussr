@@ -5,7 +5,7 @@
  },
  "PUSSR_leningrad_technopark_desc": {
   "src": "73cf06cbc8",
-  "text": "Antes de tudo, a ciência deve servir ao desenvolvimento da economia nacional e ao bem-estar da sociedade, e não à guerra. Abriremos um parque experimental para o desenvolvimento de tecnologias de uso civil. No novo tecnoparque, complexos científicos e oficinas experimentais das empresas ficarão lado a lado. Os proprietários privados também poderão abrir seus escritórios no tecnoparque. O Gosplan concederá financiamentos para pesquisas científicas nas áreas prioritárias de desenvolvimento. E as empresas do tecnoparque que trabalham em projetos experimentais terão isenção fiscal temporária e regras mais brandas na legislação reguladora."
+  "text": "Antes de tudo, a ciência deve servir ao desenvolvimento da economia nacional e ao bem-estar da sociedade, e não à guerra. Abriremos um parque experimental para o desenvolvimento de tecnologias de uso civil. No novo tecnoparque, complexos científicos e oficinas experimentais das empresas ficarão lado a lado. Os proprietários privados também poderão abrir seus escritórios no tecnoparque. O Gosplan concederá subsídios para pesquisas científicas nas áreas prioritárias de desenvolvimento. E as empresas do tecnoparque que trabalham em projetos experimentais terão isenção fiscal temporária e regras mais brandas na legislação reguladora."
  },
  "PUSSR_leningrad_technopark_tt": {
   "src": "1ce60a9337",
@@ -25,7 +25,7 @@
  },
  "PUSSR_specialization_socioeconomic_speed_factor": {
   "src": "901515c6c9",
-  "text": "Velocidade de projeto especial ($PUSSR_specialization_socioeconomic$)"
+  "text": "Velocidade de projetos especiais de $PUSSR_specialization_socioeconomic$"
  },
  "PUSSR_specialization_socioeconomic_speed_factor_tt": {
   "src": "145c9a63b4",
@@ -153,7 +153,7 @@
  },
  "PUSSR_sp_health_cluster_desc": {
   "src": "1ca7b1d4ae",
-  "text": "Moscou cresce mais depressa do que os hospitais podem ser abertos. As creches, o posto médico da fábrica, a policlínica e o hospital mantêm seus registros com zelo, mas nada sabem uns dos outros. Basta uma família se mudar para um novo distrito para que o médico local tenha de descobrir tudo de novo, e o doente vai ao hospital central apenas porque não tem a quem recorrer mais perto.\n\nVamos ligar os hospitais, as policlínicas e os postos médicos de Moscou em um único polo de saúde, para manter mais pessoas saudáveis com os mesmos médicos. Na aceitação do projeto, a cidade perguntará quem deixou de ser perdido de vista, quantos turnos as pessoas perdem por doença e com que frequência um doente é levado através de toda a cidade."
+  "text": "Moscou cresce mais depressa do que os hospitais podem ser abertos. As creches, o posto médico da fábrica, a policlínica e o hospital mantêm seus registros com zelo, mas nada sabem uns dos outros. Basta uma família se mudar para um novo distrito para que o médico da área tenha de descobrir tudo de novo, e o doente vai ao hospital central apenas porque não tem a quem recorrer mais perto.\n\nVamos ligar os hospitais, as policlínicas e os postos médicos de Moscou em um único polo de saúde, para manter mais pessoas saudáveis com os mesmos médicos. Na aceitação do projeto, a cidade perguntará quem não escapa mais do acompanhamento médico, quantos turnos as pessoas perdem por doença e com que frequência um doente é levado de um lado a outro da cidade."
  },
  "PUSSR_sp_park_s4_a_later_tt": {
   "src": "c4a0dd0057",
@@ -225,7 +225,7 @@
  },
  "PUSSR_sp_steam_s1_a": {
   "src": "e75ee2839c",
-  "text": "Segunda serpentina — para a fábrica"
+  "text": "Segunda serpentina para a fábrica"
  },
  "PUSSR_sp_steam_s1_b": {
   "src": "b142a57d25",
@@ -285,7 +285,7 @@
  },
  "PUSSR_sp_steam_s3_desc": {
   "src": "74efa55c27",
-  "text": "A turbina atingiu pela primeira vez a carga de projeto. Os projetistas propõem fazer todo o vapor passar pela turbina e entregar mais eletricidade à rede geral. As fábricas vizinhas pedem outra coisa: desviar parte do vapor para as oficinas que ainda mantêm acesas suas próprias casas de caldeiras. A escolha decide o que construiremos: uma unidade geradora para uma grande usina elétrica ou uma usina de cogeneração."
+  "text": "A turbina atingiu pela primeira vez a carga de projeto. Os projetistas propõem fazer todo o vapor passar pela turbina e entregar mais eletricidade à rede geral. As fábricas vizinhas pedem outra coisa: desviar parte do vapor para as oficinas que ainda mantêm acesas suas próprias casas de caldeiras. A escolha decide o que construiremos: uma unidade geradora para uma grande usina elétrica ou uma usina de cogeração."
  },
  "PUSSR_sp_steam_s3_a": {
   "src": "b839fbb29e",
@@ -297,7 +297,7 @@
  },
  "PUSSR_sp_steam_s3_a_tt": {
   "src": "d3ddc3cbdc",
-  "text": "Os projetistas preparam um bloco de energia para grandes usinas"
+  "text": "Os projetistas preparam uma unidade geradora para grandes usinas"
  },
  "PUSSR_sp_steam_s3_b_tt": {
   "src": "aa341c8ad3",
@@ -313,7 +313,7 @@
  },
  "PUSSR_sp_steam_s4_a": {
   "src": "fd17d9d2f3",
-  "text": "Trazer água da estação"
+  "text": "Trazer água da usina vizinha"
  },
  "PUSSR_sp_steam_s4_b": {
   "src": "4d9dda2d58",
@@ -329,7 +329,7 @@
  },
  "PUSSR_sp_steam_s4_b_bonus": {
   "src": "12727bd64b",
-  "text": "Esquema de preparo da água"
+  "text": "Esquema de tratamento de água"
  },
  "PUSSR_sp_steam_s4a": {
   "src": "46bcc871f4",
@@ -349,7 +349,7 @@
  },
  "PUSSR_sp_steam_s4a_a_tt": {
   "src": "bb44d00802",
-  "text": "Os futuros turnos desses blocos já trabalharam em uma caldeira de verdade"
+  "text": "Os futuros turnos dessas unidades já trabalharam em uma caldeira de verdade"
  },
  "PUSSR_sp_steam_s4a_b_tt": {
   "src": "57810f1cf8",
@@ -373,7 +373,7 @@
  },
  "pussr.303.d_b": {
   "src": "962ba06dee",
-  "text": "A usina atravessa seu primeiro inverno. Numa manhã gelada, o mecânico abre a válvula, e o vapor da usina segue para as oficinas das fábricas. Ao fim do turno, os operários apagam o fogo da última casa de caldeiras da fábrica. Os testes terminaram: a usina de cogeneração a vapor supercrítico está pronta para a produção em série, e o distrito industrial recebe de uma só usina tanto a eletricidade quanto o calor para suas oficinas."
+  "text": "A usina atravessa seu primeiro inverno. Numa manhã gelada, o mecânico abre a válvula, e o vapor da usina segue para as oficinas das fábricas. Ao fim do turno, os operários apagam o fogo da última casa de caldeiras da fábrica. Os testes terminaram: a usina de cogeração a vapor supercrítico está pronta para a produção em série, e o distrito industrial recebe de uma só usina tanto a eletricidade quanto o calor para suas oficinas."
  },
  "pussr.303.a": {
   "src": "e9c0f7e8a7",
@@ -381,7 +381,7 @@
  },
  "PUSSR_sp_steam_s5_a_tt": {
   "src": "1d39f22a28",
-  "text": "O novo bloco assumiu o pico da noite"
+  "text": "A nova unidade assumiu o pico da noite"
  },
  "PUSSR_sp_steam_s5_b_tt": {
   "src": "35a87967aa",
@@ -393,7 +393,7 @@
  },
  "PUSSR_sp_steam_peak_desc": {
   "src": "cc9aa966b7",
-  "text": "O novo bloco cobre o pico de demanda e as caldeiras de reserva ficam frias."
+  "text": "A nova unidade geradora cobre o pico de demanda e as caldeiras de reserva ficam frias."
  },
  "PUSSR_sp_steam_chp_dm": {
   "src": "681bb56068",
@@ -441,11 +441,11 @@
  },
  "PUSSR_sp_park_s2_desc": {
   "src": "5984c97c5e",
-  "text": "Na sala de fumantes, um engenheiro da Fábrica nº 34 reclamou com um cientista do instituto sobre uma bucha que os operários vivem trocando. O cientista pediu uma peça gasta. Uma semana depois, os dois estavam juntos diante da máquina; um mês depois, a nova bucha ainda funcionava. No seminário, o mais valioso foi o modo como trabalharam: desenho e peça para o laboratório, cientista para a oficina, teste em conjunto."
+  "text": "Na sala de fumantes, um engenheiro da fábrica nº 34 reclamou com um cientista do instituto sobre uma bucha que os operários vivem trocando. O cientista pediu uma peça gasta. Uma semana depois, os dois estavam juntos diante da máquina; um mês depois, a nova bucha ainda funcionava. No seminário, o mais valioso foi o modo como trabalharam: desenho e peça para o laboratório, cientista para a oficina, teste em conjunto."
  },
  "PUSSR_sp_park_s2_a": {
   "src": "ddfb7add5f",
-  "text": "Que escrevam o manual"
+  "text": "Que escrevam o guia"
  },
  "PUSSR_sp_park_s2_a_tt": {
   "src": "dfad231b3a",
@@ -577,7 +577,7 @@
  },
  "PUSSR_sp_prog_s1_desc": {
   "src": "8b343e29c4",
-  "text": "Um engenheiro de um bureau de projetos de pontes veio ao instituto. Para uma nova linha projetam-se várias pontes, e para cada variante é preciso calcular de novo a flexão das vigas sob cargas diferentes. Ele abre o caderno: a fórmula ocupa uma linha, e ao lado há doze páginas de cálculos repetitivos. \"Se a máquina de vocês calcula tão rápido, por que não posso simplesmente dar a ela esta linha?\""
+  "text": "Um engenheiro de um bureau de projetos de pontes veio ao instituto. Para uma nova linha projetam-se várias pontes, e para cada variante é preciso calcular de novo a deflexão das vigas sob cargas diferentes. Ele abre o caderno: a fórmula ocupa uma linha, e ao lado há doze páginas de cálculos repetitivos. \"Se a máquina de vocês calcula tão rápido, por que não posso simplesmente dar a ela esta linha?\""
  },
  "PUSSR_sp_prog_s1_a": {
   "src": "fd1ade80d8",
@@ -629,7 +629,7 @@
  },
  "PUSSR_sp_prog_s3_b_bonus": {
   "src": "82ec5d3e3f",
-  "text": "Tabelas de flexão de vigas"
+  "text": "Tabelas de deflexão de vigas"
  },
  "PUSSR_sp_prog_s3a": {
   "src": "883e64c147",
@@ -637,7 +637,7 @@
  },
  "PUSSR_sp_prog_s3a_desc": {
   "src": "d537a1b62f",
-  "text": "Chegou o desenho da segunda ponte: o vão é mais longo que o da primeira. O operador trocou o comprimento no início do pacote de cartões, mas perto do fim ficou um cartão com a seção antiga. A máquina imprimiu uma tabela organizada, em que metade dos números pertence a uma ponte e metade, à outra. O próprio engenheiro de pontes percebeu o erro: duas vigas de seções diferentes deram exatamente a mesma flexão."
+  "text": "Chegou o desenho da segunda ponte: o vão é mais longo que o da primeira. O operador trocou o comprimento no início do pacote de cartões, mas perto do fim ficou um cartão com a seção antiga. A máquina imprimiu uma tabela organizada, em que metade dos números pertence a uma ponte e metade, à outra. O próprio engenheiro de pontes percebeu o erro: duas vigas de seções diferentes deram exatamente a mesma deflexão."
  },
  "PUSSR_sp_prog_s3a_a": {
   "src": "fbc5d2e7e7",
@@ -661,7 +661,7 @@
  },
  "PUSSR_sp_prog_s4_b": {
   "src": "e5b527686e",
-  "text": "Tempo para a equipe de aceleração"
+  "text": "Tempo para o grupo de aceleração"
  },
  "PUSSR_sp_prog_s4_a_tt": {
   "src": "2becad9184",
@@ -717,11 +717,11 @@
  },
  "PUSSR_sp_centre_s1_desc": {
   "src": "89e2e212ac",
-  "text": "A primeira máquina passou na verificação com o pacote de teste do FORTRAN: o cálculo da viga de ponte bateu com o caderno. Agora o despachante tem pedidos de verdade. O bureau de turbinas precisa de oito horas seguidas. O tecnólogo da fábrica precisa só de vinte minutos, mas a resposta é necessária antes da próxima fusão — ele foi com o pedido direto ao despachante. Como dividir o tempo de máquina?"
+  "text": "A primeira máquina passou na verificação com o pacote de teste do FORTRAN: o cálculo da viga de ponte bateu com o caderno. Agora o despachante tem pedidos de verdade. O bureau de turbinas precisa de oito horas seguidas. O tecnólogo da fábrica precisa só de vinte minutos, mas a resposta é necessária antes da próxima fundição — ele foi com o pedido direto ao despachante. Como dividir o tempo de máquina?"
  },
  "PUSSR_sp_centre_s1_park_desc": {
   "src": "36c7cc4d8a",
-  "text": "A primeira máquina passou na verificação com o pacote de teste do FORTRAN: o cálculo da viga de ponte bateu com o caderno. Agora o despachante tem pedidos de verdade. O bureau de turbinas precisa de oito horas seguidas. O tecnólogo da fábrica precisa só de vinte minutos, mas a resposta é necessária antes da próxima fusão — ele trouxe o pedido por meio de um engenheiro conhecido do parque. Como dividir o tempo de máquina?"
+  "text": "A primeira máquina passou na verificação com o pacote de teste do FORTRAN: o cálculo da viga de ponte bateu com o caderno. Agora o despachante tem pedidos de verdade. O bureau de turbinas precisa de oito horas seguidas. O tecnólogo da fábrica precisa só de vinte minutos, mas a resposta é necessária antes da próxima fundição — ele trouxe o pedido por meio de um conhecido seu, engenheiro do parque. Como dividir o tempo de máquina?"
  },
  "PUSSR_sp_centre_s1_a": {
   "src": "3a03515b44",
@@ -781,7 +781,7 @@
  },
  "PUSSR_sp_centre_s3_desc": {
   "src": "fe52a7d6ce",
-  "text": "Depois dos primeiros cálculos bem-sucedidos, a fila aumentou em duas semanas, e uma segunda máquina foi levada ao salão. O engenheiro de energia pede que se verifique se o local suportará duas máquinas com o resfriamento nas horas de pico da fábrica. O chefe de turno pergunta outra coisa: \"Digamos que as duas funcionem. Quem decide em qual delas vai o próximo pacote de cartões?\" Enquanto havia uma única máquina, essa regra não era necessária."
+  "text": "Depois dos primeiros cálculos bem-sucedidos, a fila aumentou em duas semanas, e uma segunda máquina foi levada à sala. O engenheiro de energia pede que se verifique se o local suportará duas máquinas com o resfriamento nas horas de pico da fábrica. O chefe de turno pergunta outra coisa: \"Digamos que as duas funcionem. Quem decide em qual delas vai o próximo pacote de cartões?\" Enquanto havia uma única máquina, essa regra não era necessária."
  },
  "PUSSR_sp_centre_s3_a": {
   "src": "0697fc072c",
@@ -813,7 +813,7 @@
  },
  "PUSSR_sp_centre_s3_c_tt": {
   "src": "fef43f39e4",
-  "text": "Os recursos do país não são tocados, mas a partida exigirá testes adicionais"
+  "text": "Os recursos do país ficam intactos, mas a partida exigirá testes adicionais"
  },
  "PUSSR_sp_centre_s3a": {
   "src": "4e717e6e4c",
@@ -821,7 +821,7 @@
  },
  "PUSSR_sp_centre_s3a_desc": {
   "src": "1f21d3f007",
-  "text": "De manhã, as duas máquinas passaram no teste. À noite, a fábrica vizinha atingiu a potência máxima, e o plantonista teve de parar uma delas. Semana após semana, os engenheiros de energia confrontam as leituras do centro com o cronograma dos turnos da fábrica. Desses registros surge uma tabela que permite calcular com antecedência a alimentação e o resfriamento do próximo salão de máquinas."
+  "text": "De manhã, as duas máquinas passaram no teste. À noite, a fábrica vizinha atingiu a potência máxima, e o plantonista teve de parar uma delas. Semana após semana, os engenheiros de energia confrontam as leituras do centro com o cronograma dos turnos da fábrica. Desses registros surge uma tabela que permite calcular com antecedência a alimentação e o resfriamento da próxima sala de máquinas."
  },
  "PUSSR_sp_centre_s3a_a": {
   "src": "8dfb7d458e",
@@ -829,7 +829,7 @@
  },
  "PUSSR_sp_centre_s3a_a_tt": {
   "src": "f99e58b40b",
-  "text": "Os novos salões serão verificados pelo pico real, incluindo o resfriamento"
+  "text": "As novas salas de máquinas serão verificadas pelo pico real, incluindo o resfriamento"
  },
  "PUSSR_sp_centre_s3a_a_bonus": {
   "src": "4bf79439ce",
@@ -905,7 +905,7 @@
  },
  "PUSSR_sp_urban_s1": {
   "src": "5a939cd1ed",
-  "text": "Quantas fôrmas uma casa precisa?"
+  "text": "De quantas fôrmas uma casa precisa?"
  },
  "PUSSR_sp_urban_s1_desc": {
   "src": "25840ba925",
@@ -945,7 +945,7 @@
  },
  "PUSSR_sp_urban_s2_b_tt": {
   "src": "7f5eab1d16",
-  "text": "A rede de aquecimento será concluída no prazo e os serviços assinam um cronograma conjunto"
+  "text": "A rede de aquecimento será concluída no prazo e os serviços assinarão um cronograma conjunto"
  },
  "PUSSR_sp_urban_crew": {
   "src": "c9007316dd",
@@ -1017,7 +1017,7 @@
  },
  "PUSSR_sp_urban_centres_dm_desc": {
   "src": "935a7851ff",
-  "text": "Os operários moram a pé da fábrica e dependem menos de uma única rota."
+  "text": "Os operários moram a uma curta caminhada da fábrica e dependem menos de uma única rota."
  },
  "PUSSR_sp_urban_s5": {
   "src": "bb8b9bbbe9",
@@ -1037,7 +1037,7 @@
  },
  "PUSSR_sp_urban_s5_a_tt": {
   "src": "a1be3c9292",
-  "text": "O despacho mantém um registro horário de água, calor, energia e transporte"
+  "text": "A central de despacho mantém um registro de hora em hora de água, calor, energia e transporte"
  },
  "PUSSR_sp_urban_s5_a_bonus": {
   "src": "177799ff5d",
@@ -1053,7 +1053,7 @@
  },
  "PUSSR_sp_urban_district_crews_desc": {
   "src": "b466d2b7de",
-  "text": "Uma fábrica equipa as equipes de engenheiros distritais para o trabalho nos novos quarteirões."
+  "text": "Uma fábrica fornece equipamento às equipes de engenheiros distritais para o trabalho nos novos quarteirões."
  },
  "pussr.343.t": {
   "src": "fe7d9e6604",
@@ -1081,7 +1081,7 @@
  },
  "PUSSR_sp_health_s1_desc": {
   "src": "78bde355cd",
-  "text": "Uma família chega a Moscou. A filha é matriculada na creche, a mãe passa por exame antes de começar na fábrica, o pai é atendido na policlínica após uma lesão, e um médico visita a avó em casa. Os quatro registros foram preenchidos com zelo. Mas, quando a família se muda do alojamento para um novo distrito, o médico da área precisa aprender tudo de novo. Os médicos propõem uma ficha que acompanhe a pessoa."
+  "text": "Uma família chega a Moscou. A filha é matriculada na creche, a mãe passa por exame antes de começar na fábrica, o pai é atendido na policlínica após uma lesão, e um médico visita a avó em casa. Os quatro registros foram preenchidos com zelo. Mas, quando a família se muda do alojamento para um novo distrito, o médico da área precisa levantar tudo de novo. Os médicos propõem uma ficha que acompanhe a pessoa."
  },
  "PUSSR_sp_health_s1_a": {
   "src": "7db4bfd390",
@@ -1149,7 +1149,7 @@
  },
  "PUSSR_sp_health_s3_a": {
   "src": "0ca05f6aa9",
-  "text": "Equipe móvel para o quarteirão"
+  "text": "Equipe itinerante para o quarteirão"
  },
  "PUSSR_sp_health_s3_b": {
   "src": "0951f09b79",
@@ -1197,7 +1197,7 @@
  },
  "PUSSR_sp_health_s5_a": {
   "src": "98276fcb7c",
-  "text": "Despacho único"
+  "text": "Central de despacho única"
  },
  "PUSSR_sp_health_s5_b": {
   "src": "aa20f7482a",

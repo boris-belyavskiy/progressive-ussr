@@ -37,7 +37,7 @@
  },
  "PUSSR_change_alias_desc": {
   "src": "ab30db6ec4",
-  "text": "Um viajante do tempo precisa trocar de pseudônimo de vez em quando."
+  "text": "O Viajante do Tempo precisa trocar de pseudônimo de vez em quando."
  },
  "PUSSR_change_alias_tt": {
   "src": "75f67d3a65",
@@ -273,7 +273,7 @@
  },
  "PUSSR_skip_stalin_constitution_tt": {
   "src": "444892a570",
-  "text": "Stalin §Gpulará§! o foco §YConstituição stalinista§!."
+  "text": "Stalin §Gpulará§! o foco §YConstituição de Stalin§!."
  },
  "PUSSR_nkvd_recruitment_unlocked_tt": {
   "src": "8e40647821",
@@ -705,7 +705,7 @@
  },
  "PUSSR_trial_in_absentia_tt": {
   "src": "98ec9a66e1",
-  "text": "Os principais réus estão no exílio: o julgamento ocorrerá sem eles."
+  "text": "Os principais acusados estão no exílio: o julgamento ocorrerá sem eles."
  },
  "PUSSR_zinovyevite_trial_desc_exiled": {
   "src": "08dd20883d",
@@ -913,7 +913,7 @@
  },
  "pussr.10.d": {
   "src": "333099015d",
-  "text": "O Supremo Soviético, eleito pelo novo sistema, reuniu-se para a primeira sessão. Há um único item na pauta: a composição do Politburo. Pela primeira vez em muitos anos, o plenário não sabe o resultado de antemão.\n\nTrês candidatos passaram por uma seleção rigorosa de exames partidários, debates e aprimoramento da classificação cívica. O maior apoio entre os deputados e o povo é de [SOV.PUSSR_GetHeroName], cujos discursos inspiram os presentes. Provavelmente esse candidato obterá a maioria dos votos.\n\nStalin está sentado no presidium e permanece calado. Se ele vai se submeter à decisão do Supremo Soviético, ficará claro em algumas horas."
+  "text": "O Supremo Soviético, eleito pelo novo sistema, reuniu-se para a primeira sessão. Há um único item na pauta: a composição do Politburo. Pela primeira vez em muitos anos, o plenário não sabe o resultado de antemão.\n\nTrês candidatos passaram por uma seleção rigorosa de exames partidários, debates e aprimoramento da classificação cívica. O maior apoio entre os deputados e o povo é de [SOV.PUSSR_GetHeroName], cujos discursos inspiram os presentes. É provável que essa candidatura obtenha a maioria dos votos.\n\nStalin está sentado no presidium e permanece calado. Se ele vai se submeter à decisão do Supremo Soviético, ficará claro em algumas horas."
  },
  "pussr.10.d_stalin_dead": {
   "src": "a75836c703",
@@ -973,7 +973,7 @@
  },
  "pussr.21.d": {
   "src": "220049b0f8",
-  "text": "A investigação do assassinato do camarada Kirov levou os investigadores da NKVD ao \"centro trotskista zinovievista\". A acusação está pronta, o banco dos réus foi montado — mas Zinovyev e Kamenev não estão nele. Os principais instigadores conseguiram fugir para o exterior, de modo que o expurgo atingiu membros do comitê regional de Leningrado e membros comuns do Partido. O que apenas fortalece a influência da oposição no Partido."
+  "text": "A investigação do assassinato do camarada Kirov levou os investigadores da NKVD ao \"centro terrorista Zinovyevita\". A acusação está pronta, o banco dos réus foi montado — mas Zinovyev e Kamenev não estão nele. Os principais instigadores conseguiram fugir para o exterior, de modo que o expurgo atingiu membros do comitê regional de Leningrado e membros comuns do Partido. O que apenas fortalece a influência da oposição no Partido."
  },
  "pussr.21.a": {
   "src": "1cbca94672",
@@ -1009,7 +1009,7 @@
  },
  "pussr.13.d": {
   "src": "5e7d19cff3",
-  "text": "Esta manhã, as últimas grandes formações stalinistas depuseram as armas. Por todo o país, as pessoas se reúnem junto aos alto-falantes para ouvir o tão esperado anúncio do fim da guerra civil. Nas ruas de Moscou, desconhecidos se abraçam, e nas estações ferroviárias já se formam filas de pessoas ansiosas por voltar para casa.\n\nNos últimos dias da guerra, Stalin tentou fugir, mas foi morto a tiros pelo comandante de sua própria guarda. Em interrogatório, este confessou que esperava assim merecer o perdão do novo governo.\n\nEm sessão extraordinária do Supremo Soviético, decidiu-se conceder anistia geral aos participantes comuns do confronto armado. Os organizadores da guerra civil responderão por tê-la deflagrado, assim como os envolvidos em crimes de guerra e em represálias contra a população civil. Para milhões de cidadãos soviéticos que se viram em lados opostos da frente, surgiu a esperança de voltar à vida pacífica.\n\nDurante a sessão, um dos deputados propôs instituir uma condecoração estatal pela vitória na guerra civil e realizar um desfile solene na Praça Vermelha. Após breve discussão, a proposta foi rejeitada.\n\nÀ pergunta de um correspondente do jornal Pravda sobre por que o governo recusara realizar um desfile em honra de uma vitória tão marcante, um dos membros do Politburo respondeu:\n\n\"E sobre quem, camarada jornalista, nós vencemos?\""
+  "text": "Esta manhã, as últimas grandes formações stalinistas depuseram as armas. Por todo o país, as pessoas se reúnem junto aos alto-falantes para ouvir o tão esperado anúncio do fim da guerra civil. Nas ruas de Moscou, desconhecidos se abraçam, e nas estações ferroviárias já se formam filas de pessoas ansiosas por voltar para casa.\n\nNos últimos dias da guerra, Stalin tentou fugir, mas foi morto a tiros pelo comandante de sua própria guarda. Em interrogatório, este confessou que esperava assim merecer o perdão do novo governo.\n\nEm sessão extraordinária do Supremo Soviético, decidiu-se conceder anistia geral aos participantes comuns do confronto armado. Os organizadores da guerra civil responderão por tê-la deflagrado, assim como os envolvidos em crimes de guerra e em represálias contra a população civil. Para milhões de cidadãos soviéticos que se viram em lados opostos da frente, surgiu a esperança de voltar à vida pacífica.\n\nDurante a sessão, um dos deputados propôs instituir uma condecoração estatal pela vitória na guerra civil e realizar um desfile solene na Praça Vermelha. Após breve discussão, a proposta foi rejeitada.\n\nÀ pergunta de um correspondente do jornal Pravda sobre por que o governo se recusara a realizar um desfile em honra de uma vitória tão marcante, um dos membros do Politburo respondeu:\n\n\"E sobre quem, camarada jornalista, obtivemos a vitória?\""
  },
  "pussr.13.a": {
   "src": "e882f284f1",

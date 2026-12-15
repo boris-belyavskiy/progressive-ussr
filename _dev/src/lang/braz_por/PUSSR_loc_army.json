@@ -17,11 +17,11 @@
  },
  "PUSSR_officer_amnesty_desc": {
   "src": "e4e16d7da3",
-  "text": "Milhares de comandantes foram fuzilados ou estão nos campos de prisioneiros, e os que continuam em liberdade têm medo de tomar qualquer decisão: um fracasso numa ordem pode custar a vida. Um exército em que o comandante não ousa comandar não é capaz de lutar. Libertaremos os condenados injustamente, devolveremos a eles suas patentes e seus postos nas fileiras, e diremos com franqueza aos que ficaram: o comandante que errar em combate será julgado por seus companheiros de armas, e não pela NKVD."
+  "text": "Milhares de comandantes foram fuzilados ou estão nos campos de trabalho, e os que continuam em liberdade têm medo de tomar qualquer decisão: um fracasso numa ordem pode custar a vida. Um exército em que o comandante não ousa comandar não é capaz de lutar. Libertaremos os condenados injustamente, devolveremos a eles suas patentes e seus postos nas fileiras, e diremos com franqueza aos que ficaram: o comandante que errar em combate será julgado por seus companheiros de armas, e não pela NKVD."
  },
  "PUSSR_officer_amnesty_tt": {
   "src": "8e3b1faaf4",
-  "text": "Modifica §Y$SOV_the_red_army_dynamic_modifier$§! em: \nExperiência de exército obtida: §G+5%§! \nOrganização de divisão: §G+5%§!\nMaestria de doutrina terrestre obtida: §G+5%§!\n"
+  "text": "Modifica §Y$SOV_the_red_army_dynamic_modifier$§! em: \nExperiência de exército obtida: §G+5%§! \nOrganização de divisão: §G+5%§!\nGanho de maestria da doutrina terrestre: §G+5%§!\n"
  },
  "PUSSR_doctrine_review": {
   "src": "e4fe8a78db",
@@ -33,7 +33,7 @@
  },
  "PUSSR_doctrine_review_tt": {
   "src": "055428e711",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \nExperiência de exército obtida: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nMaestria de doutrina terrestre obtida: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nExperiência de exército obtida: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nGanho de maestria da doutrina terrestre: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
  },
  "PUSSR_unity_of_command": {
   "src": "1bfee4f0f1",
@@ -117,7 +117,7 @@
  },
  "PUSSR_new_army_doctrine_tt": {
   "src": "9553e1a68a",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nMaestria de doutrina terrestre obtida: §G+5%§!\nA Grande Doutrina Terrestre será revisada; Georgy Zhukov se tornará especialista na doutrina escolhida\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nGanho de maestria da doutrina terrestre: §G+5%§!\nA Grande Doutrina Terrestre será revisada; Georgy Zhukov se tornará especialista na doutrina escolhida\n"
  },
  "PUSSR_army_reorganisation_desc": {
   "src": "2a1e12fd6c",
@@ -125,7 +125,7 @@
  },
  "PUSSR_army_reorganisation_tt": {
   "src": "cc0181c9b1",
-  "text": "$SOV_modify_the_red_army_ns_intro$ \nMaestria de doutrina terrestre obtida: §G+5%§! \nCusto do projeto da unidade de infantaria: §G-10%§! \nCusto do projeto da unidade de artilharia: §G-10%§!\n"
+  "text": "$SOV_modify_the_red_army_ns_intro$ \nGanho de maestria da doutrina terrestre: §G+5%§! \nCusto do projeto da unidade de infantaria: §G-10%§! \nCusto do projeto da unidade de artilharia: §G-10%§!\n"
  },
  "PUSSR_junior_officer_courses": {
   "src": "81e5c9c122",
@@ -141,7 +141,7 @@
  },
  "PUSSR_combined_arms_desc": {
   "src": "4a9fc640cc",
-  "text": "A vitória na guerra moderna é impossível sem o trabalho harmonioso de todos os elos do exército, como um único organismo de combate em que infantaria, tanques, artilharia e aviação de ataque agem segundo um plano comum e uma única rede de rádio. O novo programa de preparação de combate derruba as antigas barreiras entre as armas e ensina comandantes de todos os níveis a sincronizar ataques de fogo, avanços dos tanques e apoio aéreo com precisão de minutos. Nas últimas manobras de armas combinadas destacou-se em especial um comandante promissor de corpo de cavalaria mecanizada, Konstantin Rokossovsky, cuja brilhante capacidade de coordenar forças distintas no campo de batalha foi muito elogiada pela direção do Comissariado do Povo da Defesa e lhe rendeu um convite para dar um curso de palestras aos oficiais superiores na Academia do Estado-Maior General."
+  "text": "A vitória na guerra moderna é impossível sem o trabalho harmonioso de todos os elos do exército, como um único organismo de combate em que infantaria, tanques, artilharia e aviação de ataque agem segundo um plano comum e uma única rede de rádio. O novo programa de preparação de combate derruba as antigas barreiras entre as armas e ensina comandantes de todos os níveis a sincronizar ataques de fogo, avanços dos tanques e apoio aéreo com precisão de minutos. Nas últimas manobras de armas combinadas destacou-se em especial um comandante promissor de corpo de cavalaria mecanizada, Konstantin Rokossovsky, cuja brilhante capacidade de coordenar forças distintas no campo de batalha foi muito elogiada pela direção do Comissariado do Povo da Defesa e lhe rendeu um convite para ministrar um ciclo de palestras aos oficiais superiores na Academia do Estado-Maior General."
  },
  "PUSSR_combined_arms_tt": {
   "src": "b2114fc345",
@@ -205,7 +205,7 @@
  },
  "PUSSR_exercise_british_desc": {
   "src": "0b655c2893",
-  "text": "Conseguirão três divisões iniciar a ofensiva na mesma hora se cada uma tem o seu próprio caminho até as posições de partida? Os instrutores britânicos pedirão aos comandantes que desdobrem os mapas e acertem os relógios."
+  "text": "Conseguirão três divisões iniciar a ofensiva na mesma hora se cada uma tiver o seu próprio caminho até as posições de partida? Os instrutores britânicos pedirão aos comandantes que desdobrem os mapas e acertem os relógios."
  },
  "PUSSR_exercise_american": {
   "src": "cc2b96d3ce",
@@ -253,19 +253,19 @@
  },
  "PUSSR_exercise_british_low_tt": {
   "src": "a2c5ba8872",
-  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: velocidade de planejamento §G+10%§!\n"
+  "text": "Modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: velocidade de planejamento §G+10%§!\n"
  },
  "PUSSR_exercise_american_low_tt": {
   "src": "6a5aa9f0d8",
-  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: perfuração §G+10%§!\n"
+  "text": "Modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: perfuração §G+10%§!\n"
  },
  "PUSSR_exercise_german_low_tt": {
   "src": "1f218edb1e",
-  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: avanço §G+10%§!\n"
+  "text": "Modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: avanço §G+10%§!\n"
  },
  "PUSSR_exercise_japanese_low_tt": {
   "src": "e77dad0e72",
-  "text": "§Y$PUSSR_lessons_of_war_dynamic_modifier$§! será alterado em: proporção de reforços §G+3%§!\n"
+  "text": "Modifica §Y$PUSSR_lessons_of_war_dynamic_modifier$§! em: proporção de reforços §G+3%§!\n"
  },
  "pussr.500.t": {
   "src": "82b2084066",
@@ -313,7 +313,7 @@
  },
  "pussr.501.d": {
   "src": "c714df8a2f",
-  "text": "Durante as manobras táticas perto de Pskov, o avanço do grupo \"Vermelho\" estancou diante da defesa em profundidade dos \"Azuis\", quando os ataques diurnos, lançados em marcha, davam de cara com um denso fogo de barragem e campos minados. Aplicando o novo método de preparação de estado-maior, o capitão Volkov, chefe do estado-maior de um regimento de fuzileiros, organizou um reconhecimento detalhado das linhas, elaborou um cronograma de cooperação minuto a minuto e, sob o manto da noite, conduziu discretamente os batalhões de assalto por passagens desminadas pelos sapadores. Ao amanhecer, rigorosamente em fases conforme o plano, a infantaria, apoiada por tanques pesados e artilharia, tomou com rapidez as alturas-chave e se entrincheirou de imediato, frustrando o contra-ataque das reservas \"Azuis\" e garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os especialistas militares britânicos convidados elogiaram muito a disciplina das tropas e a precisão com que o plano de estado-maior foi executado, destacando o exemplar entrosamento de todas as armas. Os exercícios levaram a reconhecer que a antiga prática de ataques precipitados, sem reconhecimento, preparação de engenharia e coordenação adequados, leva a perdas injustificadas e à perda de ritmo. A partir de agora, o treinamento do Exército Vermelho passa para o planejamento de operações em estado-maior mais aprofundado, a prática de ações noturnas, a estreita articulação da infantaria com os sapadores e os tanques pesados de apoio e a rápida fortificação por engenharia das linhas conquistadas. Além disso, as marchas noturnas e a transposição de obstáculos durante as manobras permitiram identificar uma série de falhas de projeto e planejar melhorias no equipamento de infantaria e engenharia — em particular, nos instrumentos de orientação noturna, nos meios de comunicação no nível de batalhão e na blindagem dos veículos de assalto."
+  "text": "Durante as manobras táticas perto de Pskov, o avanço do grupo dos \"Vermelhos\" estancou diante da defesa em profundidade dos \"Azuis\", quando os ataques diurnos, lançados em marcha, davam de cara com um denso fogo de barragem e campos minados. Aplicando o novo método de preparação de estado-maior, o capitão Volkov, chefe do estado-maior de um regimento de fuzileiros, organizou um reconhecimento detalhado das linhas, elaborou um cronograma de cooperação minuto a minuto e, sob o manto da noite, conduziu discretamente os batalhões de assalto por passagens desminadas pelos sapadores. Ao amanhecer, rigorosamente em fases conforme o plano, a infantaria, apoiada por tanques pesados e artilharia, tomou com rapidez as alturas-chave e se entrincheirou de imediato, frustrando o contra-ataque das reservas \"Azuis\" e garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os especialistas militares britânicos convidados elogiaram muito a disciplina das tropas e a precisão com que o plano de estado-maior foi executado, destacando o exemplar entrosamento de todas as armas. Os exercícios levaram a reconhecer que a antiga prática de ataques precipitados, sem reconhecimento, preparação de engenharia e coordenação adequados, leva a perdas injustificadas e à perda de ritmo. A partir de agora, o treinamento do Exército Vermelho passa a priorizar o planejamento de operações em estado-maior mais aprofundado, a prática de ações noturnas, a estreita articulação da infantaria com os sapadores e os tanques pesados de apoio e a rápida fortificação por engenharia das linhas conquistadas. Além disso, as marchas noturnas e a transposição de obstáculos durante as manobras permitiram identificar uma série de falhas de projeto e planejar melhorias no equipamento de infantaria e engenharia — em particular, nos instrumentos de orientação noturna, nos meios de comunicação no nível de batalhão e na blindagem dos veículos de assalto."
  },
  "pussr.501.a": {
   "src": "9d9396a4f3",
@@ -321,7 +321,7 @@
  },
  "pussr.502.d": {
   "src": "4a1ab1e317",
-  "text": "Durante as manobras de artilharia e fuzilaria perto de Luga, o ataque do grupo \"Vermelho\" sufocou diante da profunda zona fortificada dos \"Azuis\", quando a tentativa de romper a defesa com a tradicional barragem de fogo prolongada apenas revelou a direção do golpe e permitiu ao inimigo trazer reservas. Agindo segundo o novo método, o chefe de artilharia da divisão, major Sokolov, redirecionou instantaneamente, por rádio, a partir dos observadores avançados, todos os grupos de artilharia e as baterias de morteiros adicionais, descarregando uma salva simultânea, de várias distâncias, sobre o ponto-chave da defesa dos \"Azuis\". A súbita tempestade de fogo suprimiu por completo, em poucos minutos, as baterias e o quartel-general dos defensores, permitindo que a infantaria e os tanques dos \"Vermelhos\" ocupassem as posições praticamente sem perdas, com o fornecimento ininterrupto de munição por transporte motorizado.\n\nNa análise a portas fechadas, os especialistas militares americanos convidados elogiaram muito a precisão dos cálculos e o entrosamento do trabalho dos artilheiros, destacando a organização exemplar do fogo de destruição. Os exercícios levaram a reconhecer que a antiga prática de preparação de artilharia padronizada por áreas e de um sistema de suprimento inflexível, sobrecarregado de comboios de carroças, leva a um desperdício colossal de projéteis e ao fracasso do ritmo da ofensiva. A partir de agora, o treinamento do Exército Vermelho passa para o controle centralizado do fogo a partir dos chamados dos observadores avançados, a máxima dotação de meios de apoio às tropas e a criação de serviços de retaguarda motorizados. Além disso, o tiro intenso e as marchas durante as manobras permitiram identificar uma série de falhas técnicas e planejar melhorias no projeto dos canhões e dos tratores de artilharia — em particular, no aumento da durabilidade dos canos, na simplificação dos dispositivos de pontaria e na unificação dos componentes do trem de rolamento para acelerar o reparo em campanha."
+  "text": "Durante as manobras de artilharia e fuzilaria perto de Luga, o ataque do grupo dos \"Vermelhos\" foi sufocado diante da profunda zona fortificada dos \"Azuis\", quando a tentativa de romper a defesa com a tradicional barragem de fogo prolongada apenas revelou a direção do golpe e permitiu ao inimigo trazer reservas. Agindo segundo o novo método, o chefe de artilharia da divisão, major Sokolov, redirecionou instantaneamente, por rádio, a partir dos observadores avançados, todos os grupos de artilharia e as baterias de morteiros adicionais, descarregando uma salva simultânea, de várias distâncias, sobre o ponto-chave da defesa dos \"Azuis\". A súbita tempestade de fogo suprimiu por completo, em poucos minutos, as baterias e o quartel-general dos defensores, permitindo que a infantaria e os tanques dos \"Vermelhos\" ocupassem as posições praticamente sem perdas, com o fornecimento ininterrupto de munição por transporte motorizado.\n\nNa análise a portas fechadas, os especialistas militares americanos convidados elogiaram muito a precisão dos cálculos e o entrosamento do trabalho dos artilheiros, destacando a organização exemplar do fogo de destruição. Os exercícios levaram a reconhecer que a antiga prática de preparação de artilharia padronizada por áreas e de um sistema de suprimento inflexível, sobrecarregado de comboios de carroças, leva a um desperdício colossal de projéteis e à perda do ritmo da ofensiva. A partir de agora, o treinamento do Exército Vermelho passa a priorizar o controle centralizado do fogo a partir dos chamados dos observadores avançados, a máxima dotação de meios de apoio às tropas e a criação de serviços de retaguarda motorizados. Além disso, o tiro intenso e as marchas durante as manobras permitiram identificar uma série de falhas técnicas e planejar melhorias no projeto dos canhões e dos tratores de artilharia — em particular, no aumento da durabilidade dos canos, na simplificação dos dispositivos de pontaria e na unificação dos componentes do trem de rolamento para acelerar o reparo em campanha."
  },
  "pussr.502.a": {
   "src": "769eb5e850",
@@ -329,7 +329,7 @@
  },
  "pussr.503.d": {
   "src": "b6b255d5e3",
-  "text": "Durante as manobras perto de Bobruysk, o grupo atacante dos \"Vermelhos\" atolou sob o denso fogo da defesa antitanque dos \"Azuis\", sofrendo perdas ao tentar um ataque frontal na mesma linha da infantaria. Contrariando as instruções anteriores, o comandante da 2ª companhia de tanques, primeiro-tenente Gromov, reuniu por rádio os pelotões em uma única cunha de choque, desgarrou-se das linhas de fuzileiros deitados no chão e, em velocidade máxima, contornou o ponto de resistência pelo flanco. Rompendo velozmente até a retaguarda dos \"Azuis\" com o apoio de bombardeiros de mergulho, a companhia arrasou o quartel-general da divisão e cortou as linhas de comunicação, paralisando o comando do inimigo e garantindo aos \"Vermelhos\" uma vitória antecipada.\n\nNa análise a portas fechadas, os especialistas alemães convidados deram à ação dos tanquistas a mais alta avaliação, destacando a execução exemplar de um avanço em profundidade. Os resultados das manobras levaram a reconhecer que a antiga dispersão dos tanques entre as unidades de fuzileiros lhes tira a principal vantagem: a velocidade e o poder de choque. A partir de agora, o treinamento do Exército Vermelho passa para o emprego maciço de formações de tanques, o equipamento de todos os veículos com rádio, a estreita cooperação com a infantaria motorizada e a aviação, bem como o incentivo à iniciativa dos comandantes no local. Além disso, a exploração rigorosa do equipamento durante os exercícios permitiu identificar pontos fracos e planejar modificações concretas no projeto dos próprios tanques — em particular, na melhoria da visibilidade, na ergonomia da torre e na confiabilidade do trem de rolamento em altas velocidades."
+  "text": "Durante as manobras perto de Bobruysk, o grupo atacante dos \"Vermelhos\" atolou sob o denso fogo da defesa antitanque dos \"Azuis\", sofrendo perdas ao tentar um ataque frontal na mesma linha da infantaria. Contrariando as instruções anteriores, o comandante da 2ª companhia de tanques, primeiro-tenente Gromov, reuniu por rádio os pelotões em uma única cunha de choque, desgarrou-se das linhas de fuzileiros deitados no chão e, em velocidade máxima, contornou o ponto de resistência pelo flanco. Irrompendo velozmente na retaguarda dos \"Azuis\" com o apoio de bombardeiros de mergulho, a companhia arrasou o quartel-general da divisão e cortou as linhas de comunicação, paralisando o comando do inimigo e garantindo aos \"Vermelhos\" uma vitória antecipada.\n\nNa análise a portas fechadas, os especialistas alemães convidados deram à ação dos tanquistas a mais alta avaliação, destacando a execução exemplar de um avanço em profundidade. Os resultados das manobras levaram a reconhecer que a antiga dispersão dos tanques entre as unidades de fuzileiros lhes tira a principal vantagem: a velocidade e o poder de choque. A partir de agora, o treinamento do Exército Vermelho passa a priorizar o emprego maciço de formações de tanques, o equipamento de todos os veículos com rádio, a estreita cooperação com a infantaria motorizada e a aviação, bem como o incentivo à iniciativa dos comandantes no local. Além disso, o uso intensivo do equipamento durante os exercícios permitiu identificar pontos fracos e planejar modificações concretas no projeto dos próprios tanques — em particular, na melhoria da visibilidade, na ergonomia da torre e na confiabilidade do trem de rolamento em altas velocidades."
  },
  "pussr.503.a": {
   "src": "30fd10fbb8",
@@ -337,7 +337,7 @@
  },
  "pussr.504.d": {
   "src": "eac740d919",
-  "text": "Durante as manobras de campo no Primorsky Krai, o ataque do grupo \"Vermelho\" esteve prestes a fracassar: por causa da lama e dos ataques aéreos simulados dos \"Azuis\", as colunas de suprimento ficaram para trás, e as tropas ficaram sem comida quente e sem munição para a artilharia pesada. Agindo segundo o novo método, o capitão Morozov, comandante de um batalhão de fuzileiros, pôs as unidades em estrita economia de cartuchos, organizou uma marcha noturna dissimulada pelas colinas, sem as carroças de suprimento, e infiltrou grupos de assalto nas junções da defesa dos \"Azuis\". Ao amanhecer, o batalhão se reagrupou com rapidez e, num súbito golpe corpo a corpo com granadas, tomou as alturas dominantes e os depósitos do inimigo, garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os instrutores militares japoneses convidados elogiaram muito a resistência, a firmeza e o ímpeto ofensivo dos soldados, destacando a velocidade exemplar do reagrupamento em condições difíceis. Os exercícios levaram a reconhecer que a dependência excessiva das unidades de uma retaguarda pesada e a espera pela chegada de suprimentos tolhem a iniciativa e privam as tropas de mobilidade. A partir de agora, o treinamento do Exército Vermelho é complementado por um condicionamento físico reforçado do pessoal, pelo ensino de ações totalmente isoladas das bases de suprimento, pela prática de assaltos noturnos e pela formação de um espírito de combate elevadíssimo, que permita aos soldados virar o rumo da batalha mesmo diante de grave escassez de recursos. Além disso, a marcha de vários dias por terreno acidentado durante as manobras permitiu identificar uma série de falhas de projeto e planejar melhorias no armamento e no equipamento da infantaria — em particular, na redução do peso da munição transportada, no aumento da confiabilidade das granadas de mão na umidade e na melhoria da ergonomia do equipamento de marcha do soldado."
+  "text": "Durante as manobras de campo no Primorsky Krai, o ataque do grupo dos \"Vermelhos\" esteve prestes a fracassar: por causa da lama e dos ataques aéreos simulados dos \"Azuis\", as colunas de suprimento ficaram para trás, e as tropas ficaram sem comida quente e sem munição para a artilharia pesada. Agindo segundo o novo método, o capitão Morozov, comandante de um batalhão de fuzileiros, pôs as unidades em estrita economia de cartuchos, organizou uma marcha noturna dissimulada pelas colinas, sem as carroças de suprimento, e infiltrou grupos de assalto nas junções da defesa dos \"Azuis\". Ao amanhecer, o batalhão se reagrupou com rapidez e, num súbito golpe corpo a corpo com granadas, tomou as alturas dominantes e os depósitos do inimigo, garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os instrutores militares japoneses convidados elogiaram muito a resistência, a firmeza e o ímpeto ofensivo dos soldados, destacando a velocidade exemplar do reagrupamento em condições difíceis. Os exercícios levaram a reconhecer que a dependência excessiva das unidades de uma retaguarda pesada e a espera pela chegada de suprimentos tolhem a iniciativa e privam as tropas de mobilidade. A partir de agora, o treinamento do Exército Vermelho é complementado por um condicionamento físico reforçado do pessoal, pelo ensino de ações totalmente isoladas das bases de suprimento, pela prática de assaltos noturnos e pela formação de um espírito de combate elevadíssimo, que permita aos soldados virar o rumo da batalha mesmo diante de grave escassez de recursos. Além disso, a marcha de vários dias por terreno acidentado durante as manobras permitiu identificar uma série de falhas de projeto e planejar melhorias no armamento e no equipamento da infantaria — em particular, na redução do peso da munição transportada, no aumento da confiabilidade das granadas de mão na umidade e na melhoria da ergonomia do equipamento de marcha do soldado."
  },
  "pussr.504.a": {
   "src": "a96bcdf9a0",
