@@ -1,0 +1,98 @@
+{
+ "PUSSR_signals_supply_directorate": {
+  "src": "615d3dba57",
+  "text": "Diretoria de Comunicações e Suprimentos"
+ },
+ "PUSSR_machine_building_directorate": {
+  "src": "c7d0c37c8d",
+  "text": "Diretoria de Construção de Máquinas"
+ },
+ "PUSSR_theatre_adaptation": {
+  "src": "fe8ff6dc21",
+  "text": "Adaptação ao teatro de operações"
+ },
+ "PUSSR_closed_cities_network": {
+  "src": "edb5d95499",
+  "text": "Rede de cidades fechadas"
+ },
+ "PUSSR_northern_logistics": {
+  "src": "fb554227d4",
+  "text": "Logística do Norte"
+ },
+ "PUSSR_far_east_logistics": {
+  "src": "3f1eb5cd6e",
+  "text": "Logística do Extremo Oriente"
+ },
+ "PUSSR_rail_volkhov_murmansk_tt": {
+  "src": "180b0c4f71",
+  "text": "Construir a ferrovia \"§YVolkhov—Murmansk§!\" de nível §Y2§!."
+ },
+ "PUSSR_rail_khabarovsk_coast_tt": {
+  "src": "5930fe3044",
+  "text": "Construir a ferrovia \"§YKhabarovsk—litoral§!\" de nível §Y1§!."
+ },
+ "PUSSR_rail_bratsk_tuva_tt": {
+  "src": "dad36037cc",
+  "text": "Construir a ferrovia \"§YBratsk—Tannu Tuva§!\" de nível §Y1§!."
+ },
+ "PUSSR_rail_buryatia_ulan_bator_tt": {
+  "src": "90a4f80609",
+  "text": "Construir a ferrovia \"§YBuriácia—Ulaanbaatar§!\" de nível §Y1§!."
+ },
+ "PUSSR_rail_krasnoyarsk_irkutsk_tt": {
+  "src": "1387c42e1a",
+  "text": "Construir a ferrovia \"§YKrasnoyarsk—Irkutsk§!\" de nível §Y2§!."
+ },
+ "PUSSR_rail_chita_birobidzhan_tt": {
+  "src": "d15261331c",
+  "text": "Construir a ferrovia \"§YChita—Birobidjan§!\" de nível §Y2§!."
+ },
+ "PUSSR_rail_tashkent_alma_ata_tt": {
+  "src": "3288e8f331",
+  "text": "Construir a ferrovia \"§YTashkent—Alma-Ata§!\" de nível §Y1§!."
+ },
+ "PUSSR_rail_omsk_semipalatinsk_tt": {
+  "src": "1d4b1d9b5e",
+  "text": "Construir a ferrovia \"§YOmsk—Semipalatinsk§!\" de nível §Y1§!."
+ },
+ "PUSSR_rail_onega_tt": {
+  "src": "cdf54843fb",
+  "text": "Construir uma ferrovia de nível §Y1§! no estado §YOnega§!."
+ },
+ "PUSSR_rail_ashkhabad_tt": {
+  "src": "6f3cd72a61",
+  "text": "Construir uma ferrovia de nível §Y1§! no estado §YAsgabate§!."
+ },
+ "PUSSR_central_asia_logistics": {
+  "src": "372f2b480e",
+  "text": "Logística da Ásia Central"
+ },
+ "PUSSR_three_facilities_tt": {
+  "src": "5ea712ccd7",
+  "text": "Foram construídas pelo menos §Y3§! instalações experimentais"
+ },
+ "PUSSR_defence_line_reliability": {
+  "src": "a17ebad138",
+  "text": "Confiabilidade de blindados e veículos: §G+5%§!"
+ },
+ "PUSSR_defence_line_tank_cost": {
+  "src": "affec87681",
+  "text": "Custo de produção de tanques: §G-10%§!"
+ },
+ "PUSSR_defence_reliability_ns": {
+  "src": "11e9dfafe8",
+  "text": "Indústria de defesa: confiabilidade"
+ },
+ "PUSSR_defence_reliability_ns_desc": {
+  "src": "2cab7fab7b",
+  "text": "Espírito oculto: confiabilidade de blindados e veículos."
+ },
+ "PUSSR_defence_tank_cost_ns": {
+  "src": "30cc0d35b4",
+  "text": "Indústria de defesa: custo dos tanques"
+ },
+ "PUSSR_defence_tank_cost_ns_desc": {
+  "src": "b4ca6dd155",
+  "text": "Espírito oculto: custo de produção de tanques."
+ }
+}

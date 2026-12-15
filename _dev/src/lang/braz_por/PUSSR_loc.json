@@ -1,0 +1,758 @@
+{
+ "SOV_PUSSR_traveller": {
+  "src": "c3e40078fa",
+  "text": "Viajante"
+ },
+ "PUSSR_secretary_for_political_work": {
+  "src": "da06e63542",
+  "text": "Secretário de Trabalho Político"
+ },
+ "PUSSR_secretary_for_political_work_leader": {
+  "src": "da06e63542",
+  "text": "Secretário de Trabalho Político"
+ },
+ "PUSSR_hero_default": {
+  "src": "c3e40078fa",
+  "text": "Viajante"
+ },
+ "PUSSR_traveller_category": {
+  "src": "7d38877a20",
+  "text": "Viajante do Tempo"
+ },
+ "PUSSR_change_alias": {
+  "src": "2bd9139e99",
+  "text": "Alterar pseudônimo"
+ },
+ "PUSSR_change_alias_desc": {
+  "src": "ab30db6ec4",
+  "text": "Um viajante do tempo precisa trocar de pseudônimo de vez em quando."
+ },
+ "PUSSR_change_alias_tt": {
+  "src": "75f67d3a65",
+  "text": "Abre uma janela para digitar o novo nome e sobrenome do personagem principal."
+ },
+ "PUSSR_change_look": {
+  "src": "27e48918dc",
+  "text": "Alterar aparência"
+ },
+ "PUSSR_change_look_tt": {
+  "src": "b4d5b5fb8a",
+  "text": "Abre a janela para escolher a aparência."
+ },
+ "PUSSR_look_title": {
+  "src": "5e8d48397a",
+  "text": "Aparência do Viajante"
+ },
+ "PUSSR_look_name_1": {
+  "src": "f8341ee6e6",
+  "text": "Masculino"
+ },
+ "PUSSR_look_name_2": {
+  "src": "7f03617058",
+  "text": "Feminino"
+ },
+ "PUSSR_look_name_3": {
+  "src": "a3a29c65d8",
+  "text": "Artificial"
+ },
+ "PUSSR_identity_done": {
+  "src": "398c7d4f7b",
+  "text": "Pronto"
+ },
+ "PUSSR_name_title": {
+  "src": "7f3f10678c",
+  "text": "Pseudônimo do Viajante"
+ },
+ "PUSSR_name_first_label": {
+  "src": "aee78fe860",
+  "text": "Nome"
+ },
+ "PUSSR_name_last_label": {
+  "src": "5aa7f892d5",
+  "text": "Sobrenome"
+ },
+ "PUSSR_name_field_tt": {
+  "src": "ac71e2aecd",
+  "text": "Clique para digitar neste campo"
+ },
+ "PUSSR_name_preview": {
+  "src": "8813c50f58",
+  "text": "No jogo: §Y[SOV.PUSSR_GetHeroName]§!"
+ },
+ "PUSSR_key_lang_tt": {
+  "src": "3a1e9071ba",
+  "text": "Alterar layout do teclado"
+ },
+ "PUSSR_key_caps": {
+  "src": "6641453028",
+  "text": "Aa"
+ },
+ "PUSSR_key_caps_tt": {
+  "src": "1bc47d5626",
+  "text": "Tornar a próxima letra maiúscula ou minúscula"
+ },
+ "PUSSR_key_space": {
+  "src": "4a0edcd188",
+  "text": "Espaço"
+ },
+ "PUSSR_key_backspace": {
+  "src": "d79c145d1e",
+  "text": "Apagar"
+ },
+ "PUSSR_key_clear": {
+  "src": "98b2073ed1",
+  "text": "Limpar"
+ },
+ "PUSSR_kb_caps_line": {
+  "src": "44266a41f9",
+  "text": "Próxima letra: [SOV.PUSSR_KbCaps]"
+ },
+ "PUSSR_kb_caps_on": {
+  "src": "22aabd4a4d",
+  "text": "§Ymaiúscula§!"
+ },
+ "PUSSR_kb_caps_off": {
+  "src": "d49d476ef9",
+  "text": "minúscula"
+ },
+ "PUSSR_critical_theory": {
+  "src": "5a622c7e5b",
+  "text": "Desenvolvimento da teoria crítica"
+ },
+ "PUSSR_lead_ideological_apparatus": {
+  "src": "659450f87a",
+  "text": "Assumir o aparato ideológico do Partido"
+ },
+ "PUSSR_infiltrate_the_nkvd": {
+  "src": "ed5604b39c",
+  "text": "Infiltrar-se na NKVD"
+ },
+ "PUSSR_standard_party_exam": {
+  "src": "11ae166e12",
+  "text": "Exame padrão do Partido"
+ },
+ "PUSSR_political_purge_campaign": {
+  "src": "c162a55994",
+  "text": "Campanha de expurgos políticos"
+ },
+ "PUSSR_civic_rating": {
+  "src": "fa350272cc",
+  "text": "Classificação cívica"
+ },
+ "PUSSR_new_constitution_draft": {
+  "src": "86603f6d66",
+  "text": "Novo projeto de Constituição"
+ },
+ "PUSSR_local_and_regional_elections": {
+  "src": "097842f7c6",
+  "text": "Eleições locais e regionais"
+ },
+ "PUSSR_conspiracy_against_stalin": {
+  "src": "7325102e73",
+  "text": "Conspiração contra Stalin"
+ },
+ "PUSSR_supreme_soviet_elections": {
+  "src": "91e943ffec",
+  "text": "Eleições para o Supremo Soviético"
+ },
+ "PUSSR_denounce_personality_cult": {
+  "src": "85fd376dac",
+  "text": "Condenar o culto à personalidade"
+ },
+ "PUSSR_civilian_control_of_nkvd": {
+  "src": "bc7725a9a8",
+  "text": "Controle civil da NKVD"
+ },
+ "PUSSR_adopt_new_constitution": {
+  "src": "bb5e93d400",
+  "text": "Adotar a nova Constituição da União"
+ },
+ "PUSSR_international_investments": {
+  "src": "35c9541932",
+  "text": "Investimentos da Internacional"
+ },
+ "PUSSR_international_investments_idea": {
+  "src": "35c9541932",
+  "text": "Investimentos da Internacional"
+ },
+ "PUSSR_international_investments_idea_desc": {
+  "src": "c69124621b",
+  "text": "Os recursos dos partidos irmãos vão para a nossa indústria."
+ },
+ "PUSSR_hq_unlocked_tt": {
+  "src": "52660763c0",
+  "text": "Desbloqueia a decisão §YCriar quartel-general da oposição§!."
+ },
+ "PUSSR_skip_stalin_constitution_tt": {
+  "src": "444892a570",
+  "text": "Stalin §Gpulará§! o foco §YConstituição stalinista§!."
+ },
+ "PUSSR_expand_nkvd_unlocked_tt": {
+  "src": "865529cd04",
+  "text": "Desbloqueia a decisão §Y$SOV_expand_nkvd_opposition$§!."
+ },
+ "PUSSR_nkvd_heads_civil_war_tt": {
+  "src": "ffefb00de4",
+  "text": "O chefe da NKVD passa para o lado da oposição em caso de guerra civil."
+ },
+ "PUSSR_nkvd_template_unlocked_tt": {
+  "src": "c366dd5e9b",
+  "text": "O modelo das divisões da NKVD pode ser §Yeditado e excluído§!."
+ },
+ "PUSSR_recruitment_unlocked_tt": {
+  "src": "fb82cec1f5",
+  "text": "Desbloqueia o §Yrecrutamento de estados§!."
+ },
+ "PUSSR_assassination_unlocked_tt": {
+  "src": "6f9143da58",
+  "text": "Desbloqueia a decisão §YEliminar Stalin§!."
+ },
+ "PUSSR_politburo_elections_unlocked_tt": {
+  "src": "7aaca64373",
+  "text": "Em §Y3§! dias, ocorrerão as §Yeleições para o Politburo§!."
+ },
+ "PUSSR_elections_every_4_years_tt": {
+  "src": "32c22006c9",
+  "text": "Depois disso, as eleições para o Politburo ocorrem a cada §Y4§! anos."
+ },
+ "PUSSR_destalinization_tt": {
+  "src": "39483ae242",
+  "text": "Inicia o evento §Y$pussr.30.t$§!."
+ },
+ "PUSSR_stalin_removed_tt": {
+  "src": "09f1b604ea",
+  "text": "Stalin foi afastado do poder"
+ },
+ "PUSSR_brigades_disbanded_tt": {
+  "src": "2406abb856",
+  "text": "As Brigadas Internacionais serão dissolvidas ao fim da guerra civil."
+ },
+ "PUSSR_new_power_established_tt": {
+  "src": "a46010ab89",
+  "text": "Stalin foi afastado do poder e não há guerra civil no país"
+ },
+ "PUSSR_leader_stays_tt": {
+  "src": "642deb295e",
+  "text": "O chefe de Estado não muda."
+ },
+ "PUSSR_paranoia_plus_15_tt": {
+  "src": "91f082fd1c",
+  "text": "Paranoia política: §R+15§!"
+ },
+ "PUSSR_paranoia_plus_1_tt": {
+  "src": "96b955a8a7",
+  "text": "Paranoia política: §R+1§!"
+ },
+ "PUSSR_paranoia_minus_25_tt": {
+  "src": "4b33f29cc8",
+  "text": "Paranoia política: §G-25§!"
+ },
+ "PUSSR_increase_army_support_small_tt": {
+  "src": "05aeca0a6f",
+  "text": "O apoio à oposição no exército pode aumentar."
+ },
+ "PUSSR_increase_navy_support_small_tt": {
+  "src": "c7d1f9a179",
+  "text": "O apoio à oposição na marinha pode aumentar."
+ },
+ "PUSSR_decrease_army_support_tt": {
+  "src": "6932f7be52",
+  "text": "Apoio à oposição no exército: §R-2%§!"
+ },
+ "PUSSR_decrease_navy_support_tt": {
+  "src": "82a5ed1a27",
+  "text": "Apoio à oposição na marinha: §R-2%§!"
+ },
+ "PUSSR_inspection_popular_support_tt": {
+  "src": "9295343537",
+  "text": "Apoio popular à oposição: §G+2%§!"
+ },
+ "PUSSR_inspection_army_support_tt": {
+  "src": "4c792f04ed",
+  "text": "Apoio à oposição no exército: §G+2%§!"
+ },
+ "PUSSR_inspection_navy_support_tt": {
+  "src": "ec8d520dc7",
+  "text": "Apoio à oposição na marinha: §G+2%§!"
+ },
+ "PUSSR_inspection_air_support_tt": {
+  "src": "d3b2293cae",
+  "text": "Apoio à oposição na força aérea: §G+2%§!"
+ },
+ "PUSSR_elections_stalin_dead_tt": {
+  "src": "3117c99fe3",
+  "text": "§Y[SOV.PUSSR_GetHeroName]§! torna-se o chefe de Estado"
+ },
+ "PUSSR_coup_not_started_tt": {
+  "src": "f8237af9e7",
+  "text": "As eleições para o Politburo ainda não ocorreram"
+ },
+ "PUSSR_has_hq_tt": {
+  "src": "e8eab22344",
+  "text": "O §Yquartel-general da oposição§! foi criado"
+ },
+ "PUSSR_has_recruited_nkvd_head_tt": {
+  "src": "f37cd73501",
+  "text": "O atual §Ychefe da NKVD§! foi recrutado pela oposição"
+ },
+ "PUSSR_hq_not_chosen_tt": {
+  "src": "aa5b6232ac",
+  "text": "Nenhum quartel-general está sendo criado em outra cidade (só pode haver um)"
+ },
+ "PUSSR_one_recruitment_at_a_time_tt": {
+  "src": "8a47e25e09",
+  "text": "Nenhum outro estado está sendo recrutado agora (um por vez)"
+ },
+ "PUSSR_one_exile_at_a_time_tt": {
+  "src": "174b054e0e",
+  "text": "Nenhum outro grupo está sendo exilado agora (um por vez)"
+ },
+ "PUSSR_state_no_opposition_yet_tt": {
+  "src": "7165e36a67",
+  "text": "O estado ainda não foi recrutado nem está sendo recrutado"
+ },
+ "PUSSR_state_no_terror_tt": {
+  "src": "e4ee0135a5",
+  "text": "Stalin não promoveu terror no estado"
+ },
+ "PUSSR_state_borders_opposition_tt": {
+  "src": "ce686d6b2f",
+  "text": "O estado faz fronteira com o quartel-general ou com estados recrutados"
+ },
+ "PUSSR_hq_marker_tt": {
+  "src": "f06c9f4d15",
+  "text": "O quartel-general da oposição já funciona"
+ },
+ "PUSSR_terror_marker_tt": {
+  "src": "7139a392c1",
+  "text": "Stalin promoveu terror no estado: não pode ser recrutado"
+ },
+ "PUSSR_opposition_category": {
+  "src": "cccae66350",
+  "text": "A oposição"
+ },
+ "PUSSR_create_hq_moscow": {
+  "src": "f631ecc0d2",
+  "text": "Criar quartel-general da oposição em Moscou"
+ },
+ "PUSSR_create_hq_leningrad": {
+  "src": "34d9a4d1f5",
+  "text": "Criar quartel-general da oposição em Leningrado"
+ },
+ "PUSSR_create_hq_tt": {
+  "src": "d5dc1ba638",
+  "text": "O §Yquartel-general da oposição§! começa a funcionar em §Y[FROM.GetName]§!."
+ },
+ "PUSSR_hq_marker": {
+  "src": "1f25a9cb68",
+  "text": "§WQuartel-general da oposição:§! [?PUSSR_hq_state.GetName]"
+ },
+ "PUSSR_hq_marker_desc": {
+  "src": "9e9ab5ef39",
+  "text": "É daqui que a oposição atua."
+ },
+ "PUSSR_recruit_state_red": {
+  "src": "43a4bac34a",
+  "text": "§WRecrutar estado§! [FROM.GetName] §W([FROM.GetPUSSRMacroRegion])§!"
+ },
+ "PUSSR_recruit_state_red_desc": {
+  "src": "0cff7e68be",
+  "text": "Apoiadores da oposição ocuparão cargos do Partido e dos sovietes no estado."
+ },
+ "PUSSR_recruit_state_yellow": {
+  "src": "43a4bac34a",
+  "text": "§WRecrutar estado§! [FROM.GetName] §W([FROM.GetPUSSRMacroRegion])§!"
+ },
+ "PUSSR_recruit_state_yellow_desc": {
+  "src": "0cff7e68be",
+  "text": "Apoiadores da oposição ocuparão cargos do Partido e dos sovietes no estado."
+ },
+ "PUSSR_recruit_state_green": {
+  "src": "43a4bac34a",
+  "text": "§WRecrutar estado§! [FROM.GetName] §W([FROM.GetPUSSRMacroRegion])§!"
+ },
+ "PUSSR_recruit_state_green_desc": {
+  "src": "0cff7e68be",
+  "text": "Apoiadores da oposição ocuparão cargos do Partido e dos sovietes no estado."
+ },
+ "PUSSR_recruit_state_blue": {
+  "src": "43a4bac34a",
+  "text": "§WRecrutar estado§! [FROM.GetName] §W([FROM.GetPUSSRMacroRegion])§!"
+ },
+ "PUSSR_recruit_state_blue_desc": {
+  "src": "0cff7e68be",
+  "text": "Apoiadores da oposição ocuparão cargos do Partido e dos sovietes no estado."
+ },
+ "PUSSR_recruit_state_tt": {
+  "src": "01aca099df",
+  "text": "§Y[FROM.GetName]§! passa ao controle da oposição."
+ },
+ "PUSSR_macro_none": {
+  "src": "1ddd66c4d1",
+  "text": "URSS"
+ },
+ "PUSSR_macro_ukraine": {
+  "src": "d7bc4faf38",
+  "text": "Ucrânia"
+ },
+ "PUSSR_macro_belarus": {
+  "src": "f95a43a1a4",
+  "text": "Bielorrússia"
+ },
+ "PUSSR_macro_great_russia": {
+  "src": "c9a21fedae",
+  "text": "Grande Rússia"
+ },
+ "PUSSR_macro_north": {
+  "src": "55bb1da33a",
+  "text": "Norte"
+ },
+ "PUSSR_macro_volga": {
+  "src": "e8e76a289b",
+  "text": "Região do Volga"
+ },
+ "PUSSR_macro_caucasus": {
+  "src": "4b015ca4f8",
+  "text": "Cáucaso"
+ },
+ "PUSSR_macro_urals": {
+  "src": "7e32b6e81a",
+  "text": "Urais"
+ },
+ "PUSSR_macro_siberia": {
+  "src": "8fef913055",
+  "text": "Sibéria"
+ },
+ "PUSSR_macro_steppe": {
+  "src": "1a5e299e0b",
+  "text": "Estepe"
+ },
+ "PUSSR_macro_far_east": {
+  "src": "37723e96ed",
+  "text": "Extremo Oriente"
+ },
+ "PUSSR_terror_ukraine": {
+  "src": "0b06952d5e",
+  "text": "Terror na Ucrânia"
+ },
+ "PUSSR_terror_ukraine_tt": {
+  "src": "448e00f5ba",
+  "text": "Um estado ainda livre (Ucrânia) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_belarus": {
+  "src": "c0a0d44e1d",
+  "text": "Terror na Bielorrússia"
+ },
+ "PUSSR_terror_belarus_tt": {
+  "src": "d0df759c7d",
+  "text": "Um estado ainda livre (Bielorrússia) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_great_russia": {
+  "src": "e515336c3b",
+  "text": "Terror na Grande Rússia"
+ },
+ "PUSSR_terror_great_russia_tt": {
+  "src": "fed327a687",
+  "text": "Um estado ainda livre (Grande Rússia) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_north": {
+  "src": "6c6575e05d",
+  "text": "Terror na região Norte"
+ },
+ "PUSSR_terror_north_tt": {
+  "src": "2936d4a19e",
+  "text": "Um estado ainda livre (Norte) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_volga": {
+  "src": "4427eb8eac",
+  "text": "Terror na região do Volga"
+ },
+ "PUSSR_terror_volga_tt": {
+  "src": "ee1f4a56e8",
+  "text": "Um estado ainda livre (Região do Volga) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_caucasus": {
+  "src": "df7a2bf41d",
+  "text": "Terror na região do Cáucaso"
+ },
+ "PUSSR_terror_caucasus_tt": {
+  "src": "763c8eb2eb",
+  "text": "Um estado ainda livre (Cáucaso) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_urals": {
+  "src": "e609aaafca",
+  "text": "Terror na região dos Urais"
+ },
+ "PUSSR_terror_urals_tt": {
+  "src": "27886f0299",
+  "text": "Um estado ainda livre (Urais) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_siberia": {
+  "src": "3a280d3682",
+  "text": "Terror na Sibéria"
+ },
+ "PUSSR_terror_siberia_tt": {
+  "src": "ba26eb5d1b",
+  "text": "Um estado ainda livre (Sibéria) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_steppe": {
+  "src": "38eb57d9dd",
+  "text": "Terror na Estepe"
+ },
+ "PUSSR_terror_steppe_tt": {
+  "src": "b96c65bb2f",
+  "text": "Um estado ainda livre (Estepe) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_far_east": {
+  "src": "510c629fba",
+  "text": "Terror na região do Extremo Oriente"
+ },
+ "PUSSR_terror_far_east_tt": {
+  "src": "f0cc88211d",
+  "text": "Um estado ainda livre (Extremo Oriente) não poderá mais ser recrutado."
+ },
+ "PUSSR_terror_marker": {
+  "src": "6a38e4d7ca",
+  "text": "§WTerror de Stalin:§! [FROM.GetName]"
+ },
+ "PUSSR_terror_marker_desc": {
+  "src": "711964d072",
+  "text": "A organização local do Partido foi destruída; os sobreviventes temem a própria sombra."
+ },
+ "PUSSR_trial_in_absentia_tt": {
+  "src": "98ec9a66e1",
+  "text": "Os principais réus estão no exílio: o julgamento ocorrerá sem eles."
+ },
+ "PUSSR_recruit_nkvd_head_tt": {
+  "src": "0033b9092f",
+  "text": "O chefe da NKVD foi §Grecrutado pela oposição§!."
+ },
+ "PUSSR_exile_zinovyevites": {
+  "src": "6bc9eafdc1",
+  "text": "Exilar secretamente os zinovievistas"
+ },
+ "PUSSR_exile_left": {
+  "src": "44373d1a6d",
+  "text": "Exilar secretamente a esquerda"
+ },
+ "PUSSR_exile_right": {
+  "src": "40daeccb0d",
+  "text": "Exilar secretamente a direita"
+ },
+ "PUSSR_assassinate_stalin": {
+  "src": "6976d62126",
+  "text": "Eliminar Stalin"
+ },
+ "PUSSR_paranoia_tooltip_beriya_lar": {
+  "src": "f64fccb13c",
+  "text": "$SOV_lavrenty_beriya$ (chefe de Estado): §R+2%§!"
+ },
+ "PUSSR_paranoia_tooltip_beriya": {
+  "src": "0d0a850b8c",
+  "text": "$SOV_lavrenty_beriya$ (chefe de Estado): §R+3%§!"
+ },
+ "PUSSR_politburo_elections_mission": {
+  "src": "2eec7a1e42",
+  "text": "Eleições para o Politburo"
+ },
+ "PUSSR_politburo_elections_mission_desc": {
+  "src": "51c28edca0",
+  "text": "O novo Supremo Soviético se reúne para eleger o Politburo e o chefe de Estado."
+ },
+ "PUSSR_inspection_in_the_administration": {
+  "src": "9609342b2c",
+  "text": "Inspeção na administração"
+ },
+ "PUSSR_inspection_in_the_army": {
+  "src": "a389236616",
+  "text": "Inspeção no exército"
+ },
+ "PUSSR_inspection_in_the_navy": {
+  "src": "b79d91a686",
+  "text": "Inspeção na marinha"
+ },
+ "PUSSR_inspection_in_the_airforce": {
+  "src": "63c33690ed",
+  "text": "Inspeção na força aérea"
+ },
+ "PUSSR_loosen_prohibitions_army": {
+  "src": "259b27bcc7",
+  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$: exército"
+ },
+ "PUSSR_loosen_prohibitions_navy": {
+  "src": "fb21577648",
+  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$: marinha"
+ },
+ "PUSSR_loosen_prohibitions_airforce": {
+  "src": "891d3bce76",
+  "text": "$SOV_loosen_prohibitions_in_military_academies_dec$: força aérea"
+ },
+ "PUSSR_paranoia_ended_90_days_tt": {
+  "src": "4cb40b97c9",
+  "text": "Passaram-se §Y90§! dias desde o fim da paranoia política"
+ },
+ "PUSSR_cost_army_xp_25_tooltip": {
+  "src": "c6ac9b40c2",
+  "text": "Custo da decisão: £army_experience §Y25§!"
+ },
+ "PUSSR_cost_navy_xp_25_tooltip": {
+  "src": "ad4faf132e",
+  "text": "Custo da decisão: £navy_experience §Y25§!"
+ },
+ "PUSSR_cost_air_xp_25_tooltip": {
+  "src": "a6fbb9d187",
+  "text": "Custo da decisão: £air_experience §Y25§!"
+ },
+ "pussr.1.t": {
+  "src": "6da5ab9cf1",
+  "text": "[SOV.PUSSR_GetHeroSurname]: acusação de atividade excessiva"
+ },
+ "pussr.1.a": {
+  "src": "311c16b82b",
+  "text": "O Partido não erra. Expurgo."
+ },
+ "pussr.1.b": {
+  "src": "8ae89a7bfe",
+  "text": "Isso é calúnia."
+ },
+ "pussr.1.c": {
+  "src": "06fc516aea",
+  "text": "O verdadeiro culpado é outro."
+ },
+ "pussr.3.t": {
+  "src": "e3741f2753",
+  "text": "O fim da oposição"
+ },
+ "pussr.3.d": {
+  "src": "2ba09b53ec",
+  "text": "Stalin restabeleceu o controle total sobre o país."
+ },
+ "pussr.5.t": {
+  "src": "d060384f22",
+  "text": "Stalin parte para o próximo foco"
+ },
+ "pussr.5.d": {
+  "src": "07049fcdbf",
+  "text": "Evento oculto: inicia a missão do próximo foco de Stalin."
+ },
+ "pussr.5.a": {
+  "src": "10333eadd9",
+  "text": "Entendido."
+ },
+ "pussr.31.a": {
+  "src": "10333eadd9",
+  "text": "Entendido."
+ },
+ "pussr.30.t": {
+  "src": "c1afc1ef17",
+  "text": "De-Stalinização"
+ },
+ "pussr.10.t": {
+  "src": "2eec7a1e42",
+  "text": "Eleições para o Politburo"
+ },
+ "pussr.10.a": {
+  "src": "b8dd632732",
+  "text": "A votação começa."
+ },
+ "pussr.14.b": {
+  "src": "9a09b59a8a",
+  "text": "Nikolay Bukharin"
+ },
+ "pussr.14.c": {
+  "src": "a73d719f93",
+  "text": "Lev Trotskij"
+ },
+ "pussr.11.t": {
+  "src": "ad981b4141",
+  "text": "O fim da era Stalin"
+ },
+ "pussr.11.t_stalin_dead": {
+  "src": "216ec4c6d2",
+  "text": "A União Soviética após Stalin"
+ },
+ "pussr.11.a": {
+  "src": "e000dd90bc",
+  "text": "Todo o poder aos sovietes!"
+ },
+ "pussr.12.t": {
+  "src": "f07372285c",
+  "text": "A segunda guerra civil"
+ },
+ "pussr.12.a": {
+  "src": "c5e65e50c4",
+  "text": "Defenderemos a escolha do povo soviético!"
+ },
+ "pussr.21.t": {
+  "src": "c7afb21854",
+  "text": "Primeiro julgamento de Moscou"
+ },
+ "pussr.21.a": {
+  "src": "1cbca94672",
+  "text": "O Partido se lembrará tanto dos que partiram quanto dos que ficaram."
+ },
+ "pussr.22.t": {
+  "src": "836f98562b",
+  "text": "Segundo julgamento de Moscou"
+ },
+ "pussr.22.a": {
+  "src": "1cbca94672",
+  "text": "O Partido se lembrará tanto dos que partiram quanto dos que ficaram."
+ },
+ "pussr.23.t": {
+  "src": "7406c9c9e2",
+  "text": "Terceiro julgamento de Moscou"
+ },
+ "pussr.23.a": {
+  "src": "1cbca94672",
+  "text": "O Partido se lembrará tanto dos que partiram quanto dos que ficaram."
+ },
+ "pussr.13.t": {
+  "src": "c421784d73",
+  "text": "Um país, um povo"
+ },
+ "pussr.13.a": {
+  "src": "e882f284f1",
+  "text": "É hora de curar as feridas da nossa pátria."
+ },
+ "pussr.16.t": {
+  "src": "a9bee72b53",
+  "text": "Apelo às brigadas revolucionárias internacionais"
+ },
+ "pussr.16.a": {
+  "src": "0d650748c4",
+  "text": "Isso deve ser incentivado."
+ },
+ "pussr.16.b": {
+  "src": "76ea40af12",
+  "text": "Isso precisa acabar!"
+ },
+ "pussr.16.c": {
+  "src": "567f9ae45b",
+  "text": "Ah, é assim."
+ },
+ "pussr.17.t": {
+  "src": "cb5cbdd8d9",
+  "text": "As Brigadas Internacionais chegam"
+ },
+ "pussr.17.a": {
+  "src": "031669e18a",
+  "text": "Bem-vindos"
+ },
+ "MAPMODE_PUSSR_OPPOSITION_MAP_MODE": {
+  "src": "cccae66350",
+  "text": "Oposição"
+ },
+ "MAPMODE_PUSSR_OPPOSITION_MAP_MODE_NAME": {
+  "src": "cccae66350",
+  "text": "Oposição"
+ },
+ "pussr_opposition_map_mode_tooltip": {
+  "src": "cccae66350",
+  "text": "Oposição"
+ },
+ "pussr_opposition_map_mode_tooltip_delayed": {
+  "src": "3066dcf291",
+  "text": "Mostra o território da oposição e os estados atingidos pelo terror de Stalin."
+ }
+}

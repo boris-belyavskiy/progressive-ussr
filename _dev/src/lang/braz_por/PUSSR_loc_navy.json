@@ -1,0 +1,62 @@
+{
+ "PUSSR_rebuild_the_far_eastern_fleet": {
+  "src": "0216c973bf",
+  "text": "Reconstruir a Frota do Pacífico"
+ },
+ "PUSSR_naval_projects_directorate": {
+  "src": "09239e4d8b",
+  "text": "Diretoria de Projetos Navais"
+ },
+ "PUSSR_floating_airfields_doctrine": {
+  "src": "3a9f8aa624",
+  "text": "Doutrina dos aeródromos flutuantes"
+ },
+ "PUSSR_tskb4_organization": {
+  "src": "4919c6bc06",
+  "text": "TsKB-4"
+ },
+ "PUSSR_mio_trait_carrier_specialists": {
+  "src": "185ceb912a",
+  "text": "Especialistas em porta-aviões"
+ },
+ "PUSSR_mio_trait_escort_series": {
+  "src": "c23dc9e0e4",
+  "text": "Construção em série de navios de escolta"
+ },
+ "PUSSR_navy_carrier_ns": {
+  "src": "1dd65becd0",
+  "text": "Marinha: porta-aviões"
+ },
+ "PUSSR_navy_surface_allowed_tt": {
+  "src": "6c244525dd",
+  "text": "O foco \"$SOV_submarine_warfare$\" não foi concluído ou a marinha foi diversificada"
+ },
+ "PUSSR_navy_submarine_allowed_tt": {
+  "src": "8addb2d8bb",
+  "text": "O foco \"$SOV_surface_warfare$\" não foi concluído ou a marinha foi diversificada"
+ },
+ "PUSSR_carrier_deck_3_tt": {
+  "src": "bcaae0cdee",
+  "text": "Tecnologia §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!) pesquisada"
+ },
+ "PUSSR_navy_category": {
+  "src": "4d144b2254",
+  "text": "Marinha"
+ },
+ "PUSSR_diversify_navy": {
+  "src": "958464b537",
+  "text": "Diversificar a marinha"
+ },
+ "PUSSR_cost_navy_xp_50_pp_50_tooltip": {
+  "src": "4360d4a85b",
+  "text": "Custo da decisão: £pol_power  §Y50§! £navy_experience  §Y50§!"
+ },
+ "PUSSR_pacific_expansion": {
+  "src": "727bbee0d6",
+  "text": "Expansão no Pacífico"
+ },
+ "SOV_PUSSR_alexey_krylov": {
+  "src": "39d80269d5",
+  "text": "Aleksey Krylov"
+ }
+}

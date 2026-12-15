@@ -1,0 +1,146 @@
+{
+ "PUSSR_society_of_solidarity": {
+  "src": "fa7a4861eb",
+  "text": "Sociedade de Solidariedade"
+ },
+ "PUSSR_gender_equality": {
+  "src": "0928910552",
+  "text": "Igualdade de gênero"
+ },
+ "PUSSR_democratise_trade_unions": {
+  "src": "1d31a9a152",
+  "text": "Democratização dos sindicatos"
+ },
+ "PUSSR_fight_ethnic_discrimination": {
+  "src": "51e4dcebd1",
+  "text": "Combate à discriminação étnica"
+ },
+ "PUSSR_humanities_education_reform": {
+  "src": "743d8d396e",
+  "text": "Reforma da educação em humanidades"
+ },
+ "PUSSR_freedom_of_conscience": {
+  "src": "8783a7ec48",
+  "text": "Liberdade de consciência"
+ },
+ "PUSSR_freedom_of_the_press": {
+  "src": "2bf262cead",
+  "text": "Liberdade de imprensa"
+ },
+ "PUSSR_cultural_hegemony": {
+  "src": "3c987e81e7",
+  "text": "Luta pela hegemonia cultural"
+ },
+ "PUSSR_factory_committees_law": {
+  "src": "b6dd235b56",
+  "text": "Lei dos comitês de fábrica"
+ },
+ "PUSSR_soviet_solidarity": {
+  "src": "b47e6209a4",
+  "text": "Solidariedade soviética"
+ },
+ "PUSSR_solidarity_intro": {
+  "src": "fa7d0bb9d7",
+  "text": "O espírito nacional §Y$PUSSR_soviet_solidarity$§! será alterado em:"
+ },
+ "PUSSR_solidarity_unions_tt": {
+  "src": "68bf4247cf",
+  "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Eficiência máxima de produção: §G+5%§!"
+ },
+ "PUSSR_solidarity_hegemony_tt": {
+  "src": "78ee2e82bd",
+  "text": "$PUSSR_solidarity_intro$\nEspaços para agentes: §G+1§!"
+ },
+ "PUSSR_equality_plan_tt": {
+  "src": "857b24f8b5",
+  "text": "$SOV_modify_fyp_ns_intro$\n£prod_eff Crescimento da eficiência de produção: §G+5%§!"
+ },
+ "PUSSR_union_organizer": {
+  "src": "c4b2026d04",
+  "text": "Organizador sindical"
+ },
+ "PUSSR_union_tomsky_needed": {
+  "src": "8045e56332",
+  "text": "§Y$SOV_mikhail_tomsky$§! foi contratado como conselheiro"
+ },
+ "PUSSR_union_smirnov_needed": {
+  "src": "3e258c8f33",
+  "text": "Sem Tomsky: §Y$SOV_ivan_smirnov$§! foi contratado como conselheiro"
+ },
+ "PUSSR_union_voznesensky_needed": {
+  "src": "253c1083cf",
+  "text": "Sem Tomsky e Smirnov: §Y$SOV_nikolay_voznesensky$§! foi contratado como conselheiro"
+ },
+ "PUSSR_union_nobody_left": {
+  "src": "c8198184d8",
+  "text": "§RNão restou nem Tomsky, nem Smirnov, nem Voznesensky§!"
+ },
+ "PUSSR_cultural_integration": {
+  "src": "acf23c10d8",
+  "text": "Integração cultural soviética"
+ },
+ "PUSSR_cultural_integration_unlocked_tt": {
+  "src": "117e977268",
+  "text": "Desbloqueia a política de ocupação §Y$PUSSR_cultural_integration$§!"
+ },
+ "PUSSR_hegemony_opinion_tt": {
+  "src": "04bc19cc94",
+  "text": "Todos os países: opinião sobre nós §G+40§!"
+ },
+ "PUSSR_cultural_hegemony_opinion": {
+  "src": "4aa7dee230",
+  "text": "Hegemonia cultural da URSS"
+ },
+ "PUSSR_party_management_reform": {
+  "src": "397886f43f",
+  "text": "Reforma da gestão do Partido"
+ },
+ "PUSSR_wartime_protocols": {
+  "src": "02cff864b8",
+  "text": "Protocolos de trabalho em tempo de guerra"
+ },
+ "PUSSR_open_sessions": {
+  "src": "da675f66ca",
+  "text": "Instituir sessões abertas regulares"
+ },
+ "PUSSR_secretary_intro": {
+  "src": "b89eb1506d",
+  "text": "O traço do personagem principal §Y$PUSSR_secretary_for_political_work$§! será alterado em:"
+ },
+ "PUSSR_secretary_4_tt": {
+  "src": "ce6a6ec1d7",
+  "text": "$PUSSR_secretary_intro$\n$MODIFIER_STABILITY_WEEKLY$: §G+0,1%§!"
+ },
+ "PUSSR_secretary_peace_tt": {
+  "src": "92081bdb81",
+  "text": "Custo das exigências na conferência de paz: §G-10%§!"
+ },
+ "PUSSR_party_campaigns_4_tt": {
+  "src": "df41158ab1",
+  "text": "Campanhas do Politburo realizadas: §Y[?PUSSR_party_campaigns_done]§! de §Y4§!"
+ },
+ "PUSSR_party_campaigns_8_tt": {
+  "src": "3ae1180fb4",
+  "text": "Campanhas do Politburo realizadas: §Y[?PUSSR_party_campaigns_done]§! de §Y8§!"
+ },
+ "PUSSR_propaganda_regional_complaints": {
+  "src": "6f18919901",
+  "text": "O Politburo responde aos pedidos nas regiões"
+ },
+ "PUSSR_propaganda_regional_complaints_desc": {
+  "src": "f92207fc7e",
+  "text": "Membros do Politburo visitam as fábricas e respondem pessoalmente aos pedidos dos operários."
+ },
+ "PUSSR_propaganda_army_review": {
+  "src": "856ff783cf",
+  "text": "O Politburo passa as tropas em revista"
+ },
+ "PUSSR_propaganda_army_review_desc": {
+  "src": "c76104dadb",
+  "text": "Membros do Politburo visitam as unidades e conversam com os soldados."
+ },
+ "PUSSR_propaganda_ministry_disputes": {
+  "src": "f733f6af62",
+  "text": "O Politburo organiza o trabalho dos ministérios"
+ }
+}

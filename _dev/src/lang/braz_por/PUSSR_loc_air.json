@@ -1,0 +1,34 @@
+{
+ "PUSSR_air_line_production": {
+  "src": "5c8cf83fef",
+  "text": "§YTodos os tipos de aeronaves§!: £production_cost custo de produção: §G-10%§!"
+ },
+ "PUSSR_air_production_ns": {
+  "src": "b53516191b",
+  "text": "Custo de produção de aeronaves"
+ },
+ "PUSSR_five_national_academies_tt": {
+  "src": "cb5883adea",
+  "text": "Foram construídas pelo menos §Y5§! academias de ciências nacionais"
+ },
+ "PUSSR_air_ground_support_allowed_tt": {
+  "src": "235b216a31",
+  "text": "O foco \"$SOV_long_range_aircraft$\" não foi concluído ou a força aérea foi diversificada"
+ },
+ "PUSSR_air_long_range_allowed_tt": {
+  "src": "4968b87737",
+  "text": "O foco \"$SOV_ground_support$\" não foi concluído ou a força aérea foi diversificada"
+ },
+ "PUSSR_air_category": {
+  "src": "f938622f07",
+  "text": "Força aérea"
+ },
+ "PUSSR_diversify_air_force": {
+  "src": "ab74582292",
+  "text": "Diversificar a força aérea"
+ },
+ "PUSSR_cost_air_xp_50_pp_50_tooltip": {
+  "src": "7e9ef2d006",
+  "text": "Custo da decisão: £pol_power  §Y50§! £air_experience  §Y50§!"
+ }
+}
