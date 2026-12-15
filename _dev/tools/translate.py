@@ -54,6 +54,8 @@ DATA_KEYS = re.compile(r'^PUSSR_(?:ch_\w+|key_\d+|key_lang_to_(?:native|lat)|key
 # localisation has (RU_LOCKEYS_l_russian.yml). The text of any other language must not have them (14.12.2026).
 RU_ONLY = re.compile(r'Get\w*Ru\w*\]$')
 REPLACE_MODULE = 'PUSSR_replace'  # the pseudo source of the texts of the game that the mod writes again (see source())
+LABEL = {'german': 'DE', 'french': 'FR', 'spanish': 'ES', 'polish': 'PL', 'braz_por': 'PT', 'japanese': 'JA', 'korean': 'KO',
+         'simp_chinese': 'ZH'}  # the label of the translated text in the portions of the readers (portions)
 
 
 def source():
@@ -245,18 +247,19 @@ def cmd_start(a):
 
 def cmd_todo(a):
     need_lang(a.lang)
-    rows = [r for r in state(a.lang) if r[5] in ('stale', 'missing') and pick(r[0], a.module)]
+    rows = [r for r in state(a.lang) if r[5] in ('stale', 'missing') and pick(r[0], a.module)
+            and (not a.max_len or len(r[2]) <= a.max_len)]
     batch = rows[a.offset:a.offset + a.limit]
-    text = (f'# {a.lang}: осталось {len(rows)}' + (f' в модулях «{a.module}»' if a.module else '')
-            + (f'; начиная с {a.offset}-й' if a.offset else '')
-            + f'; показано {len(batch)}. Ответ — файл JSON вида {{"КЛЮЧ": "перевод"}} для команды put.\n'
-            + json.dumps([{'key': key, 'ru': ru, 'en': en} for _m, key, ru, en, _t, _s in batch], ensure_ascii=False, indent=1))
-    if a.out:  # a portion for a translator: a file of its own (--offset N --limit M cuts the same list every time)
+    head = (f'# {a.lang}: осталось {len(rows)}' + (f' в модулях «{a.module}»' if a.module else '')
+            + (f', русских до {a.max_len} знаков' if a.max_len else '') + (f'; начиная с {a.offset}-й' if a.offset else '')
+            + f'; показано {len(batch)}. Ответ — файл JSON вида {{"КЛЮЧ": "перевод"}} для команды put.')
+    body = json.dumps([{'key': key, 'ru': ru, 'en': en} for _m, key, ru, en, _t, _s in batch], ensure_ascii=False, indent=1)
+    if a.out:  # a portion for a translator: a file of pure JSON (--offset N --limit M cuts the same list every time)
         with open(a.out, 'w', encoding='utf-8', newline='\n') as fh:
-            fh.write(text + '\n')
-        print(f'записано: {a.out} ({len(batch)} строк из {len(rows)})')
+            fh.write(body + '\n')
+        print(f'{head}\nзаписано: {a.out} ({len(batch)} строк из {len(rows)})')
     else:
-        print(text)
+        print(head + '\n' + body)
 
 
 def cmd_put(a):
@@ -278,6 +281,11 @@ def cmd_put(a):
             bad.append(f'{key}: {why}')
             continue
         changed[module][key] = {'src': digest(ru), 'text': text}
+    if a.check:  # a trial: what would be accepted, nothing written (a translator checks his answer so)
+        print(f'пробный приём: принято бы {sum(len(v) for v in changed.values())}; отклонено {len(bad)}; ничего не записано')
+        for line in bad:
+            print('  НЕ ПРИНЯЛ БЫ ' + line)
+        raise SystemExit(1 if bad else 0)
     for module, items in changed.items():
         data = load(a.lang, module)
         data.update(items)
@@ -327,7 +335,30 @@ def cmd_check(_a):
         raise SystemExit(1)
 
 
-NUMBER = re.compile(r'\d+(?:[.,]\d+)?')
+def cmd_portions(a):
+    """Portions for the readers of a finished translation: the key with the Russian, the translated and the English text of
+    every accepted row, cut into `count` files of about the same size (read_1.txt ...) in the folder `--out`."""
+    need_lang(a.lang)
+    os.makedirs(a.out, exist_ok=True)
+    rows = [r for r in state(a.lang) if r[5] == 'done']
+    size = lambda r: len(r[2]) + len(r[3]) + len(r[4]) + 30  # noqa: E731
+    goal = sum(size(r) for r in rows) / a.count
+    parts, cur, acc = [], [], 0
+    for r in rows:
+        cur.append(r)
+        acc += size(r)
+        if acc >= goal and len(parts) < a.count - 1:
+            parts.append(cur)
+            cur, acc = [], 0
+    parts.append(cur)
+    esc = lambda s: s.replace('\n', '\\n').replace('"', '\\"')  # noqa: E731
+    for i, part in enumerate(parts, 1):
+        path = os.path.join(a.out, f'read_{i}.txt')
+        with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(f'# Порция {i} из {len(parts)}: {len(part)} ключей, язык {a.lang}\n\n')
+            for _m, key, ru, en, text, _s in part:
+                fh.write(f'## {key}\nRU: {esc(ru)}\n{LABEL.get(a.lang, a.lang[:2].upper())}: {esc(text)}\nEN: {esc(en)}\n\n')
+        print(f'{path}: {len(part)} ключей, {sum(size(r) for r in part)} знаков')
 
 
 def numbers_of(text):
@@ -785,14 +816,21 @@ def main():
             p.add_argument('--module', help='a source file: economy, army ... ; PUSSR_loc - the first one alone')
             p.add_argument('--limit', type=int, default=60)
             p.add_argument('--offset', type=int, default=0, help='skip this many rows of the list (to cut portions for several translators)')
-            p.add_argument('--out', help='write the portion to this file (UTF-8) instead of printing it')
+            p.add_argument('--out', help='write the portion as pure JSON to this file (UTF-8; a temporary folder of the session, '
+                                         'never the folder of the code) instead of printing it')
+            p.add_argument('--max-len', type=int, default=0, help='only the rows whose Russian text is not longer than this (the short names)')
         if name == 'put':
             p.add_argument('file')
+            p.add_argument('--check', action='store_true', help='a trial: say what would be refused, write nothing')
         if name == 'vanilla':
             p.add_argument('phrase')
             p.add_argument('--limit', type=int, default=12)
     sub.add_parser('check')
     sub.add_parser('numbers', help='the numbers of the accepted translations of a language against the Russian text').add_argument('lang')
+    s = sub.add_parser('portions', help='portions RU / translation / EN for the readers of a finished translation')
+    s.add_argument('lang')
+    s.add_argument('count', type=int, help='how many files')
+    s.add_argument('--out', required=True, help='a folder for read_1.txt ...')
     s = sub.add_parser('audit', help='the English text against the Russian one (built files)')
     s.add_argument('--portions', type=float, help='cut into portions of about this many thousand signs (RU + EN)')
     s.add_argument('--dump', type=int, help='the text of this portion (with --portions N: the same cut)')
@@ -808,7 +846,7 @@ def main():
     s.add_argument('--width', type=int, default=200, help='signs of a text with --verbose')
     a = ap.parse_args()
     {'status': cmd_status, 'start': cmd_start, 'todo': cmd_todo, 'put': cmd_put, 'vanilla': cmd_vanilla,
-     'check': cmd_check, 'numbers': cmd_numbers, 'audit': cmd_audit}[a.cmd](a)
+     'check': cmd_check, 'numbers': cmd_numbers, 'portions': cmd_portions, 'audit': cmd_audit}[a.cmd](a)
 
 
 if __name__ == '__main__':

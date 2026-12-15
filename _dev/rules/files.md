@@ -65,9 +65,13 @@
   `common/scripted_effects/PUSSR_generated_effects.txt`, `common/scripted_localisation/PUSSR_generated_scripted_loc.txt`,
   `common/decisions/PUSSR_generated_decisions.txt` — вербовка по зонам, террор по макрорегионам, метки на карте,
   строка «Территория оппозиции», копии девяти ванильных миссий «Сталин проводит свой фокус».
-- Из `PUSSR_identity.py`: `interface/PUSSR_identity.gui`, `common/scripted_guis/PUSSR_identity_scripted_gui.txt`,
+- Из `PUSSR_identity.py`: `interface/PUSSR_identity.gui` (три окна: образ, `PUSSR_name_window`, `PUSSR_name_window_ext` для языков с числом раскладки от 3, пока это немецкий),
+  `common/scripted_guis/PUSSR_identity_scripted_gui.txt` (два скриптовых окна имени, 14.12.2026),
   `common/scripted_localisation/PUSSR_generated_name_loc.txt`, `interface/PUSSR_portraits.gfx`,
   `interface/PUSSR_goals.gfx`, `interface/PUSSR_decisions.gfx`, `interface/PUSSR_identity.gfx`.
+- Для каждого начатого языка (`translate.py start`, 14.12.2026): `localisation/<язык>/PUSSR_l_<язык>.yml` (`make_loc.py`) и
+  `localisation/<язык>/replace/PUSSR_vanilla_fixes_l_<язык>.yml` (`build.py`: две подмены описаний экрана 1939 года,
+  `SOV_BLITZKRIEG_DESC` и `SPAIN_BLITZKRIEG_DESC`; перевод или английский текст).
 - Из `PUSSR_diplomacy.py` и `PUSSR_decisions_diplomacy.txt` (блоки слотов вкладки «Коминтерн», 09.12.2026):
   `common/decisions/PUSSR_diplomacy_generated_decisions.txt`, `common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt`,
   `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`, `interface/PUSSR_diplomacy_generated.gui`.

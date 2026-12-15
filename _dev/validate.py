@@ -781,6 +781,11 @@ def check_identity(own_text):
             if not re.search(r'(?m)^ %s:\d* "%s"\s*$' % (key, re.escape(value)), yml):
                 err(f'identity: localisation/{lang}/PUSSR_l_{lang}.yml has no {key}: "{value}" (the keyboard of the language) - '
                     'run make_loc.py')
+    # a language that has its own letters (Д-361) and is already translated, but has no layout yet: its players cannot type them
+    for lang in ID.RESERVED_CODES:
+        if lang in TR.started() and ID.NATIVE_LAYOUT.get(lang, 0) == 0 and any(r[5] == 'done' for r in TR.state(lang)):
+            warn(f'identity: the language {lang} has translated texts but no keyboard layout of its own (NATIVE_LAYOUT): its alias window is '
+                 'Latin only until its pack of the keyboard (Д-361)')
     opening = re.search(r'(?ms)^PUSSR_open_name_window_effect = \{.*?^\}\n', own_text)
     code = '\n'.join(ln.split('#')[0] for ln in (opening.group(0) if opening else '').splitlines())
     reset, meta, flag = (code.find(s) for s in ('set_variable = { PUSSR_kb_native = 0 }', 'meta_effect',
