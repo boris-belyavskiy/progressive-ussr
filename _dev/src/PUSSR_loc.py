@@ -115,10 +115,9 @@ SECTIONS = [
         ('PUSSR_kb_first_text', '[SOV.PUSSR_KbFirst]', '[SOV.PUSSR_KbFirst]'),
         ('PUSSR_kb_last_text', '[SOV.PUSSR_KbLast]', '[SOV.PUSSR_KbLast]'),
         ('PUSSR_name_preview', 'В игре: §Y' + HERO + '§!', 'In the game: §Y' + HERO + '§!'),
-        ('PUSSR_key_lang_to_cyr', 'РУС', 'РУС'),
-        ('PUSSR_key_lang_to_lat', 'ENG', 'ENG'),
-        ('PUSSR_key_lang_tt', 'Сменить раскладку: латиница или кириллица',
-         'Switch the layout: Latin or Cyrillic'),
+        ('PUSSR_key_lang_to_native', 'РУС', 'РУС'),   # data of the keyboard: ID.lang_data (German: DE)
+        ('PUSSR_key_lang_to_lat', 'ENG', 'ENG'),      # data of the keyboard: ID.lang_data (German: EN)
+        ('PUSSR_key_lang_tt', 'Сменить раскладку клавиатуры', 'Switch the keyboard layout'),
         ('PUSSR_key_caps', 'Аа', 'Aa'),
         ('PUSSR_key_caps_tt', 'Сделать следующую букву заглавной или строчной',
          'Make the next letter uppercase or lowercase'),

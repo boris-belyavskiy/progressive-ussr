@@ -94,7 +94,8 @@ PUSSR_has_look_3 = {
 	has_country_flag = PUSSR_look_3
 }
 
-# COUNTRY scope. The keyboard of the alias window shows the Latin layout (otherwise the Cyrillic one).
+# COUNTRY scope. The keys of the alias window that are the same in every Latin layout (QWERTY, QWERTZ): the shown layout is
+# not the Cyrillic one.
 PUSSR_kb_is_latin = {
 	NOT = { check_variable = { PUSSR_kb_lang = 2 } }
 }

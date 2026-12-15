@@ -7,15 +7,21 @@ through scripted localisation, one tiny "letter N of the name" text per position
     [SOV.PUSSR_GetHeroName]     first name + surname ("Traveller" until something is typed)
     [SOV.PUSSR_GetHeroSurname]  surname only (first name if there is no surname)
 
-Letter codes: Latin 1..26, Cyrillic 31..63, +100 = capital letter; 90 space, 91 hyphen, 92 apostrophe.
+Letter codes: Latin 1..26, German 27..30 (a-umlaut, o-umlaut, u-umlaut, sharp s), Cyrillic 31..63, +100 = capital letter;
+90 space, 91 hyphen, 92 apostrophe. The codes 64..89 are kept for the letters of the other languages (the author, 14
+December 2026: French 64..74, Spanish 75..79, Polish 80..87, Portuguese 88..89), see RESERVED_CODES.
 
-The keyboard always has the Latin layout and, if the language of the game has an alphabet of its own, that alphabet too
-(the author, 14 December 2026: English - Latin only, Russian - Latin and Cyrillic). Scripts do not know the language of
-the game, its localisation does: the string PUSSR_kb_native_id is the number of the layout of the language (NATIVE_LAYOUT),
-and PUSSR_open_name_window_effect reads it into the variable PUSSR_kb_native through meta_effect.
+The keyboard always has the Latin layout (QWERTY) and, if the language of the game has a layout of its own, that layout
+too, and a button switches between the two (the author, 14 December 2026: English - Latin only, Russian - Russian first,
+Latin second; German - German first (QWERTZ and a row of a-umlaut, o-umlaut, u-umlaut, sharp s), English QWERTY second).
+Scripts do not know the language of the game, its localisation does: the string PUSSR_kb_native_id is the number of the
+layout of the language (NATIVE_LAYOUT), and PUSSR_open_name_window_effect reads it into the variable PUSSR_kb_native
+through meta_effect. The variable PUSSR_kb_lang is the number of the layout shown now: 1 English QWERTY, 2 Russian
+(JCUKEN), 3 German (QWERTZ + the row). A game with a layout of its own that has a row of letters (3) gets the taller
+window PUSSR_name_window_ext; the Russian and the English game keep PUSSR_name_window.
 
 This module is the single source for the alphabet; _dev/build.py turns it into
-    interface/PUSSR_identity.gui                                   the two windows
+    interface/PUSSR_identity.gui                                   the windows
     common/scripted_guis/PUSSR_identity_scripted_gui.txt           what their buttons do
     common/scripted_localisation/PUSSR_generated_name_loc.txt      the letters of the name
 and _dev/src/PUSSR_loc.py takes the letter texts from name_loc_rows().
@@ -30,14 +36,25 @@ MAX_FIRST, MAX_LAST = 12, 14      # longest first name / surname, letters
 LOOKS = ('male', 'female', 'robot')   # PUSSR_look = 1, 2, 3 (country flags PUSSR_look_1 ...)
 
 # The layout that a language of the game adds to the Latin one = the number in LAYOUTS (below): 0 - Latin only. The value
-# of a language goes into the string PUSSR_kb_native_id of its localisation. Only Russian and English have files of the
-# mod so far; what the game shows in a language without one is not checked (rules/translations.md, "Не проверено").
-# The keyboard has a second layout only where the number is exactly 2, so any other result is Latin only.
-NATIVE_LAYOUT = {'russian': 2, 'english': 0}
+# of a language goes into the string PUSSR_kb_native_id of its localisation (lang_data). The languages that are not here
+# have 0: one Latin keyboard, like English. Only Russian, English and German have layouts so far; the numbers 4..7 are kept
+# for French, Spanish, Polish and Portuguese (Д-361). What the game shows in a language without a file of the mod is not
+# checked (rules/translations.md).
+NATIVE_LAYOUT = {'russian': 2, 'english': 0, 'german': 3}
+NATIVE_WINDOW_EXT_FROM = 3        # the layouts from this number have a row of letters: the taller window
+# The labels of the two buttons that switch the layout (to the layout of the language / to English QWERTY). Russian and
+# English have theirs in PUSSR_loc.py; a language that is not here has the English ones.
+LANG_BUTTONS = {'german': ('DE', 'EN')}
+# Codes kept for the letters of the other languages (not built until their languages have a keyboard).
+RESERVED_CODES = {'french': (64, 74), 'spanish': (75, 79), 'polish': (80, 87), 'braz_por': (88, 89)}
+
+GERMAN = 'ÄÖÜß'                   # sharp s has no capital in the fonts of the game: it stays itself
 
 LETTERS = {}                      # code -> capital letter
 for _n, _c in enumerate(LATIN):
     LETTERS[1 + _n] = _c
+for _n, _c in enumerate(GERMAN):
+    LETTERS[27 + _n] = _c
 for _n, _c in enumerate(CYRILLIC):
     LETTERS[31 + _n] = _c
 
@@ -62,6 +79,7 @@ def name_loc_rows():
     """(key, russian, english) rows: the letters and the formats that glue them into a name."""
     rows = [('PUSSR_ch_none', '', ''),
             ('PUSSR_kb_native_id', str(NATIVE_LAYOUT['russian']), str(NATIVE_LAYOUT['english']))]  # not text: the layout number
+    # (the other languages: lang_data)
     for code, ch in sorted(LETTERS.items()):
         latin = TRANSLIT.get(ch, ch)                            # a Latin letter stays itself
         rows.append(('PUSSR_ch_%d' % code, ch.lower(), latin.lower()))
@@ -83,6 +101,18 @@ def name_loc_rows():
         ('PUSSR_kb_last_typing', last + '§Y_§!', last + '§Y_§!'),
     ]
     return rows
+
+
+def lang_data(lang):
+    """{key: text} of the keys that are data of the keyboard, not text to translate, where the file of this language differs from
+    the English column: the number of its layout and the labels of the two switch buttons. Everything else of the keyboard
+    (the letters of the name, the labels of the keys) is the English column: a Cyrillic letter of the name is written in Latin
+    in every game but the Russian one (Д-362), and a letter with an umlaut is itself. translate.py gives these keys to the file
+    of the language; make_loc.py writes them."""
+    data = {'PUSSR_kb_native_id': str(NATIVE_LAYOUT.get(lang, 0))}
+    if lang in LANG_BUTTONS:
+        data['PUSSR_key_lang_to_native'], data['PUSSR_key_lang_to_lat'] = LANG_BUTTONS[lang]
+    return data
 
 
 # ---------------------------------------------------------------- the presets
@@ -163,14 +193,20 @@ def gen_name_scripted_loc():
 KEY_W, KEY_H, KEY_GAP = 38, 36, 4
 NAME_W, NAME_H = 600, 426
 LOOK_W, LOOK_H = 600, 400
-# One alphabet at a time, in the standard keyboard layouts; a button switches between them
-# (PUSSR_kb_lang: 1 Latin / QWERTY, 2 Cyrillic / JCUKEN). Only the layouts that the language of the game allows are offered
-# (NATIVE_LAYOUT above): Latin always, Cyrillic in the Russian game.
+# One layout at a time, in the standard keyboard layouts; a button switches between them
+# (PUSSR_kb_lang: 1 Latin / QWERTY, 2 Cyrillic / JCUKEN, 3 German / QWERTZ and the row of umlauts). Only the layouts that the
+# language of the game allows are offered (NATIVE_LAYOUT above): QWERTY always, the layout of the language as the second one.
 LAYOUTS = {
     1: ('QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'),
     2: ('ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮЁ'),
+    3: ('QWERTZUIOP', 'ASDFGHJKL', 'YXCVBNM', GERMAN),
 }
-ROW_SHIFT = (0, 21, 63)           # the rows are staggered like on a real keyboard
+# The windows and the layouts they offer. A layout with a fourth row makes the window taller (by one row of keys), so the
+# games that have one get their own window and the others keep the old one: the window by the number of the layout of the
+# language (PUSSR_kb_native < NATIVE_WINDOW_EXT_FROM: the first, otherwise the second); the height does not depend on the layout
+# shown now, so it does not jump.
+NAME_WINDOWS = (('PUSSR_name_window', (1, 2)), ('PUSSR_name_window_ext', (1, 3)))
+ROW_SHIFT = (0, 21, 63, 126)      # the rows are staggered like on a real keyboard; the fourth is centred
 KEYS_Y = 178
 CODE_OF = {ch: code for code, ch in LETTERS.items()}
 
@@ -213,16 +249,41 @@ def _window(name, w, h, body):
             % (name, -w // 2, -h // 2, w, h)) + body + '\t}\n'
 
 
-def key_positions():
-    """[(code, x, y, layout)] of every letter key of the alias window."""
-    out = []
+def key_positions(layouts):
+    """[(button, code, x, y, layouts)] of every letter key of an alias window that offers these layouts. A letter on the same
+    place in several layouts is one button (visible in all of them); a letter on another place (Y and Z of QWERTZ) is a
+    button of its own: key_<code> for the first place, key_<code>_2 for the second."""
+    where, order = {}, []
     step = KEY_W + KEY_GAP
-    for lang, rows in LAYOUTS.items():
+    for lang in layouts:
+        rows = LAYOUTS[lang]
         x0 = (NAME_W - (len(rows[0]) * step - KEY_GAP)) // 2
         for r, row in enumerate(rows):
             for n, ch in enumerate(row):
-                out.append((CODE_OF[ch], x0 + ROW_SHIFT[r] + n * step, KEYS_Y + r * (KEY_H + 2), lang))
+                spot = (CODE_OF[ch], x0 + ROW_SHIFT[r] + n * step, KEYS_Y + r * (KEY_H + 2))
+                if spot not in where:
+                    where[spot] = []
+                    order.append(spot)
+                where[spot].append(lang)
+    out, seen = [], {}
+    for spot in order:
+        code = spot[0]
+        seen[code] = seen.get(code, 0) + 1
+        button = 'key_%d' % code if seen[code] == 1 else 'key_%d_%d' % (code, seen[code])
+        out.append((button, code, spot[1], spot[2], tuple(where[spot])))
     return out
+
+
+def key_visible(button_layouts, layouts):
+    """The condition under which a key of an alias window that offers these layouts is visible."""
+    latin = {n for n in layouts if n != 2}
+    if set(button_layouts) == latin:
+        return 'PUSSR_kb_is_latin = yes'
+    if set(button_layouts) == {2}:
+        return 'NOT = { PUSSR_kb_is_latin = yes }'
+    if len(button_layouts) == 1:
+        return 'check_variable = { PUSSR_kb_lang = %d }' % button_layouts[0]
+    raise SystemExit(f'PUSSR_identity.py: a key in the layouts {button_layouts} of the window {layouts} has no condition')
 
 
 def gen_gui():
@@ -237,32 +298,36 @@ def gen_gui():
     body += _button('look_done', (LOOK_W - 123) // 2, 348, 'GFX_button_123x34', 'PUSSR_identity_done')
     look = _window('PUSSR_look_window', LOOK_W, LOOK_H, body)
 
-    # --- the alias
-    body = _text('name_title', 20, 16, 'PUSSR_name_title', NAME_W - 40, 'hoi_24header', 'center', 30)
-    body += _text('name_hint', 30, 50, 'PUSSR_name_hint', NAME_W - 60, 'hoi_16mbs', 'center', 40)
-    for field, x, label in (('first', 40, 'PUSSR_name_first_label'), ('last', 330, 'PUSSR_name_last_label')):
-        body += _text('label_' + field, x, 92, label, 230, 'hoi_16mbs')
-        body += _button('field_' + field, x, 112, 'GFX_PUSSR_field', tooltip='PUSSR_name_field_tt')
-        body += _icon('field_%s_active' % field, x, 112, 'GFX_PUSSR_field_active')
-        body += _text('text_' + field, x + 8, 117, 'PUSSR_kb_%s_text' % field, 216)
-    body += _text('name_preview', 30, 150, 'PUSSR_name_preview', NAME_W - 60, 'hoi_18mbs', 'center')
-    for code, x, y, lang in key_positions():
-        body += _button('key_%d' % code, x, y, 'GFX_PUSSR_key', 'PUSSR_key_%d' % code)
-    y = KEYS_Y + 3 * (KEY_H + 2) + 12
-    x = 48
-    # the language button names the layout it switches to; only one of the two is visible
-    body += _button('key_lang_to_cyr', x, y, 'GFX_button_123x34', 'PUSSR_key_lang_to_cyr', tooltip='PUSSR_key_lang_tt')
-    body += _button('key_lang_to_lat', x, y, 'GFX_button_123x34', 'PUSSR_key_lang_to_lat', tooltip='PUSSR_key_lang_tt')
-    body += _button('key_caps', x + 127, y, 'GFX_PUSSR_key', 'PUSSR_key_caps', tooltip='PUSSR_key_caps_tt')
-    body += _button('key_%d' % SPACE, x + 169, y, 'GFX_button_123x34', 'PUSSR_key_space')
-    body += _button('key_%d' % HYPHEN, x + 296, y, 'GFX_PUSSR_key', 'PUSSR_key_hyphen')
-    body += _button('key_%d' % APOSTROPHE, x + 338, y, 'GFX_PUSSR_key', 'PUSSR_key_apostrophe')
-    body += _button('key_backspace', x + 380, y, 'GFX_button_123x34', 'PUSSR_key_backspace')
-    body += _text('caps_line', 30, y + 40, 'PUSSR_kb_caps_line', NAME_W - 60, 'hoi_16mbs', 'center', 20)
-    body += _button('key_clear', 70, y + 64, 'GFX_button_123x34', 'PUSSR_key_clear')
-    body += _button('name_done', NAME_W - 70 - 123, y + 64, 'GFX_button_123x34', 'PUSSR_identity_done')
-    name = _window('PUSSR_name_window', NAME_W, NAME_H, body)
-    return HEADER + 'guiTypes = {\n\n' + look + '\n' + name + '}\n'
+    # --- the alias: one window per set of layouts (NAME_WINDOWS)
+    names = ''
+    for window, layouts in NAME_WINDOWS:
+        rows = max(len(LAYOUTS[n]) for n in layouts)
+        body = _text('name_title', 20, 16, 'PUSSR_name_title', NAME_W - 40, 'hoi_24header', 'center', 30)
+        body += _text('name_hint', 30, 50, 'PUSSR_name_hint', NAME_W - 60, 'hoi_16mbs', 'center', 40)
+        for field, x, label in (('first', 40, 'PUSSR_name_first_label'), ('last', 330, 'PUSSR_name_last_label')):
+            body += _text('label_' + field, x, 92, label, 230, 'hoi_16mbs')
+            body += _button('field_' + field, x, 112, 'GFX_PUSSR_field', tooltip='PUSSR_name_field_tt')
+            body += _icon('field_%s_active' % field, x, 112, 'GFX_PUSSR_field_active')
+            body += _text('text_' + field, x + 8, 117, 'PUSSR_kb_%s_text' % field, 216)
+        body += _text('name_preview', 30, 150, 'PUSSR_name_preview', NAME_W - 60, 'hoi_18mbs', 'center')
+        for button, code, x, y, _layouts in key_positions(layouts):
+            body += _button(button, x, y, 'GFX_PUSSR_key', 'PUSSR_key_%d' % code)
+        y = KEYS_Y + rows * (KEY_H + 2) + 12
+        x = 48
+        # the language button names the layout it switches to (the layout of the language of the game, or English QWERTY);
+        # only one of the two is visible
+        body += _button('key_lang_to_native', x, y, 'GFX_button_123x34', 'PUSSR_key_lang_to_native', tooltip='PUSSR_key_lang_tt')
+        body += _button('key_lang_to_lat', x, y, 'GFX_button_123x34', 'PUSSR_key_lang_to_lat', tooltip='PUSSR_key_lang_tt')
+        body += _button('key_caps', x + 127, y, 'GFX_PUSSR_key', 'PUSSR_key_caps', tooltip='PUSSR_key_caps_tt')
+        body += _button('key_%d' % SPACE, x + 169, y, 'GFX_button_123x34', 'PUSSR_key_space')
+        body += _button('key_%d' % HYPHEN, x + 296, y, 'GFX_PUSSR_key', 'PUSSR_key_hyphen')
+        body += _button('key_%d' % APOSTROPHE, x + 338, y, 'GFX_PUSSR_key', 'PUSSR_key_apostrophe')
+        body += _button('key_backspace', x + 380, y, 'GFX_button_123x34', 'PUSSR_key_backspace')
+        body += _text('caps_line', 30, y + 40, 'PUSSR_kb_caps_line', NAME_W - 60, 'hoi_16mbs', 'center', 20)
+        body += _button('key_clear', 70, y + 64, 'GFX_button_123x34', 'PUSSR_key_clear')
+        body += _button('name_done', NAME_W - 70 - 123, y + 64, 'GFX_button_123x34', 'PUSSR_identity_done')
+        names += '\n' + _window(window, NAME_W, NAME_H + (rows - 3) * (KEY_H + 2), body)
+    return HEADER + 'guiTypes = {\n\n' + look + names + '}\n'
 
 
 def gen_scripted_gui():
@@ -279,29 +344,40 @@ def gen_scripted_gui():
         out.append('\t\t\tlook_frame_%d_visible = {\n\t\t\t\tPUSSR_has_look_%d = yes\n\t\t\t}' % (n, n))
     out.append('\t\t}\n\t}\n')
 
-    out += ['\t# The alias of the hero: an on-screen keyboard (the game has no text input for mods).',
-            '\t# Shown at game start after the look and by the decision "Change the alias".',
-            '\tPUSSR_name_gui = {', '\t\tcontext_type = player_context', '\t\twindow_name = "PUSSR_name_window"', '',
-            '\t\tvisible = {\n\t\t\thas_country_flag = PUSSR_name_window_open\n\t\t}', '',
-            '\t\tai_enabled = { always = no }', '', '\t\teffects = {']
-    for code in sorted(list(LETTERS) + list(SPECIALS)):
-        out.append('\t\t\tkey_%d_click = {\n\t\t\t\tset_temp_variable = { pussr_key = %d }\n'
-                   '\t\t\t\tPUSSR_kb_type_effect = yes\n\t\t\t}' % (code, code))
-    for button, effect in (('key_lang_to_cyr', 'PUSSR_kb_cyrillic_effect'), ('key_lang_to_lat', 'PUSSR_kb_latin_effect'),
-                           ('key_caps', 'PUSSR_kb_toggle_caps_effect'), ('key_backspace', 'PUSSR_kb_backspace_effect'),
-                           ('key_clear', 'PUSSR_kb_clear_effect'), ('field_first', 'PUSSR_kb_select_first_effect'),
-                           ('field_last', 'PUSSR_kb_select_last_effect'), ('name_done', 'PUSSR_close_name_window_effect')):
-        out.append('\t\t\t%s_click = {\n\t\t\t\t%s = yes\n\t\t\t}' % (button, effect))
-    out.append('\t\t}')
-    out.append('\n\t\ttriggers = {\n'
-               '\t\t\tfield_first_active_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_field = 1 }\n\t\t\t}\n'
-               '\t\t\tfield_last_active_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_field = 2 }\n\t\t\t}\n'
-               '\t\t\tkey_lang_to_cyr_visible = {\n\t\t\t\tPUSSR_kb_is_latin = yes\n'
-               # no Cyrillic in a game whose language has none (the button back to Latin needs no such condition)
-               f'\t\t\t\tcheck_variable = {{ PUSSR_kb_native = {NATIVE_LAYOUT["russian"]} }}\n\t\t\t}}\n'
-               '\t\t\tkey_lang_to_lat_visible = {\n\t\t\t\tNOT = { PUSSR_kb_is_latin = yes }\n\t\t\t}')
-    for code, x, y, lang in key_positions():  # only the keys of the chosen layout
-        cond = 'PUSSR_kb_is_latin = yes' if lang == 1 else 'NOT = { PUSSR_kb_is_latin = yes }'
-        out.append('\t\t\tkey_%d_visible = {\n\t\t\t\t%s\n\t\t\t}' % (code, cond))
-    out.append('\t\t}\n\t}\n}\n')
+    # The alias of the hero: an on-screen keyboard (the game has no text input for mods). One scripted GUI per window: the
+    # window follows the number of the layout of the language of the game (see NAME_WINDOWS).
+    for n, (window, layouts) in enumerate(NAME_WINDOWS):
+        gui = 'PUSSR_name_gui' if n == 0 else 'PUSSR_name_gui_ext'
+        which = ('PUSSR_kb_native < %d' % NATIVE_WINDOW_EXT_FROM) if n == 0 else ('PUSSR_kb_native > %d' % (NATIVE_WINDOW_EXT_FROM - 1))
+        buttons = key_positions(layouts)
+        out += ['\t# The alias of the hero: an on-screen keyboard (the game has no text input for mods).',
+                '\t# Shown at game start after the look and by the decision "Change the alias"; this window is for the games '
+                'where %s.' % which.replace('PUSSR_kb_native', 'the layout number of the language'),
+                '\t%s = {' % gui, '\t\tcontext_type = player_context', '\t\twindow_name = "%s"' % window, '',
+                '\t\tvisible = {\n\t\t\thas_country_flag = PUSSR_name_window_open\n\t\t\tcheck_variable = { %s }\n\t\t}' % which, '',
+                '\t\tai_enabled = { always = no }', '', '\t\teffects = {']
+        for button, code in sorted(((b[0], b[1]) for b in buttons), key=lambda t: (t[1], t[0])):
+            out.append('\t\t\t%s_click = {\n\t\t\t\tset_temp_variable = { pussr_key = %d }\n'
+                       '\t\t\t\tPUSSR_kb_type_effect = yes\n\t\t\t}' % (button, code))
+        for code in sorted(SPECIALS):
+            out.append('\t\t\tkey_%d_click = {\n\t\t\t\tset_temp_variable = { pussr_key = %d }\n'
+                       '\t\t\t\tPUSSR_kb_type_effect = yes\n\t\t\t}' % (code, code))
+        for button, effect in (('key_lang_to_native', 'PUSSR_kb_native_effect'), ('key_lang_to_lat', 'PUSSR_kb_latin_effect'),
+                               ('key_caps', 'PUSSR_kb_toggle_caps_effect'), ('key_backspace', 'PUSSR_kb_backspace_effect'),
+                               ('key_clear', 'PUSSR_kb_clear_effect'), ('field_first', 'PUSSR_kb_select_first_effect'),
+                               ('field_last', 'PUSSR_kb_select_last_effect'), ('name_done', 'PUSSR_close_name_window_effect')):
+            out.append('\t\t\t%s_click = {\n\t\t\t\t%s = yes\n\t\t\t}' % (button, effect))
+        out.append('\t\t}')
+        out.append('\n\t\ttriggers = {\n'
+                   '\t\t\tfield_first_active_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_field = 1 }\n\t\t\t}\n'
+                   '\t\t\tfield_last_active_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_field = 2 }\n\t\t\t}\n'
+                   # the button to the layout of the language: only on English QWERTY and only in a game that has such a layout;
+                   # the button back to English: on any other layout
+                   '\t\t\tkey_lang_to_native_visible = {\n\t\t\t\tcheck_variable = { PUSSR_kb_lang = 1 }\n'
+                   '\t\t\t\tcheck_variable = { PUSSR_kb_native > 1 }\n\t\t\t}\n'
+                   '\t\t\tkey_lang_to_lat_visible = {\n\t\t\t\tNOT = { check_variable = { PUSSR_kb_lang = 1 } }\n\t\t\t}')
+        for button, code, x, y, button_layouts in buttons:  # only the keys of the chosen layout
+            out.append('\t\t\t%s_visible = {\n\t\t\t\t%s\n\t\t\t}' % (button, key_visible(button_layouts, layouts)))
+        out.append('\t\t}\n\t}\n')
+    out.append('}\n')
     return '\n'.join(out)

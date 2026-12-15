@@ -49,7 +49,10 @@ CYRILLIC = re.compile(r'[А-Яа-яЁё]')
 LOC_LINE = re.compile(r'^\s*([\w.\-]+):\d*\s*"(.*)"\s*(?:#.*)?$')
 # Keys whose text is data, not wording: the letters of the alias (Cyrillic -> Latin, ъ and ь -> nothing), the keys of the
 # keyboard, the number of its layout (rules/translations.md). `todo` does not offer them, `audit` does not judge them.
-DATA_KEYS = re.compile(r'^PUSSR_(?:ch_\w+|key_\d+|key_lang_to_(?:cyr|lat)|key_hyphen|key_apostrophe|kb_native_id)$')
+DATA_KEYS = re.compile(r'^PUSSR_(?:ch_\w+|key_\d+|key_lang_to_(?:native|lat)|key_hyphen|key_apostrophe|kb_native_id)$')
+# A substitution that exists in the Russian text only: [FROM.GetNameRuGen] and the like lead to keys that only the Russian
+# localisation has (RU_LOCKEYS_l_russian.yml). The text of any other language must not have them (14.12.2026).
+RU_ONLY = re.compile(r'Get\w*Ru\w*\]$')
 
 
 def source():
@@ -90,14 +93,23 @@ def save(lang, module, data, order):
         fh.write('\n')
 
 
+def lang_data(lang):
+    """The keys of the keyboard that are data of the language (the number of its layout, the labels of the switch buttons):
+    PUSSR_identity.lang_data. The other data keys are the English column."""
+    if SRC not in sys.path:
+        sys.path.insert(0, SRC)
+    return importlib.import_module('PUSSR_identity').lang_data(lang)
+
+
 def state(lang, src=None):
     """[(module, key, Russian, English, text for the game, 'same' | 'done' | 'stale' | 'missing')]."""
     out = []
+    data = lang_data(lang)
     for module, rows in (src or source()).items():
         stored = load(lang, module)
         for key, ru, en in rows:
             if ru == en or not ru.strip() or DATA_KEYS.match(key):
-                out.append((module, key, ru, en, en, 'same'))
+                out.append((module, key, ru, en, data.get(key, en), 'same'))
                 continue
             have = stored.get(key)
             if have and have.get('src') == digest(ru) and have.get('text'):
@@ -117,8 +129,10 @@ def problem(lang, ru, en, text):
     if not text or not text.strip():
         return 'пустой перевод'
     got = collections.Counter(TOKENS.findall(text))
-    if got != collections.Counter(TOKENS.findall(ru)) and got != collections.Counter(TOKENS.findall(en)):
-        want = collections.Counter(TOKENS.findall(ru))
+    # the pieces of script of the Russian text, but not the Russian-only substitutions: the other languages follow the English
+    want_ru = collections.Counter(t for t in TOKENS.findall(ru) if lang == 'russian' or not RU_ONLY.search(t))
+    if got != want_ru and got != collections.Counter(TOKENS.findall(en)):
+        want = want_ru
         lost = ' '.join(sorted((want - got).elements()))
         extra = ' '.join(sorted((got - want).elements()))
         return 'куски скрипта не совпадают с исходным текстом' + (f'; потеряно: {lost}' if lost else '') \
@@ -223,11 +237,17 @@ def cmd_start(a):
 def cmd_todo(a):
     need_lang(a.lang)
     rows = [r for r in state(a.lang) if r[5] in ('stale', 'missing') and pick(r[0], a.module)]
-    batch = rows[:a.limit]
-    print(f'# {a.lang}: осталось {len(rows)}' + (f' в модулях «{a.module}»' if a.module else '')
-          + f'; показано {len(batch)}. Ответ — файл JSON вида {{"КЛЮЧ": "перевод"}} для команды put.')
-    print(json.dumps([{'key': key, 'ru': ru, 'en': en} for _m, key, ru, en, _t, _s in batch],
-                     ensure_ascii=False, indent=1))
+    batch = rows[a.offset:a.offset + a.limit]
+    text = (f'# {a.lang}: осталось {len(rows)}' + (f' в модулях «{a.module}»' if a.module else '')
+            + (f'; начиная с {a.offset}-й' if a.offset else '')
+            + f'; показано {len(batch)}. Ответ — файл JSON вида {{"КЛЮЧ": "перевод"}} для команды put.\n'
+            + json.dumps([{'key': key, 'ru': ru, 'en': en} for _m, key, ru, en, _t, _s in batch], ensure_ascii=False, indent=1))
+    if a.out:  # a portion for a translator: a file of its own (--offset N --limit M cuts the same list every time)
+        with open(a.out, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(text + '\n')
+        print(f'записано: {a.out} ({len(batch)} строк из {len(rows)})')
+    else:
+        print(text)
 
 
 def cmd_put(a):
@@ -725,6 +745,8 @@ def main():
         if name == 'todo':
             p.add_argument('--module', help='a source file: economy, army ... ; PUSSR_loc - the first one alone')
             p.add_argument('--limit', type=int, default=60)
+            p.add_argument('--offset', type=int, default=0, help='skip this many rows of the list (to cut portions for several translators)')
+            p.add_argument('--out', help='write the portion to this file (UTF-8) instead of printing it')
         if name == 'put':
             p.add_argument('file')
         if name == 'vanilla':

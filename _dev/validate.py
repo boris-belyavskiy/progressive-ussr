@@ -767,18 +767,84 @@ def check_identity(own_text):
         yml = os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')
         if not re.search(r'(?m)^ PUSSR_kb_native_id:\d* "%s"\s*$' % value, read(yml)):
             err(f'identity: {rel(yml)} has no PUSSR_kb_native_id: "{value}" - run make_loc.py')
+    # the keyboard of a started language: the number of its layout and the labels of its buttons are what ID.lang_data says
+    # (German: 3, DE, EN); every other language is Latin only until it has a keyboard of its own
+    if any(n not in (0, 2, 3) for n in ID.NATIVE_LAYOUT.values()) or any(n not in ID.LAYOUTS for n in ID.NATIVE_LAYOUT.values() if n):
+        err('identity: NATIVE_LAYOUT has a layout number without a keyboard (built: 0 Latin only, 2 Russian, 3 German; 4..7 are '
+            'kept for French, Spanish, Polish and Portuguese)')
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    import translate as TR
+    for lang in TR.started():
+        yml = read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')) if os.path.isfile(
+            os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')) else ''
+        for key, value in ID.lang_data(lang).items():
+            if not re.search(r'(?m)^ %s:\d* "%s"\s*$' % (key, re.escape(value)), yml):
+                err(f'identity: localisation/{lang}/PUSSR_l_{lang}.yml has no {key}: "{value}" (the keyboard of the language) - '
+                    'run make_loc.py')
     opening = re.search(r'(?ms)^PUSSR_open_name_window_effect = \{.*?^\}\n', own_text)
     code = '\n'.join(ln.split('#')[0] for ln in (opening.group(0) if opening else '').splitlines())
-    if 'meta_effect' not in code or 'NATIVE = "[SOV.PUSSR_GetKbNative]"' not in code \
+    reset, meta, flag = (code.find(s) for s in ('set_variable = { PUSSR_kb_native = 0 }', 'meta_effect',
+                                                 'set_country_flag = PUSSR_name_window_open'))
+    if not 0 <= reset < meta < flag or 'NATIVE = "[SOV.PUSSR_GetKbNative]"' not in code \
             or 'set_variable = { PUSSR_kb_native = [NATIVE] }' not in code or 'set_variable = { PUSSR_kb_lang = 1 }' not in code \
-            or 'set_variable = { PUSSR_kb_lang = 2 }' not in code \
-            or code.find('PUSSR_kb_native') > code.find('set_country_flag = PUSSR_name_window_open'):
-        err('identity: PUSSR_open_name_window_effect must read PUSSR_kb_native from [SOV.PUSSR_GetKbNative] (meta_effect) and '
-            'open on the layout of the language (2 with a second alphabet, else Latin), before it opens the window')
-    gui = read(os.path.join(MOD, 'common', 'scripted_guis', 'PUSSR_identity_scripted_gui.txt'))
-    to_cyr = re.search(r'key_lang_to_cyr_visible = \{(.*?)\}', gui, re.S)
-    if not to_cyr or 'PUSSR_kb_native = 2' not in to_cyr.group(1):
-        err('identity: the button to the Cyrillic layout must be visible only where PUSSR_kb_native = 2 (a game with a second alphabet)')
+            or 'check_variable = { PUSSR_kb_native > 1 }' not in code \
+            or 'set_variable = { PUSSR_kb_lang = PUSSR_kb_native }' not in code \
+            or code.rfind('PUSSR_kb_lang') > flag:
+        err('identity: PUSSR_open_name_window_effect must set PUSSR_kb_native to 0, read it from [SOV.PUSSR_GetKbNative] '
+            '(meta_effect) and open on the layout of the language (the layout of the language if its number is above 1, else '
+            'Latin), all before it opens the window')
+    if 'PUSSR_kb_cyrillic_effect' in own_text:
+        err('identity: PUSSR_kb_cyrillic_effect is gone: the button to the layout of the language is PUSSR_kb_native_effect')
+    gui_path = os.path.join(MOD, 'common', 'scripted_guis', 'PUSSR_identity_scripted_gui.txt')
+    gui = read(gui_path)
+    for path, made in ((gui_path, ID.gen_scripted_gui()), (os.path.join(MOD, 'interface', 'PUSSR_identity.gui'), ID.gen_gui())):
+        if not os.path.isfile(path) or read(path).replace('\r\n', '\n') != made.replace('\r\n', '\n'):
+            err(f'identity: {rel(path)} is not what PUSSR_identity.py makes - run build.py')
+    # the windows: each is shown by the number of the layout of the language, and the keys visible on every layout it offers
+    # are exactly the keys of that layout, each once, on its place (QWERTZ: Y and Z are keys of their own)
+    for n, (window, layouts) in enumerate(ID.NAME_WINDOWS):
+        name = 'PUSSR_name_gui' if n == 0 else 'PUSSR_name_gui_ext'
+        block = re.search(r'(?ms)^\t%s = \{.*?^\t\}\n' % name, gui)
+        b = block.group(0) if block else ''
+        which = 'PUSSR_kb_native < 3' if n == 0 else 'PUSSR_kb_native > 2'
+        if not b or f'window_name = "{window}"' not in b or f'check_variable = {{ {which} }}' not in b.split('effects')[0]:
+            err(f'identity: {name} must show the window {window} where {which} (the layout number of the language of the game)')
+            continue
+        to_native = re.search(r'\t\t\tkey_lang_to_native_visible = \{\n(.*?)\n\t\t\t\}', b, re.S)
+        if not to_native or 'check_variable = { PUSSR_kb_lang = 1 }' not in to_native.group(1) \
+                or 'check_variable = { PUSSR_kb_native > 1 }' not in to_native.group(1):
+            err(f'identity: in {name} the button to the layout of the language must be visible only on layout 1 and only where '
+                'PUSSR_kb_native > 1 (a game with a layout of its own)')
+        to_lat = re.search(r'\t\t\tkey_lang_to_lat_visible = \{\n(.*?)\n\t\t\t\}', b, re.S)
+        if not to_lat or 'NOT = { check_variable = { PUSSR_kb_lang = 1 } }' not in to_lat.group(1):
+            err(f'identity: in {name} the button to English QWERTY must be visible on every layout but 1')
+        cond = {m.group(1): m.group(2).strip() for m in re.finditer(r'\t\t\t(key_\d+(?:_\d+)?)_visible = \{\n\t\t\t\t(.*?)\n\t\t\t\}', b, re.S)}
+        spot = {btn: (code, x, y) for btn, code, x, y, _l in ID.key_positions(layouts)}
+        if set(cond) != set(spot):
+            err(f'identity: {name} has keys that differ from the keys of the window {window}')
+            continue
+        for lang in layouts:
+            shown = []
+            for btn, c in cond.items():
+                m = re.fullmatch(r'check_variable = \{ PUSSR_kb_lang = (\d+) \}', c)
+                if c == 'PUSSR_kb_is_latin = yes':
+                    on = lang != 2
+                elif c == 'NOT = { PUSSR_kb_is_latin = yes }':
+                    on = lang == 2
+                elif m:
+                    on = int(m.group(1)) == lang
+                else:
+                    err(f'identity: {name}, key {btn}: a condition that this check does not know ({c})')
+                    on = False
+                if on:
+                    shown.append(spot[btn])
+            if sorted(shown) != sorted((code, x, y) for _b, code, x, y, _l in ID.key_positions([lang])):
+                err(f'identity: {name}: the keys visible on the layout {lang} are not the keys of that layout (each once, on its place)')
+        click = {m.group(1): int(m.group(2)) for m in re.finditer(
+            r'\t\t\t(key_\d+(?:_\d+)?)_click = \{\n\t\t\t\tset_temp_variable = \{ pussr_key = (\d+) \}', b)}
+        if any(click.get(btn) != code for btn, (code, _x, _y) in spot.items()) \
+                or any(click.get('key_%d' % c) != c for c in ID.SPECIALS):
+            err(f'identity: {name}: a key has no click effect or types another letter than it shows')
     scripted_loc = read(os.path.join(MOD, 'common', 'scripted_localisation', 'PUSSR_generated_name_loc.txt'))
     if not re.search(r'name = PUSSR_GetKbNative\s+text = \{\s+localization_key = PUSSR_kb_native_id\s+\}', scripted_loc):
         err('identity: PUSSR_generated_name_loc.txt has no PUSSR_GetKbNative (the number of the layout of the language) - run build.py')
@@ -1120,9 +1186,20 @@ def check_translations():
         err(m)
     for m in notes:
         warn(m)
+    english = read(os.path.join(MOD, 'localisation', 'english', 'PUSSR_l_english.yml'))
+    english_keys = set(re.findall(r'(?m)^ ([\w.\-]+):\d* ', english))
     for lang in translate.started():
-        if not os.path.isfile(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')):
+        path = os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml')
+        if not os.path.isfile(path):
             err(f'language {lang} is started but its file is not built: run make_loc.py')
+            continue
+        text = read(path)
+        # the file of a language has every key of the English one (a language without a key shows the key itself, 14.12.2026)
+        if set(re.findall(r'(?m)^ ([\w.\-]+):\d* ', text)) != english_keys:
+            err(f'{rel(path)} has other keys than the English file: run make_loc.py')
+        # [FROM.GetNameRuGen] and the like lead to keys that only the Russian localisation has
+        if re.search(r'Get\w*Ru\w*\]', text):
+            err(f'{rel(path)} has a substitution that only the Russian game has ([...GetName...Ru...])')
 
 
 def main():
