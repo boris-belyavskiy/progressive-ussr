@@ -860,7 +860,7 @@
   "text": "[SOV.PUSSR_GetHeroSurname] : accusation d'activité excessive"
  },
  "pussr.1.d": {
-  "src": "823c244563",
+  "src": "86dbc93b59",
   "text": "Sur le bureau de [ROOT.GetLeader], une note du NKVD : le Secrétaire au travail politique [SOV.PUSSR_GetHeroName] « fait preuve d'une activité excessive ». Des gens se rassemblent autour du Secrétaire, les discours sont plus fréquents que la fonction ne le veut et ne répètent pas seulement les éditoriaux. La question est portée devant le Politburo. Toute notre cause dépend de l'issue de la séance."
  },
  "pussr.1.a": {
