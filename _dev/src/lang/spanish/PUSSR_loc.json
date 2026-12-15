@@ -240,7 +240,7 @@
   "text": "Adoptar la nueva Constitución de la Unión"
  },
  "PUSSR_adopt_new_constitution_desc": {
-  "src": "09f1ac00f2",
+  "src": "b1fff0b690",
   "text": "El Sóviet Supremo ha aprobado todo el paquete de reformas políticas. El derecho a ser elegido se determina por la calificación cívica. El Politburó y su presidente se eligen en la primera sesión del Sóviet Supremo y encabezan el Consejo de Ministros. El Sóviet Supremo tiene derecho a destituir al Politburó mediante juicio político. El presidente del Politburó pasa a ser jefe del Partido. Al Partido se le asigna el papel de fijar el rumbo ideológico, dirigir la educación política y definir el sistema de calificación cívica."
  },
  "PUSSR_international_investments": {
@@ -728,7 +728,7 @@
   "text": "Exiliar en secreto a los zinovievistas"
  },
  "PUSSR_exile_zinovyevites_desc": {
-  "src": "991d8d0189",
+  "src": "d79afd9d72",
   "text": "Stalin prepara el juicio del «centro terrorista de Zinóviev». Uno de los nuestros en el NKVD puede organizar para los acusados una discreta salida al extranjero."
  },
  "PUSSR_exile_zinovyevites_tt": {
@@ -752,7 +752,7 @@
   "text": "Exiliar en secreto a los derechistas"
  },
  "PUSSR_exile_right_desc": {
-  "src": "252820da5a",
+  "src": "81be790c23",
   "text": "A los bujarinistas les preparan el juicio del «bloque de derechas y los trotskistas». Una misión en el extranjero sin billete de vuelta es lo mejor que podemos ofrecerles."
  },
  "PUSSR_exile_right_tt": {
@@ -944,11 +944,11 @@
   "text": "La Unión Soviética tras Stalin"
  },
  "pussr.11.d": {
-  "src": "76dcea80e7",
+  "src": "f28e2ed691",
   "text": "Tras varias horas de votación, la comisión de escrutinio ha anunciado los resultados de las elecciones. Por mayoría de votos de ambas cámaras del Sóviet Supremo se ha elegido un nuevo Politburó. Lo encabezará [SOV.PUSSR_GetHeroName]. La sala recibió los resultados de la votación con una larga ovación.\n\nCuando se apagan los aplausos, [SOV.PUSSR_GetHeroName] sube a la tribuna y propone a los diputados resolver una cuestión más. En el silencio que sigue resuenan acusaciones contra Stalin: usurpación del poder del Estado, organización de represiones ilegales y eliminación física de sus oponentes políticos. Se somete a votación la propuesta de despojar a Stalin de todos sus cargos estatales y del Partido y ponerlo bajo arresto domiciliario hasta que concluya la investigación.\n\nLa abrumadora mayoría de los diputados votó «a favor». Stalin intentó tomar la palabra, pero el presidente de la sesión dio por concluida la votación. Agentes del NKVD desarmaron a la guardia personal del antiguo secretario general y lo sacaron escoltado del salón del Sóviet Supremo.\n\nPor la tarde, la radio de toda la Unión emitió el discurso de la nueva dirección del país al pueblo soviético. En los próximos meses se revisarán miles de causas penales, y los familiares de los ciudadanos desaparecidos podrán por fin conocer el destino de sus seres queridos."
  },
  "pussr.11.d_stalin_dead": {
-  "src": "be91a0398e",
+  "src": "0017557957",
   "text": "Tras varias horas de votación, la comisión de escrutinio ha anunciado los resultados de las elecciones. Por mayoría de votos de ambas cámaras del Sóviet Supremo se ha elegido un nuevo Politburó. Lo encabezará [SOV.PUSSR_GetHeroName]. Beria fue de los primeros en levantarse de su asiento para felicitar al nuevo dirigente del país.\n\nSin embargo, poco después [SOV.PUSSR_GetHeroName] vuelve a subir a la tribuna y propone a los diputados resolver una cuestión más. Ante el Sóviet Supremo se leen extractos de documentos secretos del NKVD que demuestran la participación directa de Beria en la fabricación de causas penales, el uso de la tortura y la organización de ajusticiamientos extrajudiciales contra ciudadanos soviéticos.\n\nLa propuesta de despojar a Beria de todos sus cargos estatales y del Partido y ponerlo bajo arresto domiciliario hasta que concluya la investigación fue aprobada por abrumadora mayoría. La guardia personal de Beria fue desarmada, y a él lo sacaron escoltado del salón del Sóviet Supremo.\n\nSin embargo, durante largos años nuestro país se ha acostumbrado a venerar a sus líderes, vivos y muertos. ¿Qué será ahora de los numerosos monumentos a Stalin? ¿De las ciudades, fábricas, universidades y granjas colectivas que llevan su nombre? ¿Qué valoración harán de su gobierno los historiadores soviéticos? Y lo más importante: ¿no aparecerán pronto en las paredes de las instituciones estatales los retratos de un nuevo líder?"
  },
  "pussr.11.a": {
@@ -972,7 +972,7 @@
   "text": "Primer juicio de Moscú"
  },
  "pussr.21.d": {
-  "src": "220049b0f8",
+  "src": "9d870c1c21",
   "text": "La investigación del asesinato del camarada Kírov ha llevado a los investigadores del NKVD al «centro terrorista de Zinóviev». La acusación está lista y el banquillo, montado, pero Zinóviev y Kámenev no están en él. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre miembros del comité regional de Leningrado y sobre militantes de base. Esto no hace sino reforzar la influencia de la oposición en el Partido."
  },
  "pussr.21.a": {
@@ -984,7 +984,7 @@
   "text": "Segundo juicio de Moscú"
  },
  "pussr.22.d": {
-  "src": "166944207e",
+  "src": "e16679ce17",
   "text": "Los investigadores del NKVD han descubierto el «centro trotskista antisoviético», una red que supuestamente se extendía por los comisariados y el ejército. Pero Radek y los demás, cuyos nombres debían sonar en el juicio, ya no están en el país. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre militantes de base. Esto no hace sino reforzar la influencia de la oposición en el Partido."
  },
  "pussr.22.a": {
@@ -996,7 +996,7 @@
   "text": "Tercer juicio de Moscú"
  },
  "pussr.23.d": {
-  "src": "0e1ac7e7c1",
+  "src": "e6e9346179",
   "text": "El tercer juicio debía acabar con el «bloque de derechas y los trotskistas», encabezado por Bujarin y Rýkov. Las confesiones están escritas de antemano, pero no hay nadie que las firme. Los principales cabecillas lograron huir al extranjero, así que la purga cayó sobre militantes de base. Esto no hace sino reforzar la influencia de la oposición en el Partido."
  },
  "pussr.23.a": {

@@ -1019,7 +1019,7 @@
  PUSSR_ci_integrate_nation_tt:0 "Los estados donde vive el pueblo de §Y[FROM.GetNameDef]§! pasarán a ser estados esenciales de la URSS."
 
  # Diplomacy unlocks
- PUSSR_ci_security_unlocked_tt:0 "Desbloquea en la pestaña de decisiones §Y$SOV_the_comintern$§! el espacio §Y«Revisión del sistema de seguridad»§! y la decisión §Y«Revisión del sistema de seguridad»§!"
+ PUSSR_ci_security_unlocked_tt:0 "Desbloquea en la pestaña de decisiones §Y$SOV_the_comintern$§! el espacio §Y«Reforzar la seguridad»§! y la decisión §Y«Revisión del sistema de seguridad»§!"
  PUSSR_ci_advisors_unlocked_tt:0 "§Y$SOV_vyacheslav_molotov$§! y §Y$SOV_maksim_litvinov$§! pasan a estar disponibles como consejeros políticos"
  PUSSR_ci_buyout_unlocked_tt:0 "Desbloquea la decisión §Y«Comprar un estado estratégico»§!"
  PUSSR_ci_support_unlocked_tt:0 "Desbloquea la decisión §Y«Apoyo a la influencia soviética»§!"
@@ -1040,7 +1040,7 @@
  PUSSR_ci_slot_o3:0 "Influencia abierta 3"
  PUSSR_ci_slot_c1:0 "Influencia encubierta 1"
  PUSSR_ci_slot_c2:0 "Influencia encubierta 2"
- PUSSR_ci_slot_s1:0 "Seguridad"
+ PUSSR_ci_slot_s1:0 "Reforzar la seguridad"
  PUSSR_ci_select_tt:0 "Haz clic en una fila para dejar bajo la ventana solo las acciones de este país\nHaz clic en la bandera para cambiar el objetivo de la influencia"
  PUSSR_ci_stat_opinion:0 "Opinión del país sobre nosotros:\n§Y[?THIS.opinion@SOV|+0]§!"
  PUSSR_ci_stat_power:0 "Nuestro poder frente al suyo:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
@@ -1077,7 +1077,7 @@
  PUSSR_ci_pick_security:0 "Asignar a revisión de seguridad: [FROM.Owner.GetName]"
  PUSSR_ci_pick_open_desc:0 "El espacio de influencia abierta será para §Y[FROM.Owner.GetNameDef]§!."
  PUSSR_ci_pick_covert_desc:0 "El espacio de influencia encubierta será para §Y[FROM.Owner.GetNameDef]§!."
- PUSSR_ci_pick_security_desc:0 "El espacio de revisión de seguridad será para §Y[FROM.Owner.GetNameDef]§!."
+ PUSSR_ci_pick_security_desc:0 "El espacio «Reforzar la seguridad» será para §Y[FROM.Owner.GetNameDef]§!."
  PUSSR_ci_country_name:0 "[THIS.GetName]"
  PUSSR_ci_support_influence:0 "Apoyo a la influencia soviética"
  PUSSR_ci_support_influence_desc:0 "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."

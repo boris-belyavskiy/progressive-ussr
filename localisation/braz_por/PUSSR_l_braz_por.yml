@@ -1019,7 +1019,7 @@
  PUSSR_ci_integrate_nation_tt:0 "Os estados desse povo (§Y[FROM.GetNameDef]§!) passam a ser estados centrais da URSS."
 
  # Diplomacy unlocks
- PUSSR_ci_security_unlocked_tt:0 "Desbloqueia o espaço §Y\"Revisão do sistema de segurança\"§! e a decisão §Y\"Revisão do sistema de segurança\"§! na aba de decisões §Y$SOV_the_comintern$§!"
+ PUSSR_ci_security_unlocked_tt:0 "Desbloqueia o espaço §Y\"Reforçar a segurança\"§! e a decisão §Y\"Revisão do sistema de segurança\"§! na aba de decisões §Y$SOV_the_comintern$§!"
  PUSSR_ci_advisors_unlocked_tt:0 "§Y$SOV_vyacheslav_molotov$§! e §Y$SOV_maksim_litvinov$§! ficam disponíveis como conselheiros políticos"
  PUSSR_ci_buyout_unlocked_tt:0 "Desbloqueia a decisão §Y\"Compra de um estado estratégico\"§!"
  PUSSR_ci_support_unlocked_tt:0 "Desbloqueia a decisão §Y\"Apoio à influência soviética\"§!"
@@ -1040,7 +1040,7 @@
  PUSSR_ci_slot_o3:0 "Influência aberta 3"
  PUSSR_ci_slot_c1:0 "Influência secreta 1"
  PUSSR_ci_slot_c2:0 "Influência secreta 2"
- PUSSR_ci_slot_s1:0 "Segurança"
+ PUSSR_ci_slot_s1:0 "Reforçar a segurança"
  PUSSR_ci_select_tt:0 "Clique em uma linha para mostrar abaixo da janela apenas as ações para esse país\nClique na bandeira para mudar o alvo da influência"
  PUSSR_ci_stat_opinion:0 "Opinião do país sobre nós:\n§Y[?THIS.opinion@SOV|+0]§!"
  PUSSR_ci_stat_power:0 "Nosso poder contra o deles:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
@@ -1077,7 +1077,7 @@
  PUSSR_ci_pick_security:0 "Pôr em revisão de segurança: [FROM.Owner.GetName]"
  PUSSR_ci_pick_open_desc:0 "§Y[FROM.Owner.GetNameDef]§! ocupará um espaço de influência aberta."
  PUSSR_ci_pick_covert_desc:0 "§Y[FROM.Owner.GetNameDef]§! ocupará um espaço de influência secreta."
- PUSSR_ci_pick_security_desc:0 "§Y[FROM.Owner.GetNameDef]§! ocupará o espaço de revisão do sistema de segurança."
+ PUSSR_ci_pick_security_desc:0 "§Y[FROM.Owner.GetNameDef]§! ocupará o espaço \"Reforçar a segurança\"."
  PUSSR_ci_country_name:0 "[THIS.GetName]"
  PUSSR_ci_support_influence:0 "Apoio à influência soviética"
  PUSSR_ci_support_influence_desc:0 "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."

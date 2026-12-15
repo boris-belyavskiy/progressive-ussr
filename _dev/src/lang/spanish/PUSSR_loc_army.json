@@ -272,23 +272,23 @@
   "text": "Nueva doctrina del ejército"
  },
  "pussr.500.d": {
-  "src": "6b27b0f1a8",
+  "src": "168d0ff913",
   "text": "El estado mayor ha terminado de trabajar en la nueva doctrina y ha preparado varias alternativas. Nuestro ejército no puede serlo todo a la vez, así que de nuestra decisión depende en qué haremos hincapié: en la planificación de operaciones a gran escala, en la «guerra móvil» con cooperación entre las armas, en el aumento de la potencia de fuego o en grandes operaciones de armas combinadas. En el curso de los ejercicios se puso de manifiesto con gran brillantez el talento militar del general Zhúkov. A él se le encomendará la elaboración de la nueva doctrina."
  },
  "pussr.500.a": {
-  "src": "8a473ad2af",
+  "src": "88e5ce7dc3",
   "text": "Gran plan de batalla"
  },
  "PUSSR_ev500_a_tt": {
-  "src": "6ca2fb1d8f",
+  "src": "d58110b41c",
   "text": "La doctrina principal terrestre se sustituirá por §Y«Gran plan de batalla»§!. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
  },
  "pussr.500.b": {
-  "src": "7794ef1090",
+  "src": "18f12e0da8",
   "text": "Guerra móvil"
  },
  "PUSSR_ev500_b_tt": {
-  "src": "7bb7cc3f60",
+  "src": "b00d78e154",
   "text": "La doctrina principal terrestre se sustituirá por §Y«Guerra móvil»§!. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
  },
  "pussr.500.c": {
@@ -304,7 +304,7 @@
   "text": "Perfeccionar el asalto en masa"
  },
  "PUSSR_ev500_e_tt": {
-  "src": "685809098d",
+  "src": "9eff66d055",
   "text": "«Asalto en masa» sigue siendo la doctrina principal terrestre. Ahora se puede elegir una doctrina secundaria. Gueorgui Zhúkov pasa a estar disponible como asesor.\n"
  },
  "PUSSR_report_title": {

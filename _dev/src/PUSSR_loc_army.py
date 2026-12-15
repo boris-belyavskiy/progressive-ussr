@@ -308,7 +308,7 @@ SECTIONS = [
         ('pussr.500.d',
          'Штаб закончил работу над новой доктриной и подготовил несколько альтернатив. Наша армия не может быть всем '
          'сразу, поэтому от нашего решения зависит, на что мы сделаем основную ставку: крупномасштабное планирование '
-         'операций, ведение «молниеносной войны» при взаимодействии родов войск, акцент на наращивание огневой мощи '
+         'операций, ведение «маневренной войны» при взаимодействии родов войск, акцент на наращивание огневой мощи '
          'или проведение крупных общевойсковых операций. В ходе учений очень ярко проявился полководческий талант '
          'генерала Жукова. Ему будет поручена разработка новой доктрины.',
          'The staff has finished its work on the new doctrine and laid several alternatives before us. Our army '
@@ -316,15 +316,15 @@ SECTIONS = [
          'the grand scale, waging a lightning war with all arms working together, piling up firepower, or mounting '
          'great combined-arms offensives. The exercises revealed a real gift for command in General Zhukov. He '
          'will be charged with working out the new doctrine.'),
-        ('pussr.500.a', 'Большой план операций', 'Grand Battleplan'),
+        ('pussr.500.a', 'Большой план операции', 'Grand Battleplan'),
         ('PUSSR_ev500_a_tt',
-         'Главная армейская доктрина будет заменена на §Y«Большой план операций»§!. Георгий Жуков становится доступен '
+         'Главная армейская доктрина будет заменена на §Y«Большой план операции»§!. Георгий Жуков становится доступен '
          'в роли советника как эксперт по этой доктрине.\n',
          'The Land Grand Doctrine will be replaced with §YGrand Battleplan§!. Georgy Zhukov becomes available as '
          'an advisor and an expert in this doctrine.\n'),
-        ('pussr.500.b', 'Молниеносная война', 'Mobile Warfare'),
+        ('pussr.500.b', 'Маневренная война', 'Mobile Warfare'),
         ('PUSSR_ev500_b_tt',
-         'Главная армейская доктрина будет заменена на §Y«Молниеносную войну»§!. Георгий Жуков становится доступен в '
+         'Главная армейская доктрина будет заменена на §Y«Маневренную войну»§!. Георгий Жуков становится доступен в '
          'роли советника как эксперт по этой доктрине.\n',
          'The Land Grand Doctrine will be replaced with §YMobile Warfare§!. Georgy Zhukov becomes available as an '
          'advisor and an expert in this doctrine.\n'),
@@ -336,7 +336,7 @@ SECTIONS = [
          'an advisor and an expert in this doctrine.\n'),
         ('pussr.500.e', 'Усовершенствовать массированный штурм', 'Refine Mass Assault'),
         ('PUSSR_ev500_e_tt',
-         'Массированный штурм остаётся главной армейской доктриной. Открывается возможность выбрать одну подчинённую '
+         'Массированный штурм остаётся главной армейской доктриной. Открывается возможность выбрать одну второстепенную '
          'доктрину. Георгий Жуков становится доступен в роли советника.\n',
          'Mass Assault remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes '
          'available as an advisor.\n'),

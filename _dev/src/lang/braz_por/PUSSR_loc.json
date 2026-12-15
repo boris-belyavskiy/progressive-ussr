@@ -240,7 +240,7 @@
   "text": "Adotar a nova Constituição da União"
  },
  "PUSSR_adopt_new_constitution_desc": {
-  "src": "09f1ac00f2",
+  "src": "b1fff0b690",
   "text": "O Supremo Soviético aprovou todo o pacote de reformas políticas. O direito de ser eleito é determinado pela classificação cívica. O Politburo e seu Presidente são eleitos na primeira sessão do Supremo Soviético e chefiam o Conselho de Ministros. O Supremo Soviético tem o poder de submeter o Politburo a impeachment. O Presidente do Politburo se torna o chefe do Partido. Fica a cargo do Partido definir o rumo ideológico, conduzir a educação política e definir o sistema de classificação cívica."
  },
  "PUSSR_international_investments": {
@@ -728,7 +728,7 @@
   "text": "Exilar secretamente os zinovievistas"
  },
  "PUSSR_exile_zinovyevites_desc": {
-  "src": "991d8d0189",
+  "src": "d79afd9d72",
   "text": "Stalin prepara o julgamento do \"centro terrorista Zinovyevita\". Nosso homem na NKVD pode organizar para os acusados uma saída discreta para o exterior."
  },
  "PUSSR_exile_zinovyevites_tt": {
@@ -752,7 +752,7 @@
   "text": "Exilar secretamente a direita"
  },
  "PUSSR_exile_right_desc": {
-  "src": "252820da5a",
+  "src": "81be790c23",
   "text": "Estão preparando para os bukharinistas o julgamento do \"bloco de direita e os Trotskistas\". Uma viagem ao exterior sem bilhete de volta é o melhor que podemos lhes oferecer."
  },
  "PUSSR_exile_right_tt": {
@@ -944,11 +944,11 @@
   "text": "A União Soviética após Stalin"
  },
  "pussr.11.d": {
-  "src": "76dcea80e7",
+  "src": "f28e2ed691",
   "text": "Após várias horas de votação, a comissão de apuração anunciou os resultados das eleições. Por maioria de votos de ambas as câmaras do Supremo Soviético, foi eleito um novo Politburo. Ele será chefiado por [SOV.PUSSR_GetHeroName]. O plenário recebeu o resultado com longas ovações.\n\nQuando os aplausos cessaram, [SOV.PUSSR_GetHeroName] sobe à tribuna e propõe aos deputados decidir mais uma questão. No silêncio que se seguiu, soaram acusações contra Stalin: usurpação do poder estatal, organização de repressões ilegais e eliminação física de seus opositores políticos. Foi posta em votação a proposta de privar Stalin de todos os cargos estatais e partidários e de colocá-lo em prisão domiciliar até o fim das investigações.\n\nA esmagadora maioria dos deputados votou \"a favor\". Stalin tentou tomar a palavra, mas o presidente da sessão declarou a votação concluída. Agentes da NKVD desarmaram a guarda pessoal do ex-secretário-geral e o conduziram sob escolta para fora do plenário do Supremo Soviético.\n\nÀ noite, o rádio de toda a União transmitiu o pronunciamento da nova liderança do país ao povo soviético. Nos próximos meses, milhares de processos criminais serão revistos, e os parentes dos cidadãos desaparecidos poderão enfim saber o destino de seus entes queridos."
  },
  "pussr.11.d_stalin_dead": {
-  "src": "be91a0398e",
+  "src": "0017557957",
   "text": "Após várias horas de votação, a comissão de apuração anunciou os resultados das eleições. Por maioria de votos de ambas as câmaras do Supremo Soviético, foi eleito um novo Politburo. Ele será chefiado por [SOV.PUSSR_GetHeroName]. Beriya foi um dos primeiros a se levantar para cumprimentar o novo dirigente do país.\n\nPorém logo [SOV.PUSSR_GetHeroName] volta à tribuna e propõe aos deputados decidir mais uma questão. Foram lidos perante o Supremo Soviético trechos de documentos secretos da NKVD que comprovam a participação direta de Beriya na fabricação de processos criminais, no uso de tortura e na organização de represálias extrajudiciais contra cidadãos soviéticos.\n\nA proposta de privar Beriya de todos os cargos estatais e partidários e de colocá-lo em prisão domiciliar até o fim das investigações foi aprovada por esmagadora maioria. A guarda pessoal de Beriya foi desarmada, e ele próprio foi conduzido sob escolta para fora do plenário do Supremo Soviético.\n\nContudo, ao longo de muitos anos o nosso país se acostumou a venerar seus líderes, vivos e mortos. O que será agora dos inúmeros monumentos a Stalin? Das cidades, fábricas, universidades e fazendas coletivas que levam o nome dele? Que avaliação os historiadores soviéticos farão do seu governo? E, o mais importante: não vão em breve surgir nas paredes das repartições públicas retratos de um novo líder?"
  },
  "pussr.11.a": {
@@ -972,7 +972,7 @@
   "text": "Primeiro julgamento de Moscou"
  },
  "pussr.21.d": {
-  "src": "220049b0f8",
+  "src": "9d870c1c21",
   "text": "A investigação do assassinato do camarada Kirov levou os investigadores da NKVD ao \"centro terrorista Zinovyevita\". A acusação está pronta, o banco dos réus foi montado — mas Zinovyev e Kamenev não estão nele. Os principais instigadores conseguiram fugir para o exterior, de modo que o expurgo atingiu membros do comitê regional de Leningrado e membros comuns do Partido. O que apenas fortalece a influência da oposição no Partido."
  },
  "pussr.21.a": {
@@ -984,7 +984,7 @@
   "text": "Segundo julgamento de Moscou"
  },
  "pussr.22.d": {
-  "src": "166944207e",
+  "src": "e16679ce17",
   "text": "Os investigadores da NKVD desvendaram o \"centro antissoviético Trotskyista\" — uma rede que supostamente teria enredado os comissariados e o exército. Mas Radek e os outros, cujos nomes deveriam soar no julgamento, já não estão no país. Os principais instigadores conseguiram fugir para o exterior, de modo que o expurgo atingiu membros comuns do Partido. O que apenas fortalece a influência da oposição no Partido."
  },
  "pussr.22.a": {
@@ -996,7 +996,7 @@
   "text": "Terceiro julgamento de Moscou"
  },
  "pussr.23.d": {
-  "src": "0e1ac7e7c1",
+  "src": "e6e9346179",
   "text": "O terceiro julgamento deveria acabar com o \"bloco de direita e os Trotskistas\", liderado por Bukharin e Rykov. As confissões foram escritas de antemão, mas não há quem as assine. Os principais instigadores conseguiram fugir para o exterior, de modo que o expurgo atingiu membros comuns do Partido. O que apenas fortalece a influência da oposição no Partido."
  },
  "pussr.23.a": {

@@ -198,14 +198,14 @@ SECTIONS = [
          'Every region of the §Y[FROM.GetAdjective]§! people is now fully woven into the life of the '
          'USSR. It is time to make them a full part of the one family of peoples.'),
         ('PUSSR_ci_integrate_nation_tt',
-         'Регионы, где живёт народ §Y[FROM.GetNameDef]§!, станут национальными для СССР.',
+         'Регионы, где живёт народ §Y[FROM.GetNameRuGen]§!, станут национальными для СССР.',
          'The states where the people of §Y[FROM.GetNameDef]§! live become cores of the USSR.'),
     ]),
     ('Diplomacy unlocks', [
         ('PUSSR_ci_security_unlocked_tt',
-         'Открывает во вкладке решений §Y$SOV_the_comintern$§! слот §Y«Ревизия системы безопасности»§! и решение '
+         'Открывает во вкладке решений §Y$SOV_the_comintern$§! слот §Y«Укрепление безопасности»§! и решение '
          '§Y«Ревизия системы безопасности»§!',
-         'Unlocks the §Y"Security Review"§! slot and the §Y"Security Review"§! decision in the decision tab '
+         'Unlocks the §Y"Strengthening Security"§! slot and the §Y"Security Review"§! decision in the decision tab '
          '§Y$SOV_the_comintern$§!'),
         ('PUSSR_ci_advisors_unlocked_tt',
          '§Y$SOV_vyacheslav_molotov$§! и §Y$SOV_maksim_litvinov$§! становятся доступны как политические советники',
@@ -248,7 +248,7 @@ SECTIONS = [
         ('PUSSR_ci_slot_o3', 'Открытое влияние 3', 'Open Influence 3'),
         ('PUSSR_ci_slot_c1', 'Тайное влияние 1', 'Covert Influence 1'),
         ('PUSSR_ci_slot_c2', 'Тайное влияние 2', 'Covert Influence 2'),
-        ('PUSSR_ci_slot_s1', 'Безопасность', 'Security'),
+        ('PUSSR_ci_slot_s1', 'Укрепление безопасности', 'Strengthening Security'),
         ('PUSSR_ci_select_tt',
          'Щёлкните по строке, чтобы под окном остались действия для этой страны\nЩелчок по флагу — сменить цель влияния',
          "Click a row to show only this country's actions below the window\nClick the flag to change the target of "
@@ -337,13 +337,13 @@ SECTIONS = [
         ('PUSSR_ci_pick_covert_desc', 'Страна §Y[FROM.Owner.GetNameDef]§! встанет в слот тайного влияния.',
          '§Y[FROM.Owner.GetNameDef]§! will take a Covert Influence slot.'),
         ('PUSSR_ci_pick_security_desc',
-         'Страна §Y[FROM.Owner.GetNameDef]§! встанет в слот ревизии системы безопасности.',
-         '§Y[FROM.Owner.GetNameDef]§! will take the Security Review slot.'),
+         'Страна §Y[FROM.Owner.GetNameDef]§! встанет в слот укрепления безопасности.',
+         '§Y[FROM.Owner.GetNameDef]§! will take the Strengthening Security slot.'),
         ('PUSSR_ci_country_name', '[THIS.GetName]', '[THIS.GetName]'),
         ('PUSSR_ci_support_influence', 'Поддержка советского влияния', 'Support Soviet Influence'),
         ('PUSSR_ci_support_influence_desc',
          'Мы выделим средства на научные исследования, социалистические выставки и лекции в стране '
-         '§Y[FROM.GetNameDef]§!, привлекательность коммунизма вырастет среди населения.',
+         '§Y[FROM.GetNameDef]§!, и привлекательность коммунизма вырастет среди населения.',
          'We will fund scientific research, socialist exhibitions and lectures in '
          '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.'),
         # the rate in the description follows the bases (the author, 9 December, 8-5): PUSSR_GetCiSupportRate
@@ -403,13 +403,13 @@ SECTIONS = [
          'depends on its opinion of us.'),
         ('PUSSR_ci_invite_comecon', 'Пригласить в СЭВ', 'Invite to the COMECON'),
         ('PUSSR_ci_invite_comecon_desc',
-         'Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! об их вступлении в Совет экономической '
+         'Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! о вступлении в Совет экономической '
          'взаимопомощи.',
          'We are opening negotiations with §Y[FROM.GetNameDef]§! on its accession to the Council for '
          'Mutual Economic Assistance.'),
         ('PUSSR_ci_invite_integration', 'Приглашение к интеграции', 'Invitation to Integration'),
         ('PUSSR_ci_invite_integration_desc',
-         'Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! об их вступлении в СССР, пока на правах '
+         'Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! о вступлении в СССР, пока на правах '
          'ассоциированного члена.',
          'We are opening negotiations with §Y[FROM.GetNameDef]§! on its entry into the USSR, for now '
          'as an associate member.'),

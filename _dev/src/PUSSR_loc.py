@@ -247,7 +247,7 @@ SECTIONS = [
          'гражданскому рейтингу. Политбюро и его Председатель избираются на первом заседании Верховного '
          'Совета и возглавляют Совет Министров. Верховный Совет обладает правом импичмента Политбюро. '
          'Председатель Политбюро становится главой Партии. За Партией закрепляется роль определения '
-         'идеологического курса, политического просвещения, определения системы гражданского рейтинга.',
+         'идеологического курса и системы гражданского рейтинга, а также политического просвещения.',
          'The Supreme Soviet has approved the whole package of political reforms. The right to stand for election '
          'is determined by the civic rating. The Politburo and its Chairman are elected at the first session of '
          'the Supreme Soviet and head the Council of Ministers. The Supreme Soviet has the right to impeach the '
@@ -552,7 +552,7 @@ SECTIONS = [
         ('PUSSR_expand_nkvd_desc', '$SOV_expand_nkvd_opposition_desc$', '$SOV_expand_nkvd_opposition_desc$'),
         ('PUSSR_exile_zinovyevites', 'Тайно выслать зиновьевцев', 'Secretly Exile the Zinovyevites'),
         ('PUSSR_exile_zinovyevites_desc',
-         'Сталин готовит процесс «зиновьевского террористического центра». Наш человек в НКВД может '
+         'Сталин готовит процесс «зиновьевского троцкистского центра». Наш человек в НКВД может '
          'устроить обвиняемым тихий отъезд за границу.',
          'Stalin is preparing the trial of the "Zinovyevite Terrorist Center". Our man in the NKVD can arrange a '
          'quiet departure abroad for the defendants.'),
@@ -574,7 +574,7 @@ SECTIONS = [
          'exile: they §Gcannot be purged§!.'),
         ('PUSSR_exile_right', 'Тайно выслать правых', 'Secretly Exile the Right'),
         ('PUSSR_exile_right_desc',
-         'Бухаринцам готовят процесс «правотроцкистского блока». Заграничная командировка без '
+         'Бухаринцам готовят процесс «блока правых и троцкистов». Заграничная командировка без '
          'обратного билета — лучшее, что мы можем им предложить.',
          'The Bukharinites face the trial of the "Bloc of Rights and Trotskyites". A posting abroad with '
          'no return ticket is the best we can offer them.'),
@@ -776,8 +776,8 @@ SECTIONS = [
          'После нескольких часов голосования счётная комиссия огласила результаты выборов. '
          'Большинством голосов обеих палат Верховного Совета избран новый состав Политбюро. Его '
          'возглавит [SOV.PUSSR_GetHeroName]. Зал встретил результаты голосования продолжительными '
-         'овациями.\n\nКогда аплодисменты стихли, к трибуне выходит [SOV.PUSSR_GetHeroName] и '
-         'предлагает депутатам решить ещё один вопрос. В наступившей тишине прозвучали обвинения в '
+         'овациями.\n\nКогда аплодисменты стихли, на трибуне — [SOV.PUSSR_GetHeroName] с '
+         'предложением решить ещё один вопрос. В наступившей тишине прозвучали обвинения в '
          'адрес Сталина в узурпации государственной власти, организации незаконных репрессий и '
          'физическом устранении своих политических оппонентов. На голосование было вынесено '
          'предложение лишить Сталина всех государственных и партийных должностей и поместить под '
@@ -805,8 +805,8 @@ SECTIONS = [
          'После нескольких часов голосования счётная комиссия огласила результаты выборов. '
          'Большинством голосов обеих палат Верховного Совета избран новый состав Политбюро. Его '
          'возглавит [SOV.PUSSR_GetHeroName]. Берия одним из первых поднялся со своего места, чтобы '
-         'поздравить нового руководителя страны.\n\nОднако вскоре к трибуне вновь выходит '
-         '[SOV.PUSSR_GetHeroName] и предлагает депутатам решить ещё один вопрос. Перед Верховным '
+         'поздравить нового руководителя страны.\n\nОднако вскоре на трибуне вновь '
+         '[SOV.PUSSR_GetHeroName] с предложением решить ещё один вопрос. Перед Верховным '
          'Советом были зачитаны выдержки из секретных документов НКВД, свидетельствующих о '
          'непосредственном участии Берии в фабрикации уголовных дел, применении пыток и организации '
          'внесудебных расправ над советскими гражданами.\n\nПредложение лишить Берию всех '
@@ -874,8 +874,8 @@ SECTIONS = [
          'Расследование убийства товарища Кирова привело следователей НКВД к «зиновьевскому троцкистскому '
          'центру». Обвинение готово, скамья подсудимых построена — но Зиновьева и Каменева на ней нет. '
          'Главным зачинщикам удалось сбежать за границу, так что чисткам подверглись члены ленинградского '
-         'обкома и рядовые члены партии. Что только усиливает влияние оппозиции в партии.',
-         'The investigation into the murder of Comrade Kirov has led the NKVD to a "Zinovyevite Trotskyist '
+         'обкома и рядовые члены партии. Всё это только усиливает влияние оппозиции в партии.',
+         'The investigation into the murder of Comrade Kirov has led the NKVD to a "Zinovyevite Terrorist '
          'Center". The indictment is ready and the dock is built - but Zinovyev and Kamenev are not in it. The '
          'ringleaders managed to flee abroad, so the purge fell on members of the Leningrad regional committee and '
          "on rank-and-file Party members. This only strengthens the opposition's influence within the Party."),
@@ -886,7 +886,7 @@ SECTIONS = [
          'Следователи НКВД раскрыли «антисоветский троцкистский центр» — сеть, которая будто бы опутала '
          'наркоматы и армию. Но Радека и других, чьи имена должны были прозвучать на процессе, в стране '
          'уже нет. Главным зачинщикам удалось сбежать за границу, так что чисткам подверглись рядовые '
-         'члены партии. Что только усиливает влияние оппозиции в партии.',
+         'члены партии. Всё это только усиливает влияние оппозиции в партии.',
          'The NKVD investigators have uncovered an "Anti-Soviet Trotskyist Center" - a network said to reach into '
          'the commissariats and the army. But Radek and the others whose names were to be heard at the trial are '
          'no longer in the country. The ringleaders managed to flee abroad, so the purge fell on rank-and-file '
@@ -897,7 +897,7 @@ SECTIONS = [
         ('pussr.23.d',
          'Третий процесс должен был покончить с «блоком правых и троцкистов» во главе с Бухариным и '
          'Рыковым. Признания написаны заранее, но подписывать их некому. Главным зачинщикам удалось '
-         'сбежать за границу, так что чисткам подверглись рядовые члены партии. Что только усиливает '
+         'сбежать за границу, так что чисткам подверглись рядовые члены партии. Всё это только усиливает '
          'влияние оппозиции в партии.',
          'The third trial was meant to finish off the "Bloc of Rights and Trotskyites" led by Bukharin and Rykov. '
          'The confessions were written in advance, but there is nobody to sign them. The ringleaders managed to '

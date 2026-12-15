@@ -92,7 +92,7 @@
   "text": "Salaire des fonctionnaires au résultat"
  },
  "PUSSR_performance_wages_desc": {
-  "src": "7c6c9dda56",
+  "src": "bd96cc2919",
   "text": "La logique du matérialisme dialectique suggère que le travail doit être récompensé à la mesure de ses résultats, y compris celui des plus hauts dirigeants et des élus du peuple. Au début de chaque législature et de chaque mandat, le Gosplan et les comités du Soviet suprême modéliseront le développement inertiel du pays. Puis les responsables et les collectifs prépareront, pour la durée de leur mandat, des plans qui vont au-delà. À la fin du mandat, des évaluateurs indépendants compareront le résultat au scénario inertiel et récompenseront les exécutants en proportion. Le Soviet suprême évaluera le Politburo et inversement, mais pour 50% seulement de la prime. Les 50% restants seront décidés par un vote populaire, en même temps que l'élection des nouveaux députés."
  },
  "PUSSR_privatise_large_industry": {
@@ -164,7 +164,7 @@
   "text": "$PUSSR_plan_intro$\nFacteur d'usines de biens de conso. : §G-5%§!\nRessources pour l'export : §G-20%§!"
  },
  "PUSSR_heavy_investment_tt": {
-  "src": "3f73e65912",
+  "src": "fc50e4eb63",
   "text": "Ajoute un §Yemplacement de construction§! et une §Yusine civile§! à chaque État développé par les priorités précédentes.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
  },
  "PUSSR_invite_research_group": {

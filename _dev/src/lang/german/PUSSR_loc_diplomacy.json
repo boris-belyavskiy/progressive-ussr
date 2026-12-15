@@ -168,12 +168,12 @@
   "text": "Alle Regionen des §Y[FROM.GetAdjective]en§! Volkes sind nun vollständig in das Leben der UdSSR eingebunden. Es ist an der Zeit, sie als vollwertigen Teil der einen Familie der Völker anzuerkennen."
  },
  "PUSSR_ci_integrate_nation_tt": {
-  "src": "8c5f967682",
+  "src": "2c4da9f400",
   "text": "Die Regionen, in denen das Volk von §Y[FROM.GetNameDef]§! lebt, werden zu Kernregionen der UdSSR."
  },
  "PUSSR_ci_security_unlocked_tt": {
-  "src": "7cf145677d",
-  "text": "Schaltet in der Entscheidungskategorie §Y$SOV_the_comintern$§! den Platz §Y„Sicherheitsüberprüfung“§! und die Entscheidung §Y„Sicherheitsüberprüfung“§! frei"
+  "src": "ee91352df0",
+  "text": "Schaltet in der Entscheidungskategorie §Y$SOV_the_comintern$§! den Platz §Y„Sicherheit stärken“§! und die Entscheidung §Y„Sicherheitsüberprüfung“§! frei"
  },
  "PUSSR_ci_advisors_unlocked_tt": {
   "src": "b4e18f7027",
@@ -244,8 +244,8 @@
   "text": "Verdeckter Einfluss 2"
  },
  "PUSSR_ci_slot_s1": {
-  "src": "d4fab13964",
-  "text": "Sicherheit"
+  "src": "8d8136d09d",
+  "text": "Sicherheit stärken"
  },
  "PUSSR_ci_select_tt": {
   "src": "e96413f222",
@@ -392,15 +392,15 @@
   "text": "Ein Platz für Verdeckten Einfluss wird mit §Y[FROM.Owner.GetNameDef]§! belegt."
  },
  "PUSSR_ci_pick_security_desc": {
-  "src": "b979f66140",
-  "text": "Der Platz für die Sicherheitsüberprüfung wird mit §Y[FROM.Owner.GetNameDef]§! belegt."
+  "src": "bb41cd78fc",
+  "text": "Der Platz „Sicherheit stärken“ wird mit §Y[FROM.Owner.GetNameDef]§! belegt."
  },
  "PUSSR_ci_support_influence": {
   "src": "9777407d88",
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit, und die Anziehungskraft des Kommunismus unter der Bevölkerung wird wachsen."
  },
  "PUSSR_ci_rate_bases": {
@@ -480,7 +480,7 @@
   "text": "In den RGW einladen"
  },
  "PUSSR_ci_invite_comecon_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zum Rat für gegenseitige Wirtschaftshilfe auf."
  },
  "PUSSR_ci_invite_integration": {
@@ -488,7 +488,7 @@
   "text": "Einladung zur Integration"
  },
  "PUSSR_ci_invite_integration_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Eintritt in die UdSSR auf, vorerst als assoziiertes Mitglied."
  },
  "PUSSR_ci_sovietise_economy": {
@@ -864,7 +864,7 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen."
  },
  "PUSSR_ci_military_bases_o1": {
@@ -896,7 +896,7 @@
   "text": "In den RGW einladen"
  },
  "PUSSR_ci_invite_comecon_o1_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zum Rat für gegenseitige Wirtschaftshilfe auf."
  },
  "PUSSR_ci_invite_integration_o1": {
@@ -904,7 +904,7 @@
   "text": "Einladung zur Integration"
  },
  "PUSSR_ci_invite_integration_o1_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zur UdSSR auf, vorerst als assoziiertes Mitglied."
  },
  "PUSSR_ci_sovietise_economy_o1": {
@@ -924,7 +924,7 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen."
  },
  "PUSSR_ci_military_bases_o2": {
@@ -956,7 +956,7 @@
   "text": "In den RGW einladen"
  },
  "PUSSR_ci_invite_comecon_o2_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zum Rat für gegenseitige Wirtschaftshilfe auf."
  },
  "PUSSR_ci_invite_integration_o2": {
@@ -964,7 +964,7 @@
   "text": "Einladung zur Integration"
  },
  "PUSSR_ci_invite_integration_o2_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zur UdSSR auf, vorerst als assoziiertes Mitglied."
  },
  "PUSSR_ci_sovietise_economy_o2": {
@@ -984,7 +984,7 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen."
  },
  "PUSSR_ci_military_bases_o3": {
@@ -1016,7 +1016,7 @@
   "text": "In den RGW einladen"
  },
  "PUSSR_ci_invite_comecon_o3_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zum Rat für gegenseitige Wirtschaftshilfe auf."
  },
  "PUSSR_ci_invite_integration_o3": {
@@ -1024,7 +1024,7 @@
   "text": "Einladung zur Integration"
  },
  "PUSSR_ci_invite_integration_o3_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Wir nehmen Verhandlungen mit §Y[FROM.GetNameDef]§! über den Beitritt zur UdSSR auf, vorerst als assoziiertes Mitglied."
  },
  "PUSSR_ci_sovietise_economy_o3": {

@@ -240,7 +240,7 @@
   "text": "Adopter la nouvelle Constitution de l'Union"
  },
  "PUSSR_adopt_new_constitution_desc": {
-  "src": "09f1ac00f2",
+  "src": "b1fff0b690",
   "text": "Le Soviet suprême a approuvé l'ensemble des réformes politiques. La note civique détermine le droit d'être élu. Le Politburo et son président sont élus à la première séance du Soviet suprême et dirigent le Conseil des ministres. Le Soviet suprême peut destituer le Politburo. Le président du Politburo devient le chef du Parti. Au Parti reviennent le cap idéologique, la formation politique et le système de la note civique."
  },
  "PUSSR_international_investments": {
@@ -728,7 +728,7 @@
   "text": "Exiler en secret les zinoviévistes"
  },
  "PUSSR_exile_zinovyevites_desc": {
-  "src": "991d8d0189",
+  "src": "d79afd9d72",
   "text": "Staline prépare le procès du « centre terroriste zinoviéviste ». Notre homme au NKVD peut organiser pour les accusés un discret départ à l'étranger."
  },
  "PUSSR_exile_zinovyevites_tt": {
@@ -752,7 +752,7 @@
   "text": "Exiler en secret la droite"
  },
  "PUSSR_exile_right_desc": {
-  "src": "252820da5a",
+  "src": "81be790c23",
   "text": "On prépare aux boukhariniens le procès du « Bloc des droites et des trotskistes ». Une mission à l'étranger sans billet de retour est le mieux que nous puissions leur offrir."
  },
  "PUSSR_exile_right_tt": {
@@ -944,11 +944,11 @@
   "text": "L'Union soviétique après Staline"
  },
  "pussr.11.d": {
-  "src": "76dcea80e7",
+  "src": "f28e2ed691",
   "text": "Après plusieurs heures de vote, la commission de dépouillement a proclamé les résultats. À la majorité des deux chambres du Soviet suprême, un nouveau Politburo est élu. À sa tête : [SOV.PUSSR_GetHeroName]. La salle accueille le résultat par de longues ovations.\n\nQuand les applaudissements se taisent, [SOV.PUSSR_GetHeroName] monte à la tribune et propose aux députés de trancher encore une question. Dans le silence, Staline est accusé d'avoir usurpé le pouvoir d'État, organisé des répressions illégales et éliminé physiquement ses adversaires politiques. On met aux voix une motion : priver Staline de toutes ses fonctions dans l'État et le Parti et le placer en résidence surveillée jusqu'à la fin de l'enquête.\n\nUne écrasante majorité de députés vote pour. Staline tente de prendre la parole, mais le président de séance déclare le vote acquis. Des agents du NKVD désarment la garde personnelle de l'ancien secrétaire général et le font sortir sous escorte de la salle du Soviet suprême.\n\nLe soir, la radio de l'Union diffuse l'adresse de la nouvelle direction au peuple soviétique. Dans les prochains mois, des milliers d'affaires pénales seront révisées, et les familles des disparus pourront enfin connaître le sort de leurs proches."
  },
  "pussr.11.d_stalin_dead": {
-  "src": "be91a0398e",
+  "src": "0017557957",
   "text": "Après plusieurs heures de vote, la commission de dépouillement a proclamé les résultats. À la majorité des deux chambres du Soviet suprême, un nouveau Politburo est élu. À sa tête : [SOV.PUSSR_GetHeroName]. Béria est parmi les premiers à se lever pour saluer cette élection.\n\nMais bientôt [SOV.PUSSR_GetHeroName] remonte à la tribune et propose aux députés de trancher encore une question. On lit au Soviet suprême des extraits de documents secrets du NKVD prouvant la participation directe de Béria à la fabrication d'affaires pénales, à la torture et à des exécutions extrajudiciaires de citoyens soviétiques.\n\nLa motion visant à priver Béria de toutes ses fonctions dans l'État et le Parti et à le placer en résidence surveillée jusqu'à la fin de l'enquête est adoptée à une écrasante majorité. Sa garde personnelle est désarmée, et Béria quitte sous escorte la salle du Soviet suprême.\n\nPourtant, au fil de longues années, notre pays s'est habitué à vénérer ses chefs, vivants et morts. Que vont devenir les innombrables monuments à Staline ? Les villes, usines, universités et kolkhozes qui portent son nom ? Quel jugement les historiens soviétiques porteront-ils sur son règne ? Et surtout : ne verra-t-on pas bientôt, sur les murs des administrations, le portrait d'un nouveau chef ?"
  },
  "pussr.11.a": {
@@ -972,8 +972,8 @@
   "text": "Premier procès de Moscou"
  },
  "pussr.21.d": {
-  "src": "220049b0f8",
-  "text": "L'enquête sur le meurtre du camarade Kirov a mené le NKVD à un « centre trotskiste zinoviéviste ». L'acte d'accusation est prêt, le banc des accusés construit, mais Zinoviev et Kamenev n'y sont pas. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les membres du comité régional de Léningrad et les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
+  "src": "9d870c1c21",
+  "text": "L'enquête sur le meurtre du camarade Kirov a mené le NKVD à un « centre terroriste zinoviéviste ». L'acte d'accusation est prêt, le banc des accusés construit, mais Zinoviev et Kamenev n'y sont pas. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les membres du comité régional de Léningrad et les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
  },
  "pussr.21.a": {
   "src": "1cbca94672",
@@ -984,7 +984,7 @@
   "text": "Deuxième procès de Moscou"
  },
  "pussr.22.d": {
-  "src": "166944207e",
+  "src": "e16679ce17",
   "text": "Les enquêteurs du NKVD ont découvert un « centre antisoviétique trotskiste », réseau qui aurait enserré les commissariats et l'armée. Mais Radek et les autres, dont les noms devaient résonner au procès, ne sont plus dans le pays. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
  },
  "pussr.22.a": {
@@ -996,7 +996,7 @@
   "text": "Troisième procès de Moscou"
  },
  "pussr.23.d": {
-  "src": "0e1ac7e7c1",
+  "src": "e6e9346179",
   "text": "Le troisième procès devait en finir avec le « Bloc des droites et des trotskistes » mené par Boukharine et Rykov. Les aveux sont écrits d'avance, mais il n'y a personne pour les signer. Les principaux meneurs ont réussi à fuir à l'étranger : la purge a frappé les simples membres du Parti. L'influence de l'opposition dans le Parti n'en est que renforcée."
  },
  "pussr.23.a": {

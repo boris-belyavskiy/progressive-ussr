@@ -92,7 +92,7 @@
   "text": "Sueldos de los funcionarios según resultados"
  },
  "PUSSR_performance_wages_desc": {
-  "src": "7c6c9dda56",
+  "src": "bd96cc2919",
   "text": "La lógica del materialismo dialéctico nos dice que el trabajo debe recompensarse en proporción a su resultado, también el de los máximos dirigentes y los representantes elegidos por el pueblo. Al comienzo de cada nueva legislatura y de cada mandato, el Gosplan y las comisiones del Sóviet Supremo elaborarán un modelo del desarrollo inercial del país. Después, los funcionarios y los colectivos prepararán planes de desarrollo para el período de su mandato que superen ese escenario inercial. Al final del período, evaluadores independientes compararán el resultado con el escenario inercial y recompensarán a los responsables en proporción al resultado. El Sóviet Supremo evaluará la labor del Politburó y viceversa, pero solo en lo que respecta al 50% de la recompensa. El otro 50% se decidirá por votación popular, junto con la elección de la nueva legislatura de diputados."
  },
  "PUSSR_privatise_large_industry": {
@@ -164,7 +164,7 @@
   "text": "$PUSSR_plan_intro$\nFábricas de bienes de consumo: §G-5%§!\nRecursos para la venta: §G-20%§!"
  },
  "PUSSR_heavy_investment_tt": {
-  "src": "3f73e65912",
+  "src": "fc50e4eb63",
   "text": "Añade una §Yranura de construcción§! y una §Yfábrica civil§! a cada estado desarrollado por los focos anteriores.[SOV.PUSSR_GetDevLine0][SOV.PUSSR_GetDevLine1][SOV.PUSSR_GetDevLine2][SOV.PUSSR_GetDevLine3][SOV.PUSSR_GetDevLine4][SOV.PUSSR_GetDevLine5][SOV.PUSSR_GetDevLine6][SOV.PUSSR_GetDevLine7][SOV.PUSSR_GetDevLine8][SOV.PUSSR_GetDevLine9]"
  },
  "PUSSR_invite_research_group": {

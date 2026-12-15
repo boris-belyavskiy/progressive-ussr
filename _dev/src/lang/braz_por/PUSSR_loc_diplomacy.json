@@ -168,12 +168,12 @@
   "text": "Todos os estados do povo §Y[FROM.GetAdjective]§! já estão plenamente integrados à vida da URSS. É hora de reconhecê-los como parte de pleno direito da família única de povos."
  },
  "PUSSR_ci_integrate_nation_tt": {
-  "src": "8c5f967682",
+  "src": "2c4da9f400",
   "text": "Os estados desse povo (§Y[FROM.GetNameDef]§!) passam a ser estados centrais da URSS."
  },
  "PUSSR_ci_security_unlocked_tt": {
-  "src": "7cf145677d",
-  "text": "Desbloqueia o espaço §Y\"Revisão do sistema de segurança\"§! e a decisão §Y\"Revisão do sistema de segurança\"§! na aba de decisões §Y$SOV_the_comintern$§!"
+  "src": "ee91352df0",
+  "text": "Desbloqueia o espaço §Y\"Reforçar a segurança\"§! e a decisão §Y\"Revisão do sistema de segurança\"§! na aba de decisões §Y$SOV_the_comintern$§!"
  },
  "PUSSR_ci_advisors_unlocked_tt": {
   "src": "b4e18f7027",
@@ -244,8 +244,8 @@
   "text": "Influência secreta 2"
  },
  "PUSSR_ci_slot_s1": {
-  "src": "d4fab13964",
-  "text": "Segurança"
+  "src": "8d8136d09d",
+  "text": "Reforçar a segurança"
  },
  "PUSSR_ci_select_tt": {
   "src": "e96413f222",
@@ -392,15 +392,15 @@
   "text": "§Y[FROM.Owner.GetNameDef]§! ocupará um espaço de influência secreta."
  },
  "PUSSR_ci_pick_security_desc": {
-  "src": "b979f66140",
-  "text": "§Y[FROM.Owner.GetNameDef]§! ocupará o espaço de revisão do sistema de segurança."
+  "src": "bb41cd78fc",
+  "text": "§Y[FROM.Owner.GetNameDef]§! ocupará o espaço \"Reforçar a segurança\"."
  },
  "PUSSR_ci_support_influence": {
   "src": "9777407d88",
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
  },
  "PUSSR_ci_rate_bases": {
@@ -480,7 +480,7 @@
   "text": "Convidar para o COMECON"
  },
  "PUSSR_ci_invite_comecon_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país no Conselho para Assistência Econômica Mútua (COMECON)."
  },
  "PUSSR_ci_invite_integration": {
@@ -488,7 +488,7 @@
   "text": "Convite à integração"
  },
  "PUSSR_ci_invite_integration_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país na URSS, por ora como membro associado."
  },
  "PUSSR_ci_sovietise_economy": {
@@ -864,7 +864,7 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
  },
  "PUSSR_ci_military_bases_o1": {
@@ -896,7 +896,7 @@
   "text": "Convidar para o COMECON"
  },
  "PUSSR_ci_invite_comecon_o1_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país no Conselho para Assistência Econômica Mútua (COMECON)."
  },
  "PUSSR_ci_invite_integration_o1": {
@@ -904,7 +904,7 @@
   "text": "Convite à integração"
  },
  "PUSSR_ci_invite_integration_o1_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país na URSS, por ora como membro associado."
  },
  "PUSSR_ci_sovietise_economy_o1": {
@@ -924,7 +924,7 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
  },
  "PUSSR_ci_military_bases_o2": {
@@ -956,7 +956,7 @@
   "text": "Convidar para o COMECON"
  },
  "PUSSR_ci_invite_comecon_o2_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país no Conselho para Assistência Econômica Mútua (COMECON)."
  },
  "PUSSR_ci_invite_integration_o2": {
@@ -964,7 +964,7 @@
   "text": "Convite à integração"
  },
  "PUSSR_ci_invite_integration_o2_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país na URSS, por ora como membro associado."
  },
  "PUSSR_ci_sovietise_economy_o2": {
@@ -984,7 +984,7 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "5b6b3de336",
+  "src": "6ed3fa8c82",
   "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
  },
  "PUSSR_ci_military_bases_o3": {
@@ -1016,7 +1016,7 @@
   "text": "Convidar para o COMECON"
  },
  "PUSSR_ci_invite_comecon_o3_desc": {
-  "src": "6fc1dd315f",
+  "src": "4b74d2c532",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país no Conselho para Assistência Econômica Mútua (COMECON)."
  },
  "PUSSR_ci_invite_integration_o3": {
@@ -1024,7 +1024,7 @@
   "text": "Convite à integração"
  },
  "PUSSR_ci_invite_integration_o3_desc": {
-  "src": "0488d80d95",
+  "src": "06f813e3e9",
   "text": "Iniciamos negociações com §Y[FROM.GetNameDef]§! para o ingresso do país na URSS, por ora como membro associado."
  },
  "PUSSR_ci_sovietise_economy_o3": {

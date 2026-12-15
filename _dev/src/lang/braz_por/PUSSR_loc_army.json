@@ -272,23 +272,23 @@
   "text": "Nova doutrina do exército"
  },
  "pussr.500.d": {
-  "src": "6b27b0f1a8",
+  "src": "168d0ff913",
   "text": "O estado-maior concluiu o trabalho sobre a nova doutrina e preparou várias alternativas. Nosso exército não pode ser tudo ao mesmo tempo, por isso nossa decisão determinará em que faremos a aposta principal: o planejamento de operações em larga escala, a condução de uma \"guerra de manobra\" com a cooperação entre as armas, a ênfase em aumentar o poder de fogo ou a realização de grandes operações de armas combinadas. Durante os exercícios, o talento do general Zhukov para o comando brilhou de forma notável. A ele será confiada a elaboração da nova doutrina."
  },
  "pussr.500.a": {
-  "src": "8a473ad2af",
+  "src": "88e5ce7dc3",
   "text": "Grande plano de batalha"
  },
  "PUSSR_ev500_a_tt": {
-  "src": "6ca2fb1d8f",
+  "src": "d58110b41c",
   "text": "A Grande Doutrina Terrestre será substituída por §Y\"Grande plano de batalha\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
  },
  "pussr.500.b": {
-  "src": "7794ef1090",
+  "src": "18f12e0da8",
   "text": "Guerra de manobra"
  },
  "PUSSR_ev500_b_tt": {
-  "src": "7bb7cc3f60",
+  "src": "b00d78e154",
   "text": "A Grande Doutrina Terrestre será substituída por §Y\"Guerra de manobra\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
  },
  "pussr.500.c": {
@@ -304,7 +304,7 @@
   "text": "Aprimorar o ataque em massa"
  },
  "PUSSR_ev500_e_tt": {
-  "src": "685809098d",
+  "src": "9eff66d055",
   "text": "O ataque em massa continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro.\n"
  },
  "PUSSR_report_title": {

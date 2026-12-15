@@ -240,7 +240,7 @@
   "text": "Die neue Verfassung der Union annehmen"
  },
  "PUSSR_adopt_new_constitution_desc": {
-  "src": "09f1ac00f2",
+  "src": "b1fff0b690",
   "text": "Der Oberste Sowjet hat das gesamte Paket politischer Reformen gebilligt. Das Recht, sich zur Wahl zu stellen, richtet sich nach der Bürgerbewertung. Das Politbüro und sein Vorsitzender werden in der ersten Sitzung des Obersten Sowjets gewählt und stehen dem Ministerrat vor. Der Oberste Sowjet hat das Recht, das Politbüro durch ein Amtsenthebungsverfahren abzusetzen. Der Vorsitzende des Politbüros wird zum Oberhaupt der Partei. Der Partei ist die Aufgabe zugewiesen, den ideologischen Kurs vorzugeben, politische Bildung zu betreiben und das System der Bürgerbewertung festzulegen."
  },
  "PUSSR_international_investments": {
@@ -728,7 +728,7 @@
   "text": "Anhänger Sinowjews heimlich verbannen"
  },
  "PUSSR_exile_zinovyevites_desc": {
-  "src": "991d8d0189",
+  "src": "d79afd9d72",
   "text": "Stalin bereitet den Prozess gegen das „sinowjewsche Terrorismuszentrum“ vor. Unser Mann im NKWD kann den Angeklagten eine stille Ausreise ins Ausland ermöglichen."
  },
  "PUSSR_exile_zinovyevites_tt": {
@@ -752,7 +752,7 @@
   "text": "Rechte heimlich verbannen"
  },
  "PUSSR_exile_right_desc": {
-  "src": "252820da5a",
+  "src": "81be790c23",
   "text": "Für die Bucharinisten wird der Prozess gegen den „Block der Rechten und Trotzkisten“ vorbereitet. Eine Dienstreise ins Ausland ohne Rückfahrkarte ist das Beste, was wir ihnen bieten können."
  },
  "PUSSR_exile_right_tt": {
@@ -944,11 +944,11 @@
   "text": "Die Sowjetunion nach Stalin"
  },
  "pussr.11.d": {
-  "src": "76dcea80e7",
+  "src": "f28e2ed691",
   "text": "Nach mehrstündiger Abstimmung verkündete die Zählkommission die Wahlergebnisse. Mit der Mehrheit beider Kammern des Obersten Sowjets wurde ein neues Politbüro gewählt. Den Vorsitz übernimmt [SOV.PUSSR_GetHeroName]. Der Saal nahm das Ergebnis mit lang anhaltendem Beifall auf.\n\nAls der Beifall verebbte, trat [SOV.PUSSR_GetHeroName] ans Rednerpult und schlug den Abgeordneten vor, noch eine Frage zu entscheiden. In der eintretenden Stille wurden Anschuldigungen gegen Stalin laut: Usurpation der Staatsgewalt, Anordnung rechtswidriger Repressionen und physische Beseitigung seiner politischen Gegner. Zur Abstimmung wurde der Antrag gestellt, Stalin aller Staats- und Parteiämter zu entheben und bis zum Abschluss der Ermittlungen unter Hausarrest zu stellen.\n\nDie überwältigende Mehrheit der Abgeordneten stimmte mit „Ja“. Stalin versuchte, das Wort zu ergreifen, doch der Vorsitzende erklärte die Abstimmung für gültig. NKWD-Mitarbeiter entwaffneten die Leibwache des bisherigen Generalsekretärs und führten ihn unter Bewachung aus dem Saal des Obersten Sowjets.\n\nAm Abend wurde im Allunionsradio ein Aufruf der neuen Führung des Landes an das sowjetische Volk gesendet. In den kommenden Monaten werden Tausende Strafverfahren neu aufgerollt, und die Angehörigen vermisster Bürger können endlich das Schicksal ihrer Liebsten erfahren."
  },
  "pussr.11.d_stalin_dead": {
-  "src": "be91a0398e",
+  "src": "0017557957",
   "text": "Nach mehrstündiger Abstimmung verkündete die Zählkommission die Wahlergebnisse. Mit der Mehrheit beider Kammern des Obersten Sowjets wurde ein neues Politbüro gewählt. Den Vorsitz übernimmt [SOV.PUSSR_GetHeroName]. Beria erhob sich als einer der Ersten von seinem Platz, um dem neuen Oberhaupt des Landes zu gratulieren.\n\nDoch bald trat [SOV.PUSSR_GetHeroName] erneut ans Rednerpult und schlug den Abgeordneten vor, noch eine Frage zu entscheiden. Dem Obersten Sowjet wurden Auszüge aus geheimen NKWD-Dokumenten verlesen, die Berias unmittelbare Beteiligung an der Fälschung von Strafverfahren, am Einsatz von Folter und an der Organisation außergerichtlicher Repressalien gegen sowjetische Bürger belegten.\n\nDer Antrag, Beria aller Staats- und Parteiämter zu entheben und bis zum Abschluss der Ermittlungen unter Hausarrest zu stellen, wurde mit überwältigender Mehrheit angenommen. Berias Leibwache wurde entwaffnet, ihn selbst führte man unter Bewachung aus dem Saal des Obersten Sowjets.\n\nDoch im Lauf der langen Jahre hat sich unser Land an die Verehrung von Anführern gewöhnt, lebenden wie toten. Was wird nun aus den zahlreichen Stalin-Denkmälern? Aus den Städten, Fabriken, Universitäten und kollektiven Höfen, die seinen Namen tragen? Welches Urteil werden sowjetische Historiker über seine Herrschaft fällen? Und vor allem: Werden bald an den Wänden der Behörden Porträts eines neuen Oberhaupts hängen?"
  },
  "pussr.11.a": {
@@ -972,8 +972,8 @@
   "text": "Erster Moskauer Prozess"
  },
  "pussr.21.d": {
-  "src": "220049b0f8",
-  "text": "Die Untersuchung des Mordes an Genosse Kirow hat die Ermittler des NKWD zum „trotzkistisch-sinowjewistischen Zentrum“ geführt. Die Anklage steht, die Anklagebank ist gebaut – doch Sinowjew und Kamenew sitzen nicht darauf. Die Hauptdrahtzieher konnten ins Ausland fliehen, sodass die Säuberungen Mitglieder des Leningrader Gebietskomitees und einfache Parteimitglieder trafen. Das stärkt nur den Einfluss der Opposition in der Partei."
+  "src": "9d870c1c21",
+  "text": "Die Untersuchung des Mordes an Genosse Kirow hat die Ermittler des NKWD zum „sinowjewschen Terrorismuszentrum“ geführt. Die Anklage steht, die Anklagebank ist gebaut – doch Sinowjew und Kamenew sitzen nicht darauf. Die Hauptdrahtzieher konnten ins Ausland fliehen, sodass die Säuberungen Mitglieder des Leningrader Gebietskomitees und einfache Parteimitglieder trafen. Das stärkt nur den Einfluss der Opposition in der Partei."
  },
  "pussr.21.a": {
   "src": "1cbca94672",
@@ -984,7 +984,7 @@
   "text": "Zweiter Moskauer Prozess"
  },
  "pussr.22.d": {
-  "src": "166944207e",
+  "src": "e16679ce17",
   "text": "Die Ermittler des NKWD haben ein „antisowjetisches trotzkistisches Zentrum“ aufgedeckt – ein Netz, das angeblich die Volkskommissariate und die Armee durchzieht. Doch Radek und die anderen, deren Namen im Prozess fallen sollten, sind längst nicht mehr im Land. Die Hauptdrahtzieher konnten ins Ausland fliehen, sodass die Säuberungen einfache Parteimitglieder trafen. Das stärkt nur den Einfluss der Opposition in der Partei."
  },
  "pussr.22.a": {
@@ -996,7 +996,7 @@
   "text": "Dritter Moskauer Prozess"
  },
  "pussr.23.d": {
-  "src": "0e1ac7e7c1",
+  "src": "e6e9346179",
   "text": "Der dritte Prozess sollte mit dem „Block der Rechten und Trotzkisten“ unter Bucharin und Rykow aufräumen. Die Geständnisse sind längst geschrieben, doch es gibt niemanden, der sie unterschreiben könnte. Die Hauptdrahtzieher konnten ins Ausland fliehen, sodass die Säuberungen einfache Parteimitglieder trafen. Das stärkt nur den Einfluss der Opposition in der Partei."
  },
  "pussr.23.a": {

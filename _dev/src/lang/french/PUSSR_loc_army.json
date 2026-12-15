@@ -272,23 +272,23 @@
   "text": "Une nouvelle doctrine militaire"
  },
  "pussr.500.d": {
-  "src": "6b27b0f1a8",
+  "src": "168d0ff913",
   "text": "L'état-major a achevé ses travaux sur la nouvelle doctrine et préparé plusieurs variantes. Notre armée ne peut être tout à la fois, et notre choix décidera sur quoi nous miserons avant tout : la planification d'opérations de grande envergure, la « guerre mobile » fondée sur les armes combinées, l'accroissement de la puissance de feu ou de grandes opérations interarmes. Au cours des manœuvres, le talent de chef du général Joukov s'est révélé avec éclat. C'est à lui que sera confiée l'élaboration de la nouvelle doctrine."
  },
  "pussr.500.a": {
-  "src": "8a473ad2af",
+  "src": "88e5ce7dc3",
   "text": "Grand plan de bataille"
  },
  "PUSSR_ev500_a_tt": {
-  "src": "6ca2fb1d8f",
+  "src": "d58110b41c",
   "text": "La doctrine principale terrestre sera remplacée par §YGrand plan de bataille§!. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
  },
  "pussr.500.b": {
-  "src": "7794ef1090",
+  "src": "18f12e0da8",
   "text": "Guerre mobile"
  },
  "PUSSR_ev500_b_tt": {
-  "src": "7bb7cc3f60",
+  "src": "b00d78e154",
   "text": "La doctrine principale terrestre sera remplacée par §YGuerre mobile§!. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
  },
  "pussr.500.c": {
@@ -304,7 +304,7 @@
   "text": "Perfectionner l'assaut en masse"
  },
  "PUSSR_ev500_e_tt": {
-  "src": "685809098d",
+  "src": "9eff66d055",
   "text": "La doctrine principale terrestre reste « Assaut en masse ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller.\n"
  },
  "PUSSR_report_title": {
