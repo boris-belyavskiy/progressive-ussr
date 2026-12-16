@@ -42,7 +42,7 @@ OUT="$HERE/logs/$T"; KEEP="$HERE/logs/_keep"
 mkdir -p "$OUT" "$KEEP"; rm -f "$KEEP"/* "$OUT"/*
 
 cp "$D/dlc_load.json" "$KEEP/dlc_load.json"
-for f in "save games/autosave_temp.hoi4" "save games/autosave.hoi4" "continue_game.json" "continue_game.temp"; do
+for f in "save games/autosave_temp.hoi4" "save games/autosave.hoi4" "continue_game.json" "continue_game.temp" "settings.txt"; do
   [ -f "$D/$f" ] && cp "$D/$f" "$KEEP/"
 done
 grep -q "mod/progressive_ussr.mod" "$D/dlc_load.json" || \
@@ -75,7 +75,8 @@ rm -f "$MOD/common/on_actions/zz_PUSSR_test.txt"
 cp "$KEEP/dlc_load.json" "$D/dlc_load.json"
 rm -f "$D/save games/autosave_temp.hoi4" "$D/save games/autosave.hoi4"
 for f in autosave_temp.hoi4 autosave.hoi4; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f" "$D/save games/"; done
-for f in continue_game.json continue_game.temp; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f" "$D/"; done
+# settings.txt: a run with the mod rewrites the list of the chosen loading screens (15.12.2026)
+for f in continue_game.json continue_game.temp settings.txt; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f" "$D/"; done
 
 echo "=== whole game.log: PUSSRTEST lines $(grep -c PUSSRTEST "$OUT/game.log"), of them ERROR $(grep -c 'PUSSRTEST ERROR' "$OUT/game.log") (below only the first 200 lines are printed)"
 grep "PUSSRTEST ERROR" "$OUT/game.log" | head -20
