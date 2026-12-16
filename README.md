@@ -1,7 +1,7 @@
 # Progressive USSR
 
 An alternate-history mod for **Hearts of Iron IV** (game version 1.20, the *No Step Back* expansion is required).
-Languages: English and Russian.
+Languages: English, Russian, German, French, Spanish, Polish and Brazilian Portuguese.
 
 "Popadantsy" are heroes from the future who end up in the past and set about fixing it. The genre is hugely
 popular across the post-Soviet space, in books and on screen alike. So what could you actually do with the Soviet
