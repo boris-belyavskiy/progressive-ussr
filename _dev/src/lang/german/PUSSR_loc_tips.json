@@ -1,0 +1,506 @@
+{
+ "LOADING_TIP_0": {
+  "src": "ff03b1c987",
+  "text": "„Aber ist das letzte Wort schon gesprochen? Muss die Hoffnung sterben? Ist die Niederlage endgültig? Nein!“\n– Charles de Gaulle, 1940"
+ },
+ "LOADING_TIP_1": {
+  "src": "43bff321bb",
+  "text": "„De Gaulle mag ja ein ehrlicher Kerl sein, aber er hat einen Messiaskomplex.“\n– Franklin Roosevelt an Winston Churchill, 1943"
+ },
+ "LOADING_TIP_2": {
+  "src": "50c17def89",
+  "text": "„Aber offen gesagt: Die Macht der Warschauer Regierung in Polen ruht auf ebenso demokratischer Grundlage wie die Macht de Gaulles in Frankreich.“\n– Josef Stalin an Franklin Roosevelt und Winston Churchill, 1945"
+ },
+ "LOADING_TIP_3": {
+  "src": "200d2fc2d9",
+  "text": "„Vor allem besitzt er jenen rettenden Sinn für Humor, der für alle Menschen und Völker so wichtig ist, besonders für große Menschen und große Völker.“\n– Winston Churchill über Stalin, 1942"
+ },
+ "LOADING_TIP_4": {
+  "src": "c74f2080d8",
+  "text": "„Er bemerkte dazu, Großbritannien färbe sich immer mehr ‚rosa‘. Stalin unterbrach ihn: ‚Das ist ein Zeichen von Gesundheit.‘“\n– Charles Bohlen über Churchill und Stalin, 1943"
+ },
+ "LOADING_TIP_5": {
+  "src": "66f5ec4a96",
+  "text": "„Die polnische Frage ist für die Sicherheit der Sowjetunion das, was die belgische und die griechische für die Sicherheit Großbritanniens sind.“\n– Josef Stalin an Winston Churchill, 1945"
+ },
+ "LOADING_TIP_6": {
+  "src": "ab34969ea1",
+  "text": "„Aber ich bitte Sie, mein Freund Stalin, unterschätzen Sie nicht unsere wachsenden Differenzen in Fragen, die uns Ihrer Meinung nach wenig bedeuten...“\n– Winston Churchill an Josef Stalin, 1945"
+ },
+ "LOADING_TIP_7": {
+  "src": "d7798bc381",
+  "text": "„Chiang Kai-shek saß auf dem Berg, ging kein einziges Mal Wasser holen, und nun streckt er die Hand immer weiter aus, um die Pfirsiche zu pflücken.“\n– Mao Zedong über Chiang Kai-shek, 1945"
+ },
+ "LOADING_TIP_8": {
+  "src": "0435a35012",
+  "text": "„Konnte etwa schon jeder Russe lesen und schreiben, als Lenin das unabhängige Sowjetrussland gründete? Nein, meine verehrten Herren!“\n– Sukarno, 1945"
+ },
+ "LOADING_TIP_9": {
+  "src": "8632e358b7",
+  "text": "„Muss die Satzung denn geändert werden? Was sind Verpflichtungen wert, wenn der Wille fehlt, sie zu erfüllen?“\n– Haile Selassie I., 1936"
+ },
+ "LOADING_TIP_10": {
+  "src": "0bb69c518b",
+  "text": "„Der Herr Bundespräsident beauftragt mich, dem österreichischen Volke mitzuteilen, dass wir der Gewalt weichen!“\n– Kurt Schuschnigg, 1938"
+ },
+ "LOADING_TIP_11": {
+  "src": "c6b04ed2b6",
+  "text": "„Und glauben Sie nicht, dies sei das Ende. Die Abrechnung beginnt erst.“\n– Winston Churchill, 1938"
+ },
+ "LOADING_TIP_12": {
+  "src": "b4082265d0",
+  "text": "„Kommt zu uns zurück! Wer von euch keine Heimat hat, wird hier eine finden...“\n– Dolores Ibárruri an die Internationalen Brigaden, 1938"
+ },
+ "LOADING_TIP_13": {
+  "src": "1f819832c0",
+  "text": "„Ein Staat, der sich selbst achtet, macht keine einseitigen Zugeständnisse. Wo bleibt denn da die Gegenseitigkeit?“\n– Józef Beck, 1939"
+ },
+ "LOADING_TIP_14": {
+  "src": "2271ae8b01",
+  "text": "„Und da unsere Sache die Sache der ganzen zivilisierten Welt ist, vertrauen wir darauf, dass die zivilisierten Völker uns an dieser Front nicht allein lassen.“\n– Kyösti Kallio, 1939"
+ },
+ "LOADING_TIP_15": {
+  "src": "3ffe1e4b13",
+  "text": "„Ist es schon zu spät, den Strom von Blut aufzuhalten, der bald das britische und das italienische Volk trennen wird?“\n– Winston Churchill an Benito Mussolini, 1940"
+ },
+ "LOADING_TIP_16": {
+  "src": "eb5baa7a22",
+  "text": "„An diesem 10. Juni 1940 hat die Hand, die den Dolch hielt, ihn dem Nachbarn in den Rücken gestoßen.“\n– Franklin Roosevelt, 1940"
+ },
+ "LOADING_TIP_17": {
+  "src": "68e0ee966f",
+  "text": "„Mussolini hat euch in einen Krieg hineingezogen, den Hitler, wie er glaubte, schon gewonnen hatte.“\n– Franklin Roosevelt und Winston Churchill an das italienische Volk, 1943"
+ },
+ "LOADING_TIP_18": {
+  "src": "126464216c",
+  "text": "„Das Zusammengehen mit der Sowjetunion hat mich, bei aller Aufrichtigkeit des Bestrebens, eine endgültige Entspannung herbeizuführen, doch oft schwer belastet.“\n– Adolf Hitler an Benito Mussolini, 1941"
+ },
+ "LOADING_TIP_19": {
+  "src": "c1f0b7b45d",
+  "text": "„Wir widersetzen uns dem britischen Imperialismus nicht weniger als dem Nazismus.“\n– Mohandas Gandhi an Adolf Hitler, 1940"
+ },
+ "LOADING_TIP_20": {
+  "src": "2758ce9aea",
+  "text": "„Wir wollen nicht, dass die Japaner oder die Deutschen kommen, und wir wollen nicht, dass die Engländer bleiben.“\n– Jawaharlal Nehru, 1942"
+ },
+ "LOADING_TIP_21": {
+  "src": "17216c5b30",
+  "text": "„Ich wende mich in dieser Stunde an Eure Majestät in der innigen Hoffnung, dass Sie wie ich ... darüber nachdenken, wie sich die dunklen Wolken vertreiben lassen.“\n– Franklin Roosevelt an Kaiser Hirohito, 1941"
+ },
+ "LOADING_TIP_22": {
+  "src": "8468f95b73",
+  "text": "„Chiang Kai-shek ist einverstanden, dass China nach dem Krieg die Unabhängigkeit der Äußeren Mongolei anerkennt, wenn das Volk im Plebiszit dafür stimmt.“\n– Averell Harriman an Harry Truman und den US-Außenminister, 1945"
+ },
+ "LOADING_TIP_23": {
+  "src": "477090ae10",
+  "text": "„Die Franzosen sind geflohen, die Japaner haben kapituliert, Kaiser Bao Dai hat abgedankt.“\n– Ho Chi Minh, 1945"
+ },
+ "LOADING_TIP_24": {
+  "src": "c528c8c905",
+  "text": "„Sie können jeder Religion oder Kaste angehören und jede Überzeugung vertreten – den Staat geht das nichts an.“\n– Muhammad Ali Jinnah, 1947"
+ },
+ "LOADING_TIP_25": {
+  "src": "61fcc92e4a",
+  "text": "„Beim Schlag der Mitternacht, wenn die Welt schläft, wird Indien zu Leben und Freiheit erwachen.“\n– Jawaharlal Nehru, 1947"
+ },
+ "LOADING_TIP_26": {
+  "src": "d00d523a74",
+  "text": "„Ich habe selbst den Schmerz einer fremden Invasion erlitten und will nicht, dass mein Land in andere einfällt.“\n– Kim Gu, 1947"
+ },
+ "LOADING_TIP_27": {
+  "src": "9e56e44e52",
+  "text": "„Wenn Sie scheitern, nimmt die Sache vernünftiger Reformen weltweit schweren Schaden. Dann stehen sich nur noch Orthodoxie und Revolution gegenüber.“\n– John Maynard Keynes an Franklin Roosevelt, 1933"
+ },
+ "LOADING_TIP_28": {
+  "src": "2712e4e62a",
+  "text": "„Für das ausländische Personal: Komfort. Für die Mexikaner: Elend, Armut und unhygienische Zustände.“\n– Lázaro Cárdenas, 1938"
+ },
+ "LOADING_TIP_29": {
+  "src": "90a135a7a4",
+  "text": "„Selbst wenn ich wollte, ich könnte (diese Annäherung) nicht aufhalten. Niemand kann das. Sie ist wie der Mississippi. Soll er strömen!“\n– Winston Churchill, 1940"
+ },
+ "LOADING_TIP_30": {
+  "src": "12d7aebe8d",
+  "text": "„Wohlstand ist wie der Frieden unteilbar. ... Armut, wo immer sie herrscht, bedroht uns alle und untergräbt das Wohlergehen eines jeden von uns.“\n– Henry Morgenthau jr., 1944"
+ },
+ "LOADING_TIP_31": {
+  "src": "2163eeddc0",
+  "text": "„Unsere Politik richtet sich nicht gegen irgendein Land oder irgendeine Doktrin, sondern gegen Hunger, Armut, Verzweiflung und Chaos.“\n– George Marshall, 1947"
+ },
+ "LOADING_TIP_32": {
+  "src": "709a95117c",
+  "text": "„Heute kann man Druck auf Polen ausüben: Fördere mehr Kohle, und sei es auf Kosten anderer Zweige der polnischen Industrie...“\n– Wjatscheslaw Molotow, 1947"
+ },
+ "LOADING_TIP_33": {
+  "src": "6865f8ad5f",
+  "text": "„Ich glaube nicht, dass Sowjetrussland den Krieg will. Es will die Früchte des Krieges und die endlose Ausdehnung seiner Macht und seiner Doktrinen.“\n– Winston Churchill, 1946"
+ },
+ "LOADING_TIP_34": {
+  "src": "f10c5b811c",
+  "text": "„Im Grunde steht Herr Churchill jetzt auf der Position der Kriegstreiber.“\n– Josef Stalin über Churchill, 1946"
+ },
+ "LOADING_TIP_35": {
+  "src": "89b6998931",
+  "text": "„So sehr auch jeder von uns das Land des Sozialismus, die UdSSR, liebt, darf er doch sein eigenes Land keinesfalls weniger lieben...“\n– ZK der KP Jugoslawiens an Stalin und Molotow, 1948"
+ },
+ "LOADING_TIP_36": {
+  "src": "80647733ea",
+  "text": "„Mir erscheint alles zweifelhaft, was über Tomski gesagt wird.“ – „Tomski hat seine Verbindung zu Sinowjew selbst zugegeben.“\n– Nikolai Bucharin und Lasar Kaganowitsch, 1936"
+ },
+ "LOADING_TIP_37": {
+  "src": "9036d0cf7f",
+  "text": "„Mir, Koba, treten schon deshalb die Augen aus den Höhlen, weil ich mich in solchen Punkten überhaupt rechtfertigen muss.“\n– Nikolai Bucharin an Josef Stalin, 1936"
+ },
+ "LOADING_TIP_38": {
+  "src": "7d350bbfb9",
+  "text": "„Stalin, Sie haben mich für ‚vogelfrei‘ erklärt. Damit haben Sie mich allen Sowjetbürgern gleichgestellt – an Rechten, besser: an Rechtlosigkeit...“\n– Fjodor Raskolnikow an Josef Stalin, 1939"
+ },
+ "LOADING_TIP_39": {
+  "src": "87c797c086",
+  "text": "„Worüber man mit Iljitsch sprechen darf und worüber nicht, weiß ich besser als jeder Arzt, ... und jedenfalls besser als Stalin.“\n– Nadeschda Krupskaja an Lew Kamenew, 1922"
+ },
+ "LOADING_TIP_40": {
+  "src": "e5a844a7a4",
+  "text": "„Man riet mir, mein Fell zu färben. Ein alberner Rat. Ob gefärbt oder geschoren – ein Wolf sieht trotzdem nicht wie ein Pudel aus.“\n– Michail Bulgakow an Josef Stalin, 1931"
+ },
+ "LOADING_TIP_41": {
+  "src": "b12b636a68",
+  "text": "„Sie und Roosevelt gehen von verschiedenen Ausgangspunkten aus. Aber gibt es nicht eine geistige Verbindung, Verwandtschaft zwischen Washington und Moskau?“\n– H. G. Wells an Josef Stalin, 1934"
+ },
+ "LOADING_TIP_42": {
+  "src": "d527e9b307",
+  "text": "„Jeder weiß, dass wir jetzt Ausrüstung einführen müssen. Aber Sokolnikow macht aus dieser Not ein Prinzip, eine Theorie, eine Perspektive der Entwicklung.“\n– Josef Stalin über Grigori Sokolnikow, 1925"
+ },
+ "LOADING_TIP_43": {
+  "src": "ff9290f6a0",
+  "text": "„Schon vor einigen Jahren kam Genosse Preobraschenski mit einer Theorie, die eine Analogie zog zwischen den Kolonien der Kapitalisten und unseren Bauern.“\n– Bucharin, Rykow und Tomski über Jewgeni Preobraschenski, 1929"
+ },
+ "LOADING_TIP_44": {
+  "src": "4ac7ff3f91",
+  "text": "„...welche Schlüsse sich aus den beobachteten Tatsachen ziehen lassen, was der verborgene innere Mechanismus der Erscheinung ist – dafür lebt Kurtschatow.“\n– Abram Ioffe über Igor Kurtschatow, 1943"
+ },
+ "LOADING_TIP_45": {
+  "src": "499cef6bce",
+  "text": "„Unabhängig von ausländischen Forschern entwickelte S. A. Lebedev die Bauprinzipien eines Rechners mit gespeichertem Programm.“\n– Wiktor Gluschkow über Sergey Lebedev, 1976"
+ },
+ "LOADING_TIP_46": {
+  "src": "b0fdef453f",
+  "text": "„Gewiss, er hält den Taktstock in der Hand. Das ist nicht schlecht, doch gleich nach ihm muss der Wissenschaftler die erste Geige spielen.“\n– Pjotr Kapiza an Josef Stalin über Lawrenti Beria, 1945"
+ },
+ "LOADING_TIP_47": {
+  "src": "4b2ed913ec",
+  "text": "„Ich war nicht verlegen und sagte: ‚Aber ein Kommissar muss doch fliegen!‘ M. Raskowa lachte: ‚Na gut, dann wirst du eben fliegen!‘“\n– Irina Drjagina und Marina Raskowa, 1941"
+ },
+ "LOADING_TIP_48": {
+  "src": "cf63358007",
+  "text": "„Liebt das Militärwesen und vervollkommnet sich ständig. Befähigung zu weiterem Wachstum ist deutlich erkennbar.“\n– Konstantin Rokossowski über Georgi Schukow, 1930"
+ },
+ "LOADING_TIP_49": {
+  "src": "f1500a4c67",
+  "text": "„Lieber Herr Litwinow! ... Es erfüllt mich mit tiefer Genugtuung, dass unsere Gespräche zu normalen Beziehungen zwischen unseren Völkern zurückgeführt haben...“\n– Franklin Roosevelt an Maxim Litwinow, 1933"
+ },
+ "LOADING_TIP_50": {
+  "src": "c75c6b6e2f",
+  "text": "„Nach Lektüre des englischen Textes von Litwinows Rede ... erklärte François-Poncet, sie sei glänzend begründet und bei maßvollem Ton inhaltlich sehr scharf.“\n– Jakow Suriz über Maxim Litwinow, 1936"
+ },
+ "LOADING_TIP_51": {
+  "src": "bec031e64f",
+  "text": "„...Mazarin, Talleyrand und Metternich würden (Molotow) gern in ihre Runde aufnehmen, falls es ein Jenseits gibt, in das sich Bolschewiken zu gehen erlauben.“\n– Winston Churchill über Wjatscheslaw Molotow, 1948"
+ },
+ "LOADING_TIP_52": {
+  "src": "99776bf84e",
+  "text": "„Etwa damals ersann er eine außergewöhnliche Hilfe, Leih-Pacht, die als uneigennützigster Finanzakt, den je ein Staat vollbrachte, in die Geschichte eingeht.“\n– Winston Churchill über Franklin Roosevelt, 1945"
+ },
+ "LOADING_TIP_53": {
+  "src": "f1e15708f5",
+  "text": "„Im Sozialismus werden alle der Reihe nach regieren und sich schnell daran gewöhnen, dass keiner regiert.“\n– Wladimir Lenin, 1917"
+ },
+ "LOADING_TIP_54": {
+  "src": "f1959c3b09",
+  "text": "„Um diesen Zirkel werden sich Lager dafür und dagegen bilden, eigenartige technische Bauparteien der Zukunft, mit Agitation, Kundgebungen, Abstimmungen.“\n– Leo Trotzki, 1922"
+ },
+ "LOADING_TIP_55": {
+  "src": "0cff7388d3",
+  "text": "„Höchstwahrscheinlich wird die Tageszeitung nachts per Funk bei den Lesern zu Hause gedruckt werden.“\n– Nikola Tesla, 1926"
+ },
+ "LOADING_TIP_56": {
+  "src": "cac146bbfb",
+  "text": "„...morgen müssen (die Fabrikkommissionen) Organe der proletarischen Macht werden, die den Kapitalisten in all seinen nützlichen Leitungsfunktionen ersetzt.“\n– Antonio Gramsci und Palmiro Togliatti, 1919"
+ },
+ "LOADING_TIP_57": {
+  "src": "8dfcfeaf3d",
+  "text": "„...Flickwerkstätten erlauben den Arbeiterinnen, statt stundenlang über Flicken zu sitzen, den Abend bei einem guten Buch, Konzert oder Meeting zu verbringen.“\n– Alexandra Kollontai, 1918"
+ },
+ "LOADING_TIP_58": {
+  "src": "5d09f48d32",
+  "text": "„Der Arbeitstag wird auf 4–6 Stunden sinken. Der Rest gehört freier, freiwilliger Arbeit, Schaffen, Vergnügen, Wissenschaft, Träumen, Nichtstun...“\n– Konstantin Ziolkowski, 1915"
+ },
+ "LOADING_TIP_59": {
+  "src": "0f41fd06f5",
+  "text": "„Der durchschnittliche Menschentyp wird sich bis zum Niveau eines Aristoteles, Goethe, Marx erheben. Über diesem Gebirgskamm werden neue Gipfel aufragen.“\n– Leo Trotzki, 1923"
+ },
+ "LOADING_TIP_60": {
+  "src": "f56928714a",
+  "text": "„...erwerbstätige Hausfrauen erhalten dreizehn Wochen lang Mutterschaftsgeld, damit sie vor und nach der Geburt die Arbeit ruhen lassen können.“\n– William Beveridge, 1942"
+ },
+ "LOADING_TIP_61": {
+  "src": "c35bcc2281",
+  "text": "„Könnten wir morgen 100 000 erstklassige Traktoren liefern, mit Benzin versorgen und mit Fahrern besetzen ..., so sagte der Mittelbauer: ‚Ich bin für die Kommune.‘“\n– Wladimir Lenin, 1919"
+ },
+ "LOADING_TIP_62": {
+  "src": "9570e8f8cc",
+  "text": "„Ich würde voraussagen, dass der Lebensstandard in den fortschrittlichen Ländern in hundert Jahren 4- bis 8-mal so hoch sein wird wie heute.“\n– John Maynard Keynes, 1930"
+ },
+ "LOADING_TIP_63": {
+  "src": "d365d64605",
+  "text": "„...das Verhältnis von Herren und Arbeitern wird allmählich der Partnerschaft weichen ... teils der Arbeiter mit dem Kapitalisten, teils ... der Arbeiter untereinander.“\n– John Stuart Mill, 1852"
+ },
+ "LOADING_TIP_64": {
+  "src": "2398ec0f77",
+  "text": "„Mit der Entwicklung der chemischen Industrie wird die Herstellung und Beförderung unserer Nahrung und Kleidung weit weniger Energie verbrauchen.“\n– J. D. Bernal, 1929"
+ },
+ "LOADING_TIP_65": {
+  "src": "b2c8f72d33",
+  "text": "„Bequemes, billiges Reisen wird den Austausch der Erzeugnisse stark ausweiten. Jeder Mensch wird alle Früchte von Ackerbau und Industrie der ganzen Erde nutzen.“\n– Konstantin Ziolkowski, 1932"
+ },
+ "LOADING_TIP_66": {
+  "src": "63de19714a",
+  "text": "„So wird das Flugzeug zum Omnibus der Zukunft.“\n– William Helmore, 1944"
+ },
+ "LOADING_TIP_67": {
+  "src": "09ade6b707",
+  "text": "„Dann werden riesige Werkstätten mit allen erdenklichen Werkzeugen und Motoren entstehen, riesige Industrielabors, die allen Erfindern offenstehen.“\n– Pjotr Kropotkin, 1892"
+ },
+ "LOADING_TIP_68": {
+  "src": "c55a83e906",
+  "text": "„Die allgemeine Nutzung der Wasserkraft und ihre Übertragung über große Entfernungen werden jedem Haushalt billigen Strom liefern...“\n– Nikola Tesla, 1937"
+ },
+ "LOADING_TIP_69": {
+  "src": "c39eff768b",
+  "text": "„Die Rechenmaschinen der Zukunft werden elektrisch sein und hundertmal so schnell arbeiten wie die heutigen, wenn nicht noch schneller.“\n– Vannevar Bush, 1945"
+ },
+ "LOADING_TIP_70": {
+  "src": "02d1c74baa",
+  "text": "„Die jetzige industrielle Revolution wird ebenso unvermeidlich das menschliche Gehirn entwerten, zumindest bei einfachen und routinemäßigen Entscheidungen.“\n– Norbert Wiener, 1948"
+ },
+ "LOADING_TIP_71": {
+  "src": "934a481b3d",
+  "text": "„...wenn man die Kosten (auf alle) verteilt, können mehr Menschen zum Arzt gehen, und sie werden früher zu ihm gehen.“\n– Harry Truman, 1947"
+ },
+ "LOADING_TIP_72": {
+  "src": "3e97ba24da",
+  "text": "„Damit laufen alle Transporte in den Fernen Osten über den Nördlichen Seeweg, und die weiten Fahrten durch den Indischen Ozean werden überflüssig.“\n– Iwan Papanin, 1939"
+ },
+ "LOADING_TIP_73": {
+  "src": "ecc584e8b1",
+  "text": "„Wir sorgen dafür, dass ... Offiziere so eingesetzt werden, dass jeder aus eigener Erfahrung lernt, wie man in den anderen Teilstreitkräften dient.“\n– Harry Truman, 1945"
+ },
+ "LOADING_TIP_74": {
+  "src": "45a253661e",
+  "text": "„Werden die Flieger der Alliierten nach dem Krieg gemeinsam ausgebildet, können wir jeden neuen Friedensbruch verhindern oder im Keim ersticken.“\n– William Helmore, 1944"
+ },
+ "LOADING_TIP_75": {
+  "src": "5251942488",
+  "text": "„Nichts stärkt die Moral unserer Truppen so wie die Gewissheit, dass schon jetzt für ihr Weiterlernen und ihren Beruf nach dem Krieg gesorgt wird.“\n– Franklin Roosevelt, 1943"
+ },
+ "LOADING_TIP_76": {
+  "src": "591a6bf2c6",
+  "text": "„Bald kann jeder Student, wo auch immer auf der Welt, im eigenen Arbeitszimmer per Projektor die genaue Kopie jedes Buches, jedes Dokuments studieren.“\n– H. G. Wells, 1937"
+ },
+ "LOADING_TIP_77": {
+  "src": "f945b75a1c",
+  "text": "„Es wird keinen Frieden in Europa geben, wenn dort Regime Fuß fassen können, die die Rechte der Opposition missachten und keine freien Wahlen kennen.“\n– Jean Monnet, 1943"
+ },
+ "LOADING_TIP_78": {
+  "src": "564fb63247",
+  "text": "„Die Solidarität der Produktion, die so geschaffen wird, wird bekunden, dass jeder Krieg zwischen Frankreich und Deutschland nicht nur undenkbar, sondern materiell unmöglich ist.“\n– Robert Schuman, 1950"
+ },
+ "LOADING_TIP_79": {
+  "src": "7264b9756c",
+  "text": "„An der Front leben die Befehlshaber von Heer und Luftwaffe im selben Lager, mit einem gemeinsamen fahrbaren Stab...“\n– Winston Churchill, 1942"
+ },
+ "LOADING_TIP_80": {
+  "src": "a920e1c99c",
+  "text": "„...Jagd- und Bomberpiloten spezialisieren sich jetzt früher, und jeder beherrscht sein Handwerk schneller...“\n– Archibald Sinclair, 1941"
+ },
+ "LOADING_TIP_81": {
+  "src": "6bfeeb36b7",
+  "text": "„Im Aeroklub sah ich junge Frauen als Fluglehrerinnen und wusste genau: Pilotin zu werden ist auch für mich keine Kunst.“\n– Marina Raskowa, 1939"
+ },
+ "LOADING_TIP_82": {
+  "src": "6ac885d471",
+  "text": "„Bei den Fregatten der neuesten Serie wurden mindestens 80 Prozent des Baus vorab in einzelnen Sektionen gefertigt...“\n– A. V. Alexander, 1944"
+ },
+ "LOADING_TIP_83": {
+  "src": "7e5f9e6848",
+  "text": "„Die Erziehungsarbeit wieder zu ihrem Recht bringen, breit auf Überzeugung setzen, die tägliche Aufklärung nicht durch Kommandieren und Repressalien ersetzen.“\n– Josef Stalin und Boris Schaposchnikow, 1941"
+ },
+ "LOADING_TIP_84": {
+  "src": "d6e84b1235",
+  "text": "„Wahrer Demokratismus verlangt dabei unbedingt, dass die Ansetzung von Neuwahlen nicht allein von der neu zu wählenden Körperschaft abhängt...“\n– Wladimir Lenin, 1917"
+ },
+ "LOADING_TIP_85": {
+  "src": "a50f52b5eb",
+  "text": "„Man kann nicht einseitig und ultimativ von der Partei Vertrauen in den Apparat verlangen, ohne der Partei selbst zu vertrauen.“\n– Leo Trotzki, 1923"
+ },
+ "LOADING_TIP_86": {
+  "src": "3bfb6bd780",
+  "text": "„Jeder, wer es auch sei, darf auf unsere Mängel hinweisen. Wenn er recht hat, werden wir sie beheben.“\n– Mao Zedong, 1944"
+ },
+ "LOADING_TIP_87": {
+  "src": "adfc994259",
+  "text": "„Fehltritte, die eine wirklich revolutionäre Arbeiterbewegung begeht, sind geschichtlich unermeßlich fruchtbarer und wertvoller als die Unfehlbarkeit des allerbesten ‚Zentralkomitees‘.“\n– Rosa Luxemburg, 1904"
+ },
+ "LOADING_TIP_88": {
+  "src": "d4f13c5a58",
+  "text": "„Die ‚Trennung der Küche von der Ehe‘ ist eine große Reform, so wichtig wie die Trennung von Kirche und Staat, zumindest für das historische Los der Frau.“\n– Alexandra Kollontai, 1922"
+ },
+ "LOADING_TIP_89": {
+  "src": "61519416b1",
+  "text": "„Wie gut es tut, sich unter Kameraden zu fühlen in diesen Werkhallen, wo, als ich hier arbeitete, jeder so allein an seiner Maschine stand!“\n– Simone Weil, 1936"
+ },
+ "LOADING_TIP_90": {
+  "src": "2d2b0eab0e",
+  "text": "„Ein demokratischer Staat muss unbedingt die volle Freiheit der Muttersprachen anerkennen und jedes Vorrecht einer der Sprachen ablehnen.“\n– Wladimir Lenin, 1914"
+ },
+ "LOADING_TIP_91": {
+  "src": "2a75416aaa",
+  "text": "„Der Plan wird durch den Markt überprüft und großenteils verwirklicht. Die Regulierung des Marktes muss sich auf die Tendenzen stützen, die er offenbart.“\n– Leo Trotzki, 1932"
+ },
+ "LOADING_TIP_92": {
+  "src": "092b4a5494",
+  "text": "„In den Genossenschaften wird nur ein Teil der Produktion, eben jener, wo der Großbetrieb dem Kleinbetrieb überlegen ist, zu einem Verbund vereinigt.“\n– Alexander Tschajanow, 1925"
+ },
+ "LOADING_TIP_93": {
+  "src": "f0f28c270d",
+  "text": "„Der Strom von Gütern und Diensten reißt nicht ab ..., weil B sofort für A einspringt, wenn dieser nicht liefert.“\n– Friedrich Hayek, 1945"
+ },
+ "LOADING_TIP_94": {
+  "src": "f79ac60ab5",
+  "text": "„Die zusätzlichen Löhne und sonstigen Einkünfte fließen in neue Käufe, die wiederum anderen Menschen Arbeit geben.“\n– John Maynard Keynes, 1933"
+ },
+ "LOADING_TIP_95": {
+  "src": "55a0b58053",
+  "text": "„Da wir alle gemeinsam in einem Betrieb arbeiten, sollte jeder von uns einen Anteil am Gewinn erhalten...“\n– Henry Ford, 1922"
+ },
+ "LOADING_TIP_96": {
+  "src": "5895b5a0e9",
+  "text": "„...wir haben alle Werke Leningrads untersucht und einen Plan zur Einrichtung von 111 Werkslaboratorien aufgestellt.“\n– Abram Ioffe, 1936"
+ },
+ "LOADING_TIP_97": {
+  "src": "6e6f1c711c",
+  "text": "„So erhalten wir statt der heutigen vielen Ambulanzkarten ein einziges Gesundheitsbuch für jeden Arbeiter und jede Arbeiterin...“\n– Nikolai Semaschko, 1929"
+ },
+ "LOADING_TIP_98": {
+  "src": "679963bc29",
+  "text": "„Ideen, Wissen, Kunst, Gastfreundschaft, Reisen – all das sollte schon seinem Wesen nach international sein.“\n– John Maynard Keynes, 1933"
+ },
+ "LOADING_TIP_99": {
+  "src": "ee3ac2ad90",
+  "text": "„Die Völker Europas müssen Europa als Schauplatz einer vereinten und immer planmäßigeren Wirtschaft betrachten.“\n– Leo Trotzki, 1923"
+ },
+ "LOADING_TIP_100": {
+  "src": "c0ca38d7bc",
+  "text": "„...wir haben alles darangesetzt, dass die Kommandeure nicht nur aus Büchern oder bei Kartenplanspielen lernen, sondern vor allem auf See.“\n– Nikolai Kusnezow, 1969"
+ },
+ "LOADING_TIP_101": {
+  "src": "378e2626c9",
+  "text": "„Wird der Rentabilitätsplan übererfüllt, erhält der Betrieb die Prämie nach derselben Skala, aber zum Mittelsatz aus geplanter und echter Rentabilität.“\n– Jewsei Liberman, 1962"
+ },
+ "LOADING_TIP_102": {
+  "src": "e2b8e5d46e",
+  "text": "„Ich beobachtete, wie ich selbst ein Programm zusammensetzte, und ließ die Maschine dasselbe tun.“\n– Grace Hopper, 1980"
+ },
+ "LOADING_TIP_103": {
+  "src": "882bd18f3c",
+  "text": "„Genosse Stalin, nun Generalsekretär, hat eine unermessliche Macht in seinen Händen konzentriert, und ich bin nicht überzeugt, dass er sie immer vorsichtig genug zu gebrauchen verstehen wird.“\n– Wladimir Lenin, 1922"
+ },
+ "LOADING_TIP_104": {
+  "src": "98887a2567",
+  "text": "„Orthodoxer Marxismus bedeutet also nicht ein kritikloses Anerkennen der Resultate von Marx’ Forschung.“\n– Georg Lukács, 1923"
+ },
+ "LOADING_TIP_105": {
+  "src": "e88234fa1f",
+  "text": "„Würde Stalin an sich selbst zweifeln, käme die Bestätigung augenblicklich.“\n– Nikolai Bucharin, 1937"
+ },
+ "LOADING_TIP_106": {
+  "src": "928c3f37fc",
+  "text": "„Jedes Verhältnis von ‚Hegemonie‘ ist notwendigerweise ein pädagogisches Verhältnis...“\n– Antonio Gramsci, 1932"
+ },
+ "LOADING_TIP_107": {
+  "src": "3c8ca86836",
+  "text": "„Heute begrenzen die Fabrikkommissionen die Macht des Kapitalisten im Werk, schlichten Streit und wachen über die Disziplin.“\n– Antonio Gramsci und Palmiro Togliatti, 1919"
+ },
+ "LOADING_TIP_108": {
+  "src": "aa3232d30c",
+  "text": "„...wir müssen diese Arbeiterorganisationen zum Schutz der Arbeiter vor ihrem Staat und zum Schutz unseres Staates durch die Arbeiter nutzen.“\n– Wladimir Lenin, 1920"
+ },
+ "LOADING_TIP_109": {
+  "src": "032941e9e7",
+  "text": "„Die Haltung zur Streik- und Koalitionsfreiheit ist für uns der Lackmustest, an dem wir den Charakter der jetzigen Regierung erkennen.“\n– Wiktor Grinewitsch, 1918"
+ },
+ "LOADING_TIP_110": {
+  "src": "c0e9480333",
+  "text": "„Was das Kind heute mit Hilfe Erwachsener tut, wird es morgen selbstständig tun können.“\n– Lew Wygotski, 1935"
+ },
+ "LOADING_TIP_111": {
+  "src": "150c55972a",
+  "text": "„Wenn Freiheit überhaupt etwas bedeutet, dann das Recht, den Leuten zu sagen, was sie nicht hören wollen.“\n– George Orwell, 1945"
+ },
+ "LOADING_TIP_112": {
+  "src": "daf3947b45",
+  "text": "„(Der Weg zum Sozialismus) führt über viele Kompromisse, Etappen, Zickzacks, über die Verbindung genossenschaftlicher, kommunaler und kollektiver Methoden selbst mit denen des Privatkapitalismus.“\n– Julius Martow, 1919"
+ },
+ "LOADING_TIP_113": {
+  "src": "17dd101405",
+  "text": "„Der gesunde Menschenverstand rät: Wählt eine Methode und erprobt sie. Versagt sie, gebt es offen zu und versucht eine andere.“\n– Franklin Roosevelt, 1932"
+ },
+ "LOADING_TIP_114": {
+  "src": "8dc2c14559",
+  "text": "„In unseren Heizkraftwerken wird die Stromerzeugung mit der Wärmeversorgung verbunden, was die Brennstoffnutzung mehr als verdoppelt.“\n– Abram Ioffe, 1936"
+ },
+ "LOADING_TIP_115": {
+  "src": "c8cd27ff65",
+  "text": "„Hat die Gesellschaft ein technisches Bedürfnis, so hilft das der Wissenschaft mehr voran als zehn Universitäten.“\n– Friedrich Engels, 1894"
+ },
+ "LOADING_TIP_116": {
+  "src": "2b61b4955b",
+  "text": "„...die Analytische Maschine webt algebraische Muster, so wie der Jacquard-Webstuhl Blumen und Blätter webt.“\n– Ada Lovelace, 1843"
+ },
+ "LOADING_TIP_117": {
+  "src": "af8e7ec242",
+  "text": "„Es wäre durchaus möglich, einen entfernten Rechner über eine Telefonleitung zu steuern.“\n– Alan Turing, 1947"
+ },
+ "LOADING_TIP_118": {
+  "src": "6017e158a3",
+  "text": "„Der Weg von der Wohnung zur Arbeit ist auf ein Minimum zu verkürzen.“\n– IV. Internationaler Kongress für moderne Architektur, 1933"
+ },
+ "LOADING_TIP_119": {
+  "src": "1f2c8439e2",
+  "text": "„Wenn Kommandeure nur nach Dienstalter ernannt werden, habt ihr schon vor dem Beginn verloren.“\n– George Marshall, 1941"
+ },
+ "LOADING_TIP_120": {
+  "src": "903b4e5f3f",
+  "text": "„Lesen ist Lernen, aber das Gelernte anzuwenden ist auch Lernen, und sogar das wichtigere.“\n– Mao Zedong, 1936"
+ },
+ "LOADING_TIP_121": {
+  "src": "2381c80c79",
+  "text": "„Es ist alles im Kriege sehr einfach, aber das Einfachste ist schwierig.“\n– Carl von Clausewitz, 1832"
+ },
+ "LOADING_TIP_122": {
+  "src": "dd86b060b5",
+  "text": "„Wir sind für die Sicherheit aller Völker Europas und gegen einen halben Frieden, der in Wahrheit Krieg bedeutet.“\n– Maxim Litwinow, 1936"
+ },
+ "LOADING_TIP_123": {
+  "src": "c216859041",
+  "text": "„Als gerechtfertigt können nur jene Normen gelten, denen alle Betroffenen in einem Diskurs zustimmen könnten.“\n– Jürgen Habermas, 1998"
+ },
+ "LOADING_TIP_124": {
+  "src": "10d148132a",
+  "text": "„Heute hat faktisch die Schule den Platz der Kirche als wichtigster ideologischer Staatsapparat eingenommen.“\n– Louis Althusser, 1970"
+ },
+ "LOADING_TIP_125": {
+  "src": "93e8606ce7",
+  "text": "„Wenn transnationale Konzerne unseren Leuten Arbeit geben und sie in Technik, Ingenieurwesen und Management schulen können, sollte man sie einladen.“\n– Lee Kuan Yew, 2000"
+ }
+}

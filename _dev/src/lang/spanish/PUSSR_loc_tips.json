@@ -1,0 +1,506 @@
+{
+ "LOADING_TIP_0": {
+  "src": "ff03b1c987",
+  "text": "«Pero ¿se ha dicho la última palabra? ¿Debe perderse la esperanza? ¿Es definitiva la derrota? ¡No!»\n— Charles de Gaulle, 1940"
+ },
+ "LOADING_TIP_1": {
+  "src": "43bff321bb",
+  "text": "«Puede que De Gaulle sea un tipo honrado, pero tiene complejo de mesías».\n— Franklin Roosevelt a Winston Churchill, 1943"
+ },
+ "LOADING_TIP_2": {
+  "src": "50c17def89",
+  "text": "«Pero, francamente, el poder del Gobierno de Varsovia en Polonia tiene una base tan democrática como el de De Gaulle en Francia».\n— Iósif Stalin a Franklin Roosevelt y Winston Churchill, 1945"
+ },
+ "LOADING_TIP_3": {
+  "src": "200d2fc2d9",
+  "text": "«Ante todo, posee ese salvador sentido del humor tan importante para todos los hombres y pueblos, sobre todo para los grandes hombres y grandes pueblos».\n— Winston Churchill sobre Stalin, 1942"
+ },
+ "LOADING_TIP_4": {
+  "src": "c74f2080d8",
+  "text": "«Comentó al respecto que Gran Bretaña se volvía cada vez más “rosada”. Stalin lo interrumpió: “Es señal de salud”».\n— Charles Bohlen sobre Churchill y Stalin, 1943"
+ },
+ "LOADING_TIP_5": {
+  "src": "66f5ec4a96",
+  "text": "«La cuestión de Polonia es para la seguridad de la Unión Soviética lo que la de Bélgica y Grecia es para la seguridad de Gran Bretaña».\n— Iósif Stalin a Winston Churchill, 1945"
+ },
+ "LOADING_TIP_6": {
+  "src": "ab34969ea1",
+  "text": "«Pero le ruego, amigo Stalin, que no subestime nuestras crecientes discrepancias en asuntos que, a su juicio, poco nos importan...»\n— Winston Churchill a Iósif Stalin, 1945"
+ },
+ "LOADING_TIP_7": {
+  "src": "d7798bc381",
+  "text": "«Chiang Kai-shek se quedó sentado en la montaña sin ir ni una vez a por agua, y ahora alarga cada vez más la mano para coger los melocotones».\n— Mao Zedong sobre Chiang Kai-shek, 1945"
+ },
+ "LOADING_TIP_8": {
+  "src": "0435a35012",
+  "text": "«¿Acaso cuando Lenin fundó la Rusia soviética independiente todos los rusos sabían ya leer y escribir? ¡No, distinguidos señores!»\n— Sukarno, 1945"
+ },
+ "LOADING_TIP_9": {
+  "src": "8632e358b7",
+  "text": "«¿Acaso hay que revisar el Pacto? ¿Qué valen los compromisos si no hay voluntad de cumplirlos?»\n— Haile Selassie I, 1936"
+ },
+ "LOADING_TIP_10": {
+  "src": "0bb69c518b",
+  "text": "«¡El presidente federal me ha encargado comunicar al pueblo austriaco que cedemos ante la fuerza!»\n— Kurt Schuschnigg, 1938"
+ },
+ "LOADING_TIP_11": {
+  "src": "c6b04ed2b6",
+  "text": "«Y no crean que esto es el final. Esto es solo el comienzo del ajuste de cuentas».\n— Winston Churchill, 1938"
+ },
+ "LOADING_TIP_12": {
+  "src": "b4082265d0",
+  "text": "«Volved a nuestro lado, que aquí encontraréis patria los que no tenéis patria...»\n— Dolores Ibárruri a las brigadas internacionales, 1938"
+ },
+ "LOADING_TIP_13": {
+  "src": "1f819832c0",
+  "text": "«Un Estado que se respeta no hace concesiones unilaterales. ¿Dónde está, entonces, la reciprocidad?»\n— Józef Beck, 1939"
+ },
+ "LOADING_TIP_14": {
+  "src": "2271ae8b01",
+  "text": "«Y como nuestra causa es la de todo el mundo civilizado, confiamos en que los pueblos civilizados no nos dejarán solos en este frente».\n— Kyösti Kallio, 1939"
+ },
+ "LOADING_TIP_15": {
+  "src": "3ffe1e4b13",
+  "text": "«¿Es ya demasiado tarde para detener el río de sangre que está a punto de separar a los pueblos británico e italiano?»\n— Winston Churchill a Benito Mussolini, 1940"
+ },
+ "LOADING_TIP_16": {
+  "src": "eb5baa7a22",
+  "text": "«Hoy, 10 de junio de 1940, la mano que sostenía el puñal lo ha clavado en la espalda de su vecino».\n— Franklin Roosevelt, 1940"
+ },
+ "LOADING_TIP_17": {
+  "src": "68e0ee966f",
+  "text": "«Mussolini os arrastró a una guerra que, según creía, Hitler ya había ganado».\n— Franklin Roosevelt y Winston Churchill al pueblo italiano, 1943"
+ },
+ "LOADING_TIP_18": {
+  "src": "126464216c",
+  "text": "«La colaboración con la Unión Soviética, pese al sincero empeño en lograr una distensión definitiva, a menudo me resultó muy penosa».\n— Adolf Hitler a Benito Mussolini, 1941"
+ },
+ "LOADING_TIP_19": {
+  "src": "c1f0b7b45d",
+  "text": "«Nos oponemos al imperialismo británico no menos que al nazismo».\n— Mohandas Gandhi a Adolf Hitler, 1940"
+ },
+ "LOADING_TIP_20": {
+  "src": "2758ce9aea",
+  "text": "«No queremos que vengan los japoneses ni los alemanes, y tampoco queremos que se queden los ingleses».\n— Jawaharlal Nehru, 1942"
+ },
+ "LOADING_TIP_21": {
+  "src": "17216c5b30",
+  "text": "«Me dirijo en esta hora a Vuestra Majestad con la ferviente esperanza de que, como yo, ... reflexione sobre cómo disipar los negros nubarrones».\n— Franklin Roosevelt al emperador Hirohito, 1941"
+ },
+ "LOADING_TIP_22": {
+  "src": "8468f95b73",
+  "text": "«Chiang Kai-shek acepta que, tras la guerra, China reconozca la independencia de Mongolia Exterior si la población la apoya en un plebiscito».\n— Averell Harriman a Harry Truman y al secretario de Estado, 1945"
+ },
+ "LOADING_TIP_23": {
+  "src": "477090ae10",
+  "text": "«Los franceses han huido, los japoneses han capitulado, el emperador Bao Dai ha abdicado».\n— Ho Chi Minh, 1945"
+ },
+ "LOADING_TIP_24": {
+  "src": "c528c8c905",
+  "text": "«Pueden profesar cualquier religión, pertenecer a cualquier casta o tener cualquier credo: eso no es asunto del Estado».\n— Muhammad Ali Jinnah, 1947"
+ },
+ "LOADING_TIP_25": {
+  "src": "61fcc92e4a",
+  "text": "«Al sonar la medianoche, mientras el mundo duerme, la India despertará a la vida y a la libertad».\n— Jawaharlal Nehru, 1947"
+ },
+ "LOADING_TIP_26": {
+  "src": "d00d523a74",
+  "text": "«He sufrido en carne propia el dolor de una invasión extranjera y no quiero que mi país invada otros».\n— Kim Gu, 1947"
+ },
+ "LOADING_TIP_27": {
+  "src": "9e56e44e52",
+  "text": "«Si usted fracasa, la causa de las reformas razonables quedará muy dañada en todo el mundo. La ortodoxia y la revolución quedarán frente a frente».\n— John Maynard Keynes a Franklin Roosevelt, 1933"
+ },
+ "LOADING_TIP_28": {
+  "src": "2712e4e62a",
+  "text": "«Confort para el personal extranjero; mediocridad, miseria e insalubridad para los nacionales.»\n— Lázaro Cárdenas, 1938"
+ },
+ "LOADING_TIP_29": {
+  "src": "90a135a7a4",
+  "text": "«Aunque quisiera, no podría detener (este acercamiento). Nadie podrá. Es como el Misisipi. ¡Que siga su curso!»\n— Winston Churchill, 1940"
+ },
+ "LOADING_TIP_30": {
+  "src": "12d7aebe8d",
+  "text": "«La prosperidad, como la paz, es indivisible. ... La pobreza, dondequiera que exista, nos amenaza a todos y mina el bienestar de cada uno».\n— Henry Morgenthau Jr., 1944"
+ },
+ "LOADING_TIP_31": {
+  "src": "2163eeddc0",
+  "text": "«Nuestra política no va dirigida contra ningún país ni doctrina, sino contra el hambre, la pobreza, la desesperación y el caos».\n— George Marshall, 1947"
+ },
+ "LOADING_TIP_32": {
+  "src": "709a95117c",
+  "text": "«Hoy pueden presionar a Polonia: produce más carbón, aunque sea a costa de limitar otras ramas de la industria polaca...»\n— Viacheslav Mólotov, 1947"
+ },
+ "LOADING_TIP_33": {
+  "src": "6865f8ad5f",
+  "text": "«No creo que la Rusia soviética desee la guerra. Lo que desea son los frutos de la guerra y la expansión sin fin de su poder y sus doctrinas».\n— Winston Churchill, 1946"
+ },
+ "LOADING_TIP_34": {
+  "src": "f10c5b811c",
+  "text": "«En esencia, el señor Churchill adopta hoy la postura de los instigadores de la guerra».\n— Iósif Stalin sobre Churchill, 1946"
+ },
+ "LOADING_TIP_35": {
+  "src": "89b6998931",
+  "text": "«Por mucho que cada uno de nosotros ame al país del socialismo, la URSS, en ningún caso debe amar menos a su propio país...»\n— El CC del PC de Yugoslavia a Stalin y Mólotov, 1948"
+ },
+ "LOADING_TIP_36": {
+  "src": "80647733ea",
+  "text": "«— Todo lo que se dice de Tomski me parece dudoso. — El propio Tomski ha reconocido su relación con Zinóviev».\n— Nikolái Bujarin y Lázar Kaganóvich, 1936"
+ },
+ "LOADING_TIP_37": {
+  "src": "9036d0cf7f",
+  "text": "«Koba, se me salen los ojos de las órbitas solo de verme obligado a justificarme por acusaciones así».\n— Nikolái Bujarin a Iósif Stalin, 1936"
+ },
+ "LOADING_TIP_38": {
+  "src": "7d350bbfb9",
+  "text": "«Stalin, me ha declarado usted “fuera de la ley”. Con ello me ha igualado en derechos, o más bien en falta de ellos, a todos los ciudadanos soviéticos...»\n— Fiódor Raskólnikov a Iósif Stalin, 1939"
+ },
+ "LOADING_TIP_39": {
+  "src": "87c797c086",
+  "text": "«Sé mejor que cualquier médico de qué se puede hablar con Ilich y de qué no, ... y en todo caso mejor que Stalin».\n— Nadezhda Krúpskaya a Lev Kámenev, 1922"
+ },
+ "LOADING_TIP_40": {
+  "src": "e5a844a7a4",
+  "text": "«Me aconsejaron teñirme el pelaje. Absurdo consejo. Un lobo, teñido o esquilado, seguirá sin parecerse a un caniche».\n— Mijaíl Bulgákov a Iósif Stalin, 1931"
+ },
+ "LOADING_TIP_41": {
+  "src": "b12b636a68",
+  "text": "«Usted y Roosevelt parten de dos puntos distintos. Pero ¿no hay un vínculo de ideas, un parentesco ideológico entre Washington y Moscú?»\n— H. G. Wells a Iósif Stalin, 1934"
+ },
+ "LOADING_TIP_42": {
+  "src": "d527e9b307",
+  "text": "«Todos saben que hoy nos vemos obligados a importar equipos. Pero Sokólnikov convierte esa necesidad en principio, en teoría, en perspectiva de desarrollo».\n— Iósif Stalin sobre Grigori Sokólnikov, 1925"
+ },
+ "LOADING_TIP_43": {
+  "src": "ff9290f6a0",
+  "text": "«Hace ya varios años, el camarada Preobrazhenski presentó una teoría que establecía una analogía entre las colonias para los capitalistas y el campesinado para nosotros».\n— Bujarin, Rýkov y Tomski sobre Yevgueni Preobrazhenski, 1929"
+ },
+ "LOADING_TIP_44": {
+  "src": "4ac7ff3f91",
+  "text": "«...qué conclusiones pueden sacarse de los hechos observados, cuál es el mecanismo interno oculto del fenómeno: para eso vive Kurchátov».\n— Abram Ioffe sobre Ígor Kurchátov, 1943"
+ },
+ "LOADING_TIP_45": {
+  "src": "499cef6bce",
+  "text": "«Con independencia de los científicos extranjeros, S. A. Lébedev desarrolló los principios del ordenador con programa almacenado en memoria».\n— Víktor Glushkov sobre Serguéi Lébedev, 1976"
+ },
+ "LOADING_TIP_46": {
+  "src": "b0fdef453f",
+  "text": "«Cierto, tiene en la mano la batuta. No está mal, pero, después de él, el primer violín debe tocarlo el científico».\n— Piotr Kapitsa a Stalin sobre Lavrenti Beria, 1945"
+ },
+ "LOADING_TIP_47": {
+  "src": "4b2ed913ec",
+  "text": "«Yo no me corté y dije: “¡Pues una comisaria tiene que volar!”. M. Raskova se rio: “¡Pues nada, volarás!”»\n— Irina Driáguina y Marina Raskova, 1941"
+ },
+ "LOADING_TIP_48": {
+  "src": "cf63358007",
+  "text": "«Ama el oficio militar y se perfecciona sin cesar. Muestra claras dotes para seguir creciendo».\n— Konstantín Rokossovski sobre Gueorgui Zhúkov, 1930"
+ },
+ "LOADING_TIP_49": {
+  "src": "f1500a4c67",
+  "text": "«¡Estimado señor Litvínov! ... Me satisface profundamente que nuestras conversaciones hayan restablecido las relaciones normales entre nuestros pueblos...»\n— Franklin Roosevelt a Maksim Litvínov, 1933"
+ },
+ "LOADING_TIP_50": {
+  "src": "c75c6b6e2f",
+  "text": "«Poncet, tras leer el texto inglés del discurso de Litvínov ..., dijo que estaba muy bien argumentado y que, bajo un tono moderado, era muy incisivo».\n— Yákov Súrits sobre Maksim Litvínov, 1936"
+ },
+ "LOADING_TIP_51": {
+  "src": "bec031e64f",
+  "text": "«...Mazarino, Talleyrand y Metternich acogerían gustosos (a Mólotov) en su compañía, si existe otro mundo al que los bolcheviques se permitan ir».\n— Winston Churchill sobre Viacheslav Mólotov, 1948"
+ },
+ "LOADING_TIP_52": {
+  "src": "99776bf84e",
+  "text": "«Por entonces ideó una extraordinaria forma de ayuda, el préstamo y arriendo, que pasará a la historia como el acto financiero más desinteresado de un Estado».\n— Winston Churchill sobre Franklin Roosevelt, 1945"
+ },
+ "LOADING_TIP_53": {
+  "src": "f1e15708f5",
+  "text": "«Bajo el socialismo, todos intervendrán por turno en la dirección y se habituarán rápidamente a que ninguno dirija».\n— Vladímir Lenin, 1917"
+ },
+ "LOADING_TIP_54": {
+  "src": "f1959c3b09",
+  "text": "«En torno a ese compás surgirán bandos a favor y en contra, singulares partidos técnico-constructivos del futuro, con agitación, mítines y votaciones».\n— León Trotsky, 1922"
+ },
+ "LOADING_TIP_55": {
+  "src": "0cff7388d3",
+  "text": "«Es más que probable que el diario se imprima de noche, por radio, en casa de los lectores».\n— Nikola Tesla, 1926"
+ },
+ "LOADING_TIP_56": {
+  "src": "cac146bbfb",
+  "text": "«...mañana (las comisiones de fábrica) deben ser órganos del poder proletario que sustituirá al capitalista en todas sus funciones útiles de dirección y gestión».\n— Antonio Gramsci y Palmiro Togliatti, 1919"
+ },
+ "LOADING_TIP_57": {
+  "src": "8dfcfeaf3d",
+  "text": "«...los talleres de zurcido permitirán a las obreras, en vez de pasar horas entre remiendos, dedicar la velada a un buen libro, una reunión, un concierto, un mitin».\n— Aleksandra Kolontái, 1918"
+ },
+ "LOADING_TIP_58": {
+  "src": "5d09f48d32",
+  "text": "«La jornada se reducirá a 4-6 horas. El resto se dedicará al trabajo libre y voluntario, la creación, el ocio, la ciencia, los sueños, no hacer nada...»\n— Konstantín Tsiolkovski, 1915"
+ },
+ "LOADING_TIP_59": {
+  "src": "0f41fd06f5",
+  "text": "«El tipo humano medio se elevará a la altura de un Aristóteles, un Goethe, un Marx. Y sobre esa cordillera se alzarán nuevas cumbres».\n— León Trotsky, 1923"
+ },
+ "LOADING_TIP_60": {
+  "src": "f56928714a",
+  "text": "«...las amas de casa con empleo cobrarán trece semanas un subsidio de maternidad para que puedan dejar el trabajo antes y después del parto».\n— William Beveridge, 1942"
+ },
+ "LOADING_TIP_61": {
+  "src": "c35bcc2281",
+  "text": "«Si mañana pudiéramos dar 100 000 tractores de primera, proveerlos de gasolina y de tractoristas ..., el campesino medio diría: “Estoy por la comuna”».\n— Vladímir Lenin, 1919"
+ },
+ "LOADING_TIP_62": {
+  "src": "9570e8f8cc",
+  "text": "«Yo pronosticaría que dentro de cien años el nivel de vida en los países avanzados será entre 4 y 8 veces superior al actual».\n— John Maynard Keynes, 1930"
+ },
+ "LOADING_TIP_63": {
+  "src": "d365d64605",
+  "text": "«...la relación entre patronos y obreros dará paso poco a poco a la asociación ... en unos casos de los obreros con el capitalista, en otros ... de los obreros entre sí».\n— John Stuart Mill, 1852"
+ },
+ "LOADING_TIP_64": {
+  "src": "2398ec0f77",
+  "text": "«Con el desarrollo de la industria química, producir y transportar nuestros alimentos y nuestra ropa exigirá mucha menos energía».\n— J. D. Bernal, 1929"
+ },
+ "LOADING_TIP_65": {
+  "src": "b2c8f72d33",
+  "text": "«Un transporte cómodo y barato permitirá un amplio intercambio de productos. Cada persona gozará de todos los frutos agrícolas e industriales de toda la Tierra».\n— Konstantín Tsiolkovski, 1932"
+ },
+ "LOADING_TIP_66": {
+  "src": "63de19714a",
+  "text": "«Así, el avión se convertirá en el autobús del futuro».\n— William Helmore, 1944"
+ },
+ "LOADING_TIP_67": {
+  "src": "09ade6b707",
+  "text": "«Surgirán entonces enormes talleres provistos de toda clase de herramientas y motores, inmensos laboratorios industriales abiertos a todos los inventores».\n— Piotr Kropotkin, 1892"
+ },
+ "LOADING_TIP_68": {
+  "src": "c55a83e906",
+  "text": "«El uso generalizado de la energía del agua y su transporte a grandes distancias darán a cada hogar electricidad barata...»\n— Nikola Tesla, 1937"
+ },
+ "LOADING_TIP_69": {
+  "src": "c39eff768b",
+  "text": "«Las máquinas de calcular del futuro serán eléctricas y funcionarán cien veces más rápido que las actuales, o incluso más».\n— Vannevar Bush, 1945"
+ },
+ "LOADING_TIP_70": {
+  "src": "02d1c74baa",
+  "text": "«La actual revolución industrial devaluará, no menos inevitablemente, el cerebro humano, al menos en las decisiones sencillas y rutinarias».\n— Norbert Wiener, 1948"
+ },
+ "LOADING_TIP_71": {
+  "src": "934a481b3d",
+  "text": "«...si se reparten los gastos (entre todos), más personas podrán acudir al médico, y acudirán antes».\n— Harry Truman, 1947"
+ },
+ "LOADING_TIP_72": {
+  "src": "3e97ba24da",
+  "text": "«Así quedarán asegurados todos los transportes al Extremo Oriente por la ruta del norte y podrá renunciarse a las largas travesías por el océano Índico».\n— Iván Papanin, 1939"
+ },
+ "LOADING_TIP_73": {
+  "src": "ecc584e8b1",
+  "text": "«Procuramos que ... los oficiales reciban destinos en los que cada uno aprenda por experiencia propia cómo se sirve en las otras fuerzas armadas».\n— Harry Truman, 1945"
+ },
+ "LOADING_TIP_74": {
+  "src": "45a253661e",
+  "text": "«Si tras la guerra los aviadores aliados se adiestran juntos, podremos impedir o aplastar cualquier nuevo intento de romper la paz».\n— William Helmore, 1944"
+ },
+ "LOADING_TIP_75": {
+  "src": "5251942488",
+  "text": "«Nada sostendrá tanto la moral de nuestras tropas como saber que ya se les asegura poder seguir estudiando y aprender un oficio tras la guerra».\n— Franklin Roosevelt, 1943"
+ },
+ "LOADING_TIP_76": {
+  "src": "591a6bf2c6",
+  "text": "«Pronto cualquier estudiante del mundo podrá examinar en su despacho, con un proyector, una copia exacta de cualquier libro o documento».\n— H. G. Wells, 1937"
+ },
+ "LOADING_TIP_77": {
+  "src": "f945b75a1c",
+  "text": "«No habrá paz en Europa si pueden afianzarse en ella regímenes que no respeten los derechos de la oposición ni celebren elecciones libres».\n— Jean Monnet, 1943"
+ },
+ "LOADING_TIP_78": {
+  "src": "564fb63247",
+  "text": "«La solidaridad de producción así creada mostrará que toda guerra entre Francia y Alemania no solo resulta impensable, sino materialmente imposible».\n— Robert Schuman, 1950"
+ },
+ "LOADING_TIP_79": {
+  "src": "7264b9756c",
+  "text": "«En el frente, los jefes del ejército y de la aviación viven en el mismo campamento, con un cuartel general móvil común...»\n— Winston Churchill, 1942"
+ },
+ "LOADING_TIP_80": {
+  "src": "a920e1c99c",
+  "text": "«...Los pilotos de caza y de bombardeo empiezan ahora antes a especializarse, y cada uno domina más deprisa su oficio...»\n— Archibald Sinclair, 1941"
+ },
+ "LOADING_TIP_81": {
+  "src": "6bfeeb36b7",
+  "text": "«En el aeroclub veía a muchachas instructoras y sabía con certeza que hacerme aviadora tampoco sería para mí nada del otro mundo».\n— Marina Raskova, 1939"
+ },
+ "LOADING_TIP_82": {
+  "src": "6ac885d471",
+  "text": "«En las fragatas de la serie más reciente, al menos el 80% de la estructura se fabricaba de antemano, por secciones separadas...»\n— A. V. Alexander, 1944"
+ },
+ "LOADING_TIP_83": {
+  "src": "7e5f9e6848",
+  "text": "«Devolver su lugar a la labor educativa, usar ampliamente la persuasión y no sustituir la explicación diaria por las órdenes y la represión».\n— Iósif Stalin y Borís Sháposhnikov, 1941"
+ },
+ "LOADING_TIP_84": {
+  "src": "d6e84b1235",
+  "text": "«La verdadera democracia exige sin falta que la convocatoria de nuevas elecciones no dependa solo del organismo que va a reelegirse...»\n— Vladímir Lenin, 1917"
+ },
+ "LOADING_TIP_85": {
+  "src": "a50f52b5eb",
+  "text": "«No se puede exigir al Partido, de forma unilateral y con ultimátums, que confíe en el aparato sin confiar en el propio Partido».\n— León Trotsky, 1923"
+ },
+ "LOADING_TIP_86": {
+  "src": "3bfb6bd780",
+  "text": "«Cualquiera puede señalarnos nuestros defectos. Si tiene razón, los corregiremos».\n— Mao Zedong, 1944"
+ },
+ "LOADING_TIP_87": {
+  "src": "adfc994259",
+  "text": "«Los errores de un movimiento obrero en verdad revolucionario son históricamente mucho más fecundos y valiosos que la infalibilidad del mejor “comité central”».\n— Rosa Luxemburgo, 1904"
+ },
+ "LOADING_TIP_88": {
+  "src": "d4f13c5a58",
+  "text": "«“Separar la cocina del matrimonio” es una gran reforma, no menos importante que separar la Iglesia del Estado, al menos en el destino histórico de la mujer».\n— Aleksandra Kolontái, 1922"
+ },
+ "LOADING_TIP_89": {
+  "src": "61519416b1",
+  "text": "«¡Qué bueno es sentirse entre compañeros en estos talleres donde, cuando yo trabajaba aquí, cada uno estaba tan solo ante su máquina!»\n— Simone Weil, 1936"
+ },
+ "LOADING_TIP_90": {
+  "src": "2d2b0eab0e",
+  "text": "«El Estado democrático debe reconocer sin reservas la plena libertad de las lenguas maternas y rechazar todo privilegio de cualquiera de ellas».\n— Vladímir Lenin, 1914"
+ },
+ "LOADING_TIP_91": {
+  "src": "2a75416aaa",
+  "text": "«El plan se comprueba y, en buena medida, se realiza a través del mercado. La regulación del propio mercado debe basarse en las tendencias que este revela».\n— León Trotsky, 1932"
+ },
+ "LOADING_TIP_92": {
+  "src": "092b4a5494",
+  "text": "«En las cooperativas solo una parte de la producción, justo aquella en que la gran explotación aventaja a la pequeña, se une en una organización común».\n— Aleksandr Chayánov, 1925"
+ },
+ "LOADING_TIP_93": {
+  "src": "f0f28c270d",
+  "text": "«El flujo de bienes y servicios no se interrumpe ... porque B releva enseguida a A si este falla en la entrega».\n— Friedrich Hayek, 1945"
+ },
+ "LOADING_TIP_94": {
+  "src": "f79ac60ab5",
+  "text": "«Los salarios adicionales y demás ingresos se gastan en nuevas compras que, a su vez, dan trabajo a otras personas».\n— John Maynard Keynes, 1933"
+ },
+ "LOADING_TIP_95": {
+  "src": "55a0b58053",
+  "text": "«Ya que todos trabajamos juntos en una misma empresa, a cada uno de nosotros debe tocarle una parte de los beneficios...»\n— Henry Ford, 1922"
+ },
+ "LOADING_TIP_96": {
+  "src": "5895b5a0e9",
+  "text": "«...examinamos todas las fábricas de Leningrado y trazamos un plan para organizar 111 laboratorios de fábrica».\n— Abram Ioffe, 1936"
+ },
+ "LOADING_TIP_97": {
+  "src": "6e6f1c711c",
+  "text": "«Así, en lugar de las múltiples fichas de ambulatorio actuales, tendremos un único historial sanitario de cada obrero u obrera...»\n— Nikolái Semashko, 1929"
+ },
+ "LOADING_TIP_98": {
+  "src": "679963bc29",
+  "text": "«Ideas, conocimientos, arte, hospitalidad, viajes: estas son las cosas que por su propia naturaleza deben ser internacionales».\n— John Maynard Keynes, 1933"
+ },
+ "LOADING_TIP_99": {
+  "src": "ee3ac2ad90",
+  "text": "«Los pueblos europeos deben ver en Europa el escenario de una economía unificada y cada vez más planificada».\n— León Trotsky, 1923"
+ },
+ "LOADING_TIP_100": {
+  "src": "c0ca38d7bc",
+  "text": "«...centramos nuestros esfuerzos en que los mandos aprendieran no solo con libros o juegos de guerra sobre mapas, sino ante todo en el mar».\n— Nikolái Kuznetsov, 1969"
+ },
+ "LOADING_TIP_101": {
+  "src": "378e2626c9",
+  "text": "«Si se supera el plan de rentabilidad, la empresa recibirá una prima según la misma escala, pero al tipo medio entre la rentabilidad prevista y la real».\n— Yevséi Liberman, 1962"
+ },
+ "LOADING_TIP_102": {
+  "src": "e2b8e5d46e",
+  "text": "«Observé cómo montaba yo misma un programa e hice que la máquina hiciera lo mismo».\n— Grace Hopper, 1980"
+ },
+ "LOADING_TIP_103": {
+  "src": "882bd18f3c",
+  "text": "«El camarada Stalin, convertido en secretario general, ha concentrado en sus manos un poder inmenso, y no estoy seguro de que siempre sepa usarlo con suficiente prudencia».\n— Vladímir Lenin, 1922"
+ },
+ "LOADING_TIP_104": {
+  "src": "98887a2567",
+  "text": "«El marxismo ortodoxo no significa, por tanto, una aceptación acrítica de los resultados de las investigaciones de Marx».\n— György Lukács, 1923"
+ },
+ "LOADING_TIP_105": {
+  "src": "e88234fa1f",
+  "text": "«Si Stalin dudara de sí mismo, la confirmación llegaría al instante».\n— Nikolái Bujarin, 1937"
+ },
+ "LOADING_TIP_106": {
+  "src": "928c3f37fc",
+  "text": "«Toda relación de “hegemonía” es necesariamente una relación pedagógica...»\n— Antonio Gramsci, 1932"
+ },
+ "LOADING_TIP_107": {
+  "src": "3c8ca86836",
+  "text": "«Hoy las comisiones de fábrica limitan el poder del capitalista en la fábrica, arbitran los conflictos y velan por la disciplina».\n— Antonio Gramsci y Palmiro Togliatti, 1919"
+ },
+ "LOADING_TIP_108": {
+  "src": "aa3232d30c",
+  "text": "«...debemos usar estas organizaciones obreras para proteger a los obreros de su propio Estado y para que los obreros protejan nuestro Estado».\n— Vladímir Lenin, 1920"
+ },
+ "LOADING_TIP_109": {
+  "src": "032941e9e7",
+  "text": "«La actitud ante la libertad de huelga y de asociación es para nosotros la piedra de toque que revela el carácter del actual gobierno».\n— Víktor Grinévich, 1918"
+ },
+ "LOADING_TIP_110": {
+  "src": "c0e9480333",
+  "text": "«Lo que el niño hace hoy con ayuda de los adultos, mañana sabrá hacerlo por sí solo».\n— Lev Vygotski, 1935"
+ },
+ "LOADING_TIP_111": {
+  "src": "150c55972a",
+  "text": "«Si la libertad significa algo, es el derecho a decir a la gente lo que no quiere oír».\n— George Orwell, 1945"
+ },
+ "LOADING_TIP_112": {
+  "src": "daf3947b45",
+  "text": "«(El camino al socialismo) pasa por toda una serie de compromisos, etapas y zigzags, uniendo métodos cooperativos, municipales y colectivos incluso con los del capitalismo privado».\n— Yuli Mártov, 1919"
+ },
+ "LOADING_TIP_113": {
+  "src": "17dd101405",
+  "text": "«El sentido común aconseja elegir un método y probarlo. Si no funciona, admítanlo con franqueza y prueben otro».\n— Franklin Roosevelt, 1932"
+ },
+ "LOADING_TIP_114": {
+  "src": "8dc2c14559",
+  "text": "«En nuestras centrales de cogeneración, la energía se produce a la vez que el calor, y así el combustible rinde más del doble».\n— Abram Ioffe, 1936"
+ },
+ "LOADING_TIP_115": {
+  "src": "c8cd27ff65",
+  "text": "«Si la sociedad tiene una necesidad técnica, esto hace avanzar la ciencia más que diez universidades».\n— Friedrich Engels, 1894"
+ },
+ "LOADING_TIP_116": {
+  "src": "2b61b4955b",
+  "text": "«...La máquina analítica teje patrones algebraicos igual que el telar de Jacquard teje flores y hojas».\n— Ada Lovelace, 1843"
+ },
+ "LOADING_TIP_117": {
+  "src": "af8e7ec242",
+  "text": "«Sería perfectamente posible manejar un ordenador lejano a través de una línea telefónica».\n— Alan Turing, 1947"
+ },
+ "LOADING_TIP_118": {
+  "src": "6017e158a3",
+  "text": "«El trayecto de casa al trabajo debe reducirse al mínimo».\n— IV Congreso Internacional de Arquitectura Moderna, 1933"
+ },
+ "LOADING_TIP_119": {
+  "src": "1f2c8439e2",
+  "text": "«Si a los mandos se los nombra solo por antigüedad, estás derrotado antes de empezar».\n— George Marshall, 1941"
+ },
+ "LOADING_TIP_120": {
+  "src": "903b4e5f3f",
+  "text": "«Leer es aprender, pero aplicar lo aprendido también es aprender, y aún más importante».\n— Mao Zedong, 1936"
+ },
+ "LOADING_TIP_121": {
+  "src": "2381c80c79",
+  "text": "«En la guerra todo es muy sencillo, pero lo más sencillo es difícil».\n— Carl von Clausewitz, 1832"
+ },
+ "LOADING_TIP_122": {
+  "src": "dd86b060b5",
+  "text": "«Estamos por la seguridad de todos los pueblos de Europa y contra una paz a medias, que en realidad significa guerra».\n— Maksim Litvínov, 1936"
+ },
+ "LOADING_TIP_123": {
+  "src": "c216859041",
+  "text": "«Solo pueden considerarse válidas las normas que todos los afectados podrían aceptar al discutirlas».\n— Jürgen Habermas, 1998"
+ },
+ "LOADING_TIP_124": {
+  "src": "10d148132a",
+  "text": "«Hoy la escuela ha reemplazado de hecho a la Iglesia como principal aparato ideológico del Estado».\n— Louis Althusser, 1970"
+ },
+ "LOADING_TIP_125": {
+  "src": "93e8606ce7",
+  "text": "«Si las multinacionales pueden dar trabajo a nuestra gente y enseñarle técnica, ingeniería y gestión, merece la pena invitarlas».\n— Lee Kuan Yew, 2000"
+ }
+}
