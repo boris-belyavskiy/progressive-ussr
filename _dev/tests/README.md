@@ -103,6 +103,8 @@
 
 Строки «Token … is a dynamic token, this can cause OOS …» — предупреждение о сетевой игре (имя своего здания или модификатора в переменной), в одиночной безвредно (04.12.2026).
 
+На старте 1939 года игра сама пишет много `does not have any equipment variant` про разные страны, в том числе `Country "SOV" … "ship_hull_cruiser_1"`: в ванильном `SOV_1939_naval_mtg.txt` крейсер «Киров» записан под `ship_hull_cruiser_1`, а его вариант объявлен под `ship_hull_cruiser_2`; у нашей копии эти строки такие же (16.12.2026).
+
 Строки со словами: `scripted_localisation_countries_RU_loc`, Failed to rename autosave, AI tried to post an invalid
 command, LAR_Spain promote_character. В сценариях с повторным включением паранойи — remove_trait и add_trait
 «Глава НКВД», add_country_leader_trait «Политическая паранойя». Четыре строки set_nationality already has an advisor
