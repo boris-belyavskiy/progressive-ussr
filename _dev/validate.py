@@ -460,9 +460,26 @@ def check_modifier_icons(parsed, game, sprites):
 
 
 def check_backgrounds(sprites):
-    """Every background of common/frontend/backgrounds has its picture in gfx/loadingscreens and the sprite of its
-    small picture GFX_<name>_small (the list "change background" of the main menu)."""
-    for p in glob.glob(os.path.join(MOD, 'common', 'frontend', 'backgrounds', '*.txt')):
+    """Only the loading screens of the mod are offered (the author, 15 December 2026): the list of the backgrounds is one
+    file, base_backgrounds.txt, which stands in the place of the vanilla one, and names PUSSR_art.LOADING_SCREENS in
+    their order; every one has its picture in gfx/loadingscreens and the sprite of its small picture GFX_<name>_small (the
+    list "change background" of the main menu), and the pictures behind the main menu before the manager of the
+    backgrounds (frontendmainviewbg*.gfx) are ours, not load_N of the game."""
+    folder = os.path.join(MOD, 'common', 'frontend', 'backgrounds')
+    files = sorted(glob.glob(os.path.join(folder, '*.txt')))
+    if [os.path.basename(p) for p in files] != ['base_backgrounds.txt']:
+        err('common/frontend/backgrounds: one file base_backgrounds.txt expected - another name would leave the vanilla '
+            'loading screens in the game (run build.py)')
+    names = [f'load_PUSSR_{name}' for _, name in PUSSR_art.LOADING_SCREENS]
+    listed = [n for p in files for n in re.findall(r'(?m)^(load_[A-Za-z0-9_]+)\s*=', read(p))]
+    if listed != names:
+        err('common/frontend/backgrounds: the list differs from PUSSR_art.LOADING_SCREENS - run build.py')
+    for gfx in ('frontendmainviewbg.gfx', 'frontendmainviewbg_basic.gfx'):
+        path = os.path.join(MOD, 'interface', gfx)
+        textures = re.findall(r'texturefile = "gfx/loadingscreens/([^"]+)"', read(path)) if os.path.isfile(path) else []
+        if not textures or not all(t.startswith('load_PUSSR_') for t in textures):
+            err(f'interface/{gfx}: the picture behind the main menu must be one of the mod - run build.py')
+    for p in files:
         for name in re.findall(r'(?m)^(load_[A-Za-z0-9_]+)\s*=', read(p)):
             if not os.path.isfile(os.path.join(MOD, 'gfx', 'loadingscreens', name + '.dds')):
                 err(f'{rel(p)}: the background {name} has no gfx/loadingscreens/{name}.dds')

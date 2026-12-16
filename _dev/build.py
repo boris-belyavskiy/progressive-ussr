@@ -816,6 +816,37 @@ def patch_menubar_gfx(text, ver):
             + text[:block[0].start()] + new + text[block[0].end():])
 
 
+FRONTEND_BG = 'gfx/loadingscreens/load_PUSSR_union'  # the first of PUSSR_art.LOADING_SCREENS
+
+
+def patch_frontend_bg(text, ver, names):
+    """The picture behind the main menu before the manager of backgrounds puts its own (and when the settings of the
+    player name none of ours) is ours instead of the vanilla load_5 (the author, 15 December 2026: only our loading
+    screens). Nothing else changes."""
+    for name in names:
+        old = f'"gfx/loadingscreens/{name}.dds"'
+        if text.count(old) != 1:
+            raise SystemExit(f'frontendmainviewbg*.gfx: {old} found {text.count(old)} times - vanilla changed?')
+        text = text.replace(old, f'"{FRONTEND_BG}{name[len("load_5"):]}.dds" # PUSSR')
+    return GUI_HEADER % ver + text
+
+
+def gen_backgrounds():
+    """Only the loading screens of the mod (PUSSR_art.LOADING_SCREENS): common/frontend/backgrounds/base_backgrounds.txt
+    stands in the place of the vanilla list, so none of the vanilla pictures (the DLC ones are in it too) is offered;
+    the sprites of the small pictures of the list "change background", as the vanilla DLC backgrounds have them."""
+    head = OWN_HEADER.replace('_dev/src/PUSSR_zones.py', '_dev/src/PUSSR_art.py (LOADING_SCREENS)')
+    names = [f'load_PUSSR_{name}' for _, name in ART.LOADING_SCREENS]
+    listed = head + ('# The vanilla file of this name is replaced: only our pictures (the author, 15 December 2026).\n'
+                     '# No dlc_allowed: every player sees them.\n') + ''.join(f'{n} = {{}}\n' for n in names)
+    sprites = head + 'spriteTypes = {\n' + ''.join(
+        f'\tcorneredTileSpriteType = {{\n\t\tname = "GFX_{n}_small"\n'
+        f'\t\ttexturefile = "gfx/loadingscreens/{n}_small.dds"\n'
+        '\t\tborderSize = { x=0 y=0 }\n\t\tsize = { x=192 y=144 }\n'
+        '\t\ttilingCenter = no\n\t\teffectFile = "gfx/FX/buttonstate.shader"\n\t}\n' for n in names) + '}\n'
+    return {'common/frontend/backgrounds/base_backgrounds.txt': listed, 'interface/PUSSR_backgrounds.gfx': sprites}
+
+
 # ---------------------------------------------------------------- advisors from exile
 EXILE_FOCUS = 'PUSSR_civilian_control_of_nkvd'
 EXILE_ADVISORS = [  # the groups of PUSSR_scripted_triggers.txt and Trotsky
@@ -2135,6 +2166,8 @@ def main():
         ('history/units/SOV_1939_air_bba.txt', lambda t: strip_oob_production(t, ver)),
         ('history/units/SOV_1939_naval_mtg.txt', lambda t: strip_oob_production(t, ver)),
         ('interface/menubar.gfx', lambda t: patch_menubar_gfx(t, ver)),
+        ('interface/frontendmainviewbg.gfx', lambda t: patch_frontend_bg(t, ver, ['load_5'])),
+        ('interface/frontendmainviewbg_basic.gfx', lambda t: patch_frontend_bg(t, ver, ['load_5', 'load_5_small'])),
     ]
     # the vanilla ideas of other countries that the USSR gets: only the pictures (MODIFIER_ICONS, group foreign)
     patches += [(rel, lambda t, rel=rel, keys=keys: patch_foreign_ideas(t, ver, rel, keys))
@@ -2176,6 +2209,8 @@ def main():
     write(os.path.join(MOD, 'interface', 'PUSSR_identity.gui'), ID.gen_gui(), False)
     write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_generated.gui'), DP.gen_gui(), False)
     for rel, text in gen_gfx().items():
+        write(os.path.join(MOD, rel), text, False)
+    for rel, text in gen_backgrounds().items():
         write(os.path.join(MOD, rel), text, False)
     write(os.path.join(MOD, RU_FIXES), gen_ru_loc_fixes(a.game, ver), True)  # a localisation file needs the BOM
     write(os.path.join(MOD, EN_FIXES), gen_en_loc_fixes(ver), True)

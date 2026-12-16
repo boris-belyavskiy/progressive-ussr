@@ -759,6 +759,30 @@ def modifier_texture(name, size):
     return folder.get(tuple(size), 'gfx/interface/ideas/') + f'PUSSR_{name}.dds'
 
 
+# The loading screens and the backgrounds of the main menu (the author, 15 December 2026, G-167 and G-409..G-423): the
+# mod shows only its own, the vanilla ones are gone. A row: the picture of the folder "Loading screens" and the end of the
+# name load_PUSSR_<name>. The first row is the picture the game shows before the player has chosen any; its name stays,
+# the settings of the player remember it. make_icons.py makes load_PUSSR_<name>.dds (1920x1440) and
+# load_PUSSR_<name>_small.dds (192x144); build.py (gen_backgrounds) writes the list of the backgrounds and the sprites.
+LOADING_SCREENS = (
+    ('Заставка — За общий Союз.png', 'union'),
+    ('Заставка — Счастливого полёта!.png', 'flight'),
+    ('Заставка — На новых берегах.png', 'new_shores'),
+    ('Заставка — Полночь в Кремле.png', 'kremlin_midnight'),
+    ('Заставка — В прорыв!.png', 'breakthrough'),
+    ('Заставка — Полярный конвой.png', 'polar_convoy'),
+    ('Заставка — Первый результат.png', 'first_result'),
+    ('Заставка — День выборов.png', 'election_day'),
+    ('Заставка — Право голоса.png', 'right_to_speak'),
+    ('Заставка — Парижские соглашения.png', 'paris_accords'),
+    ('Заставка — Город завтрашнего дня.png', 'city_of_tomorrow'),
+    ('Заставка — Гром артиллерии.png', 'artillery'),
+    ('Заставка — Стальная крепость.png', 'armoured_train'),
+    ('Заставка — С неба — в бой!.png', 'paratroopers'),
+    ('Заставка — «Карл Маркс» выходит в море.png', 'karl_marx'),
+    ('Заставка — Теория и практика.png', 'theory_and_practice'),
+)
+
 # Approved artwork is stored with the design documents; only the game-sized DDS files ship.
 APPROVED_ART = (
     ('Портрет учёного — Сергей Лебедев.png',
@@ -789,12 +813,10 @@ APPROVED_ART = (
     # author, 11 December, G-166); build.py points the sprite GFX_achievements_button here
     ('Индикатор достижений — Звезда в цветах верхней панели.png',
      'gfx/interface/topbar/PUSSR_achievements_button.dds', (24, 24)),
-    # the loading screen and its thumbnail (the author, 11 December, G-167): 1920x1440 for the loading and the main
-    # menu, 192x144 for the list of the backgrounds; common/frontend/backgrounds/PUSSR_backgrounds.txt and
-    # interface/PUSSR_backgrounds.gfx register them
-    ('Заставка — За общий Союз.png', 'gfx/loadingscreens/load_PUSSR_union.dds', (1920, 1440)),
-    ('Заставка — За общий Союз.png', 'gfx/loadingscreens/load_PUSSR_union_small.dds', (192, 144)),
 ) + tuple(
+    # each loading screen and its thumbnail: 1920x1440 for the loading and the main menu, 192x144 for the list of backgrounds
+    (picture, f'gfx/loadingscreens/load_PUSSR_{name}{end}.dds', size)
+    for picture, name in LOADING_SCREENS for end, size in (('', (1920, 1440)), ('_small', (192, 144)))) + tuple(
     (picture, f'gfx/interface/goals/focus_PUSSR_{key}.dds', (100, 88))  # the icons of the focuses
     for picture, key in AUTHOR_FOCUS_ICONS + FOCUS_ICONS) + tuple(
     (row[0], modifier_texture(row[1], row[2]), row[2])  # the icons of modifiers: the pictures are already in the proportion of the cell
