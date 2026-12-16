@@ -84,6 +84,22 @@ def versions():
                         'Steam и запустится без мода; закрыть лаунчер и удалить строку («Разбор ошибок», случай 37)')
     elif user:
         warn.append('дескриптор лаунчера mod/progressive_ussr.mod не найден: игра мод не увидит')
+    if user and os.path.isdir(os.path.join(user, 'mod')):
+        # two descriptors with the same name and no remote_file_id, or with the same remote_file_id, are one mod for the
+        # game: it loads neither of them, with an empty error.log (16.12.2026, case 37: the copy from Paradox Mods)
+        seen = {}
+        for f in sorted(os.listdir(os.path.join(user, 'mod'))):
+            if not f.endswith('.mod'):
+                continue
+            text = read(os.path.join(user, 'mod', f))
+            name = re.search(r'(?m)^\s*name\s*=\s*"([^"]*)"', text)
+            rid = re.search(r'(?m)^\s*remote_file_id\s*=\s*"([^"]*)"', text)
+            key = ('id', rid.group(1)) if rid else ('name', name.group(1) if name else f)
+            seen.setdefault(key, []).append(f)
+        for key, files in seen.items():
+            if len(files) > 1 and 'progressive_ussr.mod' in files:
+                warn.append(f'в папке mod игры описатели-двойники {", ".join(files)}: игра не загрузит ни один; '
+                            'убрать копию (отписаться на этой машине) — «Разбор ошибок», случай 37')
     return out, warn
 
 

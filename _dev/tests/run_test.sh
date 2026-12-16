@@ -78,7 +78,7 @@ for f in autosave_temp.hoi4 autosave.hoi4; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f"
 # settings.txt: a run with the mod rewrites the list of the chosen loading screens (15.12.2026)
 for f in continue_game.json continue_game.temp settings.txt; do [ -f "$KEEP/$f" ] && cp "$KEEP/$f" "$D/"; done
 
-# the game drops a mod it cannot match with dlc_load.json silently, with an empty error.log (16.12.2026)
+# the game can start without the mod silently, with an empty error.log (16.12.2026, case 37)
 grep -q "Active Mod Count: 1" "$OUT/system.log" 2>/dev/null \
   || echo "ERROR: system.log has no 'Active Mod Count: 1' - the game started without the mod, the run tells nothing"
 echo "=== whole game.log: PUSSRTEST lines $(grep -c PUSSRTEST "$OUT/game.log"), of them ERROR $(grep -c 'PUSSRTEST ERROR' "$OUT/game.log") (below only the first 200 lines are printed)"
