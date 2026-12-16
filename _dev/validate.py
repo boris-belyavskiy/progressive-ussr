@@ -464,7 +464,20 @@ def check_backgrounds(sprites):
     file, base_backgrounds.txt, which stands in the place of the vanilla one, and names PUSSR_art.LOADING_SCREENS in
     their order; every one has its picture in gfx/loadingscreens and the sprite of its small picture GFX_<name>_small (the
     list "change background" of the main menu), and the pictures behind the main menu before the manager of the
-    backgrounds (frontendmainviewbg*.gfx) are ours, not load_N of the game."""
+    backgrounds (frontendmainviewbg*.gfx) are ours, not load_N of the game.
+
+    The list is for the main menu only. The loading screen takes any picture of gfx/loadingscreens (the small ones
+    aside), so the folder of the game and of its expansions has to be replaced by ours: replace_path (16 December 2026,
+    the author saw the pictures of the game while loading)."""
+    if not re.search(r'(?m)^replace_path\s*=\s*"gfx/loadingscreens"', read(os.path.join(MOD, 'descriptor.mod'))):
+        err('descriptor.mod: replace_path="gfx/loadingscreens" is missing - the loading screen would show the pictures of '
+            'the game and of its expansions')
+    screens = os.path.join(MOD, 'gfx', 'loadingscreens')
+    found = {f for f in (os.listdir(screens) if os.path.isdir(screens) else []) if f.lower().endswith('.dds')}
+    ours = {f'load_PUSSR_{name}{tail}.dds' for _, name in PUSSR_art.LOADING_SCREENS for tail in ('', '_small')}
+    if found != ours:
+        err(f'gfx/loadingscreens: only the pictures of PUSSR_art.LOADING_SCREENS and their small ones may lie there - '
+            f'extra: {sorted(found - ours)}, missing: {sorted(ours - found)}')
     folder = os.path.join(MOD, 'common', 'frontend', 'backgrounds')
     files = sorted(glob.glob(os.path.join(folder, '*.txt')))
     if [os.path.basename(p) for p in files] != ['base_backgrounds.txt']:
