@@ -1,5 +1,8 @@
 # Progressive USSR
 
+Download: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857319602) ·
+[Paradox Mods](https://mods.paradoxplaza.com/mods/170221/Any)
+
 Live the dream of every post-Soviet kid raised on science fiction! Create a hero, travel back in time and change the fate of the USSR and the whole world. Put modern knowledge of economics, politics, the social sciences and warfare to work. Prevent the Great Terror, bring real elections to the Party and the state, legalise private property and fight with steel instead of lives. Above all, win cultural hegemony and unite the peoples through peaceful accession!
 
 Progressive USSR gives you all the tools:
@@ -78,6 +81,9 @@ regenerated from the installed game by `_dev/build.py` and are not edited by han
 ---
 
 # Progressive USSR — по-русски
+
+Скачать: [мастерская Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3857319602) ·
+[Paradox Mods](https://mods.paradoxplaza.com/mods/170221/Any)
 
 Исполни мечту постсоветского ребёнка, выросшего на научной фантастике! Создай героя, отправься в прошлое и измени судьбу СССР и всего мира. Используй современные знания в экономике, политике, науках об обществе и военном деле. Предотврати Большой террор, расширь выборность в партии и органах власти, разреши частную собственность и воюй металлом, а не людьми. А главное, завоюй культурную гегемонию и объедини народы через мирное присоединение!
 
