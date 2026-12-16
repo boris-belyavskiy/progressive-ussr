@@ -487,6 +487,86 @@ def check_backgrounds(sprites):
                 err(f'{rel(p)}: the background {name} has no sprite GFX_{name}_small (interface/*.gfx)')
 
 
+TIP_WIDTH = 900    # maxWidth of the text of the tip in the game's interface/load_screen.gui
+TIP_HEIGHT = 114   # the text is centred 57 points above the bottom of the screen; more lines leave the frame
+
+
+def tip_fonts(game):
+    """{language: (advance of each character, height of a line)} of the fonts of the tips of the loading screen, as the
+    game's interface/load_screen_font.gfx names them; the key '' is the default font."""
+    text = re.sub(r'(?m)#.*$', '', read(os.path.join(game, 'interface', 'load_screen_font.gfx')))
+    out = {}
+    for m in re.finditer(r'bitmapfont(?:_override)?\s*=\s*\{\s*name\s*=\s*"loadscreen_tip".*?fontfiles\s*=\s*\{(.*?)\}'
+                         r'(.*?)(?=bitmapfont|\Z)', text, re.S):
+        chars, height = {}, 0
+        for name in re.findall(r'"([^"]+)"', m.group(1)):
+            path = os.path.join(game, *name.split('/')) + '.fnt'
+            with open(path, encoding='utf-8', errors='replace') as fh:
+                for line in fh:
+                    kv = dict(re.findall(r'(\w+)=(-?\d+)', line))
+                    if line.startswith('common '):
+                        height = max(height, int(kv['lineHeight']))
+                    elif line.startswith('char '):
+                        chars.setdefault(int(kv['id']), int(kv['xadvance']))
+        languages = re.findall(r'"l_(\w+)"', m.group(2).split('languages', 1)[1]) if 'languages' in m.group(2) else ['']
+        for lang in languages:
+            out[lang] = (chars, height)
+    return out
+
+
+def tip_lines(text, chars):
+    """The number of lines the game needs: words wrap at TIP_WIDTH."""
+    def width(s):
+        return sum(chars.get(32 if c == ' ' else ord(c), chars.get(32, 8)) for c in s)
+    total = 0
+    for paragraph in text.split('\n'):
+        line = ''
+        for word in paragraph.split(' '):
+            longer = word if not line else line + ' ' + word
+            if line and width(longer) > TIP_WIDTH:
+                total, line = total + 1, word
+            else:
+                line = longer
+        total += 1
+    return total
+
+
+def check_loading_tips(game):
+    """The quotes of the loading screen (the author, 15 December 2026): every language of the game has its own file in
+    the place of the vanilla one, with the numbers 0, 1, 2 ... and no gap (the game reads up to the first gap); every
+    text fits the frame of the screen and has no sign the font lacks, and no [ $ § £, which the game may take for
+    a command. No other file of the mod writes the keys LOADING_TIP_."""
+    import PUSSR_loc_tips
+    import translate
+    count = len(PUSSR_loc_tips.TIPS)
+    fonts = tip_fonts(game)
+    ours = set()
+    for lang in ('russian', 'english') + tuple(translate.LANGS):
+        path = os.path.join(MOD, 'localisation', lang, f'loading_tips_l_{lang}.yml')
+        ours.add(os.path.normcase(path))
+        if not os.path.isfile(path):
+            err(f'localisation/{lang}/loading_tips_l_{lang}.yml is missing: the vanilla quotes would be shown')
+            continue
+        rows = re.findall(r'(?m)^ LOADING_TIP_(\d+):0 "(.*)"$', read(path))
+        if [int(n) for n, _ in rows] != list(range(count)):
+            err(f'{rel(path)}: the keys must be LOADING_TIP_0 ... LOADING_TIP_{count - 1} - run make_loc.py')
+        chars, height = fonts.get(lang, fonts.get(''))
+        for number, raw in rows:
+            value = raw.replace('\\n', '\n').replace('\\"', '"')
+            missing = sorted({c for c in value if c not in '\n' and c != ' ' and ord(c) not in chars})
+            if missing:
+                err(f'{rel(path)}: LOADING_TIP_{number}: the font of the loading screen has no {"".join(missing)!r}')
+            if re.search(r'[\[\]$§£]', value):
+                err(f'{rel(path)}: LOADING_TIP_{number}: a square bracket, $, § or £ in the text')
+            lines = tip_lines(value, chars)
+            if lines * height > TIP_HEIGHT:
+                err(f'{rel(path)}: LOADING_TIP_{number} takes {lines} lines, the frame holds {TIP_HEIGHT // height}: '
+                    'shorten the caption in _dev/src/PUSSR_loc_tips.py or the translation')
+    for p in mod_files('localisation/**/*.yml'):
+        if os.path.normcase(p) not in ours and re.search(r'(?m)^ LOADING_TIP_\d', read(p)):
+            err(f'{rel(p)}: a LOADING_TIP_ key outside the loading_tips_l_*.yml files')
+
+
 def check_topbar_button(parsed):
     """In a game the button of achievements of the top bar shows our star (build.py patch_menubar_gfx): the sprite
     points to our picture of 24x24 and is not greyed while the button is disabled."""
@@ -1521,6 +1601,7 @@ def main():
     check_approved_art()
     check_modifier_icons(parsed, game, sprites)
     check_backgrounds(sprites)
+    check_loading_tips(game)
     check_translations()
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
@@ -2024,7 +2105,7 @@ def main():
             for part in parts:
                 if part not in loc[lang].get(key, ''):
                     err(f'loc {lang}: {key} must show {part} (the hidden idea gives it, the text line is written by hand)')
-    generated = re.compile(r'^PUSSR_(ch_\d+|key_\d+|macro_[a-z_]+)$')  # picked by generated scripts
+    generated = re.compile(r'^(PUSSR_(ch_\d+|key_\d+|macro_[a-z_]+)|LOADING_TIP_\d+)$')  # picked by generated scripts, by the game
     unused = sorted(k for k in loc['russian']
                     if k not in need and k not in replaced and not k.endswith('_desc') and not generated.match(k))
     if len(replaced) < 5:

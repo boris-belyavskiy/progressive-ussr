@@ -79,9 +79,13 @@ def source():
     out = collections.OrderedDict()
     for path in sorted(glob.glob(os.path.join(SRC, 'PUSSR_loc*.py'))):
         name = os.path.splitext(os.path.basename(path))[0]
+        module = importlib.import_module(name)
         rows = []
-        for _title, section in importlib.import_module(name).SECTIONS:
+        for _title, section in module.SECTIONS:
             rows += [(row[0], row[1], row[2]) for row in section]
+        # the quotes of the loading screen (PUSSR_loc_tips.TIPS): the key is the place of the quote in the list, as the
+        # game numbers them; make_loc.py writes them into its own files, not into PUSSR_l_<language>.yml
+        rows += [(f'LOADING_TIP_{i}', ru, en) for i, (_id, ru, en) in enumerate(getattr(module, 'TIPS', ()))]
         out[name] = rows
     # The texts of the game itself that the mod writes again (the folder "replace"): the two descriptions of the screen of
     # 1939 (PUSSR_loc_start.REPLACE_VANILLA). They are translated like the rest; build.py writes them into the replace file of
