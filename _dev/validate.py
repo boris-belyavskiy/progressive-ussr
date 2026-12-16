@@ -472,6 +472,10 @@ def check_backgrounds(sprites):
     if not re.search(r'(?m)^replace_path\s*=\s*"gfx/loadingscreens"', read(os.path.join(MOD, 'descriptor.mod'))):
         err('descriptor.mod: replace_path="gfx/loadingscreens" is missing - the loading screen would show the pictures of '
             'the game and of its expansions')
+    if re.search(r'(?m)^\s*remote_file_id\s*=', read(os.path.join(MOD, 'descriptor.mod'))):
+        err('descriptor.mod: remote_file_id must not stay in the local descriptor - the game then takes the mod for the '
+            'Steam item mod/ugc_<id>.mod, the name in dlc_load.json does not match and the game starts with 0 mods '
+            '(16 December 2026, after the first upload to Steam); the launcher keeps the Steam id in its own base')
     screens = os.path.join(MOD, 'gfx', 'loadingscreens')
     found = {f for f in (os.listdir(screens) if os.path.isdir(screens) else []) if f.lower().endswith('.dds')}
     ours = {f'load_PUSSR_{name}{tail}.dds' for _, name in PUSSR_art.LOADING_SCREENS for tail in ('', '_small')}

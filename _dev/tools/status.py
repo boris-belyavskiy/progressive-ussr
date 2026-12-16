@@ -79,6 +79,9 @@ def versions():
             warn.append(f'версия в дескрипторе лаунчера ({lv.group(1)}) не совпадает с версией мода ({mod_ver})')
         if path and not path.group(1).isascii():
             warn.append('в path= дескриптора лаунчера есть кириллица: игра покажет мод включённым, но файлы не прочитает')
+        if re.search(r'(?m)^\s*remote_file_id\s*=', text):
+            warn.append('в дескрипторе лаунчера mod/progressive_ussr.mod есть remote_file_id: игра примет мод за предмет '
+                        'Steam и запустится без мода; закрыть лаунчер и удалить строку («Разбор ошибок», случай 37)')
     elif user:
         warn.append('дескриптор лаунчера mod/progressive_ussr.mod не найден: игра мод не увидит')
     return out, warn

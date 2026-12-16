@@ -64,6 +64,9 @@ def cmd_check(a):
         replaced = [sorted(re.findall(r'(?m)^replace_path\s*=\s*"([^"]+)"', t)) for t in (ST.read(launcher), desc)]
         say(replaced[0] == replaced[1], 'строки replace_path в дескрипторе лаунчера и в descriptor.mod одинаковы'
             if replaced[0] == replaced[1] else f'replace_path различается: у лаунчера {replaced[0]}, в моде {replaced[1]}')
+        remote = [bool(re.search(r'(?m)^\s*remote_file_id\s*=', t)) for t in (ST.read(launcher), desc)]
+        say(not any(remote), 'remote_file_id нет ни в дескрипторе лаунчера, ни в descriptor.mod' if not any(remote)
+            else 'remote_file_id в локальном дескрипторе: игра запустится без мода («Разбор ошибок», случай 37)')
     else:
         say(False, 'дескриптор лаунчера mod/progressive_ussr.mod не найден')
     rc, tags = ST.git('tag', '--list', 'v' + ver)
