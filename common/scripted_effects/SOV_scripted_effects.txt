@@ -8307,6 +8307,7 @@ SOV_start_civil_war = {
 
 	# Remove home of the revolution idea
 	SOV = { remove_ideas = home_of_revolution }
+	SOV = { if = { limit = { has_idea = PUSSR_home_of_revolution_start } remove_ideas = PUSSR_home_of_revolution_start } } # PUSSR
 
 	# set non recognized country = no factions allowed 
 	SOV = { set_rule = { can_join_factions = no }}

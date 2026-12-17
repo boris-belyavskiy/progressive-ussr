@@ -176,7 +176,7 @@ AUTHOR_FOCUS_ICONS = (
 MODIFIER_ICONS = (
     ('Модификатор — Родина революции (вариант 3).png',
      'home_of_revolution', (60, 68),
-     ('PUSSR_home_of_revolution_exam', 'PUSSR_home_of_revolution_rating', 'PUSSR_home_of_revolution_1',
+     ('PUSSR_home_of_revolution_start', 'PUSSR_home_of_revolution_exam', 'PUSSR_home_of_revolution_rating', 'PUSSR_home_of_revolution_1',
       'PUSSR_home_of_revolution_2', 'PUSSR_home_of_revolution_3', 'PUSSR_home_of_revolution_4'),
      ('home_of_revolution',),
      (),

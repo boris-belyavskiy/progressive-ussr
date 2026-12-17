@@ -390,6 +390,8 @@
  PUSSR_vanguard_of_the_true_revolution_desc:0 "$SOV_the_vanguard_of_the_true_revolution_desc$"
 
  # National spirits: steps of the vanilla Home of the Revolution
+ PUSSR_home_of_revolution_start:0 "$home_of_revolution$"
+ PUSSR_home_of_revolution_start_desc:0 "$home_of_revolution_desc$"
  PUSSR_home_of_revolution_exam:0 "$home_of_revolution$"
  PUSSR_home_of_revolution_exam_desc:0 "$home_of_revolution_desc$"
  PUSSR_home_of_revolution_rating:0 "$home_of_revolution$"

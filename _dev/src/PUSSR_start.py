@@ -166,7 +166,8 @@ START_1939_FOCUSES = (
 
 # spirits of the vanilla start the path has gone from
 START_1939_REMOVE_IDEAS = (
-    'home_of_revolution',
+    'home_of_revolution',  # the vanilla key stays in the list: an old save or another way in may still have it
+    'PUSSR_home_of_revolution_start',  # what the history of 1936 gives now (17.12.2026)
     'trotskyite_plot_nsb',
     'civilian_economy',
 )

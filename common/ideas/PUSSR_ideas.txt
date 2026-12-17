@@ -3,9 +3,33 @@
 # "Home of the Revolution" grows with our focuses 4, 6, 7, 8, 10 and 13: each step is the
 # vanilla idea (common/ideas/SOV.txt, same picture, the name by localisation, its own description) + one more modifier.
 # The focuses swap one step for the next one.
+# PUSSR_home_of_revolution_start is the step the game starts with: a copy of the vanilla idea (the history of 1936 gives it
+# instead of the vanilla home_of_revolution). The game takes the picture of an idea that has a sprite of its own under the name
+# of its key (GFX_idea_home_of_revolution) from that sprite and ignores the line "picture" (the author saw the vanilla picture at
+# the start of a new game, 17 December 2026); an idea with a key of ours has no such sprite, so its picture is ours.
 ###############################################################################
 ideas = {
 	country = {
+
+		PUSSR_home_of_revolution_start = {
+			picture = PUSSR_home_of_revolution
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the history of 1936 and by the civil war (the Stalinists)
+			}
+
+			allowed_civil_war = {
+				has_government = communism # as vanilla (common/ideas/SOV.txt, home_of_revolution)
+			}
+
+			modifier = {
+				drift_defence_factor = 0.5
+			}
+			rule = {
+				can_create_factions = yes
+			}
+		}
 
 		PUSSR_home_of_revolution_exam = {
 			picture = PUSSR_home_of_revolution

@@ -550,6 +550,12 @@ def patch_scripted_effects(text, ver):
         at = top[vanilla][2] + 1
         edits.append((at, at,
                       f'\n\tIF = {{ limit = {{ PUSSR_is_collective_opposition = yes }} {ours} = yes }} # PUSSR hook'))
+    # the start step of the Home of the Revolution stands for the vanilla one (see patch_history): the opposition loses it as well
+    old = '\tSOV = { remove_ideas = home_of_revolution }'
+    if text.count(old) != 1:
+        raise SystemExit('SOV_scripted_effects.txt: SOV = { remove_ideas = home_of_revolution } not found exactly once - vanilla changed?')
+    at = text.index(old) + len(old)
+    edits.append((at, at, '\n\tSOV = { if = { limit = { has_idea = PUSSR_home_of_revolution_start } remove_ideas = PUSSR_home_of_revolution_start } } # PUSSR'))
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 
@@ -661,6 +667,14 @@ def patch_history(text, ver):
             f'recruit_character = {BARYKOV} # PUSSR\n'
             f'recruit_character = {KRYLOV} # PUSSR\n')
     text = cut_stalin_1939(text)
+    # The spirit the game starts with: the vanilla key home_of_revolution has a sprite of its own (GFX_idea_home_of_revolution); the
+    # game takes the picture from it and ignores the line `picture` of our SOV.txt (the author saw the vanilla icon in a new game of
+    # 1936, 17 December 2026). The history gives our copy of the idea instead (common/ideas/PUSSR_ideas.txt): the same effect, the
+    # same name and text, our picture.
+    old = '\thome_of_revolution\n'
+    if text.count(old) != 1:
+        raise SystemExit('SOV history: home_of_revolution in add_ideas not found exactly once - vanilla changed?')
+    text = text.replace(old, '\tPUSSR_home_of_revolution_start # PUSSR\n')
     # the four operatives of the vanilla history are made in the scenarios before 1939 only: the scenario of 1939 makes the
     # operatives of the save (the start effect, 8b)
     at = text.find('name = SOV_alexander_rado')

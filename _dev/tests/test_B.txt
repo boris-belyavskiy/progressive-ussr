@@ -208,8 +208,8 @@ on_actions = {
 				every_owned_state = { add_to_temp_variable = { t_n = 1 } }
 				log = "PUSSRTEST other side: [THIS.GetTag] [THIS.GetName] leader=[THIS.GetLeader] capital=[THIS.Capital.GetName] states=[?t_n] divisions=[?num_divisions]"
 				if = {
-					limit = { has_idea = home_of_revolution NOT = { has_idea = PUSSR_home_of_revolution_exam } NOT = { has_idea = PUSSR_home_of_revolution_rating } NOT = { has_idea = PUSSR_home_of_revolution_1 } NOT = { has_idea = PUSSR_home_of_revolution_2 } }
-					log = "PUSSRTEST B ok: the Stalinists have the vanilla Home of the Revolution"
+					limit = { has_idea = PUSSR_home_of_revolution_start NOT = { has_idea = home_of_revolution } NOT = { has_idea = PUSSR_home_of_revolution_exam } NOT = { has_idea = PUSSR_home_of_revolution_rating } NOT = { has_idea = PUSSR_home_of_revolution_1 } NOT = { has_idea = PUSSR_home_of_revolution_2 } }
+					log = "PUSSRTEST B ok: the Stalinists have the start step of the Home of the Revolution (and not the vanilla one)"
 				}
 				else = {
 					log = "PUSSRTEST ERROR wrong Home of the Revolution on the other side"

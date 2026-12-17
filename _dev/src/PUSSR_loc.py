@@ -274,6 +274,8 @@ SECTIONS = [
     ]),
 
     ('National spirits: steps of the vanilla Home of the Revolution', [
+        ('PUSSR_home_of_revolution_start', '$home_of_revolution$', '$home_of_revolution$'),
+        ('PUSSR_home_of_revolution_start_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
         ('PUSSR_home_of_revolution_exam', '$home_of_revolution$', '$home_of_revolution$'),
         ('PUSSR_home_of_revolution_exam_desc', '$home_of_revolution_desc$', '$home_of_revolution_desc$'),
         ('PUSSR_home_of_revolution_rating', '$home_of_revolution$', '$home_of_revolution$'),

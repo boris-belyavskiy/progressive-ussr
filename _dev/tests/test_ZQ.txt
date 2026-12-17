@@ -151,8 +151,12 @@ on_actions = {
 							clr_country_flag = PUSSR_stalin_removed_flag
 							clr_country_flag = PUSSR_hero_in_power_flag
 							if = {
-								limit = { NOT = { has_idea = home_of_revolution } }
-								add_ideas = home_of_revolution
+								limit = { has_idea = home_of_revolution }
+								remove_ideas = home_of_revolution
+							}
+							if = {
+								limit = { NOT = { has_idea = PUSSR_home_of_revolution_start } }
+								add_ideas = PUSSR_home_of_revolution_start
 							}
 							complete_national_focus = SOV_the_path_of_marxism_leninism
 							complete_national_focus = SOV_the_centre

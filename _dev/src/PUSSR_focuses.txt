@@ -131,12 +131,20 @@
 			# the tooltip shows only the step of this focus (the author, 9 December, 1-1)
 			effect_tooltip = {
 				swap_ideas = {
-					remove_idea = home_of_revolution
+					remove_idea = PUSSR_home_of_revolution_start
 					add_idea = PUSSR_home_of_revolution_exam
 				}
 			}
 			hidden_effect = {
 				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_start }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_start
+						add_idea = PUSSR_home_of_revolution_exam
+					}
+				}
+				else_if = {
+					# the vanilla step: an old save, or a country that got it some other way
 					limit = { has_idea = home_of_revolution }
 					swap_ideas = {
 						remove_idea = home_of_revolution
@@ -212,6 +220,13 @@
 					}
 				}
 				else_if = {
+					limit = { has_idea = PUSSR_home_of_revolution_start }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_start
+						add_idea = PUSSR_home_of_revolution_rating
+					}
+				}
+				else_if = {
 					limit = { has_idea = home_of_revolution }
 					swap_ideas = {
 						remove_idea = home_of_revolution
@@ -259,6 +274,13 @@
 					limit = { has_idea = PUSSR_home_of_revolution_rating }
 					swap_ideas = {
 						remove_idea = PUSSR_home_of_revolution_rating
+						add_idea = PUSSR_home_of_revolution_1
+					}
+				}
+				else_if = {
+					limit = { has_idea = PUSSR_home_of_revolution_start }
+					swap_ideas = {
+						remove_idea = PUSSR_home_of_revolution_start
 						add_idea = PUSSR_home_of_revolution_1
 					}
 				}

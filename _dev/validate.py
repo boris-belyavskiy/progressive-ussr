@@ -687,6 +687,13 @@ def check_start(mine, parsed, game):
                 'SOV_purge_character_effect', 'add_ideas = SOV_lavrenty_beriya', 'SOV_second_five_year_plan_fake_1939_ns'):
         if bad in block:
             err(f'start 1939: the history of the Soviet Union still has "{bad}" in the block of 1939')
+    # The spirit the game starts with is our copy of the Home of the Revolution, not the vanilla key: the vanilla key has a sprite of its own
+    # (GFX_idea_home_of_revolution) and the game shows it instead of the picture of our SOV.txt (the author saw the vanilla icon in a new
+    # game of 1936, 17 December 2026). The key of the vanilla idea must not stand in any add_ideas of the history of the Soviet Union.
+    if re.search(r'(?m)^[ \t]*home_of_revolution[ \t]*(#.*)?$', hist):
+        err('start: the history of the Soviet Union gives the vanilla home_of_revolution (it keeps the vanilla icon): the key must be PUSSR_home_of_revolution_start (build.py patch_history)')
+    if len(re.findall(r'(?m)^[ \t]*PUSSR_home_of_revolution_start\b', hist)) != 1:
+        err('start: the history of the Soviet Union must give PUSSR_home_of_revolution_start exactly once')
     park = [ln.split('#')[0].strip() for ln in hist_eff.splitlines() if ln.strip() and not ln.strip().startswith('#')]
     if 'PUSSR_sp_park_done_at_start_effect = yes' not in park:
         err('start 1939: the project "Park" must be completed by the history effect (PUSSR_sp_park_done_at_start_effect)')

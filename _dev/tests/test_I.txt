@@ -6,12 +6,19 @@ on_actions = {
 		effect = {
 			SOV = {
 				log = "PUSSRTEST I start"
+				if = {
+					limit = { has_idea = PUSSR_home_of_revolution_start NOT = { has_idea = home_of_revolution } }
+					log = "PUSSRTEST I ok: the game starts with our step of the Home of the Revolution, not the vanilla one"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the game does not start with our step of the Home of the Revolution"
+				}
 				complete_national_focus = PUSSR_critical_theory
 				complete_national_focus = PUSSR_lead_ideological_apparatus
 				complete_national_focus = PUSSR_infiltrate_the_nkvd
 				complete_national_focus = PUSSR_standard_party_exam
 				if = {
-					limit = { has_idea = PUSSR_home_of_revolution_exam NOT = { has_idea = home_of_revolution } }
+					limit = { has_idea = PUSSR_home_of_revolution_exam NOT = { has_idea = home_of_revolution } NOT = { has_idea = PUSSR_home_of_revolution_start } }
 					log = "PUSSRTEST I ok: focus 4 gives its step of the Home of the Revolution"
 				}
 				else = {
@@ -31,7 +38,7 @@ on_actions = {
 				complete_national_focus = PUSSR_local_and_regional_elections
 				complete_national_focus = PUSSR_supreme_soviet_elections
 				if = {
-					limit = { has_idea = PUSSR_home_of_revolution_3 NOT = { has_idea = home_of_revolution } NOT = { has_idea = PUSSR_home_of_revolution_rating } }
+					limit = { has_idea = PUSSR_home_of_revolution_3 NOT = { has_idea = home_of_revolution } NOT = { has_idea = PUSSR_home_of_revolution_start } NOT = { has_idea = PUSSR_home_of_revolution_rating } }
 					log = "PUSSRTEST I ok: Home of the Revolution step 3 after focus 10"
 				}
 				else = {
