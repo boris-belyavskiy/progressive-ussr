@@ -6,7 +6,8 @@
 # vanilla purge of Yagoda does), "Expand the NKVD" once, the three exiles, the inspections of the army, the navy and
 # the air force one by one (the administration never), the accusation of the hero (pussr.1, called by the script twice:
 # option b, then c), focus 63 and the doctrine kept (option e of pussr.500 while a, b and c are open), the
-# assassination of Stalin only after its flag. A decision not taken by its deadline is an ERROR with the political
+# doctrine event again with another doctrine standing (day 8: Superior Firepower, stay, option h; day 13: return to Mass
+# Assault, option m; 17.12.2026), the assassination of Stalin only after its flag. A decision not taken by its deadline is an ERROR with the political
 # power printed. "T done" at the end.
 on_actions = {
 	on_startup = {
@@ -191,6 +192,60 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR T pussr.500 option e by the test hook, Mass Assault stays: NOT true"
+				}
+			}
+
+			# ---- the doctrine changed before the focus (the author, 17 December): the doctrine stands on Superior Firepower and the
+			#      event comes again. Day 8: the flag h, the button "refine Superior Firepower" (the method of America is studied), the
+			#      doctrine and Zhukov's trait stay. Day 13: the flag m, the button "return to Mass Assault"; Zhukov is an expert of it
+			#      again.
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 8 } }
+				set_grand_doctrine = superior_firepower
+				clr_country_flag = PUSSR_test_ev500_e
+				set_country_flag = PUSSR_test_ev500_h
+				country_event = { id = pussr.500 }
+				log = "PUSSRTEST T day 8: the doctrine is changed to Superior Firepower, pussr.500 called again (flag h: refine it)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 12 } }
+				if = {
+					limit = {
+						has_doctrine = superior_firepower
+						NOT = { has_doctrine = mass_assault }
+						SOV_georgy_zhukov = {
+							has_trait = superior_firepower_expert
+							NOT = { has_trait = mass_assault_expert }
+						}
+					}
+					log = "PUSSRTEST T ok: pussr.500 option h by the test hook: Superior Firepower stays, Zhukov is its expert"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T pussr.500 option h by the test hook, Superior Firepower stays and Zhukov is its expert: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 13 } }
+				clr_country_flag = PUSSR_test_ev500_h
+				set_country_flag = PUSSR_test_ev500_m
+				country_event = { id = pussr.500 }
+				log = "PUSSRTEST T day 13: pussr.500 called again (flag m: return to Mass Assault)"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 17 } }
+				if = {
+					limit = {
+						has_doctrine = mass_assault
+						NOT = { has_doctrine = superior_firepower }
+						SOV_georgy_zhukov = {
+							has_trait = mass_assault_expert
+							NOT = { has_trait = superior_firepower_expert }
+						}
+					}
+					log = "PUSSRTEST T ok: pussr.500 option m by the test hook: back to Mass Assault, Zhukov is its expert"
+				}
+				else = {
+					log = "PUSSRTEST ERROR T pussr.500 option m by the test hook, back to Mass Assault and Zhukov is its expert: NOT true"
 				}
 			}
 

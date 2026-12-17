@@ -433,6 +433,13 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 63: Zhukov is an expert of Mobile Warfare: NOT true"
 				}
+				if = {
+					limit = { SOV_georgy_zhukov = { NOT = { has_trait = mass_assault_expert } } }
+					log = "PUSSRTEST P ok: focus 63: Zhukov is no longer an expert of Mass Assault"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 63: Zhukov is no longer an expert of Mass Assault: NOT true"
+				}
 				log = "PUSSRTEST P partners' civilian factories a week after the end: ENG [?ENG.num_of_civilian_factories], USA [?USA.num_of_civilian_factories], GER [?GER.num_of_civilian_factories], JAP [?JAP.num_of_civilian_factories] (before the exercises [?ENG.PUSSR_t_c0], [?USA.PUSSR_t_c0], [?GER.PUSSR_t_c0], [?JAP.PUSSR_t_c0])"
 				# the answer "keep Mass Assault" of pussr.500: the discount covers the penalty of the price too (10.12.2026)
 				set_temp_variable = { t_pen = modifier@land_doctrine_cost_factor }

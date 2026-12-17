@@ -340,6 +340,33 @@ SECTIONS = [
          'доктрину. Георгий Жуков становится доступен в роли советника.\n',
          'Mass Assault remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes '
          'available as an advisor.\n'),
+        # the buttons of the player who has changed the main doctrine before the focus (the author, 17 December):
+        # stay and the discount (f, g, h; only if the method of that doctrine is studied), return to Mass Assault
+        # without the discount (m)
+        ('pussr.500.f', 'Усовершенствовать большой план операции', 'Refine Grand Battleplan'),
+        ('PUSSR_ev500_f_tt',
+         'Большой план операции остаётся главной армейской доктриной. Открывается возможность выбрать одну '
+         'второстепенную доктрину. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
+         'Grand Battleplan remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes '
+         'available as an advisor and an expert in this doctrine.\n'),
+        ('pussr.500.g', 'Усовершенствовать маневренную войну', 'Refine Mobile Warfare'),
+        ('PUSSR_ev500_g_tt',
+         'Маневренная война остаётся главной армейской доктриной. Открывается возможность выбрать одну '
+         'второстепенную доктрину. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
+         'Mobile Warfare remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes '
+         'available as an advisor and an expert in this doctrine.\n'),
+        ('pussr.500.h', 'Усовершенствовать превосходство огневой мощи', 'Refine Superior Firepower'),
+        ('PUSSR_ev500_h_tt',
+         'Превосходство огневой мощи остаётся главной армейской доктриной. Открывается возможность выбрать одну '
+         'второстепенную доктрину. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
+         'Superior Firepower remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes '
+         'available as an advisor and an expert in this doctrine.\n'),
+        ('pussr.500.m', 'Вернуться к массированному штурму', 'Return to Mass Assault'),
+        ('PUSSR_ev500_m_tt',
+         'Главная армейская доктрина будет заменена на §Y«Массированный штурм»§!. Георгий Жуков становится доступен '
+         'в роли советника как эксперт по этой доктрине.\n',
+         'The Land Grand Doctrine will be replaced with §YMass Assault§!. Georgy Zhukov becomes available as an '
+         'advisor and an expert in this doctrine.\n'),
     ]),
     # the reports after the exercises (the author's md file, 10 December): 501 British, 502 American, 503 German,
     # 504 Japanese; one title; the text is a despatch for the Politburo

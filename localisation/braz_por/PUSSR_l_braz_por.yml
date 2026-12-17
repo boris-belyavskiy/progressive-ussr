@@ -820,6 +820,14 @@
  PUSSR_ev500_c_tt:0 "A Grande Doutrina Terrestre será substituída por §Y\"Poder de fogo superior\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
  pussr.500.e:0 "Aprimorar o ataque em massa"
  PUSSR_ev500_e_tt:0 "O ataque em massa continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro.\n"
+ pussr.500.f:0 "Refine Grand Battleplan"
+ PUSSR_ev500_f_tt:0 "Grand Battleplan remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ pussr.500.g:0 "Refine Mobile Warfare"
+ PUSSR_ev500_g_tt:0 "Mobile Warfare remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ pussr.500.h:0 "Refine Superior Firepower"
+ PUSSR_ev500_h_tt:0 "Superior Firepower remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ pussr.500.m:0 "Return to Mass Assault"
+ PUSSR_ev500_m_tt:0 "The Land Grand Doctrine will be replaced with §YMass Assault§!. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
 
  # Army reports from the exercises
  PUSSR_report_title:0 "Relatório dos exercícios"

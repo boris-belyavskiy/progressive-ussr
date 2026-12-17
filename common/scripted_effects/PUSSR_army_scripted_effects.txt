@@ -200,11 +200,12 @@ PUSSR_exercise_japanese_stop_effect = {
 ###############################################################################
 # Focus 63: the choice of the main army doctrine (the event pussr.500 calls these; the tests call them directly).
 # set_grand_doctrine changes the doctrine at once, without the experience it costs in the normal way. Zhukov (the
-# theorist) is an expert of Mass Assault in vanilla; he becomes an expert of the doctrine that is chosen.
+# theorist) is an expert of Mass Assault in vanilla; he becomes an expert of the doctrine that stands after the choice.
+# The player may have changed the doctrine before the focus (100 army experience in the doctrine window), so the
+# traits of all four doctrines are taken off first and the one of the chosen doctrine is put (the author, 17 December).
 ###############################################################################
 # (scripted effects here take no parameters: the game rejects "NAME = { PARAM = value }" calls, test P, 06.12.2026)
-PUSSR_doctrine_choice_grand_battleplan_effect = {
-	set_grand_doctrine = grand_battleplan
+PUSSR_zhukov_clear_doctrine_traits_effect = {
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
 		if = {
@@ -215,6 +216,49 @@ PUSSR_doctrine_choice_grand_battleplan_effect = {
 				trait = mass_assault_expert
 			}
 		}
+		if = {
+			limit = { SOV_georgy_zhukov = { has_trait = grand_battle_plan_expert } }
+			remove_trait = {
+				character = SOV_georgy_zhukov
+				slot = theorist
+				trait = grand_battle_plan_expert
+			}
+		}
+		if = {
+			limit = { SOV_georgy_zhukov = { has_trait = mobile_warfare_expert } }
+			remove_trait = {
+				character = SOV_georgy_zhukov
+				slot = theorist
+				trait = mobile_warfare_expert
+			}
+		}
+		if = {
+			limit = { SOV_georgy_zhukov = { has_trait = superior_firepower_expert } }
+			remove_trait = {
+				character = SOV_georgy_zhukov
+				slot = theorist
+				trait = superior_firepower_expert
+			}
+		}
+	}
+}
+
+PUSSR_zhukov_expert_mass_assault_effect = {
+	PUSSR_zhukov_clear_doctrine_traits_effect = yes
+	if = {
+		limit = { has_character = SOV_georgy_zhukov }
+		add_trait = {
+			character = SOV_georgy_zhukov
+			slot = theorist
+			trait = mass_assault_expert
+		}
+	}
+}
+
+PUSSR_zhukov_expert_grand_battleplan_effect = {
+	PUSSR_zhukov_clear_doctrine_traits_effect = yes
+	if = {
+		limit = { has_character = SOV_georgy_zhukov }
 		add_trait = {
 			character = SOV_georgy_zhukov
 			slot = theorist
@@ -223,18 +267,10 @@ PUSSR_doctrine_choice_grand_battleplan_effect = {
 	}
 }
 
-PUSSR_doctrine_choice_mobile_warfare_effect = {
-	set_grand_doctrine = new_mobile_warfare
+PUSSR_zhukov_expert_mobile_warfare_effect = {
+	PUSSR_zhukov_clear_doctrine_traits_effect = yes
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
-		if = {
-			limit = { SOV_georgy_zhukov = { has_trait = mass_assault_expert } }
-			remove_trait = {
-				character = SOV_georgy_zhukov
-				slot = theorist
-				trait = mass_assault_expert
-			}
-		}
 		add_trait = {
 			character = SOV_georgy_zhukov
 			slot = theorist
@@ -243,18 +279,10 @@ PUSSR_doctrine_choice_mobile_warfare_effect = {
 	}
 }
 
-PUSSR_doctrine_choice_superior_firepower_effect = {
-	set_grand_doctrine = superior_firepower
+PUSSR_zhukov_expert_superior_firepower_effect = {
+	PUSSR_zhukov_clear_doctrine_traits_effect = yes
 	if = {
 		limit = { has_character = SOV_georgy_zhukov }
-		if = {
-			limit = { SOV_georgy_zhukov = { has_trait = mass_assault_expert } }
-			remove_trait = {
-				character = SOV_georgy_zhukov
-				slot = theorist
-				trait = mass_assault_expert
-			}
-		}
 		add_trait = {
 			character = SOV_georgy_zhukov
 			slot = theorist
@@ -263,7 +291,28 @@ PUSSR_doctrine_choice_superior_firepower_effect = {
 	}
 }
 
-# Mass Assault stays; the next land doctrine (below the grand one) costs nothing. The game adds the discount to the
+PUSSR_doctrine_choice_grand_battleplan_effect = {
+	set_grand_doctrine = grand_battleplan
+	PUSSR_zhukov_expert_grand_battleplan_effect = yes
+}
+
+PUSSR_doctrine_choice_mobile_warfare_effect = {
+	set_grand_doctrine = new_mobile_warfare
+	PUSSR_zhukov_expert_mobile_warfare_effect = yes
+}
+
+PUSSR_doctrine_choice_superior_firepower_effect = {
+	set_grand_doctrine = superior_firepower
+	PUSSR_zhukov_expert_superior_firepower_effect = yes
+}
+
+PUSSR_doctrine_choice_mass_assault_effect = {
+	set_grand_doctrine = mass_assault
+	PUSSR_zhukov_expert_mass_assault_effect = yes
+}
+
+# The doctrine stays (Mass Assault, or the one the player changed to before the focus: the buttons e, f, g, h of
+# pussr.500); the next land doctrine (below the grand one) costs nothing. The game adds the discount to the
 # penalties of the price ("Politicized Army" starts with +20%), so a discount of 100% showed as 80% (the author,
 # 10 December): the discount is 100% plus the penalty of this day.
 PUSSR_doctrine_choice_keep_effect = {
