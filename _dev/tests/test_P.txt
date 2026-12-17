@@ -134,10 +134,30 @@ on_actions = {
 				complete_national_focus = PUSSR_study_japanese_experience
 				set_variable = { PUSSR_t_avail0 = num_of_available_civilian_factories }
 				log = "PUSSRTEST P factories before the exercises: civilian [?num_of_civilian_factories], military [?num_of_military_factories], available [?num_of_available_civilian_factories], consumer goods expected [?modifier@consumer_goods_expected_value|3], consumer goods factor [?modifier@consumer_goods_factor|3]"
-				ENG = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
-				USA = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
-				GER = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
-				JAP = { set_variable = { PUSSR_t_c0 = num_of_civilian_factories } }
+				ENG = {
+					set_variable = { PUSSR_t_c0 = num_of_civilian_factories }
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_s0 = t_s }
+				}
+				USA = {
+					set_variable = { PUSSR_t_c0 = num_of_civilian_factories }
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_s0 = t_s }
+				}
+				GER = {
+					set_variable = { PUSSR_t_c0 = num_of_civilian_factories }
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_s0 = t_s }
+				}
+				JAP = {
+					set_variable = { PUSSR_t_c0 = num_of_civilian_factories }
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_s0 = t_s }
+				}
 				activate_decision = PUSSR_exercise_british
 				activate_decision = PUSSR_exercise_american
 				activate_decision = PUSSR_exercise_german
@@ -270,24 +290,52 @@ on_actions = {
 				}
 				log = "PUSSRTEST P factories a week into the exercises: civilian [?num_of_civilian_factories], military [?num_of_military_factories], available [?num_of_available_civilian_factories] (before [?PUSSR_t_avail0]), consumer goods factor [?modifier@consumer_goods_factor|3]"
 				log = "PUSSRTEST P partners' civilian factories a week into the exercises: ENG [?ENG.num_of_civilian_factories], USA [?USA.num_of_civilian_factories], GER [?GER.num_of_civilian_factories], JAP [?JAP.num_of_civilian_factories] (before the exercises [?ENG.PUSSR_t_c0], [?USA.PUSSR_t_c0], [?GER.PUSSR_t_c0], [?JAP.PUSSR_t_c0])"
-				ENG = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
-				USA = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
-				GER = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
-				JAP = { set_variable = { PUSSR_t_c1 = num_of_civilian_factories } }
-				set_temp_variable = { t_ENG = ENG.num_of_civilian_factories }
-				subtract_from_temp_variable = { t_ENG = ENG.PUSSR_t_c0 }
-				set_temp_variable = { t_USA = USA.num_of_civilian_factories }
-				subtract_from_temp_variable = { t_USA = USA.PUSSR_t_c0 }
-				set_temp_variable = { t_GER = GER.num_of_civilian_factories }
-				subtract_from_temp_variable = { t_GER = GER.PUSSR_t_c0 }
-				set_temp_variable = { t_JAP = JAP.num_of_civilian_factories }
-				subtract_from_temp_variable = { t_JAP = JAP.PUSSR_t_c0 }
+				# the off-site factories of the partners: the change of the counter minus the complexes built in the regions in the same
+				#      week (17.12.2026: a counter alone moves by itself - the sellers England and the USA lose factories to trade, the same on
+				#      the old code). Only Germany and Japan, buyers of resources, are checked strictly; the counter shows a new factory next day
+				ENG = {
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_d = num_of_civilian_factories }
+					subtract_from_variable = { PUSSR_t_d = PUSSR_t_c0 }
+					subtract_from_variable = { PUSSR_t_d = t_s }
+					add_to_variable = { PUSSR_t_d = PUSSR_t_s0 }
+				}
+				USA = {
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_d = num_of_civilian_factories }
+					subtract_from_variable = { PUSSR_t_d = PUSSR_t_c0 }
+					subtract_from_variable = { PUSSR_t_d = t_s }
+					add_to_variable = { PUSSR_t_d = PUSSR_t_s0 }
+				}
+				GER = {
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_d = num_of_civilian_factories }
+					subtract_from_variable = { PUSSR_t_d = PUSSR_t_c0 }
+					subtract_from_variable = { PUSSR_t_d = t_s }
+					add_to_variable = { PUSSR_t_d = PUSSR_t_s0 }
+				}
+				JAP = {
+					set_temp_variable = { t_s = 0 }
+					every_owned_state = { add_to_temp_variable = { t_s = building_level@industrial_complex } }
+					set_variable = { PUSSR_t_d = num_of_civilian_factories }
+					subtract_from_variable = { PUSSR_t_d = PUSSR_t_c0 }
+					subtract_from_variable = { PUSSR_t_d = t_s }
+					add_to_variable = { PUSSR_t_d = PUSSR_t_s0 }
+				}
+				log = "PUSSRTEST P partners' off-site factories a week into the exercises (the change of the counter minus the complexes built in the regions): ENG [?ENG.PUSSR_t_d], USA [?USA.PUSSR_t_d] (trade moves these two, information only), GER [?GER.PUSSR_t_d], JAP [?JAP.PUSSR_t_d]"
+				set_temp_variable = { t_GER = GER.PUSSR_t_d }
+				subtract_from_temp_variable = { t_GER = PUSSR_ex_n_german }
+				set_temp_variable = { t_JAP = JAP.PUSSR_t_d }
+				subtract_from_temp_variable = { t_JAP = PUSSR_ex_n_japanese }
 				if = {
-					limit = { check_variable = { t_ENG > 1.5 } check_variable = { t_USA > 1.5 } check_variable = { t_GER > 1.5 } check_variable = { t_JAP > 1.5 } }
-					log = "PUSSRTEST P ok: a week into the exercises every partner has its two factories"
+					limit = { check_variable = { t_GER > -0.5 } check_variable = { t_GER < 0.5 } check_variable = { t_JAP > -0.5 } check_variable = { t_JAP < 0.5 } }
+					log = "PUSSRTEST P ok: a week into the exercises Germany and Japan have exactly their off-site factories"
 				}
 				else = {
-					log = "PUSSRTEST ERROR a week into the exercises every partner has its two factories: NOT true"
+					log = "PUSSRTEST ERROR a week into the exercises Germany and Japan have exactly their off-site factories: NOT true"
 				}
 				# the exercises took the equipment at the start
 				set_temp_variable = { t_d = PUSSR_t_inf1 }
