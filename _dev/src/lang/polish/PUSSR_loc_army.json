@@ -307,6 +307,38 @@
   "src": "9eff66d055",
   "text": "Zmasowany atak pozostaje wielką doktryną lądową. Będzie można wybrać jedną doktrynę dodatkową. Gieorgij Żukow będzie dostępny jako doradca.\n"
  },
+ "pussr.500.f": {
+  "src": "4b9ebf87c9",
+  "text": "Udoskonalenie planu wielkiej bitwy"
+ },
+ "PUSSR_ev500_f_tt": {
+  "src": "049345f771",
+  "text": "Plan wielkiej bitwy pozostaje wielką doktryną lądową. Będzie można wybrać jedną doktrynę dodatkową. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
+ "pussr.500.g": {
+  "src": "ad4128d05b",
+  "text": "Udoskonalenie wojny mobilnej"
+ },
+ "PUSSR_ev500_g_tt": {
+  "src": "afeca8bf66",
+  "text": "Wojna mobilna pozostaje wielką doktryną lądową. Będzie można wybrać jedną doktrynę dodatkową. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
+ "pussr.500.h": {
+  "src": "3ba8ed437f",
+  "text": "Udoskonalenie przewagi ogniowej"
+ },
+ "PUSSR_ev500_h_tt": {
+  "src": "a0c926b684",
+  "text": "Przewaga ogniowa pozostaje wielką doktryną lądową. Będzie można wybrać jedną doktrynę dodatkową. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
+ "pussr.500.m": {
+  "src": "31c1015e6c",
+  "text": "Powrót do zmasowanego ataku"
+ },
+ "PUSSR_ev500_m_tt": {
+  "src": "42290168f1",
+  "text": "Wielka doktryna lądowa zostanie zastąpiona doktryną §Y\"Zmasowany atak\"§!. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Raport z manewrów"

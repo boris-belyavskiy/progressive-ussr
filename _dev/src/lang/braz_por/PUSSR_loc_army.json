@@ -307,6 +307,38 @@
   "src": "9eff66d055",
   "text": "O ataque em massa continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro.\n"
  },
+ "pussr.500.f": {
+  "src": "4b9ebf87c9",
+  "text": "Aprimorar o grande plano de batalha"
+ },
+ "PUSSR_ev500_f_tt": {
+  "src": "049345f771",
+  "text": "O grande plano de batalha continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
+ "pussr.500.g": {
+  "src": "ad4128d05b",
+  "text": "Aprimorar a guerra de manobra"
+ },
+ "PUSSR_ev500_g_tt": {
+  "src": "afeca8bf66",
+  "text": "A guerra de manobra continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
+ "pussr.500.h": {
+  "src": "3ba8ed437f",
+  "text": "Aprimorar o poder de fogo superior"
+ },
+ "PUSSR_ev500_h_tt": {
+  "src": "a0c926b684",
+  "text": "O poder de fogo superior continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
+ "pussr.500.m": {
+  "src": "31c1015e6c",
+  "text": "Voltar ao ataque em massa"
+ },
+ "PUSSR_ev500_m_tt": {
+  "src": "42290168f1",
+  "text": "A Grande Doutrina Terrestre será substituída por §Y\"Ataque em massa\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Relatório dos exercícios"

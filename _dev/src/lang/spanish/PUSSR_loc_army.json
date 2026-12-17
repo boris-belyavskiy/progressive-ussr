@@ -307,6 +307,38 @@
   "src": "9eff66d055",
   "text": "«Asalto en masa» sigue siendo la doctrina principal terrestre. Ahora se puede elegir una doctrina secundaria. Gueorgui Zhúkov pasa a estar disponible como asesor.\n"
  },
+ "pussr.500.f": {
+  "src": "4b9ebf87c9",
+  "text": "Perfeccionar el gran plan de batalla"
+ },
+ "PUSSR_ev500_f_tt": {
+  "src": "049345f771",
+  "text": "«Gran plan de batalla» sigue siendo la doctrina principal terrestre. Ahora se puede elegir una doctrina secundaria. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
+ "pussr.500.g": {
+  "src": "ad4128d05b",
+  "text": "Perfeccionar la guerra móvil"
+ },
+ "PUSSR_ev500_g_tt": {
+  "src": "afeca8bf66",
+  "text": "«Guerra móvil» sigue siendo la doctrina principal terrestre. Ahora se puede elegir una doctrina secundaria. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
+ "pussr.500.h": {
+  "src": "3ba8ed437f",
+  "text": "Perfeccionar la potencia de fuego superior"
+ },
+ "PUSSR_ev500_h_tt": {
+  "src": "a0c926b684",
+  "text": "«Potencia de fuego superior» sigue siendo la doctrina principal terrestre. Ahora se puede elegir una doctrina secundaria. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
+ "pussr.500.m": {
+  "src": "31c1015e6c",
+  "text": "Volver al asalto en masa"
+ },
+ "PUSSR_ev500_m_tt": {
+  "src": "42290168f1",
+  "text": "La doctrina principal terrestre se sustituirá por §Y«Asalto en masa»§!. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Informe de las maniobras"

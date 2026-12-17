@@ -307,6 +307,38 @@
   "src": "9eff66d055",
   "text": "La doctrine principale terrestre reste « Assaut en masse ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller.\n"
  },
+ "pussr.500.f": {
+  "src": "4b9ebf87c9",
+  "text": "Perfectionner le grand plan de bataille"
+ },
+ "PUSSR_ev500_f_tt": {
+  "src": "049345f771",
+  "text": "La doctrine principale terrestre reste « Grand plan de bataille ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
+ "pussr.500.g": {
+  "src": "ad4128d05b",
+  "text": "Perfectionner la guerre mobile"
+ },
+ "PUSSR_ev500_g_tt": {
+  "src": "afeca8bf66",
+  "text": "La doctrine principale terrestre reste « Guerre mobile ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
+ "pussr.500.h": {
+  "src": "3ba8ed437f",
+  "text": "Perfectionner la puissance de feu supérieure"
+ },
+ "PUSSR_ev500_h_tt": {
+  "src": "a0c926b684",
+  "text": "La doctrine principale terrestre reste « Puissance de feu supérieure ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
+ "pussr.500.m": {
+  "src": "31c1015e6c",
+  "text": "Revenir à l'assaut en masse"
+ },
+ "PUSSR_ev500_m_tt": {
+  "src": "42290168f1",
+  "text": "La doctrine principale terrestre sera remplacée par §YAssaut en masse§!. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Rapport des manœuvres"

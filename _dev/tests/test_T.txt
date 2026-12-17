@@ -249,6 +249,31 @@ on_actions = {
 				}
 			}
 
+			# ---- diagnosis (17.12.2026): is Zhukov a hired advisor, and can somebody take the blame in pussr.1 option c (the same
+			#      limit as the immediate of the event)? Days 7 (before the doctrine changes), 20 (after) and 50 (before the accusation).
+			if = {
+				limit = { OR = { check_variable = { PUSSR_t_day = 7 } check_variable = { PUSSR_t_day = 20 } check_variable = { PUSSR_t_day = 50 } } }
+				set_temp_variable = { t_zh = 0 }
+				if = {
+					limit = { SOV_georgy_zhukov = { is_advisor = yes } }
+					set_temp_variable = { t_zh = 1 }
+				}
+				set_temp_variable = { t_sg = 0 }
+				if = {
+					limit = {
+						any_character = {
+							is_advisor = yes
+							SOV_character_can_be_purged = yes
+							is_country_leader = no
+							NOT = { is_character = SOV_PUSSR_traveller }
+							NOT = { PUSSR_is_nkvd_head = yes }
+						}
+					}
+					set_temp_variable = { t_sg = 1 }
+				}
+				log = "PUSSRTEST T day [?PUSSR_t_day]: Zhukov is a hired advisor: [?t_zh]; somebody can take the blame in pussr.1: [?t_sg]"
+			}
+
 			# ---- the accusation of the hero (pussr.1): option b on day 46, option c on day 53. Each call comes the day after a
 			#      weekly tick (the weekly paranoia change must not fall between the call and the check), before Yezhov is
 			#      recruited (the exiles start then and raise the paranoia by chance), and with 1 political power: no

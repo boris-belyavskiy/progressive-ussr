@@ -307,6 +307,38 @@
   "src": "9eff66d055",
   "text": "Der Massenangriff bleibt die Hauptdoktrin der Armee. Es kann nun eine Unterdoktrin gewählt werden. Georgy Zhukov wird als Berater verfügbar.\n"
  },
+ "pussr.500.f": {
+  "src": "4b9ebf87c9",
+  "text": "Großen Schlachtplan verfeinern"
+ },
+ "PUSSR_ev500_f_tt": {
+  "src": "049345f771",
+  "text": "Der Große Schlachtplan bleibt die Hauptdoktrin der Armee. Es kann nun eine Unterdoktrin gewählt werden. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
+ "pussr.500.g": {
+  "src": "ad4128d05b",
+  "text": "Mobile Kriegsführung verfeinern"
+ },
+ "PUSSR_ev500_g_tt": {
+  "src": "afeca8bf66",
+  "text": "Die Mobile Kriegsführung bleibt die Hauptdoktrin der Armee. Es kann nun eine Unterdoktrin gewählt werden. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
+ "pussr.500.h": {
+  "src": "3ba8ed437f",
+  "text": "Feuerüberlegenheit verfeinern"
+ },
+ "PUSSR_ev500_h_tt": {
+  "src": "a0c926b684",
+  "text": "Die Feuerüberlegenheit bleibt die Hauptdoktrin der Armee. Es kann nun eine Unterdoktrin gewählt werden. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
+ "pussr.500.m": {
+  "src": "31c1015e6c",
+  "text": "Zum Massenangriff zurückkehren"
+ },
+ "PUSSR_ev500_m_tt": {
+  "src": "42290168f1",
+  "text": "Die Hauptdoktrin der Armee wird durch §Y„Massenangriff“§! ersetzt. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
  "PUSSR_report_title": {
   "src": "983758e846",
   "text": "Bericht von den Übungen"
