@@ -384,6 +384,54 @@ def check_approved_art():
             err(f'{texture}: differs from "{filename}" - run make_icons.py --approved-only')
 
 
+def check_vanilla_idea_textures(game):
+    """A vanilla idea that has a sprite named after its own key (GFX_idea_<key>) shows that sprite, not the picture of our
+    SOV.txt (the author saw it at the start of a new game, 17 December 2026). The vanilla texture is therefore replaced by
+    our file at its path (PUSSR_art.VANILLA_IDEA_TEXTURES, APPROVED_ART). Checked: each name stands in MODIFIER_ICONS, one of
+    its keys has a sprite of the game with exactly this texture of the same size, our file is the very picture of the icon;
+    and no other key of a row (the vanilla ideas of SOV.txt, the ideas of other countries) has a sprite of the game named
+    after it without a row here. `home_of_revolution` is the one exception: nobody gives that idea any more, the history of
+    the Soviet Union gives PUSSR_home_of_revolution_start; the texture is shared with Brazil, China, Greece and Hungary."""
+    pair_re = re.compile(r'name\s*=\s*"?(GFX_[A-Za-z0-9_\-]+)"?\s*texturefile\s*=\s*"([^"]+)"', re.S)
+    in_game = {}
+    for p in glob.glob(os.path.join(game, 'interface', '**', '*.gfx'), recursive=True):
+        for name, tex in pair_re.findall(read(p)):
+            in_game.setdefault(name, tex)
+    rows = {row[1]: row for row in PUSSR_art.MODIFIER_ICONS}
+
+    def keys_of(row):
+        return list(row[4]) + [k for _, k in row[6]]
+
+    for name, texture in PUSSR_art.VANILLA_IDEA_TEXTURES.items():
+        label = f'PUSSR_art.VANILLA_IDEA_TEXTURES "{name}"'
+        row = rows.get(name)
+        if row is None:
+            err(f'{label}: no such row in MODIFIER_ICONS')
+            continue
+        size = tuple(row[2])
+        if not any(in_game.get(f'GFX_idea_{k}') == texture for k in keys_of(row)):
+            err(f'{label}: no key of the row has a sprite of the game with the texture {texture}')
+        vanilla = os.path.join(game, *texture.split('/'))
+        if not os.path.isfile(vanilla):
+            err(f'{label}: the game has no file {texture}')
+        else:
+            head = open(vanilla, 'rb').read(128)
+            if struct.unpack_from('<II', head, 12) != (size[1], size[0]):
+                err(f'{label}: the texture of the game is not {size[0]}x{size[1]}')
+        mine = os.path.join(MOD, *texture.split('/'))
+        own = os.path.join(MOD, *PUSSR_art.modifier_texture(name, size).split('/'))
+        if not os.path.isfile(mine) or not os.path.isfile(own) or open(mine, 'rb').read() != open(own, 'rb').read():
+            err(f'{label}: {texture} of the mod is missing or differs from the icon {PUSSR_art.modifier_texture(name, size)} '
+                '(run make_icons.py --approved-only)')
+    for name, row in rows.items():
+        if name in PUSSR_art.VANILLA_IDEA_TEXTURES:
+            continue
+        for key in keys_of(row):
+            if key != 'home_of_revolution' and f'GFX_idea_{key}' in in_game:
+                err(f'PUSSR_art.MODIFIER_ICONS "{name}": the game has a sprite GFX_idea_{key} named after the key, it shows it instead '
+                    'of our picture: add the row to PUSSR_art.VANILLA_IDEA_TEXTURES')
+
+
 def check_modifier_icons(parsed, game, sprites):
     """The icons of PUSSR_art.MODIFIER_ICONS reach the game. Every sprite is defined once, in
     interface/PUSSR_modifier_icons.gfx, and is not a name of the game; its texture is a row of APPROVED_ART; every key of
@@ -1624,6 +1672,7 @@ def main():
     check_trade_laws()
     check_approved_art()
     check_modifier_icons(parsed, game, sprites)
+    check_vanilla_idea_textures(game)
     check_backgrounds(sprites)
     check_loading_tips(game)
     check_translations()

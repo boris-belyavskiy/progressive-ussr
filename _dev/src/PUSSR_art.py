@@ -759,6 +759,24 @@ def modifier_texture(name, size):
     return folder.get(tuple(size), 'gfx/interface/ideas/') + f'PUSSR_{name}.dds'
 
 
+# A vanilla idea that has a sprite named after its own key (GFX_idea_<key>): the game shows that sprite and ignores the line
+# `picture` (the author saw the vanilla icon of the start spirit "Home of the Revolution" in a new game of 1936, 17 December
+# 2026). Vanilla scripts give these ideas, so their keys cannot be changed: the picture is replaced where the game reads it,
+# by our file at the path of the vanilla texture (a file of the mod replaces the file of the game). The sprites stay untouched;
+# the picture changes for everyone who uses the texture (the author, 17 December 2026: "replace at once", D-358 for the rest).
+# The name of a row of MODIFIER_ICONS -> the texture of the game. The same picture, cut to the size of the row, is written at
+# both paths (APPROVED_ART below). validate.py (check_vanilla_idea_textures) finds a key that needs a row here.
+VANILLA_IDEA_TEXTURES = {
+    'trotskyite_plot_purged': 'gfx/interface/ideas/trotskyite_plot_purged.dds',
+    'scientist_defect': 'gfx/interface/ideas/SOV_scientist_defect.dds',
+    'shipyard_staff_purged': 'gfx/interface/ideas/idea_SOV_shipyard_staff_purged.dds',
+    'transformation_of_nature': 'gfx/interface/ideas/idea_SOV_transformation_of_nature.dds',
+    'ground_based_training': 'gfx/interface/ideas/idea_SOV_ground_based_training.dds',
+    'air_crew_surveys': 'gfx/interface/officer_corp/spirits/spirit_idea_air_theory.dds',
+    'academy_scholarships': 'gfx/interface/officer_corp/spirits/spirit_idea_academy_scholarships.dds',
+}
+
+
 # The loading screens and the backgrounds of the main menu (the author, 15 December 2026, G-167 and G-409..G-423): the
 # mod shows only its own, the vanilla ones are gone. A row: the picture of the folder "Loading screens" and the end of the
 # name load_PUSSR_<name>. The first row is the picture the game shows before the player has chosen any; its name stays,
@@ -820,4 +838,6 @@ APPROVED_ART = (
     (picture, f'gfx/interface/goals/focus_PUSSR_{key}.dds', (100, 88))  # the icons of the focuses
     for picture, key in AUTHOR_FOCUS_ICONS + FOCUS_ICONS) + tuple(
     (row[0], modifier_texture(row[1], row[2]), row[2])  # the icons of modifiers: the pictures are already in the proportion of the cell
-    for row in MODIFIER_ICONS)
+    for row in MODIFIER_ICONS) + tuple(
+    (row[0], VANILLA_IDEA_TEXTURES[row[1]], row[2])  # the same pictures at the paths of the vanilla textures
+    for row in MODIFIER_ICONS if row[1] in VANILLA_IDEA_TEXTURES)
