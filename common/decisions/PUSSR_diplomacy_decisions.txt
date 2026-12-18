@@ -143,8 +143,8 @@ PUSSR_comintern_category = {
 	}
 
 	# ---- the marks of our operations among the peoples (the author, 18.12.2026): icons of the map that can never be
-	# taken, as the vanilla FIN_weapon_caches. The first - a preparation runs or our push is felt; the second - the
-	# resistance is back to normal, the weapons wait. No numbers on the icon: everything is in the tooltip
+	# taken, as the vanilla FIN_weapon_caches. One icon for both (the author): a preparation runs, our push is felt or
+	# the weapons wait. No numbers on the icon: everything is in the tooltip
 	PUSSR_ci_rm_marker = {
 		icon = generic_ignite_civil_war
 		allowed = { original_tag = SOV }
@@ -157,12 +157,14 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				FROM = {
+					has_variable = PUSSR_ci_rm_nat
 					NOT = { is_core_of = OWNER }
 					NOT = { is_owned_by = SOV }
 					OR = {
 						has_state_flag = PUSSR_ci_rm_run_support
 						has_state_flag = PUSSR_ci_rm_run_arms
 						has_state_flag = PUSSR_ci_rm_push
+						var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
 					}
 				}
 			}
@@ -183,6 +185,21 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						FROM = {
+							NOT = { has_state_flag = PUSSR_ci_rm_run_support }
+							NOT = { has_state_flag = PUSSR_ci_rm_run_arms }
+							NOT = { has_state_flag = PUSSR_ci_rm_push }
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_ci_rm_resistance_tt
 				always = yes
@@ -200,46 +217,6 @@ PUSSR_comintern_category = {
 					tooltip = PUSSR_ci_rm_arms_waiting_tt
 					always = yes
 				}
-			}
-			hidden_trigger = { always = no }
-		}
-
-		ai_will_do = { factor = 0 }
-	}
-
-	PUSSR_ci_rm_arms_marker = {
-		icon = GFX_decision_FIN_weapon_caches
-		allowed = { original_tag = SOV }
-
-		state_target = yes
-		target_array = SOV.PUSSR_ci_rm_states
-		target_root_trigger = { tag = SOV has_completed_focus = PUSSR_comintern }
-		on_map_mode = map_only
-
-		visible = {
-			hidden_trigger = {
-				FROM = {
-					NOT = { is_core_of = OWNER }
-					NOT = { is_owned_by = SOV }
-					NOT = { has_state_flag = PUSSR_ci_rm_run_support }
-					NOT = { has_state_flag = PUSSR_ci_rm_run_arms }
-					NOT = { has_state_flag = PUSSR_ci_rm_push }
-					var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
-				}
-			}
-		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = PUSSR_ci_rm_calm_tt
-				always = yes
-			}
-			custom_trigger_tooltip = {
-				tooltip = PUSSR_ci_rm_resistance_tt
-				always = yes
-			}
-			custom_trigger_tooltip = {
-				tooltip = PUSSR_ci_rm_arms_tt
-				always = yes
 			}
 			hidden_trigger = { always = no }
 		}

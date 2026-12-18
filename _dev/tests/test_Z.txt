@@ -835,10 +835,10 @@ on_actions = {
 							var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
 						}
 					}
-					log = "PUSSRTEST Z ok: the mark on the map turns into the hidden weapons once the push has faded"
+					log = "PUSSRTEST Z ok: the mark on the map stays with the hidden weapons once the push has faded"
 				}
 				else = {
-					log = "PUSSRTEST ERROR the mark on the map turns into the hidden weapons once the push has faded: NOT true"
+					log = "PUSSRTEST ERROR the mark on the map stays with the hidden weapons once the push has faded: NOT true"
 				}
 				FRA = { release = ALG }
 				FIN = { PUSSR_ci_add_security_effect = yes }

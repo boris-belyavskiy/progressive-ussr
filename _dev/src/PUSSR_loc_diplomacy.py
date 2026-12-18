@@ -342,11 +342,7 @@ SECTIONS = [
         # the marks of our operations on the map (the author, 18.12.2026): FROM is the state
         ('PUSSR_ci_rm_marker', '[FROM.GetName]: сопротивление ([?FROM.PUSSR_ci_rm_nat.GetName])',
          '[FROM.GetName]: Resistance ([?FROM.PUSSR_ci_rm_nat.GetName])'),
-        ('PUSSR_ci_rm_arms_marker', '[FROM.GetName]: оружие спрятано ([?FROM.PUSSR_ci_rm_nat.GetName])',
-         '[FROM.GetName]: Hidden Weapons ([?FROM.PUSSR_ci_rm_nat.GetName])'),
         ('PUSSR_ci_rm_marker_desc', 'Здесь идёт наша тайная операция.', 'Our covert operation is at work here.'),
-        ('PUSSR_ci_rm_arms_marker_desc', 'Здесь спрятано отправленное нами оружие.',
-         'The weapons we sent are hidden here.'),
         ('PUSSR_ci_rm_run_support_tt', 'Идёт подготовка: поддержка национального сопротивления',
          'Being prepared: support for the national resistance'),
         ('PUSSR_ci_rm_run_arms_tt', 'Идёт подготовка: поставка оружия', 'Being prepared: a delivery of weapons'),
@@ -361,8 +357,7 @@ SECTIONS = [
          '§Y[?FROM.PUSSR_ci_rm_art|0]§! artillery, §Y[?FROM.PUSSR_ci_rm_mot|0]§! trucks and '
          '§Y[?FROM.PUSSR_ci_rm_trn|0]§! trains'),
         ('PUSSR_ci_rm_arms_waiting_tt', 'Оружие ждёт восстания', 'The weapons are waiting for the uprising'),
-        ('PUSSR_ci_rm_calm_tt', 'Сопротивление вернулось к норме, оружие сохранено и ждёт восстания',
-         'The resistance is back to normal; the weapons are kept and waiting for the uprising'),
+        ('PUSSR_ci_rm_calm_tt', 'Сопротивление вернулось к норме', 'The resistance is back to normal'),
         # the line of the running revision in the list of decisions
         # the name of the state stays in the nominative
         ('PUSSR_ci_revision_mission', 'Идёт ревизия: [?SOV.PUSSR_ci_revision_state.GetName]',

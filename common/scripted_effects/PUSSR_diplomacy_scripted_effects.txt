@@ -1222,7 +1222,7 @@ PUSSR_ci_weapons_to_new_states_effect = {
 ###############################################################################
 # The marks on the map of our operations among a people (the author, 18.12.2026). The states are the array
 # PUSSR_ci_rm_states of the Soviet Union; PUSSR_ci_rm_nat of a state - the people of the last operation. The marker
-# decisions (PUSSR_ci_rm_marker, PUSSR_ci_rm_arms_marker) show a state while a preparation runs (the state flags
+# decision (PUSSR_ci_rm_marker) shows a state while a preparation runs (the state flags
 # PUSSR_ci_rm_run_support / _run_arms) or our push is felt (PUSSR_ci_rm_push), then while the weapons wait for the
 # uprising (PUSSR_ci_arms of the people). A state that is free or ours leaves the map
 ###############################################################################
@@ -1295,7 +1295,8 @@ PUSSR_ci_rm_mark_state_effect = {
 }
 
 # COUNTRY scope (SOV), every day: our push is over once a year of the support has passed, its modifier is gone and the
-# resistance is not above its target; a state that became a core of its owner or ours leaves the map
+# resistance is not above its target; a state leaves the map (and the array) when it became a core of its owner or
+# ours, or when nothing runs, our push is over and no weapons wait there
 PUSSR_ci_rm_daily_effect = {
 	clear_temp_array = t_rm_gone
 	for_each_scope_loop = {
@@ -1303,15 +1304,6 @@ PUSSR_ci_rm_daily_effect = {
 		set_temp_variable = { t_rm_over = resistance }
 		subtract_from_temp_variable = { t_rm_over = resistance_target }
 		if = {
-			limit = {
-				OR = {
-					is_core_of = OWNER
-					is_owned_by = SOV
-				}
-			}
-			SOV = { add_to_temp_array = { t_rm_gone = PREV } }
-		}
-		else_if = {
 			limit = {
 				has_state_flag = PUSSR_ci_rm_push
 				NOT = { has_state_flag = PUSSR_ci_rm_run_support }
@@ -1324,6 +1316,23 @@ PUSSR_ci_rm_daily_effect = {
 				}
 			}
 			clr_state_flag = PUSSR_ci_rm_push
+		}
+		if = {
+			limit = {
+				OR = {
+					is_core_of = OWNER
+					is_owned_by = SOV
+					NOT = {
+						OR = {
+							has_state_flag = PUSSR_ci_rm_run_support
+							has_state_flag = PUSSR_ci_rm_run_arms
+							has_state_flag = PUSSR_ci_rm_push
+							var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
+						}
+					}
+				}
+			}
+			SOV = { add_to_temp_array = { t_rm_gone = PREV } }
 		}
 	}
 	for_each_scope_loop = {
