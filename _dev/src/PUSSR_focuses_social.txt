@@ -2,6 +2,7 @@
 	### PROGRESSIVE USSR (PUSSR) - social direction
 	### Source: the focus tree slide "Ветка социальных фокусов" (author's numbers
 	### 14-23) and the design document on the social focuses.
+### No peace condition here: only the economy focuses are for peace only (the author, 17 December 2026).
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
 	### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
@@ -20,10 +21,6 @@ focus = {
 	cost = 10
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_MANPOWER }
 
@@ -53,10 +50,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
@@ -85,10 +78,6 @@ focus = {
 	cost = 5
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
 
@@ -121,7 +110,6 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = { # Tomsky as an advisor; without him Smirnov, without both Voznesensky
-		has_war = no
 		custom_trigger_tooltip = {
 			tooltip = PUSSR_union_leader_tt
 			PUSSR_union_leader_hired = yes
@@ -152,10 +140,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
 	completion_reward = {
@@ -180,10 +164,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 
 	completion_reward = {
@@ -207,10 +187,6 @@ focus = {
 	cost = 5
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
@@ -237,10 +213,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
 	completion_reward = {
@@ -259,10 +231,6 @@ focus = {
 	cost = 5
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
@@ -288,10 +256,6 @@ focus = {
 	cost = 10
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 
@@ -328,10 +292,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
 
 	completion_reward = {
@@ -362,7 +322,6 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_war = no
 		custom_trigger_tooltip = {
 			tooltip = PUSSR_party_campaigns_4_tt
 			check_variable = { PUSSR_party_campaigns_done > 3 }
@@ -393,7 +352,6 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_war = no
 		custom_trigger_tooltip = {
 			tooltip = PUSSR_party_campaigns_8_tt
 			check_variable = { PUSSR_party_campaigns_done > 7 }
