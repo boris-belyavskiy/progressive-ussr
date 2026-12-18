@@ -1419,6 +1419,30 @@ def check_translations():
                 warn(f'start 1939: the {lang} {key} has {len(m.group(1))} signs, the window holds about 520-560: it may not fit without the mouse wheel')
 
 
+def check_academy_flags(game):
+    """The national academies of sciences are counted by the flags the vanilla decisions set (PUSSR_has_three_national_academies
+    and PUSSR_scientific_programming_effect): a game update that adds a republic must reach both lists."""
+    pat = re.compile(r'SOV_national_academy_of_sciences_built_[A-Z]+_flag')
+
+    def flags(path, start=None):
+        with open(path, encoding='utf-8-sig', errors='replace') as f:
+            text = '\n'.join(line.split('#', 1)[0] for line in f.read().split('\n'))
+        if start is not None:
+            text = text[text.index(start):]
+            text = text[:text.index('\n}') + 2]
+        return set(pat.findall(text))
+
+    vanilla = flags(os.path.join(game, 'common', 'scripted_effects', 'SOV_scripted_effects.txt'),
+                    'SOV_set_appropriate_national_academy_of_sciences_flag_effect = {')
+    if not vanilla:
+        err('check_academy_flags: the flags of the academies are not found in vanilla SOV_scripted_effects.txt')
+    for rel, start in (('common/scripted_triggers/PUSSR_science_scripted_triggers.txt', 'PUSSR_has_three_national_academies = {'),
+                       ('common/scripted_effects/PUSSR_science_scripted_effects.txt', 'PUSSR_scientific_programming_effect = {')):
+        ours = flags(os.path.join(MOD, rel), start)
+        if ours != vanilla:
+            err(f'{rel}: the flags of the academies differ from vanilla: missing {sorted(vanilla - ours)}, extra {sorted(ours - vanilla)}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', default=DEFAULT_GAME)
@@ -1673,6 +1697,7 @@ def main():
     check_approved_art()
     check_modifier_icons(parsed, game, sprites)
     check_vanilla_idea_textures(game)
+    check_academy_flags(game)
     check_backgrounds(sprites)
     check_loading_tips(game)
     check_translations()

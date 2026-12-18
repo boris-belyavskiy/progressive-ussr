@@ -74,6 +74,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/PUSSR_science_infrastructure.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_PUSSR_scientific_programming"
+		texturefile = "gfx/interface/ideas/PUSSR_scientific_programming.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_PUSSR_hydropower"
 		texturefile = "gfx/interface/ideas/PUSSR_hydropower.dds"
 	}

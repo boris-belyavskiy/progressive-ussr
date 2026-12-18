@@ -38,13 +38,13 @@ technologies = {
 		}
 	}
 
-	# Project "Scientific programming": research speed +2%
+	# Project "Scientific programming": a marker only, the research speed comes from the dynamic modifier
+	# PUSSR_scientific_programming (the author, 18.12.2026)
 	PUSSR_scientific_programming_tech = {
 		allow = {
 			always = no
 		}
 		start_year = 1936
-		research_speed_factor = 0.02
 	}
 
 	# Project "Computing centre"

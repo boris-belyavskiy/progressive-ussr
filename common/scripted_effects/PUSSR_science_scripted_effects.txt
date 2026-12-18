@@ -55,6 +55,12 @@ PUSSR_science_update_effect = {
 	set_variable = { PUSSR_sci_pairs = t_pairs }
 	set_variable = { PUSSR_sci_facilities = t_facilities } # the experimental facilities of any area (focus "Closed Cities Network")
 
+	# the national spirit of the finished project "Scientific programming" (a save made before it gets it here too)
+	if = {
+		limit = { is_special_project_completed = sp:PUSSR_sp_scientific_programming }
+		PUSSR_scientific_programming_effect = yes
+	}
+
 	# energy: as if a park or a computing centre were 1.25 civilian factories more, a level of the urban
 	# complex or a health cluster half a factory (the author, 4 December: over the whole country)
 	set_temp_variable = { t_energy = t_parks }
@@ -103,6 +109,45 @@ PUSSR_science_update_effect = {
 		limit = { has_dynamic_modifier = { modifier = PUSSR_science_infrastructure } }
 		remove_dynamic_modifier = { modifier = PUSSR_science_infrastructure }
 	}
+}
+
+# COUNTRY scope (SOV), on the completion of the project "Scientific programming" and every day after it: the research
+# speed of the dynamic modifier PUSSR_scientific_programming (the author, 18.12.2026): 5%, +1% for every national
+# academy of sciences built (the flags of the vanilla decisions; those built before the project count too), +3% for
+# every computing centre of the states we control (PUSSR_sci_centres, the daily count)
+PUSSR_scientific_programming_effect = {
+	set_temp_variable = { t_acad = 0 }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_BLR_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_UKR_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_GEO_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_ARM_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_AZR_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_UZB_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_TMS_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_KYR_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_TAN_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_DON_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_KUB_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_EST_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_LAT_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_LIT_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_POL_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_FIN_flag } add_to_temp_variable = { t_acad = 1 } }
+	if = { limit = { has_country_flag = SOV_national_academy_of_sciences_built_MON_flag } add_to_temp_variable = { t_acad = 1 } }
+	set_variable = { PUSSR_sci_academies = t_acad }
+	set_temp_variable = { t_prog = PUSSR_sci_centres }
+	multiply_temp_variable = { t_prog = 3 }
+	add_to_temp_variable = { t_prog = t_acad }
+	add_to_temp_variable = { t_prog = 5 }
+	divide_temp_variable = { t_prog = 100 }
+	set_variable = { PUSSR_sci_prog_research = t_prog }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_scientific_programming } } }
+		add_dynamic_modifier = { modifier = PUSSR_scientific_programming }
+	}
+	force_update_dynamic_modifier = yes
 }
 
 # COUNTRY scope (SOV), at the start of the game: the variables the ribbon of the parks shows, so that its texts

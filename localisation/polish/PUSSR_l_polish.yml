@@ -1598,7 +1598,7 @@
  PUSSR_sp_ntk_park_desc:0 "Inżynier w fabryce wie, która część psuje się co tydzień, ale do instytutu mu daleko. Uczony wie, jak ją ulepszyć, lecz ani razu nie widział jej przy pracy. W pojedynkę nie mają kiedy zabrać się do zadań, które da się rozwiązać tylko razem, a ich resorty mają różne plany, kosztorysy i przepisy.\n\nW mieście [217.GetName] przygotujemy plac i umieścimy pod jednym dachem inżynierów z przedsiębiorstw oraz uczonych z instytutów. Rozruch pilotażowy pokaże, jak mają zacząć wspólną pracę, jak doprowadzić ją do prób fabrycznych i kto za co odpowiada, gdy uczestników obowiązują różne przepisy resortowe. Udane doświadczenie trafi do regulaminu nowych parków."
  PUSSR_sp_scientific_programming:0 "Programowanie naukowe"
  PUSSR_sp_scientific_programming_desc:0 "Wzór na ugięcie belki mostowej zajmuje w zeszycie inżyniera jedną linijkę. Żeby zlecić to obliczenie maszynie, programista musi rozpisać każde działanie i przydzielić komórki pamięci na wyniki pośrednie.\n\nOpracujemy FORTRAN – język, w którym inżynier zapisze wzór prawie tak jak w zeszycie i wskaże, dla jakich obciążeń powtórzyć obliczenie. Operator wydziurkuje wiersze programu na kartach perforowanych, a translator przełoży je na rozkazy maszynowe. Gdy z biura konstrukcyjnego przyniosą rysunek belki o innym przekroju, wystarczy wymienić karty z danymi wejściowymi. Sprawdzony program posłuży jeszcze raz."
- PUSSR_sp_scientific_programming_tt:0 "Szybkość rozwoju: §G+2%§!\nOdblokowuje projekt specjalny \"§Y$PUSSR_sp_computing_centre$§!\""
+ PUSSR_sp_scientific_programming_tt:0 "Adds National Spirit §Y$PUSSR_scientific_programming$§!:\nResearch Speed: §G+5%§!, plus §G+1%§! for each National Academy of Sciences and §G+3%§! for each Computing Center\nUnlocks the special project \"§Y$PUSSR_sp_computing_centre$§!\""
  PUSSR_sp_computing_centre:0 "$PUSSR_computing_centre$"
  PUSSR_sp_computing_centre_desc:0 "Sprawdzony program w języku FORTRAN potrzebny jest nie tylko jego autorom. Biuru turbin maszyna potrzebna jest na całą noc, technologowi z fabryki – na dwadzieścia minut przed wytopem, a instytutowi w Tomsku – bez podróży przez pół kraju z talią kart perforowanych. Jedna maszyna w jednym instytucie nie obsłuży wszystkich.\n\nW mieście [217.GetName] otworzymy pierwsze centrum obliczeniowe, które w jednej sali maszyn będzie przyjmować zlecenia z całego kraju. Pilotaż ma dać kolejnym centrom cztery dokumenty: zasady przyjmowania zgłoszeń, tryb pracy przez telegraf, warunki podłączania nowych maszyn oraz grafik zmian i napraw. Według tych zasad będzie można otwierać nowe centra."
  PUSSR_sp_urban_complex:0 "$PUSSR_urban_complex$"
@@ -1919,6 +1919,8 @@
  modifier_production_speed_PUSSR_computing_centre_factor_desc:0 "Zmienia tempo budowy centrów obliczeniowych."
  production_speed_PUSSR_computing_centre_factor_tt:0 " $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$"
  PUSSR_postindustrial_megalopolis:0 "Postindustrialna megalopolis"
+ PUSSR_scientific_programming:0 "$PUSSR_sp_scientific_programming$"
+ PUSSR_scientific_programming_desc:0 "FORTRAN programs do the calculations of engineers and scientists. Recalculated once a day."
  PUSSR_science_infrastructure:0 "Infrastruktura społeczno-gospodarcza"
  PUSSR_science_infrastructure_desc:0 "Zużycie energii przez budynki rozwoju społeczno-gospodarczego, premia za sąsiedztwo parków współpracy naukowo-technicznej z centrami obliczeniowymi oraz praca Siergieja Lebiediewa. Przeliczane raz na dobę."
 

@@ -1598,7 +1598,7 @@
  PUSSR_sp_ntk_park_desc:0 "A factory engineer knows which part breaks every week, but the institute is far away. A scientist knows how to improve it but has never seen it at work. On their own, neither gets around to problems they could only solve together, and their ministries have different plans, budgets and rules.\n\nIn [217.GetName] we will prepare a site and put plant engineers and institute scientists under one roof. The pilot will show how they can start working together, how to carry that work through to factory trials, and who answers for what when the partners follow different ministry rules. A successful pilot will shape the regulations for new parks."
  PUSSR_sp_scientific_programming:0 "Scientific Programming"
  PUSSR_sp_scientific_programming_desc:0 "The formula for the deflection of a bridge beam takes up a single line in an engineer's notebook. To put that calculation on a computer, a programmer must spell out every operation and assign memory locations for the intermediate results.\n\nWe will develop FORTRAN, a language in which an engineer can write the formula much as it appears on paper and specify the loads for which the calculation is to be repeated. An operator will punch the program onto cards, and a compiler will translate it into machine instructions. When the design bureau sends over a drawing with a different beam section, only the data cards will need replacing. The tested program can run again."
- PUSSR_sp_scientific_programming_tt:0 "Research speed: §G+2%§!\nUnlocks the special project \"§Y$PUSSR_sp_computing_centre$§!\""
+ PUSSR_sp_scientific_programming_tt:0 "Adds National Spirit §Y$PUSSR_scientific_programming$§!:\nResearch Speed: §G+5%§!, plus §G+1%§! for each National Academy of Sciences and §G+3%§! for each Computing Center\nUnlocks the special project \"§Y$PUSSR_sp_computing_centre$§!\""
  PUSSR_sp_computing_centre:0 "$PUSSR_computing_centre$"
  PUSSR_sp_computing_centre_desc:0 "A tested FORTRAN program is not just for its authors. A turbine bureau needs the machine for a whole night, a plant technologist for twenty minutes before the next melt, and an institute in Tomsk without hauling a deck of cards halfway across the country. One machine in one institute cannot serve them all.\n\nIn [217.GetName] we will open the first computing center, taking orders from the whole country in a single machine hall. The pilot must produce four documents for future centers: rules for accepting requests, a procedure for work by telegraph, terms for connecting new machines, and a shift and repair schedule. With these rules new centers can be opened."
  PUSSR_sp_urban_complex:0 "$PUSSR_urban_complex$"
@@ -1919,6 +1919,8 @@
  modifier_production_speed_PUSSR_computing_centre_factor_desc:0 "Modifies the construction speed of Computing Centers."
  production_speed_PUSSR_computing_centre_factor_tt:0 " $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$"
  PUSSR_postindustrial_megalopolis:0 "Post-Industrial Megalopolis"
+ PUSSR_scientific_programming:0 "$PUSSR_sp_scientific_programming$"
+ PUSSR_scientific_programming_desc:0 "FORTRAN programs do the calculations of engineers and scientists. Recalculated once a day."
  PUSSR_science_infrastructure:0 "Socio-Economic Infrastructure"
  PUSSR_science_infrastructure_desc:0 "Energy used by socio-economic development buildings, the bonus from Science and Technology Cooperation Parks next to Computing Centers, and the work of Sergey Lebedev. Recalculated once a day."
 

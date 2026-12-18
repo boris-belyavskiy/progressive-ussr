@@ -139,8 +139,12 @@ SECTIONS = [
          'instructions. When the design bureau sends over a drawing with a different beam section, only the data '
          'cards will need replacing. The tested program can run again.'),
         ('PUSSR_sp_scientific_programming_tt',
-         'Темпы исследований: §G+2%§!\nОткрывает специальный проект «§Y$PUSSR_sp_computing_centre$§!»',
-         'Research speed: §G+2%§!\nUnlocks the special project "§Y$PUSSR_sp_computing_centre$§!"'),
+         'Добавляет национальный дух §Y$PUSSR_scientific_programming$§!:\nТемпы исследований: §G+5%§!, ещё §G+1%§! за '
+         'каждую национальную академию наук и §G+3%§! за каждый вычислительный центр\n'
+         'Открывает специальный проект «§Y$PUSSR_sp_computing_centre$§!»',
+         'Adds National Spirit §Y$PUSSR_scientific_programming$§!:\nResearch Speed: §G+5%§!, plus §G+1%§! for each '
+         'National Academy of Sciences and §G+3%§! for each Computing Center\n'
+         'Unlocks the special project "§Y$PUSSR_sp_computing_centre$§!"'),
         ('PUSSR_sp_computing_centre', '$PUSSR_computing_centre$', '$PUSSR_computing_centre$'),
         ('PUSSR_sp_computing_centre_desc',
          'Проверенная программа FORTRAN нужна не только её авторам. Турбинному бюро машина нужна на целую ночь, заводскому технологу — на двадцать минут до плавки, а институту в Томске — без поездки через полстраны с колодой перфокарт. Одна машина в одном институте всех не обслужит.\n\nВ городе [217.GetName] мы откроем первый вычислительный центр, который будет принимать заказы со всей страны в одном машинном зале. Пилот должен дать четыре документа для следующих центров: правила приёма заявок, порядок работы по телеграфу, условия подключения новых машин и график смен и ремонтов. По этим правилам можно будет открывать новые центры.',
@@ -1151,6 +1155,10 @@ SECTIONS = [
          ' $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$',
          ' $modifier_production_speed_PUSSR_computing_centre_factor$: $RIGHT|+=%1$'),
         ('PUSSR_postindustrial_megalopolis', 'Постиндустриальный мегалополис', 'Post-Industrial Megalopolis'),
+        ('PUSSR_scientific_programming', '$PUSSR_sp_scientific_programming$', '$PUSSR_sp_scientific_programming$'),
+        ('PUSSR_scientific_programming_desc',
+         'Программы на языке FORTRAN считают за инженеров и учёных. Пересчитывается раз в сутки.',
+         'FORTRAN programs do the calculations of engineers and scientists. Recalculated once a day.'),
         ('PUSSR_science_infrastructure', 'Социально-экономическая инфраструктура', 'Socio-Economic Infrastructure'),
         ('PUSSR_science_infrastructure_desc',
          'Расход энергии зданиями социально-экономического развития, прибавка от соседства парков научно-технической '

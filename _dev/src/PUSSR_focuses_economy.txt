@@ -358,7 +358,7 @@ focus = {
 ### Slides "Ветка экономических фокусов - 2" and "- 3"
 ##############################################################################
 
-# Improve the Railway Network (70 days, the author, 5 December) - the vanilla focus SOV_improve_railway_network without the vanilla war condition; skipped if that one is done
+# Improve the Railway Network (35 days; the author, 18.12.2026) - the vanilla focus SOV_improve_railway_network without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_modernise_railways
 	icon = GFX_focus_PUSSR_modernise_railways
@@ -366,7 +366,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -13
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -434,7 +434,7 @@ focus = {
 	}
 }
 
-# Steel Casting Industry (70 days, the author, 5 December) - the vanilla focus SOV_steel_casting_industry without the vanilla war condition; skipped if that one is done
+# Steel Casting Industry (35 days; the author, 18.12.2026) - the vanilla focus SOV_steel_casting_industry without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_steel_casting
 	icon = GFX_focus_PUSSR_steel_casting
@@ -442,7 +442,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -10
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

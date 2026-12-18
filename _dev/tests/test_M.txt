@@ -329,13 +329,21 @@ on_actions = {
 				}
 				set_temp_variable = { t_d = modifier@research_speed_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_rs }
-				log = "PUSSRTEST M scientific programming: research speed +0.02: before [?PUSSR_t_rs] change [?t_d]"
+				# 5% and the three academies of step 1; no computing centre stands
+				log = "PUSSRTEST M scientific programming: research speed +0.08: before [?PUSSR_t_rs] change [?t_d] academies [?PUSSR_sci_academies]"
 				if = {
-					limit = { check_variable = { t_d > 0.0185 } check_variable = { t_d < 0.0215 } }
-					log = "PUSSRTEST M ok: scientific programming: research speed +0.02"
+					limit = { check_variable = { t_d > 0.0785 } check_variable = { t_d < 0.0815 } }
+					log = "PUSSRTEST M ok: scientific programming: research speed +0.08"
 				}
 				else = {
-					log = "PUSSRTEST ERROR M scientific programming: research speed +0.02: NOT true"
+					log = "PUSSRTEST ERROR M scientific programming: research speed +0.08: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sci_academies > 2.5 } check_variable = { PUSSR_sci_academies < 3.5 } }
+					log = "PUSSRTEST M ok: scientific programming: three academies counted"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M scientific programming: three academies counted: NOT true"
 				}
 				if = {
 					limit = { has_tech = PUSSR_supercritical_steam_tech }
@@ -418,7 +426,19 @@ on_actions = {
 				set_variable = { PUSSR_t_sp = modifier@special_project_speed_factor }
 				set_variable = { PUSSR_t_fec = modifier@factory_energy_consumption }
 				195 = { add_building_construction = { type = PUSSR_computing_centre level = 1 instant_build = yes } }
+				remove_dynamic_modifier = { modifier = PUSSR_scientific_programming } # as in a save made before the spirit
 				PUSSR_science_update_effect = yes
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = PUSSR_scientific_programming }
+						check_variable = { PUSSR_sci_prog_research > 0.1085 }
+						check_variable = { PUSSR_sci_prog_research < 0.1115 }
+					}
+					log = "PUSSRTEST M ok: scientific programming: the day count gives the spirit back, one centre +0.11"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M scientific programming: the day count gives the spirit back, one centre +0.11: [?PUSSR_sci_prog_research]"
+				}
 				195 = { set_temp_variable = { t_l = building_level@PUSSR_computing_centre } }
 				log = "PUSSRTEST M a computing centre in Leningrad: level [?t_l]"
 				if = {
@@ -478,6 +498,13 @@ on_actions = {
 				}
 				219 = { add_building_construction = { type = PUSSR_computing_centre level = 1 instant_build = yes } }
 				PUSSR_science_update_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_sci_prog_research > 0.1385 } check_variable = { PUSSR_sci_prog_research < 0.1415 } }
+					log = "PUSSRTEST M ok: scientific programming: two centres +0.14"
+				}
+				else = {
+					log = "PUSSRTEST ERROR M scientific programming: two centres +0.14: [?PUSSR_sci_prog_research]"
+				}
 			}
 			else_if = {
 				limit = { check_variable = { PUSSR_t_step = 5 } }

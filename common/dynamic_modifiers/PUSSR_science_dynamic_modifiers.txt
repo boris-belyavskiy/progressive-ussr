@@ -13,6 +13,16 @@ PUSSR_science_infrastructure = {
 	production_speed_PUSSR_computing_centre_factor = PUSSR_sci_cyber
 }
 
+# The national spirit of the finished project "Scientific programming" (the author, 18.12.2026): the research speed
+# is counted by PUSSR_scientific_programming_effect, as in the vanilla SOV_ussr_academy_of_sciences_dynamic_modifier
+PUSSR_scientific_programming = {
+	enable = { always = yes }
+
+	icon = GFX_idea_PUSSR_scientific_programming
+
+	research_speed_factor = PUSSR_sci_prog_research
+}
+
 # The stages of the special projects (the author, 7 December): state modifiers for some days (add_dynamic_modifier
 # with days, as land_projects.txt). Steam, finale of the branch "heat and power to the plants": +10% in the state
 # of the experimental facility, 180 days

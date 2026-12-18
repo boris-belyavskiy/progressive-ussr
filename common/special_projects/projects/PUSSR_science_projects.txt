@@ -885,7 +885,7 @@ PUSSR_sp_ntk_park = {
 }
 
 # c. Scientific Programming: 250 / 300 / 350 days, 1 breakthrough, needs the computing machine of 1938; research
-#    speed +2%, opens the computing centre. Stages 1, 2, 3 (b: one more iteration, 3a), 4 (b: one more, 4a),
+#    speed +5%, +1% per national academy, +3% per computing centre (dynamic modifier), opens the computing centre. Stages 1, 2, 3 (b: one more iteration, 3a), 4 (b: one more, 4a),
 #    5: finale event
 PUSSR_sp_scientific_programming = {
 	specialization = PUSSR_specialization_socioeconomic
@@ -926,6 +926,7 @@ PUSSR_sp_scientific_programming = {
 					PUSSR_scientific_programming_tech = 1
 					popup = no
 				}
+				PUSSR_scientific_programming_effect = yes
 			}
 		}
 	}
