@@ -10,7 +10,8 @@
 ###############################################################################
 SOV_propaganda_campaigns = {
 
-	# "The Politburo Answers the Requests of the Regions": factory output +5%
+	# "The Politburo Answers the Requests of the Regions" (Boris, 18 December 2026): political power gain +15% while it
+	# runs; at its end the three most expensive campaigns of the window (itself among them) are halved, never below 15
 	PUSSR_propaganda_regional_complaints = { # ID = 27
 		priority = 6
 
@@ -53,7 +54,7 @@ SOV_propaganda_campaigns = {
 		cost = PUSSR_propaganda_regional_complaints_cost
 
 		modifier = {
-			industrial_capacity_factory = 0.05
+			political_power_factor = 0.15
 		}
 
 		complete_effect = {
@@ -66,6 +67,10 @@ SOV_propaganda_campaigns = {
 		remove_effect = {
 			set_variable = { SOV_propaganda_campaign_to_remove = 27 }
 			SOV_reset_propaganda_campaign_slot_effect = yes
+
+			# before its own price doubles: at its price of this run it can be among the three most expensive
+			custom_effect_tooltip = PUSSR_propaganda_halve_top_tt
+			hidden_effect = { PUSSR_propaganda_halve_top_effect = yes }
 
 			set_variable = { SOV_propaganda_cost = PUSSR_propaganda_regional_complaints_cost }
 			SOV_increase_propaganda_campaign_cost_effect = yes

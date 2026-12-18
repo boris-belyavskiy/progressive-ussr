@@ -1768,6 +1768,26 @@ def main():
     if conditional != 17:
         err(f'agitprop: {conditional} campaigns with conditions, expected 17 (vanilla changed? see build.py)')
 
+    # the end of "The Politburo Answers the Requests of the Regions" (18 December 2026): the effect halves the three
+    # most expensive campaigns - it must know the price of every campaign of the window and run before its own x2
+    prices = set()
+    for p, tree in parsed.items():
+        if rel(p) in ('common/decisions/SOV.txt', 'common/decisions/PUSSR_social_decisions.txt'):
+            for cat, o, body, l in tree:
+                if cat == 'SOV_propaganda_campaigns' and isinstance(body, list):
+                    prices |= {str(first(b, 'cost')) for name, o2, b, l2 in body if isinstance(b, list)}
+    prices = {c for c in prices if c.endswith('_cost')}
+    halved = set(re.findall(r'clamp_variable = \{ var = (\w+) min = 15 \}', read(os.path.join(
+        MOD, 'common', 'scripted_effects', 'PUSSR_social_generated_effects.txt'))))
+    if prices != halved:
+        err(f'campaign of the regions: PUSSR_propaganda_halve_top_effect misses {sorted(prices - halved)} and has '
+            f'{sorted(halved - prices)} that no campaign has (build.py gen_social_effects)')
+    campaigns = read(os.path.join(MOD, 'common', 'decisions', 'PUSSR_social_decisions.txt'))
+    halve = campaigns.find('PUSSR_propaganda_halve_top_effect = yes')
+    doubled = campaigns.find('set_variable = { SOV_propaganda_cost = PUSSR_propaganda_regional_complaints_cost }')
+    if not 0 <= halve < doubled:
+        err('campaign of the regions: PUSSR_propaganda_halve_top_effect must run before its own price is doubled')
+
     # Stalin's checks (D-115): a mark on the country that a random purge sets and a confirming event option spends
     # for five regions; our own inspections count five regions themselves, so they take the mark off first
     for p, tree in own.items():

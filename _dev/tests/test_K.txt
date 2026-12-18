@@ -276,9 +276,19 @@ on_actions = {
 					else = {
 						log = "PUSSRTEST ERROR focus 124: counter 0, the three campaigns cost 15, the hero advisor has step 2 of the trait: NOT true"
 					}
+					set_temp_variable = { t_ppf = modifier@political_power_factor }
 					activate_decision = PUSSR_propaganda_regional_complaints
 					activate_decision = PUSSR_propaganda_army_review
 					activate_decision = PUSSR_propaganda_ministry_disputes
+					set_temp_variable = { t_ppf_gain = modifier@political_power_factor }
+					subtract_from_temp_variable = { t_ppf_gain = t_ppf }
+					if = {
+						limit = { check_variable = { t_ppf_gain > 0.149 } check_variable = { t_ppf_gain < 0.151 } }
+						log = "PUSSRTEST K ok: the campaign of the regions gives +15% political power gain"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the campaign of the regions gives +15% political power gain: NOT true (gain [?t_ppf_gain|3])"
+					}
 					if = {
 						limit = {
 							has_decision = PUSSR_propaganda_regional_complaints
@@ -301,7 +311,87 @@ on_actions = {
 					else = {
 						log = "PUSSRTEST ERROR the three campaigns run, their posters 27-29 stand in the slots, counter 3: NOT true (counter [?PUSSR_party_campaigns_done], frames [?SOV_poster_left_icon_frame] [?SOV_poster_center_icon_frame] [?SOV_poster_right_icon_frame])"
 					}
-					log = "PUSSRTEST K factory output [?modifier@industrial_capacity_factory], weekly war support [?modifier@war_support_weekly], construction [?modifier@production_speed_buildings_factor]"
+					log = "PUSSRTEST K political power gain [?modifier@political_power_factor], weekly war support [?modifier@war_support_weekly], construction [?modifier@production_speed_buildings_factor]"
+				}
+				# day 2: the end of the campaign of the regions (18 December): the three most expensive campaigns are halved
+				if = {
+					limit = { check_variable = { PUSSR_t_party_day = 2 } }
+					set_variable = { SOV_propaganda_stalin_cost = 240 }
+					set_variable = { PUSSR_propaganda_regional_complaints_cost = 120 }
+					set_variable = { SOV_propaganda_knowledge_cost = 60 }
+					set_variable = { PUSSR_propaganda_army_review_cost = 30 }
+					PUSSR_propaganda_halve_top_effect = yes
+					if = {
+						limit = {
+							check_variable = { SOV_propaganda_stalin_cost = 120 }
+							check_variable = { PUSSR_propaganda_regional_complaints_cost = 60 }
+							check_variable = { SOV_propaganda_knowledge_cost = 30 }
+							check_variable = { PUSSR_propaganda_army_review_cost = 30 }
+						}
+						log = "PUSSRTEST K ok: halve: the three most expensive (itself among them) are halved, the fourth stays"
+					}
+					else = {
+						log = "PUSSRTEST ERROR halve: the three most expensive (itself among them) are halved, the fourth stays: NOT true ([?SOV_propaganda_stalin_cost] [?PUSSR_propaganda_regional_complaints_cost] [?SOV_propaganda_knowledge_cost] [?PUSSR_propaganda_army_review_cost])"
+					}
+					set_variable = { SOV_propaganda_stalin_cost = 240 }
+					set_variable = { SOV_propaganda_knowledge_cost = 240 }
+					set_variable = { SOV_propaganda_peace_cost = 240 }
+					set_variable = { SOV_propaganda_happy_life_cost = 240 }
+					PUSSR_propaganda_halve_top_effect = yes
+					if = {
+						limit = {
+							check_variable = { SOV_propaganda_stalin_cost = 120 }
+							check_variable = { SOV_propaganda_knowledge_cost = 120 }
+							check_variable = { SOV_propaganda_peace_cost = 120 }
+							check_variable = { SOV_propaganda_happy_life_cost = 120 }
+							check_variable = { PUSSR_propaganda_regional_complaints_cost = 60 }
+						}
+						log = "PUSSRTEST K ok: halve: four campaigns at the highest price are all halved"
+					}
+					else = {
+						log = "PUSSRTEST ERROR halve: four campaigns at the highest price are all halved: NOT true ([?SOV_propaganda_stalin_cost] [?SOV_propaganda_knowledge_cost] [?SOV_propaganda_peace_cost] [?SOV_propaganda_happy_life_cost] [?PUSSR_propaganda_regional_complaints_cost])"
+					}
+					set_variable = { SOV_propaganda_stalin_cost = 960 }
+					set_variable = { SOV_propaganda_knowledge_cost = 480 }
+					set_variable = { SOV_propaganda_peace_cost = 240 }
+					set_variable = { SOV_propaganda_happy_life_cost = 240 }
+					PUSSR_propaganda_halve_top_effect = yes
+					if = {
+						limit = {
+							check_variable = { SOV_propaganda_stalin_cost = 480 }
+							check_variable = { SOV_propaganda_knowledge_cost = 240 }
+							check_variable = { SOV_propaganda_peace_cost = 120 }
+							check_variable = { SOV_propaganda_happy_life_cost = 120 }
+							check_variable = { PUSSR_propaganda_regional_complaints_cost = 60 }
+						}
+						log = "PUSSRTEST K ok: halve: a tie at the third place takes all of that price"
+					}
+					else = {
+						log = "PUSSRTEST ERROR halve: a tie at the third place takes all of that price: NOT true ([?SOV_propaganda_stalin_cost] [?SOV_propaganda_knowledge_cost] [?SOV_propaganda_peace_cost] [?SOV_propaganda_happy_life_cost] [?PUSSR_propaganda_regional_complaints_cost])"
+					}
+					set_variable = { SOV_propaganda_stalin_cost = 20 }
+					set_variable = { SOV_propaganda_knowledge_cost = 15 }
+					set_variable = { SOV_propaganda_peace_cost = 15 }
+					set_variable = { SOV_propaganda_happy_life_cost = 15 }
+					set_variable = { PUSSR_propaganda_regional_complaints_cost = 15 }
+					set_variable = { PUSSR_propaganda_army_review_cost = 15 }
+					set_variable = { PUSSR_propaganda_ministry_disputes_cost = 15 }
+					set_variable = { SOV_propaganda_hit_of_hammer_cost = 15 }
+					PUSSR_propaganda_halve_top_effect = yes
+					if = {
+						limit = {
+							check_variable = { SOV_propaganda_stalin_cost = 15 }
+							check_variable = { SOV_propaganda_knowledge_cost = 15 }
+							check_variable = { PUSSR_propaganda_regional_complaints_cost = 15 }
+							check_variable = { PUSSR_propaganda_army_review_cost = 15 }
+							check_variable = { PUSSR_propaganda_ministry_disputes_cost = 15 }
+							check_variable = { SOV_propaganda_hit_of_hammer_cost = 15 }
+						}
+						log = "PUSSRTEST K ok: halve: never below 15, the campaigns at 15 are not changed"
+					}
+					else = {
+						log = "PUSSRTEST ERROR halve: never below 15, the campaigns at 15 are not changed: NOT true ([?SOV_propaganda_stalin_cost] [?SOV_propaganda_knowledge_cost] [?PUSSR_propaganda_regional_complaints_cost] [?PUSSR_propaganda_army_review_cost] [?PUSSR_propaganda_ministry_disputes_cost] [?SOV_propaganda_hit_of_hammer_cost])"
+					}
 				}
 				if = {
 					limit = { check_variable = { PUSSR_t_party_day = 8 } }
@@ -309,10 +399,13 @@ on_actions = {
 						limit = {
 							NOT = { has_decision = PUSSR_propaganda_regional_complaints }
 							check_variable = { PUSSR_propaganda_regional_complaints_cost = 30 }
-							check_variable = { PUSSR_propaganda_ministry_disputes_cost = 30 }
+							OR = { # the end of the campaign of the regions can halve it, by the order of the ends
+								check_variable = { PUSSR_propaganda_ministry_disputes_cost = 15 }
+								check_variable = { PUSSR_propaganda_ministry_disputes_cost = 30 }
+							}
 							check_variable = { SOV_poster_left_icon_frame = SOV_propaganda_empty_slot_index }
 						}
-						log = "PUSSRTEST K ok: the campaigns ended, their cost doubled to 30, the slots are free"
+						log = "PUSSRTEST K ok: the campaigns ended, their own cost doubled to 30, the slots are free"
 					}
 					else = {
 						log = "PUSSRTEST ERROR the campaigns ended, their cost doubled to 30, the slots are free: NOT true (cost [?PUSSR_propaganda_regional_complaints_cost])"

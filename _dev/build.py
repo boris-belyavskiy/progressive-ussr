@@ -2056,6 +2056,57 @@ def gen_decisions(vanilla_decisions):
     return '\n'.join(out)
 
 
+# ---------------------------------------------------------------- the campaign of the regions (social direction)
+def gen_social_effects(vanilla_decisions, ver):
+    """PUSSR_propaganda_halve_top_effect, the end of "The Politburo Answers the Requests of the Regions" (Boris, 18
+    December 2026): the three most expensive campaigns of the agitprop window are halved, never below 15; when more than
+    three share the highest price, all of them; a tie at the third place takes all of that price. The campaigns are the
+    24 of vanilla (their cost variables, read from the game) and our three."""
+    cat = [n for n in scan_blocks(vanilla_decisions) if n[0] == 'SOV_propaganda_campaigns' and n[4] == 0]
+    if len(cat) != 1:
+        raise SystemExit(f'decisions/SOV.txt: SOV_propaganda_campaigns found {len(cat)} times - vanilla changed?')
+    costs = re.findall(r'(?m)^[ \t]*cost = (SOV_propaganda_\w+_cost)\b', vanilla_decisions[cat[0][2]:cat[0][3]])
+    if len(costs) != 24 or len(set(costs)) != 24:
+        raise SystemExit(f'decisions/SOV.txt: {len(costs)} campaigns with a cost variable, expected 24 - vanilla '
+                         f'changed, review gen_social_effects in build.py')
+    costs += [f'{key}_cost' for key in PARTY_CAMPAIGNS.values()]
+    out = [VANILLA_HEADER.format(ver=ver),
+           '# The prices of the campaigns: 15, doubled after every run. The floor is 15.',
+           'PUSSR_propaganda_halve_top_effect = {',
+           '\t# the three highest prices, ties counted (t_pc_1 >= t_pc_2 >= t_pc_3, from the floor 15)',
+           '\tset_temp_variable = { t_pc_1 = 15 }',
+           '\tset_temp_variable = { t_pc_2 = 15 }',
+           '\tset_temp_variable = { t_pc_3 = 15 }']
+    for v in costs:
+        out += ['\tif = {',
+                '\t\tlimit = { check_variable = { %s > t_pc_1 } }' % v,
+                '\t\tset_temp_variable = { t_pc_3 = t_pc_2 }',
+                '\t\tset_temp_variable = { t_pc_2 = t_pc_1 }',
+                '\t\tset_temp_variable = { t_pc_1 = %s }' % v,
+                '\t}',
+                '\telse_if = {',
+                '\t\tlimit = { check_variable = { %s > t_pc_2 } }' % v,
+                '\t\tset_temp_variable = { t_pc_3 = t_pc_2 }',
+                '\t\tset_temp_variable = { t_pc_2 = %s }' % v,
+                '\t}',
+                '\telse_if = {',
+                '\t\tlimit = { check_variable = { %s > t_pc_3 } }' % v,
+                '\t\tset_temp_variable = { t_pc_3 = %s }' % v,
+                '\t}']
+    out.append('\t# every campaign at the third price or above is halved, never below 15')
+    for v in costs:
+        out += ['\tif = {',
+                '\t\tlimit = {',
+                '\t\t\tcheck_variable = { %s > 15 }' % v,
+                '\t\t\tNOT = { check_variable = { %s < t_pc_3 } }' % v,
+                '\t\t}',
+                '\t\tdivide_variable = { %s = 2 }' % v,
+                '\t\tclamp_variable = { var = %s min = 15 }' % v,
+                '\t}']
+    out.append('}')
+    return '\n'.join(out) + '\n'
+
+
 # ---------------------------------------------------------------- texts of the game itself
 # "Central Asia", never "Middle Asia" (the author, 10 December): the Russian texts of vanilla that say "Средняя Азия"
 # are written again with that word changed; a file in a folder "replace" overrides the keys of the game
@@ -2201,6 +2252,8 @@ def main():
     own[OUR_TREE_FILE], tree_x = gen_focus_tree(focus_src, read(os.path.join(a.game, 'common', 'national_focus', 'soviet.txt')))
     own['common/scripted_localisation/PUSSR_generated_name_loc.txt'] = ID.gen_name_scripted_loc()
     own['common/scripted_effects/PUSSR_start_generated_effects.txt'] = gen_start_effects()
+    own['common/scripted_effects/PUSSR_social_generated_effects.txt'] = gen_social_effects(
+        read(os.path.join(a.game, 'common', 'decisions', 'SOV.txt')), ver)
     own['common/scripted_effects/PUSSR_identity_generated_effects.txt'] = ID.gen_identity_effects()
     own['common/scripted_guis/PUSSR_identity_scripted_gui.txt'] = ID.gen_scripted_gui()
     # the blocks of decisions of the slots of the tab "Comintern" (_dev/src/PUSSR_diplomacy.py)

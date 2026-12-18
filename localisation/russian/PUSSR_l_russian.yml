@@ -2004,6 +2004,7 @@
  PUSSR_secretary_for_political_work_leader_4_desc:0 "$PUSSR_secretary_for_political_work_desc$"
  PUSSR_propaganda_regional_complaints:0 "Политбюро отвечает на запросы в регионах"
  PUSSR_propaganda_regional_complaints_desc:0 "Члены Политбюро приезжают на заводы и сами отвечают на запросы рабочих."
+ PUSSR_propaganda_halve_top_tt:0 "Цена трёх самых дорогих кампаний агитпропа: §G-50%§! (не ниже §Y15§!)"
  PUSSR_propaganda_army_review:0 "Политбюро проводит смотр в войсках"
  PUSSR_propaganda_army_review_desc:0 "Члены Политбюро бывают в частях и говорят с бойцами."
  PUSSR_propaganda_ministry_disputes:0 "Политбюро налаживает работу министерств"
