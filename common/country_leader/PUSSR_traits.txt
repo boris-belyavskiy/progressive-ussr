@@ -17,7 +17,7 @@ leader_traits = {
 	# The same post once the hero is the head of state: the bonus is smaller
 	PUSSR_secretary_for_political_work_leader = {
 		random = no
-		political_power_factor = 0.15 # political power gain +15%
+		political_power_factor = 0.20 # political power gain +20%
 
 		ai_will_do = {
 			factor = 0
@@ -60,7 +60,7 @@ leader_traits = {
 	}
 	PUSSR_secretary_for_political_work_leader_2 = {
 		random = no
-		political_power_factor = 0.20
+		political_power_factor = 0.25
 
 		ai_will_do = {
 			factor = 0
@@ -68,7 +68,7 @@ leader_traits = {
 	}
 	PUSSR_secretary_for_political_work_leader_3 = {
 		random = no
-		political_power_factor = 0.20
+		political_power_factor = 0.25
 		justify_war_goal_time = -0.15
 		custom_modifier_tooltip = PUSSR_secretary_peace_tt
 
@@ -78,7 +78,7 @@ leader_traits = {
 	}
 	PUSSR_secretary_for_political_work_leader_4 = {
 		random = no
-		political_power_factor = 0.20
+		political_power_factor = 0.25
 		justify_war_goal_time = -0.15
 		stability_weekly = 0.001
 		custom_modifier_tooltip = PUSSR_secretary_peace_tt

@@ -2013,7 +2013,7 @@
  pussr.900.t:0 "Герой СССР: жребий"
  pussr.900.d:0 "Скрытое событие: на вторые сутки при СССР под управлением ИИ герой остаётся прежним или меняется на одного из пака."
  SOV_PUSSR_hero_screen:0 "Алла Первомайская"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+20%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Юлия Клубкова"
 

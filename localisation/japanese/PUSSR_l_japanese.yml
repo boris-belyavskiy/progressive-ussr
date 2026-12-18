@@ -2013,7 +2013,7 @@
  pussr.900.t:0 "The USSR's Hero: The Draw"
  pussr.900.d:0 "A hidden event: on the second day, if the AI controls the Soviet Union, the hero either stays or is replaced by one from the pack."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+20%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Yuliya Klubkova"
 

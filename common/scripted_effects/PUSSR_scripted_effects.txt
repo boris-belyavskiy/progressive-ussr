@@ -578,7 +578,7 @@ PUSSR_hero_becomes_leader_effect = {
 		}
 	}
 	# ...and the hero leads the country, keeping the post of Secretary for Political Work
-	# (the same trait with a smaller bonus: political power gain +15%)
+	# (the same trait with a smaller bonus: political power gain +20%)
 	add_country_leader_role = {
 		character = "SOV_PUSSR_traveller"
 		country_leader = {
