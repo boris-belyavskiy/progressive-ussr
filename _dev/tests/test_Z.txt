@@ -718,6 +718,14 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR integration: Mexico is our puppet with the Comecon of a subject: NOT true"
 				}
+				MEX = { log = "PUSSRTEST Z Mexico the puppet: master ideology drift [?modifier@master_ideology_drift]" }
+				if = {
+					limit = { MEX = { check_variable = { modifier@master_ideology_drift > 0.299 } } }
+					log = "PUSSRTEST Z ok: the Comecon of a subject gives the drift of the ideology of the overlord (+0.3)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Comecon of a subject gives the drift of the ideology of the overlord (+0.3): NOT true"
+				}
 				log = "PUSSRTEST Z stage 3 done"
 
 				# ---- stage 4: covert influence (France is in a covert slot: the people of Algeria) and the revision of security

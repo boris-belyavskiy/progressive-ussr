@@ -22,6 +22,7 @@ on_actions = {
 						NOT = { has_country_flag = PUSSR_look_window_open }
 					}
 					log = "PUSSRTEST H alias window opened after the look"
+					log = "PUSSRTEST H keyboard: native=[?PUSSR_kb_native] lang=[?PUSSR_kb_lang]"
 				}
 				else = {
 					log = "PUSSRTEST ERROR alias window did not open after the look"

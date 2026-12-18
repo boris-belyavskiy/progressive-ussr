@@ -14,6 +14,7 @@ on_actions = {
 					# the Baltic states at the first frame: the histories of the three countries set the communists (the screen of the choice of a country reads them)
 					if = { limit = { EST = { communism > 0.28 } LAT = { communism > 0.28 } LIT = { communism > 0.33 } } log = "PUSSRTEST ZX ok: first frame: Estonia, Latvia, Lithuania: the communists of the save" } else = { log = "PUSSRTEST ZX ERROR: first frame: Estonia, Latvia, Lithuania: the communists of the save" }
 					log = "PUSSRTEST ZX [GetDateText] first frame: factories civilian [?THIS.num_of_civilian_factories|0], military [?THIS.num_of_military_factories|0]"
+					log = "PUSSRTEST ZX first frame: army in divisions [?deployed_army_manpower_k] thousand"
 					if = { limit = { has_global_flag = PUSSR_start_1939_history } log = "PUSSRTEST ZX ok: first frame: the history effect has run" } else = { log = "PUSSRTEST ZX ERROR: first frame: the history effect has not run" }
 					if = { limit = { 195 = { PUSSR_socioeconomic_facility > 0 } } log = "PUSSRTEST ZX ok: first frame: the complex stands in Leningrad" } else = { log = "PUSSRTEST ZX ERROR: first frame: no complex in Leningrad" }
 					if = { limit = { 217 = { PUSSR_ntk_park > 0 } } log = "PUSSRTEST ZX ok: first frame: the park stands in Volgograd" } else = { log = "PUSSRTEST ZX ERROR: first frame: no park in Volgograd" }
@@ -35,6 +36,7 @@ on_actions = {
 				}
 				set_global_flag = PUSSR_zx_done
 				log = "PUSSRTEST ZX [GetDateText] start 1939 as the Soviet Union (a human): the hero [SOV.PUSSR_GetHeroName], the leader [THIS.GetLeader], political power [?THIS.political_power|0]"
+				log = "PUSSRTEST ZX day 1: army in divisions [?deployed_army_manpower_k] thousand"
 
 				if = { limit = { has_global_flag = PUSSR_start_1939_done } log = "PUSSRTEST ZX ok: the start effect has run (global flag)" } else = { log = "PUSSRTEST ZX ERROR: the start effect has run (global flag)" }
 				if = { limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } } log = "PUSSRTEST ZX ok: the hero leads the country" } else = { log = "PUSSRTEST ZX ERROR: the hero leads the country" }
