@@ -1350,7 +1350,8 @@ focus = {
 	}
 }
 
-# 57. Revision of the Doctrine and the Mobilisation (70 days) - 1.2 million soldiers; the Red Army: experience +5%,
+# 57. Revision of the Doctrine and the Mobilisation (70 days) - 2 million soldiers (the author, 17 December; 1.2
+# before); the Red Army: experience +5%,
 # organisation +5%, doctrine mastery +5%, the conscription factor +10%
 focus = {
 	id = PUSSR_doctrine_review
@@ -1365,8 +1366,8 @@ focus = {
 
 	available = {
 		custom_trigger_tooltip = {
-			tooltip = PUSSR_need_manpower_1200_tt
-			has_army_manpower = { size > 1199999 }
+			tooltip = PUSSR_need_manpower_2000_tt
+			has_army_manpower = { size > 1999999 }
 		}
 	}
 
@@ -1565,6 +1566,10 @@ focus = {
 				has_country_flag = PUSSR_exercise_japanese_done
 			}
 		}
+		custom_trigger_tooltip = { # 3 million soldiers (the author, 17 December)
+			tooltip = PUSSR_need_manpower_3000_tt
+			has_army_manpower = { size > 2999999 }
+		}
 	}
 
 	search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -1581,7 +1586,7 @@ focus = {
 	}
 }
 
-# 64. Army Reorganisation (70 days) - the vanilla SOV_military_reorganization: 1.5 million soldiers (07.12.2026; 1 million before), a debuff for the time
+# 64. Army Reorganisation (70 days) - the vanilla SOV_military_reorganization: 3.5 million soldiers (the author, 17 December; 1.5 before), a debuff for the time
 # of the focus (a spirit from the start of the focus to its end; the focus cannot be cancelled by hand), army experience
 # +50, command power +25, the design cost of infantry and artillery -10%; the author adds doctrine mastery +5%.
 # If the vanilla focus is done, only the author's line is given (so no bypass).
@@ -1598,8 +1603,8 @@ focus = {
 
 	available = {
 		custom_trigger_tooltip = {
-			tooltip = PUSSR_need_manpower_1500_tt
-			has_army_manpower = { size > 1499999 }
+			tooltip = PUSSR_need_manpower_3500_tt
+			has_army_manpower = { size > 3499999 }
 		}
 	}
 	continue_if_invalid = yes
@@ -3670,6 +3675,7 @@ focus = {
 	### Source: the focus tree slides "Ветка экономических фокусов - 1" to "- 3"
 	### and the design document on the economy focuses.
 	### The technology park opens the science stage (area "Socio-Economic Development").
+### The focuses are for peace only, but for the three science ones (25, 29, 31; the author, 17 December 2026).
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
 	### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
@@ -3765,10 +3771,6 @@ focus = {
 	cost = 10
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	bypass = {
 		has_completed_focus = SOV_the_ussr_academy_of_sciences
@@ -3946,10 +3948,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	bypass = {
 		has_completed_focus = SOV_national_academies_of_sciences
 	}
@@ -3981,7 +3979,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_war = no
+		controls_state = 195 # Leningrad: the complex is built there (the author, 17 December)
 		PUSSR_has_three_national_academies = yes
 	}
 

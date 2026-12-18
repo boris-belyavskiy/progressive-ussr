@@ -106,8 +106,8 @@ on_actions = {
 				add_equipment_to_stockpile = { type = artillery_equipment amount = 3000 producer = SOV }
 				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 800 producer = SOV }
 				log = "PUSSRTEST P stockpile: rifles [?num_equipment@infantry_equipment], support [?num_equipment@support_equipment], artillery [?num_equipment@artillery_equipment], light tanks [?num_equipment@light_tank_chassis]"
-				if = { limit = { has_army_manpower = { size > 1199999 } } log = "PUSSRTEST P the army has 1.2 million: yes" }
-				else = { log = "PUSSRTEST P the army has 1.2 million: no" }
+				if = { limit = { has_army_manpower = { size > 1999999 } } log = "PUSSRTEST P the army has 2 million: yes" }
+				else = { log = "PUSSRTEST P the army has 2 million: no" }
 				if = { limit = { country_exists = ENG ENG = { has_opinion = { target = SOV value > 49 } } } log = "PUSSRTEST P opinion of Britain about us over 49: yes" }
 				else = { log = "PUSSRTEST P opinion of Britain about us over 49: no (the focus is not available at the start)" }
 				if = { limit = { has_equipment = { light_tank_chassis > 499 } } log = "PUSSRTEST P ok: has_equipment sees 500 light tanks by the archetype" }

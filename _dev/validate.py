@@ -1916,7 +1916,8 @@ def main():
             if k in ('title', 'desc', 'name', 'text') and isinstance(v, str) and v.startswith('pussr.'):
                 need.add(v)
     # the economy focuses are for peace only, and a war drops the one in progress (the author, 5 December); the social
-    # focuses have no such condition (the author, 17 December)
+    # focuses have no such condition, nor have the three science focuses of the economy branch (the author, 17 December)
+    science_in_economy = {'PUSSR_ussr_academy_of_sciences', 'PUSSR_national_academies', 'PUSSR_leningrad_technopark'}
     for direction in ('social', 'economy'):
         src = os.path.join(HERE, 'src', f'PUSSR_focuses_{direction}.txt')
         for name, o, body, l in parse(read(src)):
@@ -1924,9 +1925,9 @@ def main():
                 continue
             focus_id = first(body, 'id')
             conditions = [(k, v) for k, o2, v, l2 in walk(first(body, 'available', []))]
-            if direction == 'social':
+            if direction == 'social' or focus_id in science_in_economy:
                 if any(k == 'has_war' for k, v in conditions):
-                    err(f'{focus_id}: the social focuses are not for peace only ({rel(src)}:{l})')
+                    err(f'{focus_id}: this focus is not for peace only ({rel(src)}:{l})')
                 continue
             if ('has_war', 'no') not in [(k, v) for k, v in conditions if isinstance(v, str)]:
                 err(f'{focus_id}: no has_war = no in available ({rel(src)}:{l})')

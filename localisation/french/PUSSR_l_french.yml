@@ -736,7 +736,7 @@
  PUSSR_officer_amnesty_desc:0 "Des milliers d'officiers ont été fusillés ou croupissent dans les camps, et ceux qui sont restés libres redoutent toute décision : un ordre qui échoue peut leur coûter la vie. Une armée dont les chefs n'osent pas commander ne peut pas se battre. Nous libérerons les innocents condamnés, leur rendrons leurs grades et leur place dans les rangs, et dirons clairement aux autres : un commandant qui se trompe au combat sera jugé par ses frères d'armes, non par le NKVD."
  PUSSR_officer_amnesty_tt:0 "Modifie §Y$SOV_the_red_army_dynamic_modifier$§! ainsi : \nGain d'expérience terrestre : §G+5%§! \nOrganisation des divisions : §G+5%§!\nGain de maîtrise terrestre : §G+5%§!\n"
  PUSSR_doctrine_review:0 "Réviser la doctrine et la mobilisation"
- PUSSR_doctrine_review_desc:0 "Les plans de mobilisation et les règlements ont été écrits pour une autre guerre. Nous les réviserons à la lumière des manœuvres et du renseignement : combien d'hommes nous pouvons appeler, comment les instruire et ce qu'il faut enseigner aux commandants, pour qu'une armée de sept cent cinquante mille baïonnettes devienne une arme et non une foule."
+ PUSSR_doctrine_review_desc:0 "The mobilization plans and the regulations were written for another war. We will revise them in light of the exercises and intelligence reports: how many men we can call up, how to train them and what to teach the commanders, so that an army of two million bayonets becomes a weapon and not a crowd."
  PUSSR_doctrine_review_tt:0 "$SOV_modify_the_red_army_ns_intro$ \nGain d'expérience terrestre : §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! \nGain de maîtrise terrestre : §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n"
  PUSSR_unity_of_command:0 "Rétablir l'unité de commandement dans l'armée"
  PUSSR_unity_of_command_desc:0 "La double autorité du commandant et du commissaire use lentement l'armée : chaque ordre doit être approuvé et chaque responsabilité partagée. Le commandant recevra les pleins pouvoirs, et les officiers politiques l'aideront au lieu de le contrôler."
@@ -756,8 +756,9 @@
  PUSSR_new_army_doctrine:0 "Élaborer une nouvelle doctrine militaire"
  PUSSR_new_army_doctrine_desc:0 "Les manœuvres selon les méthodes étrangères ont mis à nu les points faibles de notre doctrine actuelle. En revanche, nos commandants y ont montré la grande efficacité des tactiques et stratégies étrangères. Il est temps de tirer parti de toute l'expérience acquise et d'adopter une nouvelle doctrine interarmes."
  PUSSR_exercises_two_tt:0 "Au moins §Y2§! manœuvres selon une méthode étrangère ont été menées"
- PUSSR_need_manpower_1200_tt:0 "Au moins §Y1,2 million§! de soldats sont déployés dans des divisions (actuellement, en millions : §Y[SOV.PUSSR_GetArmyManpowerMln]§!)"
- PUSSR_need_manpower_1500_tt:0 "Au moins §Y1,5 million§! de soldats sont déployés dans des divisions (actuellement, en millions : §Y[SOV.PUSSR_GetArmyManpowerMln]§!)"
+ PUSSR_need_manpower_2000_tt:0 "At least §Y2 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)"
+ PUSSR_need_manpower_3000_tt:0 "At least §Y3 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)"
+ PUSSR_need_manpower_3500_tt:0 "At least §Y3.5 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)"
  PUSSR_new_army_doctrine_tt:0 "$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\nGain de maîtrise terrestre : §G+5%§!\nLa doctrine principale terrestre sera revue ; Guéorgui Joukov devient expert de la doctrine choisie\n"
  PUSSR_army_reorganisation:0 "$SOV_military_reorganization$"
  PUSSR_army_reorganisation_desc:0 "Après avoir tiré les leçons des manœuvres communes avec des spécialistes étrangers et bâti sur elles une nouvelle doctrine de campagne, le Commissariat du peuple à la Défense entreprend de refondre tout le système d'instruction de l'Armée rouge. Académies et écoles militaires réécrivent leurs programmes, rejetant les dogmes périmés de la guerre de positions au profit de la manœuvre, de la coordination des feux et de la souplesse tactique. Les nouveaux règlements s'imposent à toutes les unités, de la frontière occidentale à l'Extrême-Orient, et une suite ininterrompue de grandes manœuvres de district rode la nouvelle chaîne de commandement dans des conditions aussi proches que possible d'une grande guerre."
@@ -776,7 +777,7 @@
  PUSSR_political_instructors:0 "Instructeurs politiques d'entraînement"
  PUSSR_political_instructors_desc:0 "Pour combler le vieux fossé entre l'éducation politique et la véritable instruction au combat, le corps des commissaires militaires est refondu sur le modèle des rudes instructeurs américains. Sur les champs d'exercice, les officiers politiques aguerrissent désormais eux-mêmes les recrues par des exercices épuisants et une pression psychologique dans des conditions aussi proches que possible du combat, tout en intégrant aux leçons les bases de la théorie critique. Au lieu d'apprendre les règlements par cœur, les soldats apprennent à analyser la nature de classe de la guerre, à déceler les points faibles des doctrines des armées impérialistes et à penser autrement dans les situations critiques, chaque compagnie devenant un organisme soudé, trempé idéologiquement et souple tactiquement."
  PUSSR_political_instructors_tt:0 "Modifie §Y$SOV_politicized_military$§! ainsi : \nCoût des doctrines : §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nPercée : §G+5%§!\n"
- PUSSR_seven_campaigns_tt:0 "Au moins §Y7§! campagnes de propagande ont été menées"
+ PUSSR_seven_campaigns_tt:0 "At least §Y7§! propaganda campaigns have been held (still to hold: §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
  PUSSR_partisan_detachments:0 "$SOV_organization_of_the_partisans$"
  PUSSR_partisan_detachments_desc:0 "$SOV_organization_of_the_partisans_desc$"
 
@@ -906,6 +907,16 @@
  PUSSR_mln_58:0 "5,8"
  PUSSR_mln_59:0 "5,9"
  PUSSR_mln_60:0 "6,0"
+
+ # Propaganda campaigns left
+ PUSSR_left_0:0 "0"
+ PUSSR_left_1:0 "1"
+ PUSSR_left_2:0 "2"
+ PUSSR_left_3:0 "3"
+ PUSSR_left_4:0 "4"
+ PUSSR_left_5:0 "5"
+ PUSSR_left_6:0 "6"
+ PUSSR_left_7:0 "7"
 
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"

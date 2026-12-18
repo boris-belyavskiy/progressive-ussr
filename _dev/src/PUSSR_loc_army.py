@@ -34,12 +34,11 @@ SECTIONS = [
                                                                                                'and Mobilization'),
         ('PUSSR_doctrine_review_desc',
          'Мобилизационные планы и уставы писались для другой войны. Мы пересмотрим их по итогам учений и разведданным: '
-         'сколько людей мы можем призвать, как их обучить и чему учить командиров, чтобы армия в семьсот пятьдесят '
-         'тысяч штыков стала не толпой, а оружием.',
+         'сколько людей мы можем призвать, как их обучить и чему учить командиров, чтобы армия в два миллиона '
+         'штыков стала не толпой, а оружием.',
          'The mobilization plans and the regulations were written for another war. We will revise them in light of '
          'the exercises and intelligence reports: how many men we can call up, how to train them and what to teach '
-         'the commanders, so that an army of seven hundred and fifty thousand bayonets becomes a weapon and not a '
-         'crowd.'),
+         'the commanders, so that an army of two million bayonets becomes a weapon and not a crowd.'),
         ('PUSSR_doctrine_review_tt',
          '$SOV_modify_the_red_army_ns_intro$ \nПрирост опыта армии: §G+5%§! \n$MODIFIER_ARMY_ORG_FACTOR$: §G+5%§! '
          '\nПрирост освоения наземной доктрины: §G+5%§! \n$MODIFIER_CONSCRIPTION_FACTOR$: §G+10%§!\n',
@@ -103,12 +102,15 @@ SECTIONS = [
          'At least §Y2§! foreign-style war games have been held'),
         # the condition on the soldiers in the divisions (the author, 9 December, 00-4): and how many are deployed now
         # the same unit as the condition (the author, 13 December, 00-1): millions, [SOV.PUSSR_GetArmyManpowerMln]
-        ('PUSSR_need_manpower_1200_tt',
-         'В дивизиях размещено не менее §Y1,2 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
-         'At least §Y1.2 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
-        ('PUSSR_need_manpower_1500_tt',
-         'В дивизиях размещено не менее §Y1,5 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
-         'At least §Y1.5 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
+        ('PUSSR_need_manpower_2000_tt',
+         'В дивизиях размещено не менее §Y2 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
+         'At least §Y2 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
+        ('PUSSR_need_manpower_3000_tt',
+         'В дивизиях размещено не менее §Y3 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
+         'At least §Y3 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
+        ('PUSSR_need_manpower_3500_tt',
+         'В дивизиях размещено не менее §Y3,5 млн§! солдат (сейчас §Y[SOV.PUSSR_GetArmyManpowerMln]§! млн)',
+         'At least §Y3.5 million§! soldiers are deployed in divisions (now §Y[SOV.PUSSR_GetArmyManpowerMln]§! million)'),
         ('PUSSR_new_army_doctrine_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-25%§!\n'
          'Прирост освоения наземной доктрины: §G+5%§!\n'
@@ -215,8 +217,9 @@ SECTIONS = [
          '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nПрорыв: §G+5%§!\n',
          'Modify §Y$SOV_politicized_military$§! by \nDoctrine Cost: §G-10%§! '
          '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nBreakthrough: §G+5%§!\n'),
-        ('PUSSR_seven_campaigns_tt', 'Проведено не менее §Y7§! пропагандистских кампаний',
-         'At least §Y7§! propaganda campaigns have been held'),
+        ('PUSSR_seven_campaigns_tt',
+         'Проведено не менее §Y7§! пропагандистских кампаний (осталось провести: §Y[SOV.PUSSR_GetCampaignsLeft]§!)',
+         'At least §Y7§! propaganda campaigns have been held (still to hold: §Y[SOV.PUSSR_GetCampaignsLeft]§!)'),
         ('PUSSR_partisan_detachments', '$SOV_organization_of_the_partisans$', '$SOV_organization_of_the_partisans$'),
         ('PUSSR_partisan_detachments_desc', '$SOV_organization_of_the_partisans_desc$',
          '$SOV_organization_of_the_partisans_desc$'),
@@ -510,4 +513,6 @@ SECTIONS = [
     ('Army manpower in millions', [
         ('PUSSR_mln_%d' % n, '%d,%d' % (n // 10, n % 10), '%d.%d' % (n // 10, n % 10)) for n in range(0, 61)
     ]),
+    # the campaigns still to hold, the lines of the scripted text PUSSR_GetCampaignsLeft (17 December)
+    ('Propaganda campaigns left', [('PUSSR_left_%d' % n, str(n), str(n)) for n in range(0, 8)]),
 ]

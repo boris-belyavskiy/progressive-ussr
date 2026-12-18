@@ -3,6 +3,7 @@
 	### Source: the focus tree slides "Ветка экономических фокусов - 1" to "- 3"
 	### and the design document on the economy focuses.
 	### The technology park opens the science stage (area "Socio-Economic Development").
+### The focuses are for peace only, but for the three science ones (25, 29, 31; the author, 17 December 2026).
 	### _dev/build.py writes these focuses into our own tree - edit HERE.
 	###
 	### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
@@ -98,10 +99,6 @@ focus = {
 	cost = 10
 
 	ai_will_do = { factor = 0 }
-
-	available = {
-		has_war = no
-	}
 
 	bypass = {
 		has_completed_focus = SOV_the_ussr_academy_of_sciences
@@ -279,10 +276,6 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = {
-		has_war = no
-	}
-
 	bypass = {
 		has_completed_focus = SOV_national_academies_of_sciences
 	}
@@ -314,7 +307,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		has_war = no
+		controls_state = 195 # Leningrad: the complex is built there (the author, 17 December)
 		PUSSR_has_three_national_academies = yes
 	}
 
