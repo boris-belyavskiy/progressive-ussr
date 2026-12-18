@@ -115,21 +115,9 @@
   "src": "c4b2026d04",
   "text": "Organisateur syndical"
  },
- "PUSSR_union_tomsky_needed": {
-  "src": "8045e56332",
-  "text": "§Y$SOV_mikhail_tomsky$§! rejoint les conseillers"
- },
- "PUSSR_union_smirnov_needed": {
-  "src": "3e258c8f33",
-  "text": "Sans Tomski : §Y$SOV_ivan_smirnov$§! rejoint les conseillers"
- },
- "PUSSR_union_voznesensky_needed": {
-  "src": "253c1083cf",
-  "text": "Sans Tomski ni Smirnov : §Y$SOV_nikolay_voznesensky$§! rejoint les conseillers"
- },
- "PUSSR_union_nobody_left": {
-  "src": "c8198184d8",
-  "text": "§RIl ne reste ni Tomski, ni Smirnov, ni Voznessenski§!"
+ "PUSSR_union_leader_tt": {
+  "src": "acb80e16eb",
+  "text": "Recruté comme conseiller : §Y$SOV_mikhail_tomsky$§!, §Y$SOV_ivan_smirnov$§! ou §Y$SOV_nikolay_voznesensky$§!"
  },
  "PUSSR_cultural_integration": {
   "src": "acf23c10d8",

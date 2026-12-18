@@ -61,54 +61,55 @@ on_actions = {
 				}
 				if = {
 					limit = { NOT = { PUSSR_union_leader_hired = yes } }
-					log = "PUSSRTEST K ok: focus 17 is closed while Tomsky is not hired"
+					log = "PUSSRTEST K ok: focus 17 is closed while none of the three is hired"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 17 is closed while Tomsky is not hired: NOT true"
+					log = "PUSSRTEST ERROR focus 17 is closed while none of the three is hired: NOT true"
 				}
-				activate_advisor = SOV_mikhail_tomsky
+				activate_advisor = SOV_nikolay_voznesensky
 				if = {
 					limit = { PUSSR_union_leader_hired = yes }
-					log = "PUSSRTEST K ok: focus 17 opens with Tomsky hired"
+					log = "PUSSRTEST K ok: focus 17 opens with Voznesensky hired while Tomsky is alive"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 17 opens with Tomsky hired: NOT true"
-				}
-				SOV_mikhail_tomsky = { set_character_flag = SOV_character_purged_flag }
-				if = {
-					limit = { NOT = { PUSSR_union_leader_hired = yes } }
-					log = "PUSSRTEST K ok: without Tomsky focus 17 asks for Smirnov"
-				}
-				else = {
-					log = "PUSSRTEST ERROR without Tomsky focus 17 asks for Smirnov: NOT true"
+					log = "PUSSRTEST ERROR focus 17 opens with Voznesensky hired while Tomsky is alive: NOT true"
 				}
 				activate_advisor = SOV_ivan_smirnov
+				PUSSR_make_union_organizer_effect = yes
 				if = {
-					limit = { PUSSR_union_leader_hired = yes }
-					log = "PUSSRTEST K ok: focus 17 opens with Smirnov hired"
+					limit = { SOV_ivan_smirnov = { has_trait = PUSSR_union_organizer } SOV_nikolay_voznesensky = { NOT = { has_trait = PUSSR_union_organizer } } }
+					log = "PUSSRTEST K ok: of Smirnov and Voznesensky the trait goes to Smirnov"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 17 opens with Smirnov hired: NOT true"
+					log = "PUSSRTEST ERROR of Smirnov and Voznesensky the trait goes to Smirnov: NOT true"
 				}
+				remove_trait = { character = SOV_ivan_smirnov slot = political_advisor trait = PUSSR_union_organizer }
 				SOV_ivan_smirnov = { set_character_flag = SOV_character_purged_flag }
 				SOV_nikolay_voznesensky = { set_character_flag = SOV_character_purged_flag }
 				if = {
 					limit = { NOT = { PUSSR_union_leader_hired = yes } }
-					log = "PUSSRTEST K ok: with all three gone focus 17 stays closed"
+					log = "PUSSRTEST K ok: the purged do not count and Tomsky is not hired: closed"
 				}
 				else = {
-					log = "PUSSRTEST ERROR with all three gone focus 17 stays closed: NOT true"
+					log = "PUSSRTEST ERROR the purged do not count and Tomsky is not hired: closed: NOT true"
 				}
-				SOV_mikhail_tomsky = { clr_character_flag = SOV_character_purged_flag }
 				SOV_ivan_smirnov = { clr_character_flag = SOV_character_purged_flag }
 				SOV_nikolay_voznesensky = { clr_character_flag = SOV_character_purged_flag }
+				activate_advisor = SOV_mikhail_tomsky
 				complete_national_focus = PUSSR_democratise_trade_unions
 				if = {
 					limit = { SOV_mikhail_tomsky = { has_trait = PUSSR_union_organizer NOT = { has_trait = right_trade_unionist } } }
-					log = "PUSSRTEST K ok: Tomsky is the Union Organiser instead of the trade unionist"
+					log = "PUSSRTEST K ok: with all three hired Tomsky is the Union Organiser instead of the trade unionist"
 				}
 				else = {
-					log = "PUSSRTEST ERROR Tomsky is the Union Organiser instead of the trade unionist: NOT true"
+					log = "PUSSRTEST ERROR with all three hired Tomsky is the Union Organiser instead of the trade unionist: NOT true"
+				}
+				if = {
+					limit = { SOV_ivan_smirnov = { NOT = { has_trait = PUSSR_union_organizer } } SOV_nikolay_voznesensky = { NOT = { has_trait = PUSSR_union_organizer } } }
+					log = "PUSSRTEST K ok: only one of the three gets the trait"
+				}
+				else = {
+					log = "PUSSRTEST ERROR only one of the three gets the trait: NOT true"
 				}
 				if = {
 					limit = { check_variable = { PUSSR_sol_max_eff > 0.049 } check_variable = { PUSSR_sol_max_eff < 0.051000000000000004 } }

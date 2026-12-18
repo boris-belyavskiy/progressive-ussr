@@ -18,23 +18,27 @@ PUSSR_voznesensky_alive = {
 	SOV_nikolay_voznesensky = { NOT = { has_character_flag = SOV_character_purged_flag } }
 }
 
-# Focus 17: Tomsky must be a hired advisor; if he is gone - Smirnov; if both are
-# gone - Voznesensky; if all three are gone, the focus stays closed
+# Focus 17 (the author, 18.12.2026): Tomsky, Smirnov or Voznesensky is a hired advisor
+PUSSR_tomsky_hired = {
+	PUSSR_tomsky_alive = yes
+	SOV_mikhail_tomsky = { is_hired_as_advisor = yes }
+}
+
+PUSSR_smirnov_hired = {
+	PUSSR_smirnov_alive = yes
+	SOV_ivan_smirnov = { is_hired_as_advisor = yes }
+}
+
+PUSSR_voznesensky_hired = {
+	PUSSR_voznesensky_alive = yes
+	SOV_nikolay_voznesensky = { is_hired_as_advisor = yes }
+}
+
 PUSSR_union_leader_hired = {
-	if = {
-		limit = { PUSSR_tomsky_alive = yes }
-		SOV_mikhail_tomsky = { is_hired_as_advisor = yes }
-	}
-	else_if = {
-		limit = { PUSSR_smirnov_alive = yes }
-		SOV_ivan_smirnov = { is_hired_as_advisor = yes }
-	}
-	else_if = {
-		limit = { PUSSR_voznesensky_alive = yes }
-		SOV_nikolay_voznesensky = { is_hired_as_advisor = yes }
-	}
-	else = {
-		always = no
+	OR = {
+		PUSSR_tomsky_hired = yes
+		PUSSR_smirnov_hired = yes
+		PUSSR_voznesensky_hired = yes
 	}
 }
 

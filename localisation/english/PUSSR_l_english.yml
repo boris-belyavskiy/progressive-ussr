@@ -1961,11 +1961,7 @@
 
  # Trade unions
  PUSSR_union_organizer:0 "Union Organizer"
- PUSSR_union_leader_tt:0 "[SOV.GetPUSSRUnionLeaderRequirement]"
- PUSSR_union_tomsky_needed:0 "§Y$SOV_mikhail_tomsky$§! is hired as an advisor"
- PUSSR_union_smirnov_needed:0 "Without Tomsky: §Y$SOV_ivan_smirnov$§! is hired as an advisor"
- PUSSR_union_voznesensky_needed:0 "Without Tomsky and Smirnov: §Y$SOV_nikolay_voznesensky$§! is hired as an advisor"
- PUSSR_union_nobody_left:0 "§RNeither Tomsky, Smirnov nor Voznesensky is left§!"
+ PUSSR_union_leader_tt:0 "Hired as an advisor: §Y$SOV_mikhail_tomsky$§!, §Y$SOV_ivan_smirnov$§! or §Y$SOV_nikolay_voznesensky$§!"
 
  # Garrison and opinion
  PUSSR_cultural_integration:0 "Soviet Cultural Integration"

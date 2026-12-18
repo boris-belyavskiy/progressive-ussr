@@ -115,21 +115,9 @@
   "src": "c4b2026d04",
   "text": "Gewerkschaftsorganisator"
  },
- "PUSSR_union_tomsky_needed": {
-  "src": "8045e56332",
-  "text": "§Y$SOV_mikhail_tomsky$§! wird als Berater eingestellt"
- },
- "PUSSR_union_smirnov_needed": {
-  "src": "3e258c8f33",
-  "text": "Tomski ist nicht mehr da: §Y$SOV_ivan_smirnov$§! wird als Berater eingestellt"
- },
- "PUSSR_union_voznesensky_needed": {
-  "src": "253c1083cf",
-  "text": "Tomski und Smirnow sind nicht mehr da: §Y$SOV_nikolay_voznesensky$§! wird als Berater eingestellt"
- },
- "PUSSR_union_nobody_left": {
-  "src": "c8198184d8",
-  "text": "§RWeder Tomski noch Smirnow noch Wosnessenski sind übrig§!"
+ "PUSSR_union_leader_tt": {
+  "src": "acb80e16eb",
+  "text": "Als Berater eingestellt: §Y$SOV_mikhail_tomsky$§!, §Y$SOV_ivan_smirnov$§! oder §Y$SOV_nikolay_voznesensky$§!"
  },
  "PUSSR_cultural_integration": {
   "src": "acf23c10d8",

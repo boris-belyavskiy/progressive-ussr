@@ -156,15 +156,9 @@ SECTIONS = [
     ]),
     ('Trade unions', [
         ('PUSSR_union_organizer', 'Организатор профсоюзов', 'Union Organizer'),
-        ('PUSSR_union_leader_tt', '[SOV.GetPUSSRUnionLeaderRequirement]', '[SOV.GetPUSSRUnionLeaderRequirement]'),
-        ('PUSSR_union_tomsky_needed', '§Y$SOV_mikhail_tomsky$§! нанят советником',
-         '§Y$SOV_mikhail_tomsky$§! is hired as an advisor'),
-        ('PUSSR_union_smirnov_needed', 'Томского уже нет: §Y$SOV_ivan_smirnov$§! нанят советником',
-         'Without Tomsky: §Y$SOV_ivan_smirnov$§! is hired as an advisor'),
-        ('PUSSR_union_voznesensky_needed', 'Томского и Смирнова уже нет: §Y$SOV_nikolay_voznesensky$§! нанят советником',
-         'Without Tomsky and Smirnov: §Y$SOV_nikolay_voznesensky$§! is hired as an advisor'),
-        ('PUSSR_union_nobody_left', '§RНе осталось ни Томского, ни Смирнова, ни Вознесенского§!',
-         '§RNeither Tomsky, Smirnov nor Voznesensky is left§!'),
+        ('PUSSR_union_leader_tt',
+         'Нанят советником: §Y$SOV_mikhail_tomsky$§!, §Y$SOV_ivan_smirnov$§! или §Y$SOV_nikolay_voznesensky$§!',
+         'Hired as an advisor: §Y$SOV_mikhail_tomsky$§!, §Y$SOV_ivan_smirnov$§! or §Y$SOV_nikolay_voznesensky$§!'),
     ]),
     ('Garrison and opinion', [
         ('PUSSR_cultural_integration', 'Советская культурная интеграция', 'Soviet Cultural Integration'),

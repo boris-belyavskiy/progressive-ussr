@@ -109,7 +109,7 @@ focus = {
 
 	ai_will_do = { factor = 0 }
 
-	available = { # Tomsky as an advisor; without him Smirnov, without both Voznesensky
+	available = { # Tomsky, Smirnov or Voznesensky is a hired advisor (the author, 18.12.2026)
 		custom_trigger_tooltip = {
 			tooltip = PUSSR_union_leader_tt
 			PUSSR_union_leader_hired = yes
