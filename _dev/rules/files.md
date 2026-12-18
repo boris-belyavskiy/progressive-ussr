@@ -75,7 +75,8 @@
   `SOV_BLITZKRIEG_DESC` и `SPAIN_BLITZKRIEG_DESC`; перевод или английский текст).
 - Из `PUSSR_diplomacy.py` и `PUSSR_decisions_diplomacy.txt` (блоки слотов вкладки «Коминтерн», 09.12.2026):
   `common/decisions/PUSSR_diplomacy_generated_decisions.txt`, `common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt`,
-  `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`, `interface/PUSSR_diplomacy_generated.gui`.
+  `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`, `interface/PUSSR_diplomacy_generated.gui`,
+  `common/scripted_effects/PUSSR_diplomacy_generated_effects.txt` (списки и флаги значков народов, 18.12.2026).
 - Из `PUSSR_loc*.py`: оба файла `PUSSR_l_russian.yml` и `PUSSR_l_english.yml` в `localisation`.
 
 Большие файлы целиком не читать: перекрытые ванильные (до 480 КБ), `PUSSR_generated_name_loc.txt` (330 КБ),
