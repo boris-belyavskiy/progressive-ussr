@@ -19,7 +19,7 @@ It is 1936 and Stalin is in power. Your hero joins the Party as a young theorist
 
 It all comes to a head at the elections to the Politburo. The higher your popular support, the better the odds of changing power without bloodshed. Fall short, and a civil war begins. There is a third way, a conspiracy against Stalin, but a failed attempt only feeds his paranoia.
 
-Victory opens up what the original game does not have: a new Constitution and elections every four years, freedom of the press and of conscience, democratic trade unions, the end of the kolkhozes and the privatisation of industry. The army, air force, navy and defence industry branches are reworked to fit the new course. Paths rarely lock each other out, but they do ask for preparation: factories, academies, military exercises. Social and economic reforms only go ahead in peacetime, so every year without war counts.
+Victory opens up what the original game does not have: a new Constitution and elections every four years, freedom of the press and of conscience, democratic trade unions, the end of the kolkhozes and the privatisation of industry. The army, air force, navy and defence industry branches are reworked to fit the new course. Paths rarely lock each other out, but they do ask for preparation: factories, academies, military exercises. Economic reforms only go ahead in peacetime, so every year without war counts.
 
 ### Put your own leader at the head of the USSR
 
@@ -101,7 +101,7 @@ regenerated from the installed game by `_dev/build.py` and are not edited by han
 
 Развязка наступает на выборах в Политбюро. Чем выше народная поддержка, тем больше шанс сменить власть без крови. Не хватило поддержки — начнётся гражданская война. Есть и третий путь, заговор против Сталина, но провал только усилит его паранойю.
 
-После победы открывается то, чего нет в оригинальной игре: новая Конституция и выборы каждые четыре года, свобода печати и совести, демократические профсоюзы, роспуск колхозов и приватизация промышленности. Ветки армии, авиации, флота и оборонной промышленности переработаны под новый курс. Пути почти не блокируют друг друга, зато требуют подготовки: заводов, академий, учений. Реформы общества и экономики идут только в мирное время, так что каждый год без войны на счету.
+После победы открывается то, чего нет в оригинальной игре: новая Конституция и выборы каждые четыре года, свобода печати и совести, демократические профсоюзы, роспуск колхозов и приватизация промышленности. Ветки армии, авиации, флота и оборонной промышленности переработаны под новый курс. Пути почти не блокируют друг друга, зато требуют подготовки: заводов, академий, учений. Экономические реформы идут только в мирное время, так что каждый год без войны на счету.
 
 ### Поставь своего правителя во главе СССР
 
