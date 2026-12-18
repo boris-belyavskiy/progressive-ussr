@@ -71,7 +71,7 @@ PUSSR_comecon_subject_dynamic_modifier = {
 	icon = GFX_idea_generic_communism_drift_bonus
 
 	consumer_goods_factor = -0.15
-	master_ideology_drift = 0.1
+	master_ideology_drift = 0.3
 	autonomy_manpower_share = -1
 	extra_trade_to_overlord_factor = 0.25
 	cic_to_overlord_factor = 0.5
