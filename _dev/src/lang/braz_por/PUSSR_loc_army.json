@@ -28,8 +28,8 @@
   "text": "Revisão da doutrina e da mobilização"
  },
  "PUSSR_doctrine_review_desc": {
-  "src": "46907904c3",
-  "text": "Os planos de mobilização e os regulamentos foram escritos para outra guerra. Vamos revisá-los à luz dos exercícios e dos dados de inteligência: quantos homens podemos convocar, como treiná-los e o que ensinar aos comandantes, para que um exército de setecentas e cinquenta mil baionetas deixe de ser uma multidão e se torne uma arma."
+  "src": "f9667fa4f3",
+  "text": "Os planos de mobilização e os regulamentos foram escritos para outra guerra. Vamos revisá-los à luz dos exercícios e dos dados de inteligência: quantos homens podemos convocar, como treiná-los e o que ensinar aos comandantes, para que um exército de dois milhões de baionetas deixe de ser uma multidão e se torne uma arma."
  },
  "PUSSR_doctrine_review_tt": {
   "src": "055428e711",
@@ -107,13 +107,17 @@
   "src": "4637beeb98",
   "text": "Foram realizados pelo menos §Y2§! jogos de guerra no estilo estrangeiro"
  },
- "PUSSR_need_manpower_1200_tt": {
-  "src": "3e051b6d8b",
-  "text": "Pelo menos §Y1,2 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
+ "PUSSR_need_manpower_2000_tt": {
+  "src": "cbae4c7f12",
+  "text": "Pelo menos §Y2 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
  },
- "PUSSR_need_manpower_1500_tt": {
-  "src": "58cb50e347",
-  "text": "Pelo menos §Y1,5 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
+ "PUSSR_need_manpower_3000_tt": {
+  "src": "5b367fcbb9",
+  "text": "Pelo menos §Y3 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
+ },
+ "PUSSR_need_manpower_3500_tt": {
+  "src": "bb8427e9e9",
+  "text": "Pelo menos §Y3,5 mi§! de soldados estão alocados em divisões (agora: §Y[SOV.PUSSR_GetArmyManpowerMln]§! mi)"
  },
  "PUSSR_new_army_doctrine_tt": {
   "src": "9553e1a68a",
@@ -168,8 +172,8 @@
   "text": "Modifica §Y$SOV_politicized_military$§! em: \nCusto das doutrinas: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nAvanço: §G+5%§!\n"
  },
  "PUSSR_seven_campaigns_tt": {
-  "src": "1142a97b19",
-  "text": "Foram realizadas pelo menos §Y7§! campanhas de propaganda"
+  "src": "10bcd81a6f",
+  "text": "Foram realizadas pelo menos §Y7§! campanhas de propaganda (faltam realizar: §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
  },
  "PUSSR_politicized_army_dynamic_modifier_desc": {
   "src": "9ad6efd33b",

@@ -28,8 +28,8 @@
   "text": "Überprüfung von Doktrin und Mobilisierung"
  },
  "PUSSR_doctrine_review_desc": {
-  "src": "46907904c3",
-  "text": "Die Mobilisierungspläne und Dienstvorschriften wurden für einen anderen Krieg geschrieben. Wir werden sie anhand der Übungen und der Geheimdienstberichte überarbeiten: wie viele Menschen wir einberufen können, wie sie auszubilden sind und was die Kommandeure lernen sollen, damit eine Armee von siebenhundertfünfzigtausend Bajonetten kein Haufen bleibt, sondern zur Waffe wird."
+  "src": "f9667fa4f3",
+  "text": "Die Mobilisierungspläne und Dienstvorschriften wurden für einen anderen Krieg geschrieben. Wir werden sie anhand der Übungen und der Geheimdienstberichte überarbeiten: wie viele Menschen wir einberufen können, wie sie auszubilden sind und was die Kommandeure lernen sollen, damit eine Armee von zwei Millionen Bajonetten kein Haufen bleibt, sondern zur Waffe wird."
  },
  "PUSSR_doctrine_review_tt": {
   "src": "055428e711",
@@ -107,13 +107,17 @@
   "src": "4637beeb98",
   "text": "Mindestens §Y2§! Kriegsspiele nach ausländischer Methode durchgeführt"
  },
- "PUSSR_need_manpower_1200_tt": {
-  "src": "3e051b6d8b",
-  "text": "In Divisionen sind mindestens §Y1,2 Mio.§! Soldaten eingeteilt (derzeit §Y[SOV.PUSSR_GetArmyManpowerMln]§! Mio.)"
+ "PUSSR_need_manpower_2000_tt": {
+  "src": "cbae4c7f12",
+  "text": "In Divisionen sind mindestens §Y2 Mio.§! Soldaten eingeteilt (derzeit §Y[SOV.PUSSR_GetArmyManpowerMln]§! Mio.)"
  },
- "PUSSR_need_manpower_1500_tt": {
-  "src": "58cb50e347",
-  "text": "In Divisionen sind mindestens §Y1,5 Mio.§! Soldaten eingeteilt (derzeit §Y[SOV.PUSSR_GetArmyManpowerMln]§! Mio.)"
+ "PUSSR_need_manpower_3000_tt": {
+  "src": "5b367fcbb9",
+  "text": "In Divisionen sind mindestens §Y3 Mio.§! Soldaten eingeteilt (derzeit §Y[SOV.PUSSR_GetArmyManpowerMln]§! Mio.)"
+ },
+ "PUSSR_need_manpower_3500_tt": {
+  "src": "bb8427e9e9",
+  "text": "In Divisionen sind mindestens §Y3,5 Mio.§! Soldaten eingeteilt (derzeit §Y[SOV.PUSSR_GetArmyManpowerMln]§! Mio.)"
  },
  "PUSSR_new_army_doctrine_tt": {
   "src": "9553e1a68a",
@@ -168,8 +172,8 @@
   "text": "§Y$SOV_politicized_military$§! modifizieren um \nDoktrinkosten: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nDurchbruch: §G+5%§!\n"
  },
  "PUSSR_seven_campaigns_tt": {
-  "src": "1142a97b19",
-  "text": "Mindestens §Y7§! Propagandakampagnen durchgeführt"
+  "src": "10bcd81a6f",
+  "text": "Mindestens §Y7§! Propagandakampagnen durchgeführt (noch durchzuführen: §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
  },
  "PUSSR_politicized_army_dynamic_modifier_desc": {
   "src": "9ad6efd33b",
