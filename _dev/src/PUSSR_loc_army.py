@@ -218,8 +218,8 @@ SECTIONS = [
          'Modify §Y$SOV_politicized_military$§! by \nDoctrine Cost: §G-10%§! '
          '\n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nBreakthrough: §G+5%§!\n'),
         ('PUSSR_seven_campaigns_tt',
-         'Проведено не менее §Y7§! пропагандистских кампаний (осталось провести: §Y[SOV.PUSSR_GetCampaignsLeft]§!)',
-         'At least §Y7§! propaganda campaigns have been held (still to hold: §Y[SOV.PUSSR_GetCampaignsLeft]§!)'),
+         'Проведено пропагандистских кампаний: §Y[?SOV.propaganda_counter|0]§! из §Y7§!',
+         'Propaganda campaigns held: §Y[?SOV.propaganda_counter|0]§! of §Y7§!'),
         ('PUSSR_partisan_detachments', '$SOV_organization_of_the_partisans$', '$SOV_organization_of_the_partisans$'),
         ('PUSSR_partisan_detachments_desc', '$SOV_organization_of_the_partisans_desc$',
          '$SOV_organization_of_the_partisans_desc$'),
@@ -513,6 +513,4 @@ SECTIONS = [
     ('Army manpower in millions', [
         ('PUSSR_mln_%d' % n, '%d,%d' % (n // 10, n % 10), '%d.%d' % (n // 10, n % 10)) for n in range(0, 61)
     ]),
-    # the campaigns still to hold, the lines of the scripted text PUSSR_GetCampaignsLeft (17 December)
-    ('Propaganda campaigns left', [('PUSSR_left_%d' % n, str(n), str(n)) for n in range(0, 8)]),
 ]

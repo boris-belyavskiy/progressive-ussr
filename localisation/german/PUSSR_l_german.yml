@@ -777,7 +777,7 @@
  PUSSR_political_instructors:0 "Politinstrukteure für die Gefechtsausbildung"
  PUSSR_political_instructors_desc:0 "Um die alte Kluft zwischen politischer Bildung und echter Gefechtsausbildung zu überwinden, wird das Institut der Militärkommissare nach dem Vorbild der harten amerikanischen Drillausbilder umgebaut. Auf den Übungsplätzen stählen die Politoffiziere die Rekruten künftig persönlich durch zermürbenden Drill und psychischen Druck unter gefechtsnahen Bedingungen und bringen zugleich die Grundlagen der kritischen Theorie in den Lehrplan ein. Statt Vorschriften mechanisch auswendig zu lernen, lernen die Soldaten, den Klassencharakter des Krieges zu analysieren, die Schwachstellen in den Doktrinen imperialistischer Armeen aufzudecken und in kritischen Lagen unkonventionell zu denken – so wird jede Kompanie zu einem fest gefügten, ideologisch gestählten und taktisch flexiblen Organismus."
  PUSSR_political_instructors_tt:0 "§Y$SOV_politicized_military$§! modifizieren um \nDoktrinkosten: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nDurchbruch: §G+5%§!\n"
- PUSSR_seven_campaigns_tt:0 "Mindestens §Y7§! Propagandakampagnen durchgeführt (noch durchzuführen: §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
+ PUSSR_seven_campaigns_tt:0 "Durchgeführte Propagandakampagnen: §Y[?SOV.propaganda_counter|0]§! von §Y7§!"
  PUSSR_partisan_detachments:0 "$SOV_organization_of_the_partisans$"
  PUSSR_partisan_detachments_desc:0 "$SOV_organization_of_the_partisans_desc$"
 
@@ -907,16 +907,6 @@
  PUSSR_mln_58:0 "5,8"
  PUSSR_mln_59:0 "5,9"
  PUSSR_mln_60:0 "6,0"
-
- # Propaganda campaigns left
- PUSSR_left_0:0 "0"
- PUSSR_left_1:0 "1"
- PUSSR_left_2:0 "2"
- PUSSR_left_3:0 "3"
- PUSSR_left_4:0 "4"
- PUSSR_left_5:0 "5"
- PUSSR_left_6:0 "6"
- PUSSR_left_7:0 "7"
 
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"

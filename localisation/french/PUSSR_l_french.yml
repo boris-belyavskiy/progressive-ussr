@@ -777,7 +777,7 @@
  PUSSR_political_instructors:0 "Instructeurs politiques d'entraînement"
  PUSSR_political_instructors_desc:0 "Pour combler le vieux fossé entre l'éducation politique et la véritable instruction au combat, le corps des commissaires militaires est refondu sur le modèle des rudes instructeurs américains. Sur les champs d'exercice, les officiers politiques aguerrissent désormais eux-mêmes les recrues par des exercices épuisants et une pression psychologique dans des conditions aussi proches que possible du combat, tout en intégrant aux leçons les bases de la théorie critique. Au lieu d'apprendre les règlements par cœur, les soldats apprennent à analyser la nature de classe de la guerre, à déceler les points faibles des doctrines des armées impérialistes et à penser autrement dans les situations critiques, chaque compagnie devenant un organisme soudé, trempé idéologiquement et souple tactiquement."
  PUSSR_political_instructors_tt:0 "Modifie §Y$SOV_politicized_military$§! ainsi : \nCoût des doctrines : §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nPercée : §G+5%§!\n"
- PUSSR_seven_campaigns_tt:0 "Au moins §Y7§! campagnes de propagande ont été menées (encore à mener : §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
+ PUSSR_seven_campaigns_tt:0 "Campagnes de propagande menées : §Y[?SOV.propaganda_counter|0]§! sur §Y7§!"
  PUSSR_partisan_detachments:0 "$SOV_organization_of_the_partisans$"
  PUSSR_partisan_detachments_desc:0 "$SOV_organization_of_the_partisans_desc$"
 
@@ -907,16 +907,6 @@
  PUSSR_mln_58:0 "5,8"
  PUSSR_mln_59:0 "5,9"
  PUSSR_mln_60:0 "6,0"
-
- # Propaganda campaigns left
- PUSSR_left_0:0 "0"
- PUSSR_left_1:0 "1"
- PUSSR_left_2:0 "2"
- PUSSR_left_3:0 "3"
- PUSSR_left_4:0 "4"
- PUSSR_left_5:0 "5"
- PUSSR_left_6:0 "6"
- PUSSR_left_7:0 "7"
 
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"

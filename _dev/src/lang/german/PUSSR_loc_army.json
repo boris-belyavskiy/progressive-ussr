@@ -172,8 +172,8 @@
   "text": "§Y$SOV_politicized_military$§! modifizieren um \nDoktrinkosten: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nDurchbruch: §G+5%§!\n"
  },
  "PUSSR_seven_campaigns_tt": {
-  "src": "10bcd81a6f",
-  "text": "Mindestens §Y7§! Propagandakampagnen durchgeführt (noch durchzuführen: §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
+  "src": "696c4ed5bf",
+  "text": "Durchgeführte Propagandakampagnen: §Y[?SOV.propaganda_counter|0]§! von §Y7§!"
  },
  "PUSSR_politicized_army_dynamic_modifier_desc": {
   "src": "9ad6efd33b",

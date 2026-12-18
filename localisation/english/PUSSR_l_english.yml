@@ -777,7 +777,7 @@
  PUSSR_political_instructors:0 "Political Instructors of Combat Training"
  PUSSR_political_instructors_desc:0 "To close the old gap between political education and real combat training, the corps of military commissars is remade on the pattern of the hard American drill instructor. On the ranges the political officers now temper the recruits themselves, with grueling drill and pressure in conditions as close to battle as can be made, while working the basics of critical theory into the lessons. Instead of learning regulations by rote, soldiers learn to analyze the class nature of war, to find the weak points in the doctrines of the imperialist armies and to think creatively in a crisis, until every company is a close-knit, ideologically steeled and tactically supple whole."
  PUSSR_political_instructors_tt:0 "Modify §Y$SOV_politicized_military$§! by \nDoctrine Cost: §G-10%§! \n$MODIFIER_EXPERIENCE_LOSS_FACTOR$: §G-15%§! \nBreakthrough: §G+5%§!\n"
- PUSSR_seven_campaigns_tt:0 "At least §Y7§! propaganda campaigns have been held (still to hold: §Y[SOV.PUSSR_GetCampaignsLeft]§!)"
+ PUSSR_seven_campaigns_tt:0 "Propaganda campaigns held: §Y[?SOV.propaganda_counter|0]§! of §Y7§!"
  PUSSR_partisan_detachments:0 "$SOV_organization_of_the_partisans$"
  PUSSR_partisan_detachments_desc:0 "$SOV_organization_of_the_partisans_desc$"
 
@@ -907,16 +907,6 @@
  PUSSR_mln_58:0 "5.8"
  PUSSR_mln_59:0 "5.9"
  PUSSR_mln_60:0 "6.0"
-
- # Propaganda campaigns left
- PUSSR_left_0:0 "0"
- PUSSR_left_1:0 "1"
- PUSSR_left_2:0 "2"
- PUSSR_left_3:0 "3"
- PUSSR_left_4:0 "4"
- PUSSR_left_5:0 "5"
- PUSSR_left_6:0 "6"
- PUSSR_left_7:0 "7"
 
  # Defence industry focuses
  PUSSR_defence_commissariat:0 "$SOV_found_the_pcdi$"
