@@ -11,7 +11,7 @@
 	### apart, the branches tight against each other.
 	##############################################################################
 
-# 15. New Economic Theory (70 days)
+# 15. New Economic Theory (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_new_economic_theory
 	icon = GFX_focus_PUSSR_new_economic_theory
@@ -19,7 +19,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -12
 	y = 9
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -35,7 +35,7 @@ focus = {
 	}
 }
 
-# 24. Plan of Socialist Development (70 days)
+# 24. Plan of Socialist Development (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_socialist_development_plan
 	icon = GFX_focus_PUSSR_socialist_development_plan
@@ -43,7 +43,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -150,7 +150,7 @@ focus = {
 	}
 }
 
-# 26. Privatisation of Medium Property (70 days)
+# 26. Privatisation of Medium Property (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_privatise_medium_property
 	icon = GFX_focus_PUSSR_privatise_medium_property
@@ -159,7 +159,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -15
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -183,7 +183,7 @@ focus = {
 	}
 }
 
-# 27. Abolish the Kolkhozes (70 days; the author, 13 December: 35 for a moment, then 70 again)
+# 27. Abolish the Kolkhozes (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_abolish_kolkhozes
 	icon = GFX_focus_PUSSR_abolish_kolkhozes
@@ -191,7 +191,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 11
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -321,7 +321,7 @@ focus = {
 	}
 }
 
-# 30. Auction Ownership and Taxation (70 days)
+# 30. Auction Ownership and Taxation (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_auction_ownership
 	icon = GFX_focus_PUSSR_auction_ownership
@@ -329,7 +329,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -15
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -818,7 +818,7 @@ focus = {
 	}
 }
 
-# Investment in Heavy Industry (70 days): a slot and a civilian factory in every developed state
+# Investment in Heavy Industry (35 days; the author, 18.12.2026): a slot and a civilian factory in every developed state
 # one prerequisite block: any of the four development focuses is enough
 focus = {
 	id = PUSSR_heavy_industry_investment
@@ -827,7 +827,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -13
 	y = 16
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -843,7 +843,7 @@ focus = {
 	}
 }
 
-# Performance Pay for Civil Servants (70 days)
+# Performance Pay for Civil Servants (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_performance_wages
 	icon = GFX_focus_PUSSR_performance_wages
@@ -851,7 +851,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -15
 	y = 16
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

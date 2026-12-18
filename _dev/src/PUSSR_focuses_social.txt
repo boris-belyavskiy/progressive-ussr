@@ -10,7 +10,7 @@
 	### apart, the branches tight against each other.
 	##############################################################################
 
-# 14. Society of Solidarity (70 days)
+# 14. Society of Solidarity (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_society_of_solidarity
 	icon = GFX_focus_PUSSR_society_of_solidarity
@@ -18,7 +18,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -19
 	y = 9
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

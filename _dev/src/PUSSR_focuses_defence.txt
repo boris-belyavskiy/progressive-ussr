@@ -668,7 +668,7 @@ focus = {
 	}
 }
 
-# 50. Development of Tankograd (70 days) - the vanilla focus SOV_development_of_tankograd, the rewards word for word; skipped if that one is done
+# 50. Development of Tankograd (35 days; the author, 18.12.2026) - the vanilla focus SOV_development_of_tankograd, the rewards word for word; skipped if that one is done
 # vanilla: controlled factories not below the tier 4 requirement (150); ours: own factories over 150
 focus = {
 	id = PUSSR_tankograd
@@ -677,7 +677,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 2
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -756,7 +756,7 @@ focus = {
 	}
 }
 
-# 43. Main Directorate of Mechanical Engineering (70 days) - the experimental complex of land warfare in Gorky and +5% retention
+# 43. Main Directorate of Mechanical Engineering (35 days; the author, 18.12.2026) - the experimental complex of land warfare in Gorky and +5% retention
 focus = {
 	id = PUSSR_machine_building_directorate
 	icon = GFX_focus_PUSSR_machine_building_directorate
@@ -764,7 +764,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 0
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -851,7 +851,7 @@ focus = {
 	}
 }
 
-# 52. Closed Cities Network (70 days) - three experimental facilities, +1 research slot (the vanilla reward of
+# 52. Closed Cities Network (35 days; the author, 18.12.2026) - three experimental facilities, +1 research slot (the vanilla reward of
 # SOV_leningrad_polytechnical_institute: skipped if that one is done)
 focus = {
 	id = PUSSR_closed_cities_network
@@ -861,7 +861,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -880,7 +880,7 @@ focus = {
 	}
 }
 
-# 55. Soviet Atomic Bomb Project (70 days) - the vanilla focus SOV_soviet_atomic_bomb_project. Vanilla decisions and
+# 55. Soviet Atomic Bomb Project (35 days; the author, 18.12.2026) - the vanilla focus SOV_soviet_atomic_bomb_project. Vanilla decisions and
 # operations ask whether it is done, so ours completes the vanilla focus itself (its rewards are given then) and shows them
 focus = {
 	id = PUSSR_atomic_bomb_project
@@ -889,7 +889,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 14
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -992,7 +992,7 @@ focus = {
 	}
 }
 
-# 128. No Time for Peace (70 days) - the vanilla focus SOV_no_time_for_peace, its rewards word for word, but the four
+# 128. No Time for Peace (35 days; the author, 18.12.2026) - the vanilla focus SOV_no_time_for_peace, its rewards word for word, but the four
 # lines of its idea go into our spirit "Defence Industry" (slide "Ветка оборонных фокусов - 2", 8 December 2026);
 # skipped if the vanilla one is done
 focus = {
@@ -1002,7 +1002,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 15
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

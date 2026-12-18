@@ -601,7 +601,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 }
 
-# 123. Internationalisation of the Soviet Experience (70 days) - the Comintern: subject autonomy gain -0.5, cost of
+# 123. Internationalisation of the Soviet Experience (35 days; the author, 18.12.2026) - the Comintern: subject autonomy gain -0.5, cost of
 # annexing a subject -50% (no key for lowering the autonomy, N), puppets at the peace conference -15%
 # (common/peace_conference/cost_modifiers/PUSSR_diplomacy_peace.txt)
 focus = {
@@ -611,7 +611,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 19
 	y = 15
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -627,7 +627,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 }
 
-# 130. One Family of Peoples (70 days) - the Comintern: daily compliance gain +0.01 (compliance_gain, as the vanilla
+# 130. One Family of Peoples (35 days; the author, 18.12.2026) - the Comintern: daily compliance gain +0.01 (compliance_gain, as the vanilla
 # trait in 00_traits.txt), and the decisions "Integration of the People" (slide "Ветка дипломатических фокусов - 2" and
 # the design document, 8 December 2026)
 focus = {
@@ -637,7 +637,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 19
 	y = 16
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

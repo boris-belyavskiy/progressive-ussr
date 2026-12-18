@@ -1350,7 +1350,7 @@ focus = {
 	}
 }
 
-# 57. Revision of the Doctrine and the Mobilisation (70 days) - 2 million soldiers (the author, 17 December; 1.2
+# 57. Revision of the Doctrine and the Mobilisation (35 days; the author, 18.12.2026) - 2 million soldiers (the author, 17 December; 1.2
 # before); the Red Army: experience +5%,
 # organisation +5%, doctrine mastery +5%, the conscription factor +10%
 focus = {
@@ -1360,7 +1360,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -1386,7 +1386,7 @@ focus = {
 	}
 }
 
-# 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" as a dynamic modifier; its lines pile up
+# 58. Establishing Unity of Command in the Army (35 days; the author, 18.12.2026) - "Politicised Army" as a dynamic modifier; its lines pile up
 focus = {
 	id = PUSSR_unity_of_command
 	icon = GFX_focus_PUSSR_unity_of_command
@@ -1394,7 +1394,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 13
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -1698,7 +1698,7 @@ focus = {
 	}
 }
 
-# 67. Special Operations Directorate (70 days) - the Red Army: special forces limit +10%, equipment capture +10%
+# 67. Special Operations Directorate (35 days; the author, 18.12.2026) - the Red Army: special forces limit +10%, equipment capture +10%
 focus = {
 	id = PUSSR_special_operations_directorate
 	icon = GFX_focus_PUSSR_special_operations_directorate
@@ -1707,7 +1707,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 15
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -2566,7 +2566,7 @@ focus = {
 	}
 }
 
-# 50. Development of Tankograd (70 days) - the vanilla focus SOV_development_of_tankograd, the rewards word for word; skipped if that one is done
+# 50. Development of Tankograd (35 days; the author, 18.12.2026) - the vanilla focus SOV_development_of_tankograd, the rewards word for word; skipped if that one is done
 # vanilla: controlled factories not below the tier 4 requirement (150); ours: own factories over 150
 focus = {
 	id = PUSSR_tankograd
@@ -2575,7 +2575,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 2
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -2654,7 +2654,7 @@ focus = {
 	}
 }
 
-# 43. Main Directorate of Mechanical Engineering (70 days) - the experimental complex of land warfare in Gorky and +5% retention
+# 43. Main Directorate of Mechanical Engineering (35 days; the author, 18.12.2026) - the experimental complex of land warfare in Gorky and +5% retention
 focus = {
 	id = PUSSR_machine_building_directorate
 	icon = GFX_focus_PUSSR_machine_building_directorate
@@ -2662,7 +2662,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 0
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -2749,7 +2749,7 @@ focus = {
 	}
 }
 
-# 52. Closed Cities Network (70 days) - three experimental facilities, +1 research slot (the vanilla reward of
+# 52. Closed Cities Network (35 days; the author, 18.12.2026) - three experimental facilities, +1 research slot (the vanilla reward of
 # SOV_leningrad_polytechnical_institute: skipped if that one is done)
 focus = {
 	id = PUSSR_closed_cities_network
@@ -2759,7 +2759,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -2778,7 +2778,7 @@ focus = {
 	}
 }
 
-# 55. Soviet Atomic Bomb Project (70 days) - the vanilla focus SOV_soviet_atomic_bomb_project. Vanilla decisions and
+# 55. Soviet Atomic Bomb Project (35 days; the author, 18.12.2026) - the vanilla focus SOV_soviet_atomic_bomb_project. Vanilla decisions and
 # operations ask whether it is done, so ours completes the vanilla focus itself (its rewards are given then) and shows them
 focus = {
 	id = PUSSR_atomic_bomb_project
@@ -2787,7 +2787,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 14
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -2890,7 +2890,7 @@ focus = {
 	}
 }
 
-# 128. No Time for Peace (70 days) - the vanilla focus SOV_no_time_for_peace, its rewards word for word, but the four
+# 128. No Time for Peace (35 days; the author, 18.12.2026) - the vanilla focus SOV_no_time_for_peace, its rewards word for word, but the four
 # lines of its idea go into our spirit "Defence Industry" (slide "Ветка оборонных фокусов - 2", 8 December 2026);
 # skipped if the vanilla one is done
 focus = {
@@ -2900,7 +2900,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 15
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3618,7 +3618,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 }
 
-# 123. Internationalisation of the Soviet Experience (70 days) - the Comintern: subject autonomy gain -0.5, cost of
+# 123. Internationalisation of the Soviet Experience (35 days; the author, 18.12.2026) - the Comintern: subject autonomy gain -0.5, cost of
 # annexing a subject -50% (no key for lowering the autonomy, N), puppets at the peace conference -15%
 # (common/peace_conference/cost_modifiers/PUSSR_diplomacy_peace.txt)
 focus = {
@@ -3628,7 +3628,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 19
 	y = 15
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3644,7 +3644,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 }
 
-# 130. One Family of Peoples (70 days) - the Comintern: daily compliance gain +0.01 (compliance_gain, as the vanilla
+# 130. One Family of Peoples (35 days; the author, 18.12.2026) - the Comintern: daily compliance gain +0.01 (compliance_gain, as the vanilla
 # trait in 00_traits.txt), and the decisions "Integration of the People" (slide "Ветка дипломатических фокусов - 2" and
 # the design document, 8 December 2026)
 focus = {
@@ -3654,7 +3654,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 19
 	y = 16
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3683,7 +3683,7 @@ focus = {
 	### apart, the branches tight against each other.
 	##############################################################################
 
-# 15. New Economic Theory (70 days)
+# 15. New Economic Theory (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_new_economic_theory
 	icon = GFX_focus_PUSSR_new_economic_theory
@@ -3691,7 +3691,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -12
 	y = 9
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3707,7 +3707,7 @@ focus = {
 	}
 }
 
-# 24. Plan of Socialist Development (70 days)
+# 24. Plan of Socialist Development (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_socialist_development_plan
 	icon = GFX_focus_PUSSR_socialist_development_plan
@@ -3715,7 +3715,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3822,7 +3822,7 @@ focus = {
 	}
 }
 
-# 26. Privatisation of Medium Property (70 days)
+# 26. Privatisation of Medium Property (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_privatise_medium_property
 	icon = GFX_focus_PUSSR_privatise_medium_property
@@ -3831,7 +3831,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -15
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3855,7 +3855,7 @@ focus = {
 	}
 }
 
-# 27. Abolish the Kolkhozes (70 days; the author, 13 December: 35 for a moment, then 70 again)
+# 27. Abolish the Kolkhozes (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_abolish_kolkhozes
 	icon = GFX_focus_PUSSR_abolish_kolkhozes
@@ -3863,7 +3863,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 11
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -3993,7 +3993,7 @@ focus = {
 	}
 }
 
-# 30. Auction Ownership and Taxation (70 days)
+# 30. Auction Ownership and Taxation (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_auction_ownership
 	icon = GFX_focus_PUSSR_auction_ownership
@@ -4001,7 +4001,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -15
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -4490,7 +4490,7 @@ focus = {
 	}
 }
 
-# Investment in Heavy Industry (70 days): a slot and a civilian factory in every developed state
+# Investment in Heavy Industry (35 days; the author, 18.12.2026): a slot and a civilian factory in every developed state
 # one prerequisite block: any of the four development focuses is enough
 focus = {
 	id = PUSSR_heavy_industry_investment
@@ -4499,7 +4499,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -13
 	y = 16
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -4515,7 +4515,7 @@ focus = {
 	}
 }
 
-# Performance Pay for Civil Servants (70 days)
+# Performance Pay for Civil Servants (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_performance_wages
 	icon = GFX_focus_PUSSR_performance_wages
@@ -4523,7 +4523,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -15
 	y = 16
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -6309,7 +6309,7 @@ focus = {
 	### apart, the branches tight against each other.
 	##############################################################################
 
-# 14. Society of Solidarity (70 days)
+# 14. Society of Solidarity (35 days; the author, 18.12.2026)
 focus = {
 	id = PUSSR_society_of_solidarity
 	icon = GFX_focus_PUSSR_society_of_solidarity
@@ -6317,7 +6317,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -19
 	y = 9
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

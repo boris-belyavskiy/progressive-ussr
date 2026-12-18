@@ -47,7 +47,7 @@ focus = {
 	}
 }
 
-# 57. Revision of the Doctrine and the Mobilisation (70 days) - 2 million soldiers (the author, 17 December; 1.2
+# 57. Revision of the Doctrine and the Mobilisation (35 days; the author, 18.12.2026) - 2 million soldiers (the author, 17 December; 1.2
 # before); the Red Army: experience +5%,
 # organisation +5%, doctrine mastery +5%, the conscription factor +10%
 focus = {
@@ -57,7 +57,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -83,7 +83,7 @@ focus = {
 	}
 }
 
-# 58. Establishing Unity of Command in the Army (70 days) - "Politicised Army" as a dynamic modifier; its lines pile up
+# 58. Establishing Unity of Command in the Army (35 days; the author, 18.12.2026) - "Politicised Army" as a dynamic modifier; its lines pile up
 focus = {
 	id = PUSSR_unity_of_command
 	icon = GFX_focus_PUSSR_unity_of_command
@@ -91,7 +91,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 13
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -395,7 +395,7 @@ focus = {
 	}
 }
 
-# 67. Special Operations Directorate (70 days) - the Red Army: special forces limit +10%, equipment capture +10%
+# 67. Special Operations Directorate (35 days; the author, 18.12.2026) - the Red Army: special forces limit +10%, equipment capture +10%
 focus = {
 	id = PUSSR_special_operations_directorate
 	icon = GFX_focus_PUSSR_special_operations_directorate
@@ -404,7 +404,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 15
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
