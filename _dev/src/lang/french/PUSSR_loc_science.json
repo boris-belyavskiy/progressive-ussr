@@ -140,8 +140,8 @@
   "text": "La formule de la flèche d'une poutre de pont tient sur une ligne dans le carnet d'un ingénieur. Pour confier ce calcul à une machine, le programmeur doit détailler chaque opération et réserver des cellules de mémoire aux résultats intermédiaires.\n\nNous mettrons au point FORTRAN, un langage où l'ingénieur écrira la formule presque comme dans son carnet et indiquera pour quelles charges répéter le calcul. Un opérateur perforera les lignes du programme sur des cartes, et un traducteur les convertira en instructions machine. Quand le bureau d'études apportera le plan d'une poutre d'une autre section, il suffira de remplacer les cartes de données. Le programme vérifié resservira."
  },
  "PUSSR_sp_scientific_programming_tt": {
-  "src": "447f402011",
-  "text": "Vitesse de recherche : §G+2%§!\nDonne accès au projet spécial « §Y$PUSSR_sp_computing_centre$§! »"
+  "src": "b6e6de2814",
+  "text": "Ajoute l'esprit national §Y$PUSSR_scientific_programming$§! :\nVitesse de recherche : §G+5%§!, puis §G+1%§! par académie nationale des sciences et §G+3%§! par centre de calcul\nDonne accès au projet spécial « §Y$PUSSR_sp_computing_centre$§! »"
  },
  "PUSSR_sp_computing_centre_desc": {
   "src": "6e6f1c6d4c",
@@ -1270,6 +1270,10 @@
  "PUSSR_postindustrial_megalopolis": {
   "src": "636ade4c54",
   "text": "Mégalopole postindustrielle"
+ },
+ "PUSSR_scientific_programming_desc": {
+  "src": "7136357944",
+  "text": "Les programmes FORTRAN font les calculs des ingénieurs et des savants. Calcul refait une fois par jour."
  },
  "PUSSR_science_infrastructure": {
   "src": "ced0f09323",

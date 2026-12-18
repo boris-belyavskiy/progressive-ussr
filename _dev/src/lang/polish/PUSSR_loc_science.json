@@ -140,8 +140,8 @@
   "text": "Wzór na ugięcie belki mostowej zajmuje w zeszycie inżyniera jedną linijkę. Żeby zlecić to obliczenie maszynie, programista musi rozpisać każde działanie i przydzielić komórki pamięci na wyniki pośrednie.\n\nOpracujemy FORTRAN – język, w którym inżynier zapisze wzór prawie tak jak w zeszycie i wskaże, dla jakich obciążeń powtórzyć obliczenie. Operator wydziurkuje wiersze programu na kartach perforowanych, a translator przełoży je na rozkazy maszynowe. Gdy z biura konstrukcyjnego przyniosą rysunek belki o innym przekroju, wystarczy wymienić karty z danymi wejściowymi. Sprawdzony program posłuży jeszcze raz."
  },
  "PUSSR_sp_scientific_programming_tt": {
-  "src": "447f402011",
-  "text": "Szybkość rozwoju: §G+2%§!\nOdblokowuje projekt specjalny \"§Y$PUSSR_sp_computing_centre$§!\""
+  "src": "b6e6de2814",
+  "text": "Dodaje ducha narodowego §Y$PUSSR_scientific_programming$§!:\nSzybkość rozwoju: §G+5%§!, a także §G+1%§! za każdą Narodową Akademię Nauk i §G+3%§! za każde centrum obliczeniowe\nOdblokowuje projekt specjalny \"§Y$PUSSR_sp_computing_centre$§!\""
  },
  "PUSSR_sp_computing_centre_desc": {
   "src": "6e6f1c6d4c",
@@ -1270,6 +1270,10 @@
  "PUSSR_postindustrial_megalopolis": {
   "src": "636ade4c54",
   "text": "Postindustrialna megalopolis"
+ },
+ "PUSSR_scientific_programming_desc": {
+  "src": "7136357944",
+  "text": "Programy w języku FORTRAN liczą za inżynierów i uczonych. Przeliczane raz na dobę."
  },
  "PUSSR_science_infrastructure": {
   "src": "ced0f09323",

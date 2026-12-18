@@ -140,8 +140,8 @@
   "text": "Die Formel für die Durchbiegung eines Brückenbalkens nimmt im Heft des Ingenieurs eine einzige Zeile ein. Um diese Rechnung der Maschine zu übertragen, muss der Programmierer jeden Schritt ausschreiben und Speicherzellen für die Zwischenergebnisse bereitstellen.\n\nWir entwickeln FORTRAN – eine Sprache, in der der Ingenieur die Formel fast so aufschreiben kann wie im Heft und angeben kann, für welche Lasten die Rechnung zu wiederholen ist. Der Bediener stanzt die Programmzeilen auf Lochkarten, und der Compiler übersetzt sie in Maschinenbefehle. Bringt das Konstruktionsbüro die Zeichnung eines Balkens mit anderem Querschnitt, genügt es, die Karten mit den Ausgangsdaten auszutauschen. Das geprüfte Programm lässt sich wiederverwenden."
  },
  "PUSSR_sp_scientific_programming_tt": {
-  "src": "447f402011",
-  "text": "Forschungsgeschwindigkeit: §G+2%§!\nSchaltet das Sonderprojekt „§Y$PUSSR_sp_computing_centre$§!“ frei"
+  "src": "b6e6de2814",
+  "text": "Fügt den Nationalgeist §Y$PUSSR_scientific_programming$§! hinzu:\nForschungsgeschwindigkeit: §G+5%§!, dazu §G+1%§! je Nationale Akademie der Wissenschaften und §G+3%§! je Rechenzentrum\nSchaltet das Sonderprojekt „§Y$PUSSR_sp_computing_centre$§!“ frei"
  },
  "PUSSR_sp_computing_centre_desc": {
   "src": "6e6f1c6d4c",
@@ -1270,6 +1270,10 @@
  "PUSSR_postindustrial_megalopolis": {
   "src": "636ade4c54",
   "text": "Postindustrielle Megalopolis"
+ },
+ "PUSSR_scientific_programming_desc": {
+  "src": "7136357944",
+  "text": "FORTRAN-Programme rechnen für Ingenieure und Wissenschaftler. Wird einmal täglich neu berechnet."
  },
  "PUSSR_science_infrastructure": {
   "src": "ced0f09323",

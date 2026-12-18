@@ -140,8 +140,8 @@
   "text": "A fórmula da deflexão de uma viga de ponte ocupa uma única linha no caderno do engenheiro. Para confiar esse cálculo a uma máquina, o programador precisa descrever cada operação e reservar posições de memória para os resultados intermediários.\n\nDesenvolveremos o FORTRAN — uma linguagem na qual o engenheiro poderá escrever a fórmula quase como no caderno e indicar para quais cargas repetir o cálculo. O operador perfurará as linhas do programa em cartões, e o compilador as converterá em instruções de máquina. Quando o bureau de projetos trouxer o desenho de uma viga com outra seção, bastará trocar os cartões com os dados de entrada. O programa testado servirá de novo."
  },
  "PUSSR_sp_scientific_programming_tt": {
-  "src": "447f402011",
-  "text": "Velocidade de pesquisa: §G+2%§!\nDesbloqueia o projeto especial \"§Y$PUSSR_sp_computing_centre$§!\""
+  "src": "b6e6de2814",
+  "text": "Adiciona o espírito nacional §Y$PUSSR_scientific_programming$§!:\nVelocidade de pesquisa: §G+5%§!, mais §G+1%§! por Academia de Ciências Nacional e §G+3%§! por centro de computação\nDesbloqueia o projeto especial \"§Y$PUSSR_sp_computing_centre$§!\""
  },
  "PUSSR_sp_computing_centre_desc": {
   "src": "6e6f1c6d4c",
@@ -1270,6 +1270,10 @@
  "PUSSR_postindustrial_megalopolis": {
   "src": "636ade4c54",
   "text": "Megalópole pós-industrial"
+ },
+ "PUSSR_scientific_programming_desc": {
+  "src": "7136357944",
+  "text": "Programas em FORTRAN fazem os cálculos de engenheiros e cientistas. Recalculado uma vez por dia."
  },
  "PUSSR_science_infrastructure": {
   "src": "ced0f09323",
