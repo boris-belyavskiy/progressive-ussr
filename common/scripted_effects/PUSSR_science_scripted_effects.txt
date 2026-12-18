@@ -78,10 +78,10 @@ PUSSR_science_update_effect = {
 		divide_variable = { PUSSR_sci_energy = num_of_controlled_factories }
 	}
 
-	# the 125% of a park and a computing centre in one state: the centre gives 7.5% from the building,
-	# a quarter of it (1.875%) is added here
+	# the 125% of a park and a computing centre in one state: the centre gives 15% from the building,
+	# a quarter of it (3.75%) is added here
 	set_variable = { PUSSR_sci_sp_speed = t_pairs }
-	multiply_variable = { PUSSR_sci_sp_speed = 1.875 }
+	multiply_variable = { PUSSR_sci_sp_speed = 3.75 }
 	divide_variable = { PUSSR_sci_sp_speed = 100 }
 	add_to_variable = { PUSSR_sci_sp_speed = PUSSR_t_sp_boost } # test hook: projects faster in a test (0 in a game)
 
