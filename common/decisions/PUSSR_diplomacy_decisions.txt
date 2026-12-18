@@ -254,7 +254,7 @@ PUSSR_comintern_category = {
 	# click on the map (Boris: "the choice of the state is the choice of the decision, its cost is the cost of the
 	# choice"); 50 political power, 30 days; then the Soviet Union claims the state; again 14 days after the end
 	PUSSR_ci_security_revision = {
-		icon = generic_prepare_civil_war
+		icon = generic_operation # the author, 18.12.2026: the claim must not look like the marks of the weapons
 		allowed = { original_tag = SOV }
 
 		state_target = yes
@@ -303,7 +303,7 @@ PUSSR_comintern_category = {
 	# "Revision: a claim on <state>" in the list of decisions while the revision runs (the author, 18.12.2026): the
 	# decision itself is an icon of the map only. A mission that does nothing; it goes with the flag "one at a time"
 	PUSSR_ci_revision_mission = {
-		icon = generic_prepare_civil_war
+		icon = generic_operation # as the revision
 		allowed = { original_tag = SOV }
 
 		activation = { always = no }
