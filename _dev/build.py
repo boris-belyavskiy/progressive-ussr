@@ -1604,6 +1604,10 @@ def gen_gfx():
                      '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_category_comintern.dds"\n\t}')
     decisions.append('\tspriteType = {\n\t\tname = "GFX_decision_cat_picture_PUSSR_comintern"\n'
                      '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds"\n\t}')
+    # the icons of the peoples on the map (pictures: _dev/make_icons.py, people_icons)
+    for m in DP.MARKS:
+        decisions.append(f'\tspriteType = {{\n\t\tname = "GFX_decision_PUSSR_people_{m}"\n'
+                         f'\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_people_{m}.dds"\n\t}}')
     for look in ID.LOOKS:
         portraits.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_PUSSR_hero_{look}"\n'
                          f'\t\ttexturefile = "gfx/leaders/SOV/Portrait_PUSSR_hero_{look}.dds"\n\t}}\n'
@@ -2260,6 +2264,7 @@ def main():
     own['common/decisions/PUSSR_diplomacy_generated_decisions.txt'] = DP.gen_decisions()
     own['common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt'] = DP.gen_categories()
     own['common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt'] = DP.gen_scripted_gui()
+    own['common/scripted_effects/PUSSR_diplomacy_generated_effects.txt'] = DP.gen_effects()
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)
         parse(read(os.path.join(MOD, rel)))

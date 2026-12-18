@@ -365,6 +365,43 @@ def comintern_category_icon(game):
     save_dds(canvas, os.path.join(MOD, 'gfx', 'interface', 'decisions', 'PUSSR_decision_category_comintern.dds'))
 
 
+def people_icons(game):
+    """The icons of the peoples on the map (the author, 18.12.2026, variant "V" of the trial sheet): the vanilla picture
+    of industry over three checks of the vanilla garrisons of Spain - green for what has been done, colourless for the
+    rest, no crosses. Every check has its own place (the author): the support, the first delivery of weapons, the second
+    and later ones. PUSSR_decision_people_<support><first><second>, 38x37 as the garrisons."""
+    def load(name):
+        with Image.open(os.path.join(game, 'gfx', 'interface', 'decisions', name + '.dds')) as src:
+            return src.convert('RGBA')
+
+    donor = load('decision_spr_garrison_control_none')  # three green checks under a flag
+    top = 26
+    band = np.array(donor.crop((0, top, donor.width, donor.height)))
+    # only the checks and their dark edge: the foot of the flagpole of the donor is cut off
+    core = (band[..., 1].astype(int) - band[..., 0].astype(int) > 40) & (band[..., 3] > 120)
+    keep = ndimage.binary_dilation(core, structure=np.ones((3, 3), dtype=bool))
+    band[..., 3] = np.where(keep, band[..., 3], 0)
+    columns = np.nonzero(core.any(axis=0))[0]
+    left, third = columns[0], (columns[-1] + 1 - columns[0]) / 3.0
+    grey = band.copy()
+    light = 70 + 0.55 * (band[..., :3] @ np.array((0.299, 0.587, 0.114)))
+    grey[..., :3] = light.clip(0, 255).astype(np.uint8)[..., None]
+
+    picture = load('decision_generic_industry')
+    picture = picture.crop(picture.getchannel('A').getbbox())
+    picture.thumbnail((donor.width - 4, top), Image.Resampling.LANCZOS)
+    for done in ('000', '100', '010', '110', '011', '111'):  # a second delivery comes after a first one
+        marks = grey.copy()
+        for place, green in enumerate(done):
+            if green == '1':
+                a, b = int(round(left + third * place)), int(round(left + third * (place + 1)))
+                marks[:, a:b] = band[:, a:b]
+        canvas = Image.new('RGBA', donor.size, (0, 0, 0, 0))
+        canvas.alpha_composite(picture, ((donor.width - picture.width) // 2, (top - picture.height) // 2))
+        canvas.alpha_composite(Image.fromarray(marks), (0, top))
+        save_dds(canvas, os.path.join(MOD, 'gfx', 'interface', 'decisions', f'PUSSR_decision_people_{done}.dds'))
+
+
 # The photos of the events (the author, 9 December, G-138..143): approved black-and-white pictures dressed as the vanilla
 # report events - warm paper tone, a photo lying a little askew, a soft shadow. interface/PUSSR_events.gfx points to them.
 EVENT_PHOTOS = (
@@ -611,6 +648,7 @@ def main():
     args = ap.parse_args()
     approved_art()
     comintern_category_icon(args.game)
+    people_icons(args.game)
     event_photos(args.game)
     if args.approved_only:
         return

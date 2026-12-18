@@ -137,3 +137,47 @@ PUSSR_ci_int_ready = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# COUNTRY scope: a people. The checks of its icon on the map (the author, 18.12.2026): every check has its own place -
+# the support (PUSSR_ci_sup_applied), the first delivery of weapons, the second and later ones (PUSSR_ci_arms_sent). The
+# name says which places are green: 100 - the support only, 011 - two deliveries and no support
+# ---------------------------------------------------------------------------
+PUSSR_ci_nat_marks_000 = {
+	NOT = { check_variable = { PUSSR_ci_sup_applied = 1 } }
+	NOT = { check_variable = { PUSSR_ci_arms_sent > 0 } }
+}
+PUSSR_ci_nat_marks_100 = {
+	check_variable = { PUSSR_ci_sup_applied = 1 }
+	NOT = { check_variable = { PUSSR_ci_arms_sent > 0 } }
+}
+PUSSR_ci_nat_marks_010 = {
+	NOT = { check_variable = { PUSSR_ci_sup_applied = 1 } }
+	check_variable = { PUSSR_ci_arms_sent = 1 }
+}
+PUSSR_ci_nat_marks_110 = {
+	check_variable = { PUSSR_ci_sup_applied = 1 }
+	check_variable = { PUSSR_ci_arms_sent = 1 }
+}
+PUSSR_ci_nat_marks_011 = {
+	NOT = { check_variable = { PUSSR_ci_sup_applied = 1 } }
+	check_variable = { PUSSR_ci_arms_sent > 1 }
+}
+PUSSR_ci_nat_marks_111 = {
+	check_variable = { PUSSR_ci_sup_applied = 1 }
+	check_variable = { PUSSR_ci_arms_sent > 1 }
+}
+
+# STATE scope: the state is in the country of the covert slot whose button was pressed (PUSSR_ci_pick_slot 4 or 5)
+PUSSR_ci_state_in_pick_slot = {
+	OR = {
+		AND = {
+			SOV = { check_variable = { PUSSR_ci_pick_slot = 4 } }
+			owner = { is_in_array = { array = SOV.PUSSR_ci_c1 value = THIS } }
+		}
+		AND = {
+			SOV = { check_variable = { PUSSR_ci_pick_slot = 5 } }
+			owner = { is_in_array = { array = SOV.PUSSR_ci_c2 value = THIS } }
+		}
+	}
+}

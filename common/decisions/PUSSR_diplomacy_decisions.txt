@@ -8,7 +8,8 @@
 # PUSSR_ci_security are rebuilt from them).
 # - PUSSR_ci_pick_<kind>: the choice of a country on the map (1b-c, 15). They stand on the capital of every country
 #   (state targets, the permanent array PUSSR_ci_capitals) while the choice is on (the button of a window); 25 political
-#   power. PUSSR_ci_pick_nation: the choice of a people (a state, PUSSR_ci_nat_states), free.
+#   power. The choice of a people and the icons of the running operations are copies made by
+#   _dev/src/PUSSR_diplomacy.py (PUSSR_ci_pick_nation_<n>, PUSSR_ci_op_marker_<n>), in the generated file.
 # - the targets of the decisions on a country are the permanent arrays PUSSR_ci_countries and PUSSR_ci_nations (the game
 #   refreshes the targets of a decision once a day); what a block shows is a condition of `visible`. A country with a
 #   decision of the kind of its slot running on it (the flags PUSSR_ci_busy_*, the count PUSSR_ci_run of a people) cannot be
@@ -108,117 +109,6 @@ PUSSR_comintern_category = {
 
 		complete_effect = {
 			FROM.owner = { PUSSR_ci_add_security_effect = yes }
-		}
-
-		ai_will_do = { factor = 0 }
-	}
-
-
-	# ---- the choice of a people on the map (the author, 9 December, slide 22): a state of the people with the largest
-	# population in the country of the covert slot (PUSSR_ci_refresh_nat_states_effect), free; the people takes the small
-	# slot of the button that was pressed, the effect of the decisions then goes to all its states in that country
-	PUSSR_ci_pick_nation = {
-		icon = generic_nationalism
-		allowed = { original_tag = SOV }
-
-		state_target = yes
-		target_array = SOV.PUSSR_ci_nat_states
-		target_root_trigger = { has_completed_focus = PUSSR_comintern }
-		on_map_mode = map_only
-
-		visible = {
-			has_country_flag = PUSSR_ci_picking_nation
-			hidden_trigger = {
-				FROM = { PUSSR_ci_nat_state_pickable = yes }
-			}
-		}
-
-		complete_effect = {
-			FROM = {
-				var:PUSSR_ci_nat_of = { PUSSR_ci_add_nation_effect = yes }
-			}
-		}
-
-		ai_will_do = { factor = 0 }
-	}
-
-	# ---- the marks of our operations among the peoples (the author, 18.12.2026): icons of the map that can never be
-	# taken, as the vanilla FIN_weapon_caches. One icon for both (the author): a preparation runs, our push is felt or
-	# the weapons wait. No numbers on the icon: everything is in the tooltip
-	PUSSR_ci_rm_marker = {
-		icon = generic_ignite_civil_war
-		allowed = { original_tag = SOV }
-
-		state_target = yes
-		target_array = SOV.PUSSR_ci_rm_states
-		target_root_trigger = { tag = SOV has_completed_focus = PUSSR_comintern }
-		on_map_mode = map_only
-
-		visible = {
-			hidden_trigger = {
-				FROM = {
-					has_variable = PUSSR_ci_rm_nat
-					NOT = { is_core_of = OWNER }
-					NOT = { is_owned_by = SOV }
-					OR = {
-						has_state_flag = PUSSR_ci_rm_run_support
-						has_state_flag = PUSSR_ci_rm_run_arms
-						has_state_flag = PUSSR_ci_rm_push
-						var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
-					}
-				}
-			}
-		}
-		# the lines of the tooltip; the last one is never true
-		available = {
-			if = {
-				limit = { hidden_trigger = { FROM = { has_state_flag = PUSSR_ci_rm_run_support } } }
-				custom_trigger_tooltip = {
-					tooltip = PUSSR_ci_rm_run_support_tt
-					always = yes
-				}
-			}
-			if = {
-				limit = { hidden_trigger = { FROM = { has_state_flag = PUSSR_ci_rm_run_arms } } }
-				custom_trigger_tooltip = {
-					tooltip = PUSSR_ci_rm_run_arms_tt
-					always = yes
-				}
-			}
-			if = {
-				limit = {
-					hidden_trigger = {
-						FROM = {
-							NOT = { has_state_flag = PUSSR_ci_rm_run_support }
-							NOT = { has_state_flag = PUSSR_ci_rm_run_arms }
-							NOT = { has_state_flag = PUSSR_ci_rm_push }
-						}
-					}
-				}
-				custom_trigger_tooltip = {
-					tooltip = PUSSR_ci_rm_calm_tt
-					always = yes
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = PUSSR_ci_rm_resistance_tt
-				always = yes
-			}
-			if = {
-				limit = { hidden_trigger = { FROM = { check_variable = { PUSSR_ci_rm_inf > 0 } } } }
-				custom_trigger_tooltip = {
-					tooltip = PUSSR_ci_rm_arms_tt
-					always = yes
-				}
-			}
-			if = {
-				limit = { hidden_trigger = { FROM = { var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } } } } }
-				custom_trigger_tooltip = {
-					tooltip = PUSSR_ci_rm_arms_waiting_tt
-					always = yes
-				}
-			}
-			hidden_trigger = { always = no }
 		}
 
 		ai_will_do = { factor = 0 }

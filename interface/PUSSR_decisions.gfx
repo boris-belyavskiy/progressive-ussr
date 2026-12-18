@@ -16,6 +16,30 @@ spriteTypes = {
 		texturefile = "gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds"
 	}
 	spriteType = {
+		name = "GFX_decision_PUSSR_people_000"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_people_000.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_PUSSR_people_100"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_people_100.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_PUSSR_people_010"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_people_010.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_PUSSR_people_110"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_people_110.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_PUSSR_people_011"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_people_011.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_PUSSR_people_111"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_people_111.dds"
+	}
+	spriteType = {
 		name = "GFX_decision_PUSSR_place_hq_male"
 		texturefile = "gfx/interface/decisions/PUSSR_decision_place_hq_male.dds"
 	}

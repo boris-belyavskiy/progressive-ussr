@@ -282,17 +282,14 @@ SECTIONS = [
                                                                                                         'appear on '
                                                                                                         'the map '
                                                                                                         'in a day'),
-        ('PUSSR_ci_picking_nation_hint', 'Щёлкните на карте по региону нужного народа.',
-         'On the map, click a state of the people you want.'),
+        ('PUSSR_ci_picking_nation_hint', 'Щёлкните на карте по значку нужного народа.',
+         'On the map, click the icon of the people you want.'),
         ('PUSSR_ci_nation_flag_tt', '§Y[THIS.GetName]§!\nЩёлкните, чтобы сменить цель поддержки',
          '§Y[THIS.GetName]§!\nClick to change the target of support'),
         ('PUSSR_ci_stat_compliance', 'Подчинение: §Y[?THIS.PUSSR_ci_nat_comp|0]%§!',
          'Compliance: §Y[?THIS.PUSSR_ci_nat_comp|0]%§!'),
         ('PUSSR_ci_stat_people_resistance', 'Сопротивление: §Y[?THIS.PUSSR_ci_nat_res|0]%§!',
          'Resistance: §Y[?THIS.PUSSR_ci_nat_res|0]%§!'),
-        ('PUSSR_ci_pick_nation', 'Выбрать народ', 'Choose a People'),
-        ('PUSSR_ci_pick_nation_desc', 'Народ этого региона встанет в слот поддержки.',
-         'The people of this state will take the support slot.'),
         # the repeat of the decisions (a variable of the target, not a counter of the copy)
         # 13 December, 8-1: 7 days, and the days left (PUSSR_ci_left_support, the same form as PUSSR_ci_wait_*_tt)
         ('PUSSR_ci_support_cd_tt',
@@ -339,23 +336,28 @@ SECTIONS = [
         ('PUSSR_ci_pick_security_desc',
          'Страна §Y[FROM.Owner.GetNameDef]§! встанет в слот укрепления безопасности.',
          '§Y[FROM.Owner.GetNameDef]§! will take the Strengthening Security slot.'),
-        # the marks of our operations on the map (the author, 18.12.2026): FROM is the state
-        ('PUSSR_ci_rm_marker', '[FROM.GetName]: сопротивление ([?FROM.PUSSR_ci_rm_nat.GetName])',
-         '[FROM.GetName]: Resistance ([?FROM.PUSSR_ci_rm_nat.GetName])'),
-        ('PUSSR_ci_rm_marker_desc', 'Здесь идёт наша тайная операция.', 'Our covert operation is at work here.'),
+        # the tooltips of the icons of the peoples on the map (the author, 18.12.2026)
+        ('PUSSR_ci_rm_sup_tt', 'Сопротивление поднято', 'The resistance has been raised'),
+        # the choice of a people: the name and the description of every copy refer to these two
+        ('PUSSR_ci_pick_nation', 'Выбрать народ', 'Choose a People'),
+        ('PUSSR_ci_pick_nation_desc', 'Народ этого региона встанет в слот поддержки.',
+         'The people of this state will take the support slot.'),
+        # the words of the copies (the icons of the peoples)
+        ('PUSSR_ci_rm_operation', 'Наша операция', 'Our Operation'),
+        ('PUSSR_ci_rm_operation_desc', 'Обведены регионы, на которые действует наша тайная операция.',
+         'The outlined states are those our covert operation acts on.'),
+        ('PUSSR_ci_rm_deliveries', 'Поставок оружия', 'Deliveries of weapons'),
+        ('PUSSR_ci_rm_res_avg', 'Сопротивление (в среднем)', 'Resistance (average)'),
+        ('PUSSR_ci_rm_res_target', 'цель сопротивления', 'resistance target'),
+        ('PUSSR_ci_rm_sent', 'Отправлено', 'Sent'),
+        ('PUSSR_ci_rm_w_inf', 'винтовки', 'rifles'),
+        ('PUSSR_ci_rm_w_sup', 'дополнительное оснащение', 'support equipment'),
+        ('PUSSR_ci_rm_w_art', 'артиллерия', 'artillery'),
+        ('PUSSR_ci_rm_w_mot', 'грузовики', 'trucks'),
+        ('PUSSR_ci_rm_w_trn', 'поезда', 'trains'),
         ('PUSSR_ci_rm_run_support_tt', 'Идёт подготовка: поддержка национального сопротивления',
          'Being prepared: support for the national resistance'),
         ('PUSSR_ci_rm_run_arms_tt', 'Идёт подготовка: поставка оружия', 'Being prepared: a delivery of weapons'),
-        ('PUSSR_ci_rm_resistance_tt',
-         'Сопротивление: §Y[?FROM.resistance|0]%§!, цель сопротивления: §Y[?FROM.resistance_target|0]%§!',
-         'Resistance: §Y[?FROM.resistance|0]%§!, resistance target: §Y[?FROM.resistance_target|0]%§!'),
-        ('PUSSR_ci_rm_arms_tt',
-         'Отправлено оружия: §Y[?FROM.PUSSR_ci_rm_inf|0]§! винтовок, §Y[?FROM.PUSSR_ci_rm_sup|0]§! единиц '
-         'дополнительного оснащения, §Y[?FROM.PUSSR_ci_rm_art|0]§! артиллерии, §Y[?FROM.PUSSR_ci_rm_mot|0]§! '
-         'грузовиков и §Y[?FROM.PUSSR_ci_rm_trn|0]§! поездов',
-         'Weapons sent: §Y[?FROM.PUSSR_ci_rm_inf|0]§! rifles, §Y[?FROM.PUSSR_ci_rm_sup|0]§! support equipment, '
-         '§Y[?FROM.PUSSR_ci_rm_art|0]§! artillery, §Y[?FROM.PUSSR_ci_rm_mot|0]§! trucks and '
-         '§Y[?FROM.PUSSR_ci_rm_trn|0]§! trains'),
         ('PUSSR_ci_rm_arms_waiting_tt', 'Оружие ждёт восстания', 'The weapons are waiting for the uprising'),
         ('PUSSR_ci_rm_calm_tt', 'Сопротивление вернулось к норме', 'The resistance is back to normal'),
         # the line of the running revision in the list of decisions
@@ -879,3 +881,28 @@ for _key, _kind, _num, _ru, _en, _prio in DP.SLOTS:
         _SLOT_ROWS.append((f'PUSSR_ci_{_name}_category', _ru, _en))
         _SLOT_ROWS.append((f'PUSSR_ci_{_name}_category_desc', '', ''))
 SECTIONS.append(('Slots of the Comintern', _SLOT_ROWS))
+
+# The icons of the peoples on the map: a copy for every number of a list (PUSSR_diplomacy.py), so every copy has its texts
+_PEOPLE_ROWS = []
+
+
+def _same(key, text):
+    """A copy: the same references in both languages, so there is nothing to translate."""
+    _PEOPLE_ROWS.append((key, text, text))
+
+
+for _i in range(DP.CAND_MAX):
+    _c = f'SOV.PUSSR_ci_cand_{_i}'
+    _same(f'PUSSR_ci_pick_nation_{_i}', f'$PUSSR_ci_pick_nation$: [?{_c}.GetName]')
+    _same(f'PUSSR_ci_pick_nation_{_i}_desc', '$PUSSR_ci_pick_nation_desc$')
+    _same(f'PUSSR_ci_cand_arms_tt_{_i}', f'$PUSSR_ci_rm_deliveries$: §Y[?{_c}.PUSSR_ci_arms_sent|0]§!')
+for _i in range(DP.OP_MAX):
+    _o = f'SOV.PUSSR_ci_op_{_i}'
+    _same(f'PUSSR_ci_op_marker_{_i}', f'$PUSSR_ci_rm_operation$: [?{_o}.GetName]')
+    _same(f'PUSSR_ci_op_marker_{_i}_desc', '$PUSSR_ci_rm_operation_desc$')
+    _same(f'PUSSR_ci_op_res_tt_{_i}',
+          f'$PUSSR_ci_rm_res_avg$: §Y[?{_o}.PUSSR_ci_op_res|0]%§!, $PUSSR_ci_rm_res_target$: §Y[?{_o}.PUSSR_ci_op_tgt|0]%§!')
+    _same(f'PUSSR_ci_op_arms_tt_{_i}',
+          '$PUSSR_ci_rm_sent$: ' + ', '.join(f'$PUSSR_ci_rm_w_{_w}$ §Y[?{_o}.PUSSR_ci_op_{_w}|0]§!'
+                                            for _w in ('inf', 'sup', 'art', 'mot', 'trn')))
+SECTIONS.append(('Icons of the peoples on the map', _PEOPLE_ROWS))

@@ -1061,3 +1061,6370 @@ PUSSR_ci_c2_category = {
 		ai_will_do = { factor = 0 }
 	}
 }
+
+# The icons of the peoples on the map (PUSSR_diplomacy.py): the choice of a people, then the running operations.
+PUSSR_comintern_category = {
+	PUSSR_ci_pick_nation_0 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_0
+				var:PUSSR_ci_cand_0 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_0
+				var:PUSSR_ci_cand_0 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_0
+				var:PUSSR_ci_cand_0 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_0
+				var:PUSSR_ci_cand_0 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_0
+				var:PUSSR_ci_cand_0 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_0
+				var:PUSSR_ci_cand_0 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 0 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_0 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_0 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_0 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_0
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_0 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_1 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_1
+				var:PUSSR_ci_cand_1 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_1
+				var:PUSSR_ci_cand_1 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_1
+				var:PUSSR_ci_cand_1 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_1
+				var:PUSSR_ci_cand_1 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_1
+				var:PUSSR_ci_cand_1 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_1
+				var:PUSSR_ci_cand_1 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 1 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_1 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_1 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_1 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_1
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_1 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_2 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_2
+				var:PUSSR_ci_cand_2 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_2
+				var:PUSSR_ci_cand_2 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_2
+				var:PUSSR_ci_cand_2 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_2
+				var:PUSSR_ci_cand_2 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_2
+				var:PUSSR_ci_cand_2 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_2
+				var:PUSSR_ci_cand_2 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 2 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_2 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_2 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_2 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_2
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_2 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_3 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_3
+				var:PUSSR_ci_cand_3 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_3
+				var:PUSSR_ci_cand_3 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_3
+				var:PUSSR_ci_cand_3 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_3
+				var:PUSSR_ci_cand_3 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_3
+				var:PUSSR_ci_cand_3 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_3
+				var:PUSSR_ci_cand_3 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 3 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_3 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_3 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_3 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_3
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_3 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_4 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_4
+				var:PUSSR_ci_cand_4 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_4
+				var:PUSSR_ci_cand_4 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_4
+				var:PUSSR_ci_cand_4 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_4
+				var:PUSSR_ci_cand_4 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_4
+				var:PUSSR_ci_cand_4 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_4
+				var:PUSSR_ci_cand_4 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 4 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_4 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_4 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_4 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_4
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_4 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_5 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_5
+				var:PUSSR_ci_cand_5 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_5
+				var:PUSSR_ci_cand_5 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_5
+				var:PUSSR_ci_cand_5 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_5
+				var:PUSSR_ci_cand_5 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_5
+				var:PUSSR_ci_cand_5 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_5
+				var:PUSSR_ci_cand_5 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 5 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_5 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_5 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_5 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_5
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_5 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_6 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_6
+				var:PUSSR_ci_cand_6 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_6
+				var:PUSSR_ci_cand_6 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_6
+				var:PUSSR_ci_cand_6 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_6
+				var:PUSSR_ci_cand_6 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_6
+				var:PUSSR_ci_cand_6 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_6
+				var:PUSSR_ci_cand_6 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 6 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_6 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_6 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_6 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_6
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_6 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_7 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_7
+				var:PUSSR_ci_cand_7 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_7
+				var:PUSSR_ci_cand_7 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_7
+				var:PUSSR_ci_cand_7 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_7
+				var:PUSSR_ci_cand_7 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_7
+				var:PUSSR_ci_cand_7 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_7
+				var:PUSSR_ci_cand_7 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 7 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_7 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_7 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_7 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_7
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_7 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_8 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_8
+				var:PUSSR_ci_cand_8 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_8
+				var:PUSSR_ci_cand_8 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_8
+				var:PUSSR_ci_cand_8 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_8
+				var:PUSSR_ci_cand_8 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_8
+				var:PUSSR_ci_cand_8 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_8
+				var:PUSSR_ci_cand_8 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 8 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_8 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_8 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_8 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_8
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_8 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_9 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_9
+				var:PUSSR_ci_cand_9 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_9
+				var:PUSSR_ci_cand_9 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_9
+				var:PUSSR_ci_cand_9 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_9
+				var:PUSSR_ci_cand_9 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_9
+				var:PUSSR_ci_cand_9 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_9
+				var:PUSSR_ci_cand_9 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 9 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_9 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_9 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_9 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_9
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_9 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_10 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_10
+				var:PUSSR_ci_cand_10 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_10
+				var:PUSSR_ci_cand_10 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_10
+				var:PUSSR_ci_cand_10 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_10
+				var:PUSSR_ci_cand_10 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_10
+				var:PUSSR_ci_cand_10 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_10
+				var:PUSSR_ci_cand_10 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 10 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_10 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_10 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_10 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_10
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_10 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_11 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_11
+				var:PUSSR_ci_cand_11 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_11
+				var:PUSSR_ci_cand_11 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_11
+				var:PUSSR_ci_cand_11 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_11
+				var:PUSSR_ci_cand_11 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_11
+				var:PUSSR_ci_cand_11 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_11
+				var:PUSSR_ci_cand_11 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 11 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_11 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_11 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_11 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_11
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_11 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_12 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_12
+				var:PUSSR_ci_cand_12 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_12
+				var:PUSSR_ci_cand_12 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_12
+				var:PUSSR_ci_cand_12 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_12
+				var:PUSSR_ci_cand_12 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_12
+				var:PUSSR_ci_cand_12 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_12
+				var:PUSSR_ci_cand_12 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 12 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_12 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_12 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_12 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_12
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_12 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_13 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_13
+				var:PUSSR_ci_cand_13 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_13
+				var:PUSSR_ci_cand_13 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_13
+				var:PUSSR_ci_cand_13 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_13
+				var:PUSSR_ci_cand_13 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_13
+				var:PUSSR_ci_cand_13 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_13
+				var:PUSSR_ci_cand_13 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 13 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_13 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_13 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_13 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_13
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_13 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_14 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_14
+				var:PUSSR_ci_cand_14 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_14
+				var:PUSSR_ci_cand_14 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_14
+				var:PUSSR_ci_cand_14 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_14
+				var:PUSSR_ci_cand_14 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_14
+				var:PUSSR_ci_cand_14 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_14
+				var:PUSSR_ci_cand_14 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 14 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_14 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_14 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_14 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_14
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_14 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_15 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_15
+				var:PUSSR_ci_cand_15 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_15
+				var:PUSSR_ci_cand_15 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_15
+				var:PUSSR_ci_cand_15 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_15
+				var:PUSSR_ci_cand_15 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_15
+				var:PUSSR_ci_cand_15 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_15
+				var:PUSSR_ci_cand_15 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 15 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_15 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_15 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_15 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_15
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_15 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_16 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_16
+				var:PUSSR_ci_cand_16 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_16
+				var:PUSSR_ci_cand_16 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_16
+				var:PUSSR_ci_cand_16 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_16
+				var:PUSSR_ci_cand_16 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_16
+				var:PUSSR_ci_cand_16 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_16
+				var:PUSSR_ci_cand_16 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 16 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_16 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_16 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_16 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_16
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_16 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_17 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_17
+				var:PUSSR_ci_cand_17 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_17
+				var:PUSSR_ci_cand_17 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_17
+				var:PUSSR_ci_cand_17 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_17
+				var:PUSSR_ci_cand_17 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_17
+				var:PUSSR_ci_cand_17 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_17
+				var:PUSSR_ci_cand_17 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 17 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_17 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_17 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_17 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_17
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_17 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_18 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_18
+				var:PUSSR_ci_cand_18 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_18
+				var:PUSSR_ci_cand_18 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_18
+				var:PUSSR_ci_cand_18 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_18
+				var:PUSSR_ci_cand_18 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_18
+				var:PUSSR_ci_cand_18 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_18
+				var:PUSSR_ci_cand_18 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 18 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_18 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_18 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_18 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_18
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_18 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_19 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_19
+				var:PUSSR_ci_cand_19 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_19
+				var:PUSSR_ci_cand_19 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_19
+				var:PUSSR_ci_cand_19 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_19
+				var:PUSSR_ci_cand_19 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_19
+				var:PUSSR_ci_cand_19 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_19
+				var:PUSSR_ci_cand_19 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 19 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_19 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_19 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_19 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_19
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_19 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_20 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_20
+				var:PUSSR_ci_cand_20 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_20
+				var:PUSSR_ci_cand_20 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_20
+				var:PUSSR_ci_cand_20 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_20
+				var:PUSSR_ci_cand_20 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_20
+				var:PUSSR_ci_cand_20 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_20
+				var:PUSSR_ci_cand_20 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 20 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_20 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_20 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_20 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_20
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_20 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_21 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_21
+				var:PUSSR_ci_cand_21 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_21
+				var:PUSSR_ci_cand_21 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_21
+				var:PUSSR_ci_cand_21 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_21
+				var:PUSSR_ci_cand_21 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_21
+				var:PUSSR_ci_cand_21 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_21
+				var:PUSSR_ci_cand_21 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 21 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_21 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_21 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_21 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_21
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_21 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_22 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_22
+				var:PUSSR_ci_cand_22 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_22
+				var:PUSSR_ci_cand_22 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_22
+				var:PUSSR_ci_cand_22 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_22
+				var:PUSSR_ci_cand_22 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_22
+				var:PUSSR_ci_cand_22 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_22
+				var:PUSSR_ci_cand_22 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 22 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_22 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_22 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_22 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_22
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_22 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_23 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_23
+				var:PUSSR_ci_cand_23 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_23
+				var:PUSSR_ci_cand_23 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_23
+				var:PUSSR_ci_cand_23 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_23
+				var:PUSSR_ci_cand_23 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_23
+				var:PUSSR_ci_cand_23 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_23
+				var:PUSSR_ci_cand_23 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 23 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_23 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_23 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_23 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_23
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_23 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_24 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_24
+				var:PUSSR_ci_cand_24 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_24
+				var:PUSSR_ci_cand_24 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_24
+				var:PUSSR_ci_cand_24 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_24
+				var:PUSSR_ci_cand_24 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_24
+				var:PUSSR_ci_cand_24 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_24
+				var:PUSSR_ci_cand_24 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 24 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_24 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_24 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_24 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_24
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_24 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_25 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_25
+				var:PUSSR_ci_cand_25 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_25
+				var:PUSSR_ci_cand_25 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_25
+				var:PUSSR_ci_cand_25 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_25
+				var:PUSSR_ci_cand_25 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_25
+				var:PUSSR_ci_cand_25 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_25
+				var:PUSSR_ci_cand_25 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 25 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_25 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_25 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_25 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_25
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_25 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_26 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_26
+				var:PUSSR_ci_cand_26 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_26
+				var:PUSSR_ci_cand_26 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_26
+				var:PUSSR_ci_cand_26 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_26
+				var:PUSSR_ci_cand_26 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_26
+				var:PUSSR_ci_cand_26 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_26
+				var:PUSSR_ci_cand_26 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 26 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_26 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_26 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_26 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_26
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_26 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_27 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_27
+				var:PUSSR_ci_cand_27 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_27
+				var:PUSSR_ci_cand_27 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_27
+				var:PUSSR_ci_cand_27 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_27
+				var:PUSSR_ci_cand_27 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_27
+				var:PUSSR_ci_cand_27 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_27
+				var:PUSSR_ci_cand_27 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 27 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_27 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_27 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_27 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_27
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_27 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_28 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_28
+				var:PUSSR_ci_cand_28 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_28
+				var:PUSSR_ci_cand_28 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_28
+				var:PUSSR_ci_cand_28 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_28
+				var:PUSSR_ci_cand_28 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_28
+				var:PUSSR_ci_cand_28 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_28
+				var:PUSSR_ci_cand_28 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 28 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_28 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_28 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_28 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_28
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_28 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_29 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_29
+				var:PUSSR_ci_cand_29 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_29
+				var:PUSSR_ci_cand_29 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_29
+				var:PUSSR_ci_cand_29 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_29
+				var:PUSSR_ci_cand_29 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_29
+				var:PUSSR_ci_cand_29 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_29
+				var:PUSSR_ci_cand_29 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 29 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_29 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_29 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_29 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_29
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_29 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_30 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_30
+				var:PUSSR_ci_cand_30 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_30
+				var:PUSSR_ci_cand_30 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_30
+				var:PUSSR_ci_cand_30 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_30
+				var:PUSSR_ci_cand_30 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_30
+				var:PUSSR_ci_cand_30 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_30
+				var:PUSSR_ci_cand_30 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 30 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_30 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_30 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_30 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_30
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_30 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_31 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_31
+				var:PUSSR_ci_cand_31 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_31
+				var:PUSSR_ci_cand_31 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_31
+				var:PUSSR_ci_cand_31 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_31
+				var:PUSSR_ci_cand_31 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_31
+				var:PUSSR_ci_cand_31 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_31
+				var:PUSSR_ci_cand_31 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 31 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_31 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_31 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_31 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_31
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_31 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_32 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_32
+				var:PUSSR_ci_cand_32 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_32
+				var:PUSSR_ci_cand_32 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_32
+				var:PUSSR_ci_cand_32 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_32
+				var:PUSSR_ci_cand_32 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_32
+				var:PUSSR_ci_cand_32 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_32
+				var:PUSSR_ci_cand_32 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 32 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_32 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_32 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_32 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_32
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_32 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_33 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_33
+				var:PUSSR_ci_cand_33 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_33
+				var:PUSSR_ci_cand_33 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_33
+				var:PUSSR_ci_cand_33 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_33
+				var:PUSSR_ci_cand_33 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_33
+				var:PUSSR_ci_cand_33 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_33
+				var:PUSSR_ci_cand_33 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 33 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_33 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_33 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_33 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_33
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_33 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_34 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_34
+				var:PUSSR_ci_cand_34 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_34
+				var:PUSSR_ci_cand_34 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_34
+				var:PUSSR_ci_cand_34 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_34
+				var:PUSSR_ci_cand_34 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_34
+				var:PUSSR_ci_cand_34 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_34
+				var:PUSSR_ci_cand_34 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 34 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_34 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_34 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_34 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_34
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_34 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_35 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_35
+				var:PUSSR_ci_cand_35 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_35
+				var:PUSSR_ci_cand_35 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_35
+				var:PUSSR_ci_cand_35 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_35
+				var:PUSSR_ci_cand_35 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_35
+				var:PUSSR_ci_cand_35 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_35
+				var:PUSSR_ci_cand_35 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 35 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_35 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_35 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_35 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_35
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_35 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_36 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_36
+				var:PUSSR_ci_cand_36 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_36
+				var:PUSSR_ci_cand_36 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_36
+				var:PUSSR_ci_cand_36 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_36
+				var:PUSSR_ci_cand_36 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_36
+				var:PUSSR_ci_cand_36 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_36
+				var:PUSSR_ci_cand_36 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 36 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_36 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_36 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_36 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_36
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_36 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_37 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_37
+				var:PUSSR_ci_cand_37 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_37
+				var:PUSSR_ci_cand_37 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_37
+				var:PUSSR_ci_cand_37 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_37
+				var:PUSSR_ci_cand_37 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_37
+				var:PUSSR_ci_cand_37 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_37
+				var:PUSSR_ci_cand_37 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 37 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_37 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_37 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_37 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_37
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_37 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_38 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_38
+				var:PUSSR_ci_cand_38 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_38
+				var:PUSSR_ci_cand_38 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_38
+				var:PUSSR_ci_cand_38 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_38
+				var:PUSSR_ci_cand_38 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_38
+				var:PUSSR_ci_cand_38 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_38
+				var:PUSSR_ci_cand_38 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 38 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_38 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_38 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_38 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_38
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_38 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_39 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_39
+				var:PUSSR_ci_cand_39 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_39
+				var:PUSSR_ci_cand_39 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_39
+				var:PUSSR_ci_cand_39 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_39
+				var:PUSSR_ci_cand_39 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_39
+				var:PUSSR_ci_cand_39 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_39
+				var:PUSSR_ci_cand_39 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 39 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_39 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_39 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_39 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_39
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_39 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_40 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_40
+				var:PUSSR_ci_cand_40 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_40
+				var:PUSSR_ci_cand_40 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_40
+				var:PUSSR_ci_cand_40 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_40
+				var:PUSSR_ci_cand_40 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_40
+				var:PUSSR_ci_cand_40 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_40
+				var:PUSSR_ci_cand_40 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 40 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_40 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_40 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_40 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_40
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_40 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_41 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_41
+				var:PUSSR_ci_cand_41 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_41
+				var:PUSSR_ci_cand_41 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_41
+				var:PUSSR_ci_cand_41 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_41
+				var:PUSSR_ci_cand_41 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_41
+				var:PUSSR_ci_cand_41 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_41
+				var:PUSSR_ci_cand_41 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 41 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_41 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_41 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_41 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_41
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_41 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_42 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_42
+				var:PUSSR_ci_cand_42 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_42
+				var:PUSSR_ci_cand_42 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_42
+				var:PUSSR_ci_cand_42 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_42
+				var:PUSSR_ci_cand_42 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_42
+				var:PUSSR_ci_cand_42 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_42
+				var:PUSSR_ci_cand_42 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 42 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_42 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_42 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_42 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_42
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_42 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_43 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_43
+				var:PUSSR_ci_cand_43 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_43
+				var:PUSSR_ci_cand_43 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_43
+				var:PUSSR_ci_cand_43 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_43
+				var:PUSSR_ci_cand_43 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_43
+				var:PUSSR_ci_cand_43 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_43
+				var:PUSSR_ci_cand_43 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 43 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_43 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_43 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_43 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_43
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_43 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_44 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_44
+				var:PUSSR_ci_cand_44 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_44
+				var:PUSSR_ci_cand_44 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_44
+				var:PUSSR_ci_cand_44 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_44
+				var:PUSSR_ci_cand_44 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_44
+				var:PUSSR_ci_cand_44 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_44
+				var:PUSSR_ci_cand_44 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 44 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_44 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_44 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_44 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_44
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_44 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_45 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_45
+				var:PUSSR_ci_cand_45 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_45
+				var:PUSSR_ci_cand_45 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_45
+				var:PUSSR_ci_cand_45 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_45
+				var:PUSSR_ci_cand_45 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_45
+				var:PUSSR_ci_cand_45 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_45
+				var:PUSSR_ci_cand_45 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 45 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_45 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_45 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_45 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_45
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_45 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_46 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_46
+				var:PUSSR_ci_cand_46 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_46
+				var:PUSSR_ci_cand_46 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_46
+				var:PUSSR_ci_cand_46 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_46
+				var:PUSSR_ci_cand_46 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_46
+				var:PUSSR_ci_cand_46 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_46
+				var:PUSSR_ci_cand_46 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 46 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_46 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_46 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_46 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_46
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_46 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_47 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_47
+				var:PUSSR_ci_cand_47 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_47
+				var:PUSSR_ci_cand_47 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_47
+				var:PUSSR_ci_cand_47 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_47
+				var:PUSSR_ci_cand_47 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_47
+				var:PUSSR_ci_cand_47 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_47
+				var:PUSSR_ci_cand_47 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 47 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_47 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_47 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_47 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_47
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_47 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_48 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_48
+				var:PUSSR_ci_cand_48 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_48
+				var:PUSSR_ci_cand_48 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_48
+				var:PUSSR_ci_cand_48 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_48
+				var:PUSSR_ci_cand_48 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_48
+				var:PUSSR_ci_cand_48 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_48
+				var:PUSSR_ci_cand_48 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 48 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_48 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_48 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_48 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_48
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_48 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_49 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_49
+				var:PUSSR_ci_cand_49 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_49
+				var:PUSSR_ci_cand_49 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_49
+				var:PUSSR_ci_cand_49 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_49
+				var:PUSSR_ci_cand_49 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_49
+				var:PUSSR_ci_cand_49 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_49
+				var:PUSSR_ci_cand_49 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 49 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_49 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_49 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_49 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_49
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_49 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_50 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_50
+				var:PUSSR_ci_cand_50 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_50
+				var:PUSSR_ci_cand_50 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_50
+				var:PUSSR_ci_cand_50 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_50
+				var:PUSSR_ci_cand_50 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_50
+				var:PUSSR_ci_cand_50 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_50
+				var:PUSSR_ci_cand_50 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 50 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_50 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_50 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_50 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_50
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_50 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_51 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_51
+				var:PUSSR_ci_cand_51 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_51
+				var:PUSSR_ci_cand_51 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_51
+				var:PUSSR_ci_cand_51 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_51
+				var:PUSSR_ci_cand_51 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_51
+				var:PUSSR_ci_cand_51 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_51
+				var:PUSSR_ci_cand_51 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 51 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_51 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_51 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_51 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_51
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_51 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_52 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_52
+				var:PUSSR_ci_cand_52 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_52
+				var:PUSSR_ci_cand_52 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_52
+				var:PUSSR_ci_cand_52 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_52
+				var:PUSSR_ci_cand_52 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_52
+				var:PUSSR_ci_cand_52 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_52
+				var:PUSSR_ci_cand_52 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 52 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_52 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_52 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_52 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_52
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_52 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_53 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_53
+				var:PUSSR_ci_cand_53 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_53
+				var:PUSSR_ci_cand_53 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_53
+				var:PUSSR_ci_cand_53 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_53
+				var:PUSSR_ci_cand_53 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_53
+				var:PUSSR_ci_cand_53 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_53
+				var:PUSSR_ci_cand_53 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 53 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_53 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_53 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_53 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_53
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_53 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_54 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_54
+				var:PUSSR_ci_cand_54 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_54
+				var:PUSSR_ci_cand_54 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_54
+				var:PUSSR_ci_cand_54 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_54
+				var:PUSSR_ci_cand_54 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_54
+				var:PUSSR_ci_cand_54 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_54
+				var:PUSSR_ci_cand_54 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 54 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_54 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_54 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_54 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_54
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_54 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_55 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_55
+				var:PUSSR_ci_cand_55 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_55
+				var:PUSSR_ci_cand_55 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_55
+				var:PUSSR_ci_cand_55 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_55
+				var:PUSSR_ci_cand_55 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_55
+				var:PUSSR_ci_cand_55 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_55
+				var:PUSSR_ci_cand_55 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 55 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_55 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_55 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_55 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_55
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_55 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_56 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_56
+				var:PUSSR_ci_cand_56 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_56
+				var:PUSSR_ci_cand_56 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_56
+				var:PUSSR_ci_cand_56 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_56
+				var:PUSSR_ci_cand_56 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_56
+				var:PUSSR_ci_cand_56 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_56
+				var:PUSSR_ci_cand_56 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 56 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_56 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_56 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_56 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_56
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_56 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_57 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_57
+				var:PUSSR_ci_cand_57 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_57
+				var:PUSSR_ci_cand_57 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_57
+				var:PUSSR_ci_cand_57 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_57
+				var:PUSSR_ci_cand_57 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_57
+				var:PUSSR_ci_cand_57 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_57
+				var:PUSSR_ci_cand_57 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 57 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_57 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_57 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_57 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_57
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_57 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_58 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_58
+				var:PUSSR_ci_cand_58 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_58
+				var:PUSSR_ci_cand_58 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_58
+				var:PUSSR_ci_cand_58 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_58
+				var:PUSSR_ci_cand_58 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_58
+				var:PUSSR_ci_cand_58 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_58
+				var:PUSSR_ci_cand_58 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 58 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_58 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_58 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_58 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_58
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_58 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_pick_nation_59 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_cand_59
+				var:PUSSR_ci_cand_59 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_cand_59
+				var:PUSSR_ci_cand_59 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_cand_59
+				var:PUSSR_ci_cand_59 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_cand_59
+				var:PUSSR_ci_cand_59 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_cand_59
+				var:PUSSR_ci_cand_59 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_cand_59
+				var:PUSSR_ci_cand_59 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			has_country_flag = PUSSR_ci_picking_nation
+			hidden_trigger = { check_variable = { PUSSR_ci_cand_n > 59 } }
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_cand_hl_59 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_59 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_cand_59 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_cand_arms_tt_59
+					always = yes
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = { var:PUSSR_ci_cand_59 = { PUSSR_ci_add_nation_effect = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_0 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_0
+				var:PUSSR_ci_op_0 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_0
+				var:PUSSR_ci_op_0 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_0
+				var:PUSSR_ci_op_0 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_0
+				var:PUSSR_ci_op_0 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_0
+				var:PUSSR_ci_op_0 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_0
+				var:PUSSR_ci_op_0 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 0 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_0 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_0 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_0 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_0 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_0 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_0
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_0 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_0
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_0 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_1 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_1
+				var:PUSSR_ci_op_1 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_1
+				var:PUSSR_ci_op_1 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_1
+				var:PUSSR_ci_op_1 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_1
+				var:PUSSR_ci_op_1 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_1
+				var:PUSSR_ci_op_1 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_1
+				var:PUSSR_ci_op_1 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 1 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_1 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_1 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_1 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_1 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_1 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_1
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_1 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_1
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_1 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_2 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_2
+				var:PUSSR_ci_op_2 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_2
+				var:PUSSR_ci_op_2 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_2
+				var:PUSSR_ci_op_2 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_2
+				var:PUSSR_ci_op_2 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_2
+				var:PUSSR_ci_op_2 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_2
+				var:PUSSR_ci_op_2 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 2 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_2 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_2 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_2 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_2 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_2 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_2
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_2 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_2
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_2 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_3 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_3
+				var:PUSSR_ci_op_3 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_3
+				var:PUSSR_ci_op_3 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_3
+				var:PUSSR_ci_op_3 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_3
+				var:PUSSR_ci_op_3 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_3
+				var:PUSSR_ci_op_3 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_3
+				var:PUSSR_ci_op_3 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 3 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_3 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_3 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_3 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_3 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_3 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_3
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_3 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_3
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_3 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_4 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_4
+				var:PUSSR_ci_op_4 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_4
+				var:PUSSR_ci_op_4 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_4
+				var:PUSSR_ci_op_4 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_4
+				var:PUSSR_ci_op_4 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_4
+				var:PUSSR_ci_op_4 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_4
+				var:PUSSR_ci_op_4 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 4 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_4 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_4 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_4 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_4 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_4 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_4
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_4 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_4
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_4 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_5 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_5
+				var:PUSSR_ci_op_5 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_5
+				var:PUSSR_ci_op_5 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_5
+				var:PUSSR_ci_op_5 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_5
+				var:PUSSR_ci_op_5 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_5
+				var:PUSSR_ci_op_5 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_5
+				var:PUSSR_ci_op_5 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 5 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_5 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_5 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_5 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_5 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_5 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_5
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_5 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_5
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_5 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_6 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_6
+				var:PUSSR_ci_op_6 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_6
+				var:PUSSR_ci_op_6 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_6
+				var:PUSSR_ci_op_6 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_6
+				var:PUSSR_ci_op_6 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_6
+				var:PUSSR_ci_op_6 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_6
+				var:PUSSR_ci_op_6 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 6 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_6 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_6 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_6 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_6 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_6 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_6
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_6 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_6
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_6 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_7 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_7
+				var:PUSSR_ci_op_7 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_7
+				var:PUSSR_ci_op_7 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_7
+				var:PUSSR_ci_op_7 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_7
+				var:PUSSR_ci_op_7 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_7
+				var:PUSSR_ci_op_7 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_7
+				var:PUSSR_ci_op_7 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 7 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_7 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_7 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_7 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_7 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_7 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_7
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_7 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_7
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_7 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_8 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_8
+				var:PUSSR_ci_op_8 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_8
+				var:PUSSR_ci_op_8 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_8
+				var:PUSSR_ci_op_8 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_8
+				var:PUSSR_ci_op_8 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_8
+				var:PUSSR_ci_op_8 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_8
+				var:PUSSR_ci_op_8 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 8 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_8 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_8 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_8 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_8 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_8 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_8
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_8 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_8
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_8 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_9 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_9
+				var:PUSSR_ci_op_9 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_9
+				var:PUSSR_ci_op_9 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_9
+				var:PUSSR_ci_op_9 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_9
+				var:PUSSR_ci_op_9 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_9
+				var:PUSSR_ci_op_9 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_9
+				var:PUSSR_ci_op_9 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 9 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_9 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_9 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_9 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_9 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_9 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_9
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_9 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_9
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_9 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_10 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_10
+				var:PUSSR_ci_op_10 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_10
+				var:PUSSR_ci_op_10 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_10
+				var:PUSSR_ci_op_10 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_10
+				var:PUSSR_ci_op_10 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_10
+				var:PUSSR_ci_op_10 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_10
+				var:PUSSR_ci_op_10 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 10 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_10 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_10 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_10 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_10 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_10 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_10
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_10 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_10
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_10 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_11 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_11
+				var:PUSSR_ci_op_11 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_11
+				var:PUSSR_ci_op_11 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_11
+				var:PUSSR_ci_op_11 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_11
+				var:PUSSR_ci_op_11 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_11
+				var:PUSSR_ci_op_11 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_11
+				var:PUSSR_ci_op_11 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 11 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_11 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_11 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_11 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_11 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_11 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_11
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_11 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_11
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_11 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_12 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_12
+				var:PUSSR_ci_op_12 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_12
+				var:PUSSR_ci_op_12 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_12
+				var:PUSSR_ci_op_12 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_12
+				var:PUSSR_ci_op_12 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_12
+				var:PUSSR_ci_op_12 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_12
+				var:PUSSR_ci_op_12 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 12 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_12 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_12 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_12 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_12 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_12 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_12
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_12 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_12
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_12 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_13 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_13
+				var:PUSSR_ci_op_13 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_13
+				var:PUSSR_ci_op_13 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_13
+				var:PUSSR_ci_op_13 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_13
+				var:PUSSR_ci_op_13 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_13
+				var:PUSSR_ci_op_13 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_13
+				var:PUSSR_ci_op_13 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 13 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_13 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_13 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_13 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_13 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_13 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_13
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_13 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_13
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_13 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_14 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_14
+				var:PUSSR_ci_op_14 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_14
+				var:PUSSR_ci_op_14 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_14
+				var:PUSSR_ci_op_14 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_14
+				var:PUSSR_ci_op_14 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_14
+				var:PUSSR_ci_op_14 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_14
+				var:PUSSR_ci_op_14 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 14 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_14 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_14 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_14 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_14 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_14 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_14
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_14 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_14
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_14 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_op_marker_15 = {
+		icon = {
+			key = PUSSR_people_000
+			trigger = {
+				has_variable = PUSSR_ci_op_15
+				var:PUSSR_ci_op_15 = { PUSSR_ci_nat_marks_000 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_100
+			trigger = {
+				has_variable = PUSSR_ci_op_15
+				var:PUSSR_ci_op_15 = { PUSSR_ci_nat_marks_100 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_010
+			trigger = {
+				has_variable = PUSSR_ci_op_15
+				var:PUSSR_ci_op_15 = { PUSSR_ci_nat_marks_010 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_110
+			trigger = {
+				has_variable = PUSSR_ci_op_15
+				var:PUSSR_ci_op_15 = { PUSSR_ci_nat_marks_110 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_011
+			trigger = {
+				has_variable = PUSSR_ci_op_15
+				var:PUSSR_ci_op_15 = { PUSSR_ci_nat_marks_011 = yes }
+			}
+		}
+		icon = {
+			key = PUSSR_people_111
+			trigger = {
+				has_variable = PUSSR_ci_op_15
+				var:PUSSR_ci_op_15 = { PUSSR_ci_nat_marks_111 = yes }
+			}
+		}
+		allowed = { original_tag = SOV }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				check_variable = { PUSSR_ci_op_n > 15 }
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { has_state_flag = PUSSR_ci_op_hl_15 }
+			highlight_color_while_active = 1
+			highlight_color_before_active = 1
+		}
+		available = {
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_15 = { check_variable = { PUSSR_ci_op_run_support = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_15 = { check_variable = { PUSSR_ci_op_run_arms = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_15 = { check_variable = { PUSSR_ci_op_run_support = 0 } check_variable = { PUSSR_ci_op_run_arms = 0 } check_variable = { PUSSR_ci_op_push = 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_calm_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_15 = { check_variable = { PUSSR_ci_sup_applied = 1 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_sup_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_op_res_tt_15
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_15 = { check_variable = { PUSSR_ci_arms_sent > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_op_arms_tt_15
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { var:PUSSR_ci_op_15 = { check_variable = { PUSSR_ci_arms > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

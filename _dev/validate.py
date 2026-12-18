@@ -280,7 +280,8 @@ def check_slot_copies(ours):
     pairs = (('common/decisions/PUSSR_diplomacy_generated_decisions.txt', DP.gen_decisions()),
              ('common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt', DP.gen_categories()),
              ('common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt', DP.gen_scripted_gui()),
-             ('interface/PUSSR_diplomacy_generated.gui', DP.gen_gui()))
+             ('interface/PUSSR_diplomacy_generated.gui', DP.gen_gui()),
+             ('common/scripted_effects/PUSSR_diplomacy_generated_effects.txt', DP.gen_effects()))
     for path, text in pairs:
         full = os.path.join(MOD, path)
         if not os.path.exists(full):

@@ -403,21 +403,25 @@ PUSSR_ci_start_picking_c1n1_effect = {
 	PUSSR_ci_start_picking_nation_effect = yes
 	set_variable = { PUSSR_ci_pick_slot = 4 }
 	set_variable = { PUSSR_ci_pick_k = 1 }
+	PUSSR_ci_build_candidates_effect = yes
 }
 PUSSR_ci_start_picking_c1n2_effect = {
 	PUSSR_ci_start_picking_nation_effect = yes
 	set_variable = { PUSSR_ci_pick_slot = 4 }
 	set_variable = { PUSSR_ci_pick_k = 2 }
+	PUSSR_ci_build_candidates_effect = yes
 }
 PUSSR_ci_start_picking_c2n1_effect = {
 	PUSSR_ci_start_picking_nation_effect = yes
 	set_variable = { PUSSR_ci_pick_slot = 5 }
 	set_variable = { PUSSR_ci_pick_k = 1 }
+	PUSSR_ci_build_candidates_effect = yes
 }
 PUSSR_ci_start_picking_c2n2_effect = {
 	PUSSR_ci_start_picking_nation_effect = yes
 	set_variable = { PUSSR_ci_pick_slot = 5 }
 	set_variable = { PUSSR_ci_pick_k = 2 }
+	PUSSR_ci_build_candidates_effect = yes
 }
 PUSSR_ci_stop_picking_effect = {
 	clr_country_flag = PUSSR_ci_picking_open
@@ -1166,6 +1170,7 @@ PUSSR_ci_support_resistance_effect = {
 			days = 365
 		}
 	}
+	set_variable = { PUSSR_ci_sup_applied = 1 } # the first check of the icon of the people
 	hidden_effect = { PUSSR_ci_rm_end_support_effect = yes } # the marks on the map
 }
 
@@ -1221,10 +1226,10 @@ PUSSR_ci_weapons_to_new_states_effect = {
 
 ###############################################################################
 # The marks on the map of our operations among a people (the author, 18.12.2026). The states are the array
-# PUSSR_ci_rm_states of the Soviet Union; PUSSR_ci_rm_nat of a state - the people of the last operation. The marker
-# decision (PUSSR_ci_rm_marker) shows a state while a preparation runs (the state flags
-# PUSSR_ci_rm_run_support / _run_arms) or our push is felt (PUSSR_ci_rm_push), then while the weapons wait for the
-# uprising (PUSSR_ci_arms of the people). A state that is free or ours leaves the map
+# PUSSR_ci_rm_states of the Soviet Union; PUSSR_ci_rm_nat of a state - the people of the last operation. A state stays in
+# the array while a preparation runs (the state flags PUSSR_ci_rm_run_support / _run_arms) or our push is felt
+# (PUSSR_ci_rm_push), then while the weapons wait for the uprising (PUSSR_ci_arms of the people); a state that is free or
+# ours leaves it. The icons of the map are of the peoples of these states (PUSSR_ci_op_refresh_effect, the generated file)
 ###############################################################################
 
 # COUNTRY scope: the people, as "Support the National Resistance" starts (complete_effect of the decision)
@@ -1234,6 +1239,7 @@ PUSSR_ci_rm_start_support_effect = {
 		set_state_flag = { flag = PUSSR_ci_rm_run_support value = 1 days = 31 }
 		PUSSR_ci_rm_mark_state_effect = yes
 	}
+	SOV = { PUSSR_ci_op_refresh_effect = yes }
 }
 
 # COUNTRY scope: the people, as "Supply Weapons to the Resistance" starts
@@ -1243,6 +1249,7 @@ PUSSR_ci_rm_start_arms_effect = {
 		set_state_flag = { flag = PUSSR_ci_rm_run_arms value = 1 days = 61 }
 		PUSSR_ci_rm_mark_state_effect = yes
 	}
+	SOV = { PUSSR_ci_op_refresh_effect = yes }
 }
 
 # COUNTRY scope: the people, when the support is over: our push lasts at least as long as its modifier (a year)
@@ -1255,6 +1262,7 @@ PUSSR_ci_rm_end_support_effect = {
 		add_to_variable = { PUSSR_ci_rm_until = 365 }
 		PUSSR_ci_rm_mark_state_effect = yes
 	}
+	SOV = { PUSSR_ci_op_refresh_effect = yes }
 }
 
 # COUNTRY scope: the people, when the weapons are delivered. Our push lasts at least 150 days: +30 resistance over the
@@ -1273,6 +1281,7 @@ PUSSR_ci_rm_end_arms_effect = {
 		}
 		PUSSR_ci_rm_mark_state_effect = yes
 	}
+	SOV = { PUSSR_ci_op_refresh_effect = yes }
 }
 
 # STATE scope, PREV - the people: the state goes on the map with the people and everything sent to it so far
@@ -1349,6 +1358,7 @@ PUSSR_ci_rm_daily_effect = {
 		clear_variable = PUSSR_ci_rm_trn
 		SOV = { remove_from_array = { array = PUSSR_ci_rm_states value = PREV } }
 	}
+	PUSSR_ci_op_refresh_effect = yes # the icons of the peoples: their list, numbers and regions
 }
 
 # COUNTRY scope (SOV), once in a save made before the marks: the states that still carry the modifier of the support,
@@ -1364,6 +1374,13 @@ PUSSR_ci_rm_migrate_effect = {
 		if = {
 			limit = { check_variable = { PUSSR_ci_arms > 0 } }
 			set_variable = { PUSSR_ci_arms_sent = PUSSR_ci_arms }
+		}
+		if = { # the support is over unless it still runs
+			limit = {
+				check_variable = { PUSSR_ci_resistance_done = 1 }
+				NOT = { check_variable = { PUSSR_ci_run > 0 } }
+			}
+			set_variable = { PUSSR_ci_sup_applied = 1 }
 		}
 		every_core_state = {
 			limit = {

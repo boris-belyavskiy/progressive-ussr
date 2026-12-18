@@ -739,6 +739,18 @@ on_actions = {
 				# the people of Algeria is chosen on the map (the small slot 1 of covert slot 2, France): the decisions act on its states under France
 				PUSSR_ci_refresh_nat_states_effect = yes
 				PUSSR_ci_start_picking_c2n1_effect = yes
+				# the icons of the peoples (18.12.2026): the choice offers the peoples of the slot and outlines their states
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_cand_n > 0 }
+						is_in_array = { array = PUSSR_ci_cand_list value = ALG }
+						459 = { is_in_array = { array = SOV.PUSSR_ci_cand_hl_states value = THIS } }
+					}
+					log = "PUSSRTEST Z ok: the choice of a people offers Algeria and outlines its state"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the choice of a people offers Algeria and outlines its state: NOT true ([?PUSSR_ci_cand_n])"
+				}
 				for_each_scope_loop = {
 					array = PUSSR_ci_nat_states
 					if = {
@@ -784,6 +796,17 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the mark on the map: the Algerian state is marked after the support: NOT true"
 				}
+				if = {
+					limit = {
+						ALG = { PUSSR_ci_nat_marks_100 = yes }
+						is_in_array = { array = PUSSR_ci_op_nations value = ALG }
+						459 = { has_state_flag = PUSSR_ci_op_hl_0 }
+					}
+					log = "PUSSRTEST Z ok: the icon of the people after the support: one check, the operation listed, its state outlined"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the icon of the people after the support: one check, the operation listed, its state outlined: NOT true"
+				}
 				add_equipment_to_stockpile = { type = infantry_equipment amount = 20000 producer = SOV }
 				add_equipment_to_stockpile = { type = support_equipment amount = 3000 producer = SOV }
 				add_equipment_to_stockpile = { type = artillery_equipment amount = 2000 producer = SOV }
@@ -820,6 +843,16 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the mark on the map: the weapons sent are on it, the year of the support stays: NOT true ([?t_u] days)"
 				}
+				if = {
+					limit = {
+						ALG = { PUSSR_ci_nat_marks_110 = yes }
+						ALG = { check_variable = { PUSSR_ci_op_inf = 5000 } }
+					}
+					log = "PUSSRTEST Z ok: the icon after a delivery of weapons: two checks, the weapons counted"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the icon after a delivery of weapons: two checks, the weapons counted: NOT true ([?ALG.PUSSR_ci_op_inf])"
+				}
 				# our push fades (no modifier, the term over, the resistance not above its target): the weapons stay
 				459 = {
 					remove_dynamic_modifier = { modifier = PUSSR_ci_resistance_state_modifier scope = FRA }
@@ -839,6 +872,17 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR the mark on the map stays with the hidden weapons once the push has faded: NOT true"
+				}
+				ALG = { PUSSR_ci_deliver_weapons_effect = yes }
+				if = {
+					limit = {
+						ALG = { PUSSR_ci_nat_marks_111 = yes }
+						ALG = { check_variable = { PUSSR_ci_op_inf = 10000 } }
+					}
+					log = "PUSSRTEST Z ok: the icon after the second delivery: three checks"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the icon after the second delivery: three checks: NOT true ([?ALG.PUSSR_ci_op_inf])"
 				}
 				FRA = { release = ALG }
 				FIN = { PUSSR_ci_add_security_effect = yes }
@@ -880,6 +924,16 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR the mark on the map: a state that became free leaves the map: NOT true"
+				}
+				if = {
+					limit = {
+						NOT = { is_in_array = { array = PUSSR_ci_op_nations value = ALG } }
+						NOT = { 459 = { has_state_flag = PUSSR_ci_op_hl_0 } }
+					}
+					log = "PUSSRTEST Z ok: a free people has no icon of an operation"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a free people has no icon of an operation: NOT true"
 				}
 				# the line of the running revision in the list of decisions
 				set_country_flag = { flag = PUSSR_ci_revision_running value = 1 days = 31 }
