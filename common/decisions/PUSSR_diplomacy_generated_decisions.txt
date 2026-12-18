@@ -890,6 +890,7 @@ PUSSR_ci_c1_category = {
 			FROM = {
 				PUSSR_ci_mark_nation_busy_effect = yes
 				set_variable = { PUSSR_ci_resistance_done = 1 }
+				hidden_effect = { PUSSR_ci_rm_start_support_effect = yes } # the marks on the map
 			}
 		}
 
@@ -941,7 +942,10 @@ PUSSR_ci_c1_category = {
 		}
 
 		complete_effect = {
-			FROM = { PUSSR_ci_mark_nation_busy_effect = yes }
+			FROM = {
+				PUSSR_ci_mark_nation_busy_effect = yes
+				hidden_effect = { PUSSR_ci_rm_start_arms_effect = yes } # the marks on the map
+			}
 		}
 
 		remove_effect = {
@@ -987,6 +991,7 @@ PUSSR_ci_c2_category = {
 			FROM = {
 				PUSSR_ci_mark_nation_busy_effect = yes
 				set_variable = { PUSSR_ci_resistance_done = 1 }
+				hidden_effect = { PUSSR_ci_rm_start_support_effect = yes } # the marks on the map
 			}
 		}
 
@@ -1038,7 +1043,10 @@ PUSSR_ci_c2_category = {
 		}
 
 		complete_effect = {
-			FROM = { PUSSR_ci_mark_nation_busy_effect = yes }
+			FROM = {
+				PUSSR_ci_mark_nation_busy_effect = yes
+				hidden_effect = { PUSSR_ci_rm_start_arms_effect = yes } # the marks on the map
+			}
 		}
 
 		remove_effect = {

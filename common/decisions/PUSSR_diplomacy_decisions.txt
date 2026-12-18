@@ -142,6 +142,111 @@ PUSSR_comintern_category = {
 		ai_will_do = { factor = 0 }
 	}
 
+	# ---- the marks of our operations among the peoples (the author, 18.12.2026): icons of the map that can never be
+	# taken, as the vanilla FIN_weapon_caches. The first - a preparation runs or our push is felt; the second - the
+	# resistance is back to normal, the weapons wait. No numbers on the icon: everything is in the tooltip
+	PUSSR_ci_rm_marker = {
+		icon = generic_ignite_civil_war
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		target_array = SOV.PUSSR_ci_rm_states
+		target_root_trigger = { tag = SOV has_completed_focus = PUSSR_comintern }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				FROM = {
+					NOT = { is_core_of = OWNER }
+					NOT = { is_owned_by = SOV }
+					OR = {
+						has_state_flag = PUSSR_ci_rm_run_support
+						has_state_flag = PUSSR_ci_rm_run_arms
+						has_state_flag = PUSSR_ci_rm_push
+					}
+				}
+			}
+		}
+		# the lines of the tooltip; the last one is never true
+		available = {
+			if = {
+				limit = { hidden_trigger = { FROM = { has_state_flag = PUSSR_ci_rm_run_support } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_support_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { FROM = { has_state_flag = PUSSR_ci_rm_run_arms } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_run_arms_tt
+					always = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_rm_resistance_tt
+				always = yes
+			}
+			if = {
+				limit = { hidden_trigger = { FROM = { check_variable = { PUSSR_ci_rm_inf > 0 } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_tt
+					always = yes
+				}
+			}
+			if = {
+				limit = { hidden_trigger = { FROM = { var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } } } } }
+				custom_trigger_tooltip = {
+					tooltip = PUSSR_ci_rm_arms_waiting_tt
+					always = yes
+				}
+			}
+			hidden_trigger = { always = no }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_rm_arms_marker = {
+		icon = GFX_decision_FIN_weapon_caches
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		target_array = SOV.PUSSR_ci_rm_states
+		target_root_trigger = { tag = SOV has_completed_focus = PUSSR_comintern }
+		on_map_mode = map_only
+
+		visible = {
+			hidden_trigger = {
+				FROM = {
+					NOT = { is_core_of = OWNER }
+					NOT = { is_owned_by = SOV }
+					NOT = { has_state_flag = PUSSR_ci_rm_run_support }
+					NOT = { has_state_flag = PUSSR_ci_rm_run_arms }
+					NOT = { has_state_flag = PUSSR_ci_rm_push }
+					var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
+				}
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_rm_calm_tt
+				always = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_rm_resistance_tt
+				always = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_ci_rm_arms_tt
+				always = yes
+			}
+			hidden_trigger = { always = no }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 	# ---- the decisions of the open and the covert slots: the template _dev/src/PUSSR_decisions_diplomacy.txt
 
 	# ---- revision of the security system (15-17) -------------------------------------------------------------------
@@ -181,13 +286,37 @@ PUSSR_comintern_category = {
 		complete_effect = {
 			set_country_flag = { flag = PUSSR_ci_revision_running value = 1 days = 31 }
 			FROM.owner = { set_country_flag = { flag = PUSSR_ci_busy_revision value = 1 days = 31 } }
+			set_variable = { PUSSR_ci_revision_state = FROM }
+			hidden_effect = { activate_mission = PUSSR_ci_revision_mission } # the line in the list of decisions
 		}
 
 		remove_effect = {
 			clr_country_flag = PUSSR_ci_revision_running
 			FROM.owner = { clr_country_flag = PUSSR_ci_busy_revision }
 			FROM = { add_claim_by = SOV }
+			hidden_effect = { remove_mission = PUSSR_ci_revision_mission }
 		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# "Revision: a claim on <state>" in the list of decisions while the revision runs (the author, 18.12.2026): the
+	# decision itself is an icon of the map only. A mission that does nothing; it goes with the flag "one at a time"
+	PUSSR_ci_revision_mission = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+
+		activation = { always = no }
+		available = {
+			hidden_trigger = { always = no }
+		}
+		days_mission_timeout = 31 # a day more than the revision, so it never times out before remove_mission
+		fire_only_once = no
+
+		visible = {
+			hidden_trigger = { has_country_flag = PUSSR_ci_revision_running }
+		}
+		cancel_if_not_visible = yes
 
 		ai_will_do = { factor = 0 }
 	}

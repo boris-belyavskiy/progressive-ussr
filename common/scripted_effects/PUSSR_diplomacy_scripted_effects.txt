@@ -1166,6 +1166,7 @@ PUSSR_ci_support_resistance_effect = {
 			days = 365
 		}
 	}
+	hidden_effect = { PUSSR_ci_rm_end_support_effect = yes } # the marks on the map
 }
 
 # "Supply Weapons to the Resistance" is over. COUNTRY scope: the people (FROM of the decision). The equipment leaves
@@ -1180,6 +1181,7 @@ PUSSR_ci_deliver_weapons_effect = {
 		add_equipment_to_stockpile = { type = train_equipment amount = -10 }
 	}
 	add_to_variable = { PUSSR_ci_arms = 1 }
+	add_to_variable = { PUSSR_ci_arms_sent = 1 } # all deliveries ever: PUSSR_ci_arms is emptied at the handover
 	every_core_state = {
 		limit = { PUSSR_ci_covert_state = yes }
 		if = {
@@ -1191,6 +1193,7 @@ PUSSR_ci_deliver_weapons_effect = {
 			add_resistance = 30
 		}
 	}
+	hidden_effect = { PUSSR_ci_rm_end_arms_effect = yes } # the marks on the map
 }
 
 # every week: a people that has become a country gets the weapons sent to it
@@ -1213,6 +1216,161 @@ PUSSR_ci_weapons_to_new_states_effect = {
 		add_equipment_to_stockpile = { type = motorized_equipment amount = t_mot producer = SOV }
 		add_equipment_to_stockpile = { type = train_equipment amount = t_trn producer = SOV }
 		set_variable = { PUSSR_ci_arms = 0 }
+	}
+}
+
+###############################################################################
+# The marks on the map of our operations among a people (the author, 18.12.2026). The states are the array
+# PUSSR_ci_rm_states of the Soviet Union; PUSSR_ci_rm_nat of a state - the people of the last operation. The marker
+# decisions (PUSSR_ci_rm_marker, PUSSR_ci_rm_arms_marker) show a state while a preparation runs (the state flags
+# PUSSR_ci_rm_run_support / _run_arms) or our push is felt (PUSSR_ci_rm_push), then while the weapons wait for the
+# uprising (PUSSR_ci_arms of the people). A state that is free or ours leaves the map
+###############################################################################
+
+# COUNTRY scope: the people, as "Support the National Resistance" starts (complete_effect of the decision)
+PUSSR_ci_rm_start_support_effect = {
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		set_state_flag = { flag = PUSSR_ci_rm_run_support value = 1 days = 31 }
+		PUSSR_ci_rm_mark_state_effect = yes
+	}
+}
+
+# COUNTRY scope: the people, as "Supply Weapons to the Resistance" starts
+PUSSR_ci_rm_start_arms_effect = {
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		set_state_flag = { flag = PUSSR_ci_rm_run_arms value = 1 days = 61 }
+		PUSSR_ci_rm_mark_state_effect = yes
+	}
+}
+
+# COUNTRY scope: the people, when the support is over: our push lasts at least as long as its modifier (a year)
+PUSSR_ci_rm_end_support_effect = {
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		clr_state_flag = PUSSR_ci_rm_run_support
+		set_state_flag = PUSSR_ci_rm_push
+		set_variable = { PUSSR_ci_rm_until = global.num_days }
+		add_to_variable = { PUSSR_ci_rm_until = 365 }
+		PUSSR_ci_rm_mark_state_effect = yes
+	}
+}
+
+# COUNTRY scope: the people, when the weapons are delivered. Our push lasts at least 150 days: +30 resistance over the
+# base growth of 0.2 a day is what the game would need without us (RESISTANCE_GROWTH_BASE); a later day of the support
+# is not shortened
+PUSSR_ci_rm_end_arms_effect = {
+	every_core_state = {
+		limit = { PUSSR_ci_covert_state = yes }
+		clr_state_flag = PUSSR_ci_rm_run_arms
+		set_state_flag = PUSSR_ci_rm_push
+		set_temp_variable = { t_rm_until = global.num_days }
+		add_to_temp_variable = { t_rm_until = 150 }
+		if = {
+			limit = { NOT = { check_variable = { PUSSR_ci_rm_until > t_rm_until } } }
+			set_variable = { PUSSR_ci_rm_until = t_rm_until }
+		}
+		PUSSR_ci_rm_mark_state_effect = yes
+	}
+}
+
+# STATE scope, PREV - the people: the state goes on the map with the people and everything sent to it so far
+PUSSR_ci_rm_mark_state_effect = {
+	set_variable = { PUSSR_ci_rm_nat = PREV }
+	set_variable = { PUSSR_ci_rm_inf = PREV.PUSSR_ci_arms_sent }
+	multiply_variable = { PUSSR_ci_rm_inf = 5000 }
+	set_variable = { PUSSR_ci_rm_sup = PREV.PUSSR_ci_arms_sent }
+	multiply_variable = { PUSSR_ci_rm_sup = 1000 }
+	set_variable = { PUSSR_ci_rm_art = PREV.PUSSR_ci_arms_sent }
+	multiply_variable = { PUSSR_ci_rm_art = 500 }
+	set_variable = { PUSSR_ci_rm_mot = PREV.PUSSR_ci_arms_sent }
+	multiply_variable = { PUSSR_ci_rm_mot = 100 }
+	set_variable = { PUSSR_ci_rm_trn = PREV.PUSSR_ci_arms_sent }
+	multiply_variable = { PUSSR_ci_rm_trn = 10 }
+	if = {
+		limit = { NOT = { is_in_array = { array = SOV.PUSSR_ci_rm_states value = THIS } } }
+		SOV = { add_to_array = { PUSSR_ci_rm_states = PREV } }
+	}
+}
+
+# COUNTRY scope (SOV), every day: our push is over once a year of the support has passed, its modifier is gone and the
+# resistance is not above its target; a state that became a core of its owner or ours leaves the map
+PUSSR_ci_rm_daily_effect = {
+	clear_temp_array = t_rm_gone
+	for_each_scope_loop = {
+		array = PUSSR_ci_rm_states
+		set_temp_variable = { t_rm_over = resistance }
+		subtract_from_temp_variable = { t_rm_over = resistance_target }
+		if = {
+			limit = {
+				OR = {
+					is_core_of = OWNER
+					is_owned_by = SOV
+				}
+			}
+			SOV = { add_to_temp_array = { t_rm_gone = PREV } }
+		}
+		else_if = {
+			limit = {
+				has_state_flag = PUSSR_ci_rm_push
+				NOT = { has_state_flag = PUSSR_ci_rm_run_support }
+				NOT = { has_state_flag = PUSSR_ci_rm_run_arms }
+				check_variable = { PUSSR_ci_rm_until < global.num_days }
+				NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_resistance_state_modifier scope = THIS.owner } }
+				OR = {
+					has_active_resistance = no
+					check_variable = { t_rm_over < 1.001 }
+				}
+			}
+			clr_state_flag = PUSSR_ci_rm_push
+		}
+	}
+	for_each_scope_loop = {
+		array = t_rm_gone
+		clr_state_flag = PUSSR_ci_rm_push
+		clr_state_flag = PUSSR_ci_rm_run_support
+		clr_state_flag = PUSSR_ci_rm_run_arms
+		clear_variable = PUSSR_ci_rm_nat
+		clear_variable = PUSSR_ci_rm_until
+		clear_variable = PUSSR_ci_rm_inf
+		clear_variable = PUSSR_ci_rm_sup
+		clear_variable = PUSSR_ci_rm_art
+		clear_variable = PUSSR_ci_rm_mot
+		clear_variable = PUSSR_ci_rm_trn
+		SOV = { remove_from_array = { array = PUSSR_ci_rm_states value = PREV } }
+	}
+}
+
+# COUNTRY scope (SOV), once in a save made before the marks: the states that still carry the modifier of the support,
+# and the states of a people whose weapons wait (in the country of its slot). Weapons already handed over are not known
+PUSSR_ci_rm_migrate_effect = {
+	every_possible_country = {
+		limit = {
+			OR = {
+				check_variable = { PUSSR_ci_resistance_done = 1 }
+				check_variable = { PUSSR_ci_arms > 0 }
+			}
+		}
+		if = {
+			limit = { check_variable = { PUSSR_ci_arms > 0 } }
+			set_variable = { PUSSR_ci_arms_sent = PUSSR_ci_arms }
+		}
+		every_core_state = {
+			limit = {
+				NOT = { is_core_of = OWNER }
+				NOT = { is_owned_by = SOV }
+				OR = {
+					has_dynamic_modifier = { modifier = PUSSR_ci_resistance_state_modifier scope = THIS.owner }
+					AND = {
+						PREV = { check_variable = { PUSSR_ci_arms > 0 } }
+						PUSSR_ci_covert_state = yes
+					}
+				}
+			}
+			set_state_flag = PUSSR_ci_rm_push
+			PUSSR_ci_rm_mark_state_effect = yes
+		}
 	}
 }
 

@@ -36,6 +36,12 @@ on_actions = {
 					array = PUSSR_ci_c2_nat
 					PUSSR_ci_nation_stats_effect = yes
 				}
+				if = { # a save made before the marks of our operations on the map
+					limit = { NOT = { has_country_flag = PUSSR_ci_rm_migrated } }
+					set_country_flag = PUSSR_ci_rm_migrated
+					PUSSR_ci_rm_migrate_effect = yes
+				}
+				PUSSR_ci_rm_daily_effect = yes
 			}
 			if = { # focus 130: the cost and the days of "Integration of the People" follow the count of the states
 				limit = { has_completed_focus = PUSSR_family_of_nations }

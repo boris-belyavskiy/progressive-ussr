@@ -771,6 +771,19 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR Support the National Resistance: the Algerian state of France has the modifier for a year: NOT true"
 				}
+				# the marks of our operations on the map (18.12.2026): the state of the support is marked for a year
+				if = {
+					limit = {
+						459 = {
+							has_state_flag = PUSSR_ci_rm_push
+							is_in_array = { array = SOV.PUSSR_ci_rm_states value = THIS }
+						}
+					}
+					log = "PUSSRTEST Z ok: the mark on the map: the Algerian state is marked after the support"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the mark on the map: the Algerian state is marked after the support: NOT true"
+				}
 				add_equipment_to_stockpile = { type = infantry_equipment amount = 20000 producer = SOV }
 				add_equipment_to_stockpile = { type = support_equipment amount = 3000 producer = SOV }
 				add_equipment_to_stockpile = { type = artillery_equipment amount = 2000 producer = SOV }
@@ -793,6 +806,39 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR Supply Weapons: 5000 rifles and 10 trains left our stockpile, kept for Algeria: NOT true (rifles [?t_d], trains [?t_dt], Algeria [?ALG.PUSSR_ci_arms])"
+				}
+				459 = { set_temp_variable = { t_u = PUSSR_ci_rm_until } }
+				subtract_from_temp_variable = { t_u = global.num_days }
+				if = {
+					limit = {
+						459 = { check_variable = { PUSSR_ci_rm_inf = 5000 } check_variable = { PUSSR_ci_rm_trn = 10 } }
+						ALG = { check_variable = { PUSSR_ci_arms_sent = 1 } }
+						check_variable = { t_u > 363 } # the year of the support is not shortened to the 150 days of the weapons
+					}
+					log = "PUSSRTEST Z ok: the mark on the map: the weapons sent are on it, the year of the support stays"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the mark on the map: the weapons sent are on it, the year of the support stays: NOT true ([?t_u] days)"
+				}
+				# our push fades (no modifier, the term over, the resistance not above its target): the weapons stay
+				459 = {
+					remove_dynamic_modifier = { modifier = PUSSR_ci_resistance_state_modifier scope = FRA }
+					set_variable = { PUSSR_ci_rm_until = 0 }
+					set_resistance = 0
+				}
+				PUSSR_ci_rm_daily_effect = yes
+				if = {
+					limit = {
+						459 = {
+							NOT = { has_state_flag = PUSSR_ci_rm_push }
+							is_in_array = { array = SOV.PUSSR_ci_rm_states value = THIS }
+							var:PUSSR_ci_rm_nat = { check_variable = { PUSSR_ci_arms > 0 } }
+						}
+					}
+					log = "PUSSRTEST Z ok: the mark on the map turns into the hidden weapons once the push has faded"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the mark on the map turns into the hidden weapons once the push has faded: NOT true"
 				}
 				FRA = { release = ALG }
 				FIN = { PUSSR_ci_add_security_effect = yes }
@@ -824,6 +870,40 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR the revision slot: Finland, its states are the targets: NOT true ([?PUSSR_ci_security_states^num])"
+				}
+				# Algeria is free: its state leaves the map
+				if = {
+					limit = {
+						459 = { NOT = { is_in_array = { array = SOV.PUSSR_ci_rm_states value = THIS } } }
+					}
+					log = "PUSSRTEST Z ok: the mark on the map: a state that became free leaves the map"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the mark on the map: a state that became free leaves the map: NOT true"
+				}
+				# the line of the running revision in the list of decisions
+				set_country_flag = { flag = PUSSR_ci_revision_running value = 1 days = 31 }
+				set_variable = { PUSSR_ci_revision_state = 146 }
+				activate_mission = PUSSR_ci_revision_mission
+				if = {
+					limit = {
+						has_active_mission = PUSSR_ci_revision_mission
+					}
+					log = "PUSSRTEST Z ok: the revision: its line is in the list of decisions"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the revision: its line is in the list of decisions: NOT true"
+				}
+				clr_country_flag = PUSSR_ci_revision_running
+				remove_mission = PUSSR_ci_revision_mission
+				if = {
+					limit = {
+						NOT = { has_active_mission = PUSSR_ci_revision_mission }
+					}
+					log = "PUSSRTEST Z ok: the revision: the line is gone with it"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the revision: the line is gone with it: NOT true"
 				}
 				# what "Revision of the Security System" does at its end; then the buy-out is asked
 				146 = { add_claim_by = SOV }

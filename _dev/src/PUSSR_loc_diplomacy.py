@@ -339,6 +339,37 @@ SECTIONS = [
         ('PUSSR_ci_pick_security_desc',
          'Страна §Y[FROM.Owner.GetNameDef]§! встанет в слот укрепления безопасности.',
          '§Y[FROM.Owner.GetNameDef]§! will take the Strengthening Security slot.'),
+        # the marks of our operations on the map (the author, 18.12.2026): FROM is the state
+        ('PUSSR_ci_rm_marker', '[FROM.GetName]: сопротивление ([?FROM.PUSSR_ci_rm_nat.GetName])',
+         '[FROM.GetName]: Resistance ([?FROM.PUSSR_ci_rm_nat.GetName])'),
+        ('PUSSR_ci_rm_arms_marker', '[FROM.GetName]: оружие спрятано ([?FROM.PUSSR_ci_rm_nat.GetName])',
+         '[FROM.GetName]: Hidden Weapons ([?FROM.PUSSR_ci_rm_nat.GetName])'),
+        ('PUSSR_ci_rm_marker_desc', 'Здесь идёт наша тайная операция.', 'Our covert operation is at work here.'),
+        ('PUSSR_ci_rm_arms_marker_desc', 'Здесь спрятано отправленное нами оружие.',
+         'The weapons we sent are hidden here.'),
+        ('PUSSR_ci_rm_run_support_tt', 'Идёт подготовка: поддержка национального сопротивления',
+         'Being prepared: support for the national resistance'),
+        ('PUSSR_ci_rm_run_arms_tt', 'Идёт подготовка: поставка оружия', 'Being prepared: a delivery of weapons'),
+        ('PUSSR_ci_rm_resistance_tt',
+         'Сопротивление: §Y[?FROM.resistance|0]%§!, цель сопротивления: §Y[?FROM.resistance_target|0]%§!',
+         'Resistance: §Y[?FROM.resistance|0]%§!, resistance target: §Y[?FROM.resistance_target|0]%§!'),
+        ('PUSSR_ci_rm_arms_tt',
+         'Отправлено оружия: §Y[?FROM.PUSSR_ci_rm_inf|0]§! винтовок, §Y[?FROM.PUSSR_ci_rm_sup|0]§! единиц '
+         'дополнительного оснащения, §Y[?FROM.PUSSR_ci_rm_art|0]§! артиллерии, §Y[?FROM.PUSSR_ci_rm_mot|0]§! '
+         'грузовиков и §Y[?FROM.PUSSR_ci_rm_trn|0]§! поездов',
+         'Weapons sent: §Y[?FROM.PUSSR_ci_rm_inf|0]§! rifles, §Y[?FROM.PUSSR_ci_rm_sup|0]§! support equipment, '
+         '§Y[?FROM.PUSSR_ci_rm_art|0]§! artillery, §Y[?FROM.PUSSR_ci_rm_mot|0]§! trucks and '
+         '§Y[?FROM.PUSSR_ci_rm_trn|0]§! trains'),
+        ('PUSSR_ci_rm_arms_waiting_tt', 'Оружие ждёт восстания', 'The weapons are waiting for the uprising'),
+        ('PUSSR_ci_rm_calm_tt', 'Сопротивление вернулось к норме, оружие сохранено и ждёт восстания',
+         'The resistance is back to normal; the weapons are kept and waiting for the uprising'),
+        # the line of the running revision in the list of decisions
+        # the name of the state stays in the nominative
+        ('PUSSR_ci_revision_mission', 'Идёт ревизия: [?SOV.PUSSR_ci_revision_state.GetName]',
+         'Security Review under way: [?SOV.PUSSR_ci_revision_state.GetName]'),
+        ('PUSSR_ci_revision_mission_desc',
+         'По окончании регион получит претензию СССР. Новую ревизию можно начать, когда эта закончится.',
+         'When it is over, the Soviet Union gets a claim on the state. A new review can be started once this one ends.'),
         ('PUSSR_ci_country_name', '[THIS.GetName]', '[THIS.GetName]'),
         ('PUSSR_ci_support_influence', 'Поддержка советского влияния', 'Support Soviet Influence'),
         ('PUSSR_ci_support_influence_desc',

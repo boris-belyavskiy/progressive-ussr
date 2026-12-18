@@ -95,3 +95,9 @@
 - Духи, которые фокус или событие даёт на срок (`add_timed_idea`), — `allowed = { always = no }` и
   `allowed_civil_war = { tag = SOV }` (`PUSSR_international_investments_idea`, `PUSSR_restoration_and_development_idea`);
   название, описание и значок ванильного духа берутся ссылкой `$ключ$` и `picture` ванильного (12.12.2026).
+- Значки наших операций на карте (18.12.2026, `architect`; образец ванильный `FIN_weapon_caches`): решения, которые нельзя
+  принять, `on_map_mode = map_only` по массиву регионов `SOV.PUSSR_ci_rm_states`; строки подсказки — в `available`
+  (`always = yes`), последней `hidden_trigger = { always = no }`; `state_mapicon` не берём — образца нет нигде. «Наше
+  давление сошло на нет»: прошёл срок `PUSSR_ci_rm_until` (поддержка 365 дней, оружие не меньше 150 — это +30 при базовом
+  росте 0,2 в день), модификатора нет и сопротивление не выше цели плюс 1. Строка о ходе решения, которое есть только на
+  карте, — миссия без действия (`PUSSR_ci_revision_mission`), снимать `remove_mission` до конца срока.
