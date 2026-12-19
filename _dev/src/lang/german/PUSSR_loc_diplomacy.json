@@ -292,8 +292,8 @@
   "text": "Die Völker erscheinen in einem Tag auf der Karte"
  },
  "PUSSR_ci_picking_nation_hint": {
-  "src": "4b7d704d9e",
-  "text": "Auf der Karte eine Region des gewünschten Volkes anklicken."
+  "src": "3d81012d85",
+  "text": "Auf der Karte das Symbol des gewünschten Volkes anklicken."
  },
  "PUSSR_ci_nation_flag_tt": {
   "src": "1a9a114937",
@@ -306,14 +306,6 @@
  "PUSSR_ci_stat_people_resistance": {
   "src": "b3bf736c46",
   "text": "Widerstand: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
- },
- "PUSSR_ci_pick_nation": {
-  "src": "0533a30ebc",
-  "text": "Volk auswählen"
- },
- "PUSSR_ci_pick_nation_desc": {
-  "src": "2048f378e0",
-  "text": "Das Volk dieser Region belegt den Unterstützungsplatz."
  },
  "PUSSR_ci_support_cd_tt": {
   "src": "32198b9706",
@@ -394,6 +386,86 @@
  "PUSSR_ci_pick_security_desc": {
   "src": "bb41cd78fc",
   "text": "Der Platz „Sicherheit stärken“ wird mit §Y[FROM.Owner.GetNameDef]§! belegt."
+ },
+ "PUSSR_ci_rm_sup_tt": {
+  "src": "67c26c0084",
+  "text": "Der Widerstand wurde geschürt"
+ },
+ "PUSSR_ci_pick_nation": {
+  "src": "0533a30ebc",
+  "text": "Volk auswählen"
+ },
+ "PUSSR_ci_pick_nation_desc": {
+  "src": "2048f378e0",
+  "text": "Das Volk dieser Region belegt den Unterstützungsplatz."
+ },
+ "PUSSR_ci_rm_operation": {
+  "src": "9c98c98797",
+  "text": "Unsere Operation"
+ },
+ "PUSSR_ci_rm_operation_desc": {
+  "src": "d950bd828e",
+  "text": "Umrandet sind die Regionen, in denen unsere Geheimoperation wirkt."
+ },
+ "PUSSR_ci_rm_deliveries": {
+  "src": "1bbcb925d2",
+  "text": "Waffenlieferungen"
+ },
+ "PUSSR_ci_rm_res_avg": {
+  "src": "83c58aace4",
+  "text": "Widerstand (Durchschnitt)"
+ },
+ "PUSSR_ci_rm_res_target": {
+  "src": "7c931bd44e",
+  "text": "Widerstandsziel"
+ },
+ "PUSSR_ci_rm_sent": {
+  "src": "add0be7985",
+  "text": "Geliefert"
+ },
+ "PUSSR_ci_rm_w_inf": {
+  "src": "bbe194b933",
+  "text": "Gewehre"
+ },
+ "PUSSR_ci_rm_w_sup": {
+  "src": "f0d73930a0",
+  "text": "Zusatzausrüstung"
+ },
+ "PUSSR_ci_rm_w_art": {
+  "src": "0d41c77dda",
+  "text": "Artillerie"
+ },
+ "PUSSR_ci_rm_w_mot": {
+  "src": "fcf81c9c5a",
+  "text": "LKW"
+ },
+ "PUSSR_ci_rm_w_trn": {
+  "src": "9d4ff2a572",
+  "text": "Züge"
+ },
+ "PUSSR_ci_rm_run_support_tt": {
+  "src": "3637720724",
+  "text": "In Vorbereitung: Unterstützung des nationalen Widerstands"
+ },
+ "PUSSR_ci_rm_run_arms_tt": {
+  "src": "c63eaa34a8",
+  "text": "In Vorbereitung: eine Waffenlieferung"
+ },
+ "PUSSR_ci_rm_arms_waiting_tt": {
+  "src": "0155b65bc8",
+  "text": "Die Waffen warten auf den Aufstand"
+ },
+ "PUSSR_ci_rm_calm_tt": {
+  "src": "e98016a92c",
+  "text": "Der Widerstand ist wieder auf Normalniveau"
+ },
+ "PUSSR_ci_revision_mission": {
+  "src": "4c3a7232e2",
+  "text": "Sicherheitsüberprüfung läuft: [?SOV.PUSSR_ci_revision_state.GetName]"
+ },
+ "PUSSR_ci_revision_mission_desc": {
+  "src": "28e927928d",
+  "text": "Danach erhält die Sowjetunion einen Anspruch auf die Region. Eine neue Überprüfung kann erst nach dieser beginnen."
  },
  "PUSSR_ci_support_influence": {
   "src": "9777407d88",

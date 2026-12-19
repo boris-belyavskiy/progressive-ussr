@@ -292,8 +292,8 @@
   "text": "Narody pojawią się na mapie za dobę"
  },
  "PUSSR_ci_picking_nation_hint": {
-  "src": "4b7d704d9e",
-  "text": "Kliknij na mapie region wybranego narodu."
+  "src": "3d81012d85",
+  "text": "Kliknij na mapie ikonę wybranego narodu."
  },
  "PUSSR_ci_nation_flag_tt": {
   "src": "1a9a114937",
@@ -306,14 +306,6 @@
  "PUSSR_ci_stat_people_resistance": {
   "src": "b3bf736c46",
   "text": "Ruch oporu: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
- },
- "PUSSR_ci_pick_nation": {
-  "src": "0533a30ebc",
-  "text": "Wybierz naród"
- },
- "PUSSR_ci_pick_nation_desc": {
-  "src": "2048f378e0",
-  "text": "Naród tego regionu zajmie miejsce wsparcia."
  },
  "PUSSR_ci_support_cd_tt": {
   "src": "32198b9706",
@@ -394,6 +386,86 @@
  "PUSSR_ci_pick_security_desc": {
   "src": "bb41cd78fc",
   "text": "Państwo §Y[FROM.Owner.GetNameDef]§! zajmie miejsce wzmocnienia bezpieczeństwa."
+ },
+ "PUSSR_ci_rm_sup_tt": {
+  "src": "67c26c0084",
+  "text": "Ruch oporu został rozniecony"
+ },
+ "PUSSR_ci_pick_nation": {
+  "src": "0533a30ebc",
+  "text": "Wybierz naród"
+ },
+ "PUSSR_ci_pick_nation_desc": {
+  "src": "2048f378e0",
+  "text": "Naród tego regionu zajmie miejsce wsparcia."
+ },
+ "PUSSR_ci_rm_operation": {
+  "src": "9c98c98797",
+  "text": "Nasza operacja"
+ },
+ "PUSSR_ci_rm_operation_desc": {
+  "src": "d950bd828e",
+  "text": "Obrysowane są regiony, na które działa nasza tajna operacja."
+ },
+ "PUSSR_ci_rm_deliveries": {
+  "src": "1bbcb925d2",
+  "text": "Dostawy broni"
+ },
+ "PUSSR_ci_rm_res_avg": {
+  "src": "83c58aace4",
+  "text": "Ruch oporu (średnio)"
+ },
+ "PUSSR_ci_rm_res_target": {
+  "src": "7c931bd44e",
+  "text": "cel ruchu oporu"
+ },
+ "PUSSR_ci_rm_sent": {
+  "src": "add0be7985",
+  "text": "Wysłano"
+ },
+ "PUSSR_ci_rm_w_inf": {
+  "src": "bbe194b933",
+  "text": "karabiny"
+ },
+ "PUSSR_ci_rm_w_sup": {
+  "src": "f0d73930a0",
+  "text": "sprzęt wsparcia"
+ },
+ "PUSSR_ci_rm_w_art": {
+  "src": "0d41c77dda",
+  "text": "artyleria"
+ },
+ "PUSSR_ci_rm_w_mot": {
+  "src": "fcf81c9c5a",
+  "text": "ciężarówki"
+ },
+ "PUSSR_ci_rm_w_trn": {
+  "src": "9d4ff2a572",
+  "text": "pociągi"
+ },
+ "PUSSR_ci_rm_run_support_tt": {
+  "src": "3637720724",
+  "text": "Trwają przygotowania: poparcie narodowego ruchu oporu"
+ },
+ "PUSSR_ci_rm_run_arms_tt": {
+  "src": "c63eaa34a8",
+  "text": "Trwają przygotowania: dostawa broni"
+ },
+ "PUSSR_ci_rm_arms_waiting_tt": {
+  "src": "0155b65bc8",
+  "text": "Broń czeka na powstanie"
+ },
+ "PUSSR_ci_rm_calm_tt": {
+  "src": "e98016a92c",
+  "text": "Ruch oporu wrócił do normy"
+ },
+ "PUSSR_ci_revision_mission": {
+  "src": "4c3a7232e2",
+  "text": "Trwa rewizja: [?SOV.PUSSR_ci_revision_state.GetName]"
+ },
+ "PUSSR_ci_revision_mission_desc": {
+  "src": "28e927928d",
+  "text": "Po zakończeniu ZSRR zyska roszczenie do regionu. Nową rewizję można rozpocząć dopiero po tej."
  },
  "PUSSR_ci_support_influence": {
   "src": "9777407d88",

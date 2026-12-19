@@ -292,8 +292,8 @@
   "text": "Les peuples apparaîtront sur la carte dans un jour"
  },
  "PUSSR_ci_picking_nation_hint": {
-  "src": "4b7d704d9e",
-  "text": "Sur la carte, cliquez sur un État du peuple voulu."
+  "src": "3d81012d85",
+  "text": "Sur la carte, cliquez sur l'icône du peuple voulu."
  },
  "PUSSR_ci_nation_flag_tt": {
   "src": "1a9a114937",
@@ -306,14 +306,6 @@
  "PUSSR_ci_stat_people_resistance": {
   "src": "b3bf736c46",
   "text": "Résistance : §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
- },
- "PUSSR_ci_pick_nation": {
-  "src": "0533a30ebc",
-  "text": "Choisir un peuple"
- },
- "PUSSR_ci_pick_nation_desc": {
-  "src": "2048f378e0",
-  "text": "Le peuple de cet État occupera l'emplacement de soutien."
  },
  "PUSSR_ci_support_cd_tt": {
   "src": "32198b9706",
@@ -394,6 +386,86 @@
  "PUSSR_ci_pick_security_desc": {
   "src": "bb41cd78fc",
   "text": "§Y[FROM.Owner.GetNameDefCap]§! occuper[FROM.Owner.GetAOntNP] l'emplacement « Sécurité renforcée »."
+ },
+ "PUSSR_ci_rm_sup_tt": {
+  "src": "67c26c0084",
+  "text": "La résistance a été attisée"
+ },
+ "PUSSR_ci_pick_nation": {
+  "src": "0533a30ebc",
+  "text": "Choisir un peuple"
+ },
+ "PUSSR_ci_pick_nation_desc": {
+  "src": "2048f378e0",
+  "text": "Le peuple de cet État occupera l'emplacement de soutien."
+ },
+ "PUSSR_ci_rm_operation": {
+  "src": "9c98c98797",
+  "text": "Notre opération"
+ },
+ "PUSSR_ci_rm_operation_desc": {
+  "src": "d950bd828e",
+  "text": "Les États entourés sont ceux où agit notre opération secrète."
+ },
+ "PUSSR_ci_rm_deliveries": {
+  "src": "1bbcb925d2",
+  "text": "Livraisons d'armes"
+ },
+ "PUSSR_ci_rm_res_avg": {
+  "src": "83c58aace4",
+  "text": "Résistance (moyenne)"
+ },
+ "PUSSR_ci_rm_res_target": {
+  "src": "7c931bd44e",
+  "text": "objectif de la résistance"
+ },
+ "PUSSR_ci_rm_sent": {
+  "src": "add0be7985",
+  "text": "Envoyé"
+ },
+ "PUSSR_ci_rm_w_inf": {
+  "src": "bbe194b933",
+  "text": "fusils"
+ },
+ "PUSSR_ci_rm_w_sup": {
+  "src": "f0d73930a0",
+  "text": "matériel de soutien"
+ },
+ "PUSSR_ci_rm_w_art": {
+  "src": "0d41c77dda",
+  "text": "artillerie"
+ },
+ "PUSSR_ci_rm_w_mot": {
+  "src": "fcf81c9c5a",
+  "text": "camions"
+ },
+ "PUSSR_ci_rm_w_trn": {
+  "src": "9d4ff2a572",
+  "text": "trains"
+ },
+ "PUSSR_ci_rm_run_support_tt": {
+  "src": "3637720724",
+  "text": "En préparation : soutien à la résistance nationale"
+ },
+ "PUSSR_ci_rm_run_arms_tt": {
+  "src": "c63eaa34a8",
+  "text": "En préparation : une livraison d'armes"
+ },
+ "PUSSR_ci_rm_arms_waiting_tt": {
+  "src": "0155b65bc8",
+  "text": "Les armes attendent le soulèvement"
+ },
+ "PUSSR_ci_rm_calm_tt": {
+  "src": "e98016a92c",
+  "text": "La résistance est revenue à la normale"
+ },
+ "PUSSR_ci_revision_mission": {
+  "src": "4c3a7232e2",
+  "text": "Audit de sécurité en cours : [?SOV.PUSSR_ci_revision_state.GetName]"
+ },
+ "PUSSR_ci_revision_mission_desc": {
+  "src": "28e927928d",
+  "text": "Au terme de l'audit, l'URSS revendiquera l'État. Un nouvel audit ne pourra commencer qu'après celui-ci."
  },
  "PUSSR_ci_support_influence": {
   "src": "9777407d88",
