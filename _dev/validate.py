@@ -2164,7 +2164,10 @@ def main():
                     err(f'loc {rel(p)}:{n}: write "Центральная Азия", not "Средняя" ({m.group(1)})')
                 if m.group(2).count('§') % 2 and '§!' in m.group(2):
                     warn(f'loc {rel(p)}:{n}: odd number of colour marks in {m.group(1)}')
-                for var in re.findall(r'\[\?([A-Za-z0-9_.]+)', m.group(2)):
+                for var in re.findall(r'\[\?([A-Za-z0-9_.^]+)', m.group(2)):
+                    # [?A.B.C]: a variable of the country that stands in a variable is read as 0; only .Get... works
+                    if var.count('.') > 1 and not var.split('.')[-1].startswith('Get'):
+                        err(f'loc {rel(p)}:{n}: {var} is read as 0 in a text - copy it to a variable of the country itself')
                     # the variables of the game itself that the tooltips of the conditions show ("... (now N)", 00-4)
                     if var.split('.')[-1] in ('num_of_owned_factories', 'deployed_army_manpower_k', 'opinion',
                                               'propaganda_counter', 'resistance', 'resistance_target'):

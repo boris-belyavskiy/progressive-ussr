@@ -5788,7 +5788,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -5897,7 +5896,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6006,7 +6004,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6115,7 +6112,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6224,7 +6220,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6333,7 +6328,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6442,7 +6436,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6551,7 +6544,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6660,7 +6652,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6769,7 +6760,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6878,7 +6868,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -6987,7 +6976,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -7096,7 +7084,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -7205,7 +7192,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -7314,7 +7300,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -7423,7 +7408,6 @@ PUSSR_comintern_category = {
 					always = yes
 				}
 			}
-			hidden_trigger = { always = no }
 		}
 		ai_will_do = { factor = 0 }
 	}

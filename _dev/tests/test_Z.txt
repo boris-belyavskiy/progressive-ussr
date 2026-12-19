@@ -853,6 +853,18 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the icon after a delivery of weapons: two checks, the weapons counted: NOT true ([?ALG.PUSSR_ci_op_inf])"
 				}
+				# the numbers of the tooltip are copies in the Union: through the variable that holds the people they read as 0
+				log = "PUSSRTEST Z probe: tooltip numbers: resistance [?PUSSR_ci_op_res_0] target [?PUSSR_ci_op_tgt_0] rifles [?PUSSR_ci_op_inf_0]; through the people [?PUSSR_ci_op_0.PUSSR_ci_op_inf]; state 459 [?459.resistance]"
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_op_inf_0 = 5000 }
+						check_variable = { PUSSR_ci_op_res_0 > 0 }
+					}
+					log = "PUSSRTEST Z ok: the tooltip of the operation has its numbers"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the tooltip of the operation has its numbers: NOT true"
+				}
 				# our push fades (no modifier, the term over, the resistance not above its target): the weapons stay
 				459 = {
 					remove_dynamic_modifier = { modifier = PUSSR_ci_resistance_state_modifier scope = FRA }

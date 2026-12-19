@@ -92,6 +92,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_0
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_0 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -103,6 +104,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_1
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_1 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -114,6 +116,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_2
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_2 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -125,6 +128,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_3
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_3 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -136,6 +140,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_4
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_4 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -147,6 +152,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_5
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_5 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -158,6 +164,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_6
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_6 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -169,6 +176,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_7
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_7 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -180,6 +188,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_8
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_8 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -191,6 +200,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_9
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_9 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -202,6 +212,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_10
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_10 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -213,6 +224,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_11
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_11 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -224,6 +236,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_12
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_12 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -235,6 +248,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_13
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_13 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -246,6 +260,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_14
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_14 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -257,6 +272,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_15
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_15 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -268,6 +284,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_16
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_16 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -279,6 +296,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_17
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_17 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -290,6 +308,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_18
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_18 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -301,6 +320,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_19
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_19 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -312,6 +332,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_20
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_20 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -323,6 +344,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_21
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_21 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -334,6 +356,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_22
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_22 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -345,6 +368,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_23
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_23 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -356,6 +380,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_24
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_24 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -367,6 +392,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_25
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_25 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -378,6 +404,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_26
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_26 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -389,6 +416,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_27
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_27 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -400,6 +428,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_28
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_28 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -411,6 +440,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_29
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_29 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -422,6 +452,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_30
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_30 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -433,6 +464,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_31
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_31 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -444,6 +476,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_32
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_32 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -455,6 +488,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_33
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_33 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -466,6 +500,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_34
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_34 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -477,6 +512,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_35
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_35 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -488,6 +524,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_36
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_36 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -499,6 +536,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_37
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_37 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -510,6 +548,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_38
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_38 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -521,6 +560,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_39
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_39 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -532,6 +572,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_40
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_40 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -543,6 +584,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_41
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_41 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -554,6 +596,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_42
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_42 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -565,6 +608,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_43
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_43 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -576,6 +620,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_44
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_44 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -587,6 +632,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_45
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_45 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -598,6 +644,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_46
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_46 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -609,6 +656,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_47
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_47 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -620,6 +668,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_48
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_48 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -631,6 +680,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_49
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_49 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -642,6 +692,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_50
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_50 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -653,6 +704,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_51
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_51 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -664,6 +716,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_52
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_52 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -675,6 +728,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_53
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_53 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -686,6 +740,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_54
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_54 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -697,6 +752,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_55
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_55 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -708,6 +764,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_56
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_56 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -719,6 +776,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_57
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_57 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -730,6 +788,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_58
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_58 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 	if = {
@@ -741,6 +800,7 @@ PUSSR_ci_build_candidates_effect = {
 				set_state_flag = PUSSR_ci_cand_hl_59
 				SOV = { add_to_array = { PUSSR_ci_cand_hl_states = PREV } }
 			}
+			SOV = { set_variable = { PUSSR_ci_cand_arms_59 = PREV.PUSSR_ci_arms_sent } }
 		}
 	}
 }
@@ -823,82 +883,258 @@ PUSSR_ci_op_refresh_effect = {
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 0 } }
 		set_variable = { PUSSR_ci_op_0 = PUSSR_ci_op_nations^0 }
-		var:PUSSR_ci_op_0 = { set_variable = { PUSSR_ci_op_idx = 0 } }
+		var:PUSSR_ci_op_0 = {
+			set_variable = { PUSSR_ci_op_idx = 0 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_0 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_0 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_0 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_0 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_0 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_0 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_0 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 1 } }
 		set_variable = { PUSSR_ci_op_1 = PUSSR_ci_op_nations^1 }
-		var:PUSSR_ci_op_1 = { set_variable = { PUSSR_ci_op_idx = 1 } }
+		var:PUSSR_ci_op_1 = {
+			set_variable = { PUSSR_ci_op_idx = 1 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_1 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_1 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_1 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_1 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_1 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_1 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_1 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 2 } }
 		set_variable = { PUSSR_ci_op_2 = PUSSR_ci_op_nations^2 }
-		var:PUSSR_ci_op_2 = { set_variable = { PUSSR_ci_op_idx = 2 } }
+		var:PUSSR_ci_op_2 = {
+			set_variable = { PUSSR_ci_op_idx = 2 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_2 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_2 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_2 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_2 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_2 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_2 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_2 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 3 } }
 		set_variable = { PUSSR_ci_op_3 = PUSSR_ci_op_nations^3 }
-		var:PUSSR_ci_op_3 = { set_variable = { PUSSR_ci_op_idx = 3 } }
+		var:PUSSR_ci_op_3 = {
+			set_variable = { PUSSR_ci_op_idx = 3 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_3 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_3 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_3 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_3 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_3 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_3 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_3 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 4 } }
 		set_variable = { PUSSR_ci_op_4 = PUSSR_ci_op_nations^4 }
-		var:PUSSR_ci_op_4 = { set_variable = { PUSSR_ci_op_idx = 4 } }
+		var:PUSSR_ci_op_4 = {
+			set_variable = { PUSSR_ci_op_idx = 4 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_4 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_4 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_4 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_4 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_4 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_4 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_4 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 5 } }
 		set_variable = { PUSSR_ci_op_5 = PUSSR_ci_op_nations^5 }
-		var:PUSSR_ci_op_5 = { set_variable = { PUSSR_ci_op_idx = 5 } }
+		var:PUSSR_ci_op_5 = {
+			set_variable = { PUSSR_ci_op_idx = 5 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_5 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_5 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_5 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_5 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_5 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_5 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_5 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 6 } }
 		set_variable = { PUSSR_ci_op_6 = PUSSR_ci_op_nations^6 }
-		var:PUSSR_ci_op_6 = { set_variable = { PUSSR_ci_op_idx = 6 } }
+		var:PUSSR_ci_op_6 = {
+			set_variable = { PUSSR_ci_op_idx = 6 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_6 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_6 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_6 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_6 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_6 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_6 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_6 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 7 } }
 		set_variable = { PUSSR_ci_op_7 = PUSSR_ci_op_nations^7 }
-		var:PUSSR_ci_op_7 = { set_variable = { PUSSR_ci_op_idx = 7 } }
+		var:PUSSR_ci_op_7 = {
+			set_variable = { PUSSR_ci_op_idx = 7 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_7 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_7 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_7 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_7 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_7 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_7 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_7 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 8 } }
 		set_variable = { PUSSR_ci_op_8 = PUSSR_ci_op_nations^8 }
-		var:PUSSR_ci_op_8 = { set_variable = { PUSSR_ci_op_idx = 8 } }
+		var:PUSSR_ci_op_8 = {
+			set_variable = { PUSSR_ci_op_idx = 8 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_8 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_8 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_8 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_8 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_8 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_8 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_8 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 9 } }
 		set_variable = { PUSSR_ci_op_9 = PUSSR_ci_op_nations^9 }
-		var:PUSSR_ci_op_9 = { set_variable = { PUSSR_ci_op_idx = 9 } }
+		var:PUSSR_ci_op_9 = {
+			set_variable = { PUSSR_ci_op_idx = 9 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_9 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_9 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_9 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_9 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_9 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_9 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_9 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 10 } }
 		set_variable = { PUSSR_ci_op_10 = PUSSR_ci_op_nations^10 }
-		var:PUSSR_ci_op_10 = { set_variable = { PUSSR_ci_op_idx = 10 } }
+		var:PUSSR_ci_op_10 = {
+			set_variable = { PUSSR_ci_op_idx = 10 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_10 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_10 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_10 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_10 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_10 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_10 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_10 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 11 } }
 		set_variable = { PUSSR_ci_op_11 = PUSSR_ci_op_nations^11 }
-		var:PUSSR_ci_op_11 = { set_variable = { PUSSR_ci_op_idx = 11 } }
+		var:PUSSR_ci_op_11 = {
+			set_variable = { PUSSR_ci_op_idx = 11 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_11 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_11 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_11 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_11 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_11 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_11 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_11 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 12 } }
 		set_variable = { PUSSR_ci_op_12 = PUSSR_ci_op_nations^12 }
-		var:PUSSR_ci_op_12 = { set_variable = { PUSSR_ci_op_idx = 12 } }
+		var:PUSSR_ci_op_12 = {
+			set_variable = { PUSSR_ci_op_idx = 12 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_12 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_12 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_12 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_12 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_12 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_12 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_12 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 13 } }
 		set_variable = { PUSSR_ci_op_13 = PUSSR_ci_op_nations^13 }
-		var:PUSSR_ci_op_13 = { set_variable = { PUSSR_ci_op_idx = 13 } }
+		var:PUSSR_ci_op_13 = {
+			set_variable = { PUSSR_ci_op_idx = 13 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_13 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_13 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_13 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_13 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_13 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_13 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_13 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 14 } }
 		set_variable = { PUSSR_ci_op_14 = PUSSR_ci_op_nations^14 }
-		var:PUSSR_ci_op_14 = { set_variable = { PUSSR_ci_op_idx = 14 } }
+		var:PUSSR_ci_op_14 = {
+			set_variable = { PUSSR_ci_op_idx = 14 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_14 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_14 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_14 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_14 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_14 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_14 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_14 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	if = {
 		limit = { check_variable = { PUSSR_ci_op_n > 15 } }
 		set_variable = { PUSSR_ci_op_15 = PUSSR_ci_op_nations^15 }
-		var:PUSSR_ci_op_15 = { set_variable = { PUSSR_ci_op_idx = 15 } }
+		var:PUSSR_ci_op_15 = {
+			set_variable = { PUSSR_ci_op_idx = 15 }
+			SOV = {
+				set_variable = { PUSSR_ci_op_res_15 = PREV.PUSSR_ci_op_res }
+				set_variable = { PUSSR_ci_op_tgt_15 = PREV.PUSSR_ci_op_tgt }
+				set_variable = { PUSSR_ci_op_inf_15 = PREV.PUSSR_ci_op_inf }
+				set_variable = { PUSSR_ci_op_sup_15 = PREV.PUSSR_ci_op_sup }
+				set_variable = { PUSSR_ci_op_art_15 = PREV.PUSSR_ci_op_art }
+				set_variable = { PUSSR_ci_op_mot_15 = PREV.PUSSR_ci_op_mot }
+				set_variable = { PUSSR_ci_op_trn_15 = PREV.PUSSR_ci_op_trn }
+			}
+		}
 	}
 	for_each_scope_loop = {
 		array = PUSSR_ci_rm_states

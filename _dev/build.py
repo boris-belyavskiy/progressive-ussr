@@ -1920,7 +1920,8 @@ TERROR_TEMPLATE = '''
 '''
 
 MARKERS = '''
-	### Map markers (targeted decisions that can never be taken: they only put an icon on the map)
+	### Map markers: they only put an icon on the map. They can be taken and do nothing - the game draws the icon of
+	### a decision that cannot be taken without its colours, the check and the cross with it (the author, 18.12.2026)
 
 	# The working headquarters: one icon on the map, nothing in the decision list. Its highlight holds the region of
 	# the headquarters only: with several regions the game puts the icon on a random one of them (tested on
@@ -1939,7 +1940,7 @@ MARKERS = '''
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_hq_marker_tt
-				always = no
+				always = yes
 			}
 		}
 
@@ -1984,7 +1985,7 @@ MARKERS = '''
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_opposition_marker_tt
-				always = no
+				always = yes
 			}
 		}
 
@@ -2019,7 +2020,7 @@ MARKERS = '''
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = PUSSR_terror_marker_tt
-				always = no
+				always = yes
 			}
 		}
 

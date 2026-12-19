@@ -895,14 +895,15 @@ for _i in range(DP.CAND_MAX):
     _c = f'SOV.PUSSR_ci_cand_{_i}'
     _same(f'PUSSR_ci_pick_nation_{_i}', f'$PUSSR_ci_pick_nation$: [?{_c}.GetName]')
     _same(f'PUSSR_ci_pick_nation_{_i}_desc', '$PUSSR_ci_pick_nation_desc$')
-    _same(f'PUSSR_ci_cand_arms_tt_{_i}', f'$PUSSR_ci_rm_deliveries$: §Y[?{_c}.PUSSR_ci_arms_sent|0]§!')
+    _same(f'PUSSR_ci_cand_arms_tt_{_i}', f'$PUSSR_ci_rm_deliveries$: §Y[?SOV.PUSSR_ci_cand_arms_{_i}|0]§!')
 for _i in range(DP.OP_MAX):
     _o = f'SOV.PUSSR_ci_op_{_i}'
     _same(f'PUSSR_ci_op_marker_{_i}', f'$PUSSR_ci_rm_operation$: [?{_o}.GetName]')
     _same(f'PUSSR_ci_op_marker_{_i}_desc', '$PUSSR_ci_rm_operation_desc$')
     _same(f'PUSSR_ci_op_res_tt_{_i}',
-          f'$PUSSR_ci_rm_res_avg$: §Y[?{_o}.PUSSR_ci_op_res|0]%§!, $PUSSR_ci_rm_res_target$: §Y[?{_o}.PUSSR_ci_op_tgt|0]%§!')
+          f'$PUSSR_ci_rm_res_avg$: §Y[?SOV.PUSSR_ci_op_res_{_i}|0]%§!, '
+          f'$PUSSR_ci_rm_res_target$: §Y[?SOV.PUSSR_ci_op_tgt_{_i}|0]%§!')
     _same(f'PUSSR_ci_op_arms_tt_{_i}',
-          '$PUSSR_ci_rm_sent$: ' + ', '.join(f'$PUSSR_ci_rm_w_{_w}$ §Y[?{_o}.PUSSR_ci_op_{_w}|0]§!'
+          '$PUSSR_ci_rm_sent$: ' + ', '.join(f'$PUSSR_ci_rm_w_{_w}$ §Y[?SOV.PUSSR_ci_op_{_w}_{_i}|0]§!'
                                             for _w in ('inf', 'sup', 'art', 'mot', 'trn')))
 SECTIONS.append(('Icons of the peoples on the map', _PEOPLE_ROWS))
