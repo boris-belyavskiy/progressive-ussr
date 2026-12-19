@@ -16,6 +16,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds"
 	}
 	spriteType = {
+		name = "GFX_decision_PUSSR_terror_marker"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_terror_marker.dds"
+	}
+	spriteType = {
 		name = "GFX_decision_PUSSR_people_000"
 		texturefile = "gfx/interface/decisions/PUSSR_decision_people_000.dds"
 	}
@@ -52,6 +56,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/decisions/PUSSR_decision_hq_marker_male.dds"
 	}
 	spriteType = {
+		name = "GFX_decision_PUSSR_opposition_marker_male"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_opposition_marker_male.dds"
+	}
+	spriteType = {
 		name = "GFX_decision_PUSSR_place_hq_female"
 		texturefile = "gfx/interface/decisions/PUSSR_decision_place_hq_female.dds"
 	}
@@ -64,6 +72,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/decisions/PUSSR_decision_hq_marker_female.dds"
 	}
 	spriteType = {
+		name = "GFX_decision_PUSSR_opposition_marker_female"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_opposition_marker_female.dds"
+	}
+	spriteType = {
 		name = "GFX_decision_PUSSR_place_hq_robot"
 		texturefile = "gfx/interface/decisions/PUSSR_decision_place_hq_robot.dds"
 	}
@@ -74,5 +86,9 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_decision_PUSSR_hq_marker_robot"
 		texturefile = "gfx/interface/decisions/PUSSR_decision_hq_marker_robot.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_PUSSR_opposition_marker_robot"
+		texturefile = "gfx/interface/decisions/PUSSR_decision_opposition_marker_robot.dds"
 	}
 }

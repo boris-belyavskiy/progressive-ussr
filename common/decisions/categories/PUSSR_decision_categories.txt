@@ -20,6 +20,13 @@ PUSSR_opposition_category = {
 		NOT = { has_global_flag = PUSSR_hero_purged_flag }
 	}
 
+	# the whole territory of the opposition while the block is shown, as the vanilla SOV_soviet_civil_war_dec_cat (the
+	# author, 18.12.2026: to try; not seen in the game yet)
+	highlight_states = {
+		highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
+		highlight_color_while_active = 3
+	}
+
 	visible_when_empty = yes
 }
 

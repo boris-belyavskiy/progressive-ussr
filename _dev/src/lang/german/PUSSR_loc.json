@@ -447,6 +447,10 @@
   "src": "f06c9f4d15",
   "text": "Das Hauptquartier der Opposition arbeitet bereits"
  },
+ "PUSSR_opposition_marker_tt": {
+  "src": "069ffdfdeb",
+  "text": "Die Region steht bereits auf der Seite der Opposition"
+ },
  "PUSSR_terror_marker_tt": {
   "src": "7139a392c1",
   "text": "Stalin hat in der Region Terror verübt: Eine Anwerbung ist nicht möglich"
@@ -686,6 +690,14 @@
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
   "text": "Eine noch nicht angeworbene Region (Ferner Osten) ist für die Anwerbung nun gesperrt."
+ },
+ "PUSSR_opposition_marker": {
+  "src": "bf9d3682e9",
+  "text": "§WOpposition:§! [FROM.GetName]"
+ },
+ "PUSSR_opposition_marker_desc": {
+  "src": "26e821cbbf",
+  "text": "Die örtliche Parteiorganisation steht auf unserer Seite."
  },
  "PUSSR_terror_marker": {
   "src": "6a38e4d7ca",

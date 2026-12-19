@@ -456,6 +456,7 @@
  PUSSR_state_no_terror_tt:0 "Stalin nie prowadził w regionie terroru"
  PUSSR_state_borders_opposition_tt:0 "Region graniczy ze sztabem lub z pozyskanymi regionami"
  PUSSR_hq_marker_tt:0 "Sztab opozycji już działa"
+ PUSSR_opposition_marker_tt:0 "Region jest już po stronie opozycji"
  PUSSR_terror_marker_tt:0 "Stalin prowadził w regionie terror: nie da się go pozyskać"
 
  # Decision category
@@ -532,6 +533,8 @@
  PUSSR_terror_far_east:0 "Terror na Dalekim Wschodzie"
  PUSSR_terror_far_east_desc:0 "NKWD wzięło się za regiony: masowe aresztowania i przesłuchania przywracają Stalinowi lojalność miejscowych organizacji partyjnych."
  PUSSR_terror_far_east_tt:0 "Jeden wolny region (Daleki Wschód) przestaje być dostępny do pozyskania."
+ PUSSR_opposition_marker:0 "§WOpozycja:§! [FROM.GetName]"
+ PUSSR_opposition_marker_desc:0 "Miejscowa organizacja partyjna jest po naszej stronie."
  PUSSR_terror_marker:0 "§WTerror Stalina:§! [FROM.GetName]"
  PUSSR_terror_marker_desc:0 "Miejscowa organizacja partyjna rozbita, ocaleni boją się własnego cienia."
 

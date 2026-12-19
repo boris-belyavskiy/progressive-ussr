@@ -16,7 +16,8 @@ Writes, for <look> in male / female / robot (uncompressed 32-bit BGRA .dds, whic
         instead of Bukharin
   gfx/interface/decisions/PUSSR_decision_place_hq_<look>.dds         HQ building + hero   (map icon)
   gfx/interface/decisions/PUSSR_decision_opposition_state_<look>.dds red flag + hero      (map icon)
-  gfx/interface/decisions/PUSSR_decision_hq_marker_<look>.dds        desaturated HQ icon  (working HQ)
+  gfx/interface/decisions/PUSSR_decision_hq_marker_<look>.dds        desaturated HQ icon  (working HQ), checked
+  gfx/interface/decisions/PUSSR_decision_opposition_marker_<look>.dds grey flag + hero, checked (a recruited state)
 """
 import argparse
 import glob
@@ -251,6 +252,37 @@ def mini_head(src, w, h, box=None):
     return tile
 
 
+def spain_mark(game, colour):
+    """One mark of the vanilla garrisons of Spain ('green' - a check, 'red' - a cross), cut out with its dark edge."""
+    name = 'decision_spr_garrison_control_' + ('none' if colour == 'green' else 'total')  # three checks / three crosses
+    with Image.open(os.path.join(game, 'gfx', 'interface', 'decisions', name + '.dds')) as donor:
+        donor = donor.convert('RGBA')
+    band = np.array(donor.crop((0, 26, donor.width, donor.height)))
+    r, g, a = band[..., 0].astype(int), band[..., 1].astype(int), band[..., 3]
+    core = ((g - r > 40) if colour == 'green' else (r - g > 60)) & (a > 120)
+    band[..., 3] = np.where(ndimage.binary_dilation(core, structure=np.ones((3, 3), dtype=bool)), a, 0)
+    columns = np.nonzero(core.any(axis=0))[0]
+    left, third = int(columns[0]), (columns[-1] + 1 - columns[0]) / 3.0
+    one = Image.fromarray(band).crop((max(left - 1, 0), 0, int(round(left + third)), band.shape[0]))
+    return one.crop(one.getchannel('A').getbbox())
+
+
+def grey(img):
+    """The picture without its colours: something that has already happened (the author, 18.12.2026)."""
+    g = ImageOps.grayscale(img.convert('RGB'))
+    return Image.merge('RGBA', (g, g, g, img.convert('RGBA').getchannel('A')))
+
+
+def with_mark(icon, mark):
+    """The mark (a check, a cross) in the lower right corner of a map icon, half as big again."""
+    sign = mark.resize((round(mark.width * 1.5), round(mark.height * 1.5)), Image.LANCZOS)
+    w, h = max(icon.width, 40), max(icon.height, 38)
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    out.alpha_composite(icon.convert('RGBA'), ((w - icon.width) // 2, (h - icon.height) // 2))
+    out.alpha_composite(sign, (w - sign.width, h - sign.height))
+    return out
+
+
 def map_icons(src, look, game, box=None):
     """Map / decision icons of the opposition, made like the vanilla Right Opposition ones with the hero
     instead of Bukharin; the desaturated HQ icon marks a working headquarters."""
@@ -262,9 +294,10 @@ def map_icons(src, look, game, box=None):
     flag = Image.open(os.path.join(vanilla, 'decision_SOV_right_opposition_state.dds')).convert('RGBA')  # red flag + Bukharin
     flag.alpha_composite(mini_head(src, 15, 21, box), (15, 9))                                           # the hero covers Bukharin
     save_dds(flag, os.path.join(out, f'PUSSR_decision_opposition_state_{look}.dds'))
-    g = ImageOps.grayscale(hq.convert('RGB'))
-    marker = Image.merge('RGBA', (g, g, g, hq.getchannel('A')))
+    check = spain_mark(game, 'green')
+    marker = with_mark(grey(hq), check)  # the working headquarters: grey, as every state that is ours, and checked
     save_dds(marker, os.path.join(out, f'PUSSR_decision_hq_marker_{look}.dds'))
+    save_dds(with_mark(grey(flag), check), os.path.join(out, f'PUSSR_decision_opposition_marker_{look}.dds'))
     return hq, flag, marker
 
 

@@ -456,6 +456,7 @@
  PUSSR_state_no_terror_tt:0 "Stalin não promoveu terror no estado"
  PUSSR_state_borders_opposition_tt:0 "O estado faz fronteira com o quartel-general ou com estados recrutados"
  PUSSR_hq_marker_tt:0 "O quartel-general da oposição já funciona"
+ PUSSR_opposition_marker_tt:0 "O estado já apoia a oposição"
  PUSSR_terror_marker_tt:0 "Stalin promoveu terror no estado: não pode ser recrutado"
 
  # Decision category
@@ -532,6 +533,8 @@
  PUSSR_terror_far_east:0 "Terror na região do Extremo Oriente"
  PUSSR_terror_far_east_desc:0 "A NKVD se voltou para as regiões: prisões em massa e interrogatórios devolvem a Stalin a lealdade das organizações partidárias locais."
  PUSSR_terror_far_east_tt:0 "Um estado ainda livre (Extremo Oriente) não poderá mais ser recrutado."
+ PUSSR_opposition_marker:0 "§WOposição:§! [FROM.GetName]"
+ PUSSR_opposition_marker_desc:0 "A organização local do Partido está do nosso lado."
  PUSSR_terror_marker:0 "§WTerror de Stalin:§! [FROM.GetName]"
  PUSSR_terror_marker_desc:0 "A organização local do Partido foi destruída; os sobreviventes temem a própria sombra."
 

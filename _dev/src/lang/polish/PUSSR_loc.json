@@ -447,6 +447,10 @@
   "src": "f06c9f4d15",
   "text": "Sztab opozycji już działa"
  },
+ "PUSSR_opposition_marker_tt": {
+  "src": "069ffdfdeb",
+  "text": "Region jest już po stronie opozycji"
+ },
  "PUSSR_terror_marker_tt": {
   "src": "7139a392c1",
   "text": "Stalin prowadził w regionie terror: nie da się go pozyskać"
@@ -686,6 +690,14 @@
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
   "text": "Jeden wolny region (Daleki Wschód) przestaje być dostępny do pozyskania."
+ },
+ "PUSSR_opposition_marker": {
+  "src": "bf9d3682e9",
+  "text": "§WOpozycja:§! [FROM.GetName]"
+ },
+ "PUSSR_opposition_marker_desc": {
+  "src": "26e821cbbf",
+  "text": "Miejscowa organizacja partyjna jest po naszej stronie."
  },
  "PUSSR_terror_marker": {
   "src": "6a38e4d7ca",

@@ -456,6 +456,7 @@
  PUSSR_state_no_terror_tt:0 "Stalin hat in der Region keinen Terror verübt"
  PUSSR_state_borders_opposition_tt:0 "Die Region grenzt an das Hauptquartier oder an angeworbene Regionen"
  PUSSR_hq_marker_tt:0 "Das Hauptquartier der Opposition arbeitet bereits"
+ PUSSR_opposition_marker_tt:0 "Die Region steht bereits auf der Seite der Opposition"
  PUSSR_terror_marker_tt:0 "Stalin hat in der Region Terror verübt: Eine Anwerbung ist nicht möglich"
 
  # Decision category
@@ -532,6 +533,8 @@
  PUSSR_terror_far_east:0 "Terror im Fernen Osten"
  PUSSR_terror_far_east_desc:0 "Der NKWD hat sich die Regionen vorgenommen: Massenverhaftungen und Verhöre stellen die Loyalität der örtlichen Parteiorganisationen gegenüber Stalin wieder her."
  PUSSR_terror_far_east_tt:0 "Eine noch nicht angeworbene Region (Ferner Osten) ist für die Anwerbung nun gesperrt."
+ PUSSR_opposition_marker:0 "§WOpposition:§! [FROM.GetName]"
+ PUSSR_opposition_marker_desc:0 "Die örtliche Parteiorganisation steht auf unserer Seite."
  PUSSR_terror_marker:0 "§WStalins Terror:§! [FROM.GetName]"
  PUSSR_terror_marker_desc:0 "Die örtliche Parteiorganisation ist zerschlagen, die Überlebenden fürchten ihren eigenen Schatten."
 

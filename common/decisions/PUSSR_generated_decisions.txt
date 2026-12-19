@@ -59,7 +59,7 @@ PUSSR_opposition_category = {
 			FROM = { PUSSR_recruit_available = yes }
 		}
 
-		highlight_states = { # hovering shows the whole opposition territory as one outline (red, as the terror)
+		highlight_states = { # for a line of the list only: on the map an icon outlines its own state (30.11.2026)
 			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
 			highlight_color_while_active = 1
 			highlight_color_before_active = 1
@@ -148,7 +148,7 @@ PUSSR_opposition_category = {
 			FROM = { PUSSR_recruit_available = yes }
 		}
 
-		highlight_states = { # hovering shows the whole opposition territory as one outline (red, as the terror)
+		highlight_states = { # for a line of the list only: on the map an icon outlines its own state (30.11.2026)
 			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
 			highlight_color_while_active = 1
 			highlight_color_before_active = 1
@@ -237,7 +237,7 @@ PUSSR_opposition_category = {
 			FROM = { PUSSR_recruit_available = yes }
 		}
 
-		highlight_states = { # hovering shows the whole opposition territory as one outline (red, as the terror)
+		highlight_states = { # for a line of the list only: on the map an icon outlines its own state (30.11.2026)
 			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
 			highlight_color_while_active = 1
 			highlight_color_before_active = 1
@@ -326,7 +326,7 @@ PUSSR_opposition_category = {
 			FROM = { PUSSR_recruit_available = yes }
 		}
 
-		highlight_states = { # hovering shows the whole opposition territory as one outline (red, as the terror)
+		highlight_states = { # for a line of the list only: on the map an icon outlines its own state (30.11.2026)
 			highlight_states_trigger = { has_state_flag = PUSSR_opposition_state }
 			highlight_color_while_active = 1
 			highlight_color_before_active = 1
@@ -1025,9 +1025,64 @@ PUSSR_opposition_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	# A region hit by Stalin's terror: the vanilla "flag + Stalin" icon
+	# A state of the opposition (the author, 18.12.2026): the grey "flag + hero" with a green check, as the vanilla
+	# SOV_align_states_* keep an icon on every aligned state. The state of the headquarters has its own marker
+	PUSSR_opposition_marker = {
+		icon = {
+			key = GFX_decision_PUSSR_opposition_marker_female
+			trigger = { ROOT = { has_country_flag = PUSSR_look_2 } }
+		}
+		icon = {
+			key = GFX_decision_PUSSR_opposition_marker_robot
+			trigger = { ROOT = { has_country_flag = PUSSR_look_3 } }
+		}
+		icon = {
+			key = GFX_decision_PUSSR_opposition_marker_male
+			trigger = {
+				ROOT = {
+					NOT = { has_country_flag = PUSSR_look_2 }
+					NOT = { has_country_flag = PUSSR_look_3 }
+				}
+			}
+		}
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		on_map_mode = map_only
+
+		target_root_trigger = {
+			has_completed_focus = PUSSR_standard_party_exam
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+		}
+		target_trigger = {
+			FROM = {
+				PUSSR_is_zone_state = yes
+				is_owned_by = ROOT
+			}
+		}
+
+		visible = {
+			FROM = {
+				has_state_flag = PUSSR_opposition_state
+				NOT = { has_state_flag = PUSSR_hq_state }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_opposition_marker_tt
+				always = no
+			}
+		}
+
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { base = 0 }
+	}
+
+	# A region hit by Stalin's terror: the vanilla "flag + Stalin" icon, grey and crossed out (18.12.2026)
 	PUSSR_terror_marker = {
-		icon = SOV_stalinist_state
+		icon = PUSSR_terror_marker
 		allowed = { original_tag = SOV }
 
 		state_target = yes

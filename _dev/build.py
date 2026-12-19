@@ -1604,6 +1604,8 @@ def gen_gfx():
                      '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_category_comintern.dds"\n\t}')
     decisions.append('\tspriteType = {\n\t\tname = "GFX_decision_cat_picture_PUSSR_comintern"\n'
                      '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_cat_picture_comintern.dds"\n\t}')
+    decisions.append('\tspriteType = {\n\t\tname = "GFX_decision_PUSSR_terror_marker"\n'
+                     '\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_terror_marker.dds"\n\t}')
     # the icons of the peoples on the map (pictures: _dev/make_icons.py, people_icons)
     for m in DP.MARKS:
         decisions.append(f'\tspriteType = {{\n\t\tname = "GFX_decision_PUSSR_people_{m}"\n'
@@ -1613,7 +1615,7 @@ def gen_gfx():
                          f'\t\ttexturefile = "gfx/leaders/SOV/Portrait_PUSSR_hero_{look}.dds"\n\t}}\n'
                          f'\tspriteType = {{\n\t\tname = "GFX_idea_PUSSR_hero_{look}"\n'
                          f'\t\ttexturefile = "gfx/interface/ideas/idea_PUSSR_hero_{look}.dds"\n\t}}')
-        for icon in ('place_hq', 'opposition_state', 'hq_marker'):
+        for icon in ('place_hq', 'opposition_state', 'hq_marker', 'opposition_marker'):
             decisions.append(f'\tspriteType = {{\n\t\tname = "GFX_decision_PUSSR_{icon}_{look}"\n'
                              f'\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_{icon}_{look}.dds"\n\t}}')
     identity = [head, '\t# Pieces of the look / alias windows (pictures: _dev/make_icons.py)',
@@ -1811,7 +1813,7 @@ RECRUIT_TEMPLATE = '''
 			FROM = {{ PUSSR_recruit_available = yes }}
 		}}
 
-		highlight_states = {{ # hovering shows the whole opposition territory as one outline (red, as the terror)
+		highlight_states = {{ # for a line of the list only: on the map an icon outlines its own state (30.11.2026)
 			highlight_states_trigger = {{ has_state_flag = PUSSR_opposition_state }}
 			highlight_color_while_active = 1
 			highlight_color_before_active = 1
@@ -1952,9 +1954,48 @@ MARKERS = '''
 		ai_will_do = { base = 0 }
 	}
 
-	# A region hit by Stalin's terror: the vanilla "flag + Stalin" icon
+	# A state of the opposition (the author, 18.12.2026): the grey "flag + hero" with a green check, as the vanilla
+	# SOV_align_states_* keep an icon on every aligned state. The state of the headquarters has its own marker
+	PUSSR_opposition_marker = {
+		PUSSR_OPPOSITION_MARKER_ICON
+		allowed = { original_tag = SOV }
+
+		state_target = yes
+		on_map_mode = map_only
+
+		target_root_trigger = {
+			has_completed_focus = PUSSR_standard_party_exam
+			NOT = { has_country_flag = PUSSR_coup_started_flag }
+		}
+		target_trigger = {
+			FROM = {
+				PUSSR_is_zone_state = yes
+				is_owned_by = ROOT
+			}
+		}
+
+		visible = {
+			FROM = {
+				has_state_flag = PUSSR_opposition_state
+				NOT = { has_state_flag = PUSSR_hq_state }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = PUSSR_opposition_marker_tt
+				always = no
+			}
+		}
+
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { base = 0 }
+	}
+
+	# A region hit by Stalin's terror: the vanilla "flag + Stalin" icon, grey and crossed out (18.12.2026)
 	PUSSR_terror_marker = {
-		icon = SOV_stalinist_state
+		icon = PUSSR_terror_marker
 		allowed = { original_tag = SOV }
 
 		state_target = yes
@@ -2052,7 +2093,8 @@ def gen_decisions(vanilla_decisions):
     for m in Z.MACRO_REGIONS:
         out.append(TERROR_TEMPLATE.format(macro=m, Name=MACRO_NAMES[m],
                                           highlight=OPPOSITION_HIGHLIGHT.rstrip('\n')).rstrip('\n'))
-    out.append(MARKERS.rstrip('\n').replace('PUSSR_HQ_MARKER_ICON', look_icon('PUSSR_hq_marker')))
+    out.append(MARKERS.rstrip('\n').replace('PUSSR_HQ_MARKER_ICON', look_icon('PUSSR_hq_marker'))
+               .replace('PUSSR_OPPOSITION_MARKER_ICON', look_icon('PUSSR_opposition_marker')))
     out.append("\n\t### Stalin's own focuses as timed missions: copied from the vanilla category\n"
                "\t### SOV_soviet_civil_war_dec_cat by build.py (see STALIN_MISSIONS); dispatcher event pussr.5")
     out.append(gen_stalin_missions(vanilla_decisions))

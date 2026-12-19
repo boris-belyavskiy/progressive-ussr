@@ -456,6 +456,7 @@
  PUSSR_state_no_terror_tt:0 "Staline n'a pas mené de terreur dans l'État"
  PUSSR_state_borders_opposition_tt:0 "L'État est voisin du QG ou des États ralliés"
  PUSSR_hq_marker_tt:0 "Le QG de l'opposition fonctionne déjà"
+ PUSSR_opposition_marker_tt:0 "L'État est déjà du côté de l'opposition"
  PUSSR_terror_marker_tt:0 "Staline a mené la terreur ici : impossible de rallier l'État"
 
  # Decision category
@@ -532,6 +533,8 @@
  PUSSR_terror_far_east:0 "Terreur en Extrême-Orient"
  PUSSR_terror_far_east_desc:0 "Le NKVD s'attaque aux régions : arrestations et interrogatoires de masse rendent à Staline la loyauté des organisations locales du Parti."
  PUSSR_terror_far_east_tt:0 "Un État non rallié d'Extrême-Orient ne pourra plus être rallié."
+ PUSSR_opposition_marker:0 "§WOpposition :§! [FROM.GetName]"
+ PUSSR_opposition_marker_desc:0 "L'organisation locale du Parti est de notre côté."
  PUSSR_terror_marker:0 "§WTerreur de Staline :§! [FROM.GetName]"
  PUSSR_terror_marker_desc:0 "L'organisation locale du Parti est écrasée ; les survivants ont peur de leur ombre."
 

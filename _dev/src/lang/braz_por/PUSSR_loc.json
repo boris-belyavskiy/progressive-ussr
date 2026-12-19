@@ -447,6 +447,10 @@
   "src": "f06c9f4d15",
   "text": "O quartel-general da oposição já funciona"
  },
+ "PUSSR_opposition_marker_tt": {
+  "src": "069ffdfdeb",
+  "text": "O estado já apoia a oposição"
+ },
  "PUSSR_terror_marker_tt": {
   "src": "7139a392c1",
   "text": "Stalin promoveu terror no estado: não pode ser recrutado"
@@ -686,6 +690,14 @@
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
   "text": "Um estado ainda livre (Extremo Oriente) não poderá mais ser recrutado."
+ },
+ "PUSSR_opposition_marker": {
+  "src": "bf9d3682e9",
+  "text": "§WOposição:§! [FROM.GetName]"
+ },
+ "PUSSR_opposition_marker_desc": {
+  "src": "26e821cbbf",
+  "text": "A organização local do Partido está do nosso lado."
  },
  "PUSSR_terror_marker": {
   "src": "6a38e4d7ca",

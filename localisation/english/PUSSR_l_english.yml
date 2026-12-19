@@ -456,6 +456,7 @@
  PUSSR_state_no_terror_tt:0 "Stalin has not carried out terror in the state"
  PUSSR_state_borders_opposition_tt:0 "The state borders the headquarters or recruited states"
  PUSSR_hq_marker_tt:0 "The opposition headquarters is already at work"
+ PUSSR_opposition_marker_tt:0 "The state already backs the opposition"
  PUSSR_terror_marker_tt:0 "Stalin has carried out terror here: the state cannot be recruited"
 
  # Decision category
@@ -532,6 +533,8 @@
  PUSSR_terror_far_east:0 "Terror in the Far East"
  PUSSR_terror_far_east_desc:0 "The NKVD has turned to the regions: mass arrests and interrogations bring the local Party organizations back to Stalin."
  PUSSR_terror_far_east_tt:0 "One unrecruited state in the Far East is now closed to recruitment."
+ PUSSR_opposition_marker:0 "§WOpposition:§! [FROM.GetName]"
+ PUSSR_opposition_marker_desc:0 "The local Party organization is on our side."
  PUSSR_terror_marker:0 "§WStalin's Terror:§! [FROM.GetName]"
  PUSSR_terror_marker_desc:0 "The local Party organization is crushed; the survivors are afraid of their own shadows."
 

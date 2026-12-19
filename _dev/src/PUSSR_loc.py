@@ -426,6 +426,7 @@ SECTIONS = [
         ('PUSSR_state_borders_opposition_tt', 'Регион граничит со штабом или с завербованными регионами',
          'The state borders the headquarters or recruited states'),
         ('PUSSR_hq_marker_tt', 'Штаб оппозиции уже работает', 'The opposition headquarters is already at work'),
+        ('PUSSR_opposition_marker_tt', 'Регион уже на стороне оппозиции', 'The state already backs the opposition'),
         ('PUSSR_terror_marker_tt', 'Сталин провёл в регионе террор: завербовать его нельзя',
          'Stalin has carried out terror here: the state cannot be recruited'),
     ]),
@@ -500,6 +501,9 @@ SECTIONS = [
          'Один свободный регион (%s) больше нельзя будет завербовать.' % ru,
          'One unrecruited state in %s is now closed to recruitment.' % en),
     ] for k, ru, en, ru_in, en_in in MACROS], []) + [
+        ('PUSSR_opposition_marker', '§WОппозиция:§! [FROM.GetName]', '§WOpposition:§! [FROM.GetName]'),
+        ('PUSSR_opposition_marker_desc', 'Местная парторганизация на нашей стороне.',
+         'The local Party organization is on our side.'),
         ('PUSSR_terror_marker', '§WТеррор Сталина:§! [FROM.GetName]', "§WStalin's Terror:§! "
                                                                                      '[FROM.GetName]'),
         ('PUSSR_terror_marker_desc',

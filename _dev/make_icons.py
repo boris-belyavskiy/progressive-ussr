@@ -48,7 +48,7 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from make_portraits import DEFAULT_GAME, crop_to_ratio, save_dds  # noqa: E402
+from make_portraits import DEFAULT_GAME, crop_to_ratio, grey, save_dds, spain_mark, with_mark  # noqa: E402
 from tools.project import find_file  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, 'src'))
 from PUSSR_art import APPROVED_ART  # noqa: E402
@@ -365,6 +365,15 @@ def comintern_category_icon(game):
     save_dds(canvas, os.path.join(MOD, 'gfx', 'interface', 'decisions', 'PUSSR_decision_category_comintern.dds'))
 
 
+def terror_icon(game):
+    """The mark of a state hit by Stalin's terror (the author, 18.12.2026): the vanilla "flag + Stalin" without its
+    colours, with a red cross in the lower right corner."""
+    with Image.open(os.path.join(game, 'gfx', 'interface', 'decisions', 'decision_SOV_stalinist_state.dds')) as src:
+        icon = src.convert('RGBA')
+    save_dds(with_mark(grey(icon), spain_mark(game, 'red')),
+             os.path.join(MOD, 'gfx', 'interface', 'decisions', 'PUSSR_decision_terror_marker.dds'))
+
+
 def people_icons(game):
     """The icons of the peoples on the map (the author, 18.12.2026, variant "V" of the trial sheet): the vanilla picture
     of industry over three checks of the vanilla garrisons of Spain - green for what has been done, colourless for the
@@ -649,6 +658,7 @@ def main():
     approved_art()
     comintern_category_icon(args.game)
     people_icons(args.game)
+    terror_icon(args.game)
     event_photos(args.game)
     if args.approved_only:
         return

@@ -447,6 +447,10 @@
   "src": "f06c9f4d15",
   "text": "Le QG de l'opposition fonctionne déjà"
  },
+ "PUSSR_opposition_marker_tt": {
+  "src": "069ffdfdeb",
+  "text": "L'État est déjà du côté de l'opposition"
+ },
  "PUSSR_terror_marker_tt": {
   "src": "7139a392c1",
   "text": "Staline a mené la terreur ici : impossible de rallier l'État"
@@ -686,6 +690,14 @@
  "PUSSR_terror_far_east_tt": {
   "src": "f0cc88211d",
   "text": "Un État non rallié d'Extrême-Orient ne pourra plus être rallié."
+ },
+ "PUSSR_opposition_marker": {
+  "src": "bf9d3682e9",
+  "text": "§WOpposition :§! [FROM.GetName]"
+ },
+ "PUSSR_opposition_marker_desc": {
+  "src": "26e821cbbf",
+  "text": "L'organisation locale du Parti est de notre côté."
  },
  "PUSSR_terror_marker": {
   "src": "6a38e4d7ca",

@@ -456,6 +456,7 @@
  PUSSR_state_no_terror_tt:0 "Сталин не проводил в регионе террор"
  PUSSR_state_borders_opposition_tt:0 "Регион граничит со штабом или с завербованными регионами"
  PUSSR_hq_marker_tt:0 "Штаб оппозиции уже работает"
+ PUSSR_opposition_marker_tt:0 "Регион уже на стороне оппозиции"
  PUSSR_terror_marker_tt:0 "Сталин провёл в регионе террор: завербовать его нельзя"
 
  # Decision category
@@ -532,6 +533,8 @@
  PUSSR_terror_far_east:0 "Террор в Дальневосточном регионе"
  PUSSR_terror_far_east_desc:0 "НКВД взялся за регионы: массовые аресты и допросы возвращают Сталину лояльность местных парторганизаций."
  PUSSR_terror_far_east_tt:0 "Один свободный регион (Дальний Восток) больше нельзя будет завербовать."
+ PUSSR_opposition_marker:0 "§WОппозиция:§! [FROM.GetName]"
+ PUSSR_opposition_marker_desc:0 "Местная парторганизация на нашей стороне."
  PUSSR_terror_marker:0 "§WТеррор Сталина:§! [FROM.GetName]"
  PUSSR_terror_marker_desc:0 "Местная парторганизация разгромлена, уцелевшие боятся собственной тени."
 
