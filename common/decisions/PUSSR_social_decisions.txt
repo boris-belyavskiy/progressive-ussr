@@ -147,7 +147,7 @@ SOV_propaganda_campaigns = {
 		}
 	}
 
-	# "The Politburo Puts the Work of the Ministries in Order": construction speed +10%
+	# "The Politburo Promotes Investment Projects": construction speed +10%
 	PUSSR_propaganda_ministry_disputes = { # ID = 29
 		priority = 6
 

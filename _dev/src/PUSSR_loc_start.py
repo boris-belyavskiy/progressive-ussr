@@ -46,10 +46,10 @@ SECTIONS = [
          'replaced by one from the pack.'),
         ('SOV_PUSSR_hero_screen', 'Алла Первомайская', 'Alla Pervomayskaya'),
         # the tooltip of the leader on the screen of the choice of a country (the author, 14 December): the trait of the hero as it is at the start
-        # (PUSSR_secretary_for_political_work_leader_2: the focus 124 is done, political power gain +25%, common/country_leader/PUSSR_traits.txt)
+        # (PUSSR_secretary_for_political_work_leader_2: the focus 124 is done, political power gain +30%, common/country_leader/PUSSR_traits.txt)
         ('SOV_PUSSR_hero_screen_override_instant',
-         '§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$',
-         '§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$'),
+         '§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$',
+         '§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$'),
         ('SOV_PUSSR_hero_screen_override_delayed', '', ''),
         ('PUSSR_operative_klubkova', 'Юлия Клубкова', 'Yuliya Klubkova'),
     ]),

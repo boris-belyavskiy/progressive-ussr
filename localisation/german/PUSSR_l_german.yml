@@ -2274,14 +2274,14 @@
  PUSSR_propaganda_halve_top_tt:0 "Kosten der drei teuersten Propagandakampagnen: §G-50%§! (nie unter §Y15§!)"
  PUSSR_propaganda_army_review:0 "Das Politbüro inspiziert die Truppen"
  PUSSR_propaganda_army_review_desc:0 "Mitglieder des Politbüros besuchen die Truppenteile und sprechen mit den Soldaten."
- PUSSR_propaganda_ministry_disputes:0 "Das Politbüro bringt die Arbeit der Ministerien in Ordnung"
+ PUSSR_propaganda_ministry_disputes:0 "Das Politbüro treibt Investitionsprojekte voran"
  PUSSR_propaganda_ministry_disputes_desc:0 "Das Politbüro geht gemeinsam mit den Ministerien Baupläne und Bautermine durch, und die Arbeit läuft ohne Verzögerungen."
 
  # Start: hero of the pack and the portrait of the screen of 1939
  pussr.900.t:0 "Hauptfigur der UdSSR: Das Los"
  pussr.900.d:0 "Verstecktes Ereignis: Am zweiten Tag bleibt die Hauptfigur einer von der KI gesteuerten UdSSR unverändert oder wird durch eine Hauptfigur aus dem Paket ersetzt."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Yuliya Klubkova"
 

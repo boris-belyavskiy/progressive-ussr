@@ -2274,14 +2274,14 @@
  PUSSR_propaganda_halve_top_tt:0 "Цена трёх самых дорогих кампаний агитпропа: §G-50%§! (не ниже §Y15§!)"
  PUSSR_propaganda_army_review:0 "Политбюро проводит смотр в войсках"
  PUSSR_propaganda_army_review_desc:0 "Члены Политбюро бывают в частях и говорят с бойцами."
- PUSSR_propaganda_ministry_disputes:0 "Политбюро налаживает работу министерств"
+ PUSSR_propaganda_ministry_disputes:0 "Политбюро продвигает инвестиционные проекты"
  PUSSR_propaganda_ministry_disputes_desc:0 "Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек."
 
  # Start: hero of the pack and the portrait of the screen of 1939
  pussr.900.t:0 "Герой СССР: жребий"
  pussr.900.d:0 "Скрытое событие: на вторые сутки при СССР под управлением ИИ герой остаётся прежним или меняется на одного из пака."
  SOV_PUSSR_hero_screen:0 "Алла Первомайская"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Юлия Клубкова"
 

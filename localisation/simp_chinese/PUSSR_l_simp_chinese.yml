@@ -2274,14 +2274,14 @@
  PUSSR_propaganda_halve_top_tt:0 "Cost of the three most expensive propaganda campaigns: §G-50%§! (never below §Y15§!)"
  PUSSR_propaganda_army_review:0 "The Politburo Reviews the Troops"
  PUSSR_propaganda_army_review_desc:0 "Members of the Politburo visit the units and talk to the soldiers."
- PUSSR_propaganda_ministry_disputes:0 "The Politburo Sorts Out the Ministries"
+ PUSSR_propaganda_ministry_disputes:0 "The Politburo Promotes Investment Projects"
  PUSSR_propaganda_ministry_disputes_desc:0 "The Politburo and the ministries go through the blueprints and construction deadlines together, and the work goes on without delays."
 
  # Start: hero of the pack and the portrait of the screen of 1939
  pussr.900.t:0 "The USSR's Hero: The Draw"
  pussr.900.d:0 "A hidden event: on the second day, if the AI controls the Soviet Union, the hero either stays or is replaced by one from the pack."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Yuliya Klubkova"
 

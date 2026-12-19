@@ -2274,14 +2274,14 @@
  PUSSR_propaganda_halve_top_tt:0 "Coût des trois campagnes de propagande les plus chères : §G-50%§! (jamais moins de §Y15§!)"
  PUSSR_propaganda_army_review:0 "Le Politburo passe les troupes en revue"
  PUSSR_propaganda_army_review_desc:0 "Les membres du Politburo visitent les unités et parlent aux soldats."
- PUSSR_propaganda_ministry_disputes:0 "Le Politburo remet les ministères en ordre"
+ PUSSR_propaganda_ministry_disputes:0 "Le Politburo promeut les projets d'investissement"
  PUSSR_propaganda_ministry_disputes_desc:0 "Le Politburo et les ministères examinent les plans et les délais des chantiers, et les travaux avancent sans retard."
 
  # Start: hero of the pack and the portrait of the screen of 1939
  pussr.900.t:0 "Protagoniste de l'URSS : le tirage"
  pussr.900.d:0 "Événement caché : au deuxième jour, si l'IA dirige l'URSS, le personnage principal reste le même ou cède la place à un autre du pack."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Ioulia Kloubkova"
 

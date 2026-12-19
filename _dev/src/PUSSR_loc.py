@@ -59,7 +59,7 @@ SECTIONS = [
         ('PUSSR_secretary_for_political_work_desc',
          'Секретарь Политбюро по политической работе: партийное просвещение, экзамены и аттестация.',
          'Politburo Secretary for Political Work: Party education, examinations and certification.'),
-        # the same post once the hero is the head of state (smaller bonus)
+        # the same post once the hero is the head of state (its bonus: PUSSR_traits.txt)
         ('PUSSR_secretary_for_political_work_leader', 'Секретарь по политической работе',
          'Secretary for Political Work'),
         ('PUSSR_secretary_for_political_work_leader_desc',

@@ -253,8 +253,8 @@ SECTIONS = [
         ('PUSSR_propaganda_army_review_desc',
          'Члены Политбюро бывают в частях и говорят с бойцами.',
          'Members of the Politburo visit the units and talk to the soldiers.'),
-        ('PUSSR_propaganda_ministry_disputes', 'Политбюро налаживает работу министерств',
-         'The Politburo Sorts Out the Ministries'),
+        ('PUSSR_propaganda_ministry_disputes', 'Политбюро продвигает инвестиционные проекты',
+         'The Politburo Promotes Investment Projects'),
         ('PUSSR_propaganda_ministry_disputes_desc',
          'Политбюро вместе с министерствами разбирает чертежи и сроки строек, и работа идёт без задержек.',
          'The Politburo and the ministries go through the blueprints and construction deadlines together, and the '

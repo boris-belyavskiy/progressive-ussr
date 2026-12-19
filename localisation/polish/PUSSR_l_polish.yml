@@ -2274,14 +2274,14 @@
  PUSSR_propaganda_halve_top_tt:0 "Koszt trzech najdroższych kampanii propagandowych: §G-50%§! (nie mniej niż §Y15§!)"
  PUSSR_propaganda_army_review:0 "Politbiuro przeprowadza przegląd wojsk"
  PUSSR_propaganda_army_review_desc:0 "Członkowie Politbiura odwiedzają jednostki i rozmawiają z żołnierzami."
- PUSSR_propaganda_ministry_disputes:0 "Politbiuro porządkuje pracę ministerstw"
+ PUSSR_propaganda_ministry_disputes:0 "Politbiuro promuje projekty inwestycyjne"
  PUSSR_propaganda_ministry_disputes_desc:0 "Politbiuro wraz z ministerstwami przegląda rysunki i terminy budów, a prace idą bez opóźnień."
 
  # Start: hero of the pack and the portrait of the screen of 1939
  pussr.900.t:0 "Główna postać ZSRR: losowanie"
  pussr.900.d:0 "Ukryte wydarzenie: drugiego dnia, jeśli ZSRR jest sterowany przez SI, postać pozostaje ta sama albo zastępuje ją jedna z zestawu."
  SOV_PUSSR_hero_screen:0 "Alla Pervomayskaya"
- SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+25%§!\n\n$PUSSR_secretary_for_political_work_desc$"
+ SOV_PUSSR_hero_screen_override_instant:0 "§H$PUSSR_secretary_for_political_work$§!\n $MODIFIER_POLITICAL_POWER_FACTOR$: §G+30%§!\n\n$PUSSR_secretary_for_political_work_desc$"
  SOV_PUSSR_hero_screen_override_delayed:0 ""
  PUSSR_operative_klubkova:0 "Julia Kłubkowa"
 
