@@ -3759,7 +3759,7 @@ focus = {
 	}
 }
 
-# 25. The Academy of Sciences of the USSR (70 days) - the rewards of the vanilla focus
+# 25. The Academy of Sciences of the USSR (35 days; the author, 18.12.2026) - the rewards of the vanilla focus
 # SOV_the_ussr_academy_of_sciences; if that one is already done, ours is skipped
 focus = {
 	id = PUSSR_ussr_academy_of_sciences
@@ -3768,7 +3768,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -10
 	y = 10
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
