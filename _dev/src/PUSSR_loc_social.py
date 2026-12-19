@@ -167,9 +167,9 @@ SECTIONS = [
          'Открывает вид гарнизона §Y$PUSSR_cultural_integration$§!',
          'Unlocks the occupation law §Y$PUSSR_cultural_integration$§!'),
         ('PUSSR_cultural_integration_upgraded_tt',
-         'Гарнизон §Y$PUSSR_cultural_integration$§! изменится:\nЦель сопротивления: §G-15%§!\n'
+         'Гарнизон §Y$PUSSR_cultural_integration$§! изменится:\n'
          'Местные ресурсы: §G+30%§!\nМестные фабрики: §G+20%§!',
-         'The occupation law §Y$PUSSR_cultural_integration$§! changes:\nResistance Target: §G-15%§!\n'
+         'The occupation law §Y$PUSSR_cultural_integration$§! changes:\n'
          'Local Resources: §G+30%§!\nLocal Factories: §G+20%§!'),
         ('PUSSR_hegemony_opinion_tt', 'Все государства: мнение о нас §G+40§!', 'Every country: opinion of us §G+40§!'),
         ('PUSSR_cultural_hegemony_opinion', 'Культурная гегемония СССР', 'Soviet Cultural Hegemony'),

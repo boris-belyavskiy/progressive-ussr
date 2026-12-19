@@ -2234,7 +2234,7 @@
  PUSSR_cultural_integration:0 "Soviet Cultural Integration"
  PUSSR_cultural_integration_2:0 "$PUSSR_cultural_integration$"
  PUSSR_cultural_integration_unlocked_tt:0 "Unlocks the occupation law §Y$PUSSR_cultural_integration$§!"
- PUSSR_cultural_integration_upgraded_tt:0 "The occupation law §Y$PUSSR_cultural_integration$§! changes:\nResistance Target: §G-15%§!\nLocal Resources: §G+30%§!\nLocal Factories: §G+20%§!"
+ PUSSR_cultural_integration_upgraded_tt:0 "The occupation law §Y$PUSSR_cultural_integration$§! changes:\nLocal Resources: §G+30%§!\nLocal Factories: §G+20%§!"
  PUSSR_hegemony_opinion_tt:0 "Every country: opinion of us §G+40§!"
  PUSSR_cultural_hegemony_opinion:0 "Soviet Cultural Hegemony"
 
