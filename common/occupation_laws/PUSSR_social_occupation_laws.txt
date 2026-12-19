@@ -2,9 +2,10 @@
 # Progressive USSR - social direction: the garrison "Soviet Cultural Integration"
 # Focus 18 opens it, built like the vanilla "Local Autonomy"
 # (autonomous_occupation), but the resistance target is -15% instead of +10% (the
-# author, 18.12.2026). Focus 20 replaces it by the second form: the same plus local
-# resources and factories (the numbers of the vanilla "Liberated Workers").
-# Regions move over by themselves (fallback_law).
+# author, 18.12.2026). Focus 20 replaces it by the second form: the resistance
+# target goes down by another 15% (-30% in all; the author, 18.12.2026) and local
+# resources and factories are added (the numbers of the vanilla "Liberated
+# Workers"). Regions move over by themselves (fallback_law).
 ###############################################################################
 
 PUSSR_cultural_integration = {
@@ -41,7 +42,7 @@ PUSSR_cultural_integration_2 = {
 	}
 
 	state_modifier = {
-		resistance_target 				= -0.15
+		resistance_target 				= -0.30
 		compliance_gain 				= 0.02
 		required_garrison_factor 		= -0.40
 		resistance_damage_to_garrison 	= -0.25

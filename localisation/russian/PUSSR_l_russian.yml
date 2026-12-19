@@ -2234,7 +2234,7 @@
  PUSSR_cultural_integration:0 "Советская культурная интеграция"
  PUSSR_cultural_integration_2:0 "$PUSSR_cultural_integration$"
  PUSSR_cultural_integration_unlocked_tt:0 "Открывает вид гарнизона §Y$PUSSR_cultural_integration$§!"
- PUSSR_cultural_integration_upgraded_tt:0 "Гарнизон §Y$PUSSR_cultural_integration$§! изменится:\nМестные ресурсы: §G+30%§!\nМестные фабрики: §G+20%§!"
+ PUSSR_cultural_integration_upgraded_tt:0 "Гарнизон §Y$PUSSR_cultural_integration$§! изменится:\nЦель сопротивления: §G-15%§!\nМестные ресурсы: §G+30%§!\nМестные фабрики: §G+20%§!"
  PUSSR_hegemony_opinion_tt:0 "Все государства: мнение о нас §G+40§!"
  PUSSR_cultural_hegemony_opinion:0 "Культурная гегемония СССР"
 

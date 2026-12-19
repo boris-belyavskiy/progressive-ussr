@@ -128,8 +128,8 @@
   "text": "Schaltet das Besatzungsrecht §Y$PUSSR_cultural_integration$§! frei"
  },
  "PUSSR_cultural_integration_upgraded_tt": {
-  "src": "e7ecbf6280",
-  "text": "Das Besatzungsrecht §Y$PUSSR_cultural_integration$§! ändert sich um:\nLokale Ressourcen: §G+30%§!\nLokale Fabriken: §G+20%§!"
+  "src": "22d838ed31",
+  "text": "Das Besatzungsrecht §Y$PUSSR_cultural_integration$§! ändert sich um:\nWiderstandsziel: §G-15%§!\nLokale Ressourcen: §G+30%§!\nLokale Fabriken: §G+20%§!"
  },
  "PUSSR_hegemony_opinion_tt": {
   "src": "04bc19cc94",
