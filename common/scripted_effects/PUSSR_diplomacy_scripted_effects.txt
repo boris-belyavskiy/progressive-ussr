@@ -997,7 +997,8 @@ PUSSR_ci_draw_lot_effect = {
 }
 
 # pussr.810, option a. COUNTRY scope: the country that accepted the bases. Lithuania, Latvia and Estonia are annexed
-# at once, "as the historical path" (3h); the others give military access, docking rights and a non-aggression pact
+# at once, "as the historical path" (3h), and so is Finland (the author, 20 December 2026; its chance is by power, as
+# for the Baltics); the others give military access, docking rights and a non-aggression pact
 PUSSR_ci_bases_accepted_effect = {
 	if = {
 		limit = {
@@ -1005,6 +1006,7 @@ PUSSR_ci_bases_accepted_effect = {
 				original_tag = LIT
 				original_tag = LAT
 				original_tag = EST
+				original_tag = FIN
 			}
 		}
 		SOV = { annex_country = { target = PREV transfer_troops = yes } }

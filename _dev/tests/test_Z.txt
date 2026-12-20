@@ -1072,6 +1072,11 @@ on_actions = {
 				if = { limit = { TAN = { is_in_faction_with = SOV } } log = "PUSSRTEST Z Tannu Tuva stays in the alliance" }
 				TAN = { clr_country_flag = PUSSR_test_ev870_b set_country_flag = PUSSR_test_ev870_a }
 				TAN = { country_event = { id = pussr.870 hours = 1 } }
+				# 20 December 2026: Finland joins the Union through the bases, as the Baltic states do
+				FIN = { PUSSR_ci_power_chance_effect = yes }
+				log = "PUSSRTEST Z bases: Finland's chance by power [?FIN.PUSSR_ci_last_chance], power [?FIN.PUSSR_ci_power]%"
+				FIN = { set_country_flag = PUSSR_test_ev810_a }
+				FIN = { country_event = { id = pussr.810 hours = 1 } }
 			}
 
 			# ---- step 26: Tannu Tuva accepted (pussr.871 closes by timeout and annexes it)
@@ -1083,6 +1088,13 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR Tannu Tuva accepted: it is part of the Union: NOT true"
+				}
+				if = {
+					limit = { NOT = { country_exists = FIN } }
+					log = "PUSSRTEST Z ok: bases: Finland accepted and joined the Union"
+				}
+				else = {
+					log = "PUSSRTEST ERROR bases: Finland accepted and joined the Union: NOT true"
 				}
 				log = "PUSSRTEST Z done"
 			}

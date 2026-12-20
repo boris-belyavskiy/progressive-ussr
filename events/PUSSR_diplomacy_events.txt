@@ -116,7 +116,8 @@ country_event = {
 # 810. "Place Military Bases" (the design document, 3): the Soviet Union offers bases. The chance is the power of the
 #      Soviet side against the power of the country's side (allies and subjects included; the author, 20 December)
 #      minus 100% (PUSSR_ci_power_chance_effect). Accepted: military access, docking rights, a non-aggression pact; Lithuania,
-#      Latvia and Estonia are annexed at once (3h). Refused: opinion of the country about the Soviet Union -50.
+#      Latvia, Estonia and Finland are annexed at once (3h; Finland: the author, 20 December). Refused: opinion of the
+#      country about the Soviet Union -50.
 # ---------------------------------------------------------------------------
 country_event = {
 	id = pussr.810
