@@ -890,7 +890,7 @@ focus = {
 	}
 }
 
-# Privatisation of Large Industry (70 days)
+# Privatisation of Large Industry (35 days; the author, 20.12.2026)
 focus = {
 	id = PUSSR_privatise_large_industry
 	icon = GFX_focus_PUSSR_privatise_large_industry
@@ -899,7 +899,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 17
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -923,7 +923,7 @@ focus = {
 	}
 }
 
-# 127. Development of Hydropower (70 days) - the vanilla focus SOV_transformation_of_nature: its condition and rewards word
+# 127. Development of Hydropower (35 days; the author, 20.12.2026) - the vanilla focus SOV_transformation_of_nature: its condition and rewards word
 # for word (slide "Ветка экономических фокусов - 3", 8 December 2026), its spirit is ours, renamed "Hydropower"
 # (PUSSR_hydropower_idea, the same lines); skipped if the vanilla one is done
 focus = {
@@ -933,7 +933,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -14
 	y = 18
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

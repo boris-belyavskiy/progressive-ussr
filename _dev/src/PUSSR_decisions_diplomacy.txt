@@ -59,7 +59,7 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# "Place Military Bases" (3; focus 119): 50 political power, 14 days, communism 25% or more in the country; then
+	# "Place Military Bases" (3; focus 119): 25 political power (was 50: the author, 20 December), 14 days, communism 25% or more in the country; then
 	# the country is asked (pussr.810): the chance is the power of the Soviet Union and its faction against the
 	# country and its faction (Boris, 7 December), minus 100%
 	PUSSR_ci_military_bases_SLOT = {
@@ -83,7 +83,7 @@ open = {
 			}
 		}
 
-		cost = 50
+		cost = 25
 		days_remove = 14
 
 		complete_effect = {
@@ -139,7 +139,7 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# "Invite to the Comintern" (5; focus 120): 50 political power, 14 days; a communist country 60 days after it
+	# "Invite to the Comintern" (5; focus 120): 25 political power (was 50: the author, 20 December), 14 days; a communist country 60 days after it
 	# became communist, not a subject; a member of another faction may come over (Boris, 7 December). The chance is
 	# its opinion of the Soviet Union (pussr.830)
 	PUSSR_ci_invite_comintern_SLOT = {
@@ -170,7 +170,7 @@ open = {
 			}
 		}
 
-		cost = 50
+		cost = 25
 		days_remove = 14
 
 		complete_effect = {
@@ -187,7 +187,7 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# "Invite to the Comecon" (6; focus 120): 50 political power, 14 days; a country of our faction for 60 days. The
+	# "Invite to the Comecon" (6; focus 120): 25 political power (was 50: the author, 20 December), 14 days; a country of our faction for 60 days. The
 	# chance is its opinion of the Soviet Union (pussr.840)
 	PUSSR_ci_invite_comecon_SLOT = {
 		icon = generic_industry
@@ -212,7 +212,7 @@ open = {
 			}
 		}
 
-		cost = 50
+		cost = 25
 		days_remove = 14
 
 		complete_effect = {
@@ -229,7 +229,7 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# "Invitation to Integration" (10; focus 122): 75 political power, 60 days; a member of the Comecon for 60 days,
+	# "Invitation to Integration" (10; focus 122): 50 political power, 14 days (was 75 and 60: the author, 20 December); a member of the Comecon for 60 days,
 	# not a subject. The chance is its opinion of the Soviet Union; accepted - our puppet (pussr.850)
 	PUSSR_ci_invite_integration_SLOT = {
 		icon = generic_civil_support
@@ -255,11 +255,11 @@ open = {
 			}
 		}
 
-		cost = 75
-		days_remove = 60
+		cost = 50
+		days_remove = 14
 
 		complete_effect = {
-			FROM = { set_country_flag = { flag = PUSSR_ci_busy_integration value = 1 days = 61 } }
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_integration value = 1 days = 15 } }
 		}
 
 		remove_effect = {
