@@ -38,7 +38,18 @@ PUSSR_science_update_effect = {
 		if = { limit = { PUSSR_ntk_park > 0 } add_to_temp_variable = { t_parks = 1 } }
 		if = { limit = { PUSSR_computing_centre > 0 } add_to_temp_variable = { t_centres = 1 } }
 		if = { limit = { PUSSR_health_cluster > 0 } add_to_temp_variable = { t_health = 1 } }
-		if = { limit = { PUSSR_state_has_facility = yes } add_to_temp_variable = { t_facilities = 1 } } # one facility in a state
+		if = {
+			limit = { PUSSR_state_has_facility = yes }
+			add_to_temp_variable = { t_facilities = 1 } # one facility in a state
+			# TEMPORARY DIAGNOSTIC (20 December 2026, the focus "Closed Cities Network" does not see the three facilities of
+			# the author): which states and which kinds are counted; remove with the line below after the answer
+			log = "PUSSRDIAG facility in [THIS.GetName]"
+			if = { limit = { PUSSR_socioeconomic_facility > 0 } log = "PUSSRDIAG - socioeconomic" }
+			if = { limit = { air_facility > 0 } log = "PUSSRDIAG - air" }
+			if = { limit = { land_facility > 0 } log = "PUSSRDIAG - land" }
+			if = { limit = { naval_facility > 0 } log = "PUSSRDIAG - naval" }
+			if = { limit = { nuclear_facility > 0 } log = "PUSSRDIAG - nuclear" }
+		}
 		if = {
 			limit = {
 				PUSSR_ntk_park > 0
@@ -54,6 +65,7 @@ PUSSR_science_update_effect = {
 	set_variable = { PUSSR_sci_centres = t_centres }
 	set_variable = { PUSSR_sci_pairs = t_pairs }
 	set_variable = { PUSSR_sci_facilities = t_facilities } # the experimental facilities of any area (focus "Closed Cities Network")
+	log = "PUSSRDIAG daily: facilities [?t_facilities], variable [?PUSSR_sci_facilities], parks [?t_parks], centres [?t_centres]" # TEMPORARY DIAGNOSTIC
 
 	# the national spirit of the finished project "Scientific programming" (a save made before it gets it here too)
 	if = {
