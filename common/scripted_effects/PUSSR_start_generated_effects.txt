@@ -118,7 +118,7 @@ PUSSR_start_1939_sov_effect = {
 	unlock_national_focus = PUSSR_civilian_attache_corps
 	unlock_national_focus = PUSSR_leningrad_technopark
 	unlock_national_focus = PUSSR_science_culture_grants
-	unlock_national_focus = PUSSR_transpolar_flights
+	unlock_national_focus = PUSSR_expand_aviation_institutes
 	unlock_national_focus = PUSSR_officer_amnesty
 	unlock_national_focus = PUSSR_defence_commissariat
 	unlock_national_focus = PUSSR_military_cooperation
@@ -194,13 +194,13 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_sci_energy = 0.0 }
 	set_variable = { PUSSR_sci_sp_speed = 0.0 }
 	set_variable = { PUSSR_sci_cyber = 0.2 }
-	set_variable = { SOV_soviet_airforce_air_accidents_factor = 0.75 }
+	set_variable = { SOV_soviet_airforce_air_accidents_factor = 0.5 }
 	set_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor = -0.5 }
 	set_variable = { SOV_soviet_airforce_air_night_penalty = 0.3 }
-	set_variable = { SOV_soviet_airforce_air_weather_penalty = 0.3 }
-	set_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = 0.3 }
+	set_variable = { SOV_soviet_airforce_air_weather_penalty = 0.2 }
+	set_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = 0.15 }
 	set_variable = { SOV_soviet_airforce_air_mission_xp_gain_factor = 0.1 }
-	set_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = -0.1 }
+	set_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = -0.05 }
 	set_variable = { SOV_soviet_airforce_aircraft_manufacturer_cost_factor = 0.0 }
 	set_variable = { SOV_soviet_airforce_air_range_factor = 0.0 }
 	set_variable = { SOV_soviet_airforce_air_fuel_consumption_factor = 0.0 }
@@ -210,7 +210,7 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { SOV_soviet_airforce_strategic_bomb_visibility = 0.0 }
 	set_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.0 }
 	set_variable = { SOV_soviet_airforce_air_nav_efficiency = 0.0 }
-	set_variable = { PUSSR_air_mastery = 0.0 }
+	set_variable = { PUSSR_air_mastery = 0.05 }
 	set_variable = { SOV_the_red_army_mobilization_laws_cost_factor = -0.1 }
 	set_variable = { SOV_the_red_army_army_org_factor = -0.1 }
 	set_variable = { SOV_the_red_army_mastery_loss_factor = -0.1 }

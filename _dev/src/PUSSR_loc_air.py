@@ -7,6 +7,9 @@ SECTIONS = [
     ('Air force focuses', [
         ('PUSSR_transpolar_flights', '$SOV_transpolar_flights$', '$SOV_transpolar_flights$'),
         ('PUSSR_transpolar_flights_desc', '$SOV_transpolar_flights_desc$', '$SOV_transpolar_flights_desc$'),
+        ('PUSSR_transpolar_flights_tt',
+         '$SOV_modify_airforce_ns_intro$ \nШтраф от плохой погоды: §G-15%§! \n\n',
+         '$SOV_modify_airforce_ns_intro$ \nBad Weather Penalty: §G-15%§! \n\n'),
         ('PUSSR_modernize_aircraft_facilities', '$SOV_modernize_aircraft_facilities$',
          '$SOV_modernize_aircraft_facilities$'),
         ('PUSSR_modernize_aircraft_facilities_desc', '$SOV_modernize_aircraft_facilities_desc$',

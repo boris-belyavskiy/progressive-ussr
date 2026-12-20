@@ -156,7 +156,8 @@ START_1939_FOCUSES = (
     'PUSSR_civilian_attache_corps',
     'PUSSR_leningrad_technopark',
     'PUSSR_science_culture_grants',
-    'PUSSR_transpolar_flights',
+    # 20 December 2026 (the author): the first focus of the air branch is now 78, not 73 as in the save
+    'PUSSR_expand_aviation_institutes',
     'PUSSR_officer_amnesty',
     'PUSSR_defence_commissariat',
     # the author, 14 December 2026: also done at the start (not in the save) - it opens the decisions "Place Military Bases" and "Press the Government";
@@ -247,13 +248,15 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_sci_energy', 0.0),
     ('PUSSR_sci_sp_speed', 0.0),
     ('PUSSR_sci_cyber', 0.2),
-    ('SOV_soviet_airforce_air_accidents_factor', 0.75),
+    # 20 December 2026 (the author): the focus 78 is done at the start, so its lines are added to the save's: accidents
+    # 0.75 - 0.25, weather 0.3 - 0.1, training experience -0.1 + 0.05, experience loss 0.3 - 0.15, mastery +0.05
+    ('SOV_soviet_airforce_air_accidents_factor', 0.5),
     ('SOV_soviet_airforce_air_ace_generation_chance_factor', -0.5),
     ('SOV_soviet_airforce_air_night_penalty', 0.3),
-    ('SOV_soviet_airforce_air_weather_penalty', 0.3),
-    ('SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor', 0.3),
+    ('SOV_soviet_airforce_air_weather_penalty', 0.2),
+    ('SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor', 0.15),
     ('SOV_soviet_airforce_air_mission_xp_gain_factor', 0.1),
-    ('SOV_soviet_airforce_air_training_xp_gain_factor', -0.1),
+    ('SOV_soviet_airforce_air_training_xp_gain_factor', -0.05),
     ('SOV_soviet_airforce_aircraft_manufacturer_cost_factor', 0.0),
     ('SOV_soviet_airforce_air_range_factor', 0.0),
     ('SOV_soviet_airforce_air_fuel_consumption_factor', 0.0),
@@ -263,7 +266,7 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('SOV_soviet_airforce_strategic_bomb_visibility', 0.0),
     ('SOV_soviet_airforce_air_mission_efficiency', 0.0),
     ('SOV_soviet_airforce_air_nav_efficiency', 0.0),
-    ('PUSSR_air_mastery', 0.0),
+    ('PUSSR_air_mastery', 0.05),
     ('SOV_the_red_army_mobilization_laws_cost_factor', -0.1),
     ('SOV_the_red_army_army_org_factor', -0.1),
     ('SOV_the_red_army_mastery_loss_factor', -0.1),

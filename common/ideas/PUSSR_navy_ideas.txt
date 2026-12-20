@@ -29,6 +29,32 @@ ideas = {
 				}
 			}
 		}
+
+		# focus 103: carrier aircraft cost -10% (the author, 20 December); the frames as in the vanilla hidden idea
+		# SOV_increased_aircraft_production_ns_bonus
+		PUSSR_navy_cv_air_ns = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			equipment_bonus = {
+				cv_small_plane_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_cas_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				cv_small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
 	}
 
 	country = {

@@ -47,7 +47,8 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR five national academies: not yet built, the condition of focus 84 is not met: NOT true"
 				}
-				log = "PUSSRTEST Q before 73: accidents line [?SOV_soviet_airforce_air_accidents_factor], range line [?SOV_soviet_airforce_air_range_factor]"
+				log = "PUSSRTEST Q before 78: accidents line [?SOV_soviet_airforce_air_accidents_factor], range line [?SOV_soviet_airforce_air_range_factor]"
+				set_variable = { PUSSR_t_weather0 = modifier@air_weather_penalty }
 				set_variable = { PUSSR_t_acc0 = modifier@air_accidents_factor }
 				set_variable = { PUSSR_t_range0 = modifier@air_range_factor }
 				set_variable = { PUSSR_t_fuel0 = modifier@air_fuel_consumption_factor }
@@ -56,12 +57,12 @@ on_actions = {
 				air_experience = 200
 				if = {
 					limit = { has_air_experience > 199.99 }
-					log = "PUSSRTEST Q the air experience is 200 or more before focus 73"
+					log = "PUSSRTEST Q the air experience is 200 or more before focus 78"
 				}
-				complete_national_focus = PUSSR_transpolar_flights
+				complete_national_focus = PUSSR_expand_aviation_institutes
 			}
 
-			# ---- step 2: focus 73 in force; 75 and 76
+			# ---- step 2: focus 78 in force (the first of the branch since 20 December); 75 and 76
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 2 } }
 				if = {
@@ -72,32 +73,32 @@ on_actions = {
 						NOT = { has_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier } }
 						NOT = { has_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt } }
 					}
-					log = "PUSSRTEST Q ok: focus 73: our spirit is there, the four vanilla ones are not"
+					log = "PUSSRTEST Q ok: focus 78: our spirit is there, the four vanilla ones are not"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 73: our spirit is there, the four vanilla ones are not: NOT true"
+					log = "PUSSRTEST ERROR focus 78: our spirit is there, the four vanilla ones are not: NOT true"
 				}
 				set_temp_variable = { t_d = modifier@air_accidents_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_acc0 }
 				if = {
-					limit = { check_variable = { t_d > -0.0005 } check_variable = { t_d < 0.0005 } }
-					log = "PUSSRTEST Q ok: focus 73: the vanilla lines stay (accidents unchanged)"
+					limit = { check_variable = { t_d > -0.2515 } check_variable = { t_d < -0.2485 } }
+					log = "PUSSRTEST Q ok: focus 78: accidents -25%"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 73: the vanilla lines stay (accidents unchanged): NOT true"
+					log = "PUSSRTEST ERROR focus 78: accidents -25%: NOT true"
 				}
 				if = {
-					limit = { has_air_experience > 249.99 }
-					log = "PUSSRTEST Q ok: focus 73: +50 air experience"
+					limit = { has_air_experience < 200.01 has_air_experience > 199.99 }
+					log = "PUSSRTEST Q ok: focus 78: the air experience is unchanged (200)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 73: +50 air experience: NOT true"
+					log = "PUSSRTEST ERROR focus 78: the air experience is unchanged (200): NOT true"
 				}
 				complete_national_focus = PUSSR_modernize_aircraft_facilities
 				complete_national_focus = PUSSR_foster_flying_clubs
 			}
 
-			# ---- step 3: 75 and 76 in force; the price of focus 77; focus 77 and 78
+			# ---- step 3: 75 and 76 in force; the price of focus 77; focus 77 and 73
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 3 } }
 				set_temp_variable = { t_d = modifier@air_range_factor }
@@ -128,14 +129,14 @@ on_actions = {
 				set_temp_variable = { t_d = modifier@air_accidents_factor }
 				subtract_from_temp_variable = { t_d = PUSSR_t_acc0 }
 				if = {
-					limit = { check_variable = { t_d > -0.2515 } check_variable = { t_d < -0.2485 } }
-					log = "PUSSRTEST Q ok: focus 76: accidents -25%"
+					limit = { check_variable = { t_d > -0.5015 } check_variable = { t_d < -0.4985 } }
+					log = "PUSSRTEST Q ok: focuses 78, 76: accidents -25% -25% = -50%"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 76: accidents -25%: NOT true"
+					log = "PUSSRTEST ERROR focuses 78, 76: accidents -25% -25% = -50%: NOT true"
 				}
 				if = {
-					limit = { has_air_experience > 274.99 }
+					limit = { has_air_experience > 224.99 }
 					log = "PUSSRTEST Q ok: focus 76: +25 air experience"
 				}
 				else = {
@@ -144,17 +145,17 @@ on_actions = {
 				# the price of focus 77: 50 air experience, taken by the effect the focus runs when chosen
 				PUSSR_air_production_pay_effect = yes
 				if = {
-					limit = { has_air_experience < 225.01 has_air_experience > 224.99 }
-					log = "PUSSRTEST Q ok: focus 77: the price is 50 air experience (275 to 225)"
+					limit = { has_air_experience < 175.01 has_air_experience > 174.99 }
+					log = "PUSSRTEST Q ok: focus 77: the price is 50 air experience (225 to 175)"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 77: the price is 50 air experience (275 to 225): NOT true"
+					log = "PUSSRTEST ERROR focus 77: the price is 50 air experience (225 to 175): NOT true"
 				}
 				complete_national_focus = PUSSR_increase_aircraft_production
-				complete_national_focus = PUSSR_expand_aviation_institutes
+				complete_national_focus = PUSSR_transpolar_flights
 			}
 
-			# ---- step 4: 77 and 78 in force; the decision; focus 85 taken, 86 still excluded
+			# ---- step 4: 77 and 73 in force; the decision; focus 85 taken, 86 still excluded
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 4 } }
 				if = {
@@ -172,6 +173,23 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focuses 76, 77, 78: accidents -25% -25% = -50% (77 adds none): NOT true"
+				}
+				# 20 December 2026: the institute (78) -10%, the flying clubs (76) -10%, the transpolar flights (73) -15%
+				set_temp_variable = { t_d = modifier@air_weather_penalty }
+				subtract_from_temp_variable = { t_d = PUSSR_t_weather0 }
+				if = {
+					limit = { check_variable = { t_d > -0.3515 } check_variable = { t_d < -0.3485 } }
+					log = "PUSSRTEST Q ok: focuses 78, 76, 73: bad weather penalty -35%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 78, 76, 73: bad weather penalty -35%: NOT true"
+				}
+				if = {
+					limit = { has_air_experience < 225.01 has_air_experience > 224.99 }
+					log = "PUSSRTEST Q ok: focus 73: +50 air experience (175 to 225)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 73: +50 air experience (175 to 225): NOT true"
 				}
 				# 9 December 2026 (7-1): the institute of aviation gives +5% to the growth of the air doctrine mastery
 				if = {

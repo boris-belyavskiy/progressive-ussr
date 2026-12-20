@@ -4,7 +4,7 @@
 # (variables SOV_soviet_airforce_*, so that the vanilla focuses we copy still add to them). The vanilla spirit has
 # four variants that differ by the icon and the text line of the aircraft production bonus; ours has one, and the
 # text line comes from the hidden idea PUSSR_air_production_ns (focus 77: the cost of aircraft -10%, the vanilla
-# focus gives -5%). Focus 73 takes the vanilla spirit away and puts this one in its place
+# focus gives -5%). Focus 78 takes the vanilla spirit away and puts this one in its place
 # (PUSSR_soviet_airforce_takeover_effect). validate.py checks that no vanilla line is left out. The vanilla alt
 # spirit (a government that is not communist) differs by the icon only; ours has no alt.
 ###############################################################################

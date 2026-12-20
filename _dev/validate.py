@@ -2221,8 +2221,9 @@ def main():
 
     deck_step = re.search(r'\bCARRIER_SIZE_STAT_INCREMENT\s*=\s*(\d+)', read(os.path.join(game, 'common', 'defines', '00_defines.lua')))
     deck_step = int(deck_step.group(1)) if deck_step else 10
-    shown = {'PUSSR_air_line_production': [], 'PUSSR_rf_line_carrier': []}
+    shown = {'PUSSR_air_line_production': [], 'PUSSR_rf_line_carrier': [], 'PUSSR_rf_line_cv_air': []}
     for idea, key, field, make in (('PUSSR_air_production_ns', 'PUSSR_air_line_production', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
+                                   ('PUSSR_navy_cv_air_ns', 'PUSSR_rf_line_cv_air', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
                                    ('PUSSR_navy_carrier_ns', 'PUSSR_rf_line_carrier', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
                                    ('PUSSR_navy_carrier_ns', 'PUSSR_rf_line_carrier', 'carrier_size', lambda v: f'§G{round(v * deck_step):+d}§!')):
         values = idea_values(idea, field)

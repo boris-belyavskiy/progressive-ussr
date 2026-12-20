@@ -231,8 +231,11 @@ focus = {
 				}
 			}
 		}
-		add_ideas = PUSSR_defence_tank_cost_ns
-		hidden_effect = { PUSSR_defence_spirit_sync_effect = yes }
+		# the hidden idea is added out of sight: the player reads only the line of the spirit (the author, 20 December)
+		hidden_effect = {
+			add_ideas = PUSSR_defence_tank_cost_ns
+			PUSSR_defence_spirit_sync_effect = yes
+		}
 		custom_effect_tooltip = PUSSR_defence_tank_cost_tt
 	}
 }

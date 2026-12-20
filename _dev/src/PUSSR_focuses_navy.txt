@@ -1374,7 +1374,9 @@ focus = {
 }
 
 
-# 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, without the carrier design and line; skipped if the vanilla one is done
+# 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, without the carrier design and line;
+# plus the production cost of carrier aircraft -10% (the author, 20 December; the hidden idea PUSSR_navy_cv_air_ns).
+# No bypass: the line is ours (the vanilla rewards are given only if the vanilla focus is not done)
 focus = {
 	id = PUSSR_expand_the_morskaya_aviatsiya
 	icon = GFX_focus_PUSSR_expand_the_morskaya_aviatsiya
@@ -1386,10 +1388,6 @@ focus = {
 	cost = 5
 
 	ai_will_do = { factor = 0 }
-
-	bypass = {
-		has_completed_focus = SOV_expand_the_morskaya_aviatsiya
-	}
 
 	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
 
@@ -1430,11 +1428,13 @@ focus = {
 				set_technology = { early_carrier = 1 }
 			}
 		}
+		custom_effect_tooltip = PUSSR_naval_aviation_cost_tt
+		hidden_effect = { PUSSR_navy_cv_air_effect = yes }
 	}
 }
 
 
-# 106. Floating Airfields Doctrine (35 days; the author, 10 December) - new (the author): needs the carrier of the third type researched; the
+# 106. Floating Airfields Doctrine (35 days; the author, 10 December) - new (the author): needs the carrier of the second type researched; the
 # spirit "Red Fleet" shows the production cost of carriers -10% and the deck +10 aircraft (the hidden idea
 # PUSSR_navy_carrier_ns)
 focus = {
@@ -1449,7 +1449,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		PUSSR_has_carrier_deck_3 = yes
+		PUSSR_has_carrier_deck_2 = yes
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }

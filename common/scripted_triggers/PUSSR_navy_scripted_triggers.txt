@@ -32,20 +32,20 @@ PUSSR_navy_submarine_allowed = {
 	}
 }
 
-# Focus 106 "Floating Airfields Doctrine": the carrier of the third type researched ("Improved Carrier", which the
-# vanilla focus of naval aviation calls "Carrier 3"; the author, 6 December). With the DLC "Man the Guns" it is a
-# hull, without it a ship type.
-PUSSR_has_carrier_deck_3 = {
+# Focus 106 "Floating Airfields Doctrine": the carrier of the second type researched (the 1936 carrier, which the
+# vanilla focus of naval aviation calls "Carrier 2"; the author, 20 December, before it was the third type). With the
+# DLC "Man the Guns" it is a hull, without it a ship type.
+PUSSR_has_carrier_deck_2 = {
 	custom_trigger_tooltip = {
-		tooltip = PUSSR_carrier_deck_3_tt
+		tooltip = PUSSR_carrier_deck_2_tt
 		OR = {
 			AND = {
 				has_dlc = "Man the Guns"
-				has_tech = improved_ship_hull_carrier
+				has_tech = basic_ship_hull_carrier
 			}
 			AND = {
 				NOT = { has_dlc = "Man the Guns" }
-				has_tech = improved_carrier
+				has_tech = basic_carrier
 			}
 		}
 	}

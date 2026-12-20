@@ -43,11 +43,11 @@ on_actions = {
 					log = "PUSSRTEST ERROR before 97 and 98 are taken both are allowed: NOT true"
 				}
 				if = {
-					limit = { PUSSR_has_carrier_deck_3 = no }
-					log = "PUSSRTEST R ok: the carrier of the third type is not researched at the start, the condition of focus 106 is not met"
+					limit = { PUSSR_has_carrier_deck_2 = no }
+					log = "PUSSRTEST R ok: the carrier of the second type is not researched at the start, the condition of focus 106 is not met"
 				}
 				else = {
-					log = "PUSSRTEST R the carrier of the third type is researched at the start (focus 106 condition met)"
+					log = "PUSSRTEST R the carrier of the second type is researched at the start (focus 106 condition met)"
 				}
 				log = "PUSSRTEST R before: refit line [?SOV_red_fleet_navy_refit_ic_cost], repair line [?SOV_red_fleet_repair_speed_factor]"
 				set_variable = { PUSSR_t_refit0 = modifier@refit_ic_cost }
@@ -334,12 +334,20 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 105: naval invasion capacity +10 (the vanilla line): NOT true"
 				}
+				# 20 December 2026: focus 103 adds the carrier aircraft line (-10%); focus 106 needs the second carrier
 				if = {
-					limit = { has_dlc = "Man the Guns" }
-					set_technology = { improved_ship_hull_carrier = 1 }
+					limit = { has_idea = PUSSR_navy_cv_air_ns has_dynamic_modifier = { modifier = PUSSR_red_fleet_eq_dynamic_modifier } }
+					log = "PUSSRTEST R ok: focus 103: the hidden idea of the carrier aircraft cost is there"
 				}
 				else = {
-					set_technology = { improved_carrier = 1 }
+					log = "PUSSRTEST ERROR focus 103: the hidden idea of the carrier aircraft cost is there: NOT true"
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					set_technology = { basic_ship_hull_carrier = 1 }
+				}
+				else = {
+					set_technology = { basic_carrier = 1 }
 				}
 			}
 
@@ -347,11 +355,11 @@ on_actions = {
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 23 } }
 				if = {
-					limit = { PUSSR_has_carrier_deck_3 = yes }
-					log = "PUSSRTEST R ok: the carrier of the third type is researched, the condition of focus 106 is met"
+					limit = { PUSSR_has_carrier_deck_2 = yes }
+					log = "PUSSRTEST R ok: the carrier of the second type is researched, the condition of focus 106 is met"
 				}
 				else = {
-					log = "PUSSRTEST ERROR the carrier of the third type is researched, the condition of focus 106 is met: NOT true"
+					log = "PUSSRTEST ERROR the carrier of the second type is researched, the condition of focus 106 is met: NOT true"
 				}
 				complete_national_focus = PUSSR_floating_airfields_doctrine
 			}
@@ -365,6 +373,16 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focus 106: the hidden idea of the carrier bonuses (-10% cost, deck +10) is there: NOT true"
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					if = {
+						limit = { check_variable = { PUSSR_cv_hull = 1 } check_variable = { PUSSR_cv_engine = 2 } }
+						log = "PUSSRTEST R ok: focus 106 with the 1936 carrier only: the Karl Marx takes the 1936 hull and its engine"
+					}
+					else = {
+						log = "PUSSRTEST ERROR focus 106 with the 1936 carrier only: the Karl Marx takes the 1936 hull and its engine: hull [?PUSSR_cv_hull], engine [?PUSSR_cv_engine]"
+					}
 				}
 				if = {
 					limit = { OR = { has_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier } has_dynamic_modifier = { modifier = PUSSR_red_fleet_eq_dynamic_modifier } } }

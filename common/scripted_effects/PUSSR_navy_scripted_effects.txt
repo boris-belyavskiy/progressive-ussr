@@ -258,20 +258,51 @@ PUSSR_vladimir_lenin_effect = {
 PUSSR_karl_marx_effect = {
 	PUSSR_ship_common_levels_effect = yes
 
-	# the best carrier hull: 2 (1940), 3 (1944) or 4 = the modern carrier of the special project
-	set_variable = { PUSSR_cv_hull = 2 }
+	# the best carrier hull the country has: 1 (1936), 2 (1940), 3 (1944) or 4 = the modern carrier of the special
+	# project (the author, 20 December: the best researched, as in vanilla)
+	set_variable = { PUSSR_cv_hull = 1 }
 	if = { limit = { is_special_project_completed = sp:sp_naval_modern_carrier } set_variable = { PUSSR_cv_hull = 4 } }
 	else_if = { limit = { has_tech = advanced_ship_hull_carrier } set_variable = { PUSSR_cv_hull = 3 } }
+	else_if = { limit = { has_tech = improved_ship_hull_carrier } set_variable = { PUSSR_cv_hull = 2 } }
 	# the engine comes with the hull technology; the nuclear one only fits the modern hull
-	set_variable = { PUSSR_cv_engine = 3 }
+	set_variable = { PUSSR_cv_engine = 2 }
+	if = { limit = { has_tech = improved_ship_hull_carrier } set_variable = { PUSSR_cv_engine = 3 } }
 	if = { limit = { has_tech = advanced_ship_hull_carrier } set_variable = { PUSSR_cv_engine = 4 } }
 	if = {
 		limit = { check_variable = { PUSSR_cv_hull = 4 } is_special_project_completed = sp:sp_nuclear_engines }
 		set_variable = { PUSSR_cv_engine = 5 }
 	}
 
-	# hangars in every slot that takes one: five on the 1940 hull, six on the later ones
+	# hangars in every slot that takes one: four on the 1936 hull, five on the 1940 one, six on the later ones
 	if = {
+		limit = { check_variable = { PUSSR_cv_hull = 1 } }
+		meta_effect = {
+			text = {
+				create_equipment_variant = {
+					name = "Karl Marx Class"
+					type = ship_hull_carrier_1
+					name_group = SOV_CV_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_[AA]
+						fixed_ship_radar_slot = [RADAR]
+						fixed_ship_engine_slot = [ENGINE]
+						fixed_ship_secondaries_slot = empty
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_deck_space
+					}
+					design_team = mio:PUSSR_tskb4_organization
+				}
+			}
+			AA = "[?PUSSR_sh_aa]"
+			RADAR = "[SOV.PUSSR_GetShipRadar]"
+			ENGINE = "[SOV.PUSSR_GetCvEngine]"
+		}
+	}
+	else_if = {
 		limit = { check_variable = { PUSSR_cv_hull = 2 } }
 		meta_effect = {
 			text = {
@@ -364,6 +395,18 @@ PUSSR_navy_carrier_effect = {
 	force_update_dynamic_modifier = yes
 }
 
+# Focus 103 "Expand the Naval Aviation": the hidden idea of the carrier aircraft cost (-10%) shown as a line of the
+# spirit "Red Fleet"
+PUSSR_navy_cv_air_effect = {
+	PUSSR_red_fleet_takeover_effect = yes
+	if = {
+		limit = { NOT = { has_idea = PUSSR_navy_cv_air_ns } }
+		add_ideas = PUSSR_navy_cv_air_ns
+	}
+	PUSSR_red_fleet_spirit_sync_effect = yes
+	force_update_dynamic_modifier = yes
+}
+
 # COUNTRY scope: call after every change of the hidden ideas that bring a line to the spirit (they are only added or
 # swapped, never taken away): the plain spirit gives way to the copy with the lines
 PUSSR_red_fleet_spirit_sync_effect = {
@@ -376,6 +419,7 @@ PUSSR_red_fleet_spirit_sync_effect = {
 				has_idea = SOV_red_fleet_submarine_bonus_1
 				has_idea = SOV_red_fleet_submarine_bonus_2
 				has_idea = PUSSR_navy_carrier_ns
+				has_idea = PUSSR_navy_cv_air_ns
 			}
 		}
 		remove_dynamic_modifier = { modifier = PUSSR_red_fleet_dynamic_modifier }

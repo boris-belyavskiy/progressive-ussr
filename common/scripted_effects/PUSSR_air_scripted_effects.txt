@@ -2,7 +2,7 @@
 # Progressive USSR - air force direction: effects. All: COUNTRY scope (SOV).
 ###############################################################################
 
-# Focus 73 "Transpolar Flights": our spirit "Soviet Air Force" takes the place of the vanilla one (the vanilla one is
+# Focus 78 "Expand Aviation Institutes": our spirit "Soviet Air Force" takes the place of the vanilla one (the vanilla one is
 # there from the first day, history/countries/SOV - Soviet union.txt; the variables of its lines are set there, so
 # the vanilla focuses we copy keep adding to them). Takes away the four vanilla variants (the aircraft production
 # variants come from the vanilla focus SOV_increase_aircraft_production, which an earlier game may have taken).

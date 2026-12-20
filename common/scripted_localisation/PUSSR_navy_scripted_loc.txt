@@ -72,6 +72,10 @@ defined_text = {
 		localization_key = PUSSR_mod_hull_3
 	}
 	text = {
+		trigger = { check_variable = { PUSSR_cv_hull = 1 } }
+		localization_key = PUSSR_mod_hull_1
+	}
+	text = {
 		localization_key = PUSSR_mod_hull_2
 	}
 }
@@ -85,6 +89,10 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { PUSSR_cv_engine = 4 } }
 		localization_key = PUSSR_mod_cv_engine_4
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_cv_engine = 2 } }
+		localization_key = PUSSR_mod_cv_engine_2
 	}
 	text = {
 		localization_key = PUSSR_mod_cv_engine_3
@@ -124,8 +132,16 @@ defined_text = {
 defined_text = {
 	name = PUSSR_GetRfCarrierLine
 	text = {
+		trigger = { has_idea = PUSSR_navy_carrier_ns has_idea = PUSSR_navy_cv_air_ns }
+		localization_key = PUSSR_rf_line_carrier_cv_air
+	}
+	text = {
 		trigger = { has_idea = PUSSR_navy_carrier_ns }
 		localization_key = PUSSR_rf_line_carrier
+	}
+	text = {
+		trigger = { has_idea = PUSSR_navy_cv_air_ns }
+		localization_key = PUSSR_rf_line_cv_air
 	}
 	text = {
 		localization_key = PUSSR_rf_line_none
@@ -138,7 +154,7 @@ defined_text = {
 	text = {
 		trigger = {
 			OR = { has_idea = SOV_red_fleet_surface_bonus_1 has_idea = SOV_red_fleet_surface_bonus_2 }
-			OR = { has_idea = SOV_red_fleet_submarine_bonus_1 has_idea = SOV_red_fleet_submarine_bonus_2 has_idea = PUSSR_navy_carrier_ns }
+			OR = { has_idea = SOV_red_fleet_submarine_bonus_1 has_idea = SOV_red_fleet_submarine_bonus_2 has_idea = PUSSR_navy_carrier_ns has_idea = PUSSR_navy_cv_air_ns }
 		}
 		localization_key = PUSSR_rf_line_break
 	}
@@ -152,7 +168,7 @@ defined_text = {
 	text = {
 		trigger = {
 			OR = { has_idea = SOV_red_fleet_submarine_bonus_1 has_idea = SOV_red_fleet_submarine_bonus_2 }
-			has_idea = PUSSR_navy_carrier_ns
+			OR = { has_idea = PUSSR_navy_carrier_ns has_idea = PUSSR_navy_cv_air_ns }
 		}
 		localization_key = PUSSR_rf_line_break
 	}

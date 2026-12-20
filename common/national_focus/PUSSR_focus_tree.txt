@@ -662,19 +662,21 @@ focus_tree = {
 ### Coordinates below are relative to the root (PUSSR_critical_theory), after the slides "Дизайн расположения
 ### фокусов - 2...5" (8 December 2026): one row per level of the hierarchy, neighbours in a row two columns
 ### apart, the branches tight against each other.
-### 73 stands where the long line from 13 passes between the cards (the game forks it right under 13).
+### 78 stands where the long line from 13 passes between the cards (the game forks it right under 13); 78 and 73 have
+### swapped places (the author, 20 December 2026).
 ##############################################################################
 
 # 73. Transpolar Flights (35 days) - the vanilla focus SOV_transpolar_flights: +50 air experience (if the vanilla one
-# is not done); our spirit "Soviet Air Force" takes the place of the vanilla one. No bypass: the spirit is changed even
-# when the vanilla focus is done (the vanilla history completes it in the 1939 start)
+# is not done), plus the bad weather penalty -15% of the spirit "Soviet Air Force" (the author, 20 December); after 75
+# or 76 (either), as the slide has it. No bypass: the line is ours (the vanilla history completes the vanilla focus in
+# the 1939 start)
 focus = {
 	id = PUSSR_transpolar_flights
 	icon = GFX_focus_PUSSR_transpolar_flights
-	prerequisite = { focus = PUSSR_adopt_new_constitution }
+	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
-	y = 16
+	y = 18
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -682,22 +684,22 @@ focus = {
 	search_filters = { FOCUS_FILTER_AIR_XP }
 
 	completion_reward = {
-		hidden_effect = {
-			PUSSR_soviet_airforce_takeover_effect = yes
-		}
 		if = {
 			limit = { NOT = { has_completed_focus = SOV_transpolar_flights } }
 			air_experience = 50
 		}
+		add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.15 }
+		custom_effect_tooltip = PUSSR_transpolar_flights_tt
+		hidden_effect = { force_update_dynamic_modifier = yes }
 	}
 }
 
 # 75. Modernize Aircraft Facilities (35 days) - the vanilla focus SOV_modernize_aircraft_facilities, the rewards word for
-# word (the facility in Voronezh unless another stands there); after 73, as the slide has it
+# word (the facility in Voronezh unless another stands there); after 78, as the slide has it
 focus = {
 	id = PUSSR_modernize_aircraft_facilities
 	icon = GFX_focus_PUSSR_modernize_aircraft_facilities
-	prerequisite = { focus = PUSSR_transpolar_flights }
+	prerequisite = { focus = PUSSR_expand_aviation_institutes }
 	relative_position_id = PUSSR_critical_theory
 	x = -7
 	y = 17
@@ -730,7 +732,7 @@ focus = {
 focus = {
 	id = PUSSR_foster_flying_clubs
 	icon = GFX_focus_PUSSR_foster_flying_clubs
-	prerequisite = { focus = PUSSR_transpolar_flights }
+	prerequisite = { focus = PUSSR_expand_aviation_institutes }
 	relative_position_id = PUSSR_critical_theory
 	x = -5
 	y = 17
@@ -808,15 +810,15 @@ focus = {
 }
 
 # 78. Expand Aviation Institutes (35 days) - the vanilla focus SOV_expand_aviation_institutes, the rewards word for word,
-# and it opens the decision "Diversify the Air Force"; after 75 or 76 (either), as the slide has it. No bypass: the
-# decision is ours
+# and it opens the decision "Diversify the Air Force"; the first focus of the branch (the author, 20 December): our
+# spirit "Soviet Air Force" takes the place of the vanilla one here. No bypass: the spirit and the decision are ours
 focus = {
 	id = PUSSR_expand_aviation_institutes
 	icon = GFX_focus_PUSSR_expand_aviation_institutes
-	prerequisite = { focus = PUSSR_modernize_aircraft_facilities focus = PUSSR_foster_flying_clubs }
+	prerequisite = { focus = PUSSR_adopt_new_constitution }
 	relative_position_id = PUSSR_critical_theory
 	x = -6
-	y = 18
+	y = 16
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -824,6 +826,9 @@ focus = {
 	search_filters = { FOCUS_FILTER_AIR_XP }
 
 	completion_reward = {
+		hidden_effect = {
+			PUSSR_soviet_airforce_takeover_effect = yes
+		}
 		add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 }
 		add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 }
 		add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 }
@@ -2129,8 +2134,11 @@ focus = {
 				}
 			}
 		}
-		add_ideas = PUSSR_defence_tank_cost_ns
-		hidden_effect = { PUSSR_defence_spirit_sync_effect = yes }
+		# the hidden idea is added out of sight: the player reads only the line of the spirit (the author, 20 December)
+		hidden_effect = {
+			add_ideas = PUSSR_defence_tank_cost_ns
+			PUSSR_defence_spirit_sync_effect = yes
+		}
 		custom_effect_tooltip = PUSSR_defence_tank_cost_tt
 	}
 }
@@ -6109,7 +6117,9 @@ focus = {
 }
 
 
-# 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, without the carrier design and line; skipped if the vanilla one is done
+# 103. Expand the Naval Aviation (35 days) - the vanilla focus SOV_expand_the_morskaya_aviatsiya, without the carrier design and line;
+# plus the production cost of carrier aircraft -10% (the author, 20 December; the hidden idea PUSSR_navy_cv_air_ns).
+# No bypass: the line is ours (the vanilla rewards are given only if the vanilla focus is not done)
 focus = {
 	id = PUSSR_expand_the_morskaya_aviatsiya
 	icon = GFX_focus_PUSSR_expand_the_morskaya_aviatsiya
@@ -6121,10 +6131,6 @@ focus = {
 	cost = 5
 
 	ai_will_do = { factor = 0 }
-
-	bypass = {
-		has_completed_focus = SOV_expand_the_morskaya_aviatsiya
-	}
 
 	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
 
@@ -6165,11 +6171,13 @@ focus = {
 				set_technology = { early_carrier = 1 }
 			}
 		}
+		custom_effect_tooltip = PUSSR_naval_aviation_cost_tt
+		hidden_effect = { PUSSR_navy_cv_air_effect = yes }
 	}
 }
 
 
-# 106. Floating Airfields Doctrine (35 days; the author, 10 December) - new (the author): needs the carrier of the third type researched; the
+# 106. Floating Airfields Doctrine (35 days; the author, 10 December) - new (the author): needs the carrier of the second type researched; the
 # spirit "Red Fleet" shows the production cost of carriers -10% and the deck +10 aircraft (the hidden idea
 # PUSSR_navy_carrier_ns)
 focus = {
@@ -6184,7 +6192,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	available = {
-		PUSSR_has_carrier_deck_3 = yes
+		PUSSR_has_carrier_deck_2 = yes
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
