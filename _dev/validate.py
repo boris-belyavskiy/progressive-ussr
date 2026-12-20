@@ -2213,6 +2213,20 @@ def main():
             if cat == 'hidden_ideas' and isinstance(body, list):
                 hidden_ideas.update({idea: b2 for idea, o2, b2, l2 in body if isinstance(b2, list)})
 
+    # a hidden idea added in a focus reward outside hidden_effect is read by the player as "adds a spirit" in the focus
+    # description (the author, 20 December 2026, focus 45): such an idea goes in only inside hidden_effect
+    for src in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))):
+        for name, o, body, l in parse(read(src)):
+            if name != 'focus':
+                continue
+            reward = first(body, 'completion_reward', [])
+            quiet = {(v2, l3) for k, o2, hv, l2 in walk(reward) if k == 'hidden_effect' and isinstance(hv, list)
+                     for k3, o3, v2, l3 in walk(hv) if k3 in ('add_ideas', 'add_idea')}
+            for k, o2, v, l2 in walk(reward):
+                if k in ('add_ideas', 'add_idea') and v in hidden_ideas and (v, l2) not in quiet:
+                    err(f'{os.path.basename(src)}:{l2}: focus {first(body, "id")} adds the hidden idea {v} outside hidden_effect '
+                        f'(the player would read "adds a spirit")')
+
     def idea_values(idea, field):
         if idea not in hidden_ideas:
             err(f'hidden idea {idea} is not found: its text line in the spirit must show its numbers')
