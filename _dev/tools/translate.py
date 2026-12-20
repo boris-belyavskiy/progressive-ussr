@@ -145,6 +145,11 @@ def state(lang, src=None):
     return out
 
 
+def ready(states):
+    """A ready language: more rows translated than left (the author, 20.12.2026). The only place of this rule."""
+    return states.count('done') > states.count('stale') + states.count('missing')
+
+
 def texts(lang):
     """{key: text} for the game's file of this language: the translation, or English where there is none."""
     return {key: text for _m, key, _ru, _en, text, _s in state(lang)}
@@ -331,7 +336,8 @@ def cmd_status(a):
         count = collections.Counter(s for *_x, s in rows)
         need = count['done'] + count['stale'] + count['missing']
         print(f"{lang}: переведено {count['done']} из {need}; устарело {count['stale']}, не переведено "
-              f"{count['missing']} (в игре на их месте английский текст); одинаковых в двух языках {count['same']}")
+              f"{count['missing']} (в игре на их месте английский текст); одинаковых в двух языках {count['same']}; "
+              f"{'готовый' if ready([s for *_x, s in rows]) else 'не готовый: английский текст'}")
         if a.modules:
             per = collections.defaultdict(collections.Counter)
             for module, *_x, s in rows:

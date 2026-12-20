@@ -255,6 +255,24 @@ def advice(journal, entries):
     return warn
 
 
+def translations():
+    """The author, 20 December 2026: a changed text the player sees goes into every ready language in the same pack."""
+    import translate
+    src = translate.source()
+    behind = []
+    for lang in translate.started():
+        states = [row[-1] for row in translate.state(lang, src)]
+        left = states.count('stale') + states.count('missing')
+        # a new language still being translated is not warned about
+        if left and translate.ready(states):
+            behind.append(f'{lang} {left}')
+    if not behind:
+        return []
+    return ['переводы отстали от русского текста, строк: ' + ', '.join(behind)
+            + ' — переводит тот, кто менял тексты, в конце своего пака (mod-change, шаг 5а); сессии, которая тексты '
+              'не меняла (рисование, продвижение), эта строка закрыться не мешает']
+
+
 def leftovers():
     warn = []
     if os.path.isfile(os.path.join(P.MOD, 'common', 'on_actions', 'zz_PUSSR_test.txt')):
@@ -371,6 +389,7 @@ def main():
         warn += b
     else:
         warn.append('папка замысла не найдена: указать её в _dev/local.json (см. local.example.json)')
+    warn += translations()
     warn += leftovers()
     links = broken_links(design)
     lines.append('Ссылки в инструкциях: все на месте' if not links else
