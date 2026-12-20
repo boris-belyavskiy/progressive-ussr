@@ -852,12 +852,13 @@ PUSSR_ci_support_start_effect = {
 # ---------------------------------------------------------------------------
 
 # COUNTRY scope: the country asked (ROOT of its event). The chance of "Place Military Bases" (3g) and of the buy-out:
-# the power of the Soviet side against the power of the country's side (the author, 20 December 2026). Power is counted
-# as the country score of the game without its provinces: divisions x 0.15 + ships x 0.5 (the author's weight: the
-# game counts fleets, a script only ships) + deployed planes x 0.1 + own factories with dockyards x 1. A side is the
-# country, its subjects, its faction and the subjects of the faction; for a subject it is its overlord's side. The
-# chance is our power / theirs - 1 (100%), from 0 to 1. A country of our own side (our subject, a member of our
-# faction) always agrees; its power is then shown against the rest of our side.
+# the power of the Soviet side against the power of the country's side (Boris, 7 December: "with the allies of the
+# country, and the power of the USSR then by the power of its faction"; 20 December: with the subjects too, and the
+# first formula is back after the score of the game gave a minor country no chance). Power = battalions, ships,
+# planes, own factories; each ratio has a divisor of at least 1 and a ceiling of 3; the coefficient is their
+# average; the chance is the coefficient minus 1 (100%), from 0 to 1. A side is the country, its subjects, its
+# faction and the subjects of the faction; for a subject it is its overlord's side. A country of our own side (our
+# subject, a member of our faction) always agrees; its power is then shown against the rest of our side.
 PUSSR_ci_power_chance_effect = {
 	# our side
 	clear_temp_array = t_side
@@ -892,24 +893,51 @@ PUSSR_ci_power_chance_effect = {
 		add_to_temp_array = { t_theirs = THIS }
 	}
 
-	set_temp_variable = { t_score = 0 }
+	set_temp_variable = { t_pb = 0 }
+	set_temp_variable = { t_ps = 0 }
+	set_temp_variable = { t_pp = 0 }
+	set_temp_variable = { t_pf = 0 }
 	for_each_scope_loop = {
 		array = t_theirs
-		PUSSR_ci_country_score_effect = yes
+		PUSSR_ci_country_parts_effect = yes
 	}
-	set_temp_variable = { t_their_score = t_score }
-	set_temp_variable = { t_score = 0 }
+	set_temp_variable = { t_tb = t_pb }
+	set_temp_variable = { t_ts = t_ps }
+	set_temp_variable = { t_tp = t_pp }
+	set_temp_variable = { t_tf = t_pf }
+	set_temp_variable = { t_pb = 0 }
+	set_temp_variable = { t_ps = 0 }
+	set_temp_variable = { t_pp = 0 }
+	set_temp_variable = { t_pf = 0 }
 	for_each_scope_loop = {
 		array = t_ours
 		if = {
 			limit = { NOT = { is_in_array = { array = t_theirs value = THIS } } }
-			PUSSR_ci_country_score_effect = yes
+			PUSSR_ci_country_parts_effect = yes
 		}
 	}
+	set_temp_variable = { t_ob = t_pb }
+	set_temp_variable = { t_os = t_ps }
+	set_temp_variable = { t_op = t_pp }
+	set_temp_variable = { t_of = t_pf }
 
-	clamp_temp_variable = { var = t_their_score min = 1 }
-	set_temp_variable = { t_chance = t_score }
-	divide_temp_variable = { t_chance = t_their_score }
+	clamp_temp_variable = { var = t_tb min = 1 }
+	clamp_temp_variable = { var = t_ts min = 1 }
+	clamp_temp_variable = { var = t_tp min = 1 }
+	clamp_temp_variable = { var = t_tf min = 1 }
+	divide_temp_variable = { t_ob = t_tb }
+	divide_temp_variable = { t_os = t_ts }
+	divide_temp_variable = { t_op = t_tp }
+	divide_temp_variable = { t_of = t_tf }
+	clamp_temp_variable = { var = t_ob max = 3 }
+	clamp_temp_variable = { var = t_os max = 3 }
+	clamp_temp_variable = { var = t_op max = 3 }
+	clamp_temp_variable = { var = t_of max = 3 }
+	set_temp_variable = { t_chance = t_ob }
+	add_to_temp_variable = { t_chance = t_os }
+	add_to_temp_variable = { t_chance = t_op }
+	add_to_temp_variable = { t_chance = t_of }
+	divide_temp_variable = { t_chance = 4 }
 	set_temp_variable = { t_pw = t_chance }
 	multiply_temp_variable = { t_pw = 100 }
 	set_variable = { PUSSR_ci_power = t_pw }
@@ -946,19 +974,13 @@ PUSSR_ci_collect_side_effect = {
 	}
 }
 
-# COUNTRY scope: adds the power of the country to the temporary variable t_score (the weights of the game's country
-# score, common/defines: ARMY 0.15, AIR 0.1, INDUSTRY 1; ships 0.5 by the author's word)
-PUSSR_ci_country_score_effect = {
-	set_temp_variable = { t_part = num_divisions }
-	multiply_temp_variable = { t_part = 0.15 }
-	add_to_temp_variable = { t_score = t_part }
-	set_temp_variable = { t_part = num_ships }
-	multiply_temp_variable = { t_part = 0.5 }
-	add_to_temp_variable = { t_score = t_part }
-	set_temp_variable = { t_part = num_deployed_planes }
-	multiply_temp_variable = { t_part = 0.1 }
-	add_to_temp_variable = { t_score = t_part }
-	add_to_temp_variable = { t_score = num_of_owned_factories }
+# COUNTRY scope: adds the four numbers of the power of the country to the temporary variables t_pb (battalions),
+# t_ps (ships), t_pp (deployed planes), t_pf (own factories with dockyards)
+PUSSR_ci_country_parts_effect = {
+	add_to_temp_variable = { t_pb = num_battalions }
+	add_to_temp_variable = { t_ps = num_ships }
+	add_to_temp_variable = { t_pp = num_deployed_planes }
+	add_to_temp_variable = { t_pf = num_of_owned_factories }
 }
 
 # COUNTRY scope: the country asked. The chance is its opinion of the Soviet Union (5d, 6d, 10e, 18b): opinion / 100
