@@ -232,7 +232,7 @@ focus = {
 	}
 }
 
-# 63. Development of a New Army Doctrine (70 days) - two of the four studies and two of the four exercises; the Red
+# 63. Development of a New Army Doctrine (35 days; the author, 19.12.2026) - two of the four studies and two of the four exercises; the Red
 # Army: experience losses -25%; the choice of the main army doctrine (the event pussr.500); Zhukov becomes an expert
 focus = {
 	id = PUSSR_new_army_doctrine
@@ -241,7 +241,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 12
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
@@ -283,7 +283,7 @@ focus = {
 	}
 }
 
-# 64. Army Reorganisation (70 days) - the vanilla SOV_military_reorganization: 3.5 million soldiers (the author, 17 December; 1.5 before), a debuff for the time
+# 64. Army Reorganisation (35 days; the author, 19.12.2026) - the vanilla SOV_military_reorganization: 3.5 million soldiers (the author, 17 December; 1.5 before), a debuff for the time
 # of the focus (a spirit from the start of the focus to its end; the focus cannot be cancelled by hand), army experience
 # +50, command power +25, the design cost of infantry and artillery -10%; the author adds doctrine mastery +5%.
 # If the vanilla focus is done, only the author's line is given (so no bypass).
@@ -294,7 +294,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = 9
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 
