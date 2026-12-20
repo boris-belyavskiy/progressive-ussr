@@ -413,10 +413,10 @@ SECTIONS = [
         ('PUSSR_ci_military_bases_desc',
          'Через 14 дней §Y[FROM.GetNameDef]§! получит предложение разместить у себя советские базы: '
          'проход войск, авиации и флота и пакт о ненападении. Шанс согласия зависит от соотношения '
-         'мощи нашего альянса и её альянса.',
+         'мощи двух сторон: нашей и её, вместе с союзниками и марионетками.',
          'In 14 days §Y[FROM.GetNameDef]§! will be asked to host Soviet bases: passage for our troops, aircraft '
-         'and ships, and a non-aggression pact. The chance it agrees depends on the balance of power between our '
-         'alliance and its own.'),
+         'and ships, and a non-aggression pact. The chance it agrees depends on the balance of power between the '
+         'two sides, ours and its own, each with its allies and subjects.'),
         ('PUSSR_ci_press_government', 'Надавить на правительство', 'Pressure the Government'),
         ('PUSSR_ci_press_government_desc',
          'Через 14 дней в стране §Y[FROM.GetNameDef]§! пройдёт народный референдум о смене '

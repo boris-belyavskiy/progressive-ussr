@@ -542,6 +542,26 @@ on_actions = {
 				}
 				MEX = { PUSSR_ci_country_stats_effect = yes }
 				MEX = { log = "PUSSRTEST Z the numbers of the row of Mexico: opinion [?THIS.opinion@SOV], power [?PUSSR_ci_power]%, claims [?PUSSR_ci_claims], resistance target [?PUSSR_ci_res_target]%" }
+				# 20 December 2026: the power of a side - a country with its subjects and faction; our own always agree
+				JAP = { PUSSR_ci_power_chance_effect = yes }
+				MAN = { PUSSR_ci_power_chance_effect = yes }
+				set_temp_variable = { t_d = JAP.PUSSR_ci_power }
+				subtract_from_temp_variable = { t_d = MAN.PUSSR_ci_power }
+				if = {
+					limit = { MAN = { is_subject_of = JAP } check_variable = { t_d > -0.5 } check_variable = { t_d < 0.5 } }
+					log = "PUSSRTEST Z ok: power: Japan and its subject Manchukuo are one side (Japan [?JAP.PUSSR_ci_power]%)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR power: Japan and its subject Manchukuo are one side: NOT true (Japan [?JAP.PUSSR_ci_power]%, Manchukuo [?MAN.PUSSR_ci_power]%)"
+				}
+				MON = { PUSSR_ci_power_chance_effect = yes }
+				if = {
+					limit = { MON = { is_subject_of = SOV check_variable = { PUSSR_ci_last_chance > 0.999 } } }
+					log = "PUSSRTEST Z ok: power: our subject Mongolia always agrees (power shown [?MON.PUSSR_ci_power]%)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR power: our subject Mongolia always agrees: NOT true (chance [?MON.PUSSR_ci_last_chance])"
+				}
 			}
 
 			# ---- step 10: the support starts in Mexico (a week after Mexico took its slot: the targets of a decision are
