@@ -528,8 +528,8 @@
   "text": "Installer des bases militaires"
  },
  "PUSSR_ci_military_bases_desc": {
-  "src": "27b8523aaa",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux alliances."
+  "src": "504691afb4",
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux camps, le nôtre et le sien, chacun avec ses alliés et États fantoches."
  },
  "PUSSR_ci_press_government": {
   "src": "5583b3090e",
@@ -944,8 +944,8 @@
   "text": "Installer des bases militaires"
  },
  "PUSSR_ci_military_bases_o1_desc": {
-  "src": "27b8523aaa",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux alliances."
+  "src": "504691afb4",
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux camps, le nôtre et le sien, chacun avec ses alliés et États fantoches."
  },
  "PUSSR_ci_press_government_o1": {
   "src": "5583b3090e",
@@ -1004,8 +1004,8 @@
   "text": "Installer des bases militaires"
  },
  "PUSSR_ci_military_bases_o2_desc": {
-  "src": "27b8523aaa",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux alliances."
+  "src": "504691afb4",
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux camps, le nôtre et le sien, chacun avec ses alliés et États fantoches."
  },
  "PUSSR_ci_press_government_o2": {
   "src": "5583b3090e",
@@ -1064,8 +1064,8 @@
   "text": "Installer des bases militaires"
  },
  "PUSSR_ci_military_bases_o3_desc": {
-  "src": "27b8523aaa",
-  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux alliances."
+  "src": "504691afb4",
+  "text": "Dans 14 jours, §Y[FROM.GetNameDef]§! recevr[FROM.GetAOntNP] la proposition d'accueillir des bases soviétiques : passage des troupes, de l'aviation et de la flotte, pacte de non-agression. Les chances d'accord dépendent du rapport de puissance entre les deux camps, le nôtre et le sien, chacun avec ses alliés et États fantoches."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",

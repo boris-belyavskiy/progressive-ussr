@@ -63,9 +63,21 @@
   "src": "1efd4bc7e2",
   "text": "§YFlugzeugträger§!: £GFX_production_cost Produktionskosten: §G-10%§!\nDeckgröße der Flugzeugträger: §G+10§!"
  },
+ "PUSSR_rf_line_cv_air": {
+  "src": "edf27bd3a6",
+  "text": "§YTrägerflugzeuge§!: £GFX_production_cost Produktionskosten: §G-10%§!"
+ },
+ "PUSSR_naval_aviation_cost_tt": {
+  "src": "dcfffa4f45",
+  "text": "Modifiziert §Y$SOV_the_red_fleet_dynamic_modifier$§! folgendermaßen: \n$PUSSR_rf_line_cv_air$\n"
+ },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
   "text": "Marine: Flugzeugträger"
+ },
+ "PUSSR_navy_cv_air_ns": {
+  "src": "4d2ae020f9",
+  "text": "Marine: Trägerflugzeuge"
  },
  "PUSSR_navy_surface_allowed_tt": {
   "src": "6c244525dd",
@@ -75,9 +87,9 @@
   "src": "8addb2d8bb",
   "text": "Hat den Schwerpunkt „$SOV_surface_warfare$“ nicht abgeschlossen oder die Marine wurde diversifiziert"
  },
- "PUSSR_carrier_deck_3_tt": {
-  "src": "bcaae0cdee",
-  "text": "Hat die Technologie §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!) erforscht"
+ "PUSSR_carrier_deck_2_tt": {
+  "src": "8f70f3d30d",
+  "text": "Hat die Technologie §Y$basic_ship_hull_carrier$§! (§Y$carrier_2$§!) erforscht"
  },
  "PUSSR_navy_category": {
   "src": "4d144b2254",

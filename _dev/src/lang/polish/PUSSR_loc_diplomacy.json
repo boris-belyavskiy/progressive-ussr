@@ -528,8 +528,8 @@
   "text": "Rozmieszczenie baz wojskowych"
  },
  "PUSSR_ci_military_bases_desc": {
-  "src": "27b8523aaa",
-  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
+  "src": "504691afb4",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił obu stron, naszej i jego, wraz z sojusznikami i państwami marionetkowymi."
  },
  "PUSSR_ci_press_government": {
   "src": "5583b3090e",
@@ -944,8 +944,8 @@
   "text": "Rozmieszczenie baz wojskowych"
  },
  "PUSSR_ci_military_bases_o1_desc": {
-  "src": "27b8523aaa",
-  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
+  "src": "504691afb4",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił obu stron, naszej i jego, wraz z sojusznikami i państwami marionetkowymi."
  },
  "PUSSR_ci_press_government_o1": {
   "src": "5583b3090e",
@@ -1004,8 +1004,8 @@
   "text": "Rozmieszczenie baz wojskowych"
  },
  "PUSSR_ci_military_bases_o2_desc": {
-  "src": "27b8523aaa",
-  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
+  "src": "504691afb4",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił obu stron, naszej i jego, wraz z sojusznikami i państwami marionetkowymi."
  },
  "PUSSR_ci_press_government_o2": {
   "src": "5583b3090e",
@@ -1064,8 +1064,8 @@
   "text": "Rozmieszczenie baz wojskowych"
  },
  "PUSSR_ci_military_bases_o3_desc": {
-  "src": "27b8523aaa",
-  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił naszego sojuszu i jego sojuszu."
+  "src": "504691afb4",
+  "text": "Za 14 dni państwo §Y[FROM.GetNameDef]§! otrzyma propozycję przyjęcia u siebie radzieckich baz: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Szansa na zgodę zależy od stosunku sił obu stron, naszej i jego, wraz z sojusznikami i państwami marionetkowymi."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",

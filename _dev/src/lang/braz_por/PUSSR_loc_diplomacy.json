@@ -528,8 +528,8 @@
   "text": "Instalar bases militares"
  },
  "PUSSR_ci_military_bases_desc": {
-  "src": "27b8523aaa",
-  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre a nossa facção e a facção do país."
+  "src": "504691afb4",
+  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre os dois lados, o nosso e o do país, cada um com seus aliados e fantoches."
  },
  "PUSSR_ci_press_government": {
   "src": "5583b3090e",
@@ -944,8 +944,8 @@
   "text": "Instalar bases militares"
  },
  "PUSSR_ci_military_bases_o1_desc": {
-  "src": "27b8523aaa",
-  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre a nossa facção e a facção do país."
+  "src": "504691afb4",
+  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre os dois lados, o nosso e o do país, cada um com seus aliados e fantoches."
  },
  "PUSSR_ci_press_government_o1": {
   "src": "5583b3090e",
@@ -1004,8 +1004,8 @@
   "text": "Instalar bases militares"
  },
  "PUSSR_ci_military_bases_o2_desc": {
-  "src": "27b8523aaa",
-  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre a nossa facção e a facção do país."
+  "src": "504691afb4",
+  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre os dois lados, o nosso e o do país, cada um com seus aliados e fantoches."
  },
  "PUSSR_ci_press_government_o2": {
   "src": "5583b3090e",
@@ -1064,8 +1064,8 @@
   "text": "Instalar bases militares"
  },
  "PUSSR_ci_military_bases_o3_desc": {
-  "src": "27b8523aaa",
-  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre a nossa facção e a facção do país."
+  "src": "504691afb4",
+  "text": "Em 14 dias, §Y[FROM.GetNameDef]§! receberá a proposta de abrigar bases soviéticas: passagem de tropas, aviação e frota e um pacto de não agressão. A chance de aceitação depende da relação de poder entre os dois lados, o nosso e o do país, cada um com seus aliados e fantoches."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",

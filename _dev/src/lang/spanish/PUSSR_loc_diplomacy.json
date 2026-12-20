@@ -528,8 +528,8 @@
   "text": "Establecer bases militares"
  },
  "PUSSR_ci_military_bases_desc": {
-  "src": "27b8523aaa",
-  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+  "src": "504691afb4",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre los dos bandos, el nuestro y el suyo, cada uno con sus aliados y títeres."
  },
  "PUSSR_ci_press_government": {
   "src": "5583b3090e",
@@ -944,8 +944,8 @@
   "text": "Establecer bases militares"
  },
  "PUSSR_ci_military_bases_o1_desc": {
-  "src": "27b8523aaa",
-  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+  "src": "504691afb4",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre los dos bandos, el nuestro y el suyo, cada uno con sus aliados y títeres."
  },
  "PUSSR_ci_press_government_o1": {
   "src": "5583b3090e",
@@ -1004,8 +1004,8 @@
   "text": "Establecer bases militares"
  },
  "PUSSR_ci_military_bases_o2_desc": {
-  "src": "27b8523aaa",
-  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+  "src": "504691afb4",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre los dos bandos, el nuestro y el suyo, cada uno con sus aliados y títeres."
  },
  "PUSSR_ci_press_government_o2": {
   "src": "5583b3090e",
@@ -1064,8 +1064,8 @@
   "text": "Establecer bases militares"
  },
  "PUSSR_ci_military_bases_o3_desc": {
-  "src": "27b8523aaa",
-  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre nuestra alianza y la suya."
+  "src": "504691afb4",
+  "text": "En 14 días §Y[FROM.GetNameDef]§! recibirá la propuesta de alojar bases soviéticas: paso de tropas, aviación y armada, y un pacto de no agresión. La probabilidad de aceptación depende de la relación de fuerzas entre los dos bandos, el nuestro y el suyo, cada uno con sus aliados y títeres."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",

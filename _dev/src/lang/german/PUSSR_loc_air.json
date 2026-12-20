@@ -1,4 +1,8 @@
 {
+ "PUSSR_transpolar_flights_tt": {
+  "src": "5e2589c627",
+  "text": "$SOV_modify_airforce_ns_intro$ \nSchlechtwettermalus (Luftwaffe): §G-15%§! \n\n"
+ },
  "PUSSR_increase_aircraft_production_tt": {
   "src": "f915769911",
   "text": "$SOV_modify_airforce_ns_intro$ \n§YAlle Flugzeugtypen§!: £production_cost Produktionskosten: §G-10%§! \n\n"

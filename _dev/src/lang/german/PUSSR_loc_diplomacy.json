@@ -528,8 +528,8 @@
   "text": "Militärstützpunkte einrichten"
  },
  "PUSSR_ci_military_bases_desc": {
-  "src": "27b8523aaa",
-  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte einzurichten: Durchzugsrechte für Truppen, Flugzeuge und Schiffe sowie einen Nichtangriffspakt. Die Chance auf Zustimmung hängt vom Kräfteverhältnis zwischen unserem Bündnis und dem des Landes ab."
+  "src": "504691afb4",
+  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte einzurichten: Durchzugsrechte für Truppen, Flugzeuge und Schiffe sowie einen Nichtangriffspakt. Die Chance auf Zustimmung hängt vom Kräfteverhältnis beider Seiten ab, unserer und der des Landes, jeweils mit Verbündeten und Marionettenstaaten."
  },
  "PUSSR_ci_press_government": {
   "src": "5583b3090e",
@@ -944,8 +944,8 @@
   "text": "Militärstützpunkte einrichten"
  },
  "PUSSR_ci_military_bases_o1_desc": {
-  "src": "27b8523aaa",
-  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte zuzulassen: Durchmarschgenehmigung für Truppen, Flugzeuge und Schiffe sowie ein Nichtangriffspakt. Die Zustimmungschance hängt vom Kräfteverhältnis zwischen unserem Bündnis und dem des Landes ab."
+  "src": "504691afb4",
+  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte einzurichten: Durchzugsrechte für Truppen, Flugzeuge und Schiffe sowie einen Nichtangriffspakt. Die Chance auf Zustimmung hängt vom Kräfteverhältnis beider Seiten ab, unserer und der des Landes, jeweils mit Verbündeten und Marionettenstaaten."
  },
  "PUSSR_ci_press_government_o1": {
   "src": "5583b3090e",
@@ -1004,8 +1004,8 @@
   "text": "Militärstützpunkte einrichten"
  },
  "PUSSR_ci_military_bases_o2_desc": {
-  "src": "27b8523aaa",
-  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte zuzulassen: Durchmarschgenehmigung für Truppen, Flugzeuge und Schiffe sowie ein Nichtangriffspakt. Die Zustimmungschance hängt vom Kräfteverhältnis zwischen unserem Bündnis und dem des Landes ab."
+  "src": "504691afb4",
+  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte einzurichten: Durchzugsrechte für Truppen, Flugzeuge und Schiffe sowie einen Nichtangriffspakt. Die Chance auf Zustimmung hängt vom Kräfteverhältnis beider Seiten ab, unserer und der des Landes, jeweils mit Verbündeten und Marionettenstaaten."
  },
  "PUSSR_ci_press_government_o2": {
   "src": "5583b3090e",
@@ -1064,8 +1064,8 @@
   "text": "Militärstützpunkte einrichten"
  },
  "PUSSR_ci_military_bases_o3_desc": {
-  "src": "27b8523aaa",
-  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte zuzulassen: Durchmarschgenehmigung für Truppen, Flugzeuge und Schiffe sowie ein Nichtangriffspakt. Die Zustimmungschance hängt vom Kräfteverhältnis zwischen unserem Bündnis und dem des Landes ab."
+  "src": "504691afb4",
+  "text": "In 14 Tagen erhält §Y[FROM.GetNameDef]§! das Angebot, sowjetische Stützpunkte einzurichten: Durchzugsrechte für Truppen, Flugzeuge und Schiffe sowie einen Nichtangriffspakt. Die Chance auf Zustimmung hängt vom Kräfteverhältnis beider Seiten ab, unserer und der des Landes, jeweils mit Verbündeten und Marionettenstaaten."
  },
  "PUSSR_ci_press_government_o3": {
   "src": "5583b3090e",

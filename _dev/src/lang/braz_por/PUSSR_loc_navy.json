@@ -63,9 +63,21 @@
   "src": "1efd4bc7e2",
   "text": "§YPorta-aviões§!: £GFX_production_cost custo de produção: §G-10%§!\nCapacidade do convés do porta-aviões: §G+10§!"
  },
+ "PUSSR_rf_line_cv_air": {
+  "src": "edf27bd3a6",
+  "text": "§YAviação embarcada§!: £GFX_production_cost custo de produção: §G-10%§!"
+ },
+ "PUSSR_naval_aviation_cost_tt": {
+  "src": "dcfffa4f45",
+  "text": "Modifica §Y$SOV_the_red_fleet_dynamic_modifier$§! em: \n$PUSSR_rf_line_cv_air$\n"
+ },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
   "text": "Marinha: porta-aviões"
+ },
+ "PUSSR_navy_cv_air_ns": {
+  "src": "4d2ae020f9",
+  "text": "Marinha: aviação embarcada"
  },
  "PUSSR_navy_surface_allowed_tt": {
   "src": "6c244525dd",
@@ -75,9 +87,9 @@
   "src": "8addb2d8bb",
   "text": "O foco \"$SOV_surface_warfare$\" não foi concluído ou a marinha foi diversificada"
  },
- "PUSSR_carrier_deck_3_tt": {
-  "src": "bcaae0cdee",
-  "text": "Tecnologia §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!) pesquisada"
+ "PUSSR_carrier_deck_2_tt": {
+  "src": "8f70f3d30d",
+  "text": "Tecnologia §Y$basic_ship_hull_carrier$§! (§Y$carrier_2$§!) pesquisada"
  },
  "PUSSR_navy_category": {
   "src": "4d144b2254",

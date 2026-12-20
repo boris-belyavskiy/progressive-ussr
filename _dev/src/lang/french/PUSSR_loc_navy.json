@@ -63,9 +63,21 @@
   "src": "1efd4bc7e2",
   "text": "§YPorte-avions§! : £GFX_production_cost coût de production : §G-10%§!\nCapacité du pont d'envol : §G+10§!"
  },
+ "PUSSR_rf_line_cv_air": {
+  "src": "edf27bd3a6",
+  "text": "§YAviation embarquée§! : £GFX_production_cost coût de production : §G-10%§!"
+ },
+ "PUSSR_naval_aviation_cost_tt": {
+  "src": "dcfffa4f45",
+  "text": "Modifie §Y$SOV_the_red_fleet_dynamic_modifier$§! ainsi : \n$PUSSR_rf_line_cv_air$\n"
+ },
  "PUSSR_navy_carrier_ns": {
   "src": "1dd65becd0",
   "text": "Marine : porte-avions"
+ },
+ "PUSSR_navy_cv_air_ns": {
+  "src": "4d2ae020f9",
+  "text": "Marine : aviation embarquée"
  },
  "PUSSR_navy_surface_allowed_tt": {
   "src": "6c244525dd",
@@ -75,9 +87,9 @@
   "src": "8addb2d8bb",
   "text": "La priorité « $SOV_surface_warfare$ » n'est pas terminée ou la Marine est diversifiée"
  },
- "PUSSR_carrier_deck_3_tt": {
-  "src": "bcaae0cdee",
-  "text": "La technologie §Y$improved_ship_hull_carrier$§! (§Y$carrier_3$§!) est recherchée"
+ "PUSSR_carrier_deck_2_tt": {
+  "src": "8f70f3d30d",
+  "text": "La technologie §Y$basic_ship_hull_carrier$§! (§Y$carrier_2$§!) est recherchée"
  },
  "PUSSR_navy_category": {
   "src": "4d144b2254",
