@@ -271,11 +271,11 @@ PUSSR_ci_o1_category = {
 			}
 		}
 
-		cost = 50
-		days_remove = 60
+		cost = 25
+		days_remove = 14
 
 		complete_effect = {
-			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 61 } }
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 15 } }
 		}
 
 		remove_effect = {
@@ -556,11 +556,11 @@ PUSSR_ci_o2_category = {
 			}
 		}
 
-		cost = 50
-		days_remove = 60
+		cost = 25
+		days_remove = 14
 
 		complete_effect = {
-			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 61 } }
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 15 } }
 		}
 
 		remove_effect = {
@@ -841,11 +841,11 @@ PUSSR_ci_o3_category = {
 			}
 		}
 
-		cost = 50
-		days_remove = 60
+		cost = 25
+		days_remove = 14
 
 		complete_effect = {
-			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 61 } }
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 15 } }
 		}
 
 		remove_effect = {

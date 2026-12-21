@@ -272,7 +272,7 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# "Sovietise the Economy" (11; focus 122): 50 political power, 60 days; a puppet of the Soviet Union; then the
+	# "Sovietise the Economy" (11; focus 122): 25 political power, 14 days (was 50 and 60: the author, 20 December); a puppet of the Soviet Union; then the
 	# law "Socialist Economy" of the country is always the Soviet Union's (closed while we have no such law)
 	PUSSR_ci_sovietise_economy_SLOT = {
 		icon = generic_factory
@@ -294,11 +294,11 @@ open = {
 			}
 		}
 
-		cost = 50
-		days_remove = 60
+		cost = 25
+		days_remove = 14
 
 		complete_effect = {
-			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 61 } }
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_sovietise value = 1 days = 15 } }
 		}
 
 		remove_effect = {
