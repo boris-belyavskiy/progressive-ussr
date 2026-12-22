@@ -1647,8 +1647,8 @@ def gen_gfx():
     portraits = [head, '\t# The hero: leader portrait and advisor card per look (pictures: _dev/make_portraits.py)']
     decisions = [head, '\t# Map icons of the opposition with the hero, per look (pictures: _dev/make_portraits.py):\n'
                        '\t# place_hq - HQ building + hero, opposition_state - red flag + hero, hq_marker - working HQ (grey)']
-    goals = [head, '\t# Focus icon of "Development of Critical Theory" per look: wreath and shield of the vanilla\n'
-                   '\t# opposition icons with the hero (pictures: _dev/make_portraits.py)']
+    goals = [head, '\t# Focus icon of "Development of Critical Theory" per look\n'
+                   '\t# (approved pictures: _dev/src/PUSSR_art.py, CRITICAL_THEORY_ICONS)']
     for look in ID.LOOKS:
         goals.append(goal_sprite(f'PUSSR_critical_theory_{look}'))
     goals.append('	# The speaker on the rostrum (picture: _dev/make_icons.py)')

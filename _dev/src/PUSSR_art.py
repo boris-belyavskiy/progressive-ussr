@@ -4,7 +4,7 @@ Data only, no imports: validate.py reads the list without numpy and scipy. A row
 pictures folder (found by name, wherever the author moved it), the game file in the mod and its size; the optional
 fourth value is the part of the cell that the picture takes. The game files are never edited or copied by hand.
 The icons of the focuses are not written row by row: their lists FOCUS_ICONS and AUTHOR_FOCUS_ICONS (below) make the
-last rows of APPROVED_ART and the sprites of build.py.
+last rows of APPROVED_ART and the sprites of build.py; CRITICAL_THEORY_ICONS makes only rows of APPROVED_ART.
 """
 
 # The icons of the focuses (the author approved 133 of them on 12 December 2026, G-170..G-302): the picture in the
@@ -154,6 +154,15 @@ FOCUS_ICONS = (
 AUTHOR_FOCUS_ICONS = (
     ('Фокус — Новый проект Конституции.png', 'new_constitution_draft'),
     ('Фокус — Главк связи и снабжения.png', 'signals_supply_directorate'),
+)
+
+# The root focus "Development of Critical Theory": one approved picture for each look of the hero (21 December 2026, drawn
+# after the vanilla icons of the Left Opposition, the Centre and the Right Opposition). The sprites are made by build.py from
+# the looks themselves, so these rows never go into FOCUS_ICONS.
+CRITICAL_THEORY_ICONS = (
+    ('Фокус — Развитие критической теории (мужской образ).png', 'male'),
+    ('Фокус — Развитие критической теории (женский образ).png', 'female'),
+    ('Фокус — Развитие критической теории (робот).png', 'robot'),
 )
 
 
@@ -843,6 +852,8 @@ APPROVED_ART = (
     for picture, name in LOADING_SCREENS for end, size in (('', (1920, 1440)), ('_small', (192, 144)))) + tuple(
     (picture, f'gfx/interface/goals/focus_PUSSR_{key}.dds', (100, 88))  # the icons of the focuses
     for picture, key in AUTHOR_FOCUS_ICONS + FOCUS_ICONS) + tuple(
+    (picture, f'gfx/interface/goals/focus_PUSSR_critical_theory_{look}.dds', (100, 88))  # the root focus, one per look
+    for picture, look in CRITICAL_THEORY_ICONS) + tuple(
     (row[0], modifier_texture(row[1], row[2]), row[2])  # the icons of modifiers: the pictures are already in the proportion of the cell
     for row in MODIFIER_ICONS) + tuple(
     (row[0], VANILLA_IDEA_TEXTURES[row[1]], row[2])  # the same pictures at the paths of the vanilla textures

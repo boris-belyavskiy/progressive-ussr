@@ -34,7 +34,7 @@
 
 Use --approved-only to export the approved scientist, focus icons, occupation law, national spirit, project
 drawings and photos of the events.
-Every picture with the hero (portraits, advisor cards, focus icon, map icons) is made by make_portraits.py.
+Every picture with the hero (portraits, advisor cards, map icons) is made by make_portraits.py.
 Run again after a game update: the strip and the backgrounds come from the installed game.
 """
 import argparse

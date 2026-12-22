@@ -11,9 +11,6 @@ Writes, for <look> in male / female / robot (uncompressed 32-bit BGRA .dds, whic
   gfx/interface/ideas/idea_PUSSR_hero_<look>.dds                 65x67    advisor card in the vanilla style:
         tilted photo + sheet of paper, taken from the vanilla advisor cards (the photo area is found as the
         pixels that differ between vanilla cards, everything else is the shared template)
-  gfx/interface/goals/focus_PUSSR_critical_theory_<look>.dds     100x88   focus icon in the style of the vanilla
-        Left / Right Opposition icons: wreath and shield of the vanilla "Bukharinists" icon with the hero
-        instead of Bukharin
   gfx/interface/decisions/PUSSR_decision_place_hq_<look>.dds         HQ building + hero   (map icon)
   gfx/interface/decisions/PUSSR_decision_opposition_state_<look>.dds red flag + hero      (map icon)
   gfx/interface/decisions/PUSSR_decision_hq_marker_<look>.dds        desaturated HQ icon  (working HQ), checked
@@ -36,7 +33,7 @@ import project  # noqa: E402
 
 LOOKS = ('male', 'female', 'robot')
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV"
-# One source per look for the leader, advisor, focus and map icons.
+# One source per look for the leader, advisor and map icons (the icon of the root focus: PUSSR_art.py, CRITICAL_THEORY_ICONS).
 RULER_FILES = {'male': 'Портрет героя — Мужской образ (фон правителей).png',
                'female': 'Портрет героя — Женский образ (фон правителей).png',
                'robot': 'Портрет героя — Робот (фон правителей).png'}
@@ -81,26 +78,6 @@ def head_crop(src, ratio, box=None):
     """The head with its own background: a box of the given width / height ratio from the top of the photo."""
     x0, y0, x1 = box or RULER_HEAD_BOX
     return src.crop((x0, y0, x1, y0 + round((x1 - x0) / ratio)))
-
-
-def cutout(src):
-    """RGBA copy of the portrait without its studio background.
-    The figure is a dark silhouette on a light background: background = light pixels connected to the
-    top / left / right border (the white collar is enclosed by the dark suit, so it stays)."""
-    lum = np.array(ImageOps.grayscale(src)).astype(int)
-    # The ruler background darkens towards the shoulders. Keep the hair threshold above the shield.
-    light = lum > np.minimum(118, np.linspace(160, 82, lum.shape[0]))[:, None]
-    light = ndimage.binary_opening(light, iterations=2)
-    lab, n = ndimage.label(light)
-    border = set(lab[0, :]) | set(lab[:, 0]) | set(lab[:, -1])
-    border.discard(0)
-    bg = np.isin(lab, list(border))
-    fg = ndimage.binary_fill_holes(~bg)
-    fg = ndimage.binary_opening(fg, iterations=2)
-    alpha = Image.fromarray((fg * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.0))
-    out = src.convert('RGBA')
-    out.putalpha(alpha)
-    return out
 
 
 def leader_portrait(src, look):
@@ -169,72 +146,6 @@ def advisor_card(src, look, template, crop=None):
     out = Image.fromarray(px, 'RGBA')
     save_dds(out, os.path.join(MOD, 'gfx', 'interface', 'ideas', f'idea_PUSSR_hero_{look}.dds'))
     return out
-
-
-def focus_icon(src, cut, look, game):
-    """Vanilla 'Bukharinists' icon: red-and-gold wreath, shield frame, the head on top.
-    Use the actual portrait background inside the shield and the cutout above it."""
-    base = Image.open(os.path.join(game, 'gfx', 'interface', 'goals', 'focus_SOV_bukharinists.dds')).convert('RGBA')
-    a = np.array(base).astype(int)
-    al = a[..., 3]
-    sat = np.max(a[..., :3], -1) - np.min(a[..., :3], -1)
-    yy, xx = np.indices(al.shape)
-    grey = (sat < 26) & (al > 0) & (xx > 22) & (xx < 78) & (yy > 4) & (yy < 80)  # the old portrait
-    grey = ndimage.binary_closing(grey, iterations=1)
-    shield_top = 31
-    k = 8
-    W, H = base.size
-    interior = [(28.5, 20), (28.5, 61.5), (33, 65.5), (41, 68.5), (50, 73.5), (59, 68.5), (67, 65.5),
-                (71.5, 61.5), (71.5, 20)]
-    mi = Image.new('L', (W * k, H * k), 0)
-    ImageDraw.Draw(mi).polygon([(x * k, y * k) for x, y in interior], fill=255)
-    inside = np.array(mi.resize((W, H), Image.LANCZOS)) > 110
-
-    px = np.array(base)
-    # Above the shield, clear the old head while retaining shadows on the wreath.
-    px[grey & (yy < shield_top) & (xx > 25) & (xx < 75)] = (0, 0, 0, 0)
-    frame = Image.fromarray(px, 'RGBA')
-
-    # where the new portrait may show: the shield interior and everything above its top edge
-    m = mi.copy()
-    ImageDraw.Draw(m).rectangle((14 * k, 0, 86 * k, shield_top * k), fill=255)
-    m = m.resize((W, H), Image.LANCZOS)
-
-    # Match the previous 70 px height. These portraits have narrower margins than the old ones.
-    hh = 70
-    hw = round(hh * src.width / src.height)
-    left, top = (W - hw) // 2, 6
-    head = cut.resize((hw, hh), Image.LANCZOS)
-    # a thin light rim keeps the dark head readable where it leaves the shield
-    ha = head.getchannel('A')
-    rim = ImageChops_subtract(ha.filter(ImageFilter.MaxFilter(3)), ha)
-    glow = Image.new('RGBA', head.size, (236, 204, 150, 0))
-    glow.putalpha(rim)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    layer.alpha_composite(glow, (left, top))
-    layer.alpha_composite(head, (left, top))
-    # Below the rim, the opaque photo fills the shield without keying out the shaded background.
-    photo = src.resize((hw, hh), Image.LANCZOS)
-    layer.paste(photo.crop((0, shield_top - top, hw, hh)), (left, shield_top))
-    la = np.array(layer)
-    la[..., 3] = (la[..., 3].astype(int) * np.array(m).astype(int) // 255).astype('uint8')
-    # Do not let Lanczos fringes of the opaque photo tint the wreath outside the shield.
-    la[(yy >= shield_top) & ~inside, 3] = 0
-    layer = Image.fromarray(la, 'RGBA')
-
-    out = frame.copy()
-    out.alpha_composite(layer)
-    # the gold shield edge and the wreath stay in front of the shoulders
-    fa, oa = np.array(frame), np.array(out)
-    front = (sat >= 26) & (al > 60) & (yy >= shield_top + 1) & ~(grey & inside)
-    oa[front] = fa[front]
-    out = Image.fromarray(oa, 'RGBA')
-    save_dds(out, os.path.join(MOD, 'gfx', 'interface', 'goals', f'focus_PUSSR_critical_theory_{look}.dds'))
-    return out
-
-
-def ImageChops_subtract(a, b):
-    return Image.fromarray(np.clip(np.array(a).astype(int) - np.array(b).astype(int), 0, 255).astype('uint8'))
 
 
 def mini_head(src, w, h, box=None):
@@ -310,13 +221,10 @@ def main():
     rows = []
     for look in LOOKS:
         ruler = ruler_source(look)
-        cut = cutout(ruler)
         big = leader_portrait(ruler, look)
         card = advisor_card(ruler, look, template)
-        icon = focus_icon(ruler, cut, look, a.game)
         hq, flag, marker = map_icons(ruler, look, a.game)
-        rows.append([(big, 2), (card, 5), (icon, 4), (hq, 6), (flag, 6), (marker, 6),
-                     (cut.resize((cut.width // 4, cut.height // 4), Image.LANCZOS), 1)])
+        rows.append([(big, 2), (card, 5), (hq, 6), (flag, 6), (marker, 6)])
     if a.preview:
         rh = 440
         width = 24 + max(sum(tile.width * scale for tile, scale in row) + 14 * (len(row) - 1) for row in rows)
