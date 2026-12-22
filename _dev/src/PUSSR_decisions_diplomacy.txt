@@ -230,7 +230,8 @@ open = {
 	}
 
 	# "Invitation to Integration" (10; focus 122): 50 political power, 14 days (was 75 and 60: the author, 20 December); a member of the Comecon for 60 days,
-	# not a subject. The chance is its opinion of the Soviet Union; accepted - our puppet (pussr.850)
+	# not a subject. The chance is its opinion of the Soviet Union; accepted - our puppet (pussr.850). Also a republican
+	# Spain that vanilla has made our puppet, until it accepts (PUSSR_ci_spain_to_integrate; the author, 21 December)
 	PUSSR_ci_invite_integration_SLOT = {
 		icon = generic_civil_support
 		allowed = { original_tag = SOV }
@@ -241,12 +242,20 @@ open = {
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
 			has_completed_focus = PUSSR_integration_protocols
-			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
+			FROM = {
+				OR = { # done: it is our puppet (8-3)
+					NOT = { is_subject_of = SOV }
+					PUSSR_ci_spain_to_integrate = yes
+				}
+			}
 		}
 		available = {
 			FROM = {
 				exists = yes
-				is_subject = no
+				if = {
+					limit = { NOT = { PUSSR_ci_spain_to_integrate = yes } }
+					is_subject = no
+				}
 				NOT = { has_war_with = SOV }
 			}
 			custom_trigger_tooltip = {

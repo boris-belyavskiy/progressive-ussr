@@ -1244,6 +1244,8 @@
  PUSSR_ci_buyout_crush_tt:0 "У нас появится цель войны против §Y[FROM.GetNameRuGen]§! на §Y180 дней§!\nОтношения между нашими странами ухудшатся на §R25§!"
  PUSSR_ci_buyout_calm_tt:0 "Отношения между нашими странами ухудшатся на §R25§!"
  PUSSR_ci_refusal_tt:0 "Отношения между нашими странами ухудшатся на §R25§!"
+ PUSSR_ci_spain_bypass_tt:0 "Фокусы §Y$SPR_subvert_soviet_control$§! и §Y$SPR_war_of_independence$§! будут пропущены, когда мы до них дойдём."
+ PUSSR_ci_spain_integrated_tt:0 "Принято §Y«Приглашение к интеграции»§! СССР"
  PUSSR_ci_buyout_tension:0 "Спор о выкупе региона"
  PUSSR_ci_refusal_tension:0 "Отказ от предложения Москвы"
 

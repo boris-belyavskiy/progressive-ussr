@@ -1244,6 +1244,8 @@
  PUSSR_ci_buyout_crush_tt:0 "We will gain a war goal against §Y[FROM.GetNameDef]§! for §Y180 days§!\nRelations between our countries will worsen by §R25§!"
  PUSSR_ci_buyout_calm_tt:0 "Relations between our countries will worsen by §R25§!"
  PUSSR_ci_refusal_tt:0 "Relations between our countries will worsen by §R25§!"
+ PUSSR_ci_spain_bypass_tt:0 "The focuses §Y$SPR_subvert_soviet_control$§! and §Y$SPR_war_of_independence$§! will bypass when they are reached."
+ PUSSR_ci_spain_integrated_tt:0 "The Soviet §Y\"Invitation to Integration\"§! has been accepted"
  PUSSR_ci_buyout_tension:0 "The dispute over the buyout of a region"
  PUSSR_ci_refusal_tension:0 "A refused Soviet offer"
 

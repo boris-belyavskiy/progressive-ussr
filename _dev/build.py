@@ -12,6 +12,7 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
   localisation/russian/replace/PUSSR_vanilla_fixes_l_russian.yml
       not a whole file: the Russian texts of the game that say "Средняя Азия", with "Центральная" instead
   common/national_focus/soviet.txt
+  common/national_focus/spain.txt
       vanilla + the exile branch "Beaten but not defeated" is hidden for good
               + our root focus takes its place (a shared focus, mutually exclusive with "The Path of
                 Marxism-Leninism"); taking it loads our own tree, so every vanilla branch is gone
@@ -494,6 +495,44 @@ def patch_soviet_focus(text, ver):
     edits.append((tree[3], tree[3], f'\n\t# PUSSR: the shared branches; taking {OUR_ROOT} loads {OUR_TREE}\n' + refs))
     edits.append((tree[3] + 1, tree[3] + 1, '\n\n' + '\n\n'.join(moved) + '\n'))
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits), hidden
+
+
+# ---------------------------------------------------------------- the Spanish tree (the author, 21 December 2026)
+def patch_spain_focus(text, ver):
+    """A republican Spain that accepted our "Invitation to Integration" (pussr.850) does not leave the Soviet Union:
+    "Subvert Soviet Control" and "War of Independence" are bypassed (the vanilla bypass of both is empty). The two
+    focuses that the bypass would open and that vanilla means to close to a Soviet puppet - the pact with Germany and
+    Italy and "Deal with the Devil" - name the tag SOU, which does not exist: SOV, so that they stay closed. Every
+    place must be found exactly once, or the build stops (the game changed the file)."""
+    nodes = scan_blocks(text)
+    tree, blocks = focus_blocks(text, nodes)
+    eol = '\r\n' if '\r\n' in text else '\n'
+    edits = []
+
+    def inner(fid, key):
+        if fid not in blocks:
+            raise SystemExit(f'spain.txt: no focus {fid} - review build.py')
+        found = [x for x in children(nodes, blocks[fid]) if x[0] == key]
+        if len(found) != 1:
+            raise SystemExit(f'spain.txt: {fid} has {len(found)} blocks {key} - review build.py')
+        return found[0]
+
+    for fid in ('SPR_subvert_soviet_control', 'SPR_war_of_independence'):
+        _, _, o, c, _ = inner(fid, 'bypass')
+        if text[o + 1:c].strip():
+            raise SystemExit(f'spain.txt: the bypass of {fid} is not empty - vanilla changed, review build.py')
+        edits.append((o + 1, c, f' # PUSSR: the Soviet invitation was accepted{eol}'
+                                f'\t\t\tcustom_trigger_tooltip = {{{eol}'
+                                f'\t\t\t\ttooltip = PUSSR_ci_spain_integrated_tt{eol}'
+                                f'\t\t\t\tPUSSR_ci_integrated_trigger = yes{eol}'
+                                f'\t\t\t}}{eol}\t\t'))
+    for fid in ('SPR_enemies_of_our_enemy', 'SPR_deal_with_the_devil'):
+        _, _, o, c, _ = inner(fid, 'available')
+        hits = list(re.finditer(r'is_subject_of\s*=\s*SOU\b', text[o:c]))
+        if len(hits) != 1:
+            raise SystemExit(f'spain.txt: {fid} names SOU {len(hits)} times - vanilla changed, review build.py')
+        edits.append((o + hits[0].start(), o + hits[0].end(), 'is_subject_of = SOV'))
+    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 
 # ---------------------------------------------------------------- our own focus tree
@@ -2242,6 +2281,7 @@ def main():
     focus_src = '\n'.join(read(p).rstrip() for p in sorted(glob.glob(os.path.join(HERE, 'src', 'PUSSR_focuses*.txt'))))
     patches = [  # one vanilla file - one patch function
         ('common/national_focus/soviet.txt', lambda t: patch_soviet_focus(t, ver)),
+        ('common/national_focus/spain.txt', lambda t: patch_spain_focus(t, ver)),
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
         ('history/countries/SPR - Spain.txt', lambda t: patch_history_spr(t, ver)),

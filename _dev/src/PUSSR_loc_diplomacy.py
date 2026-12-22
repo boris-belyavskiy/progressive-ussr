@@ -823,6 +823,14 @@ SECTIONS = [
         ('PUSSR_ci_refusal_tt',
          'Отношения между нашими странами ухудшатся на §R25§!',
          'Relations between our countries will worsen by §R25§!'),
+        ('PUSSR_ci_spain_bypass_tt',
+         'Фокусы §Y$SPR_subvert_soviet_control$§! и §Y$SPR_war_of_independence$§! будут пропущены, когда мы до них '
+         'дойдём.',
+         'The focuses §Y$SPR_subvert_soviet_control$§! and §Y$SPR_war_of_independence$§! will bypass when they are '
+         'reached.'),
+        ('PUSSR_ci_spain_integrated_tt',
+         'Принято §Y«Приглашение к интеграции»§! СССР',
+         'The Soviet §Y"Invitation to Integration"§! has been accepted'),
         ('PUSSR_ci_buyout_tension', 'Спор о выкупе региона', 'The dispute over the buyout of a '
                                                                                'region'),
         ('PUSSR_ci_refusal_tension',

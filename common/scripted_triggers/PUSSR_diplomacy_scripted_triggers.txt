@@ -181,3 +181,19 @@ PUSSR_ci_state_in_pick_slot = {
 		}
 	}
 }
+
+# COUNTRY scope (the author, 21 December): a republican Spain that the game has already made our puppet (lar_spain.82)
+# and that has not accepted "Invitation to Integration" yet: the decision is offered to it all the same
+PUSSR_ci_spain_to_integrate = {
+	original_tag = SPR
+	is_subject_of = SOV
+	has_completed_focus = SPR_maintain_the_second_republic
+	NOT = { has_completed_focus = SPR_war_of_independence }
+	NOT = { has_country_flag = PUSSR_ci_integrated }
+}
+
+# COUNTRY scope: the country accepted "Invitation to Integration" (pussr.850.a) and is still our subject
+PUSSR_ci_integrated_trigger = {
+	has_country_flag = PUSSR_ci_integrated
+	is_subject_of = SOV
+}

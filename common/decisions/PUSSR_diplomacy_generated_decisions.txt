@@ -220,12 +220,20 @@ PUSSR_ci_o1_category = {
 		visible = {
 			is_in_array = { array = PUSSR_ci_o1 value = FROM } # the country of this slot
 			has_completed_focus = PUSSR_integration_protocols
-			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
+			FROM = {
+				OR = { # done: it is our puppet (8-3)
+					NOT = { is_subject_of = SOV }
+					PUSSR_ci_spain_to_integrate = yes
+				}
+			}
 		}
 		available = {
 			FROM = {
 				exists = yes
-				is_subject = no
+				if = {
+					limit = { NOT = { PUSSR_ci_spain_to_integrate = yes } }
+					is_subject = no
+				}
 				NOT = { has_war_with = SOV }
 			}
 			custom_trigger_tooltip = {
@@ -505,12 +513,20 @@ PUSSR_ci_o2_category = {
 		visible = {
 			is_in_array = { array = PUSSR_ci_o2 value = FROM } # the country of this slot
 			has_completed_focus = PUSSR_integration_protocols
-			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
+			FROM = {
+				OR = { # done: it is our puppet (8-3)
+					NOT = { is_subject_of = SOV }
+					PUSSR_ci_spain_to_integrate = yes
+				}
+			}
 		}
 		available = {
 			FROM = {
 				exists = yes
-				is_subject = no
+				if = {
+					limit = { NOT = { PUSSR_ci_spain_to_integrate = yes } }
+					is_subject = no
+				}
 				NOT = { has_war_with = SOV }
 			}
 			custom_trigger_tooltip = {
@@ -790,12 +806,20 @@ PUSSR_ci_o3_category = {
 		visible = {
 			is_in_array = { array = PUSSR_ci_o3 value = FROM } # the country of this slot
 			has_completed_focus = PUSSR_integration_protocols
-			FROM = { NOT = { is_subject_of = SOV } } # done: it is our puppet (8-3)
+			FROM = {
+				OR = { # done: it is our puppet (8-3)
+					NOT = { is_subject_of = SOV }
+					PUSSR_ci_spain_to_integrate = yes
+				}
+			}
 		}
 		available = {
 			FROM = {
 				exists = yes
-				is_subject = no
+				if = {
+					limit = { NOT = { PUSSR_ci_spain_to_integrate = yes } }
+					is_subject = no
+				}
 				NOT = { has_war_with = SOV }
 			}
 			custom_trigger_tooltip = {

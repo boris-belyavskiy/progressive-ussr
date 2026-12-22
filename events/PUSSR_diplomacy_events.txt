@@ -383,7 +383,10 @@ country_event = {
 
 # ---------------------------------------------------------------------------
 # 850. "Invitation to Integration" (10): the chance is the opinion of the country about the Soviet Union. Accepted:
-#      our puppet; the modifier "Comecon" becomes the variant of a subject (9).
+#      our puppet; the modifier "Comecon" becomes the variant of a subject (9). A republican Spain that accepts
+#      skips "Subvert Soviet Control" and "War of Independence" (the author, 21 December): the bypass is in the
+#      patched spain.txt (build.py, patch_spain_focus) and reads the flag PUSSR_ci_integrated. A Spain that vanilla
+#      has already made our puppet (lar_spain.82) keeps its level of subject.
 # ---------------------------------------------------------------------------
 country_event = {
 	id = pussr.850
@@ -407,8 +410,38 @@ country_event = {
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev850_a } # test hooks
 			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev850_b }
 		}
-		SOV = { puppet = ROOT }
+		if = {
+			limit = { NOT = { is_subject_of = SOV } }
+			SOV = { puppet = ROOT }
+		}
+		if = {
+			limit = {
+				original_tag = SPR
+				has_completed_focus = SPR_maintain_the_second_republic
+				NOT = { has_completed_focus = SPR_war_of_independence }
+			}
+			custom_effect_tooltip = PUSSR_ci_spain_bypass_tt
+		}
 		hidden_effect = {
+			set_country_flag = PUSSR_ci_integrated
+			# a focus of the two that is being worked on right now is closed at once (as vanilla Germany.txt does)
+			if = {
+				limit = { original_tag = SPR }
+				if = {
+					limit = {
+						focus_progress = { focus = SPR_subvert_soviet_control progress > 0 }
+						NOT = { has_completed_focus = SPR_subvert_soviet_control }
+					}
+					unlock_national_focus = SPR_subvert_soviet_control
+				}
+				if = {
+					limit = {
+						focus_progress = { focus = SPR_war_of_independence progress > 0 }
+						NOT = { has_completed_focus = SPR_war_of_independence }
+					}
+					unlock_national_focus = SPR_war_of_independence
+				}
+			}
 			PUSSR_comecon_refresh_effect = yes
 			SOV = { country_event = { id = pussr.851 hours = 6 } }
 		}
