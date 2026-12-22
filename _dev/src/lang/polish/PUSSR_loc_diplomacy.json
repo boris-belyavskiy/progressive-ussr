@@ -875,6 +875,14 @@
   "src": "dcecd57522",
   "text": "Stosunki między naszymi krajami pogorszą się o §R25§!"
  },
+ "PUSSR_ci_spain_bypass_tt": {
+  "src": "6096600128",
+  "text": "Cele §Y$SPR_subvert_soviet_control$§! i §Y$SPR_war_of_independence$§! zostaną pominięte, gdy do nich dojdziemy."
+ },
+ "PUSSR_ci_spain_integrated_tt": {
+  "src": "9c3a6f55b9",
+  "text": "Przyjęto §Y„Zaproszenie do integracji”§! od ZSRR"
+ },
  "PUSSR_ci_buyout_tension": {
   "src": "67b5d64508",
   "text": "Spór o wykup regionu"

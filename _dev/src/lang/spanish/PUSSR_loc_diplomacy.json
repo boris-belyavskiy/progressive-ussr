@@ -875,6 +875,14 @@
   "src": "dcecd57522",
   "text": "Las relaciones entre nuestros países empeorarán en §R25§!"
  },
+ "PUSSR_ci_spain_bypass_tt": {
+  "src": "6096600128",
+  "text": "Los enfoques §Y$SPR_subvert_soviet_control$§! y §Y$SPR_war_of_independence$§! se saltarán cuando se alcancen."
+ },
+ "PUSSR_ci_spain_integrated_tt": {
+  "src": "9c3a6f55b9",
+  "text": "Se ha aceptado la §Y«Invitación a la integración»§! de la URSS"
+ },
  "PUSSR_ci_buyout_tension": {
   "src": "67b5d64508",
   "text": "Disputa por la compra de un estado"

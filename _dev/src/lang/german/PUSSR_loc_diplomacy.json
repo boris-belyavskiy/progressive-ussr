@@ -875,6 +875,14 @@
   "src": "dcecd57522",
   "text": "Die Beziehungen zwischen unseren Ländern verschlechtern sich um §R25§!"
  },
+ "PUSSR_ci_spain_bypass_tt": {
+  "src": "6096600128",
+  "text": "Die Schwerpunkte §Y$SPR_subvert_soviet_control$§! und §Y$SPR_war_of_independence$§! werden umgangen, sobald wir sie erreichen."
+ },
+ "PUSSR_ci_spain_integrated_tt": {
+  "src": "9c3a6f55b9",
+  "text": "Die §Y„Einladung zur Integration“§! der UdSSR wurde angenommen"
+ },
  "PUSSR_ci_buyout_tension": {
   "src": "67b5d64508",
   "text": "Streit um den Aufkauf einer Region"

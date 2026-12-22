@@ -1244,8 +1244,8 @@
  PUSSR_ci_buyout_crush_tt:0 "Teremos um objetivo de guerra contra §Y[FROM.GetNameDef]§! por §Y180 dias§!\nAs relações entre os nossos países piorarão em §R25§!"
  PUSSR_ci_buyout_calm_tt:0 "As relações entre nossos países piorarão em §R25§!"
  PUSSR_ci_refusal_tt:0 "As relações entre nossos países piorarão em §R25§!"
- PUSSR_ci_spain_bypass_tt:0 "The focuses §Y$SPR_subvert_soviet_control$§! and §Y$SPR_war_of_independence$§! will bypass when they are reached."
- PUSSR_ci_spain_integrated_tt:0 "The Soviet §Y\"Invitation to Integration\"§! has been accepted"
+ PUSSR_ci_spain_bypass_tt:0 "Os focos §Y$SPR_subvert_soviet_control$§! e §Y$SPR_war_of_independence$§! serão ignorados quando forem alcançados."
+ PUSSR_ci_spain_integrated_tt:0 "O §Y\"Convite à integração\"§! da URSS foi aceito"
  PUSSR_ci_buyout_tension:0 "Disputa sobre a compra de um estado"
  PUSSR_ci_refusal_tension:0 "Proposta de Moscou recusada"
 
