@@ -13,6 +13,7 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
       not a whole file: the Russian texts of the game that say "Средняя Азия", with "Центральная" instead
   common/national_focus/soviet.txt
   common/national_focus/spain.txt
+  events/LAR_Spain.txt
       vanilla + the exile branch "Beaten but not defeated" is hidden for good
               + our root focus takes its place (a shared focus, mutually exclusive with "The Path of
                 Marxism-Leninism"); taking it loads our own tree, so every vanilla branch is gone
@@ -533,6 +534,25 @@ def patch_spain_focus(text, ver):
             raise SystemExit(f'spain.txt: {fid} names SOU {len(hits)} times - vanilla changed, review build.py')
         edits.append((o + hits[0].start(), o + hits[0].end(), 'is_subject_of = SOV'))
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
+
+
+def patch_spain_events(text, ver):
+    """lar_spain.83 offers the Soviet Union to seize Spanish states while "Subvert Soviet Control" is worked on. The
+    game counts a bypassed focus as worked on (run ZZA, 21 December 2026), so the event does not look at a Spain that
+    accepted our invitation."""
+    nodes = scan_blocks(text)
+    found = [x for x in nodes if x[0] == 'country_event' and x[4] == 0
+             and re.search(r'(?m)^\s*id\s*=\s*lar_spain\.83\b', text[x[2]:x[3]])]
+    if len(found) != 1:
+        raise SystemExit(f'LAR_Spain.txt: lar_spain.83 found {len(found)} times - vanilla changed, review build.py')
+    _, _, o, c, _ = found[0]
+    hits = list(re.finditer(r'(?m)^([ \t]*)original_tag_to_check\s*=\s*SPR\b[^\r\n]*', text[o:c]))
+    if len(hits) != 1:
+        raise SystemExit(f'LAR_Spain.txt: the condition of lar_spain.83 found {len(hits)} times - review build.py')
+    eol = '\r\n' if '\r\n' in text else '\n'
+    at = o + hits[0].end()
+    line = f'{eol}{hits[0].group(1)}NOT = {{ PUSSR_ci_integrated_trigger = yes }} # PUSSR: the invitation was accepted'
+    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, [(at, at, line)])
 
 
 # ---------------------------------------------------------------- our own focus tree
@@ -2282,6 +2302,7 @@ def main():
     patches = [  # one vanilla file - one patch function
         ('common/national_focus/soviet.txt', lambda t: patch_soviet_focus(t, ver)),
         ('common/national_focus/spain.txt', lambda t: patch_spain_focus(t, ver)),
+        ('events/LAR_Spain.txt', lambda t: patch_spain_events(t, ver)),
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
         ('history/countries/SPR - Spain.txt', lambda t: patch_history_spr(t, ver)),
