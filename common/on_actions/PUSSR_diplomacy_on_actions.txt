@@ -15,6 +15,7 @@ on_actions = {
 			}
 			if = { # the days left of the clocks "60 days" in the tooltips of the decisions (8-7)
 				limit = { has_completed_focus = PUSSR_comintern }
+				PUSSR_ci_daily_clocks_effect = yes
 				for_each_scope_loop = {
 					array = PUSSR_ci_open
 					PUSSR_ci_days_left_effect = yes

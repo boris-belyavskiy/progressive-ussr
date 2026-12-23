@@ -72,8 +72,12 @@ open = {
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
 			has_completed_focus = PUSSR_military_cooperation
-			# once done, the decision is no more listed for the country (the author, 9 December, 8-3)
-			FROM = { NOT = { has_country_flag = PUSSR_ci_bases } }
+			# once done, the decision is no more listed for the country (the author, 9 December, 8-3); a country of our
+			# alliance has them in all but name (the author, 22 December)
+			FROM = {
+				NOT = { has_country_flag = PUSSR_ci_bases }
+				NOT = { PUSSR_ci_our_ally = yes }
+			}
 		}
 		available = {
 			FROM = {
@@ -173,6 +177,13 @@ open = {
 		cost = 25
 		days_remove = 14
 
+		cancel_trigger = {
+			FROM = { NOT = { has_government = communism } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_invite }
+		}
+
 		complete_effect = {
 			FROM = { set_country_flag = { flag = PUSSR_ci_busy_invite value = 1 days = 15 } }
 		}
@@ -214,6 +225,14 @@ open = {
 
 		cost = 25
 		days_remove = 14
+
+		cancel_trigger = {
+			FROM = { NOT = { is_in_faction_with = SOV } }
+			hidden_trigger = { FROM = { NOT = { PUSSR_ci_our_ally = yes } } } # the civil war of the hero
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_comecon }
+		}
 
 		complete_effect = {
 			FROM = { set_country_flag = { flag = PUSSR_ci_busy_comecon value = 1 days = 15 } }
@@ -266,6 +285,13 @@ open = {
 
 		cost = 50
 		days_remove = 14
+
+		cancel_trigger = { # it was thrown out of the Comecon (PUSSR_ci_left_alliance_effect)
+			hidden_trigger = { FROM = { NOT = { has_country_flag = PUSSR_ci_comecon } } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_integration }
+		}
 
 		complete_effect = {
 			FROM = { set_country_flag = { flag = PUSSR_ci_busy_integration value = 1 days = 15 } }

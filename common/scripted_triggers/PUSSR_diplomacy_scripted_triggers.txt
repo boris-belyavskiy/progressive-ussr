@@ -197,3 +197,24 @@ PUSSR_ci_integrated_trigger = {
 	has_country_flag = PUSSR_ci_integrated
 	is_subject_of = SOV
 }
+
+# COUNTRY scope: a country of our alliance. In the civil war of the hero the game throws the allies out for a while
+# (PUSSR_ci_allies_before, they come back by PUSSR_ci_retry_allies_effect): they still count (the author, 22 December)
+PUSSR_ci_our_ally = {
+	OR = {
+		is_in_faction_with = SOV
+		AND = {
+			SOV = { has_country_flag = PUSSR_ci_allies_pending }
+			is_in_array = { array = SOV.PUSSR_ci_allies_before value = THIS }
+			NOT = { has_war_with = SOV }
+		}
+	}
+}
+
+# COUNTRY scope: "Support Soviet Influence" works twice as fast: Soviet bases or our alliance
+PUSSR_ci_influence_doubled = {
+	OR = {
+		has_country_flag = PUSSR_ci_bases
+		PUSSR_ci_our_ally = yes
+	}
+}

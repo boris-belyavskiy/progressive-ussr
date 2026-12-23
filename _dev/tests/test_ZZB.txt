@@ -1,0 +1,137 @@
+# TEMPORARY scenario (never ships with the mod): the alliance, the bases and the clocks of the Comintern decisions
+# (22 December 2026). We play the USSR. Run: bash _dev/tests/run_test.sh ZZB SOV 4 120
+# Day 2: Mexico and Persia give bases, Mexico, Persia and Chile get "Support Soviet Influence". Day 4: Mexico and Chile
+# join our alliance, Chile joins the Comecon; Persia withdraws the access. Day 8: checks; Mexico and Chile leave.
+# Day 12: checks.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zzb_1 } date > 1936.1.2 }
+				set_global_flag = PUSSR_zzb_1
+				complete_national_focus = PUSSR_comintern
+				MEX = { PUSSR_ci_bases_accepted_effect = yes PUSSR_ci_support_start_effect = yes }
+				PER = { PUSSR_ci_bases_accepted_effect = yes PUSSR_ci_support_start_effect = yes }
+				CHL = { PUSSR_ci_support_start_effect = yes }
+				if = {
+					limit = { MEX = { check_variable = { PUSSR_ci_support_drift > 0.29 } check_variable = { PUSSR_ci_support_drift < 0.31 } } }
+					log = "PUSSRTEST ZZB ok: bases: influence 0.30"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: bases: influence 0.30: NOT true"
+				}
+				if = {
+					limit = { CHL = { check_variable = { PUSSR_ci_support_drift > 0.14 } check_variable = { PUSSR_ci_support_drift < 0.16 } } }
+					log = "PUSSRTEST ZZB ok: no bases: influence 0.15"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: no bases: influence 0.15: NOT true"
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zzb_2 } date > 1936.1.4 }
+				set_global_flag = PUSSR_zzb_2
+				add_to_faction = MEX
+				add_to_faction = CHL
+				CHL = { set_country_flag = PUSSR_ci_comecon PUSSR_comecon_refresh_effect = yes }
+				PUSSR_comecon_sov_update_effect = yes
+				PER = { diplomatic_relation = { country = SOV relation = military_access active = no } }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zzb_3 } date > 1936.1.8 }
+				set_global_flag = PUSSR_zzb_3
+				if = {
+					limit = { CHL = { check_variable = { PUSSR_ci_support_drift > 0.29 } check_variable = { PUSSR_ci_support_drift < 0.31 } } }
+					log = "PUSSRTEST ZZB ok: in the alliance: influence 0.30"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: in the alliance: influence 0.30: NOT true"
+				}
+				if = {
+					limit = { CHL = { has_country_flag = PUSSR_ci_ally_since } }
+					log = "PUSSRTEST ZZB ok: the clock of the alliance runs"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: the clock of the alliance runs: NOT true"
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } }
+					log = "PUSSRTEST ZZB ok: the Comecon of the USSR is there"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: the Comecon of the USSR is there: NOT true"
+				}
+				if = {
+					limit = { PER = { NOT = { has_country_flag = PUSSR_ci_bases } } }
+					log = "PUSSRTEST ZZB ok: access withdrawn: no bases"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: access withdrawn: no bases: NOT true"
+				}
+				if = {
+					limit = { PER = { check_variable = { PUSSR_ci_support_drift > 0.14 } check_variable = { PUSSR_ci_support_drift < 0.16 } } }
+					log = "PUSSRTEST ZZB ok: access withdrawn: influence 0.15"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: access withdrawn: influence 0.15: NOT true"
+				}
+				if = {
+					limit = { MEX = { has_country_flag = PUSSR_ci_bases } }
+					log = "PUSSRTEST ZZB ok: Mexico in the alliance keeps the bases flag"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: Mexico in the alliance keeps the bases flag: NOT true"
+				}
+				remove_from_faction = MEX
+				remove_from_faction = CHL
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zzb_4 } date > 1936.1.12 }
+				set_global_flag = PUSSR_zzb_4
+				if = {
+					limit = { CHL = { check_variable = { PUSSR_ci_support_drift > 0.14 } check_variable = { PUSSR_ci_support_drift < 0.16 } } }
+					log = "PUSSRTEST ZZB ok: left the alliance: influence 0.15"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: left the alliance: influence 0.15: NOT true"
+				}
+				if = {
+					limit = { CHL = { NOT = { has_country_flag = PUSSR_ci_ally_since } } }
+					log = "PUSSRTEST ZZB ok: left: the clock of the alliance is reset"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: left: the clock of the alliance is reset: NOT true"
+				}
+				if = {
+					limit = { CHL = { NOT = { has_country_flag = PUSSR_ci_comecon } NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier } } NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } } } }
+					log = "PUSSRTEST ZZB ok: left: out of the Comecon"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: left: out of the Comecon: NOT true"
+				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } } }
+					log = "PUSSRTEST ZZB ok: no members: no Comecon of the USSR"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: no members: no Comecon of the USSR: NOT true"
+				}
+				if = {
+					limit = { MEX = { NOT = { has_country_flag = PUSSR_ci_bases } NOT = { gives_military_access_to = SOV } } }
+					log = "PUSSRTEST ZZB ok: left: the bases are cancelled, no access"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: left: the bases are cancelled, no access: NOT true"
+				}
+				if = {
+					limit = { MEX = { check_variable = { PUSSR_ci_support_drift > 0.14 } check_variable = { PUSSR_ci_support_drift < 0.16 } } }
+					log = "PUSSRTEST ZZB ok: left: influence of Mexico 0.15"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: left: influence of Mexico 0.15: NOT true"
+				}
+				log = "PUSSRTEST ZZB done"
+			}
+		}
+	}
+}

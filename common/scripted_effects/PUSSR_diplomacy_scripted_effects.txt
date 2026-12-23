@@ -832,7 +832,7 @@ PUSSR_ci_cleanup_slots_effect = {
 # ---------------------------------------------------------------------------
 PUSSR_ci_support_start_effect = {
 	if = {
-		limit = { has_country_flag = PUSSR_ci_bases }
+		limit = { PUSSR_ci_influence_doubled = yes }
 		set_variable = { PUSSR_ci_support_drift = 0.30 }
 	}
 	else = {
@@ -1168,10 +1168,12 @@ PUSSR_ci_spain_effect = {
 	}
 }
 
-# Every week (on_weekly_SOV, after 107): the clocks "60 days after" (5h, 6g): a flag without days is set when a
-# country becomes communist (PUSSR_ci_red_since) or joins our faction (PUSSR_ci_ally_since) and cleared when it stops;
-# the decisions read how long the flag stands. The Comecon modifiers follow the status of their countries
-PUSSR_ci_weekly_clocks_effect = {
+# SOV scope, every day after 107: the clocks "60 days after" (5h, 6g): a flag without days is set when a country
+# becomes communist (PUSSR_ci_red_since) or joins our alliance (PUSSR_ci_ally_since) and cleared when it stops; the
+# decisions read how long the flag stands. A country that leaves the alliance loses its terms with us
+# (PUSSR_ci_left_alliance_effect); a country that withdraws the access of our troops loses the bases; the speed of
+# "Support Soviet Influence" follows both (the author, 22 December)
+PUSSR_ci_daily_clocks_effect = {
 	every_other_country = {
 		limit = {
 			OR = {
@@ -1184,14 +1186,15 @@ PUSSR_ci_weekly_clocks_effect = {
 					has_country_flag = PUSSR_ci_red_since
 				}
 				AND = {
-					is_in_faction_with = SOV
+					PUSSR_ci_our_ally = yes
 					NOT = { has_country_flag = PUSSR_ci_ally_since }
 				}
 				AND = {
-					NOT = { is_in_faction_with = SOV }
+					NOT = { PUSSR_ci_our_ally = yes }
 					has_country_flag = PUSSR_ci_ally_since
 				}
-				has_country_flag = PUSSR_ci_comecon
+				has_country_flag = PUSSR_ci_bases
+				has_dynamic_modifier = { modifier = PUSSR_ci_support_dynamic_modifier }
 			}
 		}
 		if = {
@@ -1204,14 +1207,93 @@ PUSSR_ci_weekly_clocks_effect = {
 			clr_country_flag = PUSSR_ci_red_since
 		}
 		if = {
-			limit = { is_in_faction_with = SOV NOT = { has_country_flag = PUSSR_ci_ally_since } }
+			limit = { PUSSR_ci_our_ally = yes NOT = { has_country_flag = PUSSR_ci_ally_since } }
 			set_country_flag = PUSSR_ci_ally_since
 			set_variable = { PUSSR_ci_ally_day = global.num_days }
 		}
 		else_if = {
-			limit = { NOT = { is_in_faction_with = SOV } has_country_flag = PUSSR_ci_ally_since }
+			limit = { NOT = { PUSSR_ci_our_ally = yes } has_country_flag = PUSSR_ci_ally_since }
 			clr_country_flag = PUSSR_ci_ally_since
+			PUSSR_ci_left_alliance_effect = yes
 		}
+		if = {
+			limit = {
+				has_country_flag = PUSSR_ci_bases
+				NOT = { PUSSR_ci_our_ally = yes }
+				NOT = { is_subject_of = SOV }
+				SOV = { has_civil_war = no }
+				NOT = { gives_military_access_to = SOV }
+			}
+			clr_country_flag = PUSSR_ci_bases
+		}
+		PUSSR_ci_support_rate_effect = yes
+	}
+}
+
+# COUNTRY scope: a country that has just left our alliance: the bases it gave are cancelled, and it is out of the
+# Comecon (the author, 22 December)
+PUSSR_ci_left_alliance_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_ci_bases }
+		clr_country_flag = PUSSR_ci_bases
+		diplomatic_relation = {
+			country = SOV
+			relation = military_access
+			active = no
+		}
+		diplomatic_relation = {
+			country = SOV
+			relation = docking_rights
+			active = no
+		}
+		diplomatic_relation = {
+			country = SOV
+			relation = non_aggression_pact
+			active = no
+		}
+	}
+	if = {
+		limit = { has_country_flag = PUSSR_ci_comecon }
+		clr_country_flag = PUSSR_ci_comecon
+		if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier }
+		}
+		SOV = { PUSSR_comecon_sov_update_effect = yes }
+	}
+}
+
+# COUNTRY scope: the speed of a running "Support Soviet Influence" follows the bases and the alliance
+PUSSR_ci_support_rate_effect = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = PUSSR_ci_support_dynamic_modifier } }
+		if = {
+			limit = {
+				PUSSR_ci_influence_doubled = yes
+				NOT = { check_variable = { PUSSR_ci_support_drift = 0.30 } }
+			}
+			set_variable = { PUSSR_ci_support_drift = 0.30 }
+			force_update_dynamic_modifier = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { PUSSR_ci_influence_doubled = yes }
+				check_variable = { PUSSR_ci_support_drift = 0.30 }
+			}
+			set_variable = { PUSSR_ci_support_drift = 0.15 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Every week (on_weekly_SOV, after 107): the Comecon modifiers follow the status of their countries
+PUSSR_ci_weekly_clocks_effect = {
+	every_other_country = {
+		limit = { has_country_flag = PUSSR_ci_comecon }
 		PUSSR_comecon_refresh_effect = yes
 	}
 	PUSSR_comecon_sov_update_effect = yes

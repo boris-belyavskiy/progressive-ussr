@@ -376,8 +376,9 @@ SECTIONS = [
          '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.'),
         # the rate in the description follows the bases (the author, 9 December, 8-5): PUSSR_GetCiSupportRate
         ('PUSSR_ci_rate_bases', '§G0,3§! в день (там стоят наши базы)', '§G0.3§! a day (our bases are there)'),
-        ('PUSSR_ci_rate_plain', '§G0,15§! в день (вдвое быстрее, если там стоят наши базы)',
-         '§G0.15§! a day (twice as fast with our bases there)'),
+        ('PUSSR_ci_rate_ally', '§G0,3§! в день (страна в нашем альянсе)', '§G0.3§! a day (the country is in our alliance)'),
+        ('PUSSR_ci_rate_plain', '§G0,15§! в день (вдвое быстрее, если там наши базы или страна в нашем альянсе)',
+         '§G0.15§! a day (twice as fast with our bases there or in our alliance)'),
         # the clocks of the decisions, with the days left (8-7)
         ('PUSSR_ci_wait_red_tt',
          'Страна коммунистическая не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_red|0]§!)',
