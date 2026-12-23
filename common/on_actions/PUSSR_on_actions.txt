@@ -21,6 +21,11 @@ on_actions = {
 				limit = { PUSSR_is_collective_opposition = yes }
 				PUSSR_recalculate_support_effect = yes
 			}
+			PUSSR_solidarity_catch_up_effect = yes
+			if = { # on our path: the republic of Spain (the author, 22 December)
+				limit = { has_country_flag = PUSSR_stalin_removed_flag }
+				PUSSR_ci_spain_effect = yes
+			}
 		}
 	}
 

@@ -3,10 +3,12 @@
 # Built like the vanilla five year plan (a dynamic modifier on variables): the
 # social focuses add to the variables, so their bonuses pile up.
 #   focus 14  PUSSR_sol_conscription   17  PUSSR_sol_max_eff
+#   focus 16  PUSSR_sol_pp
 #   focus 18  PUSSR_sol_noncore_mp
-#   focus 19  PUSSR_sol_research, PUSSR_sol_pol_adv
+#   focus 19  PUSSR_sol_research, PUSSR_sol_pol_adv, PUSSR_sol_build (the supply hubs and the buildings that
+#             the special projects themselves open; the author, 22 December)
 #   focus 23  PUSSR_sol_cg, PUSSR_sol_factory, PUSSR_sol_dockyard
-#   focus 21  PUSSR_sol_intel, PUSSR_sol_surrender
+#   focus 21  PUSSR_sol_intel, PUSSR_sol_surrender, PUSSR_sol_lack
 #   focus 22  PUSSR_sol_operative
 ###############################################################################
 PUSSR_soviet_solidarity = {
@@ -25,4 +27,16 @@ PUSSR_soviet_solidarity = {
 	civilian_intel_to_others = PUSSR_sol_intel
 	max_surrender_limit_offset = PUSSR_sol_surrender
 	operative_slot = PUSSR_sol_operative
+	political_power_factor = PUSSR_sol_pp
+	production_lack_of_resource_penalty_factor = PUSSR_sol_lack
+	production_speed_supply_node_factor = PUSSR_sol_build
+	production_speed_nuclear_reactor_factor = PUSSR_sol_build
+	production_speed_nuclear_reactor_heavy_water_factor = PUSSR_sol_build
+	production_speed_commercial_nuclear_reactor_factor = PUSSR_sol_build
+	production_speed_mega_gun_emplacement_factor = PUSSR_sol_build
+	production_speed_stronghold_network_factor = PUSSR_sol_build
+	production_speed_PUSSR_ntk_park_factor = PUSSR_sol_build
+	production_speed_PUSSR_computing_centre_factor = PUSSR_sol_build
+	production_speed_PUSSR_urban_complex_factor = PUSSR_sol_build
+	production_speed_PUSSR_health_cluster_factor = PUSSR_sol_build
 }

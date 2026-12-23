@@ -11411,7 +11411,7 @@ country_event = {
 		any_country_with_original_tag = {
 			exists = yes
 			original_tag_to_check = SPR
-			NOT = { PUSSR_ci_integrated_trigger = yes } # PUSSR: the invitation was accepted
+			NOT = { has_country_flag = PUSSR_ci_integrated } # PUSSR: the invitation was accepted
 			focus_progress = {
 			    focus = SPR_subvert_soviet_control
 			    progress > 0.1

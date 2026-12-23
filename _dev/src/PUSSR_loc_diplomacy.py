@@ -447,6 +447,12 @@ SECTIONS = [
          'We will harmonize the economic laws of §Y[FROM.GetNameDef]§! with those of the Union.'),
         ('PUSSR_comecon_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_comecon_subject_dynamic_modifier', 'СЭВ', 'COMECON'),
+        ('PUSSR_comecon_sov_dynamic_modifier', 'СЭВ', 'COMECON'),
+        ('PUSSR_ci_comecon_sov_tt',
+         'Модификатор §YСЭВ§! за новую участницу:\nФабрики, производящие товары народного потребления: §G-1%§!\n'
+         'Эффективность увеличения ресурсов: §G+1%§!',
+         '§YCOMECON§! modifier for the new member:\nConsumer Goods Factories: §G-1%§!\n'
+         'Resource Gain Efficiency: §G+1%§!'),
         ('PUSSR_ci_comecon_joined_tt',
          'Получаем модификатор §YСЭВ§!:\nФабрики, производящие товары народного потребления: §G-15%§!',
          'We gain the §YCOMECON§! modifier:\nConsumer Goods Factories: §G-15%§!'),
@@ -824,10 +830,8 @@ SECTIONS = [
          'Отношения между нашими странами ухудшатся на §R25§!',
          'Relations between our countries will worsen by §R25§!'),
         ('PUSSR_ci_spain_bypass_tt',
-         'Фокусы §Y$SPR_subvert_soviet_control$§! и §Y$SPR_war_of_independence$§! будут пропущены, когда мы до них '
-         'дойдём.',
-         'The focuses §Y$SPR_subvert_soviet_control$§! and §Y$SPR_war_of_independence$§! will bypass when they are '
-         'reached.'),
+         'Фокусы §Y$SPR_subvert_soviet_control$§! и §Y$SPR_war_of_independence$§! будут пропущены.',
+         'The focuses §Y$SPR_subvert_soviet_control$§! and §Y$SPR_war_of_independence$§! will be skipped.'),
         ('PUSSR_ci_spain_integrated_tt',
          'Принято §Y«Приглашение к интеграции»§! СССР',
          'The Soviet §Y"Invitation to Integration"§! has been accepted'),

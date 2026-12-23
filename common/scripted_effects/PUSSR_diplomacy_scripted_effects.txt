@@ -1086,6 +1086,88 @@ PUSSR_comecon_refresh_effect = {
 	}
 }
 
+# SOV scope: the modifier "Comecon" of the Soviet Union by the number of the members that exist, the Union itself
+# counted (the author, 22 December). Called when a country joins and every week
+PUSSR_comecon_sov_update_effect = {
+	set_variable = { PUSSR_ci_comecon_n = 0 }
+	every_other_country = {
+		limit = { exists = yes has_country_flag = PUSSR_ci_comecon }
+		SOV = { add_to_variable = { PUSSR_ci_comecon_n = 1 } }
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_comecon_n > 0 } }
+		add_to_variable = { PUSSR_ci_comecon_n = 1 } # the Soviet Union
+		set_variable = { PUSSR_ci_comecon_cg = PUSSR_ci_comecon_n }
+		multiply_variable = { PUSSR_ci_comecon_cg = -0.01 }
+		set_variable = { PUSSR_ci_comecon_res = PUSSR_ci_comecon_n }
+		multiply_variable = { PUSSR_ci_comecon_res = 0.01 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier }
+	}
+}
+
+# SOV scope: the republic of Spain (the author, 21 and 22 December). Called when Spain accepts "Invitation to
+# Integration" (pussr.850.a) and every week.
+# 1) A Spain that accepted and is still our subject gets "Subvert Soviet Control" and "War of Independence" marked
+#    done without rewards: the game bypasses a focus only when its branch is reached, and a republic that did not
+#    take "Soviet Recovery Aid" in the civil war never reaches them.
+# 2) The republic of the civil war can be a dynamic tag (D01) while Jose Diaz stays with the tag SPR: its Communist
+#    Party gets a random leader. Diaz moves to the republic and leads the party, once.
+PUSSR_ci_spain_effect = {
+	every_country = {
+		limit = {
+			original_tag = SPR
+			OR = {
+				has_completed_focus = SPR_maintain_the_second_republic
+				has_completed_focus = SPR_the_stalinist_doctrine
+			}
+		}
+		if = {
+			limit = {
+				PUSSR_ci_integrated_trigger = yes
+				has_global_flag = scw_over
+				has_completed_focus = SPR_maintain_the_second_republic
+				NOT = { has_completed_focus = SPR_end_fascism_at_all_costs }
+			}
+			if = {
+				limit = { NOT = { has_completed_focus = SPR_subvert_soviet_control } }
+				unlock_national_focus = SPR_subvert_soviet_control
+			}
+			if = {
+				limit = { NOT = { has_completed_focus = SPR_war_of_independence } }
+				unlock_national_focus = SPR_war_of_independence
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_ci_diaz_placed }
+				NOT = { has_country_leader = { character = SPR_jose_diaz ruling_only = no } }
+			}
+			every_possible_country = {
+				limit = {
+					has_character = SPR_jose_diaz
+					NOT = { tag = PREV }
+					NOT = { has_completed_focus = SPR_maintain_the_second_republic }
+					NOT = { has_completed_focus = SPR_the_stalinist_doctrine }
+				}
+				SPR_jose_diaz = { set_nationality = PREV.PREV }
+			}
+			if = {
+				limit = { has_character = SPR_jose_diaz can_be_country_leader = SPR_jose_diaz }
+				promote_character = SPR_jose_diaz
+				set_country_flag = PUSSR_ci_diaz_placed
+			}
+		}
+	}
+}
+
 # Every week (on_weekly_SOV, after 107): the clocks "60 days after" (5h, 6g): a flag without days is set when a
 # country becomes communist (PUSSR_ci_red_since) or joins our faction (PUSSR_ci_ally_since) and cleared when it stops;
 # the decisions read how long the flag stands. The Comecon modifiers follow the status of their countries
@@ -1132,6 +1214,7 @@ PUSSR_ci_weekly_clocks_effect = {
 		}
 		PUSSR_comecon_refresh_effect = yes
 	}
+	PUSSR_comecon_sov_update_effect = yes
 }
 
 # COUNTRY scope: the days left of the clocks "60 days" of the decisions (the author, 9 December, 8-7): since the country

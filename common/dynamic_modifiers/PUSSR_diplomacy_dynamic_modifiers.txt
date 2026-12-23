@@ -48,7 +48,7 @@ PUSSR_comintern_dynamic_modifier = {
 PUSSR_ci_support_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_communism_drift_bonus
+	icon = GFX_idea_PUSSR_soviet_influence
 
 	communism_drift = PUSSR_ci_support_drift
 }
@@ -60,7 +60,7 @@ PUSSR_ci_support_dynamic_modifier = {
 PUSSR_comecon_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_communism_drift_bonus
+	icon = GFX_idea_PUSSR_comecon
 
 	consumer_goods_factor = -0.15
 }
@@ -68,7 +68,7 @@ PUSSR_comecon_dynamic_modifier = {
 PUSSR_comecon_subject_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_communism_drift_bonus
+	icon = GFX_idea_PUSSR_comecon
 
 	consumer_goods_factor = -0.15
 	master_ideology_drift = 0.3
@@ -77,6 +77,17 @@ PUSSR_comecon_subject_dynamic_modifier = {
 	cic_to_overlord_factor = 0.5
 	mic_to_overlord_factor = 0.5
 	autonomy_gain_trade_factor = -0.75
+}
+
+# The Soviet Union's own "Comecon" (the author, 22 December): -1% consumer goods and +1% resource gain for every
+# member, the Union itself counted; it appears with the first country that joins (PUSSR_comecon_sov_update_effect)
+PUSSR_comecon_sov_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_PUSSR_comecon
+
+	consumer_goods_factor = PUSSR_ci_comecon_cg
+	local_resources_factor = PUSSR_ci_comecon_res
 }
 
 ###############################################################################

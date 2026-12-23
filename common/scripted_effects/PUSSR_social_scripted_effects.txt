@@ -2,6 +2,25 @@
 # Progressive USSR - social direction: effects. All: COUNTRY scope (SOV).
 ###############################################################################
 
+# The bonuses of 22 December 2026 for a game where the focus 16, 19 or 21 was done before: set once (not added)
+PUSSR_solidarity_catch_up_effect = {
+	if = {
+		limit = { has_completed_focus = PUSSR_komsomol check_variable = { PUSSR_sol_pp = 0 } }
+		set_variable = { PUSSR_sol_pp = 0.05 }
+		force_update_dynamic_modifier = yes
+	}
+	if = {
+		limit = { has_completed_focus = PUSSR_humanities_education_reform check_variable = { PUSSR_sol_build = 0 } }
+		set_variable = { PUSSR_sol_build = 0.10 }
+		force_update_dynamic_modifier = yes
+	}
+	if = {
+		limit = { has_completed_focus = PUSSR_freedom_of_the_press check_variable = { PUSSR_sol_lack = 0 } }
+		set_variable = { PUSSR_sol_lack = -0.10 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
 # Focus 17: one union leader becomes the "Union Organiser": the first hired advisor of Tomsky, Smirnov, Voznesensky
 # (the author, 18.12.2026); nobody hired (complete_national_focus of a test) - the first of them alive. Tomsky
 # gives up his vanilla trade union trait for it (as in the vanilla focus SOV_the_trade_union_as_labor_organizer),

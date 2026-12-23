@@ -46,6 +46,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideas/PUSSR_comintern.dds"
 	}
 	spriteType = {
+		name = "GFX_idea_PUSSR_soviet_influence"
+		texturefile = "gfx/interface/ideas/PUSSR_soviet_influence.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_PUSSR_ussr_academy_of_sciences"
 		texturefile = "gfx/interface/ideas/PUSSR_ussr_academy_of_sciences.dds"
 	}

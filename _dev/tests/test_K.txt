@@ -118,6 +118,13 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR focus 17: efficiency cap 0.05: NOT true"
 				}
+				if = {
+					limit = { check_variable = { PUSSR_sol_pp > 0.049 } check_variable = { PUSSR_sol_pp < 0.051 } }
+					log = "PUSSRTEST K ok: focus 16: political power gain 0.05"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 16: political power gain 0.05: NOT true"
+				}
 				complete_national_focus = PUSSR_fight_ethnic_discrimination
 				set_occupation_law = PUSSR_cultural_integration
 				if = {
@@ -134,6 +141,13 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR focus 19: research 0.04, advisor cost -0.5, no consumer goods (07.12.2026); focus 18: non-core manpower 0.15: NOT true"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_sol_build > 0.099 } check_variable = { PUSSR_sol_build < 0.101 } }
+					log = "PUSSRTEST K ok: focus 19: supply hubs and project buildings 0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 19: supply hubs and project buildings 0.10: NOT true"
 				}
 				complete_national_focus = PUSSR_factory_committees_law
 				if = {
@@ -153,6 +167,13 @@ on_actions = {
 					log = "PUSSRTEST ERROR focus 21: intel 20, surrender 0.10: NOT true"
 				}
 				set_temp_variable = { t_slots = amount_research_slots }
+				if = {
+					limit = { check_variable = { PUSSR_sol_lack < -0.099 } check_variable = { PUSSR_sol_lack > -0.101 } }
+					log = "PUSSRTEST K ok: focus 21: lack of resources penalty -0.10"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 21: lack of resources penalty -0.10: NOT true"
+				}
 				complete_national_focus = PUSSR_cultural_hegemony
 				log = "PUSSRTEST K research slots: [?t_slots] -> [?amount_research_slots]"
 				if = {

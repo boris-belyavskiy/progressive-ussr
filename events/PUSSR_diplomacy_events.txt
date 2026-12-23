@@ -335,7 +335,10 @@ country_event = {
 			set_country_flag = PUSSR_ci_comecon
 			set_variable = { PUSSR_ci_comecon_day = global.num_days } # the clock "60 days in the Comecon" (8-7)
 			PUSSR_comecon_refresh_effect = yes
-			SOV = { country_event = { id = pussr.841 hours = 6 } }
+			SOV = {
+				PUSSR_comecon_sov_update_effect = yes
+				country_event = { id = pussr.841 hours = 6 }
+			}
 		}
 	}
 
@@ -362,6 +365,7 @@ country_event = {
 
 	option = {
 		name = pussr.841.a
+		custom_effect_tooltip = PUSSR_ci_comecon_sov_tt
 	}
 }
 
@@ -419,29 +423,13 @@ country_event = {
 				original_tag = SPR
 				has_completed_focus = SPR_maintain_the_second_republic
 				NOT = { has_completed_focus = SPR_war_of_independence }
+				NOT = { has_completed_focus = SPR_end_fascism_at_all_costs }
 			}
 			custom_effect_tooltip = PUSSR_ci_spain_bypass_tt
 		}
 		hidden_effect = {
 			set_country_flag = PUSSR_ci_integrated
-			# a focus of the two that is being worked on right now is closed at once (as vanilla Germany.txt does)
-			if = {
-				limit = { original_tag = SPR }
-				if = {
-					limit = {
-						focus_progress = { focus = SPR_subvert_soviet_control progress > 0 }
-						NOT = { has_completed_focus = SPR_subvert_soviet_control }
-					}
-					unlock_national_focus = SPR_subvert_soviet_control
-				}
-				if = {
-					limit = {
-						focus_progress = { focus = SPR_war_of_independence progress > 0 }
-						NOT = { has_completed_focus = SPR_war_of_independence }
-					}
-					unlock_national_focus = SPR_war_of_independence
-				}
-			}
+			SOV = { PUSSR_ci_spain_effect = yes } # the two focuses and the party leader
 			PUSSR_comecon_refresh_effect = yes
 			SOV = { country_event = { id = pussr.851 hours = 6 } }
 		}

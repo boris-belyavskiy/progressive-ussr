@@ -6401,6 +6401,11 @@ focus = {
 		unlock_decision_tooltip = SOV_propaganda_sweep_scum_out
 		custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
 		SOV_unlock_propaganda_campaign_slot_effect = yes
+		custom_effect_tooltip = PUSSR_solidarity_komsomol_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_sol_pp = 0.05 }
+			force_update_dynamic_modifier = yes
+		}
 	}
 }
 
@@ -6478,6 +6483,7 @@ focus = {
 		hidden_effect = {
 			add_to_variable = { PUSSR_sol_research = 0.04 }
 			add_to_variable = { PUSSR_sol_pol_adv = -0.5 }
+			add_to_variable = { PUSSR_sol_build = 0.10 }
 			force_update_dynamic_modifier = yes
 		}
 	}
@@ -6546,6 +6552,7 @@ focus = {
 		hidden_effect = {
 			add_to_variable = { PUSSR_sol_intel = 20 }
 			add_to_variable = { PUSSR_sol_surrender = 0.10 }
+			add_to_variable = { PUSSR_sol_lack = -0.10 }
 			force_update_dynamic_modifier = yes
 		}
 	}
@@ -6555,8 +6562,7 @@ focus = {
 focus = {
 	id = PUSSR_cultural_hegemony
 	icon = GFX_focus_PUSSR_cultural_hegemony
-	prerequisite = { focus = PUSSR_freedom_of_conscience }
-	prerequisite = { focus = PUSSR_freedom_of_the_press }
+	prerequisite = { focus = PUSSR_freedom_of_conscience focus = PUSSR_freedom_of_the_press } # 20 or 21 (the author, 22 December)
 	relative_position_id = PUSSR_critical_theory
 	x = -19
 	y = 13

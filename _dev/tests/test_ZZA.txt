@@ -1,17 +1,32 @@
-# TEMPORARY scenario (never ships with the mod): a republican Spain that is our puppet accepts "Invitation to Integration"
-# and skips "Subvert Soviet Control" and "War of Independence" (21 December 2026). The scenario of 1939, we play the USSR.
-# Run: bash _dev/tests/run_test.sh ZZA SOV 4 150 1939
-# Day 1: Spain becomes our puppet (as lar_spain.82 does) - the decision is offered to it (PUSSR_ci_spain_to_integrate);
-# it accepts (pussr.850, option a by the flag). Day 3: it gets the last focus of the Soviet aid, so both focuses are
-# within reach and the game bypasses them. Day 40: both done, Spain is still our puppet, no war.
+# TEMPORARY scenario (never ships with the mod): a republican Spain that is our puppet accepts "Invitation to
+# Integration", gets "Subvert Soviet Control" and "War of Independence" marked done at once, without "Soviet Recovery
+# Aid", and Jose Diaz back at the head of its Communist Party (21 and 22 December 2026). The scenario of 1939, we play
+# the USSR. Run: bash _dev/tests/run_test.sh ZZA SOV 4 150 1939
+# Day 1: Diaz is given away (as to the tag SPR in a civil war), Spain becomes our puppet and accepts (pussr.850, option
+# a by the flag). Day 3: the checks. Day 20: still our subject, no war; then it is set free. Day 40: the subversion
+# event did not come and no states were taken.
 on_actions = {
 	on_daily_SOV = {
 		effect = {
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_zza_day1 } date > 1939.8.14 }
 				set_global_flag = PUSSR_zza_day1
+				SPR = { SPR_jose_diaz = { set_nationality = FRA } }
+				if = {
+					limit = { SPR = { NOT = { has_country_leader = { character = SPR_jose_diaz ruling_only = no } } } }
+					log = "PUSSRTEST ZZA ok: Diaz is away from Spain"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Diaz is away from Spain: NOT true"
+				}
 				puppet = SPR
-				if = { limit = { SPR = { PUSSR_ci_spain_to_integrate = yes } } log = "PUSSRTEST ZZA ok: the invitation is offered to the puppet Spain" } else = { log = "PUSSRTEST ZZA ERROR: the invitation is not offered to the puppet Spain" }
+				if = {
+					limit = { SPR = { PUSSR_ci_spain_to_integrate = yes } }
+					log = "PUSSRTEST ZZA ok: the invitation is offered to the puppet Spain"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the invitation is offered to the puppet Spain: NOT true"
+				}
 				SPR = {
 					set_country_flag = PUSSR_test_ev850_a
 					country_event = { id = pussr.850 hours = 1 }
@@ -20,18 +35,64 @@ on_actions = {
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_zza_day3 } date > 1939.8.16 }
 				set_global_flag = PUSSR_zza_day3
-				if = { limit = { SPR = { PUSSR_ci_integrated_trigger = yes } } log = "PUSSRTEST ZZA ok: Spain accepted and is our subject" } else = { log = "PUSSRTEST ZZA ERROR: Spain has not accepted" }
-				if = { limit = { SPR = { PUSSR_ci_spain_to_integrate = yes } } log = "PUSSRTEST ZZA ERROR: the invitation is offered again" } else = { log = "PUSSRTEST ZZA ok: the invitation is not offered again" }
-				if = { limit = { SPR = { has_completed_focus = SPR_war_of_independence } } log = "PUSSRTEST ZZA ERROR: War of Independence is done before the branch reached it" } else = { log = "PUSSRTEST ZZA ok: the focuses wait for the branch" }
-				SPR = { unlock_national_focus = SPR_soviet_recovery_aid }
+				if = {
+					limit = { SPR = { PUSSR_ci_integrated_trigger = yes } }
+					log = "PUSSRTEST ZZA ok: Spain accepted and is our subject"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Spain accepted and is our subject: NOT true"
+				}
+				if = {
+					limit = { SPR = { NOT = { PUSSR_ci_spain_to_integrate = yes } } }
+					log = "PUSSRTEST ZZA ok: the invitation is not offered again"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the invitation is not offered again: NOT true"
+				}
+				if = {
+					limit = { SPR = { has_completed_focus = SPR_subvert_soviet_control has_completed_focus = SPR_war_of_independence } }
+					log = "PUSSRTEST ZZA ok: both focuses are done at once"
+				}
+				else = {
+					log = "PUSSRTEST ERROR both focuses are done at once: NOT true"
+				}
+				if = {
+					limit = { SPR = { NOT = { has_completed_focus = SPR_soviet_recovery_aid } } }
+					log = "PUSSRTEST ZZA ok: without Soviet Recovery Aid"
+				}
+				else = {
+					log = "PUSSRTEST ERROR without Soviet Recovery Aid: NOT true"
+				}
+				if = {
+					limit = { SPR = { has_country_leader = { character = SPR_jose_diaz ruling_only = no } } }
+					log = "PUSSRTEST ZZA ok: Diaz heads the Communist Party of Spain again"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Diaz heads the Communist Party of Spain again: NOT true"
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zza_day20 } date > 1939.9.2 }
+				set_global_flag = PUSSR_zza_day20
+				if = {
+					limit = { SPR = { is_subject_of = SOV NOT = { has_war_with = SOV } } }
+					log = "PUSSRTEST ZZA ok: Spain is still our subject, no war"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Spain is still our subject, no war: NOT true"
+				}
+				end_puppet = SPR
 			}
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_zza_done } date > 1939.9.23 }
 				set_global_flag = PUSSR_zza_done
-				if = { limit = { SPR = { has_completed_focus = SPR_subvert_soviet_control } } log = "PUSSRTEST ZZA ok: Subvert Soviet Control is bypassed" } else = { log = "PUSSRTEST ZZA ERROR: Subvert Soviet Control is not bypassed" }
-				if = { limit = { SPR = { has_completed_focus = SPR_war_of_independence } } log = "PUSSRTEST ZZA ok: War of Independence is bypassed" } else = { log = "PUSSRTEST ZZA ERROR: War of Independence is not bypassed" }
-				if = { limit = { SPR = { is_subject_of = SOV NOT = { has_war_with = SOV } } } log = "PUSSRTEST ZZA ok: Spain is still our subject, no war" } else = { log = "PUSSRTEST ZZA ERROR: Spain is not our subject or is at war with us" }
-				if = { limit = { has_country_flag = SOV_annexed_spanish_land } log = "PUSSRTEST ZZA ERROR: the event of the subversion came and Spanish states were taken" } else = { log = "PUSSRTEST ZZA ok: no states taken" }
+				if = {
+					limit = { NOT = { has_country_flag = SOV_annexed_spanish_land } }
+					log = "PUSSRTEST ZZA ok: no subversion event for the freed Spain, no states taken"
+				}
+				else = {
+					log = "PUSSRTEST ERROR no subversion event for the freed Spain, no states taken: NOT true"
+				}
 				log = "PUSSRTEST ZZA done"
 			}
 		}

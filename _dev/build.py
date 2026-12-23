@@ -551,7 +551,7 @@ def patch_spain_events(text, ver):
         raise SystemExit(f'LAR_Spain.txt: the condition of lar_spain.83 found {len(hits)} times - review build.py')
     eol = '\r\n' if '\r\n' in text else '\n'
     at = o + hits[0].end()
-    line = f'{eol}{hits[0].group(1)}NOT = {{ PUSSR_ci_integrated_trigger = yes }} # PUSSR: the invitation was accepted'
+    line = f'{eol}{hits[0].group(1)}NOT = {{ has_country_flag = PUSSR_ci_integrated }} # PUSSR: the invitation was accepted'
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, [(at, at, line)])
 
 
