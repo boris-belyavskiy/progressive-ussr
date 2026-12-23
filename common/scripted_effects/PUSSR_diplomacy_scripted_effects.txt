@@ -1236,15 +1236,18 @@ PUSSR_ci_left_alliance_effect = {
 	if = {
 		limit = { has_country_flag = PUSSR_ci_bases }
 		clr_country_flag = PUSSR_ci_bases
-		diplomatic_relation = {
-			country = SOV
-			relation = military_access
-			active = no
-		}
-		diplomatic_relation = {
-			country = SOV
-			relation = docking_rights
-			active = no
+		# the relations of passage are cancelled by the one who got them (run ZZB, 22 December 2026)
+		SOV = {
+			diplomatic_relation = {
+				country = PREV
+				relation = military_access
+				active = no
+			}
+			diplomatic_relation = {
+				country = PREV
+				relation = docking_rights
+				active = no
+			}
 		}
 		diplomatic_relation = {
 			country = SOV

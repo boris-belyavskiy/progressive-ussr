@@ -35,7 +35,18 @@ on_actions = {
 				add_to_faction = CHL
 				CHL = { set_country_flag = PUSSR_ci_comecon PUSSR_comecon_refresh_effect = yes }
 				PUSSR_comecon_sov_update_effect = yes
-				PER = { diplomatic_relation = { country = SOV relation = military_access active = no } }
+				if = {
+					limit = { PER = { gives_military_access_to = SOV } }
+					log = "PUSSRTEST ZZB ok: Persia gives us access"
+				}
+				diplomatic_relation = { country = PER relation = military_access active = no }
+				if = {
+					limit = { PER = { NOT = { gives_military_access_to = SOV } } }
+					log = "PUSSRTEST ZZB ok: the access of Persia is cancelled"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: the access of Persia is cancelled: NOT true"
+				}
 			}
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_zzb_3 } date > 1936.1.8 }
