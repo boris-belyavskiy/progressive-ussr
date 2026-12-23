@@ -108,8 +108,8 @@
   "text": "$PUSSR_solidarity_intro$\nInformacje cywilne dla innych: §R+20%§!\nMinimalny limit kapitulacji: §G+10%§!\nKara za brak surowców: §G-10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
-  "src": "78ee2e82bd",
-  "text": "$PUSSR_solidarity_intro$\nMiejsca dla agentów: §G+1§!"
+  "src": "6399b40017",
+  "text": "$PUSSR_solidarity_intro$\nMiejsca dla agentów: §G+1§!\nKoszt przyznania medalu: §G-75%§!"
  },
  "modifier_production_speed_nuclear_reactor_heavy_water_factor": {
   "src": "f06763dbac",

@@ -108,8 +108,8 @@
   "text": "$PUSSR_solidarity_intro$\nInteligencia civil para otros: §R+20%§!\nLímite mínimo para la rendición: §G+10%§!\nPenalización por falta de recursos: §G-10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
-  "src": "78ee2e82bd",
-  "text": "$PUSSR_solidarity_intro$\nEspacios de agente: §G+1§!"
+  "src": "6399b40017",
+  "text": "$PUSSR_solidarity_intro$\nEspacios de agente: §G+1§!\nCoste de concesión de mención: §G-75%§!"
  },
  "modifier_production_speed_nuclear_reactor_heavy_water_factor": {
   "src": "f06763dbac",

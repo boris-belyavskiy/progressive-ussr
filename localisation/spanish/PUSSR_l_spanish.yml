@@ -2237,7 +2237,7 @@
  PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nVelocidad de investigación: §G+4%§!\nCoste del consejero político: §G-50%§!\nConstrucción de centros de suministros y edificios de proyectos especiales: §G+10%§!"
  PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nFábricas de bienes de consumo: §R+5%§!\nRendimiento de fábrica: §G+5%§!\nRendimiento del astillero: §G+5%§!"
  PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nInteligencia civil para otros: §R+20%§!\nLímite mínimo para la rendición: §G+10%§!\nPenalización por falta de recursos: §G-10%§!"
- PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!\nGrant Medal Cost: §G-75%§!"
+ PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nEspacios de agente: §G+1§!\nCoste de concesión de mención: §G-75%§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor:0 "Velocidad de construcción de §Yreactores de agua pesada§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor_desc:0 "Modifica la velocidad de construcción de reactores de agua pesada."
  production_speed_nuclear_reactor_heavy_water_factor_tt:0 " $modifier_production_speed_nuclear_reactor_heavy_water_factor$: $RIGHT|+=%1$"

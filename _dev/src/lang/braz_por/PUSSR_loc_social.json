@@ -108,8 +108,8 @@
   "text": "$PUSSR_solidarity_intro$\nInteligência civil para outros: §R+20%§!\nLimite mínimo de rendição: §G+10%§!\nPenalidade de falta de recursos: §G-10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
-  "src": "78ee2e82bd",
-  "text": "$PUSSR_solidarity_intro$\nEspaços para agentes: §G+1§!"
+  "src": "6399b40017",
+  "text": "$PUSSR_solidarity_intro$\nEspaços para agentes: §G+1§!\nCusto para Conceder Medalha: §G-75%§!"
  },
  "modifier_production_speed_nuclear_reactor_heavy_water_factor": {
   "src": "f06763dbac",

@@ -108,8 +108,8 @@
   "text": "$PUSSR_solidarity_intro$\nZivilspionage an andere: §R+20%§!\nMinimale Kapitulationsgrenze: §G+10%§!\nRessourcenmangel-Malus: §G-10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
-  "src": "78ee2e82bd",
-  "text": "$PUSSR_solidarity_intro$\nAgentenplätze: §G+1§!"
+  "src": "6399b40017",
+  "text": "$PUSSR_solidarity_intro$\nAgentenplätze: §G+1§!\nKosten (Verleihen von Orden): §G-75%§!"
  },
  "modifier_production_speed_nuclear_reactor_heavy_water_factor": {
   "src": "f06763dbac",
