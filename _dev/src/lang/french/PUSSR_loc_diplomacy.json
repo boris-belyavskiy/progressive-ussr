@@ -472,8 +472,8 @@
   "text": "Soutenir l'influence soviétique"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population."
+  "src": "1e536e00ee",
+  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population.\\n\\nPendant 90 jours, le soutien au communisme augmente de [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_rate_bases": {
   "src": "a73d7e145b",
@@ -956,8 +956,8 @@
   "text": "Soutenir l'influence soviétique"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population."
+  "src": "1e536e00ee",
+  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population.\\n\\nPendant 90 jours, le soutien au communisme augmente de [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
@@ -1016,8 +1016,8 @@
   "text": "Soutenir l'influence soviétique"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population."
+  "src": "1e536e00ee",
+  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population.\\n\\nPendant 90 jours, le soutien au communisme augmente de [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
@@ -1076,8 +1076,8 @@
   "text": "Soutenir l'influence soviétique"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population."
+  "src": "1e536e00ee",
+  "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population.\\n\\nPendant 90 jours, le soutien au communisme augmente de [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",

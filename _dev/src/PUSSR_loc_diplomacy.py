@@ -371,9 +371,11 @@ SECTIONS = [
         ('PUSSR_ci_support_influence', 'Поддержка советского влияния', 'Support Soviet Influence'),
         ('PUSSR_ci_support_influence_desc',
          'Мы выделим средства на научные исследования, социалистические выставки и лекции в стране '
-         '§Y[FROM.GetNameDef]§!, и привлекательность коммунизма вырастет среди населения.',
+         '§Y[FROM.GetNameDef]§!, и привлекательность коммунизма вырастет среди населения.\\n\\n'
+         'Поддержка коммунизма 90 дней растёт на [FROM.PUSSR_GetCiSupportRate].',
          'We will fund scientific research, socialist exhibitions and lectures in '
-         '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.'),
+         '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.\\n\\n'
+         'For 90 days the support of communism there grows by [FROM.PUSSR_GetCiSupportRate].'),
         # the rate in the description follows the bases (the author, 9 December, 8-5): PUSSR_GetCiSupportRate
         ('PUSSR_ci_rate_bases', '§G0,3§! в день (там стоят наши базы)', '§G0.3§! a day (our bases are there)'),
         ('PUSSR_ci_rate_ally', '§G0,3§! в день (страна в нашем альянсе)', '§G0.3§! a day (the country is in our alliance)'),

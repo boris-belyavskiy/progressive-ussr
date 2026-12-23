@@ -472,8 +472,8 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit, und die Anziehungskraft des Kommunismus unter der Bevölkerung wird wachsen."
+  "src": "1e536e00ee",
+  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit, und die Anziehungskraft des Kommunismus unter der Bevölkerung wird wachsen.\\n\\nDie Unterstützung für den Kommunismus steigt 90 Tage lang um [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_rate_bases": {
   "src": "a73d7e145b",
@@ -956,8 +956,8 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen."
+  "src": "1e536e00ee",
+  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen.\\n\\nDie Unterstützung für den Kommunismus steigt 90 Tage lang um [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
@@ -1016,8 +1016,8 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen."
+  "src": "1e536e00ee",
+  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen.\\n\\nDie Unterstützung für den Kommunismus steigt 90 Tage lang um [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
@@ -1076,8 +1076,8 @@
   "text": "Sowjetischen Einfluss unterstützen"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen."
+  "src": "1e536e00ee",
+  "text": "Wir stellen Mittel für wissenschaftliche Forschung, sozialistische Ausstellungen und Vorträge in §Y[FROM.GetNameDef]§! bereit; die Anziehungskraft des Kommunismus in der Bevölkerung wird wachsen.\\n\\nDie Unterstützung für den Kommunismus steigt 90 Tage lang um [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",

@@ -472,8 +472,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+  "src": "1e536e00ee",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_rate_bases": {
   "src": "a73d7e145b",
@@ -956,8 +956,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+  "src": "1e536e00ee",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
@@ -1016,8 +1016,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+  "src": "1e536e00ee",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
@@ -1076,8 +1076,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
+  "src": "1e536e00ee",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",

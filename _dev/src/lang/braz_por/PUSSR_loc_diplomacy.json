@@ -472,8 +472,8 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
+  "src": "1e536e00ee",
+  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população.\\n\\nDurante 90 dias, o apoio ao comunismo cresce [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_rate_bases": {
   "src": "a73d7e145b",
@@ -956,8 +956,8 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
+  "src": "1e536e00ee",
+  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população.\\n\\nDurante 90 dias, o apoio ao comunismo cresce [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
@@ -1016,8 +1016,8 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
+  "src": "1e536e00ee",
+  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população.\\n\\nDurante 90 dias, o apoio ao comunismo cresce [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
@@ -1076,8 +1076,8 @@
   "text": "Apoio à influência soviética"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "6ed3fa8c82",
-  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população."
+  "src": "1e536e00ee",
+  "text": "Destinaremos recursos a pesquisas científicas, exposições socialistas e palestras: assim, §Y[FROM.GetNameDef]§! verá crescer o apelo do comunismo entre a população.\\n\\nDurante 90 dias, o apoio ao comunismo cresce [FROM.PUSSR_GetCiSupportRate]."
  },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",
