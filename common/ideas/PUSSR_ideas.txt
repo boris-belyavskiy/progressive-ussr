@@ -114,7 +114,7 @@ ideas = {
 				political_power_factor = 0.10 # focus 4
 				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
-				weekly_manpower = 1000 # focus 8
+				monthly_population = 0.05 # focus 8
 			}
 			rule = {
 				can_create_factions = yes
@@ -138,7 +138,7 @@ ideas = {
 				political_power_factor = 0.10 # focus 4
 				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
-				weekly_manpower = 1000 # focus 8
+				monthly_population = 0.05 # focus 8
 				resistance_decay = 0.10 # focus 10
 			}
 			rule = {
@@ -163,7 +163,7 @@ ideas = {
 				political_power_factor = 0.10 # focus 4
 				communism_drift = 0.1 # focus 6
 				party_popularity_stability_factor = 0.15 # focus 7
-				weekly_manpower = 1000 # focus 8
+				monthly_population = 0.05 # focus 8
 				resistance_decay = 0.10 # focus 10
 				compliance_growth = 0.05 # focus 13
 			}
