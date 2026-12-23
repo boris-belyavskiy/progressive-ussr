@@ -296,6 +296,7 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_ra_morale', 0.0),
     ('PUSSR_ra_initiative', 0.0),
     ('PUSSR_ra_capture', 0.0),
+    ('PUSSR_ra_leader_xp', 0.0),
     ('SOV_defense_industry_conversion_cost_civ_to_mil_factor', 0.0),
     ('SOV_defense_industry_production_factory_max_efficiency_factor', 0.0),
     ('SOV_defense_industry_production_factory_efficiency_gain_factor', 0.0),

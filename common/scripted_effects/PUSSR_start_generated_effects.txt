@@ -240,6 +240,7 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_ra_morale = 0.0 }
 	set_variable = { PUSSR_ra_initiative = 0.0 }
 	set_variable = { PUSSR_ra_capture = 0.0 }
+	set_variable = { PUSSR_ra_leader_xp = 0.0 }
 	set_variable = { SOV_defense_industry_conversion_cost_civ_to_mil_factor = 0.0 }
 	set_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.0 }
 	set_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = 0.0 }

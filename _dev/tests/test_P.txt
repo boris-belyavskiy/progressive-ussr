@@ -546,6 +546,13 @@ on_actions = {
 					log = "PUSSRTEST ERROR focus 65: maximum command power +50, recovery rate +10%: NOT true"
 				}
 				if = {
+					limit = { check_variable = { PUSSR_ra_leader_xp > 0.1485 } check_variable = { PUSSR_ra_leader_xp < 0.1515 } }
+					log = "PUSSRTEST P ok: focus 65: experience of the commanders +15%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 65: experience of the commanders +15%: NOT true"
+				}
+				if = {
 					limit = { check_variable = { PUSSR_ra_initiative > 0.2485 } check_variable = { PUSSR_ra_initiative < 0.2515 } check_variable = { SOV_the_red_army_army_org_factor > -0.0015 } check_variable = { SOV_the_red_army_army_org_factor < 0.0015 } }
 					log = "PUSSRTEST P ok: focus 66: initiative +25%, organisation +5% more (the line is 0 now)"
 				}

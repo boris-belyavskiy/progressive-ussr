@@ -158,9 +158,9 @@ SECTIONS = [
          'its main striking force.'),
         ('PUSSR_junior_officer_courses_tt',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
-         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n',
+         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n$MODIFIER_XP_GAIN_FACTOR$: §G+15%§!\n',
          '$SOV_modify_the_red_army_ns_intro$ \n$MODIFIER_MAX_COMMAND_POWER$: §G+50§! '
-         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n'),
+         '\n$MODIFIER_ARMY_MORALE_FACTOR$: §G+10%§!\n$MODIFIER_XP_GAIN_FACTOR$: §G+15%§!\n'),
         ('PUSSR_combined_arms', 'Взаимодействие родов войск', 'Combined Arms'),
         ('PUSSR_combined_arms_desc',
          'Победа в современной войне невозможна без слаженной работы всех звеньев армии как единого боевого '

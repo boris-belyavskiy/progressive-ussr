@@ -1652,7 +1652,8 @@ focus = {
 	}
 }
 
-# 65. Junior Officers' Courses (35 days) - the Red Army: maximum command power +50, division recovery rate +10%
+# 65. Junior Officers' Courses (35 days) - the Red Army: maximum command power +50, division recovery rate +10%,
+# experience gained by the commanders +15% (the author, 22 December)
 focus = {
 	id = PUSSR_junior_officer_courses
 	icon = GFX_focus_PUSSR_junior_officer_courses
@@ -1672,6 +1673,7 @@ focus = {
 			PUSSR_red_army_takeover_effect = yes
 			add_to_variable = { PUSSR_ra_max_cp = 50 }
 			add_to_variable = { PUSSR_ra_morale = 0.1 }
+			add_to_variable = { PUSSR_ra_leader_xp = 0.15 }
 			force_update_dynamic_modifier = yes
 		}
 	}

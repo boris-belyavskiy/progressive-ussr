@@ -2,6 +2,15 @@
 # Progressive USSR - army direction: effects. All: COUNTRY scope (SOV).
 ###############################################################################
 
+# The bonus of the focus 65 for a game where it was done before 22 December 2026: set once (not added), weekly
+PUSSR_red_army_catch_up_effect = {
+	if = {
+		limit = { has_completed_focus = PUSSR_junior_officer_courses check_variable = { PUSSR_ra_leader_xp = 0 } }
+		set_variable = { PUSSR_ra_leader_xp = 0.15 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
 # Focus 42 "Amnesty of Repressed Officers": our spirit "The Red Army" takes the place of the vanilla one (the
 # vanilla one is there from the first day, history/countries/SOV - Soviet union.txt). The vanilla lines keep their
 # values: our spirit reads the same variables, and the lines of the author's focuses only add to them.
@@ -26,6 +35,10 @@ PUSSR_red_army_takeover_effect = {
 	if = {
 		limit = { NOT = { has_variable = PUSSR_ra_capture } }
 		set_variable = { PUSSR_ra_capture = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_ra_leader_xp } }
+		set_variable = { PUSSR_ra_leader_xp = 0 }
 	}
 	if = {
 		limit = { has_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier } }

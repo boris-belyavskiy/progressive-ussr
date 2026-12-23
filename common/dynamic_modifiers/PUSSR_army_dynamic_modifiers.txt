@@ -7,7 +7,8 @@
 # validate.py checks that no vanilla line is left out. The vanilla alt spirit (a government that is not communist)
 # differs from the vanilla one by its icon only; ours has no alt.
 #   focus 42  PUSSR_ra_xp +5%, SOV_the_red_army_army_org_factor +5%
-#   later army focuses: PUSSR_ra_max_cp, PUSSR_ra_morale, PUSSR_ra_initiative, PUSSR_ra_capture, PUSSR_ra_xp
+#   later army focuses: PUSSR_ra_max_cp, PUSSR_ra_morale, PUSSR_ra_initiative, PUSSR_ra_capture, PUSSR_ra_xp,
+#   PUSSR_ra_leader_xp (focus 65: the experience the commanders gain)
 ###############################################################################
 PUSSR_red_army_dynamic_modifier = {
 	enable = { always = yes }
@@ -46,6 +47,7 @@ PUSSR_red_army_dynamic_modifier = {
 	army_morale_factor = PUSSR_ra_morale
 	initiative_factor = PUSSR_ra_initiative
 	equipment_capture = PUSSR_ra_capture
+	experience_gain_factor = PUSSR_ra_leader_xp
 }
 
 ###############################################################################
