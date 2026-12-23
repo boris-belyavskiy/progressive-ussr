@@ -32,6 +32,7 @@ PUSSR_ci_o1_category = {
 
 		modifier = {
 			political_power_gain = -0.15
+			custom_modifier_tooltip = PUSSR_ci_support_line_o1_tt
 		}
 
 		complete_effect = {
@@ -351,6 +352,7 @@ PUSSR_ci_o2_category = {
 
 		modifier = {
 			political_power_gain = -0.15
+			custom_modifier_tooltip = PUSSR_ci_support_line_o2_tt
 		}
 
 		complete_effect = {
@@ -670,6 +672,7 @@ PUSSR_ci_o3_category = {
 
 		modifier = {
 			political_power_gain = -0.15
+			custom_modifier_tooltip = PUSSR_ci_support_line_o3_tt
 		}
 
 		complete_effect = {

@@ -1839,6 +1839,8 @@ def main():
                 continue
             for dec, o2, b2, l2 in body:
                 need |= {dec, dec + '_desc'}
+                if isinstance(b2, list):  # a line of text among the modifiers of a decision
+                    need |= {v for k, o3, v, l3 in first(b2, 'modifier', []) if k == 'custom_modifier_tooltip'}
     for p, tree in ours('common/ideas').items():
         for cat, o, body, l in first(tree, 'ideas', []):
             for idea, o2, b2, l2 in body:

@@ -5,20 +5,38 @@
 # The texts are in _dev/src/PUSSR_loc_diplomacy.py.
 ###############################################################################
 
-# COUNTRY scope, called on the target of the decision: [FROM.PUSSR_GetCiSupportRate] in the description of
-# "Support Soviet Influence" (8-5): the growth of communism a day, twice as high when Soviet bases stand in the country
+# SOV scope: the line of "Support Soviet Influence" among the modifiers of the running decision, one text for every
+# open slot, the country is read from the array of the slot; twice as high with our bases there or in our alliance
 defined_text = {
-	name = PUSSR_GetCiSupportRate
+	name = PUSSR_GetCiSupportRate_o1
 	text = {
-		trigger = { has_country_flag = PUSSR_ci_bases }
-		localization_key = PUSSR_ci_rate_bases
+		trigger = { any_of_scopes = { array = SOV.PUSSR_ci_o1 PUSSR_ci_influence_doubled = yes } }
+		localization_key = PUSSR_ci_support_rate_doubled
 	}
 	text = {
-		trigger = { PUSSR_ci_our_ally = yes }
-		localization_key = PUSSR_ci_rate_ally
+		localization_key = PUSSR_ci_support_rate_plain
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetCiSupportRate_o2
+	text = {
+		trigger = { any_of_scopes = { array = SOV.PUSSR_ci_o2 PUSSR_ci_influence_doubled = yes } }
+		localization_key = PUSSR_ci_support_rate_doubled
 	}
 	text = {
-		localization_key = PUSSR_ci_rate_plain
+		localization_key = PUSSR_ci_support_rate_plain
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetCiSupportRate_o3
+	text = {
+		trigger = { any_of_scopes = { array = SOV.PUSSR_ci_o3 PUSSR_ci_influence_doubled = yes } }
+		localization_key = PUSSR_ci_support_rate_doubled
+	}
+	text = {
+		localization_key = PUSSR_ci_support_rate_plain
 	}
 }
 

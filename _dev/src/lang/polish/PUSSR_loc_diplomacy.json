@@ -472,20 +472,16 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "1e536e00ee",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
  },
- "PUSSR_ci_rate_bases": {
-  "src": "a73d7e145b",
-  "text": "§G0,3§! dziennie (stoją tam nasze bazy)"
+ "PUSSR_ci_support_rate_plain": {
+  "src": "c4df704302",
+  "text": "§G+0,15§!"
  },
- "PUSSR_ci_rate_ally": {
-  "src": "20811cb2c1",
-  "text": "§G0,3§! dziennie (kraj jest w naszym sojuszu)"
- },
- "PUSSR_ci_rate_plain": {
-  "src": "03361c0631",
-  "text": "§G0,15§! dziennie (dwa razy szybciej z naszymi bazami lub w sojuszu)"
+ "PUSSR_ci_support_rate_doubled": {
+  "src": "5b0c56ab8c",
+  "text": "§G+0,3§!"
  },
  "PUSSR_ci_wait_red_tt": {
   "src": "786cb07462",
@@ -956,8 +952,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "1e536e00ee",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
  },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
@@ -1016,8 +1012,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "1e536e00ee",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
  },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
@@ -1076,8 +1072,8 @@
   "text": "Wsparcie wpływów radzieckich"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "1e536e00ee",
-  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność.\\n\\nPrzez 90 dni poparcie dla komunizmu rośnie tam o [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Przeznaczymy środki na badania naukowe, socjalistyczne wystawy i wykłady w państwie §Y[FROM.GetNameDef]§!, a komunizm zacznie mocniej przyciągać ludność."
  },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",

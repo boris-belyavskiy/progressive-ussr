@@ -371,16 +371,12 @@ SECTIONS = [
         ('PUSSR_ci_support_influence', 'Поддержка советского влияния', 'Support Soviet Influence'),
         ('PUSSR_ci_support_influence_desc',
          'Мы выделим средства на научные исследования, социалистические выставки и лекции в стране '
-         '§Y[FROM.GetNameDef]§!, и привлекательность коммунизма вырастет среди населения.\\n\\n'
-         'Поддержка коммунизма 90 дней растёт на [FROM.PUSSR_GetCiSupportRate].',
+         '§Y[FROM.GetNameDef]§!, и привлекательность коммунизма вырастет среди населения.',
          'We will fund scientific research, socialist exhibitions and lectures in '
-         '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.\\n\\n'
-         'For 90 days the support of communism there grows by [FROM.PUSSR_GetCiSupportRate].'),
-        # the rate in the description follows the bases (the author, 9 December, 8-5): PUSSR_GetCiSupportRate
-        ('PUSSR_ci_rate_bases', '§G0,3§! в день (там стоят наши базы)', '§G0.3§! a day (our bases are there)'),
-        ('PUSSR_ci_rate_ally', '§G0,3§! в день (страна в нашем альянсе)', '§G0.3§! a day (the country is in our alliance)'),
-        ('PUSSR_ci_rate_plain', '§G0,15§! в день (вдвое быстрее, если там наши базы или страна в нашем альянсе)',
-         '§G0.15§! a day (twice as fast with our bases there or in our alliance)'),
+         '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.'),
+        # the line of the decision 'Support Soviet Influence' next to its political power (the author, 22 December)
+        ('PUSSR_ci_support_rate_plain', '§G+0,15§!', '§G+0.15§!'),
+        ('PUSSR_ci_support_rate_doubled', '§G+0,3§!', '§G+0.3§!'),
         # the clocks of the decisions, with the days left (8-7)
         ('PUSSR_ci_wait_red_tt',
          'Страна коммунистическая не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_red|0]§!)',
@@ -906,6 +902,8 @@ def _same(key, text):
     _PEOPLE_ROWS.append((key, text, text))
 
 
+for _s in DP.slots_of('open'):
+    _same(f'PUSSR_ci_support_line_{_s[0]}_tt', f' $communism_drift$: [SOV.PUSSR_GetCiSupportRate_{_s[0]}]')
 for _i in range(DP.CAND_MAX):
     _c = f'SOV.PUSSR_ci_cand_{_i}'
     _same(f'PUSSR_ci_pick_nation_{_i}', f'$PUSSR_ci_pick_nation$: [?{_c}.GetName]')

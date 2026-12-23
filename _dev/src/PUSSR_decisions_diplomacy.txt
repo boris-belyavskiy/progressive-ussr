@@ -41,6 +41,7 @@ open = {
 
 		modifier = {
 			political_power_gain = -0.15
+			custom_modifier_tooltip = PUSSR_ci_support_line_SLOT_tt
 		}
 
 		complete_effect = {

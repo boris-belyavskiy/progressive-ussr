@@ -472,20 +472,16 @@
   "text": "Apoyo a la influencia soviética"
  },
  "PUSSR_ci_support_influence_desc": {
-  "src": "1e536e00ee",
-  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población.\\n\\nDurante 90 días, el apoyo al comunismo crece [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
  },
- "PUSSR_ci_rate_bases": {
-  "src": "a73d7e145b",
-  "text": "§G0,3§! al día (tenemos bases allí)"
+ "PUSSR_ci_support_rate_plain": {
+  "src": "c4df704302",
+  "text": "§G+0,15§!"
  },
- "PUSSR_ci_rate_ally": {
-  "src": "20811cb2c1",
-  "text": "§G0,3§! al día (el país está en nuestra alianza)"
- },
- "PUSSR_ci_rate_plain": {
-  "src": "03361c0631",
-  "text": "§G0,15§! al día (el doble con bases nuestras allí o en nuestra alianza)"
+ "PUSSR_ci_support_rate_doubled": {
+  "src": "5b0c56ab8c",
+  "text": "§G+0,3§!"
  },
  "PUSSR_ci_wait_red_tt": {
   "src": "786cb07462",
@@ -956,8 +952,8 @@
   "text": "Apoyo a la influencia soviética"
  },
  "PUSSR_ci_support_influence_o1_desc": {
-  "src": "1e536e00ee",
-  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población.\\n\\nDurante 90 días, el apoyo al comunismo crece [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
  },
  "PUSSR_ci_military_bases_o1": {
   "src": "ba2f9268a0",
@@ -1016,8 +1012,8 @@
   "text": "Apoyo a la influencia soviética"
  },
  "PUSSR_ci_support_influence_o2_desc": {
-  "src": "1e536e00ee",
-  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población.\\n\\nDurante 90 días, el apoyo al comunismo crece [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
  },
  "PUSSR_ci_military_bases_o2": {
   "src": "ba2f9268a0",
@@ -1076,8 +1072,8 @@
   "text": "Apoyo a la influencia soviética"
  },
  "PUSSR_ci_support_influence_o3_desc": {
-  "src": "1e536e00ee",
-  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población.\\n\\nDurante 90 días, el apoyo al comunismo crece [FROM.PUSSR_GetCiSupportRate]."
+  "src": "6ed3fa8c82",
+  "text": "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
  },
  "PUSSR_ci_military_bases_o3": {
   "src": "ba2f9268a0",
