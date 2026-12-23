@@ -479,9 +479,13 @@
   "src": "a73d7e145b",
   "text": "§G0,3§! par jour (nos bases y sont)"
  },
+ "PUSSR_ci_rate_ally": {
+  "src": "20811cb2c1",
+  "text": "§G0,3§! par jour (le pays est dans notre alliance)"
+ },
  "PUSSR_ci_rate_plain": {
-  "src": "654a06cbcd",
-  "text": "§G0,15§! par jour (deux fois plus vite avec nos bases)"
+  "src": "03361c0631",
+  "text": "§G0,15§! par jour (deux fois plus avec nos bases ou dans notre alliance)"
  },
  "PUSSR_ci_wait_red_tt": {
   "src": "786cb07462",

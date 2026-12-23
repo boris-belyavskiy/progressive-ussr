@@ -479,9 +479,13 @@
   "src": "a73d7e145b",
   "text": "§G0,3§! pro Tag (dort stehen unsere Stützpunkte)"
  },
+ "PUSSR_ci_rate_ally": {
+  "src": "20811cb2c1",
+  "text": "§G0,3§! pro Tag (das Land ist in unserem Bündnis)"
+ },
  "PUSSR_ci_rate_plain": {
-  "src": "654a06cbcd",
-  "text": "§G0,15§! pro Tag (doppelt so schnell, wenn dort unsere Stützpunkte stehen)"
+  "src": "03361c0631",
+  "text": "§G0,15§! pro Tag (doppelt so schnell mit unseren Stützpunkten oder im Bündnis)"
  },
  "PUSSR_ci_wait_red_tt": {
   "src": "786cb07462",

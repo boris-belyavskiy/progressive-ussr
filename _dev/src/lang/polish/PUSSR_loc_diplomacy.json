@@ -479,9 +479,13 @@
   "src": "a73d7e145b",
   "text": "§G0,3§! dziennie (stoją tam nasze bazy)"
  },
+ "PUSSR_ci_rate_ally": {
+  "src": "20811cb2c1",
+  "text": "§G0,3§! dziennie (kraj jest w naszym sojuszu)"
+ },
  "PUSSR_ci_rate_plain": {
-  "src": "654a06cbcd",
-  "text": "§G0,15§! dziennie (dwa razy szybciej, gdy stoją tam nasze bazy)"
+  "src": "03361c0631",
+  "text": "§G0,15§! dziennie (dwa razy szybciej z naszymi bazami lub w sojuszu)"
  },
  "PUSSR_ci_wait_red_tt": {
   "src": "786cb07462",
