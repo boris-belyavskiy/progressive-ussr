@@ -2237,7 +2237,7 @@
  PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nForschungsgeschwindigkeit: §G+4%§!\nPolitischer-Berater-Kosten: §G-50%§!\nBaugeschwindigkeit für Nachschubknoten und Spezialprojektbauten: §G+10%§!"
  PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nKonsumgüterfabriken: §R+5%§!\nFabrikleistung: §G+5%§!\nSchiffswerft-Produktionsleistung: §G+5%§!"
  PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nZivilspionage an andere: §R+20%§!\nMinimale Kapitulationsgrenze: §G+10%§!\nRessourcenmangel-Malus: §G-10%§!"
- PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nAgentenplätze: §G+1§!"
+ PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!\nGrant Medal Cost: §G-75%§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor:0 "Baugeschwindigkeit (§YSchwerwasserreaktoren§!)"
  modifier_production_speed_nuclear_reactor_heavy_water_factor_desc:0 "Modifiziert die Baugeschwindigkeit für Schwerwasserreaktoren."
  production_speed_nuclear_reactor_heavy_water_factor_tt:0 " $modifier_production_speed_nuclear_reactor_heavy_water_factor$: $RIGHT|+=%1$"

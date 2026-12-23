@@ -154,8 +154,9 @@ SECTIONS = [
          'Минимальный лимит капитуляции: §G+10%§!\nШтраф за нехватку ресурсов: §G-10%§!',
          '$PUSSR_solidarity_intro$\nCivilian intelligence to others: §R+20%§!\nMinimum Surrender Limit: §G+10%§!\n'
          'Lack of Resources Penalty: §G-10%§!'),
-        ('PUSSR_solidarity_hegemony_tt', '$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!',
-         '$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!'),
+        ('PUSSR_solidarity_hegemony_tt',
+         '$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!\nСтоимость награждения: §G-75%§!',
+         '$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!\nGrant Medal Cost: §G-75%§!'),
         ('modifier_production_speed_nuclear_reactor_heavy_water_factor',
          'Скорость строительства §Yядерных реакторов на тяжёлой воде§!',
          '§YHeavy Water Reactor§! construction speed'),

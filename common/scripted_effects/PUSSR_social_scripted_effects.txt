@@ -19,6 +19,11 @@ PUSSR_solidarity_catch_up_effect = {
 		set_variable = { PUSSR_sol_lack = -0.10 }
 		force_update_dynamic_modifier = yes
 	}
+	if = {
+		limit = { has_completed_focus = PUSSR_cultural_hegemony check_variable = { PUSSR_sol_medal = 0 } }
+		set_variable = { PUSSR_sol_medal = -0.75 }
+		force_update_dynamic_modifier = yes
+	}
 }
 
 # Focus 17: one union leader becomes the "Union Organiser": the first hired advisor of Tomsky, Smirnov, Voznesensky

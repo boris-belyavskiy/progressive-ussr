@@ -2237,7 +2237,7 @@
  PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nSzybkość rozwoju: §G+4%§!\nKoszt doradcy politycznego: §G-50%§!\nTempo budowy punktów zaopatrzenia i budynków projektów specjalnych: §G+10%§!"
  PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nFabryki dóbr konsumpcyjnych: §R+5%§!\nMoc przerobowa fabryk: §G+5%§!\nWydajność stoczni: §G+5%§!"
  PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nInformacje cywilne dla innych: §R+20%§!\nMinimalny limit kapitulacji: §G+10%§!\nKara za brak surowców: §G-10%§!"
- PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nMiejsca dla agentów: §G+1§!"
+ PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!\nGrant Medal Cost: §G-75%§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor:0 "Tempo budowy §Yreaktorów na ciężką wodę§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor_desc:0 "Zmiana tempa budowy reaktorów na ciężką wodę."
  production_speed_nuclear_reactor_heavy_water_factor_tt:0 " $modifier_production_speed_nuclear_reactor_heavy_water_factor$: $RIGHT|+=%1$"

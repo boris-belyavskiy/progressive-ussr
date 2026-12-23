@@ -9,7 +9,7 @@
 #             the special projects themselves open; the author, 22 December)
 #   focus 23  PUSSR_sol_cg, PUSSR_sol_factory, PUSSR_sol_dockyard
 #   focus 21  PUSSR_sol_intel, PUSSR_sol_surrender, PUSSR_sol_lack
-#   focus 22  PUSSR_sol_operative
+#   focus 22  PUSSR_sol_operative, PUSSR_sol_medal
 ###############################################################################
 PUSSR_soviet_solidarity = {
 	enable = { always = yes }
@@ -28,6 +28,7 @@ PUSSR_soviet_solidarity = {
 	max_surrender_limit_offset = PUSSR_sol_surrender
 	operative_slot = PUSSR_sol_operative
 	political_power_factor = PUSSR_sol_pp
+	grant_medal_cost_factor = PUSSR_sol_medal
 	production_lack_of_resource_penalty_factor = PUSSR_sol_lack
 	production_speed_supply_node_factor = PUSSR_sol_build
 	production_speed_nuclear_reactor_factor = PUSSR_sol_build

@@ -270,6 +270,7 @@ focus = {
 		custom_effect_tooltip = PUSSR_solidarity_hegemony_tt
 		hidden_effect = {
 			add_to_variable = { PUSSR_sol_operative = 1 }
+			add_to_variable = { PUSSR_sol_medal = -0.75 }
 			force_update_dynamic_modifier = yes
 		}
 		custom_effect_tooltip = PUSSR_hegemony_opinion_tt

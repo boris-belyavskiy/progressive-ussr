@@ -175,6 +175,13 @@ on_actions = {
 					log = "PUSSRTEST ERROR focus 21: lack of resources penalty -0.10: NOT true"
 				}
 				complete_national_focus = PUSSR_cultural_hegemony
+				if = {
+					limit = { check_variable = { PUSSR_sol_medal < -0.749 } check_variable = { PUSSR_sol_medal > -0.751 } }
+					log = "PUSSRTEST K ok: focus 22: medal cost -0.75"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 22: medal cost -0.75: NOT true"
+				}
 				log = "PUSSRTEST K research slots: [?t_slots] -> [?amount_research_slots]"
 				if = {
 					limit = { check_variable = { PUSSR_sol_operative > 0.999 } check_variable = { PUSSR_sol_operative < 1.001 } }

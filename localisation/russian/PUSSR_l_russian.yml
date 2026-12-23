@@ -2237,7 +2237,7 @@
  PUSSR_solidarity_education_tt:0 "$PUSSR_solidarity_intro$\nСкорость исследований: §G+4%§!\nЗатраты на политического советника: §G-50%§!\nСкорость строительства узлов снабжения и зданий особых проектов: §G+10%§!"
  PUSSR_solidarity_committees_tt:0 "$PUSSR_solidarity_intro$\nФабрики, производящие товары народного потребления: §R+5%§!\nОбъем заводского производства: §G+5%§!\nПроизводительность верфи: §G+5%§!"
  PUSSR_solidarity_press_tt:0 "$PUSSR_solidarity_intro$\nГражданские разведданные другим: §R+20%§!\nМинимальный лимит капитуляции: §G+10%§!\nШтраф за нехватку ресурсов: §G-10%§!"
- PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!"
+ PUSSR_solidarity_hegemony_tt:0 "$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!\nСтоимость награждения: §G-75%§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor:0 "Скорость строительства §Yядерных реакторов на тяжёлой воде§!"
  modifier_production_speed_nuclear_reactor_heavy_water_factor_desc:0 "Изменяет скорость строительства ядерных реакторов на тяжёлой воде."
  production_speed_nuclear_reactor_heavy_water_factor_tt:0 " $modifier_production_speed_nuclear_reactor_heavy_water_factor$: $RIGHT|+=%1$"
