@@ -579,6 +579,14 @@
   "src": "fbb9a3dbc6",
   "text": "RGW"
  },
+ "PUSSR_comecon_sov_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "RGW"
+ },
+ "PUSSR_ci_comecon_sov_tt": {
+  "src": "cfccb3a520",
+  "text": "§YRGW§!-Modifikator je neues Mitglied:\nKonsumgüterfabriken: §G-1%§!\nRessourcenproduktion: §G+1%§!"
+ },
  "PUSSR_ci_comecon_joined_tt": {
   "src": "b8a293cd16",
   "text": "Wir erhalten den Modifikator §YRGW§!:\nKonsumgüterfabriken: §G-15%§!"
@@ -876,8 +884,8 @@
   "text": "Die Beziehungen zwischen unseren Ländern verschlechtern sich um §R25§!"
  },
  "PUSSR_ci_spain_bypass_tt": {
-  "src": "6096600128",
-  "text": "Die Schwerpunkte §Y$SPR_subvert_soviet_control$§! und §Y$SPR_war_of_independence$§! werden umgangen, sobald wir sie erreichen."
+  "src": "61b39e658c",
+  "text": "Die Schwerpunkte §Y$SPR_subvert_soviet_control$§! und §Y$SPR_war_of_independence$§! werden umgangen."
  },
  "PUSSR_ci_spain_integrated_tt": {
   "src": "9c3a6f55b9",

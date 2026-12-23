@@ -579,6 +579,14 @@
   "src": "fbb9a3dbc6",
   "text": "CAME"
  },
+ "PUSSR_comecon_sov_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "CAME"
+ },
+ "PUSSR_ci_comecon_sov_tt": {
+  "src": "cfccb3a520",
+  "text": "Modificador §YCAME§! por el nuevo miembro:\nFábricas de bienes de consumo: §G-1%§!\nEficacia de ganancia de recursos: §G+1%§!"
+ },
  "PUSSR_ci_comecon_joined_tt": {
   "src": "b8a293cd16",
   "text": "Obtenemos el modificador §YCAME§!:\nFábricas de bienes de consumo: §G-15%§!"
@@ -876,8 +884,8 @@
   "text": "Las relaciones entre nuestros países empeorarán en §R25§!"
  },
  "PUSSR_ci_spain_bypass_tt": {
-  "src": "6096600128",
-  "text": "Los enfoques §Y$SPR_subvert_soviet_control$§! y §Y$SPR_war_of_independence$§! se saltarán cuando se alcancen."
+  "src": "61b39e658c",
+  "text": "Los enfoques §Y$SPR_subvert_soviet_control$§! y §Y$SPR_war_of_independence$§! se saltarán."
  },
  "PUSSR_ci_spain_integrated_tt": {
   "src": "9c3a6f55b9",

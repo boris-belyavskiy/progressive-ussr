@@ -87,25 +87,69 @@
   "src": "fa7d0bb9d7",
   "text": "Nationalgeist §Y$PUSSR_soviet_solidarity$§! ändert sich um:"
  },
+ "PUSSR_solidarity_komsomol_tt": {
+  "src": "a3d9eda60e",
+  "text": "$PUSSR_solidarity_intro$\nPolitischer Machtzuwachs: §G+5%§!"
+ },
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
   "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Obergrenze der Produktionsleistung: §G+5%§!"
  },
  "PUSSR_solidarity_education_tt": {
-  "src": "69ccc0c3df",
-  "text": "$PUSSR_solidarity_intro$\nForschungsgeschwindigkeit: §G+4%§!\nPolitischer-Berater-Kosten: §G-50%§!"
+  "src": "4c2a2050de",
+  "text": "$PUSSR_solidarity_intro$\nForschungsgeschwindigkeit: §G+4%§!\nPolitischer-Berater-Kosten: §G-50%§!\nBaugeschwindigkeit für Nachschubknoten und Spezialprojektbauten: §G+10%§!"
  },
  "PUSSR_solidarity_committees_tt": {
   "src": "893d4bf46a",
   "text": "$PUSSR_solidarity_intro$\nKonsumgüterfabriken: §R+5%§!\nFabrikleistung: §G+5%§!\nSchiffswerft-Produktionsleistung: §G+5%§!"
  },
  "PUSSR_solidarity_press_tt": {
-  "src": "b8ff58a39e",
-  "text": "$PUSSR_solidarity_intro$\nZivilspionage an andere: §R+20%§!\nMinimale Kapitulationsgrenze: §G+10%§!"
+  "src": "c87e8ea28e",
+  "text": "$PUSSR_solidarity_intro$\nZivilspionage an andere: §R+20%§!\nMinimale Kapitulationsgrenze: §G+10%§!\nRessourcenmangel-Malus: §G-10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "78ee2e82bd",
   "text": "$PUSSR_solidarity_intro$\nAgentenplätze: §G+1§!"
+ },
+ "modifier_production_speed_nuclear_reactor_heavy_water_factor": {
+  "src": "f06763dbac",
+  "text": "Baugeschwindigkeit (§YSchwerwasserreaktoren§!)"
+ },
+ "modifier_production_speed_nuclear_reactor_heavy_water_factor_desc": {
+  "src": "f196d76d7b",
+  "text": "Modifiziert die Baugeschwindigkeit für Schwerwasserreaktoren."
+ },
+ "modifier_production_speed_commercial_nuclear_reactor_factor": {
+  "src": "801e046b76",
+  "text": "Baugeschwindigkeit (§Yzivile Atomreaktoren§!)"
+ },
+ "modifier_production_speed_commercial_nuclear_reactor_factor_desc": {
+  "src": "02080a0478",
+  "text": "Modifiziert die Baugeschwindigkeit für zivile Atomreaktoren."
+ },
+ "modifier_production_speed_mega_gun_emplacement_factor": {
+  "src": "f10c140a86",
+  "text": "Baugeschwindigkeit (§YGroßkaliberwaffen§!)"
+ },
+ "modifier_production_speed_mega_gun_emplacement_factor_desc": {
+  "src": "f03e4a89f9",
+  "text": "Modifiziert die Baugeschwindigkeit für Großkaliberwaffen."
+ },
+ "modifier_production_speed_stronghold_network_factor": {
+  "src": "f49306b6db",
+  "text": "Baugeschwindigkeit (§YBefestigungsnetzwerke§!)"
+ },
+ "modifier_production_speed_stronghold_network_factor_desc": {
+  "src": "95da8eb482",
+  "text": "Modifiziert die Baugeschwindigkeit für Befestigungsnetzwerke."
+ },
+ "modifier_production_speed_PUSSR_health_cluster_factor": {
+  "src": "b57bcdc710",
+  "text": "Baugeschwindigkeit (§YGesundheitscluster§!)"
+ },
+ "modifier_production_speed_PUSSR_health_cluster_factor_desc": {
+  "src": "04383e1923",
+  "text": "Modifiziert die Baugeschwindigkeit für Gesundheitscluster."
  },
  "PUSSR_equality_plan_tt": {
   "src": "857b24f8b5",

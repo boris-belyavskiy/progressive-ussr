@@ -579,6 +579,14 @@
   "src": "fbb9a3dbc6",
   "text": "RWPG"
  },
+ "PUSSR_comecon_sov_dynamic_modifier": {
+  "src": "fbb9a3dbc6",
+  "text": "RWPG"
+ },
+ "PUSSR_ci_comecon_sov_tt": {
+  "src": "cfccb3a520",
+  "text": "Modyfikator §YRWPG§! za nowego członka:\nFabryki dóbr konsumpcyjnych: §G-1%§!\nWydajność pozyskiwania surowców: §G+1%§!"
+ },
  "PUSSR_ci_comecon_joined_tt": {
   "src": "b8a293cd16",
   "text": "Otrzymujemy modyfikator §YRWPG§!:\nFabryki dóbr konsumpcyjnych: §G-15%§!"
@@ -876,8 +884,8 @@
   "text": "Stosunki między naszymi krajami pogorszą się o §R25§!"
  },
  "PUSSR_ci_spain_bypass_tt": {
-  "src": "6096600128",
-  "text": "Cele §Y$SPR_subvert_soviet_control$§! i §Y$SPR_war_of_independence$§! zostaną pominięte, gdy do nich dojdziemy."
+  "src": "61b39e658c",
+  "text": "Cele §Y$SPR_subvert_soviet_control$§! i §Y$SPR_war_of_independence$§! zostaną pominięte."
  },
  "PUSSR_ci_spain_integrated_tt": {
   "src": "9c3a6f55b9",

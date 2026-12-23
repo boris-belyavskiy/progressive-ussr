@@ -87,25 +87,69 @@
   "src": "fa7d0bb9d7",
   "text": "O espírito nacional §Y$PUSSR_soviet_solidarity$§! será alterado em:"
  },
+ "PUSSR_solidarity_komsomol_tt": {
+  "src": "a3d9eda60e",
+  "text": "$PUSSR_solidarity_intro$\nGanho de poder político: §G+5%§!"
+ },
  "PUSSR_solidarity_unions_tt": {
   "src": "68bf4247cf",
   "text": "$PUSSR_solidarity_intro$\n£prod_eff_cap Capacidade de eficiência de produção: §G+5%§!"
  },
  "PUSSR_solidarity_education_tt": {
-  "src": "69ccc0c3df",
-  "text": "$PUSSR_solidarity_intro$\nVelocidade de pesquisa: §G+4%§!\nCusto dos conselheiros políticos: §G-50%§!"
+  "src": "4c2a2050de",
+  "text": "$PUSSR_solidarity_intro$\nVelocidade de pesquisa: §G+4%§!\nCusto dos conselheiros políticos: §G-50%§!\nConstrução de centrais de abastecimento e edifícios de projetos especiais: §G+10%§!"
  },
  "PUSSR_solidarity_committees_tt": {
   "src": "893d4bf46a",
   "text": "$PUSSR_solidarity_intro$\nFator de fábricas de bens de consumo: §R+5%§!\nProdução das Fábricas: §G+5%§!\nProdução das docas: §G+5%§!"
  },
  "PUSSR_solidarity_press_tt": {
-  "src": "b8ff58a39e",
-  "text": "$PUSSR_solidarity_intro$\nInteligência civil para outros: §R+20%§!\nLimite mínimo de rendição: §G+10%§!"
+  "src": "c87e8ea28e",
+  "text": "$PUSSR_solidarity_intro$\nInteligência civil para outros: §R+20%§!\nLimite mínimo de rendição: §G+10%§!\nPenalidade de falta de recursos: §G-10%§!"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "78ee2e82bd",
   "text": "$PUSSR_solidarity_intro$\nEspaços para agentes: §G+1§!"
+ },
+ "modifier_production_speed_nuclear_reactor_heavy_water_factor": {
+  "src": "f06763dbac",
+  "text": "Velocidade de construção de §Yreatores de água pesada§!"
+ },
+ "modifier_production_speed_nuclear_reactor_heavy_water_factor_desc": {
+  "src": "f196d76d7b",
+  "text": "Modifica a velocidade de construção de reatores de água pesada."
+ },
+ "modifier_production_speed_commercial_nuclear_reactor_factor": {
+  "src": "801e046b76",
+  "text": "Velocidade de construção de §Yreatores nucleares civis§!"
+ },
+ "modifier_production_speed_commercial_nuclear_reactor_factor_desc": {
+  "src": "02080a0478",
+  "text": "Modifica a velocidade de construção de reatores nucleares civis."
+ },
+ "modifier_production_speed_mega_gun_emplacement_factor": {
+  "src": "f10c140a86",
+  "text": "Velocidade de construção de §Ycanhões de grosso calibre§!"
+ },
+ "modifier_production_speed_mega_gun_emplacement_factor_desc": {
+  "src": "f03e4a89f9",
+  "text": "Modifica a velocidade de construção de canhões de grosso calibre."
+ },
+ "modifier_production_speed_stronghold_network_factor": {
+  "src": "f49306b6db",
+  "text": "Velocidade de construção de §Yredes de fortalezas§!"
+ },
+ "modifier_production_speed_stronghold_network_factor_desc": {
+  "src": "95da8eb482",
+  "text": "Modifica a velocidade de construção de redes de fortalezas."
+ },
+ "modifier_production_speed_PUSSR_health_cluster_factor": {
+  "src": "b57bcdc710",
+  "text": "Velocidade de construção de §Ypolos de saúde§!"
+ },
+ "modifier_production_speed_PUSSR_health_cluster_factor_desc": {
+  "src": "04383e1923",
+  "text": "Modifica a velocidade de construção de polos de saúde."
  },
  "PUSSR_equality_plan_tt": {
   "src": "857b24f8b5",
