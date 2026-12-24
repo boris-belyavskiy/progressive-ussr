@@ -145,6 +145,74 @@ spriteTypes = {
 	}
 	# The icons of the focuses, one picture each, the same with any set of the DLC (list: _dev/src/PUSSR_art.py)
 	SpriteType = {
+		name = "GFX_focus_PUSSR_political_struggle"
+		texturefile = "gfx/interface/goals/focus_PUSSR_political_struggle.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_PUSSR_political_struggle_shine"
+		texturefile = "gfx/interface/goals/focus_PUSSR_political_struggle.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_PUSSR_political_struggle.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 2.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_PUSSR_political_struggle.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_PUSSR_self_determination"
+		texturefile = "gfx/interface/goals/focus_PUSSR_self_determination.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_PUSSR_self_determination_shine"
+		texturefile = "gfx/interface/goals/focus_PUSSR_self_determination.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_PUSSR_self_determination.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 2.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_PUSSR_self_determination.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
 		name = "GFX_focus_PUSSR_new_constitution_draft"
 		texturefile = "gfx/interface/goals/focus_PUSSR_new_constitution_draft.dds"
 	}

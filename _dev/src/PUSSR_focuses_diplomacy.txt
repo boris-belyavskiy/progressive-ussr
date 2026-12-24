@@ -658,7 +658,7 @@ focus = {
 # against the countries that are not communist; the Comintern: intelligence operation speed +25%
 focus = {
 	id = PUSSR_political_struggle
-	icon = GFX_goal_support_communism
+	icon = GFX_focus_PUSSR_political_struggle
 	prerequisite = { focus = PUSSR_intelligence_network }
 	relative_position_id = PUSSR_critical_theory
 	x = 21
@@ -689,7 +689,7 @@ focus = {
 # the subjects of other countries and the decision of the strikes; the Comintern: detection of our operatives -20%
 focus = {
 	id = PUSSR_self_determination
-	icon = GFX_focus_generic_self_management
+	icon = GFX_focus_PUSSR_self_determination
 	prerequisite = { focus = PUSSR_political_struggle }
 	relative_position_id = PUSSR_critical_theory
 	x = 21

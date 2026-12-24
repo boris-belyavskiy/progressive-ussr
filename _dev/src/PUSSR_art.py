@@ -152,6 +152,8 @@ FOCUS_ICONS = (
 
 # the two icons the author drew himself (kept as they are)
 AUTHOR_FOCUS_ICONS = (
+    ('Фокус — Поддержка политической борьбы.png', 'political_struggle'),
+    ('Фокус — Поддержка движений за самоопределение.png', 'self_determination'),
     ('Фокус — Новый проект Конституции.png', 'new_constitution_draft'),
     ('Фокус — Главк связи и снабжения.png', 'signals_supply_directorate'),
 )
