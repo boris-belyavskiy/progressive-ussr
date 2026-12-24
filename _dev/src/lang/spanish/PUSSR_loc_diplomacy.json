@@ -107,6 +107,110 @@
   "src": "434c50ef37",
   "text": "Nuestra experiencia en la construcción de una nueva sociedad no nos pertenece solo a nosotros. Las repúblicas que sigan nuestro camino la recibirán entera: desde la escuela de gestores hasta las instituciones comunes."
  },
+ "PUSSR_political_struggle": {
+  "src": "bc5343dca9",
+  "text": "Apoyo a la lucha política"
+ },
+ "PUSSR_political_struggle_desc": {
+  "src": "44f1c34cbf",
+  "text": "Donde se aparta a los comunistas del poder con malas artes, necesitan ayuda. Nuestra inteligencia aprenderá a apoyar su lucha: protestas, prensa clandestina y denuncias."
+ },
+ "PUSSR_self_determination": {
+  "src": "b28ecf5238",
+  "text": "Apoyo a la autodeterminación"
+ },
+ "PUSSR_self_determination_desc": {
+  "src": "7253d3c299",
+  "text": "Ya en 1917 proclamamos el derecho de los pueblos a la autodeterminación. Es hora de ayudar a los pueblos de las colonias y países dependientes a conseguirlo de verdad."
+ },
+ "PUSSR_operation_representation": {
+  "src": "dc9ebd75d7",
+  "text": "Los comunistas exigen representación"
+ },
+ "PUSSR_operation_corruption": {
+  "src": "944539d1a5",
+  "text": "Campaña contra la corrupción"
+ },
+ "PUSSR_operation_separatism": {
+  "src": "7af73a5e8b",
+  "text": "Apoyar el movimiento separatista"
+ },
+ "PUSSR_operation_representation_desc": {
+  "src": "dc9eb86367",
+  "text": "[From.GetNameDef]: los partidos fascistas y burgueses impiden que los comunistas ganen las elecciones por vías legales, asaltan sus imprentas y encarcelan a activistas de izquierda. Nuestros agentes contactarán con la dirección local del partido y la ayudarán a organizar protestas para democratizar el gobierno."
+ },
+ "PUSSR_phase_representation": {
+  "src": "fa4d14afec",
+  "text": "Organizar las protestas"
+ },
+ "PUSSR_phase_representation_desc": {
+  "src": "6fde144b45",
+  "text": "Mítines, prensa clandestina y asambleas de fábrica."
+ },
+ "PUSSR_phase_representation_outcome": {
+  "src": "9dd9887106",
+  "text": "Nuestros agentes ayudaron a organizar mítines coordinados. Imprentas clandestinas tiraron octavillas, y en las asambleas semanales de fábrica se prepararon las marchas y se ensayaron los discursos. El día señalado nuestros partidarios llenaron las plazas de todas las grandes ciudades y sus exigencias fueron atendidas. País: [From.GetNameDef]."
+ },
+ "PUSSR_operation_corruption_desc": {
+  "src": "f36427b537",
+  "text": "[From.GetNameDef]: el gobierno silencia hechos flagrantes de soborno, nepotismo en los nombramientos y saqueo del presupuesto público. Nuestros agentes ayudarán a llevar la verdad al pueblo y a acercar al poder una mayoría comunista."
+ },
+ "PUSSR_phase_corruption": {
+  "src": "9846bb2080",
+  "text": "Publicar las denuncias"
+ },
+ "PUSSR_phase_corruption_desc": {
+  "src": "931c338542",
+  "text": "Material comprometedor, imprentas secretas y radio."
+ },
+ "PUSSR_phase_corruption_outcome": {
+  "src": "ef911cced7",
+  "text": "Nuestros agentes buscaron periodistas locales y les entregaron en secreto los expedientes de los funcionarios. Imprentas clandestinas publicaron sus reportajes, que los agitadores repartieron entre los obreros. En la capital se ocupó la radio durante varias horas: tiempo suficiente para contar al pueblo muchas verdades amargas."
+ },
+ "PUSSR_operation_separatism_desc": {
+  "src": "a34a56756d",
+  "text": "[From.GetNameDef]: este pueblo vive desde hace demasiado bajo el yugo de los colonizadores ([From.Overlord.GetNameDef]). Nuestros agentes ayudarán a los partidos de oposición a organizar mítines y huelgas por la separación. A la vez ayudaremos a los comunistas locales a preparar reformas que puedan aplicar en cuanto llegue la independencia."
+ },
+ "PUSSR_phase_separatism": {
+  "src": "d525799f93",
+  "text": "Huelgas por la separación"
+ },
+ "PUSSR_phase_separatism_desc": {
+  "src": "358d173d78",
+  "text": "Mítines, huelgas y un programa de reformas."
+ },
+ "PUSSR_phase_separatism_outcome": {
+  "src": "9c740c7dd4",
+  "text": "Las huelgas paralizaron la administración colonial en todo el país (potencia colonial: [From.Overlord.GetNameDef]). Los funcionarios locales cedieron, y el partido comunista ganó nuevos partidarios en la ola de entusiasmo."
+ },
+ "PUSSR_ci_separatism_dynamic_modifier": {
+  "src": "8072872eea",
+  "text": "Movimiento separatista"
+ },
+ "PUSSR_ci_separatism_score": {
+  "src": "8072872eea",
+  "text": "Movimiento separatista"
+ },
+ "PUSSR_ci_separatism_tt": {
+  "src": "93ece1dd17",
+  "text": "Espíritu nacional §Y$PUSSR_ci_separatism_dynamic_modifier$§!: aumento diario de autonomía §G+0,2§!"
+ },
+ "PUSSR_ci_strike_name_on": {
+  "src": "42eb1c7a45",
+  "text": "Apoyar las huelgas separatistas"
+ },
+ "PUSSR_ci_strike_name_off": {
+  "src": "8c5a160b15",
+  "text": "§gApoyar las huelgas separatistas§!"
+ },
+ "PUSSR_ci_strike_days": {
+  "src": "eb1a3cfdeb",
+  "text": "quedan [?THIS.PUSSR_ci_strike_left|0] días"
+ },
+ "PUSSR_ci_strike_tt": {
+  "src": "334b691eb3",
+  "text": "§HApoyar las huelgas separatistas§!\nCoste: £pol_power §Y50§!, dura §Y30§! días.\nAl terminar, el país sube un nivel de autonomía; desde el último, se hace independiente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Objetivo §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Súbdito de otro país\n[THIS.PUSSR_GetStrikeTickNear] Falta como mucho el §Y10%§! para el siguiente nivel (logrado: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Al menos §Y50§! de poder político"
+ },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
   "text": "El espíritu nacional §Y$PUSSR_comintern_dynamic_modifier$§! cambia en:"
@@ -134,6 +238,22 @@
  "PUSSR_ci_volunteers_tt": {
   "src": "f4077a1957",
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nLímite de tensión al enviar voluntarios: §G-100%§!"
+ },
+ "PUSSR_ci_struggle_ops_tt": {
+  "src": "986555947f",
+  "text": "Desbloquea las operaciones §Y$PUSSR_operation_representation$§! y §Y$PUSSR_operation_corruption$§!"
+ },
+ "PUSSR_ci_determination_ops_tt": {
+  "src": "d8df1cfb37",
+  "text": "Desbloquea la operación §Y$PUSSR_operation_separatism$§!"
+ },
+ "PUSSR_ci_operations_dlc_tt": {
+  "src": "561e6b0f4e",
+  "text": "Las operaciones de inteligencia requieren la expansión §YLa Résistance§!"
+ },
+ "PUSSR_ci_strikes_unlocked_tt": {
+  "src": "ed5b7aed2d",
+  "text": "Desbloquea la decisión §YApoyar las huelgas separatistas§!"
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",

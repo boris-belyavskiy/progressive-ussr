@@ -107,6 +107,110 @@
   "src": "434c50ef37",
   "text": "Unsere Erfahrung beim Aufbau einer neuen Gesellschaft gehört nicht nur uns. Die Republiken, die unseren Weg gehen, erhalten sie in vollem Umfang: von der Verwaltungsschule bis zu gemeinsamen Institutionen."
  },
+ "PUSSR_political_struggle": {
+  "src": "bc5343dca9",
+  "text": "Unterstützung des politischen Kampfes"
+ },
+ "PUSSR_political_struggle_desc": {
+  "src": "44f1c34cbf",
+  "text": "Wo man die Kommunisten mit unredlichen Mitteln von der Macht fernhält, brauchen sie Hilfe. Unser Geheimdienst wird lernen, ihren Kampf zu unterstützen: Proteste, Untergrundpresse und Enthüllungen."
+ },
+ "PUSSR_self_determination": {
+  "src": "b28ecf5238",
+  "text": "Unterstützung der Selbstbestimmung"
+ },
+ "PUSSR_self_determination_desc": {
+  "src": "7253d3c299",
+  "text": "Das Selbstbestimmungsrecht der Völker haben wir schon 1917 verkündet. Es ist Zeit, den Völkern der Kolonien und abhängigen Länder zu helfen, es wirklich zu erlangen."
+ },
+ "PUSSR_operation_representation": {
+  "src": "dc9ebd75d7",
+  "text": "Kommunisten fordern Vertretung"
+ },
+ "PUSSR_operation_corruption": {
+  "src": "944539d1a5",
+  "text": "Kampagne gegen die Korruption"
+ },
+ "PUSSR_operation_separatism": {
+  "src": "7af73a5e8b",
+  "text": "Die Loslösung unterstützen"
+ },
+ "PUSSR_operation_representation_desc": {
+  "src": "dc9eb86367",
+  "text": "[From.GetNameDef]: Faschistische und bürgerliche Parteien verhindern, dass die Kommunisten dort legal Wahlen gewinnen, verwüsten Druckereien und sperren linke Aktivisten ein. Unsere Agenten nehmen Kontakt zur örtlichen Parteispitze auf und helfen ihr, Proteste für eine Demokratisierung der Regierung zu organisieren."
+ },
+ "PUSSR_phase_representation": {
+  "src": "fa4d14afec",
+  "text": "Proteste organisieren"
+ },
+ "PUSSR_phase_representation_desc": {
+  "src": "6fde144b45",
+  "text": "Kundgebungen, Untergrundpresse und Fabrikversammlungen."
+ },
+ "PUSSR_phase_representation_outcome": {
+  "src": "9dd9887106",
+  "text": "Unsere Agenten halfen, koordinierte Kundgebungen zu organisieren. In geheimen Druckereien entstand Agitationsmaterial, auf den wöchentlichen Fabrikversammlungen wurden die Kundgebungen geplant und die Reden geprobt. Am festgesetzten Tag füllten unsere Anhänger die Plätze aller großen Städte, und ihre Forderungen wurden erfüllt. Land: [From.GetNameDef]."
+ },
+ "PUSSR_operation_corruption_desc": {
+  "src": "f36427b537",
+  "text": "[From.GetNameDef]: Die dortige Regierung verschweigt himmelschreiende Fälle von Bestechung, Vetternwirtschaft bei Ernennungen und die Plünderung der Staatskassen. Unsere Agenten helfen, dem Volk die Wahrheit zu bringen und so eine kommunistische Mehrheit an die Macht heranzuführen."
+ },
+ "PUSSR_phase_corruption": {
+  "src": "9846bb2080",
+  "text": "Enthüllungen veröffentlichen"
+ },
+ "PUSSR_phase_corruption_desc": {
+  "src": "931c338542",
+  "text": "Belastendes Material, geheime Druckereien und Rundfunk."
+ },
+ "PUSSR_phase_corruption_outcome": {
+  "src": "ef911cced7",
+  "text": "Unsere Agenten fanden örtliche Journalisten und übergaben ihnen heimlich das Material über die Beamten vor Ort. Geheime Druckereien brachten ihre Berichte heraus, die Agitatoren unter den Arbeitern der Fabriken verteilten. In der Hauptstadt wurde der Rundfunk für einige Stunden besetzt: Zeit genug, dem Volk viele bittere Wahrheiten zu erzählen."
+ },
+ "PUSSR_operation_separatism_desc": {
+  "src": "a34a56756d",
+  "text": "[From.GetNameDef]: Zu lange lebt dieses Volk unter dem Joch der Kolonialherren ([From.Overlord.GetNameDef]). Unsere Agenten helfen den örtlichen Oppositionsparteien, Kundgebungen und Streiks für die Loslösung zu veranstalten. Zugleich helfen wir den dortigen Kommunisten, ein Reformprogramm vorzubereiten, das sie gleich nach der Unabhängigkeit umsetzen können."
+ },
+ "PUSSR_phase_separatism": {
+  "src": "d525799f93",
+  "text": "Streiks für die Loslösung"
+ },
+ "PUSSR_phase_separatism_desc": {
+  "src": "358d173d78",
+  "text": "Kundgebungen, Streiks und ein Reformprogramm."
+ },
+ "PUSSR_phase_separatism_outcome": {
+  "src": "9c740c7dd4",
+  "text": "Streiks im ganzen Land haben die Kolonialverwaltung gelähmt (Kolonialmacht: [From.Overlord.GetNameDef]). Die örtlichen Beamten gingen auf Zugeständnisse ein, und die Kommunistische Partei gewann auf der Welle der Begeisterung neue Anhänger."
+ },
+ "PUSSR_ci_separatism_dynamic_modifier": {
+  "src": "8072872eea",
+  "text": "Bewegung für die Loslösung"
+ },
+ "PUSSR_ci_separatism_score": {
+  "src": "8072872eea",
+  "text": "Bewegung für die Loslösung"
+ },
+ "PUSSR_ci_separatism_tt": {
+  "src": "93ece1dd17",
+  "text": "Nationalgeist §Y$PUSSR_ci_separatism_dynamic_modifier$§!: täglicher Autonomiezuwachs §G+0,2§!"
+ },
+ "PUSSR_ci_strike_name_on": {
+  "src": "42eb1c7a45",
+  "text": "Streiks zur Loslösung unterstützen"
+ },
+ "PUSSR_ci_strike_name_off": {
+  "src": "8c5a160b15",
+  "text": "§gStreiks zur Loslösung unterstützen§!"
+ },
+ "PUSSR_ci_strike_days": {
+  "src": "eb1a3cfdeb",
+  "text": "noch [?THIS.PUSSR_ci_strike_left|0] Tg."
+ },
+ "PUSSR_ci_strike_tt": {
+  "src": "334b691eb3",
+  "text": "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe fehlen höchstens §Y10%§! (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
+ },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
   "text": "Nationalgeist §Y$PUSSR_comintern_dynamic_modifier$§! ändert sich um:"
@@ -134,6 +238,22 @@
  "PUSSR_ci_volunteers_tt": {
   "src": "f4077a1957",
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nSpannungslimit für Entsendung von Freiwilligen: §G-100%§!"
+ },
+ "PUSSR_ci_struggle_ops_tt": {
+  "src": "986555947f",
+  "text": "Schaltet die Geheimoperationen §Y$PUSSR_operation_representation$§! und §Y$PUSSR_operation_corruption$§! frei"
+ },
+ "PUSSR_ci_determination_ops_tt": {
+  "src": "d8df1cfb37",
+  "text": "Schaltet die Geheimoperation §Y$PUSSR_operation_separatism$§! frei"
+ },
+ "PUSSR_ci_operations_dlc_tt": {
+  "src": "561e6b0f4e",
+  "text": "Geheimoperationen benötigen die Erweiterung §YLa Résistance§!"
+ },
+ "PUSSR_ci_strikes_unlocked_tt": {
+  "src": "ed5b7aed2d",
+  "text": "Schaltet die Entscheidung §YStreiks zur Loslösung unterstützen§! frei"
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",

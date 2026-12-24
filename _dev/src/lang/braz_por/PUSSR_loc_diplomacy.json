@@ -107,6 +107,110 @@
   "src": "434c50ef37",
   "text": "A nossa experiência na construção de uma nova sociedade não pertence só a nós. As repúblicas que seguem o nosso caminho receberão essa experiência por inteiro: da escola de gestores às instituições comuns."
  },
+ "PUSSR_political_struggle": {
+  "src": "bc5343dca9",
+  "text": "Apoio à luta política"
+ },
+ "PUSSR_political_struggle_desc": {
+  "src": "44f1c34cbf",
+  "text": "Onde os comunistas são afastados do poder por meios desleais, eles precisam de ajuda. Nossa inteligência aprenderá a apoiar sua luta: protestos, imprensa clandestina e denúncias."
+ },
+ "PUSSR_self_determination": {
+  "src": "b28ecf5238",
+  "text": "Apoio à autodeterminação"
+ },
+ "PUSSR_self_determination_desc": {
+  "src": "7253d3c299",
+  "text": "Já em 1917 proclamamos o direito dos povos à autodeterminação. É hora de ajudar os povos das colônias e dos países dependentes a conquistá-lo de fato."
+ },
+ "PUSSR_operation_representation": {
+  "src": "dc9ebd75d7",
+  "text": "Comunistas exigem representação"
+ },
+ "PUSSR_operation_corruption": {
+  "src": "944539d1a5",
+  "text": "Campanha contra a corrupção"
+ },
+ "PUSSR_operation_separatism": {
+  "src": "7af73a5e8b",
+  "text": "Apoiar o movimento separatista"
+ },
+ "PUSSR_operation_representation_desc": {
+  "src": "dc9eb86367",
+  "text": "[From.GetNameDef]: partidos fascistas e burgueses impedem que os comunistas vençam eleições por vias legais, destroem gráficas e prendem militantes de esquerda. Nossos agentes procurarão a direção local do partido e a ajudarão a organizar protestos pela democratização do governo."
+ },
+ "PUSSR_phase_representation": {
+  "src": "fa4d14afec",
+  "text": "Organizar os protestos"
+ },
+ "PUSSR_phase_representation_desc": {
+  "src": "6fde144b45",
+  "text": "Comícios, imprensa clandestina e assembleias de fábrica."
+ },
+ "PUSSR_phase_representation_outcome": {
+  "src": "9dd9887106",
+  "text": "Nossos agentes ajudaram a organizar comícios coordenados. Gráficas clandestinas imprimiram panfletos, e as assembleias semanais de fábrica prepararam as marchas e ensaiaram os discursos. No dia marcado nossos apoiadores encheram as praças de todas as grandes cidades, e suas exigências foram atendidas. País: [From.GetNameDef]."
+ },
+ "PUSSR_operation_corruption_desc": {
+  "src": "f36427b537",
+  "text": "[From.GetNameDef]: o governo abafa casos gritantes de suborno, nepotismo nas nomeações e saque do orçamento público. Nossos agentes ajudarão a levar a verdade ao povo e assim aproximar do poder uma maioria comunista."
+ },
+ "PUSSR_phase_corruption": {
+  "src": "9846bb2080",
+  "text": "Publicar as denúncias"
+ },
+ "PUSSR_phase_corruption_desc": {
+  "src": "931c338542",
+  "text": "Material comprometedor, gráficas secretas e rádio."
+ },
+ "PUSSR_phase_corruption_outcome": {
+  "src": "ef911cced7",
+  "text": "Nossos agentes procuraram jornalistas locais e lhes entregaram em segredo os dossiês sobre os funcionários. Gráficas clandestinas imprimiram as reportagens, que os agitadores distribuíram entre os operários. Na capital a rádio foi tomada por várias horas: tempo bastante para contar ao povo muitas verdades amargas."
+ },
+ "PUSSR_operation_separatism_desc": {
+  "src": "a34a56756d",
+  "text": "[From.GetNameDef]: este povo vive há tempo demais sob o jugo dos colonizadores ([From.Overlord.GetNameDef]). Nossos agentes ajudarão os partidos de oposição a organizar comícios e greves pela separação. Ao mesmo tempo ajudaremos os comunistas locais a preparar reformas que possam aplicar logo após a independência."
+ },
+ "PUSSR_phase_separatism": {
+  "src": "d525799f93",
+  "text": "Greves pela separação"
+ },
+ "PUSSR_phase_separatism_desc": {
+  "src": "358d173d78",
+  "text": "Comícios, greves e um programa de reformas."
+ },
+ "PUSSR_phase_separatism_outcome": {
+  "src": "9c740c7dd4",
+  "text": "As greves paralisaram a administração colonial em todo o país (potência colonial: [From.Overlord.GetNameDef]). Os funcionários locais fizeram concessões, e o partido comunista ganhou novos apoiadores na onda de entusiasmo."
+ },
+ "PUSSR_ci_separatism_dynamic_modifier": {
+  "src": "8072872eea",
+  "text": "Movimento separatista"
+ },
+ "PUSSR_ci_separatism_score": {
+  "src": "8072872eea",
+  "text": "Movimento separatista"
+ },
+ "PUSSR_ci_separatism_tt": {
+  "src": "93ece1dd17",
+  "text": "Espírito nacional §Y$PUSSR_ci_separatism_dynamic_modifier$§!: ganho diário de autonomia §G+0,2§!"
+ },
+ "PUSSR_ci_strike_name_on": {
+  "src": "42eb1c7a45",
+  "text": "Apoiar greves separatistas"
+ },
+ "PUSSR_ci_strike_name_off": {
+  "src": "8c5a160b15",
+  "text": "§gApoiar greves separatistas§!"
+ },
+ "PUSSR_ci_strike_days": {
+  "src": "eb1a3cfdeb",
+  "text": "restam [?THIS.PUSSR_ci_strike_left|0] dias"
+ },
+ "PUSSR_ci_strike_tt": {
+  "src": "334b691eb3",
+  "text": "§HApoiar greves separatistas§!\nCusto: £pol_power §Y50§!, dura §Y30§! dias.\nAo fim, o país sobe um nível de autonomia; do último, torna-se independente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Foco §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Súdito de outro país\n[THIS.PUSSR_GetStrikeTickNear] Faltam no máximo §Y10%§! para o próximo nível (obtido: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Pelo menos §Y50§! de poder político"
+ },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
   "text": "O espírito nacional §Y$PUSSR_comintern_dynamic_modifier$§! será alterado em:"
@@ -134,6 +238,22 @@
  "PUSSR_ci_volunteers_tt": {
   "src": "f4077a1957",
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nLimite de tensão para envio de voluntários: §G-100%§!"
+ },
+ "PUSSR_ci_struggle_ops_tt": {
+  "src": "986555947f",
+  "text": "Libera as operações §Y$PUSSR_operation_representation$§! e §Y$PUSSR_operation_corruption$§!"
+ },
+ "PUSSR_ci_determination_ops_tt": {
+  "src": "d8df1cfb37",
+  "text": "Libera a operação §Y$PUSSR_operation_separatism$§!"
+ },
+ "PUSSR_ci_operations_dlc_tt": {
+  "src": "561e6b0f4e",
+  "text": "Operações de inteligência exigem a expansão §YLa Résistance§!"
+ },
+ "PUSSR_ci_strikes_unlocked_tt": {
+  "src": "ed5b7aed2d",
+  "text": "Libera a decisão §YApoiar greves separatistas§!"
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",

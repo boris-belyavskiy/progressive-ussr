@@ -65,12 +65,13 @@ on_actions = {
 				}
 				# ---- corruption: stability -15%, war support -5% in France
 				FRA = {
+					add_war_support = 0.3 # France starts with none: there must be something to lose
 					set_temp_variable = { t_s = stability }
-					set_temp_variable = { t_w = war_support }
+					set_temp_variable = { t_w = has_war_support }
 					PUSSR_ci_operation_corruption_effect = yes
 					set_temp_variable = { t_ds = stability }
 					subtract_from_temp_variable = { t_ds = t_s }
-					set_temp_variable = { t_dw = war_support }
+					set_temp_variable = { t_dw = has_war_support }
 					subtract_from_temp_variable = { t_dw = t_w }
 					log = "PUSSRTEST AC corruption in France: stability [?t_ds], war support [?t_dw] (expected -0.15, -0.05)"
 					if = {
@@ -111,18 +112,26 @@ on_actions = {
 				PUSSR_ci_rebuild_effect = yes
 
 				# ---- uprising A: Algeria does not exist, we supported it under France
-				459 = {
-					force_enable_resistance = { occupier = FRA occupied = ALG }
-					start_resistance = ALG
+				every_state = {
+					limit = { is_core_of = ALG is_owned_by = FRA }
+					if = {
+						limit = { has_resistance = no }
+						force_enable_resistance = { occupier = FRA occupied = ALG }
+						start_resistance = ALG
+					}
 					set_state_flag = PUSSR_ci_rm_push
 					set_resistance = 100
 				}
 				# ---- uprising B: Belgium fights Germany on its own land, Wallonia is taken
 				GER = { declare_war_on = { target = BEL type = annex_everything } }
 				GER = { transfer_state = 34 }
-				34 = {
-					force_enable_resistance = { occupier = GER occupied = BEL }
-					start_resistance = BEL
+				every_state = {
+					limit = { is_core_of = BEL is_owned_by = GER }
+					if = {
+						limit = { has_resistance = no }
+						force_enable_resistance = { occupier = GER occupied = BEL }
+						start_resistance = BEL
+					}
 					set_state_flag = PUSSR_ci_rm_push
 					set_resistance = 100
 				}
@@ -151,9 +160,13 @@ on_actions = {
 				GER = { transfer_state = 34 }
 				GER = { transfer_state = 6 }
 				BEL = { become_exiled_in = { target = ENG legitimacy = 80 } }
-				34 = {
-					force_enable_resistance = { occupier = GER occupied = BEL }
-					start_resistance = BEL
+				every_state = {
+					limit = { is_core_of = BEL is_owned_by = GER }
+					if = {
+						limit = { has_resistance = no }
+						force_enable_resistance = { occupier = GER occupied = BEL }
+						start_resistance = BEL
+					}
 					set_state_flag = PUSSR_ci_rm_push
 					set_resistance = 100
 				}

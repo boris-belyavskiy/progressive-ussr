@@ -107,6 +107,110 @@
   "src": "434c50ef37",
   "text": "Nasze doświadczenie w budowie nowego społeczeństwa należy nie tylko do nas. Republiki idące naszą drogą otrzymają je w całości: od szkoły kadr zarządzających po wspólne instytucje."
  },
+ "PUSSR_political_struggle": {
+  "src": "bc5343dca9",
+  "text": "Wsparcie walki politycznej"
+ },
+ "PUSSR_political_struggle_desc": {
+  "src": "44f1c34cbf",
+  "text": "Tam, gdzie komunistów nieuczciwie odsuwa się od władzy, potrzebują pomocy. Nasz wywiad nauczy się wspierać ich walkę: protesty, podziemną prasę i ujawnianie nadużyć."
+ },
+ "PUSSR_self_determination": {
+  "src": "b28ecf5238",
+  "text": "Wsparcie ruchów samostanowienia"
+ },
+ "PUSSR_self_determination_desc": {
+  "src": "7253d3c299",
+  "text": "Prawo narodów do samostanowienia ogłosiliśmy już w 1917 roku. Czas pomóc narodom kolonii i krajów zależnych wywalczyć je naprawdę."
+ },
+ "PUSSR_operation_representation": {
+  "src": "dc9ebd75d7",
+  "text": "Komuniści żądają przedstawicielstwa"
+ },
+ "PUSSR_operation_corruption": {
+  "src": "944539d1a5",
+  "text": "Kampania przeciw korupcji"
+ },
+ "PUSSR_operation_separatism": {
+  "src": "7af73a5e8b",
+  "text": "Wesprzyj ruch niepodległościowy"
+ },
+ "PUSSR_operation_representation_desc": {
+  "src": "dc9eb86367",
+  "text": "[From.GetNameDef]: partie faszystowskie i burżuazyjne nie dają tam komunistom legalnie wygrać wyborów, niszczą drukarnie i więżą działaczy lewicy. Nasi agenci dotrą do miejscowych władz partii i pomogą im zorganizować protesty z żądaniem demokratyzacji rządu."
+ },
+ "PUSSR_phase_representation": {
+  "src": "fa4d14afec",
+  "text": "Organizacja protestów"
+ },
+ "PUSSR_phase_representation_desc": {
+  "src": "6fde144b45",
+  "text": "Wiece, podziemna prasa i zebrania w fabrykach."
+ },
+ "PUSSR_phase_representation_outcome": {
+  "src": "9dd9887106",
+  "text": "Nasi agenci pomogli zorganizować skoordynowane wiece. Podziemne drukarnie wydały ulotki, a na cotygodniowych zebraniach w fabrykach planowano pochody i ćwiczono przemówienia. W wyznaczonym dniu nasi zwolennicy zapełnili place wszystkich wielkich miast, a ich żądania spełniono. Państwo: [From.GetNameDef]."
+ },
+ "PUSSR_operation_corruption_desc": {
+  "src": "f36427b537",
+  "text": "[From.GetNameDef]: tamtejszy rząd przemilcza rażące przypadki łapownictwa, kumoterstwa przy nominacjach i rozkradania budżetu. Nasi agenci pomogą zanieść ludziom prawdę i tym samym przybliżyć komunistyczną większość do władzy."
+ },
+ "PUSSR_phase_corruption": {
+  "src": "9846bb2080",
+  "text": "Publikacja rewelacji"
+ },
+ "PUSSR_phase_corruption_desc": {
+  "src": "931c338542",
+  "text": "Kompromitujące akta, tajne drukarnie i radio."
+ },
+ "PUSSR_phase_corruption_outcome": {
+  "src": "ef911cced7",
+  "text": "Nasi agenci znaleźli miejscowych dziennikarzy i potajemnie przekazali im zebrane akta urzędników. Tajne drukarnie wydały ich materiały, a agitatorzy rozdali je robotnikom fabryk. W stolicy na kilka godzin zajęto radio: dość, by powiedzieć ludziom wiele gorzkiej prawdy."
+ },
+ "PUSSR_operation_separatism_desc": {
+  "src": "a34a56756d",
+  "text": "[From.GetNameDef]: ten naród zbyt długo żyje pod jarzmem kolonizatorów ([From.Overlord.GetNameDef]). Nasi agenci pomogą miejscowym partiom opozycyjnym urządzać wiece i strajki za oderwaniem. Jednocześnie pomożemy tamtejszym komunistom przygotować reformy, które wprowadzą zaraz po uzyskaniu niepodległości."
+ },
+ "PUSSR_phase_separatism": {
+  "src": "d525799f93",
+  "text": "Strajki o niepodległość"
+ },
+ "PUSSR_phase_separatism_desc": {
+  "src": "358d173d78",
+  "text": "Wiece, strajki i program reform."
+ },
+ "PUSSR_phase_separatism_outcome": {
+  "src": "9c740c7dd4",
+  "text": "Strajki w całym kraju sparaliżowały administrację kolonialną (metropolia: [From.Overlord.GetNameDef]). Miejscowi urzędnicy poszli na ustępstwa, a partia komunistyczna zyskała na fali entuzjazmu nowych zwolenników."
+ },
+ "PUSSR_ci_separatism_dynamic_modifier": {
+  "src": "8072872eea",
+  "text": "Ruch niepodległościowy"
+ },
+ "PUSSR_ci_separatism_score": {
+  "src": "8072872eea",
+  "text": "Ruch niepodległościowy"
+ },
+ "PUSSR_ci_separatism_tt": {
+  "src": "93ece1dd17",
+  "text": "Duch narodowy §Y$PUSSR_ci_separatism_dynamic_modifier$§!: dzienny przyrost autonomii §G+0,2§!"
+ },
+ "PUSSR_ci_strike_name_on": {
+  "src": "42eb1c7a45",
+  "text": "Wesprzyj strajki niepodległościowe"
+ },
+ "PUSSR_ci_strike_name_off": {
+  "src": "8c5a160b15",
+  "text": "§gWesprzyj strajki niepodległościowe§!"
+ },
+ "PUSSR_ci_strike_days": {
+  "src": "eb1a3cfdeb",
+  "text": "pozostało [?THIS.PUSSR_ci_strike_left|0] dni"
+ },
+ "PUSSR_ci_strike_tt": {
+  "src": "334b691eb3",
+  "text": "§HWesprzyj strajki niepodległościowe§!\nKoszt: £pol_power §Y50§!, trwa §Y30§! dni.\nPo zakończeniu kraj awansuje o poziom autonomii, z ostatniego staje się niepodległy.\n\n[THIS.PUSSR_GetStrikeTickFocus] Cel §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Kraj zależny od innego państwa\n[THIS.PUSSR_GetStrikeTickNear] Do następnego poziomu brakuje najwyżej §Y10%§! (zdobyto [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Co najmniej §Y50§! siły politycznej"
+ },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
   "text": "Duch narodowy §Y$PUSSR_comintern_dynamic_modifier$§! zmieni się:"
@@ -134,6 +238,22 @@
  "PUSSR_ci_volunteers_tt": {
   "src": "f4077a1957",
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\nLimit napięcia - wysłanie ochotników: §G-100%§!"
+ },
+ "PUSSR_ci_struggle_ops_tt": {
+  "src": "986555947f",
+  "text": "Odblokowuje operacje §Y$PUSSR_operation_representation$§! i §Y$PUSSR_operation_corruption$§!"
+ },
+ "PUSSR_ci_determination_ops_tt": {
+  "src": "d8df1cfb37",
+  "text": "Odblokowuje operację §Y$PUSSR_operation_separatism$§!"
+ },
+ "PUSSR_ci_operations_dlc_tt": {
+  "src": "561e6b0f4e",
+  "text": "Operacje wywiadowcze wymagają dodatku §YLa Résistance§!"
+ },
+ "PUSSR_ci_strikes_unlocked_tt": {
+  "src": "ed5b7aed2d",
+  "text": "Odblokowuje decyzję §YWesprzyj strajki niepodległościowe§!"
  },
  "PUSSR_ci_experience_tt": {
   "src": "891c5d30ab",
