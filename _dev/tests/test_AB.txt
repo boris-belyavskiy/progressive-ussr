@@ -1,14 +1,14 @@
 # TEMPORARY scenario (never ships with the mod): how the wars for the lessons of the beaten countries end (the pack of
-# 24 December 2026). The scenario of 1939, the AI plays the USSR. Run: bash _dev/tests/run_test.sh ZZD LUX 4 200 1939
-# War with all four from day 1. Germany: we take all its states, it capitulates, a peace conference. The USA: a peace
+# 24 December 2026). The scenario of 1939, the AI plays the USSR. Run: bash _dev/tests/run_test.sh AB LUX 4 200 1939
+# War with all four from day 1. Germany: one state passes to us, then peace. The USA: a peace
 # conference without a capitulation (a victory if it lost a state). Japan: our puppet. Britain: a conference that is a
 # white peace (no victory).
 on_actions = {
 	on_peaceconference_started = {
-		effect = { log = "PUSSRTEST ZZD conference started: [ROOT.GetTag] - [FROM.GetTag]" }
+		effect = { log = "PUSSRTEST AB conference started: [ROOT.GetTag] - [FROM.GetTag]" }
 	}
 	on_peaceconference_ended = {
-		effect = { log = "PUSSRTEST ZZD conference ended: [ROOT.GetTag] - [FROM.GetTag]" }
+		effect = { log = "PUSSRTEST AB conference ended: [ROOT.GetTag] - [FROM.GetTag]" }
 	}
 
 	on_daily_SOV = {
@@ -24,54 +24,60 @@ on_actions = {
 				declare_war_on = { target = ENG type = annex_everything }
 				set_variable = { PUSSR_t_usa0 = USA.num_owned_states }
 			}
+			# Germany: one state passes to us, then peace - the victory is seen by the lost state. A scripted conference takes
+			# nothing and a scripted capitulation does not happen (the surrender progress stands at 100%), so the real capitulation
+			# with a treaty is not checked here
+			# the state and the peace in one day, as at a peace conference: the owners change when the war ends
 			if = {
-				limit = { check_variable = { PUSSR_t_day = 2 } }
-				GER = { every_owned_state = { set_state_controller_to = SOV } }
+				limit = { check_variable = { PUSSR_t_day = 4 } has_war_with = GER }
+				set_variable = { PUSSR_t_ger0 = GER.num_owned_states }
+				random_other_country = {
+					limit = { tag = GER }
+					random_owned_state = { set_state_owner_to = SOV set_state_controller_to = SOV }
+				}
+				white_peace = GER
 			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 8 } }
+				log = "PUSSRTEST AB states of Germany: before [?PUSSR_t_ger0|0] now [?GER.num_owned_states|0]"
+			}
+
 			if = {
 				limit = { check_variable = { PUSSR_t_day = 4 } }
 				puppet = JAP
 				if = { limit = { has_war_with = ENG } start_peace_conference = { tag = ENG score_factor = 0.0 winner_scope = LIMITED loser_scope = LIMITED } }
 				if = { limit = { has_war_with = USA } start_peace_conference = { tag = USA score_factor = 1.0 winner_scope = LIMITED loser_scope = LIMITED } }
 			}
-			# Germany capitulates no sooner than the 7th day of the war
-			if = {
-				limit = { check_variable = { PUSSR_t_day > 7 } has_war_with = GER GER = { has_capitulated = yes } NOT = { has_country_flag = PUSSR_t_ger_pc } }
-				set_country_flag = PUSSR_t_ger_pc
-				log = "PUSSRTEST ZZD Germany capitulated on day [?PUSSR_t_day|0]"
-				start_peace_conference = { tag = GER score_factor = 1.0 winner_scope = LIMITED loser_scope = LIMITED }
-			}
-
 			if = {
 				limit = { check_variable = { PUSSR_t_day = 8 } }
-				log = "PUSSRTEST ZZD states of the USA: before [?PUSSR_t_usa0|0] now [?USA.num_owned_states|0]"
+				log = "PUSSRTEST AB states of the USA: before [?PUSSR_t_usa0|0] now [?USA.num_owned_states|0]"
 				if = {
 					limit = { has_country_flag = PUSSR_victory_japanese }
-					log = "PUSSRTEST ZZD ok: Japan our puppet is a victory"
+					log = "PUSSRTEST AB ok: Japan our puppet is a victory"
 				}
 				else = { log = "PUSSRTEST ERROR Japan our puppet is a victory: NOT true" }
 				if = {
 					limit = { NOT = { has_country_flag = PUSSR_victory_british } }
-					log = "PUSSRTEST ZZD ok: a conference of a white peace with Britain is no victory"
+					log = "PUSSRTEST AB ok: a conference of a white peace with Britain is no victory"
 				}
 				else = { log = "PUSSRTEST ERROR a conference of a white peace with Britain is no victory: NOT true" }
-				if = { limit = { has_country_flag = PUSSR_victory_american } log = "PUSSRTEST ZZD the victory over the USA is counted" }
-				else = { log = "PUSSRTEST ZZD the victory over the USA is not counted" }
+				if = { limit = { has_country_flag = PUSSR_victory_american } log = "PUSSRTEST AB the victory over the USA is counted" }
+				else = { log = "PUSSRTEST AB the victory over the USA is not counted" }
 			}
 
 			if = {
 				limit = { check_variable = { PUSSR_t_day = 26 } }
 				if = {
 					limit = { has_country_flag = PUSSR_victory_german has_completed_focus = PUSSR_study_german_experience }
-					log = "PUSSRTEST ZZD ok: Germany after the conference is a victory, the focus is done"
+					log = "PUSSRTEST AB ok: Germany that lost a state is a victory, the focus is done"
 				}
-				else = { log = "PUSSRTEST ERROR Germany after the conference is a victory, the focus is done: NOT true" }
+				else = { log = "PUSSRTEST ERROR Germany that lost a state is a victory, the focus is done: NOT true" }
 				if = {
 					limit = { has_country_flag = PUSSR_exercise_german_done has_country_flag = PUSSR_exercise_japanese_done }
-					log = "PUSSRTEST ZZD ok: the events of Germany and Japan came and gave the exercises"
+					log = "PUSSRTEST AB ok: the events of Germany and Japan came and gave the exercises"
 				}
 				else = { log = "PUSSRTEST ERROR the events of Germany and Japan came and gave the exercises: NOT true" }
-				log = "PUSSRTEST ZZD done"
+				log = "PUSSRTEST AB done"
 			}
 		}
 	}

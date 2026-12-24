@@ -1,7 +1,7 @@
 #!/bin/bash
 # In-game test without hands (Git Bash).
 #
-#   bash _dev/tests/run_test.sh <scenario: A..Z, then ZA, ZB...> <tag> <speed 3|4> [seconds]
+#   bash _dev/tests/run_test.sh <scenario: A..Z, ZA..ZZB, then AA, AB...> <tag> <speed 3|4> [seconds]
 #   e.g.  bash _dev/tests/run_test.sh F LUX 4 480      (the AI plays the USSR on our path)
 #         bash _dev/tests/run_test.sh B SOV 3 90       (civil war)
 #         bash _dev/tests/run_test.sh ZX SOV 4 150 1939   (the scenario of 1939: the fifth parameter 1939 moves the date of the
