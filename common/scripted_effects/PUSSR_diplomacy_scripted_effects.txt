@@ -1122,7 +1122,7 @@ PUSSR_comecon_sov_update_effect = {
 }
 
 # SOV scope: the republic of Spain (the author, 21 and 22 December). Called when Spain accepts "Invitation to
-# Integration" (pussr.850.a) and every week.
+# Integration" (pussr.850.a) and every day.
 # 1) A Spain that accepted and is still our subject gets "Subvert Soviet Control" and "War of Independence" marked
 #    done without rewards: the game bypasses a focus only when its branch is reached, and a republic that did not
 #    take "Soviet Recovery Aid" in the civil war never reaches them.
@@ -1309,6 +1309,24 @@ PUSSR_ci_weekly_clocks_effect = {
 		PUSSR_comecon_refresh_effect = yes
 	}
 	PUSSR_comecon_sov_update_effect = yes
+}
+
+# SOV scope, every day after 107: a game where the Comecon was there before 23 December 2026 has no resource lines
+# yet: counted once, the next day. After the count both variables are not zero, so it does not run again
+PUSSR_comecon_catch_up_effect = {
+	if = {
+		limit = {
+			any_other_country = {
+				exists = yes
+				has_country_flag = PUSSR_ci_comecon
+				OR = {
+					check_variable = { PUSSR_ci_comecon_res = 0 }
+					SOV = { check_variable = { PUSSR_ci_comecon_export = 0 } }
+				}
+			}
+		}
+		PUSSR_ci_weekly_clocks_effect = yes
+	}
 }
 
 # COUNTRY scope: the days left of the clocks "60 days" of the decisions (the author, 9 December, 8-7): since the country
@@ -1826,16 +1844,20 @@ PUSSR_ci_integrate_nation_effect = {
 	clr_country_flag = PUSSR_ci_int_running
 }
 
-# COUNTRY scope, every day: a game started before 23 December 2026 keeps the vanilla trait of Gomulka in the save
-# (autonomy_gain 0.5); once he leads Poland it gives way to our copy (-0.5). Only he has soviet_thaw in the game
-# (the form of the vanilla SOV_scripted_effects.txt: has_country_leader_with_trait, then remove and add)
+# Every day (on_daily_SOV): a game started before 23 December 2026 keeps the vanilla trait of Gomulka in the save
+# (autonomy_gain 0.5); the day after he leads Poland it gives way to our copy (-0.5). Only he has soviet_thaw in
+# the game (the form of the vanilla SOV_scripted_effects.txt: has_country_leader_with_trait, remove and add)
 PUSSR_soviet_thaw_catch_up_effect = {
-	every_country = {
+	if = {
 		limit = {
-			original_tag = POL
-			has_country_leader_with_trait = soviet_thaw
+			POL = {
+				exists = yes
+				has_country_leader_with_trait = soviet_thaw
+			}
 		}
-		remove_country_leader_trait = soviet_thaw
-		add_country_leader_trait = PUSSR_soviet_thaw
+		POL = {
+			remove_country_leader_trait = soviet_thaw
+			add_country_leader_trait = PUSSR_soviet_thaw
+		}
 	}
 }

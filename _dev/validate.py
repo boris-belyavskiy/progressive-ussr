@@ -834,7 +834,7 @@ def check_start(mine, parsed, game):
         if f'PUSSR_{fid}' not in ST.START_1939_FOCUSES:
             err(f'start 1939: the focus PUSSR_{fid} must be done at the start (the author, 23 December)')
     for need in ('navy_experience = 25', 'name = ships_bonus', 'PUSSR_defence_reliability_ns',
-                 'set_country_flag = PUSSR_di_build_speed_given'):  # without the flag the weekly catch-up adds the speed twice
+                 'set_country_flag = PUSSR_di_build_speed_given'):  # without the flag the daily catch-up adds the speed twice
         if need not in sov:
             err(f'start 1939: PUSSR_start_1939_sov_effect lacks {need}')
     if 'type = land_facility level = 1 instant_build = yes province = 11375' not in hcode:
@@ -1704,6 +1704,11 @@ def main():
     check_topbar_button(parsed)
     check_bookmark(parsed, ours_f)
     check_start(mine, parsed, game)
+    # what a game in progress has to catch up with comes the next day, not in a week (the author, 23 December 2026)
+    for path in glob.glob(os.path.join(MOD, 'common', 'on_actions', 'PUSSR_*.txt')):
+        for block in re.findall(r'(?ms)^\ton_weekly\w* = \{.*?^\t\}', read(path)):
+            if '_catch_up_effect' in block:
+                err(f'{os.path.basename(path)}: a catch-up effect in on_weekly: it belongs to on_daily_SOV')
     check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
     check_trade_laws()
     check_approved_art()

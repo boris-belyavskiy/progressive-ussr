@@ -2,7 +2,7 @@
 # Progressive USSR - army direction: effects. All: COUNTRY scope (SOV).
 ###############################################################################
 
-# The bonus of the focus 65 for a game where it was done before 22 December 2026: set once (not added), weekly
+# The bonus of the focus 65 for a game where it was done before 22 December 2026: set once (not added), every day
 PUSSR_red_army_catch_up_effect = {
 	if = {
 		limit = { has_completed_focus = PUSSR_junior_officer_courses check_variable = { PUSSR_ra_leader_xp = 0 } }

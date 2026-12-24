@@ -21,6 +21,13 @@ on_actions = {
 				limit = { PUSSR_is_collective_opposition = yes }
 				PUSSR_recalculate_support_effect = yes
 			}
+		}
+	}
+
+	# What a game started before an update of the mod has to catch up with comes the next day (the author, 23 December
+	# 2026). Every effect here checks what is already given: a second call changes nothing
+	on_daily_SOV = {
+		effect = {
 			PUSSR_solidarity_catch_up_effect = yes
 			PUSSR_red_army_catch_up_effect = yes
 			PUSSR_defence_catch_up_effect = yes

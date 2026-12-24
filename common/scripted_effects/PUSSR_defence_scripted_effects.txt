@@ -321,7 +321,7 @@ PUSSR_gaz_transport_trait_effect = {
 	}
 }
 
-# COUNTRY scope, every week: the bonuses of 23 December 2026 for a game where the focus 41, 51 or 46 was done before
+# COUNTRY scope, every day: the bonuses of 23 December 2026 for a game where the focus 41, 51 or 46 was done before
 PUSSR_defence_catch_up_effect = {
 	if = {
 		limit = { has_completed_focus = PUSSR_defence_commissariat }
