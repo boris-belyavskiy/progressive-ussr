@@ -1,0 +1,52 @@
+# Progressive USSR - diplomacy direction: the pictures of the operations of the intelligence agency
+# (the author's pictures of 24.12.2026; textures made by _dev/make_icons.py from APPROVED_ART)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_PUSSR_operation_representation"
+		texturefile = "gfx/interface/operations/PUSSR_representation.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_operation_representation_map"
+		texturefile = "gfx/interface/operations/map/PUSSR_representation_map.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_phase_representation"
+		texturefile = "gfx/interface/operations/images/PUSSR_phase_representation.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_phase_representation_small"
+		texturefile = "gfx/interface/operations/phases_small/PUSSR_phase_representation_small.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_operation_corruption"
+		texturefile = "gfx/interface/operations/PUSSR_corruption.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_operation_corruption_map"
+		texturefile = "gfx/interface/operations/map/PUSSR_corruption_map.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_phase_corruption"
+		texturefile = "gfx/interface/operations/images/PUSSR_phase_corruption.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_phase_corruption_small"
+		texturefile = "gfx/interface/operations/phases_small/PUSSR_phase_corruption_small.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_operation_separatism"
+		texturefile = "gfx/interface/operations/PUSSR_separatism.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_operation_separatism_map"
+		texturefile = "gfx/interface/operations/map/PUSSR_separatism_map.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_phase_separatism"
+		texturefile = "gfx/interface/operations/images/PUSSR_phase_separatism.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_phase_separatism_small"
+		texturefile = "gfx/interface/operations/phases_small/PUSSR_phase_separatism_small.dds"
+	}
+}

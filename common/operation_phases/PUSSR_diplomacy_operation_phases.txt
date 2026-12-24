@@ -4,22 +4,22 @@ PUSSR_phase_representation = {
 	name = PUSSR_phase_representation
 	desc = PUSSR_phase_representation_desc
 	outcome = PUSSR_phase_representation_outcome
-	picture = "GFX_phase_lar_communist_uprising_organize_strikes"
-	icon = "GFX_phase_lar_communist_uprising_organize_strikes_small"
+	picture = "GFX_PUSSR_phase_representation"
+	icon = "GFX_PUSSR_phase_representation_small"
 }
 
 PUSSR_phase_corruption = {
 	name = PUSSR_phase_corruption
 	desc = PUSSR_phase_corruption_desc
 	outcome = PUSSR_phase_corruption_outcome
-	picture = "GFX_phase_lar_communist_uprising_infiltrate_civil_service"
-	icon = "GFX_phase_lar_communist_uprising_infiltrate_civil_service_small"
+	picture = "GFX_PUSSR_phase_corruption"
+	icon = "GFX_PUSSR_phase_corruption_small"
 }
 
 PUSSR_phase_separatism = {
 	name = PUSSR_phase_separatism
 	desc = PUSSR_phase_separatism_desc
 	outcome = PUSSR_phase_separatism_outcome
-	picture = "GFX_phase_lar_communist_uprising_organize_strikes"
-	icon = "GFX_phase_lar_communist_uprising_organize_strikes_small"
+	picture = "GFX_PUSSR_phase_separatism"
+	icon = "GFX_PUSSR_phase_separatism_small"
 }

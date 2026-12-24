@@ -1497,7 +1497,7 @@ def main():
                     if 'GFX_decision_' + v not in sprites:
                         err(f'decision icon missing: GFX_decision_{v} ({rel(p)}:{l})')
         for k, o, v, l in walk(tree):
-            if k in ('icon', 'picture', 'large', 'small') and isinstance(v, str):
+            if k in ('icon', 'picture', 'large', 'small', 'map_icon') and isinstance(v, str):
                 name = v.strip('"')
                 # Occupation laws can name a sprite and a one-based frame (occupation_laws.txt).
                 if k == 'icon' and rel(p).startswith('common/occupation_laws/'):

@@ -6,8 +6,8 @@
 ###############################################################################
 
 PUSSR_operation_representation = {
-	icon = GFX_operations_coup_government
-	map_icon = GFX_operations_coup_government_map
+	icon = GFX_PUSSR_operation_representation
+	map_icon = GFX_PUSSR_operation_representation_map
 	name = PUSSR_operation_representation
 	desc = PUSSR_operation_representation_desc
 	priority = 12
@@ -65,8 +65,8 @@ PUSSR_operation_representation = {
 }
 
 PUSSR_operation_corruption = {
-	icon = GFX_operations_infiltrate_civilian_govt
-	map_icon = GFX_operations_infiltrate_civilian_govt_map
+	icon = GFX_PUSSR_operation_corruption
+	map_icon = GFX_PUSSR_operation_corruption_map
 	name = PUSSR_operation_corruption
 	desc = PUSSR_operation_corruption_desc
 	priority = 11
@@ -124,8 +124,8 @@ PUSSR_operation_corruption = {
 }
 
 PUSSR_operation_separatism = {
-	icon = GFX_operations_boost_resistance
-	map_icon = GFX_operations_boost_resistance_map
+	icon = GFX_PUSSR_operation_separatism
+	map_icon = GFX_PUSSR_operation_separatism_map
 	name = PUSSR_operation_separatism
 	desc = PUSSR_operation_separatism_desc
 	priority = 10
