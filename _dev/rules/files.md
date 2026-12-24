@@ -50,6 +50,7 @@
   (описание фокуса выше и с прокруткой), `common/technologies/industry.txt` (технологии вкладки «Промышленность» дают
   прорыв нашей области; вкладка «Электроника» с 18.12.2026 ванильная), `interface/countrystateview.gfx` (полоса значков зданий с пятью нашими кадрами 32–36),
   `events/NSB_Soviet.txt` (одна строка: картинка события о начале паранойи Сталина на нашем пути),
+  `common/military_industrial_organization/organizations/SOV_organization.txt` (наша черта ГАЗа; `patch_sov_mio`, 23.12.2026),
   `common/bookmarks/the_gathering_storm.txt` (три фокуса СССР на экране выбора страны 1936 года; 11.12.2026),
   `common/bookmarks/blitzkrieg.txt` (экран 1939 года: три идеи и три фокуса СССР; 13.12.2026),
   `history/countries/SPR - Spain.txt` (в сценарии 1939 года гражданскую войну выигрывает республика; 13.12.2026),
