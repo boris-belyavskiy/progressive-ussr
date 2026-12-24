@@ -4070,7 +4070,7 @@ focus = {
 ### Slides "Ветка экономических фокусов - 2" and "- 3"
 ##############################################################################
 
-# Improve the Railway Network (35 days; the author, 18.12.2026) - the vanilla focus SOV_improve_railway_network without the vanilla war condition; skipped if that one is done
+# 134. Improve the Railway Network (35 days; the author, 18.12.2026) - the vanilla focus SOV_improve_railway_network without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_modernise_railways
 	icon = GFX_focus_PUSSR_modernise_railways
@@ -4146,7 +4146,7 @@ focus = {
 	}
 }
 
-# Steel Casting Industry (35 days; the author, 18.12.2026) - the vanilla focus SOV_steel_casting_industry without the vanilla war condition; skipped if that one is done
+# 135. Steel Casting Industry (35 days; the author, 18.12.2026) - the vanilla focus SOV_steel_casting_industry without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_steel_casting
 	icon = GFX_focus_PUSSR_steel_casting
@@ -4197,7 +4197,7 @@ focus = {
 	}
 }
 
-# Synthetic Rubber (35 days) - the vanilla focus SOV_synthetic_rubber without the vanilla war condition; skipped if that one is done
+# 136. Synthetic Rubber (35 days) - the vanilla focus SOV_synthetic_rubber without the vanilla war condition; skipped if that one is done
 focus = {
 	id = PUSSR_synthetic_rubber
 	icon = GFX_focus_PUSSR_synthetic_rubber
@@ -6378,7 +6378,7 @@ focus = {
 	}
 }
 
-# 15. Gender Equality (35 days)
+# 133. Gender Equality (35 days)
 focus = {
 	id = PUSSR_gender_equality
 	icon = GFX_focus_PUSSR_gender_equality

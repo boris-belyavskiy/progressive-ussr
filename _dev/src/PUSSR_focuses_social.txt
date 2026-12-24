@@ -39,7 +39,7 @@ focus = {
 	}
 }
 
-# 15. Gender Equality (35 days)
+# 133. Gender Equality (35 days)
 focus = {
 	id = PUSSR_gender_equality
 	icon = GFX_focus_PUSSR_gender_equality
