@@ -1,0 +1,225 @@
+# TEMPORARY scenario (never ships with the mod): the pack of 24 December 2026. The scenario of 1939, the AI plays the
+# USSR (our path: Stalin removed). Run: bash _dev/tests/run_test.sh ZZC LUX 4 150 1939
+# The lessons of the beaten countries: Britain is our puppet from the start (the catch up of a victory before the
+# update), Germany and the USA are annexed after a day of war (the study focus of the USA taken before: no second
+# line), Japan ends in a white peace (no victory). The anti-Stalinists: Flyg is hired as an advisor, then promoted
+# (+40, "Likes the USSR", not an advisor any more). The special forces on the button of pussr.500.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = { puppet = ENG }
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+
+			# ---- day 1
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 1 } }
+				set_country_flag = PUSSR_test_route
+				set_country_flag = PUSSR_test_ev500_s
+				if = {
+					limit = { has_country_flag = PUSSR_stalin_removed_flag has_focus_tree = PUSSR_focus_tree }
+					log = "PUSSRTEST ZZC ok: our path: Stalin removed, our focus tree"
+				}
+				else = {
+					log = "PUSSRTEST ERROR our path: Stalin removed, our focus tree: NOT true"
+				}
+				SWE = {
+					set_variable = { PUSSR_t_ca0 = modifier@communism_acceptance }
+					log = "PUSSRTEST ZZC Sweden before: communism acceptance [?PUSSR_t_ca0|1]"
+					set_politics = { ruling_party = communism elections_allowed = no }
+					promote_character = SWE_sven_linderot
+					activate_advisor = SWE_nils_flyg
+				}
+				complete_national_focus = PUSSR_study_american_experience
+				declare_war_on = { target = GER type = annex_everything }
+				declare_war_on = { target = USA type = annex_everything }
+				declare_war_on = { target = JAP type = annex_everything }
+			}
+
+			# ---- day 2: the probe of days_since_capitulated on a country that never capitulated
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 2 } }
+				if = {
+					limit = { JAP = { days_since_capitulated < 8 } }
+					log = "PUSSRTEST ERROR Japan never capitulated: days_since_capitulated < 8 is true"
+				}
+				else = { log = "PUSSRTEST ZZC ok: Japan never capitulated: days_since_capitulated < 8 is false" }
+				if = {
+					limit = { JAP = { days_since_capitulated < 10000 } }
+					log = "PUSSRTEST ERROR Japan never capitulated: days_since_capitulated < 10000 is true"
+				}
+				else = { log = "PUSSRTEST ZZC ok: Japan never capitulated: days_since_capitulated < 10000 is false" }
+			}
+
+			# ---- day 3: Flyg is an advisor only; the special forces
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 3 } }
+				SWE = {
+					set_variable = { PUSSR_t_ca = modifier@communism_acceptance }
+					set_temp_variable = { t_d = PUSSR_t_ca }
+					subtract_from_temp_variable = { t_d = PUSSR_t_ca0 }
+					if = {
+						limit = { SWE_nils_flyg = { is_hired_as_advisor = yes } NOT = { has_country_leader = { character = SWE_nils_flyg ruling_only = yes } } }
+						log = "PUSSRTEST ZZC ok: Flyg is an advisor, not the ruler"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Flyg is an advisor, not the ruler: NOT true"
+					}
+					log = "PUSSRTEST ZZC Flyg the advisor: communism acceptance [?PUSSR_t_ca|1] (change [?t_d|1], expected +20)"
+					if = {
+						limit = { check_variable = { t_d > 19.5 } check_variable = { t_d < 20.5 } }
+						log = "PUSSRTEST ZZC ok: the advisor gives +20"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the advisor gives +20: NOT true"
+					}
+				}
+				# the special forces: false until the four secondary land doctrines are taken
+				if = {
+					limit = { PUSSR_doctrine_choice_special_forces = yes }
+					log = "PUSSRTEST ZZC four secondary doctrines were already taken at the start (information)"
+				}
+				else = {
+					log = "PUSSRTEST ZZC ok: without the four secondary doctrines there is no offer of the special forces"
+				}
+				set_sub_doctrine = large_unit_tactics
+				set_sub_doctrine = field_engineering
+				set_sub_doctrine = armored_spearhead
+				set_sub_doctrine = deep_battle
+				if = {
+					limit = { PUSSR_doctrine_choice_special_forces = yes }
+					log = "PUSSRTEST ZZC ok: the four secondary doctrines: the special forces are offered"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the four secondary doctrines: the special forces are offered: NOT true"
+				}
+				if = { limit = { has_doctrine = mass_assault } log = "PUSSRTEST ZZC the main doctrine: Mass Assault" }
+				else = { log = "PUSSRTEST ZZC the main doctrine is not Mass Assault" }
+				PUSSR_doctrine_choice_special_forces_effect = yes
+				log = "PUSSRTEST ZZC the discount of the special forces doctrine [?t_free|3] (1 and the penalty of the day)"
+				if = {
+					limit = { check_variable = { t_free > 0.999 } }
+					log = "PUSSRTEST ZZC ok: the discount is at least 100%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the discount is at least 100%: NOT true"
+				}
+				country_event = { id = pussr.500 }
+			}
+
+			# ---- day 3: the countries are annexed, Japan makes a white peace
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 4 } }
+				annex_country = { target = GER transfer_troops = no }
+				annex_country = { target = USA transfer_troops = no }
+				white_peace = JAP
+				SWE = { promote_character = SWE_nils_flyg }
+			}
+
+			# ---- day 8: the victories are counted, the focuses done, the events still to come
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 8 } }
+				if = {
+					limit = { has_country_flag = PUSSR_victory_british has_country_flag = PUSSR_victory_german has_country_flag = PUSSR_victory_american }
+					log = "PUSSRTEST ZZC ok: the victories over Britain, Germany and the USA are counted"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the victories over Britain, Germany and the USA are counted: NOT true"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_victory_japanese } NOT = { has_completed_focus = PUSSR_study_japanese_experience } }
+					log = "PUSSRTEST ZZC ok: a white peace with Japan is no victory"
+				}
+				else = {
+					log = "PUSSRTEST ERROR a white peace with Japan is no victory: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = PUSSR_study_british_experience has_completed_focus = PUSSR_study_german_experience }
+					log = "PUSSRTEST ZZC ok: the study focuses of Britain and Germany are done"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the study focuses of Britain and Germany are done: NOT true"
+				}
+				if = {
+					limit = { has_country_flag = PUSSR_exercise_british_by_war has_country_flag = PUSSR_exercise_german_by_war has_country_flag = PUSSR_exercise_american_by_war }
+					log = "PUSSRTEST ZZC ok: the exercises are left to the events after the war"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the exercises are left to the events after the war: NOT true"
+				}
+				if = {
+					limit = { NOT = { has_country_flag = PUSSR_exercise_german_done } }
+					log = "PUSSRTEST ZZC ok: 4 days after the victory the event has not come yet"
+				}
+				else = {
+					log = "PUSSRTEST ERROR 4 days after the victory the event has not come yet: NOT true"
+				}
+				SWE = {
+					set_variable = { PUSSR_t_ca = modifier@communism_acceptance }
+					log = "PUSSRTEST ZZC Flyg the ruler: communism acceptance [?PUSSR_t_ca|1] (expected 40)"
+					if = {
+						limit = { has_country_leader = { character = SWE_nils_flyg ruling_only = yes } }
+						log = "PUSSRTEST ZZC ok: Flyg rules Sweden"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Flyg rules Sweden: NOT true"
+					}
+					if = {
+						limit = { has_country_leader_with_trait = PUSSR_anti_stalinist_marxist has_country_leader_with_trait = PUSSR_likes_soviet NOT = { has_country_leader_with_trait = dislikes_soviet } NOT = { has_country_leader_with_trait = anti_stalinist_marxist } }
+						log = "PUSSRTEST ZZC ok: Flyg: our anti-Stalinist and Likes the USSR instead of the vanilla traits"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Flyg: our anti-Stalinist and Likes the USSR instead of the vanilla traits: NOT true"
+					}
+					if = {
+						limit = { SWE_nils_flyg = { is_hired_as_advisor = no } }
+						log = "PUSSRTEST ZZC ok: Flyg the ruler is not an advisor as well"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Flyg the ruler is not an advisor as well: NOT true"
+					}
+					if = {
+						limit = { check_variable = { PUSSR_t_ca > 39.5 } check_variable = { PUSSR_t_ca < 40.5 } }
+						log = "PUSSRTEST ZZC ok: Flyg the ruler: communism acceptance +40"
+					}
+					else = {
+						log = "PUSSRTEST ERROR Flyg the ruler: communism acceptance +40: NOT true"
+					}
+				}
+			}
+
+			# ---- day 14: the events came, each line once
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 14 } }
+				if = {
+					limit = { has_country_flag = PUSSR_exercise_british_done has_country_flag = PUSSR_exercise_german_done has_country_flag = PUSSR_exercise_american_done NOT = { has_country_flag = PUSSR_exercise_japanese_done } }
+					log = "PUSSRTEST ZZC ok: the events after the war gave the exercises of Britain, Germany and the USA"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the events after the war gave the exercises of Britain, Germany and the USA: NOT true"
+				}
+				log = "PUSSRTEST ZZC lessons: planning [?PUSSR_low_planning|3], supply [?PUSSR_low_supply|3], organisation [?PUSSR_low_org|3], recovery [?PUSSR_low_recovery|3], planning speed [?PUSSR_low_planning_speed|3], breakthrough [?PUSSR_low_breakthrough|3], reinforce [?PUSSR_low_reinforce|3]"
+				if = {
+					limit = {
+						check_variable = { PUSSR_low_planning > 0.099 } check_variable = { PUSSR_low_planning < 0.101 }
+						check_variable = { PUSSR_low_supply > -0.101 } check_variable = { PUSSR_low_supply < -0.099 }
+						check_variable = { PUSSR_low_org > 0.049 } check_variable = { PUSSR_low_org < 0.051 }
+						check_variable = { PUSSR_low_recovery < 0.001 }
+						check_variable = { PUSSR_low_planning_speed > 0.099 } check_variable = { PUSSR_low_planning_speed < 0.101 }
+						check_variable = { PUSSR_low_breakthrough > 0.099 } check_variable = { PUSSR_low_breakthrough < 0.101 }
+						has_idea = PUSSR_exercise_american_ns
+					}
+					log = "PUSSRTEST ZZC ok: every line of Lessons of War once"
+				}
+				else = {
+					log = "PUSSRTEST ERROR every line of Lessons of War once: NOT true"
+				}
+				log = "PUSSRTEST ZZC done"
+			}
+		}
+	}
+}

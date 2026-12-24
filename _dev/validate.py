@@ -2003,6 +2003,11 @@ def main():
         for k, o, v, l in walk(parse(read(src))):
             if k == 'num_of_factories':
                 err(f'num_of_factories counts trade, use num_of_owned_factories ({rel(src)}:{l})')
+    # is_in_peace_conference answers neither yes nor no (test run ZZC, 24.12.2026), vanilla never asks it
+    for src in (glob.glob(os.path.join(MOD, 'common', '**', 'PUSSR_*.txt'), recursive=True)
+                + glob.glob(os.path.join(MOD, 'events', 'PUSSR_*.txt'))):
+        if re.search(r'(?m)^[^#\n]*\bis_in_peace_conference\b', read(src)):
+            err(f'is_in_peace_conference never answers, do not use it ({rel(src)})')
     # the pairs that exclude each other in vanilla (air: 85/86, navy: 97/98) are not mutually exclusive here: the exclusion
     # is a condition of the focus, and the decision "Diversify ..." lifts it (the design document "Авиационные и морские
     # фокусы и решения", 1-2; the game cannot make an exclusion conditional)

@@ -255,10 +255,11 @@ PUSSR_exercise_japanese_result_effect = {
 # The lessons of the beaten countries (the author, 24 December 2026): the Soviet Union beat Britain, the USA, Germany
 # or Japan in a war - after the peace the study focus of that country is completed, and 7 days later the event
 # pussr.505-508 gives what its exercises give. Every day (on_daily_SOV):
-#   watch    - while we are at war with the country, we remember it and whether it has capitulated; the war is over and
-#              no peace conference runs: it was a victory if the country had capitulated or is gone (a white peace is not)
+#   watch    - while we are at war with the country, we remember it, whether it has capitulated and how many states it
+#              owns; when the war is over it was a victory if the country had capitulated, is gone, is our subject or has
+#              lost states (a white peace changes nothing of this; is_in_peace_conference answers nothing, run ZZC)
 #   catch up - once, for a game in which the victory came before this update: the country is our subject, or it has
-#              capitulated or is gone and we or our subjects own its core (the author: count them)
+#              once capitulated or is gone and we or our subjects own its core (the author: count them)
 #   grant    - on our path with our focus tree (a victory before the hero takes power waits); once
 ###############################################################################
 PUSSR_victory_lessons_effect = {
@@ -290,7 +291,7 @@ PUSSR_victory_catch_up_british_effect = {
 			OR = {
 				AND = { country_exists = ENG ENG = { is_subject_of = SOV } }
 				AND = {
-					OR = { NOT = { country_exists = ENG } ENG = { has_capitulated = yes } }
+					OR = { NOT = { country_exists = ENG } ENG = { days_since_capitulated < 10000 } }
 					any_state = { is_core_of = ENG OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
 				}
 			}
@@ -305,7 +306,7 @@ PUSSR_victory_catch_up_american_effect = {
 			OR = {
 				AND = { country_exists = USA USA = { is_subject_of = SOV } }
 				AND = {
-					OR = { NOT = { country_exists = USA } USA = { has_capitulated = yes } }
+					OR = { NOT = { country_exists = USA } USA = { days_since_capitulated < 10000 } }
 					any_state = { is_core_of = USA OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
 				}
 			}
@@ -320,7 +321,7 @@ PUSSR_victory_catch_up_german_effect = {
 			OR = {
 				AND = { country_exists = GER GER = { is_subject_of = SOV } }
 				AND = {
-					OR = { NOT = { country_exists = GER } GER = { has_capitulated = yes } }
+					OR = { NOT = { country_exists = GER } GER = { days_since_capitulated < 10000 } }
 					any_state = { is_core_of = GER OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
 				}
 			}
@@ -335,7 +336,7 @@ PUSSR_victory_catch_up_japanese_effect = {
 			OR = {
 				AND = { country_exists = JAP JAP = { is_subject_of = SOV } }
 				AND = {
-					OR = { NOT = { country_exists = JAP } JAP = { has_capitulated = yes } }
+					OR = { NOT = { country_exists = JAP } JAP = { days_since_capitulated < 10000 } }
 					any_state = { is_core_of = JAP OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
 				}
 			}
@@ -350,26 +351,30 @@ PUSSR_victory_watch_british_effect = {
 		if = {
 			limit = { has_war_with = ENG }
 			set_country_flag = PUSSR_fought_british
+			set_variable = { PUSSR_states_british = ENG.num_owned_states }
 			if = {
 				limit = { ENG = { has_capitulated = yes } }
 				set_country_flag = PUSSR_beaten_british
 			}
 			else = { clr_country_flag = PUSSR_beaten_british }
 		}
-		else_if = {
-			limit = { has_country_flag = PUSSR_fought_british is_in_peace_conference = no }
+		else_if = { # the war is over: a treaty, an annexation or a white peace
+			limit = { has_country_flag = PUSSR_fought_british }
 			if = {
 				limit = {
 					OR = {
 						has_country_flag = PUSSR_beaten_british
 						NOT = { country_exists = ENG }
+						ENG = { is_subject_of = SOV }
 						ENG = { days_since_capitulated < 8 }
+						check_variable = { ENG.num_owned_states < PUSSR_states_british }
 					}
 				}
 				set_country_flag = PUSSR_victory_british
 			}
 			clr_country_flag = PUSSR_fought_british
 			clr_country_flag = PUSSR_beaten_british
+			clear_variable = PUSSR_states_british
 		}
 	}
 }
@@ -379,26 +384,30 @@ PUSSR_victory_watch_american_effect = {
 		if = {
 			limit = { has_war_with = USA }
 			set_country_flag = PUSSR_fought_american
+			set_variable = { PUSSR_states_american = USA.num_owned_states }
 			if = {
 				limit = { USA = { has_capitulated = yes } }
 				set_country_flag = PUSSR_beaten_american
 			}
 			else = { clr_country_flag = PUSSR_beaten_american }
 		}
-		else_if = {
-			limit = { has_country_flag = PUSSR_fought_american is_in_peace_conference = no }
+		else_if = { # the war is over: a treaty, an annexation or a white peace
+			limit = { has_country_flag = PUSSR_fought_american }
 			if = {
 				limit = {
 					OR = {
 						has_country_flag = PUSSR_beaten_american
 						NOT = { country_exists = USA }
+						USA = { is_subject_of = SOV }
 						USA = { days_since_capitulated < 8 }
+						check_variable = { USA.num_owned_states < PUSSR_states_american }
 					}
 				}
 				set_country_flag = PUSSR_victory_american
 			}
 			clr_country_flag = PUSSR_fought_american
 			clr_country_flag = PUSSR_beaten_american
+			clear_variable = PUSSR_states_american
 		}
 	}
 }
@@ -408,26 +417,30 @@ PUSSR_victory_watch_german_effect = {
 		if = {
 			limit = { has_war_with = GER }
 			set_country_flag = PUSSR_fought_german
+			set_variable = { PUSSR_states_german = GER.num_owned_states }
 			if = {
 				limit = { GER = { has_capitulated = yes } }
 				set_country_flag = PUSSR_beaten_german
 			}
 			else = { clr_country_flag = PUSSR_beaten_german }
 		}
-		else_if = {
-			limit = { has_country_flag = PUSSR_fought_german is_in_peace_conference = no }
+		else_if = { # the war is over: a treaty, an annexation or a white peace
+			limit = { has_country_flag = PUSSR_fought_german }
 			if = {
 				limit = {
 					OR = {
 						has_country_flag = PUSSR_beaten_german
 						NOT = { country_exists = GER }
+						GER = { is_subject_of = SOV }
 						GER = { days_since_capitulated < 8 }
+						check_variable = { GER.num_owned_states < PUSSR_states_german }
 					}
 				}
 				set_country_flag = PUSSR_victory_german
 			}
 			clr_country_flag = PUSSR_fought_german
 			clr_country_flag = PUSSR_beaten_german
+			clear_variable = PUSSR_states_german
 		}
 	}
 }
@@ -437,26 +450,30 @@ PUSSR_victory_watch_japanese_effect = {
 		if = {
 			limit = { has_war_with = JAP }
 			set_country_flag = PUSSR_fought_japanese
+			set_variable = { PUSSR_states_japanese = JAP.num_owned_states }
 			if = {
 				limit = { JAP = { has_capitulated = yes } }
 				set_country_flag = PUSSR_beaten_japanese
 			}
 			else = { clr_country_flag = PUSSR_beaten_japanese }
 		}
-		else_if = {
-			limit = { has_country_flag = PUSSR_fought_japanese is_in_peace_conference = no }
+		else_if = { # the war is over: a treaty, an annexation or a white peace
+			limit = { has_country_flag = PUSSR_fought_japanese }
 			if = {
 				limit = {
 					OR = {
 						has_country_flag = PUSSR_beaten_japanese
 						NOT = { country_exists = JAP }
+						JAP = { is_subject_of = SOV }
 						JAP = { days_since_capitulated < 8 }
+						check_variable = { JAP.num_owned_states < PUSSR_states_japanese }
 					}
 				}
 				set_country_flag = PUSSR_victory_japanese
 			}
 			clr_country_flag = PUSSR_fought_japanese
 			clr_country_flag = PUSSR_beaten_japanese
+			clear_variable = PUSSR_states_japanese
 		}
 	}
 }
