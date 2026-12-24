@@ -444,6 +444,7 @@ SECTIONS = [
         ('PUSSR_ci_sovietise_economy_desc',
          'Мы гармонизируем экономические законы §Y[FROM.GetNameRuGen]§! с общесоюзными.',
          'We will harmonize the economic laws of §Y[FROM.GetNameDef]§! with those of the Union.'),
+        ('PUSSR_soviet_thaw', '$soviet_thaw$', '$soviet_thaw$'),  # the trait of Gomulka (the author, 23 December)
         ('PUSSR_comecon_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_comecon_subject_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_comecon_sov_dynamic_modifier', 'СЭВ', 'COMECON'),

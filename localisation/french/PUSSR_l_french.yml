@@ -1169,6 +1169,7 @@
  PUSSR_ci_invite_integration_desc:0 "Nous ouvrons des négociations avec §Y[FROM.GetNameDef]§! sur [FROM.GetSonLeurNP] entrée dans l'URSS, pour l'instant comme membre associé."
  PUSSR_ci_sovietise_economy:0 "Soviétiser l'économie"
  PUSSR_ci_sovietise_economy_desc:0 "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ PUSSR_soviet_thaw:0 "$soviet_thaw$"
  PUSSR_comecon_dynamic_modifier:0 "Comecom"
  PUSSR_comecon_subject_dynamic_modifier:0 "Comecom"
  PUSSR_comecon_sov_dynamic_modifier:0 "Comecom"

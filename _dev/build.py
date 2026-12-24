@@ -28,6 +28,8 @@ HOI4 can only override whole files, so these vanilla files are regenerated from 
   common/characters/SOV.txt
       vanilla + our focus 12 makes Stalin's opponents (the exile groups and Trotsky) available as advisors,
                 and our "Plan of Socialist Development" makes Kaganovich available
+  common/characters/POL.txt
+      vanilla + Gomulka carries our copy of the trait soviet_thaw (autonomy gain -0.5)
   interface/countryconstructionsview.gui
       vanilla + the headers of the building groups stand in the middle of their plates (two lines in Russian)
   interface/nationalfocusview.gui
@@ -1162,6 +1164,16 @@ def patch_sov_mio(text, ver):
              '\t\tproduction_bonus = {\n\t\t\tproduction_resource_need_factor = -0.1\n\t\t}\n\t}\n\n')
     at = head[0].start()
     return VANILLA_HEADER.format(ver=ver) + text[:at] + trait + text[at:]
+
+
+def patch_characters_pol(text, ver):
+    """Gomulka gets our copy of the trait soviet_thaw: autonomy_gain -0.5 (the author, 23 December 2026). Only he
+    carries the vanilla trait; common/country_leader/PUSSR_diplomacy_traits.txt holds the copy."""
+    found = list(re.finditer(r'(?ms)^\tPOL_wladyslaw_gomulka = \{(?:(?!^\t\}).)*?traits = \{ (soviet_thaw) \}', text))
+    if len(found) != 1 or text.count('soviet_thaw') != 1:
+        raise SystemExit('characters/POL.txt: the trait soviet_thaw of Gomulka not as expected - vanilla changed?')
+    start, end = found[0].span(1)
+    return VANILLA_HEADER.format(ver=ver) + text[:start] + 'PUSSR_soviet_thaw' + text[end:]
 
 
 def patch_nsb_soviet_scripted_loc(text, ver):
@@ -2342,6 +2354,7 @@ def main():
         ('history/countries/LIT - Lithuania.txt', lambda t: patch_history_baltic(t, ver, 'LIT')),
         ('interface/nationalfocusview.gui', lambda t: patch_focus_gui(t, ver)),
         ('common/characters/SOV.txt', lambda t: patch_characters(t, ver)),
+        ('common/characters/POL.txt', lambda t: patch_characters_pol(t, ver)),
         ('interface/countryconstructionsview.gui', lambda t: patch_construction_gui(t, ver)),
         ('common/decisions/SOV.txt', lambda t: patch_decisions_sov(t, ver)),
         ('common/decisions/categories/SOV_decision_categories.txt', lambda t: patch_sov_decision_categories(t, ver)),

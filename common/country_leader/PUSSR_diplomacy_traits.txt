@@ -1,0 +1,14 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: traits of country leaders.
+# PUSSR_soviet_thaw: the vanilla soviet_thaw (00_traits.txt) with autonomy_gain -0.5 instead of 0.5 (the author,
+# 23 December 2026). Only Gomulka carries it: _dev/build.py patch_characters_pol gives it to him.
+###############################################################################
+leader_traits = {
+
+	PUSSR_soviet_thaw = {
+		random = no
+		sprite = 13
+		drift_defence_factor = 0.15
+		autonomy_gain = -0.5
+	}
+}

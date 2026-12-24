@@ -1169,6 +1169,7 @@
  PUSSR_ci_invite_integration_desc:0 "Rozpoczynamy rozmowy z państwem §Y[FROM.GetNameDef]§! w sprawie wejścia w skład ZSRR, na razie na prawach członka stowarzyszonego."
  PUSSR_ci_sovietise_economy:0 "Sowietyzacja gospodarki"
  PUSSR_ci_sovietise_economy_desc:0 "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ PUSSR_soviet_thaw:0 "$soviet_thaw$"
  PUSSR_comecon_dynamic_modifier:0 "RWPG"
  PUSSR_comecon_subject_dynamic_modifier:0 "RWPG"
  PUSSR_comecon_sov_dynamic_modifier:0 "RWPG"

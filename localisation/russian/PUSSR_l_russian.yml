@@ -1169,6 +1169,7 @@
  PUSSR_ci_invite_integration_desc:0 "Мы начинаем переговоры с §Y[FROM.GetNameRuInst]§! о вступлении в СССР, пока на правах ассоциированного члена."
  PUSSR_ci_sovietise_economy:0 "Советизировать экономику"
  PUSSR_ci_sovietise_economy_desc:0 "Мы гармонизируем экономические законы §Y[FROM.GetNameRuGen]§! с общесоюзными."
+ PUSSR_soviet_thaw:0 "$soviet_thaw$"
  PUSSR_comecon_dynamic_modifier:0 "СЭВ"
  PUSSR_comecon_subject_dynamic_modifier:0 "СЭВ"
  PUSSR_comecon_sov_dynamic_modifier:0 "СЭВ"
