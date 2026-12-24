@@ -1934,6 +1934,7 @@ focus = {
 		custom_effect_tooltip = PUSSR_defence_commissariat_tt
 		hidden_effect = {
 			PUSSR_defence_takeover_effect = yes
+			PUSSR_defence_build_speed_effect = yes
 			add_to_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.05 }
 			force_update_dynamic_modifier = yes
 		}
@@ -2174,6 +2175,13 @@ focus = {
 				bonus = 0.5
 				uses = 2
 				category = support_tech
+			}
+		}
+		if = { # the trait of GAZ (the author, 23 December 2026)
+			limit = { has_dlc = "Arms Against Tyranny" }
+			custom_effect_tooltip = PUSSR_gaz_trait_tt
+			hidden_effect = {
+				PUSSR_gaz_transport_trait_effect = yes
 			}
 		}
 	}
@@ -2716,6 +2724,11 @@ focus = {
 	completion_reward = {
 		hidden_effect = {
 			complete_national_focus = SOV_merge_tank_and_materiel_plants
+		}
+		custom_effect_tooltip = PUSSR_defence_transport_cost_tt # the author, 23 December 2026
+		hidden_effect = {
+			add_ideas = PUSSR_defence_transport_cost_ns
+			PUSSR_defence_spirit_sync_effect = yes
 		}
 		effect_tooltip = {
 			if = {

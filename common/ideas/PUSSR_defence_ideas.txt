@@ -3,9 +3,11 @@
 # A dynamic modifier cannot give bonuses to equipment (reliability, production cost of tanks): as the vanilla
 # "Red Fleet" does (SOV_red_fleet_surface_bonus_1 in common/ideas/SOV.txt, hidden_ideas), the focus puts a hidden
 # idea in place and the spirit "Defence Industry" shows the line as text (custom_modifier_tooltip,
-# PUSSR_GetDefenceEquipmentLines in common/scripted_localisation/PUSSR_defence_scripted_loc.txt).
+# PUSSR_GetDefence...Line in common/scripted_localisation/PUSSR_defence_scripted_loc.txt).
 #   focus 72 (Signals and Supply)       PUSSR_defence_reliability_ns: reliability +5% of tanks and trucks
 #   focus 45 (Superior War Machines)    PUSSR_defence_tank_cost_ns: production cost of tanks -10%
+#   focus 51 (Merge Plants)             PUSSR_defence_transport_cost_ns: production cost of trucks, armored cars and
+#                                       mechanized equipment -10% (the author, 23 December)
 ###############################################################################
 ideas = {
 	hidden_ideas = {
@@ -49,6 +51,33 @@ ideas = {
 
 			equipment_bonus = {
 				armor = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			}
+		}
+
+		PUSSR_defence_transport_cost_ns = {
+			removal_cost = -1
+
+			allowed = {
+				always = no # added by the focus
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				armored_car_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				mechanized_equipment = {
 					build_cost_ic = -0.1
 					instant = yes
 				}

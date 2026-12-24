@@ -1142,6 +1142,28 @@ def patch_dynamic_modifiers(text, ver):
     return VANILLA_HEADER.format(ver=ver) + text
 
 
+def patch_sov_mio(text, ver):
+    """Our trait of GAZ (the author, 23 December 2026): the focus "The Means to Wage War" completes it
+    (PUSSR_gaz_transport_trait_effect), production resource need -10% of trucks and mechanized equipment. It stands in
+    the tree of the designer above the vanilla merge trait of GAZ (@materiel_1: x=9 y=2)."""
+    head = list(re.finditer(r'(?m)^\tadd_trait = \{[ \t]*\n\t\ttoken = SOV_mio_trait_merge_automobile_tool_plant\b', text))
+    if len(head) != 1:
+        raise SystemExit(f'SOV_organization.txt: the merge trait of GAZ found {len(head)} times - vanilla changed?')
+    trait = ('\tadd_trait = { # PUSSR: completed by our focus "The Means to Wage War"\n'
+             '\t\ttoken = PUSSR_mio_trait_transport_resources\n'
+             '\t\tname = PUSSR_mio_trait_transport_resources\n'
+             '\t\ticon = GFX_generic_mio_trait_icon_resources\n'
+             '\t\tspecial_trait_background = yes\n\n'
+             '\t\tposition = { x=9 y=1 }\n'
+             '\t\tlimit_to_equipment_type = { motorized_equipment mechanized_equipment }\n\n'
+             '\t\tvisible = {\n\t\t\tFROM = {\n\t\t\t\toriginal_tag = SOV\n'
+             '\t\t\t\thas_country_flag = PUSSR_stalin_removed_flag\n\t\t\t}\n\t\t}\n\n'
+             '\t\tavailable = {\n\t\t\tFROM = { has_completed_focus = PUSSR_means_to_wage_war }\n\t\t}\n\n'
+             '\t\tproduction_bonus = {\n\t\t\tproduction_resource_need_factor = -0.1\n\t\t}\n\t}\n\n')
+    at = head[0].start()
+    return VANILLA_HEADER.format(ver=ver) + text[:at] + trait + text[at:]
+
+
 def patch_nsb_soviet_scripted_loc(text, ver):
     for name, rows in SLOT_TEXTS.items():
         found = list(re.finditer(r'(?m)^\tname = %s\b[^\n]*\n' % name, text))
@@ -2320,6 +2342,8 @@ def main():
         ('interface/special_projects/facility_roster.gui', lambda t: patch_facility_roster_gui(t, ver)),
         ('common/ideas/SOV.txt', lambda t: patch_ideas_sov(t, ver)),
         ('common/ideas/_economic.txt', lambda t: patch_trade_laws(t, ver)),
+        ('common/military_industrial_organization/organizations/SOV_organization.txt',
+         lambda t: patch_sov_mio(t, ver)),
         ('common/dynamic_modifiers/0_dynamic_modifiers.txt', lambda t: patch_dynamic_modifiers(t, ver)),
         ('common/technologies/industry.txt', lambda t: patch_technologies(t, ver, 'industry.txt')),
         ('interface/countrystateview.gfx', lambda t: patch_state_view_gfx(t, ver)),

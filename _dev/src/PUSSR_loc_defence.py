@@ -10,9 +10,11 @@ SECTIONS = [
         ('PUSSR_defence_commissariat_desc', '$SOV_found_the_pcdi_desc$', '$SOV_found_the_pcdi_desc$'),
         ('PUSSR_defence_commissariat_tt',
          'Добавляется §Y$SOV_defense_industry_dynamic_modifier$§!, что даст (£PUSSR_prod_eff_ret сохранение '
-         'эффективности производства: §G+5%§!) \n\n',
+         'эффективности производства: §G+5%§!) \n'
+         '$modifier_production_speed_anti_air_building_factor$: §G+10%§!\n$modifier_production_speed_radar_station_factor$: §G+10%§!\n$modifier_production_speed_air_base_factor$: §G+10%§!\n$modifier_production_speed_bunker_factor$: §G+10%§!\n$modifier_production_speed_coastal_bunker_factor$: §G+10%§!\n\n',
          'Add §Y$SOV_defense_industry_dynamic_modifier$§!, which grants (£PUSSR_prod_eff_ret Production Efficiency '
-         'Retention: §G+5%§!) \n\n'),
+         'Retention: §G+5%§!) \n'
+         '$modifier_production_speed_anti_air_building_factor$: §G+10%§!\n$modifier_production_speed_radar_station_factor$: §G+10%§!\n$modifier_production_speed_air_base_factor$: §G+10%§!\n$modifier_production_speed_bunker_factor$: §G+10%§!\n$modifier_production_speed_coastal_bunker_factor$: §G+10%§!\n\n'),
         ('PUSSR_signals_supply_directorate', 'Главк Связи и Снабжения', 'Main Directorate of Signals and Supply'),
         ('PUSSR_signals_supply_directorate_desc',
          'Лучшие танки и пушки бесполезны, если к ним не доходят снаряды, бензин и приказы. Мы создадим единое '
@@ -49,6 +51,18 @@ SECTIONS = [
         ('PUSSR_defence_tank_cost_tt',
          '$SOV_modify_defense_industry_ns_intro$ \n$PUSSR_defence_line_tank_cost$\n',
          '$SOV_modify_defense_industry_ns_intro$ \n$PUSSR_defence_line_tank_cost$\n'),
+        # focus 51: the production cost of the transport (the author, 23 December)
+        ('PUSSR_defence_transport_cost_tt',
+         '$SOV_modify_defense_industry_ns_intro$ \n$PUSSR_defence_line_transport_cost$\n',
+         '$SOV_modify_defense_industry_ns_intro$ \n$PUSSR_defence_line_transport_cost$\n'),
+        # focus 46: the trait of GAZ (the author, 23 December: the tooltip speaks of GAZ, not of the spirit)
+        ('PUSSR_gaz_trait_tt',
+         '§Y$SOV_gaz_organization$§! получает новую черту §Y$PUSSR_mio_trait_transport_resources$§!:\n'
+         '$BONUS_PRODUCTION_RESOURCE_NEED_FACTOR$ для грузовиков и бронетранспортёров: §G-10%§!\n',
+         '§Y$SOV_gaz_organization$§! gains the new trait §Y$PUSSR_mio_trait_transport_resources$§!:\n'
+         '$BONUS_PRODUCTION_RESOURCE_NEED_FACTOR$ of trucks and mechanized equipment: §G-10%§!\n'),
+        ('PUSSR_mio_trait_transport_resources', 'Экономия сырья на транспорте',
+         'Resource-Saving Transport Production'),
         ('PUSSR_means_to_wage_war', '$SOV_the_means_to_wage_war$', '$SOV_the_means_to_wage_war$'),
         ('PUSSR_means_to_wage_war_desc', '$SOV_the_means_to_wage_war_desc$', '$SOV_the_means_to_wage_war_desc$'),
         ('PUSSR_experts_in_camouflage', '$SOV_experts_in_camouflage$', '$SOV_experts_in_camouflage$'),
@@ -152,17 +166,19 @@ SECTIONS = [
          '$SOV_defense_industry_dynamic_modifier$'),
         ('PUSSR_defence_industry_eq_dynamic_modifier', '$SOV_defense_industry_dynamic_modifier$',
          '$SOV_defense_industry_dynamic_modifier$'),
-        # the equipment lines of the spirit (the hidden ideas): [SOV.PUSSR_GetDefenceEquipmentLines]
-        ('PUSSR_defence_equipment_tt', '[SOV.PUSSR_GetDefenceEquipmentLines]', '[SOV.PUSSR_GetDefenceEquipmentLines]'),
+        # the equipment lines of the spirit (the hidden ideas), PUSSR_defence_scripted_loc.txt
+        ('PUSSR_defence_equipment_tt',
+         '[SOV.PUSSR_GetDefenceReliabilityLine][SOV.PUSSR_GetDefenceBreak1][SOV.PUSSR_GetDefenceTankLine][SOV.PUSSR_GetDefenceBreak2][SOV.PUSSR_GetDefenceTransportLine]',
+         '[SOV.PUSSR_GetDefenceReliabilityLine][SOV.PUSSR_GetDefenceBreak1][SOV.PUSSR_GetDefenceTankLine][SOV.PUSSR_GetDefenceBreak2][SOV.PUSSR_GetDefenceTransportLine]'),
         ('PUSSR_defence_line_reliability', 'Надёжность бронетехники и автотранспорта: §G+5%§!',
          'Reliability of armor and trucks: §G+5%§!'),
         ('PUSSR_defence_line_tank_cost', 'Стоимость производства танков: §G-10%§!',
          'Tank production cost: §G-10%§!'),
-        ('PUSSR_defence_lines_both', '$PUSSR_defence_line_reliability$\n$PUSSR_defence_line_tank_cost$',
-         '$PUSSR_defence_line_reliability$\n$PUSSR_defence_line_tank_cost$'),
-        ('PUSSR_defence_lines_reliability', '$PUSSR_defence_line_reliability$',
-         '$PUSSR_defence_line_reliability$'),
-        ('PUSSR_defence_lines_tank_cost', '$PUSSR_defence_line_tank_cost$', '$PUSSR_defence_line_tank_cost$'),
+        ('PUSSR_defence_line_transport_cost',
+         'Стоимость производства грузовиков, бронемашин и бронетранспортёров: §G-10%§!',
+         'Production cost of trucks, armored cars and mechanized equipment: §G-10%§!'),
+        ('PUSSR_defence_line_none', '', ''),
+        ('PUSSR_defence_line_break', '\n', '\n'),
         # hidden ideas: the texts are never shown, validate.py asks for them
         ('PUSSR_defence_reliability_ns', 'Надёжность техники оборонпрома', 'Defense '
                                                                                                        'industry: '
@@ -174,5 +190,9 @@ SECTIONS = [
                                                                                                  'cost'),
         ('PUSSR_defence_tank_cost_ns_desc', 'Скрытый дух: стоимость производства танков.',
          'Hidden spirit: production cost of tanks.'),
+        ('PUSSR_defence_transport_cost_ns', 'Стоимость транспорта оборонпрома',
+         'Defense industry: transport cost'),
+        ('PUSSR_defence_transport_cost_ns_desc', 'Скрытый дух: стоимость производства транспорта.',
+         'Hidden spirit: production cost of transport.'),
     ]),
 ]

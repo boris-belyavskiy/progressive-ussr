@@ -1,24 +1,68 @@
 ###############################################################################
 # Progressive USSR - defence industry direction: scripted localisation. COUNTRY scope, called with the tag:
-# [SOV.PUSSR_GetDefenceEquipmentLines]. The lines of the spirit "Defence Industry" that are bonuses of equipment
-# (they live in the hidden ideas of common/ideas/PUSSR_defence_ideas.txt, a dynamic modifier cannot hold them).
+# [SOV.PUSSR_GetDefenceReliabilityLine] and the others. The lines of the spirit "Defence Industry" that are bonuses of
+# equipment (they live in the hidden ideas of common/ideas/PUSSR_defence_ideas.txt, a dynamic modifier cannot hold
+# them). One line per idea and a break only between two lines that are there.
 # The texts are in _dev/src/PUSSR_loc_defence.py.
 ###############################################################################
 
 defined_text = {
-	name = PUSSR_GetDefenceEquipmentLines
+	name = PUSSR_GetDefenceReliabilityLine
+	text = {
+		trigger = { has_idea = PUSSR_defence_reliability_ns }
+		localization_key = PUSSR_defence_line_reliability
+	}
+	text = {
+		localization_key = PUSSR_defence_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDefenceBreak1
 	text = {
 		trigger = {
 			has_idea = PUSSR_defence_reliability_ns
-			has_idea = PUSSR_defence_tank_cost_ns
+			OR = { has_idea = PUSSR_defence_tank_cost_ns has_idea = PUSSR_defence_transport_cost_ns }
 		}
-		localization_key = PUSSR_defence_lines_both
+		localization_key = PUSSR_defence_line_break
 	}
 	text = {
-		trigger = { has_idea = PUSSR_defence_reliability_ns }
-		localization_key = PUSSR_defence_lines_reliability
+		localization_key = PUSSR_defence_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDefenceTankLine
+	text = {
+		trigger = { has_idea = PUSSR_defence_tank_cost_ns }
+		localization_key = PUSSR_defence_line_tank_cost
 	}
 	text = {
-		localization_key = PUSSR_defence_lines_tank_cost
+		localization_key = PUSSR_defence_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDefenceBreak2
+	text = {
+		trigger = {
+			has_idea = PUSSR_defence_tank_cost_ns
+			has_idea = PUSSR_defence_transport_cost_ns
+		}
+		localization_key = PUSSR_defence_line_break
+	}
+	text = {
+		localization_key = PUSSR_defence_line_none
+	}
+}
+
+defined_text = {
+	name = PUSSR_GetDefenceTransportLine
+	text = {
+		trigger = { has_idea = PUSSR_defence_transport_cost_ns }
+		localization_key = PUSSR_defence_line_transport_cost
+	}
+	text = {
+		localization_key = PUSSR_defence_line_none
 	}
 }

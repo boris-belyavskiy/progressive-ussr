@@ -4,7 +4,9 @@
 # line (variables SOV_defense_industry_*, so that the vanilla focuses we copy still add to it) and a few lines of
 # our own (variables PUSSR_di_*). Focus 41 takes the vanilla spirit away and puts this one in its place
 # (PUSSR_defence_takeover_effect). validate.py checks that no vanilla line is left out.
-#   focus 41  SOV_defense_industry_line_change_production_efficiency_factor +5%
+#   focus 41  SOV_defense_industry_line_change_production_efficiency_factor +5%; construction speed +10% of anti-air,
+#             radar, air bases (PUSSR_di_aa_speed, _radar_speed, _airbase_speed) and both bunkers (the author,
+#             23 December: PUSSR_defence_build_speed_effect)
 #   focus 72 (Signals and Supply)  PUSSR_di_supply, PUSSR_di_fuel, PUSSR_di_oos
 #   focus 128 (No Time for Peace)  the four lines of the vanilla idea SOV_no_time_for_peace_idea: PUSSR_di_nuclear_prod,
 #             PUSSR_di_radar_speed, PUSSR_di_rocket_speed, PUSSR_di_reactor_speed
@@ -36,6 +38,8 @@ PUSSR_defence_industry_dynamic_modifier = {
 	production_speed_radar_station_factor = PUSSR_di_radar_speed
 	production_speed_rocket_site_factor = PUSSR_di_rocket_speed
 	production_speed_nuclear_reactor_factor = PUSSR_di_reactor_speed
+	production_speed_anti_air_building_factor = PUSSR_di_aa_speed
+	production_speed_air_base_factor = PUSSR_di_airbase_speed
 }
 
 # The same spirit with the lines of the equipment bonuses. A text line takes its place even when it is empty, so only
@@ -70,4 +74,6 @@ PUSSR_defence_industry_eq_dynamic_modifier = {
 	production_speed_radar_station_factor = PUSSR_di_radar_speed
 	production_speed_rocket_site_factor = PUSSR_di_rocket_speed
 	production_speed_nuclear_reactor_factor = PUSSR_di_reactor_speed
+	production_speed_anti_air_building_factor = PUSSR_di_aa_speed
+	production_speed_air_base_factor = PUSSR_di_airbase_speed
 }

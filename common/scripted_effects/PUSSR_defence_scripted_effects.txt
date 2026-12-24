@@ -38,6 +38,14 @@ PUSSR_defence_takeover_effect = {
 		set_variable = { PUSSR_di_reactor_speed = 0 }
 	}
 	if = {
+		limit = { NOT = { has_variable = PUSSR_di_aa_speed } }
+		set_variable = { PUSSR_di_aa_speed = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = PUSSR_di_airbase_speed } }
+		set_variable = { PUSSR_di_airbase_speed = 0 }
+	}
+	if = {
 		limit = { has_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier } }
 		remove_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
 	}
@@ -284,6 +292,52 @@ PUSSR_central_asia_logistics_effect = {
 	}
 }
 
+# COUNTRY scope: the construction speed +10% that focus 41 gives since 23 December 2026 (the author). The lines of
+# the radar and the bunkers may already hold the bonus of other focuses (44, 128), so a flag marks "given", not the
+# value of a variable
+PUSSR_defence_build_speed_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_di_build_speed_given } }
+		set_country_flag = PUSSR_di_build_speed_given
+		add_to_variable = { PUSSR_di_aa_speed = 0.1 }
+		add_to_variable = { PUSSR_di_radar_speed = 0.1 }
+		add_to_variable = { PUSSR_di_airbase_speed = 0.1 }
+		add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.1 }
+		add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.1 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+# COUNTRY scope: the trait of GAZ of focus 46 (the author, 23 December 2026; the trait: patch_sov_mio in build.py)
+PUSSR_gaz_transport_trait_effect = {
+	if = {
+		limit = { has_dlc = "Arms Against Tyranny" }
+		mio:SOV_gaz_organization = {
+			if = {
+				limit = { NOT = { is_mio_trait_completed = PUSSR_mio_trait_transport_resources } }
+				complete_mio_trait = PUSSR_mio_trait_transport_resources
+			}
+		}
+	}
+}
+
+# COUNTRY scope, every week: the bonuses of 23 December 2026 for a game where the focus 41, 51 or 46 was done before
+PUSSR_defence_catch_up_effect = {
+	if = {
+		limit = { has_completed_focus = PUSSR_defence_commissariat }
+		PUSSR_defence_build_speed_effect = yes
+	}
+	if = {
+		limit = { has_completed_focus = PUSSR_merge_plants NOT = { has_idea = PUSSR_defence_transport_cost_ns } }
+		add_ideas = PUSSR_defence_transport_cost_ns
+		PUSSR_defence_spirit_sync_effect = yes
+	}
+	if = {
+		limit = { has_completed_focus = PUSSR_means_to_wage_war }
+		PUSSR_gaz_transport_trait_effect = yes
+	}
+}
+
 # COUNTRY scope: call after every change of the hidden ideas that bring a line to the spirit (they are only added or
 # swapped, never taken away): the plain spirit gives way to the copy with the lines
 PUSSR_defence_spirit_sync_effect = {
@@ -293,6 +347,7 @@ PUSSR_defence_spirit_sync_effect = {
 			OR = {
 				has_idea = PUSSR_defence_reliability_ns
 				has_idea = PUSSR_defence_tank_cost_ns
+				has_idea = PUSSR_defence_transport_cost_ns
 			}
 		}
 		remove_dynamic_modifier = { modifier = PUSSR_defence_industry_dynamic_modifier }
