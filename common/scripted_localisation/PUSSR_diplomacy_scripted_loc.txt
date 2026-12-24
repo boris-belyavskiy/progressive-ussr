@@ -74,3 +74,63 @@ defined_text = {
 		localization_key = PUSSR_comintern_line_opinion
 	}
 }
+
+# The row of the strikes (24.12.2026). Scope: the country of the covert slot
+defined_text = {
+	name = PUSSR_GetStrikeName
+	text = {
+		trigger = {
+			OR = {
+				has_country_flag = PUSSR_ci_busy_strikes
+				PUSSR_ci_strike_ok = yes
+			}
+		}
+		localization_key = PUSSR_ci_strike_name_on
+	}
+	text = { localization_key = PUSSR_ci_strike_name_off }
+}
+
+defined_text = {
+	name = PUSSR_GetStrikeCost
+	text = {
+		trigger = { has_country_flag = PUSSR_ci_busy_strikes }
+		localization_key = PUSSR_ci_strike_days
+	}
+	text = { localization_key = PUSSR_ci_strike_price }
+}
+
+defined_text = {
+	name = PUSSR_GetStrikeTickFocus
+	text = {
+		trigger = { SOV = { has_completed_focus = PUSSR_self_determination } }
+		localization_key = PUSSR_ci_tick_yes
+	}
+	text = { localization_key = PUSSR_ci_tick_no }
+}
+
+defined_text = {
+	name = PUSSR_GetStrikeTickSubject
+	text = {
+		trigger = { PUSSR_ci_strike_target = yes }
+		localization_key = PUSSR_ci_tick_yes
+	}
+	text = { localization_key = PUSSR_ci_tick_no }
+}
+
+defined_text = {
+	name = PUSSR_GetStrikeTickNear
+	text = {
+		trigger = { PUSSR_ci_near_next_level = yes }
+		localization_key = PUSSR_ci_tick_yes
+	}
+	text = { localization_key = PUSSR_ci_tick_no }
+}
+
+defined_text = {
+	name = PUSSR_GetStrikeTickPower
+	text = {
+		trigger = { SOV = { has_political_power > 49.9 } }
+		localization_key = PUSSR_ci_tick_yes
+	}
+	text = { localization_key = PUSSR_ci_tick_no }
+}

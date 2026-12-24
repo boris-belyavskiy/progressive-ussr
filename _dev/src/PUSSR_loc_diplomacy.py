@@ -205,6 +205,33 @@ SECTIONS = [
          'Национальный дух §Y$PUSSR_ci_separatism_dynamic_modifier$§!: ежедневный прирост автономии §G+0,2§!',
          'National spirit §Y$PUSSR_ci_separatism_dynamic_modifier$§!: daily autonomy gain §G+0.2§!'),
     ]),
+    ('Independence strikes', [
+        ('PUSSR_ci_strike_name', '[THIS.PUSSR_GetStrikeName]', '[THIS.PUSSR_GetStrikeName]'),
+        ('PUSSR_ci_strike_cost', '[THIS.PUSSR_GetStrikeCost]', '[THIS.PUSSR_GetStrikeCost]'),
+        ('PUSSR_ci_strike_name_on', 'Поддержать забастовки за отделение', 'Support the Independence Strikes'),
+        ('PUSSR_ci_strike_name_off', '§gПоддержать забастовки за отделение§!', '§gSupport the Independence Strikes§!'),
+        ('PUSSR_ci_strike_price', '£pol_power §Y50§!', '£pol_power §Y50§!'),
+        ('PUSSR_ci_strike_days', 'осталось [?THIS.PUSSR_ci_strike_left|0] дн.', '[?THIS.PUSSR_ci_strike_left|0] days left'),
+        ('PUSSR_ci_tick_yes', '£trigger_yes', '£trigger_yes'),
+        ('PUSSR_ci_tick_no', '£trigger_no', '£trigger_no'),
+        ('PUSSR_ci_strike_tt',
+         '§HПоддержать забастовки за отделение§!\n'
+         'Стоимость: £pol_power §Y50§!, длится §Y30§! дней.\n'
+         'По завершении страна поднимается на одну ступень самостоятельности, с последней — становится независимой.\n\n'
+         '[THIS.PUSSR_GetStrikeTickFocus] Фокус §Y$PUSSR_self_determination$§!\n'
+         '[THIS.PUSSR_GetStrikeTickSubject] Чужая зависимая страна\n'
+         '[THIS.PUSSR_GetStrikeTickNear] До следующей ступени осталось не больше §Y10%§! очков '
+         '(набрано [?THIS.PUSSR_ci_autonomy_pct|0]%)\n'
+         '[THIS.PUSSR_GetStrikeTickPower] Политической власти не меньше §Y50§!',
+         '§HSupport the Independence Strikes§!\n'
+         'Cost: £pol_power §Y50§!, takes §Y30§! days.\n'
+         'When they end, the country rises one level of autonomy; from the last one it becomes independent.\n\n'
+         '[THIS.PUSSR_GetStrikeTickFocus] Focus §Y$PUSSR_self_determination$§!\n'
+         '[THIS.PUSSR_GetStrikeTickSubject] A subject of another country\n'
+         '[THIS.PUSSR_GetStrikeTickNear] Not more than §Y10%§! of the score to the next level is left '
+         '(gathered [?THIS.PUSSR_ci_autonomy_pct|0]%)\n'
+         '[THIS.PUSSR_GetStrikeTickPower] At least §Y50§! political power'),
+    ]),
     ('Comintern spirit', [
         ('PUSSR_comintern_dynamic_modifier', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_comintern_intro',

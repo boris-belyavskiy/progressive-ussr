@@ -728,6 +728,13 @@ PUSSR_ci_country_stats_effect = {
 		divide_temp_variable = { t_rs = t_rn }
 	}
 	set_variable = { PUSSR_ci_res_target = t_rs }
+	# the share of the score to the next level of autonomy, percent (the row of the strikes)
+	if = {
+		limit = { is_subject = yes }
+		set_variable = { PUSSR_ci_autonomy_pct = compare_autonomy_progress_ratio }
+		multiply_variable = { PUSSR_ci_autonomy_pct = 100 }
+	}
+	else = { set_variable = { PUSSR_ci_autonomy_pct = 0 } }
 }
 
 # COUNTRY scope (a people, existing or not): compliance and resistance of its states in the country of its covert slot,
@@ -1934,5 +1941,75 @@ PUSSR_ci_operation_separatism_effect = {
 		}
 		add_to_variable = { PUSSR_ci_separatism = 0.2 }
 		force_update_dynamic_modifier = yes
+	}
+}
+
+###############################################################################
+# "Support the Independence Strikes" (24.12.2026): the row of the window of a covert slot. It is no decision of the game
+# (a list of decisions cannot stand between the country and the small slots), so the price, the 30 days and the outcome
+# are ours. Scope: the country of the slot
+###############################################################################
+PUSSR_ci_strike_start_effect = {
+	if = {
+		limit = { PUSSR_ci_strike_ok = yes }
+		SOV = { add_political_power = -50 }
+		set_country_flag = PUSSR_ci_busy_strikes
+		set_variable = { PUSSR_ci_strike_end = global.num_days }
+		add_to_variable = { PUSSR_ci_strike_end = 30 }
+		set_variable = { PUSSR_ci_strike_left = 30 }
+	}
+}
+
+# every day: the days left; the strikes stop with no price back when the country is no longer a subject of another
+PUSSR_ci_strike_daily_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_ci_busy_strikes }
+		set_variable = { PUSSR_ci_strike_left = PUSSR_ci_strike_end }
+		subtract_from_variable = { PUSSR_ci_strike_left = global.num_days }
+		if = {
+			limit = { PUSSR_ci_strike_target = no }
+			clr_country_flag = PUSSR_ci_busy_strikes
+		}
+		else_if = {
+			limit = { check_variable = { PUSSR_ci_strike_left < 1 } }
+			PUSSR_ci_autonomy_level_up_effect = yes
+			clr_country_flag = PUSSR_ci_busy_strikes
+		}
+	}
+}
+
+# One level up, from the last one to freedom: integrated puppet - puppet - colony - dominion; reichskommissariat -
+# reichsprotectorate - satellite; the protectorate of Japan - associate - subject; any other subject - free at once
+PUSSR_ci_autonomy_level_up_effect = {
+	if = {
+		limit = { has_autonomy_state = autonomy_integrated_puppet }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_puppet end_wars = no end_civil_wars = no } }
+	}
+	else_if = {
+		limit = { has_autonomy_state = autonomy_puppet }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_colony end_wars = no end_civil_wars = no } }
+	}
+	else_if = {
+		limit = { has_autonomy_state = autonomy_colony }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_dominion end_wars = no end_civil_wars = no } }
+	}
+	else_if = {
+		limit = { has_autonomy_state = autonomy_reichskommissariat }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_reichsprotectorate end_wars = no end_civil_wars = no } }
+	}
+	else_if = {
+		limit = { has_autonomy_state = autonomy_reichsprotectorate }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_satellite end_wars = no end_civil_wars = no } }
+	}
+	else_if = {
+		limit = { has_autonomy_state = autonomy_wtt_imperial_protectorate }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_wtt_imperial_associate end_wars = no end_civil_wars = no } }
+	}
+	else_if = {
+		limit = { has_autonomy_state = autonomy_wtt_imperial_associate }
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_wtt_imperial_subject end_wars = no end_civil_wars = no } }
+	}
+	else = {
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_free end_wars = no end_civil_wars = no } }
 	}
 }

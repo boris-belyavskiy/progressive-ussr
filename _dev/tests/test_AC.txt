@@ -1,0 +1,253 @@
+# TEMPORARY integration test (never ships with the mod): the operations of the Comintern and the strikes (24.12.2026).
+# Focuses 137 and 138 add to the spirit "Comintern" and the lines are in force; the rewards of the three operations
+# (called directly: a script cannot start an operation); "Support the Independence Strikes" of a covert slot with the
+# Raj - refused while the next level is far, paid and running when it is near, one level up after 30 days; an uprising
+# we supported: a new country is communist (Algeria), a country that fights on its own land keeps its government
+# (Belgium), a government in exile becomes communist (Belgium, a week later). The window and the texts are for the eye.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AC start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				complete_national_focus = PUSSR_comintern
+				complete_national_focus = PUSSR_intelligence_network
+				complete_national_focus = PUSSR_political_struggle
+				complete_national_focus = PUSSR_self_determination
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_intel_speed > 0.2499 } check_variable = { PUSSR_ci_intel_speed < 0.2501 }
+						check_variable = { PUSSR_ci_detection > -0.2001 } check_variable = { PUSSR_ci_detection < -0.1999 }
+					}
+					log = "PUSSRTEST AC ok: focuses 137 and 138: operation speed +25%, detection -20%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focuses 137 and 138: the lines of the spirit: NOT true ([?PUSSR_ci_intel_speed], [?PUSSR_ci_detection])"
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				log = "PUSSRTEST AC lines in force: operation speed [?modifier@intelligence_operation_speed], detection [?modifier@own_operative_detection_chance_factor]"
+				if = {
+					limit = { has_dlc = "La Resistance" }
+					log = "PUSSRTEST AC La Resistance is on"
+				}
+				else = {
+					log = "PUSSRTEST AC La Resistance is off: the operations cannot be seen"
+				}
+
+				# ---- representation: communism +20% in Poland
+				POL = {
+					set_temp_variable = { t_b = party_popularity@communism }
+					PUSSR_ci_operation_representation_effect = yes
+					set_temp_variable = { t_d = party_popularity@communism }
+					subtract_from_temp_variable = { t_d = t_b }
+					if = {
+						limit = { check_variable = { t_d > 0.19 } check_variable = { t_d < 0.21 } PUSSR_ci_struggle_target = yes }
+						log = "PUSSRTEST AC ok: representation: Poland is a target, communism +20%"
+					}
+					else = {
+						log = "PUSSRTEST ERROR representation: Poland is a target, communism +20%: NOT true ([?t_d])"
+					}
+				}
+				# ---- corruption: stability -15%, war support -5% in France
+				FRA = {
+					set_temp_variable = { t_s = stability }
+					set_temp_variable = { t_w = war_support }
+					PUSSR_ci_operation_corruption_effect = yes
+					set_temp_variable = { t_ds = stability }
+					subtract_from_temp_variable = { t_ds = t_s }
+					set_temp_variable = { t_dw = war_support }
+					subtract_from_temp_variable = { t_dw = t_w }
+					log = "PUSSRTEST AC corruption in France: stability [?t_ds], war support [?t_dw] (expected -0.15, -0.05)"
+					if = {
+						limit = { check_variable = { t_ds < -0.01 } check_variable = { t_dw < -0.01 } }
+						log = "PUSSRTEST AC ok: corruption: stability and war support of France fall"
+					}
+					else = {
+						log = "PUSSRTEST ERROR corruption: stability and war support of France fall: NOT true"
+					}
+				}
+				# ---- separatism: the Raj, autonomy and the movement
+				RAJ = {
+					if = {
+						limit = { PUSSR_ci_strike_target = yes }
+						log = "PUSSRTEST AC ok: the Raj is a target of the separatism"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the Raj is a target of the separatism: NOT true"
+					}
+					log = "PUSSRTEST AC the Raj before: progress [?compare_autonomy_progress_ratio], autonomy ratio [?autonomy_ratio]"
+					PUSSR_ci_operation_separatism_effect = yes
+					log = "PUSSRTEST AC the Raj after +250: progress [?compare_autonomy_progress_ratio], autonomy ratio [?autonomy_ratio]"
+					PUSSR_ci_operation_separatism_effect = yes
+					if = {
+						limit = {
+							has_dynamic_modifier = { modifier = PUSSR_ci_separatism_dynamic_modifier }
+							check_variable = { PUSSR_ci_separatism > 0.399 } check_variable = { PUSSR_ci_separatism < 0.401 }
+						}
+						log = "PUSSRTEST AC ok: separatism twice: the movement gives +0.4 a day"
+					}
+					else = {
+						log = "PUSSRTEST ERROR separatism twice: the movement gives +0.4 a day: NOT true ([?PUSSR_ci_separatism])"
+					}
+				}
+
+				# ---- the Raj into covert slot 1
+				add_to_array = { PUSSR_ci_c1 = RAJ }
+				PUSSR_ci_rebuild_effect = yes
+
+				# ---- uprising A: Algeria does not exist, we supported it under France
+				459 = {
+					force_enable_resistance = { occupier = FRA occupied = ALG }
+					start_resistance = ALG
+					set_state_flag = PUSSR_ci_rm_push
+					set_resistance = 100
+				}
+				# ---- uprising B: Belgium fights Germany on its own land, Wallonia is taken
+				GER = { declare_war_on = { target = BEL type = annex_everything } }
+				GER = { transfer_state = 34 }
+				34 = {
+					force_enable_resistance = { occupier = GER occupied = BEL }
+					start_resistance = BEL
+					set_state_flag = PUSSR_ci_rm_push
+					set_resistance = 100
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				if = {
+					limit = { country_exists = ALG ALG = { has_government = communism } }
+					log = "PUSSRTEST AC ok: uprising: the new Algeria is communist"
+				}
+				else = {
+					log = "PUSSRTEST ERROR uprising: the new Algeria is communist: NOT true (owner of 459 below)"
+					459 = { OWNER = { log = "PUSSRTEST AC owner of 459: [This.GetName]" } }
+				}
+				if = {
+					limit = { country_exists = BEL BEL = { has_government = democratic } 34 = { is_owned_by = BEL } }
+					log = "PUSSRTEST AC ok: uprising: Belgium fighting on its own land gets Wallonia back and keeps its government"
+				}
+				else = {
+					log = "PUSSRTEST ERROR uprising: Belgium fighting on its own land keeps its government: NOT true"
+					34 = { OWNER = { log = "PUSSRTEST AC owner of 34: [This.GetName]" } }
+				}
+
+				# ---- uprising C: the government of Belgium leaves for London
+				GER = { transfer_state = 34 }
+				GER = { transfer_state = 6 }
+				BEL = { become_exiled_in = { target = ENG legitimacy = 80 } }
+				34 = {
+					force_enable_resistance = { occupier = GER occupied = BEL }
+					start_resistance = BEL
+					set_state_flag = PUSSR_ci_rm_push
+					set_resistance = 100
+				}
+
+				# ---- the strikes: refused while the next level is far
+				add_political_power = 300
+				set_variable = { PUSSR_t_pp = political_power }
+				RAJ = { PUSSR_ci_strike_start_effect = yes }
+				if = {
+					limit = {
+						RAJ = { PUSSR_ci_near_next_level = no NOT = { has_country_flag = PUSSR_ci_busy_strikes } }
+						check_variable = { PUSSR_t_pp = political_power }
+					}
+					log = "PUSSRTEST AC ok: the strikes are refused while the next level is far"
+				}
+				else = {
+					log = "PUSSRTEST AC the strikes before raising the score: near already or started"
+				}
+				# raise the score to the last tenth
+				while_loop_effect = {
+					limit = {
+						RAJ = {
+							is_subject = yes
+							NOT = { compare_autonomy_progress_ratio > 0.899 }
+						}
+						check_variable = { PUSSR_t_adds < 300 }
+					}
+					RAJ = { add_autonomy_score = { value = 10 localization = PUSSR_ci_separatism_score } }
+					add_to_variable = { PUSSR_t_adds = 1 }
+				}
+				RAJ = {
+					log = "PUSSRTEST AC the Raj near: progress [?compare_autonomy_progress_ratio] after [?SOV.PUSSR_t_adds] additions of 10"
+					set_variable = { PUSSR_t_level = 0 }
+					if = { limit = { has_autonomy_state = autonomy_integrated_puppet } set_variable = { PUSSR_t_level = 1 } }
+					if = { limit = { has_autonomy_state = autonomy_puppet } set_variable = { PUSSR_t_level = 2 } }
+					if = { limit = { has_autonomy_state = autonomy_colony } set_variable = { PUSSR_t_level = 3 } }
+					if = { limit = { has_autonomy_state = autonomy_dominion } set_variable = { PUSSR_t_level = 4 } }
+					log = "PUSSRTEST AC the Raj level before the strikes: [?PUSSR_t_level]"
+				}
+				set_variable = { PUSSR_t_pp = political_power }
+				RAJ = { PUSSR_ci_strike_start_effect = yes }
+				set_temp_variable = { t_d = PUSSR_t_pp }
+				subtract_from_temp_variable = { t_d = political_power }
+				if = {
+					limit = {
+						RAJ = { has_country_flag = PUSSR_ci_busy_strikes PUSSR_ci_country_busy_covert = yes }
+						check_variable = { t_d > 49.9 } check_variable = { t_d < 50.1 }
+					}
+					log = "PUSSRTEST AC ok: the strikes start: 50 political power, the slot is busy"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the strikes start: 50 political power, the slot is busy: NOT true (paid [?t_d])"
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 4 } }
+				if = {
+					limit = { country_exists = BEL BEL = { has_government = communism } }
+					log = "PUSSRTEST AC ok: uprising: the government of Belgium in exile is communist"
+				}
+				else = {
+					log = "PUSSRTEST ERROR uprising: the government of Belgium in exile is communist: NOT true"
+					34 = { OWNER = { log = "PUSSRTEST AC owner of 34: [This.GetName]" } }
+				}
+				RAJ = {
+					log = "PUSSRTEST AC strikes: days left [?PUSSR_ci_strike_left] (expected about 23), progress shown [?PUSSR_ci_autonomy_pct]%"
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 8 } }
+				RAJ = {
+					set_variable = { PUSSR_t_new = 5 }
+					if = { limit = { has_autonomy_state = autonomy_integrated_puppet } set_variable = { PUSSR_t_new = 1 } }
+					if = { limit = { has_autonomy_state = autonomy_puppet } set_variable = { PUSSR_t_new = 2 } }
+					if = { limit = { has_autonomy_state = autonomy_colony } set_variable = { PUSSR_t_new = 3 } }
+					if = { limit = { has_autonomy_state = autonomy_dominion } set_variable = { PUSSR_t_new = 4 } }
+					log = "PUSSRTEST AC the Raj level after the strikes: [?PUSSR_t_new] (was [?PUSSR_t_level]; 5 - free)"
+					set_temp_variable = { t_d = PUSSR_t_new }
+					subtract_from_temp_variable = { t_d = PUSSR_t_level }
+					if = {
+						limit = {
+							NOT = { has_country_flag = PUSSR_ci_busy_strikes }
+							check_variable = { t_d > 0.5 }
+						}
+						log = "PUSSRTEST AC ok: the strikes end: the Raj is one level up"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the strikes end: the Raj is one level up: NOT true"
+					}
+				}
+				log = "PUSSRTEST AC done"
+			}
+		}
+	}
+}

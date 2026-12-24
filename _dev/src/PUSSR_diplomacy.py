@@ -320,7 +320,20 @@ def _text(a, n, name, x, y, text, w, h, font='hoi_16mbs', transparent=True):
     a(_t(n, '}'))
 
 
-def _button(a, n, name, x, y, sprite, text=None, tooltip=None):
+def _icon(a, n, name, x, y, sprite, frame, centered=False):
+    a(_t(n, 'iconType = {'))
+    a(_t(n + 1, f'name = "{name}"'))
+    a(_t(n + 1, f'position = {{ x = {x} y = {y} }}'))
+    a(_t(n + 1, f'spriteType = "{sprite}"'))
+    if frame:
+        a(_t(n + 1, f'frame = {frame}'))
+    if centered:
+        a(_t(n + 1, 'centerposition = yes'))
+    a(_t(n + 1, 'alwaystransparent = yes'))
+    a(_t(n, '}'))
+
+
+def _button(a, n, name, x, y, sprite, text=None, tooltip=None, frame=None):
     a(_t(n, 'buttonType = {'))
     a(_t(n + 1, f'name = "{name}"'))
     a(_t(n + 1, f'position = {{ x = {x} y = {y} }}'))
@@ -330,6 +343,8 @@ def _button(a, n, name, x, y, sprite, text=None, tooltip=None):
         a(_t(n + 1, 'buttonFont = "hoi_16mbs"'))
     if tooltip:
         a(_t(n + 1, f'pdx_tooltip = "{tooltip}"'))
+    if frame:
+        a(_t(n + 1, f'frame = {frame}'))
     a(_t(n + 1, 'clicksound = click_default'))
     a(_t(n, '}'))
 
@@ -347,10 +362,11 @@ def _grid(a, n, name, x, y, w, h):
 
 # the y of the rows of a window: the country, then the two small slots of peoples (a covert slot)
 ROW_Y = 3
-NAT_Y = {1: 44, 2: 84}
+STRIKE_Y = 44       # the row of the independence strikes (a covert slot with a country)
+NAT_Y = {1: 85, 2: 125}
 NAT_X = 36
 ONE_ROW_H = 44      # an open slot, and the narrow window of a covert slot without a country
-FULL_COVERT_H = 126  # a covert slot with a country: the row and the two small slots of peoples
+FULL_COVERT_H = 167  # a covert slot with a country: the row, the strikes and the two small slots of peoples
 
 
 def _pick_elements(a, key, kind, nk=None):
@@ -404,6 +420,7 @@ def gen_gui():
         a(_t(2, f'size = {{ width = 516 height = {FULL_COVERT_H} }}'))
         _pick_elements(a, key, kind)
         _grid(a, 2, f'PUSSR_ci_{key}_grid', 6, ROW_Y - 1, ROW_W, 38)
+        _grid(a, 2, f'PUSSR_ci_{key}_strike_grid', 6, STRIKE_Y, ROW_W, 41)
         for k in (1, 2):
             y = NAT_Y[k]
             nk = f'{key}n{k}'
@@ -436,6 +453,24 @@ def gen_gui():
         _text(a, 2, f'PUSSR_ci_{key}_name', 52, 5, 'PUSSR_ci_country_name', 98, 30)
         _text(a, 2, f'PUSSR_ci_{key}_stat1', 160, 3, 'PUSSR_ci_stat_opinion', 160, 34)
         _text(a, 2, f'PUSSR_ci_{key}_stat2', 330, 3, 'PUSSR_ci_stat_power' if kind == 'open' else 'PUSSR_ci_stat_resistance', 170, 34)
+        a(_t(1, '}'))
+        a('')
+    # the row of the independence strikes of a covert slot (THIS = the country): drawn like a row of a list of
+    # decisions of the game (countrydecisionview.gui, decision_item), green while the strikes go on
+    for key, kind, num, ru, en, prio in slots_of('covert'):
+        s = f'PUSSR_ci_{key}_strike'
+        a(_t(1, f'# ---- the strikes of the slot {key}'))
+        a(_t(1, 'containerWindowType = {'))
+        a(_t(2, f'name = "{s}_entry"'))
+        a(_t(2, 'position = { x = 0 y = 0 }'))
+        a(_t(2, f'size = {{ width = {ROW_W} height = 41 }}'))
+        _icon(a, 2, f'{s}_bg', 0, 0, 'GFX_decision_item_bg', 1)
+        _icon(a, 2, f'{s}_bg_run', 0, 0, 'GFX_decision_item_bg', 2)
+        _icon(a, 2, f'{s}_icon', 30, 19, 'GFX_decision_generic_independence', None, centered=True)
+        _text(a, 2, f'{s}_name', 63, 9, 'PUSSR_ci_strike_name', 300, 24)
+        _text(a, 2, f'{s}_cost', 326, 9, 'PUSSR_ci_strike_cost', 130, 24)
+        _button(a, 2, f'{s}_button', 465, 6, 'GFX_decision_select_icon_strip', None, 'PUSSR_ci_strike_tt', frame=2)
+        _button(a, 2, f'{s}_timer', 465, 6, 'GFX_decision_select_icon_strip', None, 'PUSSR_ci_strike_tt', frame=4)
         a(_t(1, '}'))
         a('')
     # a people of a small slot of a covert slot (THIS = the people)
@@ -501,6 +536,7 @@ def _emit_gui(b, key, kind, num, gui, window, nk, nations):
     b('\t\tdynamic_lists = {')
     b(f'\t\t\tPUSSR_ci_{nk}_grid = {{\n\t\t\t\tarray = PUSSR_ci_{key}\n\t\t\t\tentry_container = PUSSR_ci_{key}_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
     if nations:
+        b(f'\t\t\tPUSSR_ci_{key}_strike_grid = {{\n\t\t\t\tarray = PUSSR_ci_{key}\n\t\t\t\tentry_container = PUSSR_ci_{key}_strike_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
         for k in (1, 2):
             n2 = f'{key}n{k}'
             b(f'\t\t\tPUSSR_ci_{n2}_grid = {{\n\t\t\t\tarray = PUSSR_ci_{n2}\n\t\t\t\tentry_container = PUSSR_ci_{n2}_entry\n\t\t\t\tchange_scope = yes\n\t\t\t}}')
@@ -547,9 +583,18 @@ def _emit_gui(b, key, kind, num, gui, window, nk, nations):
             b(f'\t\t\tPUSSR_ci_{n2}_flag_click_enabled = {{')
             b('\t\t\t\tPUSSR_ci_nation_busy = no')
             b('\t\t\t}')
+    if nations:
+        s = f'PUSSR_ci_{key}_strike'
+        for element, cond in ((f'{s}_bg_run_visible', 'has_country_flag = PUSSR_ci_busy_strikes'),
+                              (f'{s}_timer_visible', 'has_country_flag = PUSSR_ci_busy_strikes'),
+                              (f'{s}_button_visible', 'NOT = { has_country_flag = PUSSR_ci_busy_strikes }'),
+                              (f'{s}_button_click_enabled', 'PUSSR_ci_strike_ok = yes')):
+            b(f'\t\t\t{element} = {{\n\t\t\t\t{cond}\n\t\t\t}}')
     b('\t\t}')
     b('')
     b('\t\teffects = {')
+    if nations:
+        b(f'\t\t\tPUSSR_ci_{key}_strike_button_click = {{\n\t\t\t\tPUSSR_ci_strike_start_effect = yes\n\t\t\t}}')
     _gui_pick_effects(b, key, nk)
     b(f'\t\t\tPUSSR_ci_{key}_flag_click = {{\n\t\t\t\tSOV = {{\n\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm = PREV }}\n'
       f'\t\t\t\t\tset_variable = {{ PUSSR_ci_confirm_kind = {1 if kind == "open" else 2} }}\n\t\t\t\t}}\n\t\t\t}}')

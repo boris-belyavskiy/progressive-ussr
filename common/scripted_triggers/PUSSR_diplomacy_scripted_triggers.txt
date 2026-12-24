@@ -57,6 +57,7 @@ PUSSR_ci_nation_busy = {
 # COUNTRY scope: a covert decision runs on a people of the covert slot that the country stands in
 PUSSR_ci_country_busy_covert = {
 	OR = {
+		has_country_flag = PUSSR_ci_busy_strikes
 		SOV = {
 			is_in_array = { array = PUSSR_ci_c1 value = PREV }
 			any_of_scopes = {
@@ -231,4 +232,20 @@ PUSSR_ci_strike_target = {
 	exists = yes
 	is_subject = yes
 	NOT = { is_subject_of = SOV }
+}
+
+# The strikes for independence (24.12.2026). Scope: the country of a covert slot. The next level is near when not more
+# than a tenth of the score to it is left
+PUSSR_ci_near_next_level = {
+	compare_autonomy_progress_ratio > 0.899
+}
+
+PUSSR_ci_strike_ok = {
+	PUSSR_ci_strike_target = yes
+	PUSSR_ci_near_next_level = yes
+	NOT = { has_country_flag = PUSSR_ci_busy_strikes }
+	SOV = {
+		has_completed_focus = PUSSR_self_determination
+		has_political_power > 49.9
+	}
 }

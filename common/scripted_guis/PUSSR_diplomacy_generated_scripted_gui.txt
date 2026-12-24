@@ -253,6 +253,11 @@ scripted_gui = {
 				entry_container = PUSSR_ci_c1_entry
 				change_scope = yes
 			}
+			PUSSR_ci_c1_strike_grid = {
+				array = PUSSR_ci_c1
+				entry_container = PUSSR_ci_c1_strike_entry
+				change_scope = yes
+			}
 			PUSSR_ci_c1n1_grid = {
 				array = PUSSR_ci_c1n1
 				entry_container = PUSSR_ci_c1n1_entry
@@ -337,9 +342,24 @@ scripted_gui = {
 			PUSSR_ci_c1n2_flag_click_enabled = {
 				PUSSR_ci_nation_busy = no
 			}
+			PUSSR_ci_c1_strike_bg_run_visible = {
+				has_country_flag = PUSSR_ci_busy_strikes
+			}
+			PUSSR_ci_c1_strike_timer_visible = {
+				has_country_flag = PUSSR_ci_busy_strikes
+			}
+			PUSSR_ci_c1_strike_button_visible = {
+				NOT = { has_country_flag = PUSSR_ci_busy_strikes }
+			}
+			PUSSR_ci_c1_strike_button_click_enabled = {
+				PUSSR_ci_strike_ok = yes
+			}
 		}
 
 		effects = {
+			PUSSR_ci_c1_strike_button_click = {
+				PUSSR_ci_strike_start_effect = yes
+			}
 			PUSSR_ci_c1_pick_button_click = {
 				PUSSR_ci_start_picking_c1_effect = yes
 			}
@@ -451,6 +471,11 @@ scripted_gui = {
 				entry_container = PUSSR_ci_c2_entry
 				change_scope = yes
 			}
+			PUSSR_ci_c2_strike_grid = {
+				array = PUSSR_ci_c2
+				entry_container = PUSSR_ci_c2_strike_entry
+				change_scope = yes
+			}
 			PUSSR_ci_c2n1_grid = {
 				array = PUSSR_ci_c2n1
 				entry_container = PUSSR_ci_c2n1_entry
@@ -535,9 +560,24 @@ scripted_gui = {
 			PUSSR_ci_c2n2_flag_click_enabled = {
 				PUSSR_ci_nation_busy = no
 			}
+			PUSSR_ci_c2_strike_bg_run_visible = {
+				has_country_flag = PUSSR_ci_busy_strikes
+			}
+			PUSSR_ci_c2_strike_timer_visible = {
+				has_country_flag = PUSSR_ci_busy_strikes
+			}
+			PUSSR_ci_c2_strike_button_visible = {
+				NOT = { has_country_flag = PUSSR_ci_busy_strikes }
+			}
+			PUSSR_ci_c2_strike_button_click_enabled = {
+				PUSSR_ci_strike_ok = yes
+			}
 		}
 
 		effects = {
+			PUSSR_ci_c2_strike_button_click = {
+				PUSSR_ci_strike_start_effect = yes
+			}
 			PUSSR_ci_c2_pick_button_click = {
 				PUSSR_ci_start_picking_c2_effect = yes
 			}

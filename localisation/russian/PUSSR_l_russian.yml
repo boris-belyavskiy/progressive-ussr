@@ -1078,6 +1078,17 @@
  PUSSR_ci_separatism_score:0 "Движение за отделение"
  PUSSR_ci_separatism_tt:0 "Национальный дух §Y$PUSSR_ci_separatism_dynamic_modifier$§!: ежедневный прирост автономии §G+0,2§!"
 
+ # Independence strikes
+ PUSSR_ci_strike_name:0 "[THIS.PUSSR_GetStrikeName]"
+ PUSSR_ci_strike_cost:0 "[THIS.PUSSR_GetStrikeCost]"
+ PUSSR_ci_strike_name_on:0 "Поддержать забастовки за отделение"
+ PUSSR_ci_strike_name_off:0 "§gПоддержать забастовки за отделение§!"
+ PUSSR_ci_strike_price:0 "£pol_power §Y50§!"
+ PUSSR_ci_strike_days:0 "осталось [?THIS.PUSSR_ci_strike_left|0] дн."
+ PUSSR_ci_tick_yes:0 "£trigger_yes"
+ PUSSR_ci_tick_no:0 "£trigger_no"
+ PUSSR_ci_strike_tt:0 "§HПоддержать забастовки за отделение§!\nСтоимость: £pol_power §Y50§!, длится §Y30§! дней.\nПо завершении страна поднимается на одну ступень самостоятельности, с последней — становится независимой.\n\n[THIS.PUSSR_GetStrikeTickFocus] Фокус §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Чужая зависимая страна\n[THIS.PUSSR_GetStrikeTickNear] До следующей ступени осталось не больше §Y10%§! очков (набрано [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Политической власти не меньше §Y50§!"
+
  # Comintern spirit
  PUSSR_comintern_dynamic_modifier:0 "$SOV_the_comintern$"
  PUSSR_comintern_intro:0 "Национальный дух §Y$PUSSR_comintern_dynamic_modifier$§! изменится на:"

@@ -26,6 +26,7 @@ on_actions = {
 				}
 				for_each_scope_loop = {
 					array = PUSSR_ci_covert
+					PUSSR_ci_strike_daily_effect = yes
 					PUSSR_ci_country_stats_effect = yes
 				}
 				for_each_scope_loop = {
