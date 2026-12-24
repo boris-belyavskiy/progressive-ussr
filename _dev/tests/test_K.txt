@@ -26,6 +26,13 @@ on_actions = {
 					log = "PUSSRTEST ERROR focus 14: conscription 0.01: NOT true"
 				}
 				if = {
+					limit = { check_variable = { PUSSR_sol_population > 0.049 } check_variable = { PUSSR_sol_population < 0.051 } }
+					log = "PUSSRTEST K ok: focus 14: monthly population 0.05"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 14: monthly population 0.05: NOT true"
+				}
+				if = {
 					limit = { check_variable = { SOV_poster_left_icon_frame = SOV_propaganda_empty_slot_index } }
 					log = "PUSSRTEST K ok: focus 14 opens the first agitprop slot"
 				}

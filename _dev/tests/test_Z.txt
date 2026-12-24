@@ -719,13 +719,20 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR Mexico in the Comecon, the variant of an independent country: NOT true"
 				}
-				log = "PUSSRTEST Z the Comecon of the USSR: members with the Union [?PUSSR_ci_comecon_n], consumer goods [?PUSSR_ci_comecon_cg|3], resources [?PUSSR_ci_comecon_res|3]"
+				log = "PUSSRTEST Z the Comecon of the USSR: members with the Union [?PUSSR_ci_comecon_n], consumer goods [?PUSSR_ci_comecon_cg|3], resources to market [?PUSSR_ci_comecon_export|3]"
 				if = {
-					limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } check_variable = { PUSSR_ci_comecon_n = 2 } check_variable = { PUSSR_ci_comecon_cg < -0.019 } check_variable = { PUSSR_ci_comecon_cg > -0.021 } check_variable = { PUSSR_ci_comecon_res > 0.019 } check_variable = { PUSSR_ci_comecon_res < 0.021 } }
-					log = "PUSSRTEST Z ok: the Comecon of the USSR: Mexico and the Union, -2% consumer goods, +2% resources"
+					limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } check_variable = { PUSSR_ci_comecon_n = 2 } check_variable = { PUSSR_ci_comecon_cg < -0.019 } check_variable = { PUSSR_ci_comecon_cg > -0.021 } check_variable = { PUSSR_ci_comecon_export < -0.019 } check_variable = { PUSSR_ci_comecon_export > -0.021 } }
+					log = "PUSSRTEST Z ok: the Comecon of the USSR: Mexico and the Union, -2% consumer goods, -2% resources to market"
 				}
 				else = {
-					log = "PUSSRTEST ERROR the Comecon of the USSR: Mexico and the Union, -2% consumer goods, +2% resources: NOT true"
+					log = "PUSSRTEST ERROR the Comecon of the USSR: Mexico and the Union, -2% consumer goods, -2% resources to market: NOT true"
+				}
+				if = {
+					limit = { MEX = { check_variable = { PUSSR_ci_comecon_res > 0.019 } check_variable = { PUSSR_ci_comecon_res < 0.021 } } }
+					log = "PUSSRTEST Z ok: the Comecon of a member: +2% resource gain, as many members as the Union counts"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Comecon of a member: +2% resource gain: NOT true"
 				}
 				MEX = { country_event = { id = pussr.850 hours = 1 } }
 			}
@@ -746,7 +753,14 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR integration: Mexico is our puppet with the Comecon of a subject: NOT true"
 				}
-				MEX = { log = "PUSSRTEST Z Mexico the puppet: master ideology drift [?modifier@master_ideology_drift]" }
+				MEX = { log = "PUSSRTEST Z Mexico the puppet: master ideology drift [?modifier@master_ideology_drift], resource gain of the Comecon [?PUSSR_ci_comecon_res|3]" }
+				if = {
+					limit = { MEX = { check_variable = { PUSSR_ci_comecon_res > 0.019 } } }
+					log = "PUSSRTEST Z ok: the Comecon of a subject keeps the resource gain"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Comecon of a subject keeps the resource gain: NOT true"
+				}
 				if = {
 					limit = { MEX = { check_variable = { modifier@master_ideology_drift > 0.299 } } }
 					log = "PUSSRTEST Z ok: the Comecon of a subject gives the drift of the ideology of the overlord (+0.3)"

@@ -584,12 +584,12 @@
   "text": "RWPG"
  },
  "PUSSR_ci_comecon_sov_tt": {
-  "src": "cfccb3a520",
-  "text": "Modyfikator §YRWPG§! za nowego członka:\nFabryki dóbr konsumpcyjnych: §G-1%§!\nWydajność pozyskiwania surowców: §G+1%§!"
+  "src": "c76482198d",
+  "text": "Modyfikator §YRWPG§! za nowego członka:\nFabryki dóbr konsumpcyjnych: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
  },
  "PUSSR_ci_comecon_joined_tt": {
-  "src": "b8a293cd16",
-  "text": "Otrzymujemy modyfikator §YRWPG§!:\nFabryki dóbr konsumpcyjnych: §G-15%§!"
+  "src": "2296e3a328",
+  "text": "Otrzymujemy modyfikator §YRWPG§!:\nFabryki dóbr konsumpcyjnych: §G-15%§!\nWydajność pozyskiwania surowców: §G+1%§! za każdego członka RWPG"
  },
  "pussr.810.t": {
   "src": "4a3cfba3b7",

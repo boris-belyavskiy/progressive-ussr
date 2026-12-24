@@ -80,8 +80,8 @@
   "text": "O comunismo é quando a pessoa sente empatia e pensa em outra pessoa, seja qual for a sua ocupação. Transformaremos o lema em prática diária: combatendo a discriminação, ampliando as liberdades civis e desenvolvendo o ensino da teoria social crítica."
  },
  "PUSSR_solidarity_created_tt": {
-  "src": "3413bad53b",
-  "text": "Adiciona o espírito nacional §Y$PUSSR_soviet_solidarity$§!:\nPopulação recrutável: §G+1%§!"
+  "src": "953b2ea9c6",
+  "text": "Adiciona o espírito nacional §Y$PUSSR_soviet_solidarity$§!:\nPopulação recrutável: §G+1%§!\n$MODIFIER_GLOBAL_MONTHLY_POPULATION$: §G+5%§!"
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",

@@ -584,12 +584,12 @@
   "text": "Comecom"
  },
  "PUSSR_ci_comecon_sov_tt": {
-  "src": "cfccb3a520",
-  "text": "Modificateur §YComecom§! par nouveau membre :\nUsines de biens de consommation : §G-1%§!\nEfficacité de la prod. de ressources : §G+1%§!"
+  "src": "c76482198d",
+  "text": "Modificateur §YComecom§! par nouveau membre :\nUsines de biens de consommation : §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$ : §G-1%§!"
  },
  "PUSSR_ci_comecon_joined_tt": {
-  "src": "b8a293cd16",
-  "text": "Nous obtenons le modificateur §YComecom§! :\nUsines de biens de consommation : §G-15%§!"
+  "src": "2296e3a328",
+  "text": "Nous obtenons le modificateur §YComecom§! :\nUsines de biens de consommation : §G-15%§!\nEfficacité de la prod. de ressources : §G+1%§! par membre du Comecom"
  },
  "pussr.810.t": {
   "src": "4a3cfba3b7",

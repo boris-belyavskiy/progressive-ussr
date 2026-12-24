@@ -235,6 +235,7 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_sdp_slots', 0.0),
     ('PUSSR_sdp_min_export', 0.0),
     ('PUSSR_sol_conscription', 0.01),
+    ('PUSSR_sol_population', 0.05),  # not in the save: the focus 14 gives it since 23.12.2026
     ('PUSSR_sol_noncore_mp', 0.0),
     ('PUSSR_sol_max_eff', 0.05),
     ('PUSSR_sol_cg', 0.0),

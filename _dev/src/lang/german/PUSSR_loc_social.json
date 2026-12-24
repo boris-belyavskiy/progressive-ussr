@@ -80,8 +80,8 @@
   "text": "Kommunismus heißt, dass der Mensch mit dem anderen Menschen mitfühlt und an ihn denkt, was auch immer er tut. Wir setzen die Losung in die tägliche Praxis um: indem wir die Diskriminierung bekämpfen, die Bürgerfreiheiten erweitern und den Unterricht in kritischer Sozialtheorie ausbauen."
  },
  "PUSSR_solidarity_created_tt": {
-  "src": "3413bad53b",
-  "text": "Erhält den Nationalgeist §Y$PUSSR_soviet_solidarity$§!:\nRekrutierbare Bevölkerung: §G+1%§!"
+  "src": "953b2ea9c6",
+  "text": "Erhält den Nationalgeist §Y$PUSSR_soviet_solidarity$§!:\nRekrutierbare Bevölkerung: §G+1%§!\n$MODIFIER_GLOBAL_MONTHLY_POPULATION$: §G+5%§!"
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",

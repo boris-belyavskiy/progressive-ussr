@@ -584,12 +584,12 @@
   "text": "CAME"
  },
  "PUSSR_ci_comecon_sov_tt": {
-  "src": "cfccb3a520",
-  "text": "Modificador §YCAME§! por el nuevo miembro:\nFábricas de bienes de consumo: §G-1%§!\nEficacia de ganancia de recursos: §G+1%§!"
+  "src": "c76482198d",
+  "text": "Modificador §YCAME§! por el nuevo miembro:\nFábricas de bienes de consumo: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
  },
  "PUSSR_ci_comecon_joined_tt": {
-  "src": "b8a293cd16",
-  "text": "Obtenemos el modificador §YCAME§!:\nFábricas de bienes de consumo: §G-15%§!"
+  "src": "2296e3a328",
+  "text": "Obtenemos el modificador §YCAME§!:\nFábricas de bienes de consumo: §G-15%§!\nEficacia de ganancia de recursos: §G+1%§! por miembro del CAME"
  },
  "pussr.810.t": {
   "src": "4a3cfba3b7",

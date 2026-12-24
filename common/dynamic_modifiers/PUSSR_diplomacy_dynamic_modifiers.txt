@@ -63,6 +63,7 @@ PUSSR_comecon_dynamic_modifier = {
 	icon = GFX_idea_PUSSR_comecon
 
 	consumer_goods_factor = -0.15
+	local_resources_factor = PUSSR_ci_comecon_res
 }
 
 PUSSR_comecon_subject_dynamic_modifier = {
@@ -71,6 +72,7 @@ PUSSR_comecon_subject_dynamic_modifier = {
 	icon = GFX_idea_PUSSR_comecon
 
 	consumer_goods_factor = -0.15
+	local_resources_factor = PUSSR_ci_comecon_res
 	master_ideology_drift = 0.3
 	autonomy_manpower_share = -1
 	extra_trade_to_overlord_factor = 0.25
@@ -79,15 +81,16 @@ PUSSR_comecon_subject_dynamic_modifier = {
 	autonomy_gain_trade_factor = -0.75
 }
 
-# The Soviet Union's own "Comecon" (the author, 22 December): -1% consumer goods and +1% resource gain for every
-# member, the Union itself counted; it appears with the first country that joins (PUSSR_comecon_sov_update_effect)
+# The Soviet Union's own "Comecon" (the author, 22 and 23 December): -1% consumer goods and -1% resources to market
+# for every member, the Union itself counted; it appears with the first country that joins
+# (PUSSR_comecon_sov_update_effect). The other members get +1% resource gain for every member, the same count
 PUSSR_comecon_sov_dynamic_modifier = {
 	enable = { always = yes }
 
 	icon = GFX_idea_PUSSR_comecon
 
 	consumer_goods_factor = PUSSR_ci_comecon_cg
-	local_resources_factor = PUSSR_ci_comecon_res
+	min_export = PUSSR_ci_comecon_export
 }
 
 ###############################################################################

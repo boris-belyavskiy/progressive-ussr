@@ -1343,6 +1343,7 @@ def gen_start_effects():
           '\tPUSSR_soviet_airforce_takeover_effect = yes',
           '\tPUSSR_comintern_spirit_effect = yes',
           '\tset_variable = { PUSSR_sol_conscription = 0.01 }',
+          '\tset_variable = { PUSSR_sol_population = 0.05 }',
           '\tadd_dynamic_modifier = { modifier = PUSSR_soviet_solidarity }',
           '\tadd_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier }',
           '\tadd_dynamic_modifier = { modifier = PUSSR_science_infrastructure }',

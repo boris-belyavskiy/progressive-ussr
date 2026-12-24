@@ -80,8 +80,8 @@
   "text": "Le communisme, c'est quand chacun compatit et pense à autrui, quoi qu'il fasse. Nous ferons de ce slogan une pratique quotidienne : en combattant la discrimination, en élargissant les libertés civiques et en enseignant la théorie sociale critique."
  },
  "PUSSR_solidarity_created_tt": {
-  "src": "3413bad53b",
-  "text": "Ajoute l'esprit national §Y$PUSSR_soviet_solidarity$§! :\nPopulation recrutable : §G+1%§!"
+  "src": "953b2ea9c6",
+  "text": "Ajoute l'esprit national §Y$PUSSR_soviet_solidarity$§! :\nPopulation recrutable : §G+1%§!\n$MODIFIER_GLOBAL_MONTHLY_POPULATION$ : §G+5%§!"
  },
  "PUSSR_solidarity_intro": {
   "src": "fa7d0bb9d7",

@@ -584,12 +584,12 @@
   "text": "RGW"
  },
  "PUSSR_ci_comecon_sov_tt": {
-  "src": "cfccb3a520",
-  "text": "§YRGW§!-Modifikator je neues Mitglied:\nKonsumgüterfabriken: §G-1%§!\nRessourcenproduktion: §G+1%§!"
+  "src": "c76482198d",
+  "text": "§YRGW§!-Modifikator je neues Mitglied:\nKonsumgüterfabriken: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
  },
  "PUSSR_ci_comecon_joined_tt": {
-  "src": "b8a293cd16",
-  "text": "Wir erhalten den Modifikator §YRGW§!:\nKonsumgüterfabriken: §G-15%§!"
+  "src": "2296e3a328",
+  "text": "Wir erhalten den Modifikator §YRGW§!:\nKonsumgüterfabriken: §G-15%§!\nRessourcenproduktion: §G+1%§! je RGW-Mitglied"
  },
  "pussr.810.t": {
   "src": "4a3cfba3b7",

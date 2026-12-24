@@ -28,6 +28,7 @@ focus = {
 		custom_effect_tooltip = PUSSR_solidarity_created_tt
 		hidden_effect = {
 			set_variable = { PUSSR_sol_conscription = 0.01 }
+			set_variable = { PUSSR_sol_population = 0.05 }
 			add_dynamic_modifier = { modifier = PUSSR_soviet_solidarity }
 		}
 		unlock_decision_category_tooltip = SOV_propaganda_campaigns
@@ -251,7 +252,7 @@ focus = {
 	}
 }
 
-# 22. Struggle for Cultural Hegemony (70 days)
+# 22. Struggle for Cultural Hegemony (35 days; the author, 23.12.2026)
 focus = {
 	id = PUSSR_cultural_hegemony
 	icon = GFX_focus_PUSSR_cultural_hegemony
@@ -259,7 +260,7 @@ focus = {
 	relative_position_id = PUSSR_critical_theory
 	x = -19
 	y = 13
-	cost = 10
+	cost = 5
 
 	ai_will_do = { factor = 0 }
 

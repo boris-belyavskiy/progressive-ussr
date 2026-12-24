@@ -1,8 +1,8 @@
 # TEMPORARY scenario (never ships with the mod): the alliance, the bases and the clocks of the Comintern decisions
 # (22 December 2026). We play the USSR. Run: bash _dev/tests/run_test.sh ZZB SOV 4 120
 # Day 2: Mexico and Persia give bases, Mexico, Persia and Chile get "Support Soviet Influence". Day 4: Mexico and Chile
-# join our alliance, Chile joins the Comecon; Persia withdraws the access. Day 8: checks; Mexico and Chile leave.
-# Day 12: checks.
+# join our alliance, Mexico and Chile join the Comecon; Persia withdraws the access. Day 8: checks (-3% / +3% of the
+# Comecon); Chile leaves. Day 10: the Comecon is counted anew (-2% / +2%); Mexico leaves. Day 14: checks.
 on_actions = {
 	on_daily_SOV = {
 		effect = {
@@ -34,6 +34,7 @@ on_actions = {
 				add_to_faction = MEX
 				add_to_faction = CHL
 				CHL = { set_country_flag = PUSSR_ci_comecon PUSSR_comecon_refresh_effect = yes }
+				MEX = { set_country_flag = PUSSR_ci_comecon PUSSR_comecon_refresh_effect = yes }
 				PUSSR_comecon_sov_update_effect = yes
 				if = {
 					limit = { PER = { gives_military_access_to = SOV } }
@@ -93,11 +94,36 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ZZB ERROR: Mexico in the alliance keeps the bases flag: NOT true"
 				}
-				remove_from_faction = MEX
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_comecon_export < -0.029 } check_variable = { PUSSR_ci_comecon_export > -0.031 }
+						MEX = { check_variable = { PUSSR_ci_comecon_res > 0.029 } check_variable = { PUSSR_ci_comecon_res < 0.031 } }
+						CHL = { check_variable = { PUSSR_ci_comecon_res > 0.029 } check_variable = { PUSSR_ci_comecon_res < 0.031 } }
+					}
+					log = "PUSSRTEST ZZB ok: two members: -3% resources to market for us, +3% resource gain for them"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: two members: -3% resources to market for us, +3% resource gain for them: NOT true"
+				}
 				remove_from_faction = CHL
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_zzb_4 } date > 1936.1.12 }
+				limit = { NOT = { has_global_flag = PUSSR_zzb_5 } date > 1936.1.10 }
+				set_global_flag = PUSSR_zzb_5
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_comecon_export < -0.019 } check_variable = { PUSSR_ci_comecon_export > -0.021 }
+						MEX = { check_variable = { PUSSR_ci_comecon_res > 0.019 } check_variable = { PUSSR_ci_comecon_res < 0.021 } }
+					}
+					log = "PUSSRTEST ZZB ok: one member left: -2% and +2% counted anew"
+				}
+				else = {
+					log = "PUSSRTEST ZZB ERROR: one member left: -2% and +2% counted anew: NOT true"
+				}
+				remove_from_faction = MEX
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_zzb_4 } date > 1936.1.14 }
 				set_global_flag = PUSSR_zzb_4
 				if = {
 					limit = { CHL = { check_variable = { PUSSR_ci_support_drift > 0.14 } check_variable = { PUSSR_ci_support_drift < 0.16 } } }

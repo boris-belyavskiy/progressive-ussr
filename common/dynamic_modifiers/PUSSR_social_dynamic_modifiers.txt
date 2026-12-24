@@ -2,7 +2,7 @@
 # Progressive USSR - social direction: the national spirit "Soviet Solidarity"
 # Built like the vanilla five year plan (a dynamic modifier on variables): the
 # social focuses add to the variables, so their bonuses pile up.
-#   focus 14  PUSSR_sol_conscription   17  PUSSR_sol_max_eff
+#   focus 14  PUSSR_sol_conscription, PUSSR_sol_population (the author, 23 December)   17  PUSSR_sol_max_eff
 #   focus 16  PUSSR_sol_pp
 #   focus 18  PUSSR_sol_noncore_mp
 #   focus 19  PUSSR_sol_research, PUSSR_sol_pol_adv, PUSSR_sol_build (the supply hubs and the buildings that
@@ -17,6 +17,7 @@ PUSSR_soviet_solidarity = {
 	icon = GFX_idea_PUSSR_soviet_solidarity
 
 	conscription = PUSSR_sol_conscription
+	monthly_population = PUSSR_sol_population
 	non_core_manpower = PUSSR_sol_noncore_mp
 	production_factory_max_efficiency_factor = PUSSR_sol_max_eff
 	consumer_goods_factor = PUSSR_sol_cg

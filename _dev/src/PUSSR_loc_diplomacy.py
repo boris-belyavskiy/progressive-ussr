@@ -449,12 +449,14 @@ SECTIONS = [
         ('PUSSR_comecon_sov_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_ci_comecon_sov_tt',
          'Модификатор §YСЭВ§! за новую участницу:\nФабрики, производящие товары народного потребления: §G-1%§!\n'
-         'Эффективность увеличения ресурсов: §G+1%§!',
+         '$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!',
          '§YCOMECON§! modifier for the new member:\nConsumer Goods Factories: §G-1%§!\n'
-         'Resource Gain Efficiency: §G+1%§!'),
+         '$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!'),
         ('PUSSR_ci_comecon_joined_tt',
-         'Получаем модификатор §YСЭВ§!:\nФабрики, производящие товары народного потребления: §G-15%§!',
-         'We gain the §YCOMECON§! modifier:\nConsumer Goods Factories: §G-15%§!'),
+         'Получаем модификатор §YСЭВ§!:\nФабрики, производящие товары народного потребления: §G-15%§!\n'
+         'Эффективность увеличения ресурсов: §G+1%§! за каждого члена СЭВ',
+         'We gain the §YCOMECON§! modifier:\nConsumer Goods Factories: §G-15%§!\n'
+         'Resource Gain Efficiency: §G+1%§! for every COMECON member'),
         ('pussr.810.t', 'Советские базы', 'Soviet Bases'),
         ('pussr.810.d',
          'Москва предлагает разместить в нашей стране советские военные базы: проход войск, авиации и флота и пакт '

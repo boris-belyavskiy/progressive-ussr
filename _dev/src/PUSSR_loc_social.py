@@ -125,8 +125,10 @@ SECTIONS = [
          'social theory.'),
         # the focus tooltips: the lines of the vanilla five year plan tooltips
         ('PUSSR_solidarity_created_tt',
-         'Добавляет национальный дух §Y$PUSSR_soviet_solidarity$§!:\nВоеннообязанное население: §G+1%§!',
-         'Adds the national spirit §Y$PUSSR_soviet_solidarity$§!:\nRecruitable Population: §G+1%§!'),
+         'Добавляет национальный дух §Y$PUSSR_soviet_solidarity$§!:\nВоеннообязанное население: §G+1%§!\n'
+         '$MODIFIER_GLOBAL_MONTHLY_POPULATION$: §G+5%§!',
+         'Adds the national spirit §Y$PUSSR_soviet_solidarity$§!:\nRecruitable Population: §G+1%§!\n'
+         '$MODIFIER_GLOBAL_MONTHLY_POPULATION$: §G+5%§!'),
         ('PUSSR_solidarity_intro',
          'Национальный дух §Y$PUSSR_soviet_solidarity$§! изменится на:',
          'Modify the national spirit §Y$PUSSR_soviet_solidarity$§! by:'),

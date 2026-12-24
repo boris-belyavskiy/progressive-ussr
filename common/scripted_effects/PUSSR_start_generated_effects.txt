@@ -144,6 +144,7 @@ PUSSR_start_1939_sov_effect = {
 	PUSSR_soviet_airforce_takeover_effect = yes
 	PUSSR_comintern_spirit_effect = yes
 	set_variable = { PUSSR_sol_conscription = 0.01 }
+	set_variable = { PUSSR_sol_population = 0.05 }
 	add_dynamic_modifier = { modifier = PUSSR_soviet_solidarity }
 	add_dynamic_modifier = { modifier = SOV_ussr_academy_of_sciences_dynamic_modifier }
 	add_dynamic_modifier = { modifier = PUSSR_science_infrastructure }
@@ -181,6 +182,7 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_sdp_slots = 0.0 }
 	set_variable = { PUSSR_sdp_min_export = 0.0 }
 	set_variable = { PUSSR_sol_conscription = 0.01 }
+	set_variable = { PUSSR_sol_population = 0.05 }
 	set_variable = { PUSSR_sol_noncore_mp = 0.0 }
 	set_variable = { PUSSR_sol_max_eff = 0.05 }
 	set_variable = { PUSSR_sol_cg = 0.0 }

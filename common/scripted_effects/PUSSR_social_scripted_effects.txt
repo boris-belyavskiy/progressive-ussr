@@ -2,8 +2,13 @@
 # Progressive USSR - social direction: effects. All: COUNTRY scope (SOV).
 ###############################################################################
 
-# The bonuses of 22 December 2026 for a game where the focus 16, 19 or 21 was done before: set once (not added)
+# The bonuses of 22 and 23 December 2026 for a game where the focus 14, 16, 19 or 21 was done before: set once (not added)
 PUSSR_solidarity_catch_up_effect = {
+	if = {
+		limit = { has_completed_focus = PUSSR_society_of_solidarity check_variable = { PUSSR_sol_population = 0 } }
+		set_variable = { PUSSR_sol_population = 0.05 }
+		force_update_dynamic_modifier = yes
+	}
 	if = {
 		limit = { has_completed_focus = PUSSR_komsomol check_variable = { PUSSR_sol_pp = 0 } }
 		set_variable = { PUSSR_sol_pp = 0.05 }

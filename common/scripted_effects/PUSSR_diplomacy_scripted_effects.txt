@@ -1087,7 +1087,8 @@ PUSSR_comecon_refresh_effect = {
 }
 
 # SOV scope: the modifier "Comecon" of the Soviet Union by the number of the members that exist, the Union itself
-# counted (the author, 22 December). Called when a country joins and every week
+# counted (the author, 22 December), and the resource gain of the other members by the same number (23 December).
+# Called when a country joins or leaves and every week
 PUSSR_comecon_sov_update_effect = {
 	set_variable = { PUSSR_ci_comecon_n = 0 }
 	every_other_country = {
@@ -1101,11 +1102,18 @@ PUSSR_comecon_sov_update_effect = {
 		multiply_variable = { PUSSR_ci_comecon_cg = -0.01 }
 		set_variable = { PUSSR_ci_comecon_res = PUSSR_ci_comecon_n }
 		multiply_variable = { PUSSR_ci_comecon_res = 0.01 }
+		set_variable = { PUSSR_ci_comecon_export = PUSSR_ci_comecon_n }
+		multiply_variable = { PUSSR_ci_comecon_export = -0.01 }
 		if = {
 			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } } }
 			add_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier }
 		}
 		force_update_dynamic_modifier = yes
+		every_other_country = {
+			limit = { exists = yes has_country_flag = PUSSR_ci_comecon }
+			set_variable = { PUSSR_ci_comecon_res = SOV.PUSSR_ci_comecon_res }
+			force_update_dynamic_modifier = yes
+		}
 	}
 	else_if = {
 		limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } }
@@ -1258,6 +1266,7 @@ PUSSR_ci_left_alliance_effect = {
 	if = {
 		limit = { has_country_flag = PUSSR_ci_comecon }
 		clr_country_flag = PUSSR_ci_comecon
+		clear_variable = PUSSR_ci_comecon_res
 		if = {
 			limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier } }
 			remove_dynamic_modifier = { modifier = PUSSR_comecon_dynamic_modifier }
