@@ -128,3 +128,15 @@ PUSSR_ci_buyout_seller_modifier = {
 
 	consumer_goods_factor = PUSSR_ci_buyout_cg
 }
+
+###############################################################################
+# "Movement for Separation" (24.12.2026): on a subject after our operation, autonomy a day; gone with freedom
+###############################################################################
+PUSSR_ci_separatism_dynamic_modifier = {
+	enable = { always = yes }
+	remove_trigger = { is_subject = no }
+
+	icon = GFX_idea_PUSSR_separatism
+
+	autonomy_gain = PUSSR_ci_separatism
+}

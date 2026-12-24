@@ -1061,6 +1061,23 @@
  PUSSR_operation_corruption:0 "Corruption Exposure Campaign"
  PUSSR_operation_separatism:0 "Support the Independence Movement"
 
+ # Intelligence operations
+ PUSSR_operation_representation_desc:0 "Fascist and bourgeois parties keep the communists of [From.GetNameDef] from winning elections by legal means, smash their print shops and jail left-wing activists. Our agents will reach the local party leadership and help it raise protests that demand a more democratic government."
+ PUSSR_phase_representation:0 "Organizing the Protests"
+ PUSSR_phase_representation_desc:0 "Rallies, underground presses and factory meetings."
+ PUSSR_phase_representation_outcome:0 "Our agents helped to organize coordinated rallies. Underground presses printed leaflets, and weekly factory meetings planned the marches and rehearsed the speeches. On the appointed day the squares of every large city of [From.GetNameDef] filled with our supporters, and their demands were met."
+ PUSSR_operation_corruption_desc:0 "The government of [From.GetNameDef] is hushing up flagrant bribery, nepotism in appointments and the plunder of state budgets. Our agents will help to bring the truth to the people and so bring a communist majority closer to power."
+ PUSSR_phase_corruption:0 "Publishing the Exposures"
+ PUSSR_phase_corruption_desc:0 "Compromising files, secret presses and the radio."
+ PUSSR_phase_corruption_outcome:0 "Our agents found local journalists and secretly handed them the files gathered on local officials. Secret presses printed their reports, and agitators spread them among the workers of mills and factories. In the capital the radio was seized for several hours, long enough for communist journalists to tell the people many bitter truths."
+ PUSSR_operation_separatism_desc:0 "For too long the people of [From.GetNameDef] have lived under the yoke of the colonizers of [From.Overlord.GetNameDef]. Our agents will help the local opposition parties to hold rallies and strikes for separation. At the same time we will help the local communists to prepare a program of reforms that they can carry out as soon as independence is won."
+ PUSSR_phase_separatism:0 "Strikes for Separation"
+ PUSSR_phase_separatism_desc:0 "Rallies, strikes and a program of reforms."
+ PUSSR_phase_separatism_outcome:0 "Strikes across the country paralyzed the colonial administration of [From.Overlord.GetNameDef]. The local officials agreed to concessions, and the communist party won new supporters on the wave of enthusiasm."
+ PUSSR_ci_separatism_dynamic_modifier:0 "Movement for Separation"
+ PUSSR_ci_separatism_score:0 "Movement for Separation"
+ PUSSR_ci_separatism_tt:0 "National spirit §Y$PUSSR_ci_separatism_dynamic_modifier$§!: daily autonomy gain §G+0.2§!"
+
  # Comintern spirit
  PUSSR_comintern_dynamic_modifier:0 "$SOV_the_comintern$"
  PUSSR_comintern_intro:0 "Modifie l'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! ainsi :"

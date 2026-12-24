@@ -142,6 +142,69 @@ SECTIONS = [
         ('PUSSR_operation_corruption', 'Кампания коррупционных разоблачений', 'Corruption Exposure Campaign'),
         ('PUSSR_operation_separatism', 'Поддержать движение за отделение', 'Support the Independence Movement'),
     ]),
+    ('Intelligence operations', [
+        ('PUSSR_operation_representation_desc',
+         'Фашистские и буржуазные партии блокируют попытки коммунистов в стране [From.GetNameDef] легально победить на '
+         'выборах, устраивают погромы в типографиях и сажают левых активистов. Наши агенты выйдут на связь с '
+         'представителями местных партийных верхов и помогут им устроить протесты с требованиями демократизации '
+         'правительства.',
+         'Fascist and bourgeois parties keep the communists of [From.GetNameDef] from winning elections by legal means, '
+         'smash their print shops and jail left-wing activists. Our agents will reach the local party leadership and '
+         'help it raise protests that demand a more democratic government.'),
+        ('PUSSR_phase_representation', 'Организация протестов', 'Organizing the Protests'),
+        ('PUSSR_phase_representation_desc', 'Митинги, подпольная печать и фабричные собрания.',
+         'Rallies, underground presses and factory meetings.'),
+        ('PUSSR_phase_representation_outcome',
+         'Наши агенты помогли организовать скоординированные митинги. На подпольных типографиях были напечатаны '
+         'агит-материалы, а на еженедельных фабричных собраниях были подготовлены планы митингов и проведены репетиции '
+         'речей. В назначенный день площади всех крупных городов страны [From.GetNameDef] были заполнены нашими '
+         'сторонниками, чьи требования были удовлетворены.',
+         'Our agents helped to organize coordinated rallies. Underground presses printed leaflets, and weekly factory '
+         'meetings planned the marches and rehearsed the speeches. On the appointed day the squares of every large city '
+         'of [From.GetNameDef] filled with our supporters, and their demands were met.'),
+        ('PUSSR_operation_corruption_desc',
+         'Правительство страны [From.GetNameDef] активно замалчивает вопиющие факты взяточничества, кумовства при '
+         'назначении на должности и разворовывания государственных бюджетов. Наши агенты помогут донести до народа '
+         'правду и тем самым приблизить приход коммунистического большинства к власти.',
+         'The government of [From.GetNameDef] is hushing up flagrant bribery, nepotism in appointments and the plunder '
+         'of state budgets. Our agents will help to bring the truth to the people and so bring a communist majority '
+         'closer to power.'),
+        ('PUSSR_phase_corruption', 'Публикация разоблачений', 'Publishing the Exposures'),
+        ('PUSSR_phase_corruption_desc', 'Компромат, тайные типографии и радио.',
+         'Compromising files, secret presses and the radio.'),
+        ('PUSSR_phase_corruption_outcome',
+         'Наши агенты вышли на местных журналистов и тайно передали им собранный компромат на местных чиновников. На '
+         'тайных типографиях были отпечатаны журналистские материалы, которые агитаторы распространили среди работников '
+         'фабрик и заводов. В столице удалось захватить радиовещание на несколько часов, за это время коммунистические '
+         'журналисты успели рассказать народу много горькой правды.',
+         'Our agents found local journalists and secretly handed them the files gathered on local officials. Secret '
+         'presses printed their reports, and agitators spread them among the workers of mills and factories. In the '
+         'capital the radio was seized for several hours, long enough for communist journalists to tell the people many '
+         'bitter truths.'),
+        ('PUSSR_operation_separatism_desc',
+         'Слишком долго народ страны [From.GetNameDef] находился под гнётом колонизаторов страны '
+         '[From.Overlord.GetNameDef]. Наши агенты помогут местным оппозиционным партиям устроить митинги и забастовки '
+         'в пользу отделения. Одновременно мы поможем членам местных коммунистических партий подготовить программу '
+         'реформ, которые они смогут быстро реализовать сразу после обретения независимости.',
+         'For too long the people of [From.GetNameDef] have lived under the yoke of the colonizers of '
+         '[From.Overlord.GetNameDef]. Our agents will help the local opposition parties to hold rallies and strikes for '
+         'separation. At the same time we will help the local communists to prepare a program of reforms that they can '
+         'carry out as soon as independence is won.'),
+        ('PUSSR_phase_separatism', 'Забастовки за отделение', 'Strikes for Separation'),
+        ('PUSSR_phase_separatism_desc', 'Митинги, забастовки и программа реформ.',
+         'Rallies, strikes and a program of reforms.'),
+        ('PUSSR_phase_separatism_outcome',
+         'Забастовки по всей стране парализовали работу колониальной администрации государства '
+         '[From.Overlord.GetNameDef]. Местные чиновники согласились на уступки, а коммунистическая партия обрела новых '
+         'сторонников на волне энтузиазма.',
+         'Strikes across the country paralyzed the colonial administration of [From.Overlord.GetNameDef]. The local '
+         'officials agreed to concessions, and the communist party won new supporters on the wave of enthusiasm.'),
+        ('PUSSR_ci_separatism_dynamic_modifier', 'Движение за отделение', 'Movement for Separation'),
+        ('PUSSR_ci_separatism_score', 'Движение за отделение', 'Movement for Separation'),
+        ('PUSSR_ci_separatism_tt',
+         'Национальный дух §Y$PUSSR_ci_separatism_dynamic_modifier$§!: ежедневный прирост автономии §G+0,2§!',
+         'National spirit §Y$PUSSR_ci_separatism_dynamic_modifier$§!: daily autonomy gain §G+0.2§!'),
+    ]),
     ('Comintern spirit', [
         ('PUSSR_comintern_dynamic_modifier', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_comintern_intro',

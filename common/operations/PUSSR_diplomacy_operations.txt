@@ -1,0 +1,184 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: the operations of the intelligence agency (the design document, 24.12.2026;
+# La Resistance only). ROOT - the Soviet Union, FROM - the target. The rewards are scripted effects of
+# common/scripted_effects/PUSSR_diplomacy_scripted_effects.txt. The network of 60% is the author's for all three; the
+# preparation is the factories for 90 days; the price rises with every repeat against the same country (vanilla).
+###############################################################################
+
+PUSSR_operation_representation = {
+	icon = GFX_operations_coup_government
+	map_icon = GFX_operations_coup_government_map
+	name = PUSSR_operation_representation
+	desc = PUSSR_operation_representation_desc
+	priority = 12
+
+	days = 180
+	network_strength = 60
+	operatives = 3
+
+	allowed = {
+		original_tag = SOV
+		has_dlc = "La Resistance"
+	}
+	visible = {
+		has_completed_focus = PUSSR_political_struggle
+		network_strength = { target = FROM value > 30 }
+		FROM = { PUSSR_ci_struggle_target = yes }
+	}
+	available = {
+		FROM = { PUSSR_ci_struggle_target = yes }
+	}
+	requirements = {
+		FROM = { PUSSR_ci_struggle_target = yes }
+	}
+
+	equipment = {
+		civilian_factories = { amount = 5 days = 90 }
+	}
+
+	outcome_modifiers = { operation_outcome }
+	cost_modifiers = { operation_cost }
+	risk_modifiers = { operation_risk }
+	risk_chance = 0.2
+	experience = 2
+	ai_will_do = { factor = 0 }
+
+	outcome_potential = {
+		FROM = { PUSSR_ci_operation_representation_effect = yes }
+	}
+	outcome_execute = {
+		FROM = { PUSSR_ci_operation_representation_effect = yes }
+	}
+
+	phases = {
+		infiltration_border = { base = 50 }
+		infiltration_submarine = { base = 50 }
+	}
+	phases = {
+		PUSSR_phase_representation = { base = 100 }
+	}
+	phases = {
+		exfiltration_border = { base = 35 }
+		exfiltration_go_to_ground = { base = 35 }
+		exfiltration_submarine_pickup = { base = 30 }
+	}
+}
+
+PUSSR_operation_corruption = {
+	icon = GFX_operations_infiltrate_civilian_govt
+	map_icon = GFX_operations_infiltrate_civilian_govt_map
+	name = PUSSR_operation_corruption
+	desc = PUSSR_operation_corruption_desc
+	priority = 11
+
+	days = 190
+	network_strength = 60
+	operatives = 2
+
+	allowed = {
+		original_tag = SOV
+		has_dlc = "La Resistance"
+	}
+	visible = {
+		has_completed_focus = PUSSR_political_struggle
+		network_strength = { target = FROM value > 30 }
+		FROM = { PUSSR_ci_struggle_target = yes }
+	}
+	available = {
+		FROM = { PUSSR_ci_struggle_target = yes }
+	}
+	requirements = {
+		FROM = { PUSSR_ci_struggle_target = yes }
+	}
+
+	equipment = {
+		civilian_factories = { amount = 5 days = 90 }
+	}
+
+	outcome_modifiers = { operation_outcome }
+	cost_modifiers = { operation_cost }
+	risk_modifiers = { operation_risk }
+	risk_chance = 0.2
+	experience = 2
+	ai_will_do = { factor = 0 }
+
+	outcome_potential = {
+		FROM = { PUSSR_ci_operation_corruption_effect = yes }
+	}
+	outcome_execute = {
+		FROM = { PUSSR_ci_operation_corruption_effect = yes }
+	}
+
+	phases = {
+		infiltration_border = { base = 50 }
+		infiltration_submarine = { base = 50 }
+	}
+	phases = {
+		PUSSR_phase_corruption = { base = 100 }
+	}
+	phases = {
+		exfiltration_border = { base = 35 }
+		exfiltration_go_to_ground = { base = 35 }
+		exfiltration_submarine_pickup = { base = 30 }
+	}
+}
+
+PUSSR_operation_separatism = {
+	icon = GFX_operations_boost_resistance
+	map_icon = GFX_operations_boost_resistance_map
+	name = PUSSR_operation_separatism
+	desc = PUSSR_operation_separatism_desc
+	priority = 10
+
+	days = 180
+	network_strength = 60
+	operatives = 3
+
+	allowed = {
+		original_tag = SOV
+		has_dlc = "La Resistance"
+	}
+	visible = {
+		has_completed_focus = PUSSR_self_determination
+		network_strength = { target = FROM value > 30 }
+		FROM = { PUSSR_ci_strike_target = yes }
+	}
+	available = {
+		FROM = { PUSSR_ci_strike_target = yes }
+	}
+	requirements = {
+		FROM = { PUSSR_ci_strike_target = yes }
+	}
+
+	equipment = {
+		infantry_equipment = 2000
+		civilian_factories = { amount = 5 days = 90 }
+	}
+
+	outcome_modifiers = { operation_outcome }
+	cost_modifiers = { operation_cost }
+	risk_modifiers = { operation_risk }
+	risk_chance = 0.2
+	experience = 2
+	ai_will_do = { factor = 0 }
+
+	outcome_potential = {
+		FROM = { PUSSR_ci_operation_separatism_effect = yes }
+	}
+	outcome_execute = {
+		FROM = { PUSSR_ci_operation_separatism_effect = yes }
+	}
+
+	phases = {
+		infiltration_border = { base = 50 }
+		infiltration_submarine = { base = 50 }
+	}
+	phases = {
+		PUSSR_phase_separatism = { base = 100 }
+	}
+	phases = {
+		exfiltration_border = { base = 35 }
+		exfiltration_go_to_ground = { base = 35 }
+		exfiltration_submarine_pickup = { base = 30 }
+	}
+}

@@ -218,3 +218,17 @@ PUSSR_ci_influence_doubled = {
 		PUSSR_ci_our_ally = yes
 	}
 }
+
+# The targets of the operations of focus 137: a country that is not communist. Scope: the target
+PUSSR_ci_struggle_target = {
+	exists = yes
+	NOT = { original_tag = SOV }
+	NOT = { has_government = communism }
+}
+
+# The targets of the operation and the strikes of focus 138: a subject of a country other than us. Scope: the target
+PUSSR_ci_strike_target = {
+	exists = yes
+	is_subject = yes
+	NOT = { is_subject_of = SOV }
+}

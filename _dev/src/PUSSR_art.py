@@ -185,6 +185,12 @@ CRITICAL_THEORY_ICONS = (
 # of an area, the sprite GFX_modifiers_PUSSR_<name>. The sprites are written by build.py (gen_gfx,
 # interface/PUSSR_modifier_icons.gfx) and the textures made by make_icons.py (APPROVED_ART below) from this very list.
 MODIFIER_ICONS = (
+    ('Модификатор — Движение за отделение (в стиле игры).png',
+     'separatism', (60, 68),
+     ('PUSSR_ci_separatism_dynamic_modifier',),
+     (),
+     (),
+     ()),
     ('Модификатор — Родина революции (вариант 3).png',
      'home_of_revolution', (60, 68),
      ('PUSSR_home_of_revolution_start', 'PUSSR_home_of_revolution_exam', 'PUSSR_home_of_revolution_rating', 'PUSSR_home_of_revolution_1',

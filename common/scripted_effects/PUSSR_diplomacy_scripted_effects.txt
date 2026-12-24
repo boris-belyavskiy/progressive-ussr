@@ -1907,3 +1907,32 @@ PUSSR_soviet_thaw_catch_up_effect = {
 		}
 	}
 }
+
+###############################################################################
+# The rewards of the operations (24.12.2026). Scope: the target
+###############################################################################
+PUSSR_ci_operation_representation_effect = {
+	add_popularity = { ideology = communism popularity = 0.2 }
+}
+
+PUSSR_ci_operation_corruption_effect = {
+	add_stability = -0.15
+	add_war_support = -0.05
+}
+
+# Autonomy +250, communism +5% and the movement for separation: +0.2 of autonomy a day, +0.2 more with every repeat,
+# until the country is free
+PUSSR_ci_operation_separatism_effect = {
+	add_autonomy_score = { value = 250 localization = PUSSR_ci_separatism_score }
+	add_popularity = { ideology = communism popularity = 0.05 }
+	custom_effect_tooltip = PUSSR_ci_separatism_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_separatism_dynamic_modifier } } }
+			set_variable = { PUSSR_ci_separatism = 0 }
+			add_dynamic_modifier = { modifier = PUSSR_ci_separatism_dynamic_modifier }
+		}
+		add_to_variable = { PUSSR_ci_separatism = 0.2 }
+		force_update_dynamic_modifier = yes
+	}
+}

@@ -6,6 +6,10 @@ spriteTypes = {
 
 	# 60x68 and 64x64: national spirits and laws (GFX_idea_PUSSR_*), 32x32: modifiers of areas (GFX_modifiers_PUSSR_*)
 	spriteType = {
+		name = "GFX_idea_PUSSR_separatism"
+		texturefile = "gfx/interface/ideas/PUSSR_separatism.dds"
+	}
+	spriteType = {
 		name = "GFX_idea_PUSSR_home_of_revolution"
 		texturefile = "gfx/interface/ideas/PUSSR_home_of_revolution.dds"
 	}
