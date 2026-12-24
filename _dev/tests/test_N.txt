@@ -169,6 +169,27 @@ on_actions = {
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 4 } }
 				if = {
+					limit = { check_variable = { PUSSR_di_aa_speed > 0.0985 } check_variable = { PUSSR_di_aa_speed < 0.1015 } check_variable = { PUSSR_di_radar_speed > 0.0985 } check_variable = { PUSSR_di_radar_speed < 0.1015 } check_variable = { PUSSR_di_airbase_speed > 0.0985 } check_variable = { PUSSR_di_airbase_speed < 0.1015 } }
+					log = "PUSSRTEST N ok: focus 41: construction speed +10% of anti-air, radar, air bases (given once)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 41: construction speed +10% of anti-air, radar, air bases (given once): NOT true"
+				}
+				if = {
+					limit = { check_variable = { SOV_defense_industry_production_speed_bunker_factor > 0.1485 } check_variable = { SOV_defense_industry_production_speed_bunker_factor < 0.1515 } }
+					log = "PUSSRTEST N ok: bunker construction speed 0.15 (focus 41 and 44)"
+				}
+				else = {
+					log = "PUSSRTEST ERROR bunker construction speed 0.15 (focus 41 and 44): NOT true"
+				}
+				if = {
+					limit = { OR = { NOT = { has_dlc = "Arms Against Tyranny" } mio:SOV_gaz_organization = { is_mio_trait_completed = PUSSR_mio_trait_transport_resources } } }
+					log = "PUSSRTEST N ok: focus 46: the trait of GAZ is completed"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 46: the trait of GAZ is completed: NOT true"
+				}
+				if = {
 					limit = { check_variable = { SOV_defense_industry_max_dig_in > 1.9985 } check_variable = { SOV_defense_industry_max_dig_in < 2.0015 } }
 					log = "PUSSRTEST N ok: focus 44: the spirit has max dig in +2"
 				}
@@ -278,6 +299,13 @@ on_actions = {
 			# ---- step 6: the vanilla focus is done by ours
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 6 } }
+				if = {
+					limit = { has_idea = PUSSR_defence_transport_cost_ns has_dynamic_modifier = { modifier = PUSSR_defence_industry_eq_dynamic_modifier } }
+					log = "PUSSRTEST N ok: focus 51: the hidden idea of the transport cost is there"
+				}
+				else = {
+					log = "PUSSRTEST ERROR focus 51: the hidden idea of the transport cost is there: NOT true"
+				}
 				if = {
 					limit = { has_completed_focus = SOV_merge_tank_and_materiel_plants }
 					log = "PUSSRTEST N ok: focus 51: the vanilla focus SOV_merge_tank_and_materiel_plants is done"
