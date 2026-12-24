@@ -119,7 +119,7 @@ PUSSR_comintern_category = {
 	# ---- revision of the security system (15-17) -------------------------------------------------------------------
 	# "Revision of the Security System" (16; focus 112): put on a state of the country in the slot of the revision by a
 	# click on the map (Boris: "the choice of the state is the choice of the decision, its cost is the cost of the
-	# choice"); 50 political power, 30 days; then the Soviet Union claims the state; again 14 days after the end
+	# choice"); 25 political power, 15 days (the author, 23 December); then the Soviet Union claims the state; again 14 days after the end
 	PUSSR_ci_security_revision = {
 		icon = generic_operation # the author, 18.12.2026: the claim must not look like the marks of the weapons
 		allowed = { original_tag = SOV }
@@ -146,13 +146,13 @@ PUSSR_comintern_category = {
 			}
 		}
 
-		cost = 50
-		days_remove = 30
+		cost = 25
+		days_remove = 15
 		days_re_enable = 14
 
 		complete_effect = {
-			set_country_flag = { flag = PUSSR_ci_revision_running value = 1 days = 31 }
-			FROM.owner = { set_country_flag = { flag = PUSSR_ci_busy_revision value = 1 days = 31 } }
+			set_country_flag = { flag = PUSSR_ci_revision_running value = 1 days = 16 }
+			FROM.owner = { set_country_flag = { flag = PUSSR_ci_busy_revision value = 1 days = 16 } }
 			set_variable = { PUSSR_ci_revision_state = FROM }
 			hidden_effect = { activate_mission = PUSSR_ci_revision_mission } # the line in the list of decisions
 		}
@@ -177,7 +177,7 @@ PUSSR_comintern_category = {
 		available = {
 			hidden_trigger = { always = no }
 		}
-		days_mission_timeout = 31 # a day more than the revision, so it never times out before remove_mission
+		days_mission_timeout = 16 # a day more than the revision, so it never times out before remove_mission
 		fire_only_once = no
 
 		visible = {
