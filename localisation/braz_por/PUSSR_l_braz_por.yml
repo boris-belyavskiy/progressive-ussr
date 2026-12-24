@@ -831,6 +831,11 @@
  PUSSR_ev500_g_tt:0 "A guerra de manobra continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
  pussr.500.h:0 "Aprimorar o poder de fogo superior"
  PUSSR_ev500_h_tt:0 "O poder de fogo superior continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ pussr.500.s:0 "Strengthen the special forces"
+ PUSSR_ev500_s_mass_assault_tt:0 "§YMass Assault§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor.\n"
+ PUSSR_ev500_s_grand_battleplan_tt:0 "§YGrand Battleplan§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ PUSSR_ev500_s_mobile_warfare_tt:0 "§YMobile Warfare§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ PUSSR_ev500_s_superior_firepower_tt:0 "§YSuperior Firepower§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
  pussr.500.m:0 "Voltar ao ataque em massa"
  PUSSR_ev500_m_tt:0 "A Grande Doutrina Terrestre será substituída por §Y\"Ataque em massa\"§!. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
 
@@ -848,6 +853,20 @@
  pussr.504.t:0 "$PUSSR_report_title$"
  pussr.504.d:0 "Durante as manobras de campo no Primorsky Krai, o ataque do grupo dos \"Vermelhos\" esteve prestes a fracassar: por causa da lama e dos ataques aéreos simulados dos \"Azuis\", as colunas de suprimento ficaram para trás, e as tropas ficaram sem comida quente e sem munição para a artilharia pesada. Agindo segundo o novo método, o capitão Morozov, comandante de um batalhão de fuzileiros, pôs as unidades em estrita economia de cartuchos, organizou uma marcha noturna dissimulada pelas colinas, sem as carroças de suprimento, e infiltrou grupos de assalto nas junções da defesa dos \"Azuis\". Ao amanhecer, o batalhão se reagrupou com rapidez e, num súbito golpe corpo a corpo com granadas, tomou as alturas dominantes e os depósitos do inimigo, garantindo aos \"Vermelhos\" a vitória total.\n\nNa análise a portas fechadas, os instrutores militares japoneses convidados elogiaram muito a resistência, a firmeza e o ímpeto ofensivo dos soldados, destacando a velocidade exemplar do reagrupamento em condições difíceis. Os exercícios levaram a reconhecer que a dependência excessiva das unidades de uma retaguarda pesada e a espera pela chegada de suprimentos tolhem a iniciativa e privam as tropas de mobilidade. A partir de agora, o treinamento do Exército Vermelho é complementado por um condicionamento físico reforçado do pessoal, pelo ensino de ações totalmente isoladas das bases de suprimento, pela prática de assaltos noturnos e pela formação de um espírito de combate elevadíssimo, que permita aos soldados virar o rumo da batalha mesmo diante de grave escassez de recursos. Além disso, a marcha de vários dias por terreno acidentado durante as manobras permitiu identificar uma série de falhas de projeto e planejar melhorias no armamento e no equipamento da infantaria — em particular, na redução do peso da munição transportada, no aumento da confiabilidade das granadas de mão na umidade e na melhoria da ergonomia do equipamento de marcha do soldado."
  pussr.504.a:0 "O espírito do soldado vermelho é inquebrável!"
+
+ # Army lessons of the wars won
+ pussr.505.t:0 "Lessons of the War with Britain"
+ pussr.505.d:0 "In the hard war with Great Britain we came up against all the strengths and weaknesses of the British doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.505.a:0 "The Red Army is the strongest of all!"
+ pussr.506.t:0 "Lessons of the War with the USA"
+ pussr.506.d:0 "In the hard war with the United States of America we came up against all the strengths and weaknesses of the American doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.506.a:0 "The Red Army is the strongest of all!"
+ pussr.507.t:0 "Lessons of the War with Germany"
+ pussr.507.d:0 "In the hard war with Germany we came up against all the strengths and weaknesses of the German doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.507.a:0 "The Red Army is the strongest of all!"
+ pussr.508.t:0 "Lessons of the War with Japan"
+ pussr.508.d:0 "In the hard war with Japan we came up against all the strengths and weaknesses of the Japanese doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.508.a:0 "The Red Army is the strongest of all!"
 
  # Army manpower in millions
  PUSSR_mln_0:0 "0,0"
@@ -1170,6 +1189,8 @@
  PUSSR_ci_sovietise_economy:0 "Sovietizar a economia"
  PUSSR_ci_sovietise_economy_desc:0 "§Y[FROM.GetNameDef]§! terá suas leis econômicas harmonizadas com as da União."
  PUSSR_soviet_thaw:0 "$soviet_thaw$"
+ PUSSR_anti_stalinist_marxist:0 "$anti_stalinist_marxist$"
+ PUSSR_likes_soviet:0 "Likes the USSR"
  PUSSR_comecon_dynamic_modifier:0 "COMECON"
  PUSSR_comecon_subject_dynamic_modifier:0 "COMECON"
  PUSSR_comecon_sov_dynamic_modifier:0 "COMECON"

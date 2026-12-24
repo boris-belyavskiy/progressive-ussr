@@ -24,6 +24,7 @@ PUSSR_army_exercises_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_study_british_experience
+			NOT = { has_country_flag = PUSSR_exercise_british_by_war } # counted after the war
 		}
 
 		available = {
@@ -54,10 +55,7 @@ PUSSR_army_exercises_category = {
 			custom_effect_tooltip = PUSSR_exercise_british_low_tt
 			hidden_effect = {
 				PUSSR_exercise_british_stop_effect = yes
-				set_country_flag = PUSSR_exercise_british_done
-				PUSSR_lessons_of_war_effect = yes
-				add_to_variable = { PUSSR_low_planning_speed = 0.1 }
-				force_update_dynamic_modifier = yes
+				PUSSR_exercise_british_result_effect = yes
 				country_event = { id = pussr.501 }
 			}
 		}
@@ -77,6 +75,7 @@ PUSSR_army_exercises_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_study_american_experience
+			NOT = { has_country_flag = PUSSR_exercise_american_by_war } # counted after the war
 		}
 
 		available = {
@@ -107,10 +106,7 @@ PUSSR_army_exercises_category = {
 			custom_effect_tooltip = PUSSR_exercise_american_low_tt
 			hidden_effect = {
 				PUSSR_exercise_american_stop_effect = yes
-				set_country_flag = PUSSR_exercise_american_done
-				add_ideas = PUSSR_exercise_american_ns
-				PUSSR_lessons_of_war_effect = yes
-				force_update_dynamic_modifier = yes
+				PUSSR_exercise_american_result_effect = yes
 				country_event = { id = pussr.502 }
 			}
 		}
@@ -130,6 +126,7 @@ PUSSR_army_exercises_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_study_german_experience
+			NOT = { has_country_flag = PUSSR_exercise_german_by_war } # counted after the war
 		}
 
 		available = {
@@ -160,10 +157,7 @@ PUSSR_army_exercises_category = {
 			custom_effect_tooltip = PUSSR_exercise_german_low_tt
 			hidden_effect = {
 				PUSSR_exercise_german_stop_effect = yes
-				set_country_flag = PUSSR_exercise_german_done
-				PUSSR_lessons_of_war_effect = yes
-				add_to_variable = { PUSSR_low_breakthrough = 0.1 }
-				force_update_dynamic_modifier = yes
+				PUSSR_exercise_german_result_effect = yes
 				country_event = { id = pussr.503 }
 			}
 		}
@@ -183,6 +177,7 @@ PUSSR_army_exercises_category = {
 
 		visible = {
 			has_completed_focus = PUSSR_study_japanese_experience
+			NOT = { has_country_flag = PUSSR_exercise_japanese_by_war } # counted after the war
 		}
 
 		available = {
@@ -208,10 +203,7 @@ PUSSR_army_exercises_category = {
 			custom_effect_tooltip = PUSSR_exercise_japanese_low_tt
 			hidden_effect = {
 				PUSSR_exercise_japanese_stop_effect = yes
-				set_country_flag = PUSSR_exercise_japanese_done
-				PUSSR_lessons_of_war_effect = yes
-				add_to_variable = { PUSSR_low_reinforce = 0.03 }
-				force_update_dynamic_modifier = yes
+				PUSSR_exercise_japanese_result_effect = yes
 				country_event = { id = pussr.504 }
 			}
 		}

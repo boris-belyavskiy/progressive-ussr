@@ -11049,7 +11049,7 @@ focus_tree = {
 						exists = yes
 						original_tag_to_check = SOV
 						has_government = communism
-						NOT = { has_completed_focus = SOV_the_right_opposition }
+						NOT = { has_completed_focus = SOV_the_right_opposition has_country_flag = PUSSR_stalin_removed_flag }
 					}
 				}
 				hidden_effect = {
@@ -11057,7 +11057,7 @@ focus_tree = {
 						limit = {
 							original_tag = SOV
 							has_government = communism
-							NOT = { has_completed_focus = SOV_the_right_opposition }
+							NOT = { has_completed_focus = SOV_the_right_opposition has_country_flag = PUSSR_stalin_removed_flag }
 						}
 						ROOT = {
 							create_wargoal = {

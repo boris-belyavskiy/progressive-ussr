@@ -11,4 +11,27 @@ leader_traits = {
 		drift_defence_factor = 0.15
 		autonomy_gain = -0.5
 	}
+
+	# The vanilla anti_stalinist_marxist (00_traits.txt) with communism_acceptance +20 instead of -20 (the author,
+	# 24 December 2026): the hero is an anti-Stalinist too. Given by PUSSR_anti_stalinist_catch_up_effect once Stalin is removed
+	PUSSR_anti_stalinist_marxist = {
+		random = no
+		sprite = 13
+		communism_acceptance = 20
+		trade_opinion_factor = 0.10
+		justify_war_goal_time = -0.1
+	}
+
+	# Instead of the vanilla "Dislikes the USSR" of Nils Flyg (the author, 24 December 2026), the other +20; the AI
+	# line is the one of the vanilla likes_germany
+	PUSSR_likes_soviet = {
+		random = no
+		communism_acceptance = 20
+		ai_strategy = {
+			type = alliance
+			id = "SOV"
+			value = 300
+		}
+		ai_will_do = { factor = 1 }
+	}
 }

@@ -831,6 +831,11 @@
  PUSSR_ev500_g_tt:0 "La doctrine principale terrestre reste « Guerre mobile ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
  pussr.500.h:0 "Perfectionner la puissance de feu supérieure"
  PUSSR_ev500_h_tt:0 "La doctrine principale terrestre reste « Puissance de feu supérieure ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ pussr.500.s:0 "Strengthen the special forces"
+ PUSSR_ev500_s_mass_assault_tt:0 "§YMass Assault§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor.\n"
+ PUSSR_ev500_s_grand_battleplan_tt:0 "§YGrand Battleplan§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ PUSSR_ev500_s_mobile_warfare_tt:0 "§YMobile Warfare§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ PUSSR_ev500_s_superior_firepower_tt:0 "§YSuperior Firepower§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
  pussr.500.m:0 "Revenir à l'assaut en masse"
  PUSSR_ev500_m_tt:0 "La doctrine principale terrestre sera remplacée par §YAssaut en masse§!. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
 
@@ -848,6 +853,20 @@
  pussr.504.t:0 "$PUSSR_report_title$"
  pussr.504.d:0 "Lors de manœuvres de campagne dans le Primorié, l'offensive des « Rouges » faillit échouer : la boue et les frappes aériennes simulées des « Bleus » avaient retardé les colonnes de ravitaillement, laissant les troupes sans repas chauds ni obus pour l'artillerie lourde. Selon la nouvelle méthode, le capitaine Morozov, chef d'un bataillon de fusiliers, imposa la plus stricte économie de cartouches, mena en secret une marche de nuit à travers les collines sans train de combat et infiltra des groupes d'assaut dans les jointures de la défense « bleue ». À l'aube, le bataillon se regroupa en un éclair et, par un assaut soudain à la grenade et au corps à corps, s'empara des hauteurs dominantes et des dépôts ennemis, assurant aux « Rouges » une victoire complète.\n\nÀ la réunion de bilan à huis clos, les instructeurs militaires japonais invités ont loué l'endurance, la ténacité et l'élan offensif des soldats, jugeant exemplaire la rapidité du regroupement dans des conditions difficiles. Les manœuvres ont montré qu'une dépendance excessive envers des arrières encombrants et l'attente des livraisons brident l'initiative et privent les troupes de mobilité. Désormais, l'instruction de l'Armée rouge comprendra aussi un entraînement physique renforcé, le combat loin de toute base de ravitaillement, les assauts de nuit et la culture d'un moral à toute épreuve, qui permet aux soldats de renverser le cours d'un combat même dans la pénurie. En outre, la longue marche en terrain accidenté a révélé des défauts de conception et les améliorations à apporter à l'armement et à l'équipement du fantassin : dotation en munitions allégée, grenades fiables par temps humide et paquetage plus commode."
  pussr.504.a:0 "Rien ne brise l'esprit du soldat rouge !"
+
+ # Army lessons of the wars won
+ pussr.505.t:0 "Lessons of the War with Britain"
+ pussr.505.d:0 "In the hard war with Great Britain we came up against all the strengths and weaknesses of the British doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.505.a:0 "The Red Army is the strongest of all!"
+ pussr.506.t:0 "Lessons of the War with the USA"
+ pussr.506.d:0 "In the hard war with the United States of America we came up against all the strengths and weaknesses of the American doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.506.a:0 "The Red Army is the strongest of all!"
+ pussr.507.t:0 "Lessons of the War with Germany"
+ pussr.507.d:0 "In the hard war with Germany we came up against all the strengths and weaknesses of the German doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.507.a:0 "The Red Army is the strongest of all!"
+ pussr.508.t:0 "Lessons of the War with Japan"
+ pussr.508.d:0 "In the hard war with Japan we came up against all the strengths and weaknesses of the Japanese doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.508.a:0 "The Red Army is the strongest of all!"
 
  # Army manpower in millions
  PUSSR_mln_0:0 "0,0"
@@ -1170,6 +1189,8 @@
  PUSSR_ci_sovietise_economy:0 "Soviétiser l'économie"
  PUSSR_ci_sovietise_economy_desc:0 "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
  PUSSR_soviet_thaw:0 "$soviet_thaw$"
+ PUSSR_anti_stalinist_marxist:0 "$anti_stalinist_marxist$"
+ PUSSR_likes_soviet:0 "Likes the USSR"
  PUSSR_comecon_dynamic_modifier:0 "Comecom"
  PUSSR_comecon_subject_dynamic_modifier:0 "Comecom"
  PUSSR_comecon_sov_dynamic_modifier:0 "Comecom"

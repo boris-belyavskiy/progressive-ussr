@@ -31,9 +31,11 @@ on_actions = {
 			PUSSR_solidarity_catch_up_effect = yes
 			PUSSR_red_army_catch_up_effect = yes
 			PUSSR_defence_catch_up_effect = yes
-			if = { # on our path: the republic of Spain (the author, 22 December)
+			PUSSR_victory_lessons_effect = yes # the lessons of the beaten countries (the author, 24 December)
+			if = { # on our path: the republic of Spain (the author, 22 December), the anti-Stalinists abroad (24 December)
 				limit = { has_country_flag = PUSSR_stalin_removed_flag }
 				PUSSR_ci_spain_effect = yes
+				PUSSR_anti_stalinist_catch_up_effect = yes
 			}
 		}
 	}

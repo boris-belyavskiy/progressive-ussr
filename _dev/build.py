@@ -500,13 +500,46 @@ def patch_soviet_focus(text, ver):
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits), hidden
 
 
+# ---------------------------------------------------------------- the anti-Stalinist Soviet Union (the author, 24 December 2026)
+def anti_stalinist(text, rel, focus, times):
+    """Vanilla knows that the Soviet Union is not Stalin's by the opposition focus it has taken; our hero takes none.
+    Every check of that focus looks at our flag as well (it is there only after Stalin is removed, so a game without
+    our path is the vanilla one). Inside a NOT or an OR the flag stands next to the focus (a NOT of the game is
+    "none of"); a check on its own gets an OR. The focus must be named exactly `times` times, or the build stops."""
+    own = 'has_country_flag = PUSSR_stalin_removed_flag'
+    hits = list(re.finditer(r'has_completed_focus\s*=\s*%s\b' % focus, text))
+    if len(hits) != times:
+        raise SystemExit(f'{rel}: {focus} is checked {len(hits)} times, not {times} - vanilla changed, review build.py')
+    edits = []
+    for m in hits:
+        line = text[text.rfind('\n', 0, m.start()) + 1:m.start()]
+        if re.fullmatch(r'\s*SOU\s*=\s*\{\s*', line):
+            edits.append((m.start(), m.end(), f'OR = {{ {m.group(0)} {own} }}'))
+        else:
+            edits.append((m.end(), m.end(), f' {own}'))
+    return apply_edits(text, edits)
+
+
+def patch_norway_focus(text, ver):
+    return VANILLA_HEADER.format(ver=ver) + anti_stalinist(text, 'norway.txt', 'SOV_the_left_opposition', 4)
+
+
+def patch_norway_scripted_loc(text, ver):
+    return VANILLA_HEADER.format(ver=ver) + anti_stalinist(text, 'AAT_Norway_scripted_loc.txt', 'SOV_the_left_opposition', 2)
+
+
+def patch_poland_focus(text, ver):
+    return VANILLA_HEADER.format(ver=ver) + anti_stalinist(text, 'poland.txt', 'SOV_the_left_opposition', 1)
+
+
 # ---------------------------------------------------------------- the Spanish tree (the author, 21 December 2026)
 def patch_spain_focus(text, ver):
     """A republican Spain that accepted our "Invitation to Integration" (pussr.850) does not leave the Soviet Union:
     "Subvert Soviet Control" and "War of Independence" are bypassed (the vanilla bypass of both is empty). The two
     focuses that the bypass would open and that vanilla means to close to a Soviet puppet - the pact with Germany and
-    Italy and "Deal with the Devil" - name the tag SOU, which does not exist: SOV, so that they stay closed. Every
-    place must be found exactly once, or the build stops (the game changed the file)."""
+    Italy and "Deal with the Devil" - name the tag SOU, the vanilla alias of the Soviet Union: written as SOV here,
+    so that they stay closed. The POUM gets no war goal against our anti-Stalinist Soviet Union (24 December). Every
+    place must be found exactly the given number of times, or the build stops (the game changed the file)."""
     nodes = scan_blocks(text)
     tree, blocks = focus_blocks(text, nodes)
     eol = '\r\n' if '\r\n' in text else '\n'
@@ -535,7 +568,8 @@ def patch_spain_focus(text, ver):
         if len(hits) != 1:
             raise SystemExit(f'spain.txt: {fid} names SOU {len(hits)} times - vanilla changed, review build.py')
         edits.append((o + hits[0].start(), o + hits[0].end(), 'is_subject_of = SOV'))
-    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
+    text = apply_edits(text, edits)
+    return VANILLA_HEADER.format(ver=ver) + anti_stalinist(text, 'spain.txt', 'SOV_the_right_opposition', 2)
 
 
 def patch_spain_events(text, ver):
@@ -2345,6 +2379,9 @@ def main():
     patches = [  # one vanilla file - one patch function
         ('common/national_focus/soviet.txt', lambda t: patch_soviet_focus(t, ver)),
         ('common/national_focus/spain.txt', lambda t: patch_spain_focus(t, ver)),
+        ('common/national_focus/norway.txt', lambda t: patch_norway_focus(t, ver)),
+        ('common/national_focus/poland.txt', lambda t: patch_poland_focus(t, ver)),
+        ('common/scripted_localisation/AAT_Norway_scripted_loc.txt', lambda t: patch_norway_scripted_loc(t, ver)),
         ('events/LAR_Spain.txt', lambda t: patch_spain_events(t, ver)),
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),

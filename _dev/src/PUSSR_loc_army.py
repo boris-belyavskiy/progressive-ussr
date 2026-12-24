@@ -364,6 +364,20 @@ SECTIONS = [
          'второстепенную доктрину. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
          'Superior Firepower remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes '
          'available as an advisor and an expert in this doctrine.\n'),
+        # the four secondary land doctrines are taken (the author, 24 December): the special forces
+        ('pussr.500.s', 'Усилим войска спец. назначения', 'Strengthen the special forces'),
+        ('PUSSR_ev500_s_mass_assault_tt',
+         '§Y«Массированный штурм»§! остаётся главной армейской доктриной. Следующая доктрина войск специального назначения — бесплатно: главная, а если она уже взята — второстепенная. Георгий Жуков становится доступен в роли советника.\n',
+         '§YMass Assault§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor.\n'),
+        ('PUSSR_ev500_s_grand_battleplan_tt',
+         '§Y«Большой план операции»§! остаётся главной армейской доктриной. Следующая доктрина войск специального назначения — бесплатно: главная, а если она уже взята — второстепенная. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
+         '§YGrand Battleplan§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n'),
+        ('PUSSR_ev500_s_mobile_warfare_tt',
+         '§Y«Маневренная война»§! остаётся главной армейской доктриной. Следующая доктрина войск специального назначения — бесплатно: главная, а если она уже взята — второстепенная. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
+         '§YMobile Warfare§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n'),
+        ('PUSSR_ev500_s_superior_firepower_tt',
+         '§Y«Превосходство огневой мощи»§! остаётся главной армейской доктриной. Следующая доктрина войск специального назначения — бесплатно: главная, а если она уже взята — второстепенная. Георгий Жуков становится доступен в роли советника как эксперт по этой доктрине.\n',
+         '§YSuperior Firepower§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n'),
         ('pussr.500.m', 'Вернуться к массированному штурму', 'Return to Mass Assault'),
         ('PUSSR_ev500_m_tt',
          'Главная армейская доктрина будет заменена на §Y«Массированный штурм»§!. Георгий Жуков становится доступен '
@@ -508,6 +522,30 @@ SECTIONS = [
          'the damp and more comfortable field gear.'),
         ('pussr.504.a', 'Дух красноармейца не сломить!', "A Red Army man's spirit never "
                                                                                   'breaks!'),
+    ]),
+    # the lessons of a war won (the author, 24 December): 505 Britain, 506 USA, 507 Germany, 508 Japan
+    ('Army lessons of the wars won', [
+        ('pussr.505.t', 'Уроки войны с Великобританией', 'Lessons of the War with Britain'),
+        ('pussr.505.d',
+         'В ходе тяжелой войны с Великобританией мы столкнулись со всеми достоинствами и недостатками британской доктрины. И хотя мы одержали победу, наши генералы и адмиралы включили в наши воинские уставы лучшие стратегии и тактики бывшего противника. Взятые в плен военные специалисты помогли нам отработать изменения на маневрах. Обновленная доктрина Красной Армии стала более гибкой и адаптированной к современной войне.',
+         'In the hard war with Great Britain we came up against all the strengths and weaknesses of the British doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war.'),
+        # the song: "The White Army, the Black Baron ... from the taiga to the British seas the Red Army is strongest"
+        ('pussr.505.a', 'Красная Армия всех сильней!', 'The Red Army is the strongest of all!'),
+        ('pussr.506.t', 'Уроки войны с США', 'Lessons of the War with the USA'),
+        ('pussr.506.d',
+         'В ходе тяжелой войны с Соединенными Штатами Америки мы столкнулись со всеми достоинствами и недостатками американской доктрины. И хотя мы одержали победу, наши генералы и адмиралы включили в наши воинские уставы лучшие стратегии и тактики бывшего противника. Взятые в плен военные специалисты помогли нам отработать изменения на маневрах. Обновленная доктрина Красной Армии стала более гибкой и адаптированной к современной войне.',
+         'In the hard war with the United States of America we came up against all the strengths and weaknesses of the American doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war.'),
+        ('pussr.506.a', 'Красная Армия всех сильней!', 'The Red Army is the strongest of all!'),
+        ('pussr.507.t', 'Уроки войны с Германией', 'Lessons of the War with Germany'),
+        ('pussr.507.d',
+         'В ходе тяжелой войны с Германией мы столкнулись со всеми достоинствами и недостатками германской доктрины. И хотя мы одержали победу, наши генералы и адмиралы включили в наши воинские уставы лучшие стратегии и тактики бывшего противника. Взятые в плен военные специалисты помогли нам отработать изменения на маневрах. Обновленная доктрина Красной Армии стала более гибкой и адаптированной к современной войне.',
+         'In the hard war with Germany we came up against all the strengths and weaknesses of the German doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war.'),
+        ('pussr.507.a', 'Красная Армия всех сильней!', 'The Red Army is the strongest of all!'),
+        ('pussr.508.t', 'Уроки войны с Японией', 'Lessons of the War with Japan'),
+        ('pussr.508.d',
+         'В ходе тяжелой войны с Японией мы столкнулись со всеми достоинствами и недостатками японской доктрины. И хотя мы одержали победу, наши генералы и адмиралы включили в наши воинские уставы лучшие стратегии и тактики бывшего противника. Взятые в плен военные специалисты помогли нам отработать изменения на маневрах. Обновленная доктрина Красной Армии стала более гибкой и адаптированной к современной войне.',
+         'In the hard war with Japan we came up against all the strengths and weaknesses of the Japanese doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war.'),
+        ('pussr.508.a', 'Красная Армия всех сильней!', 'The Red Army is the strongest of all!'),
     ]),
     # millions of soldiers in tenths, the lines of the scripted text PUSSR_GetArmyManpowerMln (13 December, 00-1)
     ('Army manpower in millions', [

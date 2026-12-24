@@ -111,7 +111,8 @@ focus = {
 
 # 59-62. Study the British / American / German / Japanese Experience (35 days). The opinion of the country about us
 # at least +50; one line of "Lessons of War" and the decision of the exercises. The focus goes on if the opinion falls
-# on the way. The 5% of consumer goods moved to the exercises themselves (the author, 10 December).
+# on the way. The 5% of consumer goods moved to the exercises themselves (the author, 10 December). A war won against
+# the country completes the focus without the opinion (PUSSR_victory_lessons_effect; the author, 24 December).
 focus = {
 	id = PUSSR_study_british_experience
 	icon = GFX_focus_PUSSR_study_british_experience
@@ -133,9 +134,13 @@ focus = {
 
 	completion_reward = {
 		hidden_effect = {
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_planning = 0.1 }
-			force_update_dynamic_modifier = yes
+			if = { # once: the focus can also be completed after a war won while it was being done
+				limit = { NOT = { has_country_flag = PUSSR_study_british_given } }
+				set_country_flag = PUSSR_study_british_given
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_planning = 0.1 }
+				force_update_dynamic_modifier = yes
+			}
 		}
 		custom_effect_tooltip = PUSSR_study_british_experience_tt
 		unlock_decision_tooltip = PUSSR_exercise_british
@@ -163,9 +168,13 @@ focus = {
 
 	completion_reward = {
 		hidden_effect = {
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_supply = -0.1 }
-			force_update_dynamic_modifier = yes
+			if = { # once: the focus can also be completed after a war won while it was being done
+				limit = { NOT = { has_country_flag = PUSSR_study_american_given } }
+				set_country_flag = PUSSR_study_american_given
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_supply = -0.1 }
+				force_update_dynamic_modifier = yes
+			}
 		}
 		custom_effect_tooltip = PUSSR_study_american_experience_tt
 		unlock_decision_tooltip = PUSSR_exercise_american
@@ -193,9 +202,13 @@ focus = {
 
 	completion_reward = {
 		hidden_effect = {
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_org = 0.05 }
-			force_update_dynamic_modifier = yes
+			if = { # once: the focus can also be completed after a war won while it was being done
+				limit = { NOT = { has_country_flag = PUSSR_study_german_given } }
+				set_country_flag = PUSSR_study_german_given
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_org = 0.05 }
+				force_update_dynamic_modifier = yes
+			}
 		}
 		custom_effect_tooltip = PUSSR_study_german_experience_tt
 		unlock_decision_tooltip = PUSSR_exercise_german
@@ -223,9 +236,13 @@ focus = {
 
 	completion_reward = {
 		hidden_effect = {
-			PUSSR_lessons_of_war_effect = yes
-			add_to_variable = { PUSSR_low_recovery = 0.1 }
-			force_update_dynamic_modifier = yes
+			if = { # once: the focus can also be completed after a war won while it was being done
+				limit = { NOT = { has_country_flag = PUSSR_study_japanese_given } }
+				set_country_flag = PUSSR_study_japanese_given
+				PUSSR_lessons_of_war_effect = yes
+				add_to_variable = { PUSSR_low_recovery = 0.1 }
+				force_update_dynamic_modifier = yes
+			}
 		}
 		custom_effect_tooltip = PUSSR_study_japanese_experience_tt
 		unlock_decision_tooltip = PUSSR_exercise_japanese

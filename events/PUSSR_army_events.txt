@@ -17,6 +17,8 @@ add_namespace = pussr
 #      - another doctrine X stands: the switches a, b, c to the other two doctrines (the method studied), the button of
 #        X itself f, g or h "refine X" with the discount (only if the method of X is studied), and m "return to Mass
 #        Assault" without the discount (always). At most four buttons are shown at once.
+#      The four secondary land doctrines taken (the author, 24 December): the button s "Strengthen the special forces"
+#      stands instead of e, f, g, h.
 #      The test hooks steer the AI by the flags PUSSR_test_ev500_<the letter of the button>.
 # ---------------------------------------------------------------------------
 country_event = {
@@ -38,7 +40,7 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_a } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_a_tt
 		hidden_effect = { PUSSR_doctrine_choice_grand_battleplan_effect = yes }
@@ -53,7 +55,7 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_b } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_b_tt
 		hidden_effect = { PUSSR_doctrine_choice_mobile_warfare_effect = yes }
@@ -68,7 +70,7 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_c } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_c_tt
 		hidden_effect = { PUSSR_doctrine_choice_superior_firepower_effect = yes }
@@ -78,6 +80,7 @@ country_event = {
 	option = {
 		name = pussr.500.e
 		trigger = {
+			NOT = { PUSSR_doctrine_choice_special_forces = yes }
 			NOT = {
 				OR = {
 					has_doctrine = grand_battleplan
@@ -89,7 +92,7 @@ country_event = {
 		ai_chance = {
 			base = 1
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_e } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_e_tt
 		hidden_effect = { PUSSR_doctrine_choice_keep_effect = yes }
@@ -99,6 +102,7 @@ country_event = {
 	option = {
 		name = pussr.500.f
 		trigger = {
+			NOT = { PUSSR_doctrine_choice_special_forces = yes }
 			has_doctrine = grand_battleplan
 			OR = {
 				has_completed_focus = PUSSR_study_british_experience
@@ -108,7 +112,7 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_f } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_f_tt
 		hidden_effect = {
@@ -120,13 +124,14 @@ country_event = {
 	option = {
 		name = pussr.500.g
 		trigger = {
+			NOT = { PUSSR_doctrine_choice_special_forces = yes }
 			has_doctrine = new_mobile_warfare
 			has_completed_focus = PUSSR_study_german_experience
 		}
 		ai_chance = {
 			base = 10
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_g } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_g_tt
 		hidden_effect = {
@@ -138,19 +143,72 @@ country_event = {
 	option = {
 		name = pussr.500.h
 		trigger = {
+			NOT = { PUSSR_doctrine_choice_special_forces = yes }
 			has_doctrine = superior_firepower
 			has_completed_focus = PUSSR_study_american_experience
 		}
 		ai_chance = {
 			base = 10
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_h } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_m } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_m has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_h_tt
 		hidden_effect = {
 			PUSSR_doctrine_choice_keep_effect = yes
 			PUSSR_zhukov_expert_superior_firepower_effect = yes
 		}
+	}
+
+	# The four secondary land doctrines are taken (the author, 24 December): on the button of the doctrine that stands
+	# the special forces instead of the discount
+	option = {
+		name = pussr.500.s
+		trigger = {
+			PUSSR_doctrine_choice_special_forces = yes
+			OR = {
+				NOT = {
+					OR = {
+						has_doctrine = grand_battleplan
+						has_doctrine = new_mobile_warfare
+						has_doctrine = superior_firepower
+					}
+				}
+				AND = {
+					has_doctrine = grand_battleplan
+					OR = {
+						has_completed_focus = PUSSR_study_british_experience
+						has_completed_focus = PUSSR_study_japanese_experience
+					}
+				}
+				AND = {
+					has_doctrine = new_mobile_warfare
+					has_completed_focus = PUSSR_study_german_experience
+				}
+				AND = {
+					has_doctrine = superior_firepower
+					has_completed_focus = PUSSR_study_american_experience
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_s } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_m } }
+		}
+		if = {
+			limit = { has_doctrine = grand_battleplan }
+			custom_effect_tooltip = PUSSR_ev500_s_grand_battleplan_tt
+		}
+		else_if = {
+			limit = { has_doctrine = new_mobile_warfare }
+			custom_effect_tooltip = PUSSR_ev500_s_mobile_warfare_tt
+		}
+		else_if = {
+			limit = { has_doctrine = superior_firepower }
+			custom_effect_tooltip = PUSSR_ev500_s_superior_firepower_tt
+		}
+		else = { custom_effect_tooltip = PUSSR_ev500_s_mass_assault_tt }
+		hidden_effect = { PUSSR_doctrine_choice_special_forces_effect = yes }
 	}
 
 	# Another doctrine stands: return to Mass Assault, without the discount
@@ -166,7 +224,7 @@ country_event = {
 		ai_chance = {
 			base = 1
 			modifier = { add = 1000 has_country_flag = PUSSR_test_ev500_m } # test hooks
-			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h } }
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev500_a has_country_flag = PUSSR_test_ev500_b has_country_flag = PUSSR_test_ev500_c has_country_flag = PUSSR_test_ev500_e has_country_flag = PUSSR_test_ev500_f has_country_flag = PUSSR_test_ev500_g has_country_flag = PUSSR_test_ev500_h has_country_flag = PUSSR_test_ev500_s } }
 		}
 		custom_effect_tooltip = PUSSR_ev500_m_tt
 		hidden_effect = { PUSSR_doctrine_choice_mass_assault_effect = yes }
@@ -243,6 +301,93 @@ country_event = {
 
 	option = {
 		name = pussr.504.a
+		add_tech_bonus = {
+			name = PUSSR_exercise_japanese
+			bonus = 0.25
+			uses = 1
+			category = support_tech
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 505-508. The lessons of a war won against Britain, the USA, Germany or Japan (the author, 24 December 2026): 7 days
+#      after the peace (PUSSR_victory_grant_*_effect). The button gives what the exercises of that method give and the
+#      research bonus of their report (501-504). The picture of the new army doctrine.
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.505
+	title = pussr.505.t
+	desc = pussr.505.d
+	picture = GFX_report_event_PUSSR_new_army_doctrine
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.505.a
+		custom_effect_tooltip = PUSSR_exercise_british_low_tt
+		hidden_effect = { PUSSR_exercise_british_result_effect = yes }
+		add_tech_bonus = {
+			name = PUSSR_exercise_british
+			bonus = 0.25
+			uses = 1
+			category = support_tech
+		}
+	}
+}
+
+country_event = {
+	id = pussr.506
+	title = pussr.506.t
+	desc = pussr.506.d
+	picture = GFX_report_event_PUSSR_new_army_doctrine
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.506.a
+		custom_effect_tooltip = PUSSR_exercise_american_low_tt
+		hidden_effect = { PUSSR_exercise_american_result_effect = yes }
+		add_tech_bonus = {
+			name = PUSSR_exercise_american
+			bonus = 0.25
+			uses = 1
+			category = artillery
+			category = motorized_equipment
+			category = cat_armored_cars
+		}
+	}
+}
+
+country_event = {
+	id = pussr.507
+	title = pussr.507.t
+	desc = pussr.507.d
+	picture = GFX_report_event_PUSSR_new_army_doctrine
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.507.a
+		custom_effect_tooltip = PUSSR_exercise_german_low_tt
+		hidden_effect = { PUSSR_exercise_german_result_effect = yes }
+		add_tech_bonus = {
+			name = PUSSR_exercise_german
+			bonus = 0.25
+			uses = 1
+			category = armor
+		}
+	}
+}
+
+country_event = {
+	id = pussr.508
+	title = pussr.508.t
+	desc = pussr.508.d
+	picture = GFX_report_event_PUSSR_new_army_doctrine
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.508.a
+		custom_effect_tooltip = PUSSR_exercise_japanese_low_tt
+		hidden_effect = { PUSSR_exercise_japanese_result_effect = yes }
 		add_tech_bonus = {
 			name = PUSSR_exercise_japanese
 			bonus = 0.25

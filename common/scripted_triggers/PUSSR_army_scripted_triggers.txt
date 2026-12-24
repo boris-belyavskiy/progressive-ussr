@@ -1,0 +1,23 @@
+###############################################################################
+# Progressive USSR - army direction: triggers. All: COUNTRY scope (SOV).
+###############################################################################
+
+# The event pussr.500 offers the special forces instead of the discount on a land doctrine (the author, 24 December
+# 2026): the four secondary land doctrines are all taken, the special forces doctrines exist in this game (DLC) and
+# at least one of their two tracks is still empty
+PUSSR_doctrine_choice_special_forces = {
+	has_subdoctrine_in_track = infantry
+	has_subdoctrine_in_track = combat_support
+	has_subdoctrine_in_track = armor
+	has_subdoctrine_in_track = operations
+	OR = {
+		has_dlc = "No Compromise, No Surrender"
+		has_dlc = "Arms Against Tyranny"
+	}
+	NOT = {
+		AND = {
+			has_subdoctrine_in_track = special_forces_first
+			has_subdoctrine_in_track = special_forces_second
+		}
+	}
+}

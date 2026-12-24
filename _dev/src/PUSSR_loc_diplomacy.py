@@ -445,6 +445,9 @@ SECTIONS = [
          'Мы гармонизируем экономические законы §Y[FROM.GetNameRuGen]§! с общесоюзными.',
          'We will harmonize the economic laws of §Y[FROM.GetNameDef]§! with those of the Union.'),
         ('PUSSR_soviet_thaw', '$soviet_thaw$', '$soviet_thaw$'),  # the trait of Gomulka (the author, 23 December)
+        # the anti-Stalinists abroad (the author, 24 December): the name of the vanilla trait, and "Likes the USSR"
+        ('PUSSR_anti_stalinist_marxist', '$anti_stalinist_marxist$', '$anti_stalinist_marxist$'),
+        ('PUSSR_likes_soviet', 'Любит СССР', 'Likes the USSR'),
         ('PUSSR_comecon_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_comecon_subject_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_comecon_sov_dynamic_modifier', 'СЭВ', 'COMECON'),

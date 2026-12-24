@@ -211,6 +211,320 @@ PUSSR_exercise_japanese_stop_effect = {
 }
 
 ###############################################################################
+# What the exercises of one method give: the flag for focus 63 and the line of "Lessons of War". Called by the end of
+# the decision and by the event after the war (pussr.505-508); the flag keeps it to once.
+###############################################################################
+PUSSR_exercise_british_result_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_exercise_british_done } }
+		set_country_flag = PUSSR_exercise_british_done
+		PUSSR_lessons_of_war_effect = yes
+		add_to_variable = { PUSSR_low_planning_speed = 0.1 }
+		force_update_dynamic_modifier = yes
+	}
+}
+PUSSR_exercise_american_result_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_exercise_american_done } }
+		set_country_flag = PUSSR_exercise_american_done
+		add_ideas = PUSSR_exercise_american_ns # before the lessons: the copy of the spirit with its line
+		PUSSR_lessons_of_war_effect = yes
+		force_update_dynamic_modifier = yes
+	}
+}
+PUSSR_exercise_german_result_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_exercise_german_done } }
+		set_country_flag = PUSSR_exercise_german_done
+		PUSSR_lessons_of_war_effect = yes
+		add_to_variable = { PUSSR_low_breakthrough = 0.1 }
+		force_update_dynamic_modifier = yes
+	}
+}
+PUSSR_exercise_japanese_result_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_exercise_japanese_done } }
+		set_country_flag = PUSSR_exercise_japanese_done
+		PUSSR_lessons_of_war_effect = yes
+		add_to_variable = { PUSSR_low_reinforce = 0.03 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+###############################################################################
+# The lessons of the beaten countries (the author, 24 December 2026): the Soviet Union beat Britain, the USA, Germany
+# or Japan in a war - after the peace the study focus of that country is completed, and 7 days later the event
+# pussr.505-508 gives what its exercises give. Every day (on_daily_SOV):
+#   watch    - while we are at war with the country, we remember it and whether it has capitulated; the war is over and
+#              no peace conference runs: it was a victory if the country had capitulated or is gone (a white peace is not)
+#   catch up - once, for a game in which the victory came before this update: the country is our subject, or it has
+#              capitulated or is gone and we or our subjects own its core (the author: count them)
+#   grant    - on our path with our focus tree (a victory before the hero takes power waits); once
+###############################################################################
+PUSSR_victory_lessons_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_victory_catch_up_done } }
+		set_country_flag = PUSSR_victory_catch_up_done
+		PUSSR_victory_catch_up_british_effect = yes
+		PUSSR_victory_catch_up_american_effect = yes
+		PUSSR_victory_catch_up_german_effect = yes
+		PUSSR_victory_catch_up_japanese_effect = yes
+	}
+	PUSSR_victory_watch_british_effect = yes
+	PUSSR_victory_watch_american_effect = yes
+	PUSSR_victory_watch_german_effect = yes
+	PUSSR_victory_watch_japanese_effect = yes
+	if = {
+		limit = { has_country_flag = PUSSR_stalin_removed_flag has_focus_tree = PUSSR_focus_tree }
+		PUSSR_victory_grant_british_effect = yes
+		PUSSR_victory_grant_american_effect = yes
+		PUSSR_victory_grant_german_effect = yes
+		PUSSR_victory_grant_japanese_effect = yes
+	}
+}
+
+PUSSR_victory_catch_up_british_effect = {
+	if = {
+		limit = {
+			NOT = { has_war_with = ENG }
+			OR = {
+				AND = { country_exists = ENG ENG = { is_subject_of = SOV } }
+				AND = {
+					OR = { NOT = { country_exists = ENG } ENG = { has_capitulated = yes } }
+					any_state = { is_core_of = ENG OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
+				}
+			}
+		}
+		set_country_flag = PUSSR_victory_british
+	}
+}
+PUSSR_victory_catch_up_american_effect = {
+	if = {
+		limit = {
+			NOT = { has_war_with = USA }
+			OR = {
+				AND = { country_exists = USA USA = { is_subject_of = SOV } }
+				AND = {
+					OR = { NOT = { country_exists = USA } USA = { has_capitulated = yes } }
+					any_state = { is_core_of = USA OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
+				}
+			}
+		}
+		set_country_flag = PUSSR_victory_american
+	}
+}
+PUSSR_victory_catch_up_german_effect = {
+	if = {
+		limit = {
+			NOT = { has_war_with = GER }
+			OR = {
+				AND = { country_exists = GER GER = { is_subject_of = SOV } }
+				AND = {
+					OR = { NOT = { country_exists = GER } GER = { has_capitulated = yes } }
+					any_state = { is_core_of = GER OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
+				}
+			}
+		}
+		set_country_flag = PUSSR_victory_german
+	}
+}
+PUSSR_victory_catch_up_japanese_effect = {
+	if = {
+		limit = {
+			NOT = { has_war_with = JAP }
+			OR = {
+				AND = { country_exists = JAP JAP = { is_subject_of = SOV } }
+				AND = {
+					OR = { NOT = { country_exists = JAP } JAP = { has_capitulated = yes } }
+					any_state = { is_core_of = JAP OR = { is_owned_by = SOV owner = { is_subject_of = SOV } } }
+				}
+			}
+		}
+		set_country_flag = PUSSR_victory_japanese
+	}
+}
+
+PUSSR_victory_watch_british_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_victory_british } }
+		if = {
+			limit = { has_war_with = ENG }
+			set_country_flag = PUSSR_fought_british
+			if = {
+				limit = { ENG = { has_capitulated = yes } }
+				set_country_flag = PUSSR_beaten_british
+			}
+			else = { clr_country_flag = PUSSR_beaten_british }
+		}
+		else_if = {
+			limit = { has_country_flag = PUSSR_fought_british is_in_peace_conference = no }
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = PUSSR_beaten_british
+						NOT = { country_exists = ENG }
+						ENG = { days_since_capitulated < 8 }
+					}
+				}
+				set_country_flag = PUSSR_victory_british
+			}
+			clr_country_flag = PUSSR_fought_british
+			clr_country_flag = PUSSR_beaten_british
+		}
+	}
+}
+PUSSR_victory_watch_american_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_victory_american } }
+		if = {
+			limit = { has_war_with = USA }
+			set_country_flag = PUSSR_fought_american
+			if = {
+				limit = { USA = { has_capitulated = yes } }
+				set_country_flag = PUSSR_beaten_american
+			}
+			else = { clr_country_flag = PUSSR_beaten_american }
+		}
+		else_if = {
+			limit = { has_country_flag = PUSSR_fought_american is_in_peace_conference = no }
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = PUSSR_beaten_american
+						NOT = { country_exists = USA }
+						USA = { days_since_capitulated < 8 }
+					}
+				}
+				set_country_flag = PUSSR_victory_american
+			}
+			clr_country_flag = PUSSR_fought_american
+			clr_country_flag = PUSSR_beaten_american
+		}
+	}
+}
+PUSSR_victory_watch_german_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_victory_german } }
+		if = {
+			limit = { has_war_with = GER }
+			set_country_flag = PUSSR_fought_german
+			if = {
+				limit = { GER = { has_capitulated = yes } }
+				set_country_flag = PUSSR_beaten_german
+			}
+			else = { clr_country_flag = PUSSR_beaten_german }
+		}
+		else_if = {
+			limit = { has_country_flag = PUSSR_fought_german is_in_peace_conference = no }
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = PUSSR_beaten_german
+						NOT = { country_exists = GER }
+						GER = { days_since_capitulated < 8 }
+					}
+				}
+				set_country_flag = PUSSR_victory_german
+			}
+			clr_country_flag = PUSSR_fought_german
+			clr_country_flag = PUSSR_beaten_german
+		}
+	}
+}
+PUSSR_victory_watch_japanese_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = PUSSR_victory_japanese } }
+		if = {
+			limit = { has_war_with = JAP }
+			set_country_flag = PUSSR_fought_japanese
+			if = {
+				limit = { JAP = { has_capitulated = yes } }
+				set_country_flag = PUSSR_beaten_japanese
+			}
+			else = { clr_country_flag = PUSSR_beaten_japanese }
+		}
+		else_if = {
+			limit = { has_country_flag = PUSSR_fought_japanese is_in_peace_conference = no }
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = PUSSR_beaten_japanese
+						NOT = { country_exists = JAP }
+						JAP = { days_since_capitulated < 8 }
+					}
+				}
+				set_country_flag = PUSSR_victory_japanese
+			}
+			clr_country_flag = PUSSR_fought_japanese
+			clr_country_flag = PUSSR_beaten_japanese
+		}
+	}
+}
+
+# The exercises not held and not running now are counted by the event after the war (their decision disappears); then
+# the focus. Running exercises end as usual and give the same.
+PUSSR_victory_grant_british_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_victory_british NOT = { has_country_flag = PUSSR_victory_british_given } }
+		set_country_flag = PUSSR_victory_british_given
+		if = {
+			limit = { NOT = { has_country_flag = PUSSR_exercise_british_done } NOT = { has_decision = PUSSR_exercise_british } }
+			set_country_flag = PUSSR_exercise_british_by_war
+			country_event = { id = pussr.505 days = 7 }
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = PUSSR_study_british_experience } }
+			complete_national_focus = PUSSR_study_british_experience
+		}
+	}
+}
+PUSSR_victory_grant_american_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_victory_american NOT = { has_country_flag = PUSSR_victory_american_given } }
+		set_country_flag = PUSSR_victory_american_given
+		if = {
+			limit = { NOT = { has_country_flag = PUSSR_exercise_american_done } NOT = { has_decision = PUSSR_exercise_american } }
+			set_country_flag = PUSSR_exercise_american_by_war
+			country_event = { id = pussr.506 days = 7 }
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = PUSSR_study_american_experience } }
+			complete_national_focus = PUSSR_study_american_experience
+		}
+	}
+}
+PUSSR_victory_grant_german_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_victory_german NOT = { has_country_flag = PUSSR_victory_german_given } }
+		set_country_flag = PUSSR_victory_german_given
+		if = {
+			limit = { NOT = { has_country_flag = PUSSR_exercise_german_done } NOT = { has_decision = PUSSR_exercise_german } }
+			set_country_flag = PUSSR_exercise_german_by_war
+			country_event = { id = pussr.507 days = 7 }
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = PUSSR_study_german_experience } }
+			complete_national_focus = PUSSR_study_german_experience
+		}
+	}
+}
+PUSSR_victory_grant_japanese_effect = {
+	if = {
+		limit = { has_country_flag = PUSSR_victory_japanese NOT = { has_country_flag = PUSSR_victory_japanese_given } }
+		set_country_flag = PUSSR_victory_japanese_given
+		if = {
+			limit = { NOT = { has_country_flag = PUSSR_exercise_japanese_done } NOT = { has_decision = PUSSR_exercise_japanese } }
+			set_country_flag = PUSSR_exercise_japanese_by_war
+			country_event = { id = pussr.508 days = 7 }
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = PUSSR_study_japanese_experience } }
+			complete_national_focus = PUSSR_study_japanese_experience
+		}
+	}
+}
+
+###############################################################################
 # Focus 63: the choice of the main army doctrine (the event pussr.500 calls these; the tests call them directly).
 # set_grand_doctrine changes the doctrine at once, without the experience it costs in the normal way. Zhukov (the
 # theorist) is an expert of Mass Assault in vanilla; he becomes an expert of the doctrine that stands after the choice.
@@ -328,6 +642,38 @@ PUSSR_doctrine_choice_mass_assault_effect = {
 # pussr.500); the next land doctrine (below the grand one) costs nothing. The game adds the discount to the
 # penalties of the price ("Politicized Army" starts with +20%), so a discount of 100% showed as 80% (the author,
 # 10 December): the discount is 100% plus the penalty of this day.
+PUSSR_doctrine_choice_special_forces_effect = {
+	# the button s of pussr.500 (the author, 24 December): the next doctrine of the special forces costs nothing - the
+	# main one while none stands, a secondary one after it; the discount is 100% plus the penalty of the day
+	set_temp_variable = { t_free = modifier@special_forces_doctrine_cost_factor }
+	clamp_temp_variable = { var = t_free min = 0 }
+	add_to_temp_variable = { t_free = 1 }
+	meta_effect = {
+		text = {
+			add_doctrine_cost_reduction = {
+				name = PUSSR_new_army_doctrine
+				cost_reduction = [COST]
+				uses = 1
+				category = special_forces_doctrine
+			}
+		}
+		COST = "[?t_free]"
+	}
+	# Zhukov follows the doctrine that stands; for Mass Assault his trait stays as it is (as the button e)
+	if = {
+		limit = { has_doctrine = grand_battleplan }
+		PUSSR_zhukov_expert_grand_battleplan_effect = yes
+	}
+	else_if = {
+		limit = { has_doctrine = new_mobile_warfare }
+		PUSSR_zhukov_expert_mobile_warfare_effect = yes
+	}
+	else_if = {
+		limit = { has_doctrine = superior_firepower }
+		PUSSR_zhukov_expert_superior_firepower_effect = yes
+	}
+}
+
 PUSSR_doctrine_choice_keep_effect = {
 	set_temp_variable = { t_free = modifier@land_doctrine_cost_factor }
 	clamp_temp_variable = { var = t_free min = 0 }

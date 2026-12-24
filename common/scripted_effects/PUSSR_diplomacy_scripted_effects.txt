@@ -1847,6 +1847,47 @@ PUSSR_ci_integrate_nation_effect = {
 # Every day (on_daily_SOV): a game started before 23 December 2026 keeps the vanilla trait of Gomulka in the save
 # (autonomy_gain 0.5); the day after he leads Poland it gives way to our copy (-0.5). Only he has soviet_thaw in
 # the game (the form of the vanilla SOV_scripted_effects.txt: has_country_leader_with_trait, remove and add)
+# Once Stalin is removed the anti-Stalinist Marxists (Nils Flyg of Sweden, Palme Dutt of Britain) agree with the
+# communists (+20 instead of -20), and Flyg "likes the USSR" instead of disliking it: +40 for him (the author, 24
+# December 2026). Every swap runs only while the old trait stands. Flyg as the ruler is not an advisor as well,
+# or his trait would count twice. Called every day from on_daily_SOV
+PUSSR_anti_stalinist_catch_up_effect = {
+	every_country = {
+		limit = { has_country_leader_with_trait = anti_stalinist_marxist }
+		remove_country_leader_trait = anti_stalinist_marxist
+		add_country_leader_trait = PUSSR_anti_stalinist_marxist
+	}
+	if = {
+		limit = { SWE = { exists = yes has_character = SWE_nils_flyg } }
+		SWE = {
+			if = {
+				limit = {
+					has_country_leader = { character = SWE_nils_flyg ruling_only = yes }
+					has_country_leader_with_trait = dislikes_soviet
+				}
+				remove_country_leader_trait = dislikes_soviet
+				add_country_leader_trait = PUSSR_likes_soviet
+			}
+			if = {
+				limit = {
+					has_country_leader = { character = SWE_nils_flyg ruling_only = yes }
+					SWE_nils_flyg = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = SWE_nils_flyg
+			}
+			if = { # the advisor role, once
+				limit = {
+					NOT = { has_country_flag = PUSSR_flyg_advisor_trait }
+					SWE_nils_flyg = { has_advisor_role = political_advisor }
+				}
+				set_country_flag = PUSSR_flyg_advisor_trait
+				remove_trait = { character = SWE_nils_flyg slot = political_advisor trait = anti_stalinist_marxist }
+				add_trait = { character = SWE_nils_flyg slot = political_advisor trait = PUSSR_anti_stalinist_marxist }
+			}
+		}
+	}
+}
+
 PUSSR_soviet_thaw_catch_up_effect = {
 	if = {
 		limit = {

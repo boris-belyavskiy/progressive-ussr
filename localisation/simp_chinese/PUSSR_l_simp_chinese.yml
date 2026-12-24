@@ -831,6 +831,11 @@
  PUSSR_ev500_g_tt:0 "Mobile Warfare remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
  pussr.500.h:0 "Refine Superior Firepower"
  PUSSR_ev500_h_tt:0 "Superior Firepower remains the Land Grand Doctrine. One subdoctrine may now be chosen. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ pussr.500.s:0 "Strengthen the special forces"
+ PUSSR_ev500_s_mass_assault_tt:0 "§YMass Assault§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor.\n"
+ PUSSR_ev500_s_grand_battleplan_tt:0 "§YGrand Battleplan§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ PUSSR_ev500_s_mobile_warfare_tt:0 "§YMobile Warfare§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
+ PUSSR_ev500_s_superior_firepower_tt:0 "§YSuperior Firepower§! remains the Land Grand Doctrine. The next special forces doctrine costs nothing: the grand one, or a subdoctrine if the grand one is already taken. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
  pussr.500.m:0 "Return to Mass Assault"
  PUSSR_ev500_m_tt:0 "The Land Grand Doctrine will be replaced with §YMass Assault§!. Georgy Zhukov becomes available as an advisor and an expert in this doctrine.\n"
 
@@ -848,6 +853,20 @@
  pussr.504.t:0 "$PUSSR_report_title$"
  pussr.504.d:0 "During field maneuvers in the Maritime Province the Red offensive came close to failing: deep mud and the notional air strikes of the Blue side left the supply columns far behind, and the troops had neither hot food nor shells for the heavy guns. Working the new way, Captain Morozov, commanding a rifle battalion, put his men on the strictest ration of cartridges, led them on a covert night march over the hills without their wagons and slipped assault groups through the junctions of the Blue defense. At dawn the battalion regrouped swiftly and with a sudden charge of bayonets and grenades took the commanding heights and the enemy's stores, giving the Reds complete victory.\n\nAt the closed debriefing the invited Japanese instructors praised the endurance, steadiness and attacking spirit of the soldiers and called the speed of regrouping in hard conditions exemplary. The exercises showed that leaning too heavily on a cumbersome rear and waiting for supplies fetters initiative and robs troops of mobility. From now on Red Army training adds harder physical conditioning, action far from supply bases, night assaults and the fostering of a fighting spirit that lets soldiers turn a battle even when everything runs short. The long march over broken country also exposed design faults and pointed to changes in infantry weapons and kit, above all a lighter load of ammunition, hand grenades that stay reliable in the damp and more comfortable field gear."
  pussr.504.a:0 "A Red Army man's spirit never breaks!"
+
+ # Army lessons of the wars won
+ pussr.505.t:0 "Lessons of the War with Britain"
+ pussr.505.d:0 "In the hard war with Great Britain we came up against all the strengths and weaknesses of the British doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.505.a:0 "The Red Army is the strongest of all!"
+ pussr.506.t:0 "Lessons of the War with the USA"
+ pussr.506.d:0 "In the hard war with the United States of America we came up against all the strengths and weaknesses of the American doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.506.a:0 "The Red Army is the strongest of all!"
+ pussr.507.t:0 "Lessons of the War with Germany"
+ pussr.507.d:0 "In the hard war with Germany we came up against all the strengths and weaknesses of the German doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.507.a:0 "The Red Army is the strongest of all!"
+ pussr.508.t:0 "Lessons of the War with Japan"
+ pussr.508.d:0 "In the hard war with Japan we came up against all the strengths and weaknesses of the Japanese doctrine. And although we won, our generals and admirals have written the best strategies and tactics of our former enemy into our service regulations. Captured military specialists helped us to work out the changes on maneuvers. The renewed doctrine of the Red Army has become more flexible and better suited to modern war."
+ pussr.508.a:0 "The Red Army is the strongest of all!"
 
  # Army manpower in millions
  PUSSR_mln_0:0 "0.0"
@@ -1170,6 +1189,8 @@
  PUSSR_ci_sovietise_economy:0 "Sovietize the Economy"
  PUSSR_ci_sovietise_economy_desc:0 "We will harmonize the economic laws of §Y[FROM.GetNameDef]§! with those of the Union."
  PUSSR_soviet_thaw:0 "$soviet_thaw$"
+ PUSSR_anti_stalinist_marxist:0 "$anti_stalinist_marxist$"
+ PUSSR_likes_soviet:0 "Likes the USSR"
  PUSSR_comecon_dynamic_modifier:0 "COMECON"
  PUSSR_comecon_subject_dynamic_modifier:0 "COMECON"
  PUSSR_comecon_sov_dynamic_modifier:0 "COMECON"
