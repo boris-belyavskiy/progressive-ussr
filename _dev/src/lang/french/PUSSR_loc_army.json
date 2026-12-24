@@ -335,6 +335,26 @@
   "src": "a0c926b684",
   "text": "La doctrine principale terrestre reste « Puissance de feu supérieure ». Permet de choisir une doctrine secondaire. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
  },
+ "pussr.500.s": {
+  "src": "bd081d701f",
+  "text": "Renforcer les forces spéciales"
+ },
+ "PUSSR_ev500_s_mass_assault_tt": {
+  "src": "4b760912a7",
+  "text": "La doctrine principale terrestre reste « §YAssaut en masse§! ». La prochaine doctrine des forces spéciales est gratuite : la principale, ou une secondaire si la principale est déjà choisie. Guéorgui Joukov devient disponible comme conseiller.\n"
+ },
+ "PUSSR_ev500_s_grand_battleplan_tt": {
+  "src": "e0c6157f61",
+  "text": "La doctrine principale terrestre reste « §YGrand plan de bataille§! ». La prochaine doctrine des forces spéciales est gratuite : la principale, ou une secondaire si la principale est déjà choisie. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
+ "PUSSR_ev500_s_mobile_warfare_tt": {
+  "src": "73ec92ac3e",
+  "text": "La doctrine principale terrestre reste « §YGuerre mobile§! ». La prochaine doctrine des forces spéciales est gratuite : la principale, ou une secondaire si la principale est déjà choisie. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
+ "PUSSR_ev500_s_superior_firepower_tt": {
+  "src": "343715c887",
+  "text": "La doctrine principale terrestre reste « §YPuissance de feu supérieure§! ». La prochaine doctrine des forces spéciales est gratuite : la principale, ou une secondaire si la principale est déjà choisie. Guéorgui Joukov devient disponible comme conseiller, expert de cette doctrine.\n"
+ },
  "pussr.500.m": {
   "src": "31c1015e6c",
   "text": "Revenir à l'assaut en masse"
@@ -378,6 +398,54 @@
  "pussr.504.a": {
   "src": "a96bcdf9a0",
   "text": "Rien ne brise l'esprit du soldat rouge !"
+ },
+ "pussr.505.t": {
+  "src": "b4d371d23f",
+  "text": "Leçons de la guerre contre la Grande-Bretagne"
+ },
+ "pussr.505.d": {
+  "src": "a391479b28",
+  "text": "Au cours de la dure guerre contre la Grande-Bretagne, nous avons éprouvé toutes les forces et les faiblesses de la doctrine britannique. Et bien que nous ayons vaincu, nos généraux et nos amiraux ont inscrit dans nos règlements les meilleures stratégies et tactiques de l'ancien ennemi. Des spécialistes militaires faits prisonniers nous ont aidés à mettre au point ces changements en manœuvres. La doctrine renouvelée de l'Armée rouge est devenue plus souple et mieux adaptée à la guerre moderne."
+ },
+ "pussr.505.a": {
+  "src": "296222f0dc",
+  "text": "L'Armée rouge est la plus forte !"
+ },
+ "pussr.506.t": {
+  "src": "edfc68e73f",
+  "text": "Leçons face aux USA"
+ },
+ "pussr.506.d": {
+  "src": "f359adc7d6",
+  "text": "Au cours de la dure guerre contre les États-Unis d'Amérique, nous avons éprouvé toutes les forces et les faiblesses de la doctrine américaine. Et bien que nous ayons vaincu, nos généraux et nos amiraux ont inscrit dans nos règlements les meilleures stratégies et tactiques de l'ancien ennemi. Des spécialistes militaires faits prisonniers nous ont aidés à mettre au point ces changements en manœuvres. La doctrine renouvelée de l'Armée rouge est devenue plus souple et mieux adaptée à la guerre moderne."
+ },
+ "pussr.506.a": {
+  "src": "296222f0dc",
+  "text": "L'Armée rouge est la plus forte !"
+ },
+ "pussr.507.t": {
+  "src": "38625742d6",
+  "text": "Leçons de la guerre contre l'Allemagne"
+ },
+ "pussr.507.d": {
+  "src": "26390233b2",
+  "text": "Au cours de la dure guerre contre l'Allemagne, nous avons éprouvé toutes les forces et les faiblesses de la doctrine allemande. Et bien que nous ayons vaincu, nos généraux et nos amiraux ont inscrit dans nos règlements les meilleures stratégies et tactiques de l'ancien ennemi. Des spécialistes militaires faits prisonniers nous ont aidés à mettre au point ces changements en manœuvres. La doctrine renouvelée de l'Armée rouge est devenue plus souple et mieux adaptée à la guerre moderne."
+ },
+ "pussr.507.a": {
+  "src": "296222f0dc",
+  "text": "L'Armée rouge est la plus forte !"
+ },
+ "pussr.508.t": {
+  "src": "dbbff2a16e",
+  "text": "Leçons de la guerre contre le Japon"
+ },
+ "pussr.508.d": {
+  "src": "82daddf769",
+  "text": "Au cours de la dure guerre contre le Japon, nous avons éprouvé toutes les forces et les faiblesses de la doctrine japonaise. Et bien que nous ayons vaincu, nos généraux et nos amiraux ont inscrit dans nos règlements les meilleures stratégies et tactiques de l'ancien ennemi. Des spécialistes militaires faits prisonniers nous ont aidés à mettre au point ces changements en manœuvres. La doctrine renouvelée de l'Armée rouge est devenue plus souple et mieux adaptée à la guerre moderne."
+ },
+ "pussr.508.a": {
+  "src": "296222f0dc",
+  "text": "L'Armée rouge est la plus forte !"
  },
  "PUSSR_mln_0": {
   "src": "e499ce7a21",

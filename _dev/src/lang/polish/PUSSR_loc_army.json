@@ -335,6 +335,26 @@
   "src": "a0c926b684",
   "text": "Przewaga ogniowa pozostaje wielką doktryną lądową. Będzie można wybrać jedną doktrynę dodatkową. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
  },
+ "pussr.500.s": {
+  "src": "bd081d701f",
+  "text": "Wzmocnijmy siły specjalne"
+ },
+ "PUSSR_ev500_s_mass_assault_tt": {
+  "src": "4b760912a7",
+  "text": "§YZmasowany atak§! pozostaje wielką doktryną lądową. Następna doktryna sił specjalnych będzie darmowa: główna albo, jeśli jest już wybrana, dodatkowa. Gieorgij Żukow będzie dostępny jako doradca.\n"
+ },
+ "PUSSR_ev500_s_grand_battleplan_tt": {
+  "src": "e0c6157f61",
+  "text": "§YPlan wielkiej bitwy§! pozostaje wielką doktryną lądową. Następna doktryna sił specjalnych będzie darmowa: główna albo, jeśli jest już wybrana, dodatkowa. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
+ "PUSSR_ev500_s_mobile_warfare_tt": {
+  "src": "73ec92ac3e",
+  "text": "§YWojna mobilna§! pozostaje wielką doktryną lądową. Następna doktryna sił specjalnych będzie darmowa: główna albo, jeśli jest już wybrana, dodatkowa. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
+ "PUSSR_ev500_s_superior_firepower_tt": {
+  "src": "343715c887",
+  "text": "§YPrzewaga ogniowa§! pozostaje wielką doktryną lądową. Następna doktryna sił specjalnych będzie darmowa: główna albo, jeśli jest już wybrana, dodatkowa. Gieorgij Żukow będzie dostępny jako doradca i ekspert od tej doktryny.\n"
+ },
  "pussr.500.m": {
   "src": "31c1015e6c",
   "text": "Powrót do zmasowanego ataku"
@@ -378,6 +398,54 @@
  "pussr.504.a": {
   "src": "a96bcdf9a0",
   "text": "Ducha czerwonoarmisty nie da się złamać!"
+ },
+ "pussr.505.t": {
+  "src": "b4d371d23f",
+  "text": "Lekcje wojny z Wielką Brytanią"
+ },
+ "pussr.505.d": {
+  "src": "a391479b28",
+  "text": "W ciężkiej wojnie z Wielką Brytanią zetknęliśmy się ze wszystkimi zaletami i wadami brytyjskiej doktryny. I choć zwyciężyliśmy, nasi generałowie i admirałowie włączyli do naszych regulaminów wojskowych najlepsze strategie i taktyki dawnego przeciwnika. Wzięci do niewoli specjaliści wojskowi pomogli nam przećwiczyć zmiany na manewrach. Odnowiona doktryna Armii Czerwonej stała się bardziej elastyczna i lepiej przystosowana do współczesnej wojny."
+ },
+ "pussr.505.a": {
+  "src": "296222f0dc",
+  "text": "Armia Czerwona najsilniejsza ze wszystkich!"
+ },
+ "pussr.506.t": {
+  "src": "edfc68e73f",
+  "text": "Lekcje wojny z USA"
+ },
+ "pussr.506.d": {
+  "src": "f359adc7d6",
+  "text": "W ciężkiej wojnie ze Stanami Zjednoczonymi Ameryki zetknęliśmy się ze wszystkimi zaletami i wadami amerykańskiej doktryny. I choć zwyciężyliśmy, nasi generałowie i admirałowie włączyli do naszych regulaminów wojskowych najlepsze strategie i taktyki dawnego przeciwnika. Wzięci do niewoli specjaliści wojskowi pomogli nam przećwiczyć zmiany na manewrach. Odnowiona doktryna Armii Czerwonej stała się bardziej elastyczna i lepiej przystosowana do współczesnej wojny."
+ },
+ "pussr.506.a": {
+  "src": "296222f0dc",
+  "text": "Armia Czerwona najsilniejsza ze wszystkich!"
+ },
+ "pussr.507.t": {
+  "src": "38625742d6",
+  "text": "Lekcje wojny z Niemcami"
+ },
+ "pussr.507.d": {
+  "src": "26390233b2",
+  "text": "W ciężkiej wojnie z Niemcami zetknęliśmy się ze wszystkimi zaletami i wadami niemieckiej doktryny. I choć zwyciężyliśmy, nasi generałowie i admirałowie włączyli do naszych regulaminów wojskowych najlepsze strategie i taktyki dawnego przeciwnika. Wzięci do niewoli specjaliści wojskowi pomogli nam przećwiczyć zmiany na manewrach. Odnowiona doktryna Armii Czerwonej stała się bardziej elastyczna i lepiej przystosowana do współczesnej wojny."
+ },
+ "pussr.507.a": {
+  "src": "296222f0dc",
+  "text": "Armia Czerwona najsilniejsza ze wszystkich!"
+ },
+ "pussr.508.t": {
+  "src": "dbbff2a16e",
+  "text": "Lekcje wojny z Japonią"
+ },
+ "pussr.508.d": {
+  "src": "82daddf769",
+  "text": "W ciężkiej wojnie z Japonią zetknęliśmy się ze wszystkimi zaletami i wadami japońskiej doktryny. I choć zwyciężyliśmy, nasi generałowie i admirałowie włączyli do naszych regulaminów wojskowych najlepsze strategie i taktyki dawnego przeciwnika. Wzięci do niewoli specjaliści wojskowi pomogli nam przećwiczyć zmiany na manewrach. Odnowiona doktryna Armii Czerwonej stała się bardziej elastyczna i lepiej przystosowana do współczesnej wojny."
+ },
+ "pussr.508.a": {
+  "src": "296222f0dc",
+  "text": "Armia Czerwona najsilniejsza ze wszystkich!"
  },
  "PUSSR_mln_0": {
   "src": "e499ce7a21",

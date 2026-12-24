@@ -335,6 +335,26 @@
   "src": "a0c926b684",
   "text": "Die Feuerüberlegenheit bleibt die Hauptdoktrin der Armee. Es kann nun eine Unterdoktrin gewählt werden. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
  },
+ "pussr.500.s": {
+  "src": "bd081d701f",
+  "text": "Spezialeinheiten verstärken"
+ },
+ "PUSSR_ev500_s_mass_assault_tt": {
+  "src": "4b760912a7",
+  "text": "Der §YMassenangriff§! bleibt die Hauptdoktrin der Armee. Die nächste Doktrin der Spezialeinheiten ist kostenlos: die Hauptdoktrin oder, falls sie schon gewählt ist, eine Unterdoktrin. Georgy Zhukov wird als Berater verfügbar.\n"
+ },
+ "PUSSR_ev500_s_grand_battleplan_tt": {
+  "src": "e0c6157f61",
+  "text": "Der §YGroße Schlachtplan§! bleibt die Hauptdoktrin der Armee. Die nächste Doktrin der Spezialeinheiten ist kostenlos: die Hauptdoktrin oder, falls sie schon gewählt ist, eine Unterdoktrin. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
+ "PUSSR_ev500_s_mobile_warfare_tt": {
+  "src": "73ec92ac3e",
+  "text": "Die §YMobile Kriegsführung§! bleibt die Hauptdoktrin der Armee. Die nächste Doktrin der Spezialeinheiten ist kostenlos: die Hauptdoktrin oder, falls sie schon gewählt ist, eine Unterdoktrin. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
+ "PUSSR_ev500_s_superior_firepower_tt": {
+  "src": "343715c887",
+  "text": "Die §YFeuerüberlegenheit§! bleibt die Hauptdoktrin der Armee. Die nächste Doktrin der Spezialeinheiten ist kostenlos: die Hauptdoktrin oder, falls sie schon gewählt ist, eine Unterdoktrin. Georgy Zhukov wird als Berater verfügbar und ist Experte für diese Doktrin.\n"
+ },
  "pussr.500.m": {
   "src": "31c1015e6c",
   "text": "Zum Massenangriff zurückkehren"
@@ -378,6 +398,54 @@
  "pussr.504.a": {
   "src": "a96bcdf9a0",
   "text": "Der Geist eines Rotarmisten ist nicht zu brechen!"
+ },
+ "pussr.505.t": {
+  "src": "b4d371d23f",
+  "text": "Lehren aus dem Krieg mit Großbritannien"
+ },
+ "pussr.505.d": {
+  "src": "a391479b28",
+  "text": "Im schweren Krieg gegen Großbritannien haben wir alle Stärken und Schwächen der britischen Doktrin kennengelernt. Zwar haben wir gesiegt, doch unsere Generäle und Admirale haben die besten Strategien und Taktiken des einstigen Gegners in unsere Dienstvorschriften aufgenommen. Gefangene Militärfachleute halfen uns, die Neuerungen im Manöver zu erproben. Die erneuerte Doktrin der Roten Armee ist nun beweglicher und besser an den modernen Krieg angepasst."
+ },
+ "pussr.505.a": {
+  "src": "296222f0dc",
+  "text": "Die Rote Armee ist die stärkste!"
+ },
+ "pussr.506.t": {
+  "src": "edfc68e73f",
+  "text": "Lehren aus dem Krieg mit den USA"
+ },
+ "pussr.506.d": {
+  "src": "f359adc7d6",
+  "text": "Im schweren Krieg gegen die Vereinigten Staaten von Amerika haben wir alle Stärken und Schwächen der amerikanischen Doktrin kennengelernt. Zwar haben wir gesiegt, doch unsere Generäle und Admirale haben die besten Strategien und Taktiken des einstigen Gegners in unsere Dienstvorschriften aufgenommen. Gefangene Militärfachleute halfen uns, die Neuerungen im Manöver zu erproben. Die erneuerte Doktrin der Roten Armee ist nun beweglicher und besser an den modernen Krieg angepasst."
+ },
+ "pussr.506.a": {
+  "src": "296222f0dc",
+  "text": "Die Rote Armee ist die stärkste!"
+ },
+ "pussr.507.t": {
+  "src": "38625742d6",
+  "text": "Lehren aus dem Krieg mit Deutschland"
+ },
+ "pussr.507.d": {
+  "src": "26390233b2",
+  "text": "Im schweren Krieg gegen Deutschland haben wir alle Stärken und Schwächen der deutschen Doktrin kennengelernt. Zwar haben wir gesiegt, doch unsere Generäle und Admirale haben die besten Strategien und Taktiken des einstigen Gegners in unsere Dienstvorschriften aufgenommen. Gefangene Militärfachleute halfen uns, die Neuerungen im Manöver zu erproben. Die erneuerte Doktrin der Roten Armee ist nun beweglicher und besser an den modernen Krieg angepasst."
+ },
+ "pussr.507.a": {
+  "src": "296222f0dc",
+  "text": "Die Rote Armee ist die stärkste!"
+ },
+ "pussr.508.t": {
+  "src": "dbbff2a16e",
+  "text": "Lehren aus dem Krieg mit Japan"
+ },
+ "pussr.508.d": {
+  "src": "82daddf769",
+  "text": "Im schweren Krieg gegen Japan haben wir alle Stärken und Schwächen der japanischen Doktrin kennengelernt. Zwar haben wir gesiegt, doch unsere Generäle und Admirale haben die besten Strategien und Taktiken des einstigen Gegners in unsere Dienstvorschriften aufgenommen. Gefangene Militärfachleute halfen uns, die Neuerungen im Manöver zu erproben. Die erneuerte Doktrin der Roten Armee ist nun beweglicher und besser an den modernen Krieg angepasst."
+ },
+ "pussr.508.a": {
+  "src": "296222f0dc",
+  "text": "Die Rote Armee ist die stärkste!"
  },
  "PUSSR_mln_0": {
   "src": "e499ce7a21",

@@ -335,6 +335,26 @@
   "src": "a0c926b684",
   "text": "«Potencia de fuego superior» sigue siendo la doctrina principal terrestre. Ahora se puede elegir una doctrina secundaria. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
  },
+ "pussr.500.s": {
+  "src": "bd081d701f",
+  "text": "Reforzar las fuerzas especiales"
+ },
+ "PUSSR_ev500_s_mass_assault_tt": {
+  "src": "4b760912a7",
+  "text": "«§YAsalto en masa§!» sigue siendo la doctrina principal terrestre. La próxima doctrina de fuerzas especiales es gratuita: la principal, o una secundaria si la principal ya está elegida. Gueorgui Zhúkov pasa a estar disponible como asesor.\n"
+ },
+ "PUSSR_ev500_s_grand_battleplan_tt": {
+  "src": "e0c6157f61",
+  "text": "«§YGran plan de batalla§!» sigue siendo la doctrina principal terrestre. La próxima doctrina de fuerzas especiales es gratuita: la principal, o una secundaria si la principal ya está elegida. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
+ "PUSSR_ev500_s_mobile_warfare_tt": {
+  "src": "73ec92ac3e",
+  "text": "«§YGuerra móvil§!» sigue siendo la doctrina principal terrestre. La próxima doctrina de fuerzas especiales es gratuita: la principal, o una secundaria si la principal ya está elegida. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
+ "PUSSR_ev500_s_superior_firepower_tt": {
+  "src": "343715c887",
+  "text": "«§YPotencia de fuego superior§!» sigue siendo la doctrina principal terrestre. La próxima doctrina de fuerzas especiales es gratuita: la principal, o una secundaria si la principal ya está elegida. Gueorgui Zhúkov pasa a estar disponible como asesor y experto en esta doctrina.\n"
+ },
  "pussr.500.m": {
   "src": "31c1015e6c",
   "text": "Volver al asalto en masa"
@@ -378,6 +398,54 @@
  "pussr.504.a": {
   "src": "a96bcdf9a0",
   "text": "¡El espíritu del soldado rojo no se quiebra!"
+ },
+ "pussr.505.t": {
+  "src": "b4d371d23f",
+  "text": "Lecciones de la guerra contra Gran Bretaña"
+ },
+ "pussr.505.d": {
+  "src": "a391479b28",
+  "text": "En la dura guerra contra Gran Bretaña nos enfrentamos a todas las virtudes y defectos de la doctrina británica. Y aunque vencimos, nuestros generales y almirantes incorporaron a nuestros reglamentos las mejores estrategias y tácticas del antiguo enemigo. Los especialistas militares capturados nos ayudaron a ensayar los cambios en maniobras. La doctrina renovada del Ejército Rojo es ahora más flexible y está mejor adaptada a la guerra moderna."
+ },
+ "pussr.505.a": {
+  "src": "296222f0dc",
+  "text": "¡El Ejército Rojo es el más fuerte!"
+ },
+ "pussr.506.t": {
+  "src": "edfc68e73f",
+  "text": "Lecciones ante EE. UU."
+ },
+ "pussr.506.d": {
+  "src": "f359adc7d6",
+  "text": "En la dura guerra contra los Estados Unidos de América nos enfrentamos a todas las virtudes y defectos de la doctrina estadounidense. Y aunque vencimos, nuestros generales y almirantes incorporaron a nuestros reglamentos las mejores estrategias y tácticas del antiguo enemigo. Los especialistas militares capturados nos ayudaron a ensayar los cambios en maniobras. La doctrina renovada del Ejército Rojo es ahora más flexible y está mejor adaptada a la guerra moderna."
+ },
+ "pussr.506.a": {
+  "src": "296222f0dc",
+  "text": "¡El Ejército Rojo es el más fuerte!"
+ },
+ "pussr.507.t": {
+  "src": "38625742d6",
+  "text": "Lecciones de la guerra contra Alemania"
+ },
+ "pussr.507.d": {
+  "src": "26390233b2",
+  "text": "En la dura guerra contra Alemania nos enfrentamos a todas las virtudes y defectos de la doctrina alemana. Y aunque vencimos, nuestros generales y almirantes incorporaron a nuestros reglamentos las mejores estrategias y tácticas del antiguo enemigo. Los especialistas militares capturados nos ayudaron a ensayar los cambios en maniobras. La doctrina renovada del Ejército Rojo es ahora más flexible y está mejor adaptada a la guerra moderna."
+ },
+ "pussr.507.a": {
+  "src": "296222f0dc",
+  "text": "¡El Ejército Rojo es el más fuerte!"
+ },
+ "pussr.508.t": {
+  "src": "dbbff2a16e",
+  "text": "Lecciones de la guerra contra Japón"
+ },
+ "pussr.508.d": {
+  "src": "82daddf769",
+  "text": "En la dura guerra contra Japón nos enfrentamos a todas las virtudes y defectos de la doctrina japonesa. Y aunque vencimos, nuestros generales y almirantes incorporaron a nuestros reglamentos las mejores estrategias y tácticas del antiguo enemigo. Los especialistas militares capturados nos ayudaron a ensayar los cambios en maniobras. La doctrina renovada del Ejército Rojo es ahora más flexible y está mejor adaptada a la guerra moderna."
+ },
+ "pussr.508.a": {
+  "src": "296222f0dc",
+  "text": "¡El Ejército Rojo es el más fuerte!"
  },
  "PUSSR_mln_0": {
   "src": "e499ce7a21",

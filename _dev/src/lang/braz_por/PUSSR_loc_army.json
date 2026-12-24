@@ -335,6 +335,26 @@
   "src": "a0c926b684",
   "text": "O poder de fogo superior continua sendo a Grande Doutrina Terrestre. Agora é possível escolher uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
  },
+ "pussr.500.s": {
+  "src": "bd081d701f",
+  "text": "Reforçar as forças especiais"
+ },
+ "PUSSR_ev500_s_mass_assault_tt": {
+  "src": "4b760912a7",
+  "text": "O §Yataque em massa§! continua sendo a Grande Doutrina Terrestre. A próxima doutrina de forças especiais sai de graça: a principal ou, se ela já foi escolhida, uma subdoutrina. Georgy Zhukov fica disponível como conselheiro.\n"
+ },
+ "PUSSR_ev500_s_grand_battleplan_tt": {
+  "src": "e0c6157f61",
+  "text": "O §Ygrande plano de batalha§! continua sendo a Grande Doutrina Terrestre. A próxima doutrina de forças especiais sai de graça: a principal ou, se ela já foi escolhida, uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
+ "PUSSR_ev500_s_mobile_warfare_tt": {
+  "src": "73ec92ac3e",
+  "text": "A §Yguerra de manobra§! continua sendo a Grande Doutrina Terrestre. A próxima doutrina de forças especiais sai de graça: a principal ou, se ela já foi escolhida, uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
+ "PUSSR_ev500_s_superior_firepower_tt": {
+  "src": "343715c887",
+  "text": "O §Ypoder de fogo superior§! continua sendo a Grande Doutrina Terrestre. A próxima doutrina de forças especiais sai de graça: a principal ou, se ela já foi escolhida, uma subdoutrina. Georgy Zhukov fica disponível como conselheiro, especialista nesta doutrina.\n"
+ },
  "pussr.500.m": {
   "src": "31c1015e6c",
   "text": "Voltar ao ataque em massa"
@@ -378,6 +398,54 @@
  "pussr.504.a": {
   "src": "a96bcdf9a0",
   "text": "O espírito do soldado vermelho é inquebrável!"
+ },
+ "pussr.505.t": {
+  "src": "b4d371d23f",
+  "text": "Lições da guerra contra a Grã-Bretanha"
+ },
+ "pussr.505.d": {
+  "src": "a391479b28",
+  "text": "Na dura guerra contra a Grã-Bretanha, deparamos com todas as virtudes e falhas da doutrina britânica. E, embora tenhamos vencido, nossos generais e almirantes incluíram em nossos regulamentos as melhores estratégias e táticas do antigo inimigo. Especialistas militares capturados nos ajudaram a testar as mudanças em manobras. A doutrina renovada do Exército Vermelho ficou mais flexível e mais adaptada à guerra moderna."
+ },
+ "pussr.505.a": {
+  "src": "296222f0dc",
+  "text": "O Exército Vermelho é o mais forte de todos!"
+ },
+ "pussr.506.t": {
+  "src": "edfc68e73f",
+  "text": "Lições da guerra contra os EUA"
+ },
+ "pussr.506.d": {
+  "src": "f359adc7d6",
+  "text": "Na dura guerra contra os Estados Unidos da América, deparamos com todas as virtudes e falhas da doutrina americana. E, embora tenhamos vencido, nossos generais e almirantes incluíram em nossos regulamentos as melhores estratégias e táticas do antigo inimigo. Especialistas militares capturados nos ajudaram a testar as mudanças em manobras. A doutrina renovada do Exército Vermelho ficou mais flexível e mais adaptada à guerra moderna."
+ },
+ "pussr.506.a": {
+  "src": "296222f0dc",
+  "text": "O Exército Vermelho é o mais forte de todos!"
+ },
+ "pussr.507.t": {
+  "src": "38625742d6",
+  "text": "Lições da guerra contra a Alemanha"
+ },
+ "pussr.507.d": {
+  "src": "26390233b2",
+  "text": "Na dura guerra contra a Alemanha, deparamos com todas as virtudes e falhas da doutrina alemã. E, embora tenhamos vencido, nossos generais e almirantes incluíram em nossos regulamentos as melhores estratégias e táticas do antigo inimigo. Especialistas militares capturados nos ajudaram a testar as mudanças em manobras. A doutrina renovada do Exército Vermelho ficou mais flexível e mais adaptada à guerra moderna."
+ },
+ "pussr.507.a": {
+  "src": "296222f0dc",
+  "text": "O Exército Vermelho é o mais forte de todos!"
+ },
+ "pussr.508.t": {
+  "src": "dbbff2a16e",
+  "text": "Lições da guerra contra o Japão"
+ },
+ "pussr.508.d": {
+  "src": "82daddf769",
+  "text": "Na dura guerra contra o Japão, deparamos com todas as virtudes e falhas da doutrina japonesa. E, embora tenhamos vencido, nossos generais e almirantes incluíram em nossos regulamentos as melhores estratégias e táticas do antigo inimigo. Especialistas militares capturados nos ajudaram a testar as mudanças em manobras. A doutrina renovada do Exército Vermelho ficou mais flexível e mais adaptada à guerra moderna."
+ },
+ "pussr.508.a": {
+  "src": "296222f0dc",
+  "text": "O Exército Vermelho é o mais forte de todos!"
  },
  "PUSSR_mln_0": {
   "src": "e499ce7a21",

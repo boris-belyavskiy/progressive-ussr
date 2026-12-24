@@ -571,6 +571,10 @@
   "src": "8fa643e553",
   "text": "Wir gleichen die Wirtschaftsgesetze von §Y[FROM.GetNameDef]§! an die gesamtsowjetischen an."
  },
+ "PUSSR_likes_soviet": {
+  "src": "7cc662468d",
+  "text": "Mag die UdSSR"
+ },
  "PUSSR_comecon_dynamic_modifier": {
   "src": "fbb9a3dbc6",
   "text": "RGW"

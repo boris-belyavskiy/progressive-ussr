@@ -571,6 +571,10 @@
   "src": "8fa643e553",
   "text": "§Y[FROM.GetNameDef]§! terá suas leis econômicas harmonizadas com as da União."
  },
+ "PUSSR_likes_soviet": {
+  "src": "7cc662468d",
+  "text": "Gosta da URSS"
+ },
  "PUSSR_comecon_dynamic_modifier": {
   "src": "fbb9a3dbc6",
   "text": "COMECON"
