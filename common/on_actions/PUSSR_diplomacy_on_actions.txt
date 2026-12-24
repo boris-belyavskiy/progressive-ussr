@@ -9,6 +9,8 @@ on_actions = {
 	# the allies of before the civil war come back the next day (the game refuses them only in the tick of the split)
 	on_daily_SOV = {
 		effect = {
+			# a game started before 23 December 2026: the trait of Gomulka from the save, the next day (the author)
+			PUSSR_soviet_thaw_catch_up_effect = yes
 			if = {
 				limit = { has_country_flag = PUSSR_ci_allies_pending }
 				PUSSR_ci_retry_allies_effect = yes

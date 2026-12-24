@@ -1825,3 +1825,17 @@ PUSSR_ci_integrate_nation_effect = {
 	}
 	clr_country_flag = PUSSR_ci_int_running
 }
+
+# COUNTRY scope, every day: a game started before 23 December 2026 keeps the vanilla trait of Gomulka in the save
+# (autonomy_gain 0.5); once he leads Poland it gives way to our copy (-0.5). Only he has soviet_thaw in the game
+# (the form of the vanilla SOV_scripted_effects.txt: has_country_leader_with_trait, then remove and add)
+PUSSR_soviet_thaw_catch_up_effect = {
+	every_country = {
+		limit = {
+			original_tag = POL
+			has_country_leader_with_trait = soviet_thaw
+		}
+		remove_country_leader_trait = soviet_thaw
+		add_country_leader_trait = PUSSR_soviet_thaw
+	}
+}
