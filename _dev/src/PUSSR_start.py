@@ -125,7 +125,7 @@ SPAIN_LEADER = 'SPR_manuel_azana'   # Azana, conservatism (the vanilla event LAR
 # The state of the Soviet Union and of the Baltic states in the save of the author (24 August 1939).
 # Do not edit by hand: rerun the one-off script. Nothing about the name or the look of the hero is here (validate.py checks).
 
-# the 32 focuses of the hero path, in the order of the save: unlock_national_focus (no rewards)
+# the focuses of the hero path, in the order of the save: unlock_national_focus (no rewards)
 START_1939_FOCUSES = (
     'PUSSR_critical_theory',
     'PUSSR_lead_ideological_apparatus',
@@ -163,6 +163,16 @@ START_1939_FOCUSES = (
     # the author, 14 December 2026: also done at the start (not in the save) - it opens the decisions "Place Military Bases" and "Press the Government";
     # its reward, the propaganda of the Comintern +25%, is PUSSR_ci_propaganda below
     'PUSSR_military_cooperation',
+    # 23 December 2026 (the author): eight more done at the start (not in the save); their rewards are the lines marked with the
+    # same date below, in START_1939_ADD_IDEAS, in the buildings and in build.py (navy experience, ships, Gorky)
+    'PUSSR_machine_building_directorate',
+    'PUSSR_signals_supply_directorate',
+    'PUSSR_factory_committees_law',
+    'PUSSR_gender_equality',
+    'PUSSR_komsomol',
+    'PUSSR_modernize_aircraft_facilities',
+    'PUSSR_expand_the_red_fleet',
+    'PUSSR_economic_integration',
 )
 
 # spirits of the vanilla start the path has gone from
@@ -180,6 +190,7 @@ START_1939_ADD_IDEAS = (
     'PUSSR_socialist_economy_3',
     'air_crew_surveys_spirit',
     'academy_scholarships_spirit',
+    'PUSSR_defence_reliability_ns',  # the focus 72 (23 December 2026); before the takeover: the copy with lines
 )
 
 START_1939_TIMED_IDEAS = (  # (idea, days left in the save)
@@ -198,7 +209,7 @@ START_1939_MODIFIERS = (
     'PUSSR_science_infrastructure',
     'PUSSR_soviet_airforce_dynamic_modifier',
     'PUSSR_red_army_dynamic_modifier',
-    'PUSSR_defence_industry_dynamic_modifier',
+    'PUSSR_defence_industry_eq_dynamic_modifier',
 )
 
 START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all of them
@@ -215,9 +226,9 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_ci_autonomy', 0.0),
     ('PUSSR_ci_annex', 0.0),
     ('PUSSR_ci_compliance', 0.0),
-    ('PUSSR_ci_consumer', 0.0),
+    ('PUSSR_ci_consumer', -0.05),  # 23 December 2026 (the author): the focus of economic integration
     ('PUSSR_ci_pp', 0.0),
-    ('SOV_fyp_production_factory_efficiency_gain_factor', -0.15),
+    ('SOV_fyp_production_factory_efficiency_gain_factor', -0.1),  # 23 December 2026 (the author): -0.15 of the save and gender equality
     ('SOV_fyp_production_factory_max_efficiency_factor', 0.05),
     ('SOV_fyp_consumer_goods_factor', 0.05),
     ('SOV_fyp_production_speed_industrial_complex_factor', 0.05),
@@ -238,11 +249,12 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_sol_population', 0.05),  # not in the save: the focus 14 gives it since 23.12.2026
     ('PUSSR_sol_noncore_mp', 0.0),
     ('PUSSR_sol_max_eff', 0.05),
-    ('PUSSR_sol_cg', 0.0),
+    ('PUSSR_sol_cg', 0.05),  # 23 December 2026 (the author): the law on factory committees
+    ('PUSSR_sol_pp', 0.05),  # 23 December 2026 (the author): the Komsomol
     ('PUSSR_sol_research', 0.0),
     ('PUSSR_sol_pol_adv', 0.0),
-    ('PUSSR_sol_factory', 0.0),
-    ('PUSSR_sol_dockyard', 0.0),
+    ('PUSSR_sol_factory', 0.05),  # 23 December 2026 (the author): the law on factory committees
+    ('PUSSR_sol_dockyard', 0.05),
     ('PUSSR_sol_intel', 0.0),
     ('PUSSR_sol_surrender', 0.0),
     ('PUSSR_sol_operative', 0.0),
@@ -259,9 +271,9 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('SOV_soviet_airforce_air_mission_xp_gain_factor', 0.1),
     ('SOV_soviet_airforce_air_training_xp_gain_factor', -0.05),
     ('SOV_soviet_airforce_aircraft_manufacturer_cost_factor', 0.0),
-    ('SOV_soviet_airforce_air_range_factor', 0.0),
-    ('SOV_soviet_airforce_air_fuel_consumption_factor', 0.0),
-    ('SOV_soviet_airforce_air_agility_factor', 0.0),
+    ('SOV_soviet_airforce_air_range_factor', 0.05),  # 23 December 2026 (the author): modernised airfields
+    ('SOV_soviet_airforce_air_fuel_consumption_factor', -0.05),
+    ('SOV_soviet_airforce_air_agility_factor', 0.05),
     ('SOV_soviet_airforce_air_strategic_bomber_night_penalty', 0.0),
     ('SOV_soviet_airforce_air_cas_present_factor', 0.0),
     ('SOV_soviet_airforce_strategic_bomb_visibility', 0.0),
@@ -301,20 +313,22 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('SOV_defense_industry_conversion_cost_civ_to_mil_factor', 0.0),
     ('SOV_defense_industry_production_factory_max_efficiency_factor', 0.0),
     ('SOV_defense_industry_production_factory_efficiency_gain_factor', 0.0),
-    ('SOV_defense_industry_line_change_production_efficiency_factor', 0.05),
+    ('SOV_defense_industry_line_change_production_efficiency_factor', 0.1),  # 23 December 2026 (the author): the focuses 41 and 43
     ('SOV_defense_industry_tank_manufacturer_cost_factor', 0.0),
     ('SOV_defense_industry_land_equipment_upgrade_xp_cost', 0.0),
     ('SOV_defense_industry_materiel_manufacturer_cost_factor', 0.0),
     ('SOV_defense_industry_breakthrough_factor', 0.0),
     ('SOV_defense_industry_army_artillery_defence_factor', 0.0),
-    ('SOV_defense_industry_production_speed_coastal_bunker_factor', 0.0),
-    ('SOV_defense_industry_production_speed_bunker_factor', 0.0),
+    ('SOV_defense_industry_production_speed_coastal_bunker_factor', 0.1),  # 23 December 2026 (the author): construction speed of focus 41
+    ('SOV_defense_industry_production_speed_bunker_factor', 0.1),
     ('SOV_defense_industry_max_dig_in', 0.0),
-    ('PUSSR_di_supply', 0.0),
-    ('PUSSR_di_fuel', 0.0),
-    ('PUSSR_di_oos', 0.0),
+    ('PUSSR_di_supply', -0.05),  # 23 December 2026 (the author): signals and supply
+    ('PUSSR_di_fuel', -0.05),
+    ('PUSSR_di_oos', -0.1),
     ('PUSSR_di_nuclear_prod', 0.0),
-    ('PUSSR_di_radar_speed', 0.0),
+    ('PUSSR_di_radar_speed', 0.1),  # 23 December 2026 (the author): construction speed of focus 41
+    ('PUSSR_di_aa_speed', 0.1),
+    ('PUSSR_di_airbase_speed', 0.1),
     ('PUSSR_di_rocket_speed', 0.0),
     ('PUSSR_di_reactor_speed', 0.0),
     ('PUSSR_hq_state', 219),
@@ -322,6 +336,7 @@ START_1939_VARIABLES = (  # (variable, value): the lines of those modifiers, all
     ('PUSSR_party_campaigns_done', 1), ('PUSSR_propaganda_regional_complaints_cost', 15),
     ('PUSSR_propaganda_army_review_cost', 15), ('PUSSR_propaganda_ministry_disputes_cost', 30),
     ('SOV_poster_left_icon_frame', 2), ('SOV_propaganda_campaigns_taken', 1),
+    ('SOV_poster_center_icon_frame', 2), ('SOV_poster_right_icon_frame', 2),  # 23 December 2026 (the author): two slots more
 )
 
 # country flags of the Soviet Union (value 1, no days)
@@ -365,6 +380,7 @@ START_1939_FLAGS = (
     'SOV_national_academy_of_sciences_built_KAZ_flag',
     'SOV_national_academy_of_sciences_built_UKR_flag',
     'TUR_soviet_turkish_pact',
+    'PUSSR_di_build_speed_given',  # the construction speed of focus 41 is in the variables already (23 December)
 )
 
 # 79 technologies of the save (set_technology)
@@ -427,6 +443,7 @@ START_1939_BUILDINGS = (
     (193, 'industrial_complex', 9),
     (193, 'infrastructure', 1),
     (195, 'industrial_complex', 4),
+    (195, 'dockyard', 2),  # the reward of the focus of the Red Fleet (23 December 2026), in Leningrad
     (198, 'industrial_complex', 8),
     (198, 'infrastructure', 1),
     (202, 'industrial_complex', 3),
@@ -489,7 +506,7 @@ START_1939_BUILDINGS_REMOVE = (
 # (region, extra shared slots): the levels of the save are more than the category of the region has slots
 START_1939_EXTRA_SLOTS = (
     (193, 3),
-    (195, 4),
+    (195, 6),
     (198, 3),
     (202, 3),
     (203, 3),

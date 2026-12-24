@@ -828,6 +828,17 @@ def check_start(mine, parsed, game):
         err('start 1939: the focus PUSSR_military_cooperation (119) must be done at the start (the author, 14 December)')
     if dict(ST.START_1939_VARIABLES).get('PUSSR_ci_propaganda') != 0.25:
         err('start 1939: the reward of the focus 119 (PUSSR_ci_propaganda 0.25) must be set at the start')
+    # the author, 23 December 2026: eight more focuses are done at the start, their rewards are set by the data
+    for fid in ('machine_building_directorate', 'signals_supply_directorate', 'factory_committees_law', 'gender_equality',
+                'komsomol', 'modernize_aircraft_facilities', 'expand_the_red_fleet', 'economic_integration'):
+        if f'PUSSR_{fid}' not in ST.START_1939_FOCUSES:
+            err(f'start 1939: the focus PUSSR_{fid} must be done at the start (the author, 23 December)')
+    for need in ('navy_experience = 25', 'name = ships_bonus', 'PUSSR_defence_reliability_ns',
+                 'set_country_flag = PUSSR_di_build_speed_given'):  # without the flag the weekly catch-up adds the speed twice
+        if need not in sov:
+            err(f'start 1939: PUSSR_start_1939_sov_effect lacks {need}')
+    if 'type = land_facility level = 1 instant_build = yes province = 11375' not in hcode:
+        err('start 1939: the history effect must build the complex of land warfare in Gorky (the focus of machine building)')
     if 'PUSSR_leningrad_technopark_effect = yes' not in re.sub(r'#[^\n]*', '', body_on):
         err('start 1939: the daily hook of PUSSR_start_on_actions.txt must build the facility of Leningrad')
     pe = os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_science_scripted_effects.txt')
@@ -2237,8 +2248,10 @@ def main():
 
     deck_step = re.search(r'\bCARRIER_SIZE_STAT_INCREMENT\s*=\s*(\d+)', read(os.path.join(game, 'common', 'defines', '00_defines.lua')))
     deck_step = int(deck_step.group(1)) if deck_step else 10
-    shown = {'PUSSR_air_line_production': [], 'PUSSR_rf_line_carrier': [], 'PUSSR_rf_line_cv_air': []}
-    for idea, key, field, make in (('PUSSR_air_production_ns', 'PUSSR_air_line_production', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
+    shown = {'PUSSR_defence_line_transport_cost': [], 'PUSSR_air_line_production': [], 'PUSSR_rf_line_carrier': [], 'PUSSR_rf_line_cv_air': []}
+    for idea, key, field, make in (('PUSSR_defence_transport_cost_ns', 'PUSSR_defence_line_transport_cost', 'build_cost_ic',
+                                    lambda v: f'§G{round(v * 100):+d}%§!'),
+                                   ('PUSSR_air_production_ns', 'PUSSR_air_line_production', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
                                    ('PUSSR_navy_cv_air_ns', 'PUSSR_rf_line_cv_air', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
                                    ('PUSSR_navy_carrier_ns', 'PUSSR_rf_line_carrier', 'build_cost_ic', lambda v: f'§G{round(v * 100):+d}%§!'),
                                    ('PUSSR_navy_carrier_ns', 'PUSSR_rf_line_carrier', 'carrier_size', lambda v: f'§G{round(v * deck_step):+d}§!')):

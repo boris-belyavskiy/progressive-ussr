@@ -47,6 +47,17 @@ on_actions = {
 				set_global_flag = PUSSR_start_1939_facility_late
 				PUSSR_leningrad_technopark_effect = yes
 			}
+			if = { # the complex of land warfare in Gorky, the same insurance (23 December 2026)
+				limit = {
+					has_global_flag = PUSSR_start_1939_done
+					has_completed_focus = PUSSR_machine_building_directorate
+					date > 1939.8.14
+					date < 1939.10.14
+					252 = { is_controlled_by = SOV NOT = { PUSSR_state_has_facility = yes } }
+				}
+				set_global_flag = PUSSR_start_1939_gorky_late
+				PUSSR_defence_land_facility_effect = yes
+			}
 		}
 	}
 }

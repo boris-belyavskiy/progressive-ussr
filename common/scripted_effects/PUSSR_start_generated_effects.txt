@@ -122,6 +122,14 @@ PUSSR_start_1939_sov_effect = {
 	unlock_national_focus = PUSSR_officer_amnesty
 	unlock_national_focus = PUSSR_defence_commissariat
 	unlock_national_focus = PUSSR_military_cooperation
+	unlock_national_focus = PUSSR_machine_building_directorate
+	unlock_national_focus = PUSSR_signals_supply_directorate
+	unlock_national_focus = PUSSR_factory_committees_law
+	unlock_national_focus = PUSSR_gender_equality
+	unlock_national_focus = PUSSR_komsomol
+	unlock_national_focus = PUSSR_modernize_aircraft_facilities
+	unlock_national_focus = PUSSR_expand_the_red_fleet
+	unlock_national_focus = PUSSR_economic_integration
 	# 2. spirits and laws
 	if = { limit = { has_idea = home_of_revolution } remove_ideas = home_of_revolution }
 	if = { limit = { has_idea = PUSSR_home_of_revolution_start } remove_ideas = PUSSR_home_of_revolution_start }
@@ -132,10 +140,14 @@ PUSSR_start_1939_sov_effect = {
 	add_ideas = PUSSR_socialist_economy_3
 	add_ideas = air_crew_surveys_spirit
 	add_ideas = academy_scholarships_spirit
+	add_ideas = PUSSR_defence_reliability_ns
 	add_timed_idea = { idea = SOV_military_advisors_in_spain days = 429 }
 	add_timed_idea = { idea = SOV_molotov_ribbentrop_pact days = 667 }
 	SOV = { set_occupation_law = liberate_workers_occupation } # PREV must be SOV for the default law
 	add_tech_bonus = { name = PUSSR_reorganise_gosplan bonus = 0.5 uses = 1 category = industry }
+	# the focus of the Red Fleet (the author, 23 December 2026): the experience and the bonus of ships
+	navy_experience = 25
+	add_tech_bonus = { name = ships_bonus bonus = 1.0 uses = 2 category = naval_equipment }
 	# 3. the dynamic modifiers of the path: the effects of the mod put them in place (they take the vanilla ones
 	# off), the lines come from the save in step 4
 	PUSSR_replace_five_year_plan_effect = yes
@@ -162,9 +174,9 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_ci_autonomy = 0.0 }
 	set_variable = { PUSSR_ci_annex = 0.0 }
 	set_variable = { PUSSR_ci_compliance = 0.0 }
-	set_variable = { PUSSR_ci_consumer = 0.0 }
+	set_variable = { PUSSR_ci_consumer = -0.05 }
 	set_variable = { PUSSR_ci_pp = 0.0 }
-	set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = -0.15 }
+	set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = -0.1 }
 	set_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.05 }
 	set_variable = { SOV_fyp_consumer_goods_factor = 0.05 }
 	set_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.05 }
@@ -185,11 +197,12 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_sol_population = 0.05 }
 	set_variable = { PUSSR_sol_noncore_mp = 0.0 }
 	set_variable = { PUSSR_sol_max_eff = 0.05 }
-	set_variable = { PUSSR_sol_cg = 0.0 }
+	set_variable = { PUSSR_sol_cg = 0.05 }
+	set_variable = { PUSSR_sol_pp = 0.05 }
 	set_variable = { PUSSR_sol_research = 0.0 }
 	set_variable = { PUSSR_sol_pol_adv = 0.0 }
-	set_variable = { PUSSR_sol_factory = 0.0 }
-	set_variable = { PUSSR_sol_dockyard = 0.0 }
+	set_variable = { PUSSR_sol_factory = 0.05 }
+	set_variable = { PUSSR_sol_dockyard = 0.05 }
 	set_variable = { PUSSR_sol_intel = 0.0 }
 	set_variable = { PUSSR_sol_surrender = 0.0 }
 	set_variable = { PUSSR_sol_operative = 0.0 }
@@ -204,9 +217,9 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { SOV_soviet_airforce_air_mission_xp_gain_factor = 0.1 }
 	set_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = -0.05 }
 	set_variable = { SOV_soviet_airforce_aircraft_manufacturer_cost_factor = 0.0 }
-	set_variable = { SOV_soviet_airforce_air_range_factor = 0.0 }
-	set_variable = { SOV_soviet_airforce_air_fuel_consumption_factor = 0.0 }
-	set_variable = { SOV_soviet_airforce_air_agility_factor = 0.0 }
+	set_variable = { SOV_soviet_airforce_air_range_factor = 0.05 }
+	set_variable = { SOV_soviet_airforce_air_fuel_consumption_factor = -0.05 }
+	set_variable = { SOV_soviet_airforce_air_agility_factor = 0.05 }
 	set_variable = { SOV_soviet_airforce_air_strategic_bomber_night_penalty = 0.0 }
 	set_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.0 }
 	set_variable = { SOV_soviet_airforce_strategic_bomb_visibility = 0.0 }
@@ -246,20 +259,22 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { SOV_defense_industry_conversion_cost_civ_to_mil_factor = 0.0 }
 	set_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.0 }
 	set_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = 0.0 }
-	set_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.05 }
+	set_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0.1 }
 	set_variable = { SOV_defense_industry_tank_manufacturer_cost_factor = 0.0 }
 	set_variable = { SOV_defense_industry_land_equipment_upgrade_xp_cost = 0.0 }
 	set_variable = { SOV_defense_industry_materiel_manufacturer_cost_factor = 0.0 }
 	set_variable = { SOV_defense_industry_breakthrough_factor = 0.0 }
 	set_variable = { SOV_defense_industry_army_artillery_defence_factor = 0.0 }
-	set_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.0 }
-	set_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.0 }
+	set_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.1 }
+	set_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.1 }
 	set_variable = { SOV_defense_industry_max_dig_in = 0.0 }
-	set_variable = { PUSSR_di_supply = 0.0 }
-	set_variable = { PUSSR_di_fuel = 0.0 }
-	set_variable = { PUSSR_di_oos = 0.0 }
+	set_variable = { PUSSR_di_supply = -0.05 }
+	set_variable = { PUSSR_di_fuel = -0.05 }
+	set_variable = { PUSSR_di_oos = -0.1 }
 	set_variable = { PUSSR_di_nuclear_prod = 0.0 }
-	set_variable = { PUSSR_di_radar_speed = 0.0 }
+	set_variable = { PUSSR_di_radar_speed = 0.1 }
+	set_variable = { PUSSR_di_aa_speed = 0.1 }
+	set_variable = { PUSSR_di_airbase_speed = 0.1 }
 	set_variable = { PUSSR_di_rocket_speed = 0.0 }
 	set_variable = { PUSSR_di_reactor_speed = 0.0 }
 	set_variable = { PUSSR_hq_state = 219 }
@@ -269,6 +284,8 @@ PUSSR_start_1939_sov_effect = {
 	set_variable = { PUSSR_propaganda_ministry_disputes_cost = 30 }
 	set_variable = { SOV_poster_left_icon_frame = 2 }
 	set_variable = { SOV_propaganda_campaigns_taken = 1 }
+	set_variable = { SOV_poster_center_icon_frame = 2 }
+	set_variable = { SOV_poster_right_icon_frame = 2 }
 	force_update_dynamic_modifier = yes
 	# 5. flags of the path
 	set_country_flag = SOV_stalinist_focuses_started
@@ -310,6 +327,7 @@ PUSSR_start_1939_sov_effect = {
 	set_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag
 	set_country_flag = SOV_national_academy_of_sciences_built_UKR_flag
 	set_country_flag = TUR_soviet_turkish_pact
+	set_country_flag = PUSSR_di_build_speed_given
 	# 6. the technologies and the research slot are set by the history (PUSSR_start_1939_history_effect): from here on the game would
 	# show a window "technology researched" for every one of them
 	# 7. the people: the hero rules (the effect of the mod: flags, the leader, the template of the NKVD, the end of
@@ -525,7 +543,7 @@ PUSSR_start_1939_history_effect = {
 	remove_building = { type = industrial_complex level = 2 state = 879 }
 	remove_building = { type = industrial_complex level = 2 state = 880 }
 	193 = { add_extra_state_shared_building_slots = 3 }
-	195 = { add_extra_state_shared_building_slots = 4 }
+	195 = { add_extra_state_shared_building_slots = 6 }
 	198 = { add_extra_state_shared_building_slots = 3 }
 	202 = { add_extra_state_shared_building_slots = 3 }
 	203 = { add_extra_state_shared_building_slots = 3 }
@@ -538,6 +556,7 @@ PUSSR_start_1939_history_effect = {
 	193 = { add_building_construction = { type = industrial_complex level = 9 instant_build = yes } }
 	193 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	195 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
+	195 = { add_building_construction = { type = dockyard level = 2 instant_build = yes } }
 	198 = { add_building_construction = { type = industrial_complex level = 8 instant_build = yes } }
 	198 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 	202 = { add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
@@ -571,6 +590,14 @@ PUSSR_start_1939_history_effect = {
 		if = {
 			limit = { NOT = { PUSSR_state_has_facility = yes } }
 			add_building_construction = { type = PUSSR_socioeconomic_facility level = 1 instant_build = yes province = 3151 }
+		}
+	}
+	# 3a. the experimental complex of land warfare in Gorky (the focus of machine building is done, 23 December
+	# 2026); the insurance is in PUSSR_start_on_actions.txt, as for Leningrad
+	252 = {
+		if = {
+			limit = { NOT = { PUSSR_state_has_facility = yes } }
+			add_building_construction = { type = land_facility level = 1 instant_build = yes province = 11375 }
 		}
 	}
 	# 4. the special project "Park" is completed (the author, 13 December: its reward from the first day): the technology, the park in
