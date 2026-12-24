@@ -52,6 +52,11 @@ PUSSR_comintern_spirit_effect = {
 		set_variable = { PUSSR_ci_consumer = 0 }
 		set_variable = { PUSSR_ci_pp = 0 }
 	}
+	if = { # focuses 137 and 138 (24.12.2026)
+		limit = { NOT = { has_variable = PUSSR_ci_intel_speed } }
+		set_variable = { PUSSR_ci_intel_speed = 0 }
+		set_variable = { PUSSR_ci_detection = 0 }
+	}
 	if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier } } }
 		add_dynamic_modifier = { modifier = PUSSR_comintern_dynamic_modifier }

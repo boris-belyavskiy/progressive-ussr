@@ -10,6 +10,7 @@
 #   focus 118  PUSSR_ci_counterintel +1.0       focus 119  PUSSR_ci_propaganda +0.25
 #   focus 121  PUSSR_ci_volunteers +0.5, PUSSR_ci_volunteer_tension -1
 #   focus 123  PUSSR_ci_autonomy -0.5, PUSSR_ci_annex -0.5
+#   focus 137  PUSSR_ci_intel_speed +0.25     focus 138  PUSSR_ci_detection -0.2
 #   focus 120  PUSSR_ci_consumer -0.05 (the factor of the consumer goods factories)
 #   focus 122  PUSSR_ci_pp +0.05 (political power gain)
 #   focus 130  PUSSR_ci_compliance +0.01 (daily compliance gain, as the vanilla trait in 00_traits.txt)
@@ -39,6 +40,8 @@ PUSSR_comintern_dynamic_modifier = {
 	compliance_gain = PUSSR_ci_compliance
 	consumer_goods_factor = PUSSR_ci_consumer
 	political_power_factor = PUSSR_ci_pp
+	intelligence_operation_speed = PUSSR_ci_intel_speed
+	own_operative_detection_chance_factor = PUSSR_ci_detection
 }
 
 ###############################################################################

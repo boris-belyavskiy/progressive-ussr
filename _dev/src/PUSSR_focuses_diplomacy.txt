@@ -554,10 +554,10 @@ focus = {
 focus = {
 	id = PUSSR_internationalist_volunteers
 	icon = GFX_focus_PUSSR_internationalist_volunteers
-	prerequisite = { focus = PUSSR_intelligence_network }
+	prerequisite = { focus = PUSSR_liberation_supplies }
 	relative_position_id = PUSSR_critical_theory
-	x = 21
-	y = 12
+	x = 22
+	y = 13
 	cost = 5
 
 	ai_will_do = { factor = 0 }
@@ -652,4 +652,67 @@ focus = {
 	}
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+}
+
+# 137. Support for the Political Struggle (35 days; the author, 24.12.2026) - opens the two operations of the agency
+# against the countries that are not communist; the Comintern: intelligence operation speed +25%
+focus = {
+	id = PUSSR_political_struggle
+	icon = GFX_goal_support_communism
+	prerequisite = { focus = PUSSR_intelligence_network }
+	relative_position_id = PUSSR_critical_theory
+	x = 21
+	y = 12
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	completion_reward = {
+		if = {
+			limit = { has_dlc = "La Resistance" }
+			custom_effect_tooltip = PUSSR_ci_struggle_ops_tt
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_ci_operations_dlc_tt
+		}
+		custom_effect_tooltip = PUSSR_ci_struggle_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_ci_intel_speed = 0.25 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL }
+}
+
+# 138. Support for the Movements of Self-Determination (35 days; the author, 24.12.2026) - opens the operation against
+# the subjects of other countries and the decision of the strikes; the Comintern: detection of our operatives -20%
+focus = {
+	id = PUSSR_self_determination
+	icon = GFX_focus_generic_self_management
+	prerequisite = { focus = PUSSR_political_struggle }
+	relative_position_id = PUSSR_critical_theory
+	x = 21
+	y = 14
+	cost = 5
+
+	ai_will_do = { factor = 0 }
+
+	completion_reward = {
+		if = {
+			limit = { has_dlc = "La Resistance" }
+			custom_effect_tooltip = PUSSR_ci_determination_ops_tt
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_ci_operations_dlc_tt
+		}
+		custom_effect_tooltip = PUSSR_ci_strikes_unlocked_tt
+		custom_effect_tooltip = PUSSR_ci_determination_tt
+		hidden_effect = {
+			add_to_variable = { PUSSR_ci_detection = -0.2 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL }
 }

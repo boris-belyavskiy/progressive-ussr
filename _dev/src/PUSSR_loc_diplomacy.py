@@ -124,6 +124,23 @@ SECTIONS = [
          'получат его целиком: от школы управленцев до общих институтов.',
          'Our experience of building a new society does not belong to us alone. The republics that follow our path '
          'will receive all of it: from a school for administrators to common institutions.'),
+        ('PUSSR_political_struggle', 'Поддержка политической борьбы', 'Support for the Political Struggle'),
+        ('PUSSR_political_struggle_desc',
+         'Там, где коммунистов не пускают к власти честным путём, им нужна помощь. Наша разведка научится поддерживать '
+         'их борьбу: протесты, подпольную печать и разоблачения.',
+         'Where the communists are kept from power by unfair means, they need help. Our intelligence will learn to '
+         'support their struggle: protests, an underground press and exposures.'),
+        ('PUSSR_self_determination', 'Поддержка движений за самоопределение',
+         'Support for Self-Determination Movements'),
+        ('PUSSR_self_determination_desc',
+         'Право народов на самоопределение мы провозгласили ещё в 1917 году. Пора помочь народам колоний и зависимых '
+         'стран добиться его на деле.',
+         'We proclaimed the right of nations to self-determination as early as 1917. It is time to help the peoples '
+         'of colonies and dependent countries win it in practice.'),
+        ('PUSSR_operation_representation', 'Коммунисты требуют представительства',
+         'Communists Demand Representation'),
+        ('PUSSR_operation_corruption', 'Кампания коррупционных разоблачений', 'Corruption Exposure Campaign'),
+        ('PUSSR_operation_separatism', 'Поддержать движение за отделение', 'Support the Independence Movement'),
     ]),
     ('Comintern spirit', [
         ('PUSSR_comintern_dynamic_modifier', '$SOV_the_comintern$', '$SOV_the_comintern$'),
@@ -161,6 +178,21 @@ SECTIONS = [
          'Уровень напряжённости для отправки добровольцев: §G-100%§!',
          _INTRO[1] + '$MODIFIER_SEND_VOLUNTEER_FACTOR$: §G+50%§!\n'
          'World tension required to send volunteers: §G-100%§!'),
+        ('PUSSR_ci_struggle_tt', _INTRO[0] + '$MODIFIER_INTELLIGENCE_OPERATION_SPEED$: §G+25%§!',
+         _INTRO[1] + '$MODIFIER_INTELLIGENCE_OPERATION_SPEED$: §G+25%§!'),
+        ('PUSSR_ci_determination_tt', _INTRO[0] + '$MODIFIER_OWN_OPERATIVE_DETECTION_CHANCE_FACTOR$: §G-20%§!',
+         _INTRO[1] + '$MODIFIER_OWN_OPERATIVE_DETECTION_CHANCE_FACTOR$: §G-20%§!'),
+        ('PUSSR_ci_struggle_ops_tt',
+         'Открывает разведывательные операции §Y$PUSSR_operation_representation$§! и §Y$PUSSR_operation_corruption$§!',
+         'Unlocks the intelligence operations §Y$PUSSR_operation_representation$§! and '
+         '§Y$PUSSR_operation_corruption$§!'),
+        ('PUSSR_ci_determination_ops_tt',
+         'Открывает разведывательную операцию §Y$PUSSR_operation_separatism$§!',
+         'Unlocks the intelligence operation §Y$PUSSR_operation_separatism$§!'),
+        ('PUSSR_ci_operations_dlc_tt', 'Разведывательные операции доступны только с дополнением §YLa Résistance§!',
+         'Intelligence operations need the §YLa Résistance§! expansion'),
+        ('PUSSR_ci_strikes_unlocked_tt', 'Открывает решение §YПоддержать забастовки за отделение§!',
+         'Unlocks the decision §YSupport the Independence Strikes§!'),
         ('PUSSR_ci_experience_tt',
          _INTRO[0] + 'Ежедневный прирост автономии субъектов: §G-0,50§!\n'
          '$MODIFIER_ANNEX_SUBJECT_COST_FACTOR$: §G-50%§!\nСтоимость марионеток на мирной конференции: §G-15%§!',
