@@ -39,7 +39,7 @@
   `common/national_focus/poland.txt` и `common/scripted_localisation/AAT_Norway_scripted_loc.txt` (где ваниль узнаёт
   «СССР не Сталина» по взятому фокусу оппозиции, смотрит и наш флаг `PUSSR_stalin_removed_flag`; `anti_stalinist`,
   24.12.2026), `events/LAR_Spain.txt` (событие `lar_spain.83` о захвате испанских регионов не
-  смотрит на Испанию, принявшую наше приглашение; `patch_spain_events`), `common/scripted_effects/SOV_scripted_effects.txt`
+  смотрит на Испанию, принявшую наше приглашение; `patch_spain_events`), `events/LAR_occupation.txt` (восстание, которое мы поддержали, приводит к власти коммунистов, в том числе вместо правительства в изгнании; `patch_lar_occupation`, 24.12.2026), `common/scripted_effects/SOV_scripted_effects.txt`
   (по одной строке-«крючку» в восьми эффектах: четыре — поддержка оппозиций, четыре — проверки Сталина), `history/countries/SOV - Soviet union.txt` (герой нанят
   с начала игры и защищён от случайных чисток; ванильный вызов паранойи на 90–100-й день заменён нашим `pussr.31`), `common/characters/SOV.txt` (фокус 12 снимает ванильные условия найма
   у 15 противников Сталина; «План социалистического развития» открывает Кагановича),

@@ -591,6 +591,79 @@ def patch_spain_events(text, ver):
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, [(at, at, line)])
 
 
+def patch_lar_occupation(text, ver):
+    """occupied_countries.2 (the uprising of an occupied people) gives the new government a random ideology and never
+    touches the government of a country that exists and fights the occupier. Where we acted among the people - the
+    weapons wait for the uprising, or our push or a running preparation is on a state the occupier holds - the
+    government is communist, also the one of a government in exile, capitulated or without states (the author,
+    24 December 2026). A country that still fights on its own land keeps its government."""
+    nodes = scan_blocks(text)
+    found = [x for x in nodes if x[0] == 'country_event' and x[4] == 0
+             and re.search(r'(?m)^\s*id\s*=\s*occupied_countries\.2\b', text[x[2]:x[3]])]
+    if len(found) != 1:
+        raise SystemExit(f'LAR_occupation.txt: occupied_countries.2 found {len(found)} times - review build.py')
+    _, _, o, c, _ = found[0]
+    eol = '\r\n' if '\r\n' in text else '\n'
+
+    def anchor(pattern):
+        hits = list(re.finditer(pattern, text[o:c]))
+        if len(hits) != 1:
+            raise SystemExit(f'LAR_occupation.txt: {pattern!r} found {len(hits)} times - vanilla changed')
+        return o + hits[0].start(), o + hits[0].end(), hits[0].group(1)
+
+    def block(indent, lines):
+        return ''.join(f'{indent}{line}{eol}' for line in lines)
+
+    edits = []
+    at, _, ind = anchor(r'(?m)^([ \t]*)# change ideology if necessary')
+    edits.append((at, at, block(ind, [
+        '# PUSSR: did we act among the people that rises?',
+        'set_temp_variable = { pussr_ours = 0 }',
+        'if = {',
+        '\tlimit = {',
+        '\t\tNOT = { original_tag = SOV }',
+        '\t\tcheck_variable = { civil_war_country_picked = 0 }',
+        '\t\tOR = {',
+        '\t\t\tvar:occupied_country = { check_variable = { PUSSR_ci_arms > 0 } }',
+        '\t\t\tany_controlled_state = {',
+        '\t\t\t\toccupied_country_tag = occupied_country',
+        '\t\t\t\tOR = {',
+        '\t\t\t\t\thas_state_flag = PUSSR_ci_rm_push',
+        '\t\t\t\t\thas_state_flag = PUSSR_ci_rm_run_support',
+        '\t\t\t\t\thas_state_flag = PUSSR_ci_rm_run_arms',
+        '\t\t\t\t}',
+        '\t\t\t}',
+        '\t\t}',
+        '\t}',
+        '\tset_temp_variable = { pussr_ours = 1 }',
+        '}',
+    ]) ))
+    _, end, ind = anchor(r'(?m)^([ \t]*)NOT = \{ tag = new_occupied_country \}')
+    edits.append((end, end, eol + eol.join(ind + line for line in [
+        'AND = { # PUSSR: our uprising replaces a government that has left its land',
+        '\tcheck_variable = { pussr_ours = 1 }',
+        '\thas_civil_war = no',
+        '\tOR = {',
+        '\t\tis_government_in_exile = yes',
+        '\t\thas_capitulated = yes',
+        '\t\tnum_of_controlled_states < 1',
+        '\t}',
+        '}',
+    ])))
+    at, _, ind = anchor(r'(?m)^([ \t]*)# change government if necesarry')
+    edits.append((at, at, block(ind, [
+        '# PUSSR: the government of our uprising is communist',
+        'if = {',
+        '\tlimit = { check_variable = { pussr_ours = 1 } }',
+        '\tset_temp_variable = { allowed_party_neutrality = 0 }',
+        '\tset_temp_variable = { allowed_party_democratic = 0 }',
+        '\tset_temp_variable = { allowed_party_fascism = 0 }',
+        '\tset_temp_variable = { allowed_party_communism = 1 }',
+        '}',
+    ])))
+    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
+
+
 # ---------------------------------------------------------------- our own focus tree
 def gen_focus_tree(focus_src, vanilla_text):
     """OUR_TREE_FILE: the root as a shared focus (the vanilla tree shows it too) and the tree of our branches.
@@ -2383,6 +2456,7 @@ def main():
         ('common/national_focus/poland.txt', lambda t: patch_poland_focus(t, ver)),
         ('common/scripted_localisation/AAT_Norway_scripted_loc.txt', lambda t: patch_norway_scripted_loc(t, ver)),
         ('events/LAR_Spain.txt', lambda t: patch_spain_events(t, ver)),
+        ('events/LAR_occupation.txt', lambda t: patch_lar_occupation(t, ver)),
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
         ('history/countries/SPR - Spain.txt', lambda t: patch_history_spr(t, ver)),
