@@ -7,7 +7,7 @@ Live the dream of every post-Soviet kid raised on science fiction! Create a hero
 
 Progressive USSR gives you all the tools:
 
-1. A unique Soviet tree of 136 focuses, more than half of them exclusive to the mod
+1. A unique Soviet tree of 138 focuses, more than half of them exclusive to the mod
 2. New mechanics: a leader of your own and peaceful expansion through the Comintern
 3. An experimental development facility with 6 new projects
 
@@ -89,7 +89,7 @@ regenerated from the installed game by `_dev/build.py` and are not edited by han
 
 Мод Progressive USSR даст тебе все инструменты:
 
-1. Уникальное древо СССР на 136 фокусов, больше половины из них эксклюзивны для мода
+1. Уникальное древо СССР на 138 фокусов, больше половины из них эксклюзивны для мода
 2. Новые механики: свой правитель и мирная экспансия через Коминтерн
 3. Экспериментальный комплекс развития с 6 новыми проектами
 

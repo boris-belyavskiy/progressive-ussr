@@ -1,4 +1,4 @@
-version="1.0.11"
+version="1.1.0"
 tags={
 	"Alternative History"
 	"National Focuses"
