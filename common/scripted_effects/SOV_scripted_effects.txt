@@ -1673,6 +1673,7 @@ SOV_trigger_great_purge_moscow_trial_effect = {
 
 ### GENERAL ACCUSED OF TREASON ###
 SOV_regular_purge_general_accused_effect = {
+	IF = { limit = { PUSSR_is_collective_opposition = yes } PUSSR_purge_lot_army_effect = yes } # PUSSR hook
 	hidden_effect = {
 		if = { #PRIORITIZE FORCED TARGETS
 			limit ={
@@ -2115,6 +2116,7 @@ SOV_great_purge_army_trial_of_the_generals_effect = {
 
 
 SOV_trigger_regular_purge_admiral_accused_effect = {
+	IF = { limit = { PUSSR_is_collective_opposition = yes } PUSSR_purge_lot_navy_effect = yes } # PUSSR hook
 	hidden_effect = {
 		if = { #PRIORITIZE FORCED TARGETS
 			limit ={

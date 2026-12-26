@@ -1,0 +1,67 @@
+# TEMPORARY integration test (never ships with the mod; 26.12.2026): the lot of the accused of the random purge
+# (PUSSR_purge_lot_army_effect, _navy_effect) and, for comparison, the dice of the game. Run as LUX, speed 4, about
+# 150 s. Each week: three vanilla picks (logged only), our lot for the army and the navy (the lines "PUSSR purge lot"),
+# the marks taken off. Week 10: the vanilla effect itself - its line "This is ..." must name the one of the lot.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AG start"
+				set_country_flag = PUSSR_test_route
+				set_variable = { PUSSR_t_week = 0 }
+				complete_national_focus = PUSSR_critical_theory
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_week = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_t_week < 10 } }
+				random_army_leader = {
+					limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+					log = "PUSSRTEST AG week [?PUSSR_t_week] vanilla dice 1: [THIS.GetName]"
+				}
+				random_army_leader = {
+					limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+					log = "PUSSRTEST AG week [?PUSSR_t_week] vanilla dice 2: [THIS.GetName]"
+				}
+				random_army_leader = {
+					limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+					log = "PUSSRTEST AG week [?PUSSR_t_week] vanilla dice 3: [THIS.GetName]"
+				}
+				PUSSR_purge_lot_army_effect = yes
+				PUSSR_purge_lot_navy_effect = yes
+				set_temp_variable = { t_army = 0 }
+				every_army_leader = {
+					limit = { has_character_flag = SOV_potential_target_flag }
+					add_to_temp_variable = { t_army = 1 }
+					clr_character_flag = SOV_potential_target_flag
+				}
+				set_temp_variable = { t_navy = 0 }
+				every_navy_leader = {
+					limit = { has_character_flag = SOV_potential_target_flag }
+					add_to_temp_variable = { t_navy = 1 }
+					clr_character_flag = SOV_potential_target_flag
+				}
+				if = {
+					limit = { check_variable = { t_army = 1 } check_variable = { t_navy = 1 } }
+					log = "PUSSRTEST AG ok: week [?PUSSR_t_week]: one general and one admiral marked"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AG week [?PUSSR_t_week]: marked generals [?t_army], admirals [?t_navy], expected 1 and 1"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_week = 10 } }
+				log = "PUSSRTEST AG the vanilla effect with the hook: the next two lines must name the same general"
+				SOV_regular_purge_general_accused_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_week = 11 } }
+				log = "PUSSRTEST AG done"
+			}
+		}
+	}
+}

@@ -217,6 +217,98 @@ PUSSR_stalin_purge_regions_effect = {
 }
 
 # ---------------------------------------------------------------------------
+# Our lot of the accused of the random purge (Boris, 26.12.2026): the dice of the game picks the same general first in
+# every game (Zhukov, then Lelyushenko - seen in the runs F and G and in three games of the author). A hook of the
+# vanilla "general / admiral accused" effects (build.py, EFFECT_HOOKS; only on our path) marks the one the lot names;
+# the list of the candidates and the consequences are the vanilla ones. The same day with the same support - the same.
+# ---------------------------------------------------------------------------
+PUSSR_purge_lot_army_effect = {
+	hidden_effect = {
+		if = { # a marked one (the frame decisions of the opposition) goes first, as in vanilla
+			limit = {
+				NOT = { any_army_leader = { has_character_flag = SOV_potential_target_flag SOV_character_can_be_purged = yes } }
+			}
+			set_temp_variable = { t_lot_n = 0 }
+			every_army_leader = {
+				limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+				add_to_temp_variable = { t_lot_n = 1 }
+			}
+			if = {
+				limit = { check_variable = { t_lot_n > 0 } }
+				# the day, the popular support and the support in the army; 101 is a prime larger than any list, so
+				# another day always gives another number
+				set_temp_variable = { t_lot = global.num_days }
+				modulo_temp_variable = { var = t_lot value = 1000 }
+				multiply_temp_variable = { t_lot = 101 }
+				set_temp_variable = { t_lot_k = PUSSR_popular_support }
+				multiply_temp_variable = { t_lot_k = 10 }
+				round_temp_variable = t_lot_k
+				add_to_temp_variable = { t_lot = t_lot_k }
+				set_temp_variable = { t_lot_k = PUSSR_army_support }
+				multiply_temp_variable = { t_lot_k = 100 }
+				round_temp_variable = t_lot_k
+				multiply_temp_variable = { t_lot_k = 3 }
+				add_to_temp_variable = { t_lot = t_lot_k }
+				modulo_temp_variable = { var = t_lot value = t_lot_n }
+				set_temp_variable = { t_lot_i = 0 }
+				every_army_leader = {
+					limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+					if = {
+						limit = { check_variable = { t_lot_i = t_lot } }
+						set_character_flag = SOV_potential_target_flag # the vanilla pick takes him and clears the flag
+						log = "PUSSR purge lot [GetDateText]: army, number [?t_lot|0] of [?t_lot_n|0] - [THIS.GetName]"
+					}
+					add_to_temp_variable = { t_lot_i = 1 }
+				}
+			}
+		}
+	}
+}
+
+PUSSR_purge_lot_navy_effect = {
+	hidden_effect = {
+		if = { # a marked one (the frame decisions of the opposition) goes first, as in vanilla
+			limit = {
+				NOT = { any_navy_leader = { has_character_flag = SOV_potential_target_flag SOV_character_can_be_purged = yes } }
+			}
+			set_temp_variable = { t_lot_n = 0 }
+			every_navy_leader = {
+				limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+				add_to_temp_variable = { t_lot_n = 1 }
+			}
+			if = {
+				limit = { check_variable = { t_lot_n > 0 } }
+				# the day, the popular support and the support in the navy; 101 is a prime larger than any list, so
+				# another day always gives another number
+				set_temp_variable = { t_lot = global.num_days }
+				modulo_temp_variable = { var = t_lot value = 1000 }
+				multiply_temp_variable = { t_lot = 101 }
+				set_temp_variable = { t_lot_k = PUSSR_popular_support }
+				multiply_temp_variable = { t_lot_k = 10 }
+				round_temp_variable = t_lot_k
+				add_to_temp_variable = { t_lot = t_lot_k }
+				set_temp_variable = { t_lot_k = PUSSR_navy_support }
+				multiply_temp_variable = { t_lot_k = 100 }
+				round_temp_variable = t_lot_k
+				multiply_temp_variable = { t_lot_k = 3 }
+				add_to_temp_variable = { t_lot = t_lot_k }
+				modulo_temp_variable = { var = t_lot value = t_lot_n }
+				set_temp_variable = { t_lot_i = 0 }
+				every_navy_leader = {
+					limit = { SOV_character_can_be_purged = yes NOT = { has_trait = trait_SOV_stalinist } }
+					if = {
+						limit = { check_variable = { t_lot_i = t_lot } }
+						set_character_flag = SOV_potential_target_flag # the vanilla pick takes him and clears the flag
+						log = "PUSSR purge lot [GetDateText]: navy, number [?t_lot|0] of [?t_lot_n|0] - [THIS.GetName]"
+					}
+					add_to_temp_variable = { t_lot_i = 1 }
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
 # Inspections of focus 5: Stalin purges, the opposition gains (like the vanilla
 # "Frame an army officer / an admiral" decisions of the opposition). +2% each.
 # ---------------------------------------------------------------------------

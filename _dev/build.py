@@ -149,6 +149,10 @@ EFFECT_HOOKS = {
     'SOV_manage_a_great_purge_effect': 'PUSSR_mark_stalin_purge_effect',
     'SOV_paranoia_update_portraits_ui': 'PUSSR_stalin_purge_regions_effect',
     'SOV_paranoia_decrease_based_on_unit_leader_level_effect': 'PUSSR_stalin_purge_regions_effect',
+    # the accused general / admiral of a random purge is named by our lot (Boris, 26 December): the dice of the game
+    # picked Zhukov first in every game
+    'SOV_regular_purge_general_accused_effect': 'PUSSR_purge_lot_army_effect',
+    'SOV_trigger_regular_purge_admiral_accused_effect': 'PUSSR_purge_lot_navy_effect',
 }
 
 # Stalin's own focuses, done as timed missions on the vanilla opposition paths. The vanilla missions live in
