@@ -381,7 +381,7 @@ PUSSR_ci_o1_category = {
 			has_completed_focus = PUSSR_internationalise_experience
 			FROM = {
 				is_subject_of = SOV
-				has_navy_size = { size > 0 }
+				check_variable = { num_ships > 0 }
 			}
 		}
 		available = {
@@ -828,7 +828,7 @@ PUSSR_ci_o2_category = {
 			has_completed_focus = PUSSR_internationalise_experience
 			FROM = {
 				is_subject_of = SOV
-				has_navy_size = { size > 0 }
+				check_variable = { num_ships > 0 }
 			}
 		}
 		available = {
@@ -1275,7 +1275,7 @@ PUSSR_ci_o3_category = {
 			has_completed_focus = PUSSR_internationalise_experience
 			FROM = {
 				is_subject_of = SOV
-				has_navy_size = { size > 0 }
+				check_variable = { num_ships > 0 }
 			}
 		}
 		available = {

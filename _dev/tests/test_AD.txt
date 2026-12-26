@@ -68,15 +68,16 @@ on_actions = {
 
 			if = {
 				limit = { check_variable = { PUSSR_t_step = 2 } }
+				# a dead tag opens its living twin even written by name, so `INS = { exists = no }` cannot be asked
 				if = {
 					limit = {
-						INS = { exists = no }
 						event_target:PUSSR_test_twin = { exists = yes }
+						INS = { is_dynamic_country = yes }
 					}
-					log = "PUSSRTEST AD ok: Indonesia is gone, its twin lives"
+					log = "PUSSRTEST AD ok: Indonesia is gone, its tag opens the living twin"
 				}
 				else = {
-					log = "PUSSRTEST ERROR Indonesia is gone, its twin lives: NOT true"
+					log = "PUSSRTEST ERROR Indonesia is gone, its tag opens the living twin: NOT true"
 				}
 				if = {
 					limit = {

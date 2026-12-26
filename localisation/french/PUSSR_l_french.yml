@@ -1246,7 +1246,7 @@
  PUSSR_ci_fleet_submarine_tt:0 "$submarine$: §Y[?FROM.num_ships_with_type@submarine|0]§!"
  PUSSR_ci_fleet_support_ship_tt:0 "$support_ship$: §Y[?FROM.num_ships_with_type@support_ship|0]§!"
  PUSSR_ci_fleet_repair_ship_tt:0 "$repair_ship$: §Y[?FROM.num_ships_with_type@repair_ship|0]§!"
- PUSSR_ci_fleet_convoys_tt:0 "§Y35%§! des convois"
+ PUSSR_ci_fleet_convoys_tt:0 "§Y35%§! des convois libres"
  PUSSR_soviet_thaw:0 "$soviet_thaw$"
  PUSSR_anti_stalinist_marxist:0 "$anti_stalinist_marxist$"
  PUSSR_likes_soviet:0 "Aime l'URSS"

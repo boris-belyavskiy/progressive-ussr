@@ -603,7 +603,7 @@ SECTIONS = [
          '$support_ship$: §Y[?FROM.num_ships_with_type@support_ship|0]§!'),
         ('PUSSR_ci_fleet_repair_ship_tt', '$repair_ship$: §Y[?FROM.num_ships_with_type@repair_ship|0]§!',
          '$repair_ship$: §Y[?FROM.num_ships_with_type@repair_ship|0]§!'),
-        ('PUSSR_ci_fleet_convoys_tt', '§Y35%§! конвоев', '§Y35%§! of the convoys'),
+        ('PUSSR_ci_fleet_convoys_tt', '§Y35%§! свободных конвоев', '§Y35%§! of the free convoys'),
         ('PUSSR_soviet_thaw', '$soviet_thaw$', '$soviet_thaw$'),  # the trait of Gomulka (the author, 23 December)
         # the anti-Stalinists abroad (the author, 24 December): the name of the vanilla trait, and "Likes the USSR"
         ('PUSSR_anti_stalinist_marxist', '$anti_stalinist_marxist$', '$anti_stalinist_marxist$'),
