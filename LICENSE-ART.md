@@ -33,6 +33,8 @@ background are changed:
   [a photograph of L. A. Govorov](https://commons.wikimedia.org/wiki/File:Leonid_Govorov_1.jpg)
   (Ministry of Defence of Russia).
 
+The same sources are named in the change notes of the release that first ships these portraits.
+
 ## Not covered
 
 Hearts of Iron IV is a game by Paradox Interactive; this is an unofficial fan modification. Neither licence
