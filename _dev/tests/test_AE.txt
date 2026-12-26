@@ -1,0 +1,102 @@
+# TEMPORARY integration test (never ships with the mod): "Take Over the Subjects" (Boris, 25.12.2026). The Netherlands
+# becomes our puppet and keeps the East Indies; while the decision runs the country cannot leave its slot; the effect of
+# the decision: the Indies become our puppet with communists in power, 40% or more. Measured on the way: whether a plain
+# `puppet` releases the subjects of the new puppet (Denmark and Iceland).
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AE start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				complete_national_focus = PUSSR_comintern
+				complete_national_focus = PUSSR_integration_protocols
+
+				# the measurement: a plain puppet of a country with a subject
+				if = {
+					limit = { ICE = { is_subject_of = DEN } }
+					puppet = DEN
+					if = {
+						limit = { ICE = { is_subject_of = DEN } }
+						log = "PUSSRTEST AE a plain puppet keeps the subjects of the new puppet"
+					}
+					else = {
+						log = "PUSSRTEST AE a plain puppet releases the subjects of the new puppet"
+					}
+				}
+
+				set_autonomy = { target = HOL autonomy_state = autonomy_puppet keep_subjects = yes end_wars = no end_civil_wars = no }
+				if = {
+					limit = {
+						INS = { is_subject_of = HOL }
+						HOL = { PUSSR_ci_has_subjects_to_take = yes }
+					}
+					log = "PUSSRTEST AE ok: the Netherlands is our puppet and keeps the Indies: something to take"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Netherlands is our puppet and keeps the Indies: NOT true"
+				}
+
+				# the slot is busy while the decision runs
+				HOL = { PUSSR_ci_add_open_effect = yes }
+				HOL = { set_country_flag = { flag = PUSSR_ci_busy_subjects value = 1 days = 15 } }
+				set_variable = { PUSSR_ci_confirm = HOL }
+				set_variable = { PUSSR_ci_confirm_kind = 1 }
+				PUSSR_ci_remove_confirmed_effect = yes
+				if = {
+					limit = { is_in_array = { array = PUSSR_ci_o1 value = HOL } }
+					log = "PUSSRTEST AE ok: the slot cannot be emptied while the decision runs"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the slot cannot be emptied while the decision runs: NOT true"
+				}
+				HOL = {
+					clr_country_flag = PUSSR_ci_busy_subjects
+					PUSSR_ci_take_subjects_effect = yes
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				INS = {
+					log = "PUSSRTEST AE the Indies are now [This.GetName], communism [?party_popularity@communism]"
+					if = {
+						limit = {
+							is_subject_of = SOV
+							has_government = communism
+							check_variable = { party_popularity@communism > 0.39 }
+						}
+						log = "PUSSRTEST AE ok: the subjects of the subject are our communist puppets, 40% or more"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the subjects of the subject are our communist puppets, 40% or more: NOT true"
+					}
+				}
+				if = {
+					limit = {
+						HOL = {
+							is_subject_of = SOV
+							PUSSR_ci_has_subjects_to_take = no
+						}
+					}
+					log = "PUSSRTEST AE ok: the Netherlands stays ours and has nothing left to take"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the Netherlands stays ours and has nothing left to take: NOT true"
+				}
+				log = "PUSSRTEST AE done"
+			}
+		}
+	}
+}
