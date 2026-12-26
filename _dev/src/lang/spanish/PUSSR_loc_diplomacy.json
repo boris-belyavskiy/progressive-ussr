@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Desbloquea la decisión §Y«Sovietizar la economía»§!"
  },
+ "PUSSR_ci_fleet_unlocked_tt": {
+  "src": "a8cc54db36",
+  "text": "Desbloquea la decisión §Y«Tomar el control de la flota»§!"
+ },
  "PUSSR_ci_subjects_unlocked_tt": {
   "src": "c41228d072",
   "text": "Desbloquea la decisión §Y«Asumir el mando de los súbditos»§!"
@@ -706,6 +710,22 @@
  "PUSSR_ci_take_subjects_tt": {
   "src": "4ceded0bea",
   "text": "Todos los súbditos de §Y[FROM.GetNameDef]§! pasan a ser títeres de la URSS\nLos comunistas llegan allí al poder, con al menos un §Y40%§! de apoyo"
+ },
+ "PUSSR_ci_take_fleet": {
+  "src": "07c36347f1",
+  "text": "Tomar el control de la flota"
+ },
+ "PUSSR_ci_take_fleet_desc": {
+  "src": "5d9304bd15",
+  "text": "En 14 días, la flota de §Y[FROM.GetNameDef]§! pasará a nuestro mando."
+ },
+ "PUSSR_ci_take_fleet_tt": {
+  "src": "58c48631d1",
+  "text": "La URSS recibe de §Y[FROM.GetNameDef]§!:"
+ },
+ "PUSSR_ci_fleet_convoys_tt": {
+  "src": "4f437541ee",
+  "text": "§Y35%§! de los convoyes"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1151,6 +1171,14 @@
   "src": "e628e7fc45",
   "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
  },
+ "PUSSR_ci_take_fleet_o1": {
+  "src": "07c36347f1",
+  "text": "Tomar el control de la flota"
+ },
+ "PUSSR_ci_take_fleet_o1_desc": {
+  "src": "5d9304bd15",
+  "text": "En 14 días, la flota de §Y[FROM.GetNameDef]§! pasará a nuestro mando."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Influencia abierta — 1"
@@ -1219,6 +1247,14 @@
   "src": "e628e7fc45",
   "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
  },
+ "PUSSR_ci_take_fleet_o2": {
+  "src": "07c36347f1",
+  "text": "Tomar el control de la flota"
+ },
+ "PUSSR_ci_take_fleet_o2_desc": {
+  "src": "5d9304bd15",
+  "text": "En 14 días, la flota de §Y[FROM.GetNameDef]§! pasará a nuestro mando."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Influencia abierta — 2"
@@ -1286,6 +1322,14 @@
  "PUSSR_ci_take_subjects_o3_desc": {
   "src": "e628e7fc45",
   "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
+ },
+ "PUSSR_ci_take_fleet_o3": {
+  "src": "07c36347f1",
+  "text": "Tomar el control de la flota"
+ },
+ "PUSSR_ci_take_fleet_o3_desc": {
+  "src": "5d9304bd15",
+  "text": "En 14 días, la flota de §Y[FROM.GetNameDef]§! pasará a nuestro mando."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

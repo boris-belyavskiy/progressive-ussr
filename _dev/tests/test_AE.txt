@@ -2,6 +2,8 @@
 # becomes our puppet and keeps the East Indies; while the decision runs the country cannot leave its slot; the effect of
 # the decision: the Indies become our puppet with communists in power, 40% or more. Measured on the way: whether a plain
 # `puppet` releases the subjects of the new puppet (Denmark and Iceland).
+# Then "Take Control of the Fleet": France becomes our puppet and gives all its ships (carriers too) and 35% of its
+# convoys; its stockpile of rifles stays.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -65,6 +67,23 @@ on_actions = {
 					clr_country_flag = PUSSR_ci_busy_subjects
 					PUSSR_ci_take_subjects_effect = yes
 				}
+
+				# ---- the fleet of a puppet
+				complete_national_focus = PUSSR_internationalise_experience
+				puppet = FRA
+				set_variable = { PUSSR_t_sov_ships = num_ships }
+				set_variable = { PUSSR_t_sov_cv = num_ships_with_type@carrier }
+				set_variable = { PUSSR_t_sov_conv = num_equipment@convoy }
+				FRA = {
+					set_variable = { PUSSR_t_ships = num_ships }
+					set_variable = { PUSSR_t_cv = num_ships_with_type@carrier }
+					set_variable = { PUSSR_t_conv = num_equipment@convoy }
+					set_variable = { PUSSR_t_rifles = num_equipment@infantry_equipment }
+					log = "PUSSRTEST AE France before: ships [?PUSSR_t_ships], carriers [?PUSSR_t_cv], convoys [?PUSSR_t_conv], rifles [?PUSSR_t_rifles]"
+					PUSSR_ci_take_fleet_effect = yes
+					log = "PUSSRTEST AE France at once: ships [?num_ships], carriers [?num_ships_with_type@carrier], convoys [?num_equipment@convoy]"
+				}
+				log = "PUSSRTEST AE USSR before: ships [?PUSSR_t_sov_ships], carriers [?PUSSR_t_sov_cv], convoys [?PUSSR_t_sov_conv]; at once: ships [?num_ships], carriers [?num_ships_with_type@carrier], convoys [?num_equipment@convoy]"
 			}
 
 			if = {
@@ -95,6 +114,20 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR the Netherlands stays ours and has nothing left to take: NOT true"
 				}
+				FRA = {
+					log = "PUSSRTEST AE France a week later: ships [?num_ships], carriers [?num_ships_with_type@carrier], convoys [?num_equipment@convoy], rifles [?num_equipment@infantry_equipment]"
+					if = {
+						limit = {
+							check_variable = { num_ships_with_type@carrier < 1 }
+							check_variable = { num_ships < 5 }
+						}
+						log = "PUSSRTEST AE ok: the fleet of France is gone, carriers too"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the fleet of France is gone, carriers too: NOT true"
+					}
+				}
+				log = "PUSSRTEST AE USSR a week later: ships [?num_ships], carriers [?num_ships_with_type@carrier], convoys [?num_equipment@convoy]"
 				log = "PUSSRTEST AE done"
 			}
 		}

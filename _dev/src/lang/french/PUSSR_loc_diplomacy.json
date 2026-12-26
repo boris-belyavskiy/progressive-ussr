@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Déverrouille la décision §Y« Soviétiser l'économie »§!"
  },
+ "PUSSR_ci_fleet_unlocked_tt": {
+  "src": "a8cc54db36",
+  "text": "Déverrouille la décision §Y« Prendre le contrôle de la flotte »§!"
+ },
  "PUSSR_ci_subjects_unlocked_tt": {
   "src": "c41228d072",
   "text": "Déverrouille la décision §Y« Reprendre la tutelle des sujets »§!"
@@ -706,6 +710,22 @@
  "PUSSR_ci_take_subjects_tt": {
   "src": "4ceded0bea",
   "text": "Tous les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des marionnettes de l'URSS\nLes communistes y prennent le pouvoir, avec au moins §Y40%§! de soutien"
+ },
+ "PUSSR_ci_take_fleet": {
+  "src": "07c36347f1",
+  "text": "Prendre le contrôle de la flotte"
+ },
+ "PUSSR_ci_take_fleet_desc": {
+  "src": "5d9304bd15",
+  "text": "Dans 14 jours, la flotte §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! passera sous notre commandement."
+ },
+ "PUSSR_ci_take_fleet_tt": {
+  "src": "58c48631d1",
+  "text": "L'URSS reçoit §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! :"
+ },
+ "PUSSR_ci_fleet_convoys_tt": {
+  "src": "4f437541ee",
+  "text": "§Y35%§! des convois"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1151,6 +1171,14 @@
   "src": "e628e7fc45",
   "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
  },
+ "PUSSR_ci_take_fleet_o1": {
+  "src": "07c36347f1",
+  "text": "Prendre le contrôle de la flotte"
+ },
+ "PUSSR_ci_take_fleet_o1_desc": {
+  "src": "5d9304bd15",
+  "text": "Dans 14 jours, la flotte §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! passera sous notre commandement."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Influence ouverte — 1"
@@ -1219,6 +1247,14 @@
   "src": "e628e7fc45",
   "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
  },
+ "PUSSR_ci_take_fleet_o2": {
+  "src": "07c36347f1",
+  "text": "Prendre le contrôle de la flotte"
+ },
+ "PUSSR_ci_take_fleet_o2_desc": {
+  "src": "5d9304bd15",
+  "text": "Dans 14 jours, la flotte §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! passera sous notre commandement."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Influence ouverte — 2"
@@ -1286,6 +1322,14 @@
  "PUSSR_ci_take_subjects_o3_desc": {
   "src": "e628e7fc45",
   "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
+ },
+ "PUSSR_ci_take_fleet_o3": {
+  "src": "07c36347f1",
+  "text": "Prendre le contrôle de la flotte"
+ },
+ "PUSSR_ci_take_fleet_o3_desc": {
+  "src": "5d9304bd15",
+  "text": "Dans 14 jours, la flotte §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! passera sous notre commandement."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

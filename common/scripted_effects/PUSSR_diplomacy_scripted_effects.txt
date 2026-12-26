@@ -2151,6 +2151,27 @@ PUSSR_ci_take_subjects_effect = {
 	}
 }
 
+# "Take Control of the Fleet". COUNTRY scope: our subject. All its ships become ours (as the vanilla
+# TAOG_Indonesia.txt takes the whole navy: transfer_navy does not support carriers), its admirals stay with it
+# (`size = 0`: no army, no air, no stockpile); and 35% of its convoys
+PUSSR_ci_take_fleet_effect = {
+	transfer_units_fraction = {
+		target = SOV
+		size = 0
+		navy_ratio = 1
+		keep_unit_leaders_trigger = { always = yes }
+	}
+	set_temp_variable = { t_conv = num_equipment@convoy }
+	multiply_temp_variable = { t_conv = 0.35 }
+	round_temp_variable = t_conv
+	if = {
+		limit = { check_variable = { t_conv > 0 } }
+		SOV = { add_equipment_to_stockpile = { type = convoy_1 amount = t_conv } }
+		multiply_temp_variable = { t_conv = -1 }
+		add_equipment_to_stockpile = { type = convoy_1 amount = t_conv }
+	}
+}
+
 # One level up, from the last one to freedom: integrated puppet - puppet - colony - dominion; reichskommissariat -
 # reichsprotectorate - satellite; the protectorate of Japan - associate - subject; any other subject - free at once
 PUSSR_ci_autonomy_level_up_effect = {

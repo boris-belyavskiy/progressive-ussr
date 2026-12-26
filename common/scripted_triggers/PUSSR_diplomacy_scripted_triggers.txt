@@ -37,6 +37,7 @@ PUSSR_ci_country_busy_open = {
 		has_country_flag = PUSSR_ci_busy_integration
 		has_country_flag = PUSSR_ci_busy_sovietise
 		has_country_flag = PUSSR_ci_busy_subjects
+		has_country_flag = PUSSR_ci_busy_fleet
 	}
 }
 

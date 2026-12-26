@@ -617,6 +617,7 @@ focus = {
 	ai_will_do = { factor = 0 }
 
 	completion_reward = {
+		custom_effect_tooltip = PUSSR_ci_fleet_unlocked_tt
 		custom_effect_tooltip = PUSSR_ci_experience_tt
 		hidden_effect = {
 			add_to_variable = { PUSSR_ci_autonomy = -0.5 }

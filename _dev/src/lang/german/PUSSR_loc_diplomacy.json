@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Schaltet die Entscheidung §Y„Wirtschaft sowjetisieren“§! frei"
  },
+ "PUSSR_ci_fleet_unlocked_tt": {
+  "src": "a8cc54db36",
+  "text": "Schaltet die Entscheidung §Y„Befehl über die Flotte übernehmen“§! frei"
+ },
  "PUSSR_ci_subjects_unlocked_tt": {
   "src": "c41228d072",
   "text": "Schaltet die Entscheidung §Y„Führung der Untertanen übernehmen“§! frei"
@@ -706,6 +710,22 @@
  "PUSSR_ci_take_subjects_tt": {
   "src": "4ceded0bea",
   "text": "Alle Untertanen von §Y[FROM.GetNameDef]§! werden Marionetten der UdSSR\nDort kommen die Kommunisten an die Macht, mit mindestens §Y40%§! Unterstützung"
+ },
+ "PUSSR_ci_take_fleet": {
+  "src": "07c36347f1",
+  "text": "Befehl über die Flotte übernehmen"
+ },
+ "PUSSR_ci_take_fleet_desc": {
+  "src": "5d9304bd15",
+  "text": "In 14 Tagen geht die Flotte von §Y[FROM.GetNameDef]§! unter unser Kommando."
+ },
+ "PUSSR_ci_take_fleet_tt": {
+  "src": "58c48631d1",
+  "text": "Die UdSSR erhält von §Y[FROM.GetNameDef]§!:"
+ },
+ "PUSSR_ci_fleet_convoys_tt": {
+  "src": "4f437541ee",
+  "text": "§Y35%§! der Konvois"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1151,6 +1171,14 @@
   "src": "e628e7fc45",
   "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
  },
+ "PUSSR_ci_take_fleet_o1": {
+  "src": "07c36347f1",
+  "text": "Befehl über die Flotte übernehmen"
+ },
+ "PUSSR_ci_take_fleet_o1_desc": {
+  "src": "5d9304bd15",
+  "text": "In 14 Tagen geht die Flotte von §Y[FROM.GetNameDef]§! unter unser Kommando."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Offener Einfluss – 1"
@@ -1219,6 +1247,14 @@
   "src": "e628e7fc45",
   "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
  },
+ "PUSSR_ci_take_fleet_o2": {
+  "src": "07c36347f1",
+  "text": "Befehl über die Flotte übernehmen"
+ },
+ "PUSSR_ci_take_fleet_o2_desc": {
+  "src": "5d9304bd15",
+  "text": "In 14 Tagen geht die Flotte von §Y[FROM.GetNameDef]§! unter unser Kommando."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Offener Einfluss – 2"
@@ -1286,6 +1322,14 @@
  "PUSSR_ci_take_subjects_o3_desc": {
   "src": "e628e7fc45",
   "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
+ },
+ "PUSSR_ci_take_fleet_o3": {
+  "src": "07c36347f1",
+  "text": "Befehl über die Flotte übernehmen"
+ },
+ "PUSSR_ci_take_fleet_o3_desc": {
+  "src": "5d9304bd15",
+  "text": "In 14 Tagen geht die Flotte von §Y[FROM.GetNameDef]§! unter unser Kommando."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

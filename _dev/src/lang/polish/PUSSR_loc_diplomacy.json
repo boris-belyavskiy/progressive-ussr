@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Odblokowuje decyzję §Y\"Sowietyzacja gospodarki\"§!"
  },
+ "PUSSR_ci_fleet_unlocked_tt": {
+  "src": "a8cc54db36",
+  "text": "Odblokowuje decyzję §Y\"Przejęcie dowództwa nad flotą\"§!"
+ },
  "PUSSR_ci_subjects_unlocked_tt": {
   "src": "c41228d072",
   "text": "Odblokowuje decyzję §Y\"Przejęcie zwierzchnictwa nad poddanymi\"§!"
@@ -706,6 +710,22 @@
  "PUSSR_ci_take_subjects_tt": {
   "src": "4ceded0bea",
   "text": "Wszyscy poddani państwa §Y[FROM.GetNameDef]§! stają się marionetkami ZSRR\nDo władzy dochodzą tam komuniści, z poparciem co najmniej §Y40%§!"
+ },
+ "PUSSR_ci_take_fleet": {
+  "src": "07c36347f1",
+  "text": "Przejęcie dowództwa nad flotą"
+ },
+ "PUSSR_ci_take_fleet_desc": {
+  "src": "5d9304bd15",
+  "text": "Za 14 dni flota państwa §Y[FROM.GetNameDef]§! przejdzie pod nasze dowództwo."
+ },
+ "PUSSR_ci_take_fleet_tt": {
+  "src": "58c48631d1",
+  "text": "ZSRR otrzymuje od państwa §Y[FROM.GetNameDef]§!:"
+ },
+ "PUSSR_ci_fleet_convoys_tt": {
+  "src": "4f437541ee",
+  "text": "§Y35%§! konwojów"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1151,6 +1171,14 @@
   "src": "e628e7fc45",
   "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
  },
+ "PUSSR_ci_take_fleet_o1": {
+  "src": "07c36347f1",
+  "text": "Przejęcie dowództwa nad flotą"
+ },
+ "PUSSR_ci_take_fleet_o1_desc": {
+  "src": "5d9304bd15",
+  "text": "Za 14 dni flota państwa §Y[FROM.GetNameDef]§! przejdzie pod nasze dowództwo."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Otwarty wpływ – 1"
@@ -1219,6 +1247,14 @@
   "src": "e628e7fc45",
   "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
  },
+ "PUSSR_ci_take_fleet_o2": {
+  "src": "07c36347f1",
+  "text": "Przejęcie dowództwa nad flotą"
+ },
+ "PUSSR_ci_take_fleet_o2_desc": {
+  "src": "5d9304bd15",
+  "text": "Za 14 dni flota państwa §Y[FROM.GetNameDef]§! przejdzie pod nasze dowództwo."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Otwarty wpływ – 2"
@@ -1286,6 +1322,14 @@
  "PUSSR_ci_take_subjects_o3_desc": {
   "src": "e628e7fc45",
   "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
+ },
+ "PUSSR_ci_take_fleet_o3": {
+  "src": "07c36347f1",
+  "text": "Przejęcie dowództwa nad flotą"
+ },
+ "PUSSR_ci_take_fleet_o3_desc": {
+  "src": "5d9304bd15",
+  "text": "Za 14 dni flota państwa §Y[FROM.GetNameDef]§! przejdzie pod nasze dowództwo."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

@@ -2193,7 +2193,8 @@ def main():
                         err(f'loc {rel(p)}:{n}: {var} is read as 0 in a text - copy it to a variable of the country itself')
                     # the variables of the game itself that the tooltips of the conditions show ("... (now N)", 00-4)
                     if var.split('.')[-1] in ('num_of_owned_factories', 'deployed_army_manpower_k', 'opinion',
-                                              'propaganda_counter', 'resistance', 'resistance_target'):
+                                              'propaganda_counter', 'resistance', 'resistance_target',
+                                              'num_ships_with_type'):  # [?FROM.num_ships_with_type@carrier]
                         continue
                     if not any(part.startswith(('PUSSR_', 'SOV_')) for part in var.split('.')):
                         warn(f'loc {rel(p)}:{n}: variable {var} in {m.group(1)}')

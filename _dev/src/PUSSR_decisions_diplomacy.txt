@@ -395,6 +395,91 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
+	# "Take Control of the Fleet" (Boris, 25 December; focus 123): a subject of ours with ships; 50 political power,
+	# 14 days; all its ships and 35% of its convoys become ours (PUSSR_ci_take_fleet_effect), as often as it has ships
+	# again; the tooltip lists the ships by type
+	PUSSR_ci_take_fleet_SLOT = {
+		icon = generic_naval
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_internationalise_experience
+			FROM = {
+				is_subject_of = SOV
+				has_navy_size = { size > 0 }
+			}
+		}
+		available = {
+			FROM = { exists = yes }
+		}
+
+		cost = 50
+		days_remove = 14
+		cancel_trigger = {
+			hidden_trigger = { FROM = { NOT = { is_subject_of = SOV } } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_fleet }
+		}
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_fleet value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_ci_take_fleet_tt
+			if = {
+				limit = { FROM = { has_navy_size = { unit = destroyer size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_destroyer_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = light_cruiser size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_light_cruiser_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = heavy_cruiser size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_heavy_cruiser_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = battle_cruiser size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_battle_cruiser_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = battleship size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_battleship_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = carrier size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_carrier_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = submarine size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_submarine_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = support_ship size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_support_ship_tt
+			}
+			if = {
+				limit = { FROM = { has_navy_size = { unit = repair_ship size > 0 } } }
+				custom_effect_tooltip = PUSSR_ci_fleet_repair_ship_tt
+			}
+			custom_effect_tooltip = PUSSR_ci_fleet_convoys_tt
+			hidden_effect = {
+				FROM = {
+					clr_country_flag = PUSSR_ci_busy_fleet
+					PUSSR_ci_take_fleet_effect = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 }
 
 covert = {
