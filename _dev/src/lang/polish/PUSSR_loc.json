@@ -387,21 +387,17 @@
   "src": "82a5ed1a27",
   "text": "Poparcie marynarki dla opozycji: §R-2%§!"
  },
- "PUSSR_inspection_administration_purge_tt": {
-  "src": "7a19f1d843",
-  "text": "Rozpoczyna losową czystkę w administracji."
+ "PUSSR_inspection_general_accused_tt": {
+  "src": "616a29499e",
+  "text": "Nastąpi wydarzenie „§YGenerał oskarżony o zdradę§!”."
  },
- "PUSSR_inspection_army_purge_tt": {
-  "src": "558826d192",
-  "text": "Rozpoczyna losową czystkę w armii."
+ "PUSSR_inspection_general_accuses_tt": {
+  "src": "5d79f4f0e7",
+  "text": "Nastąpi wydarzenie „§YGenerał oskarża generała§!”."
  },
- "PUSSR_inspection_navy_purge_tt": {
-  "src": "035dca42c9",
-  "text": "Rozpoczyna losową czystkę we flocie."
- },
- "PUSSR_inspection_airforce_purge_tt": {
-  "src": "c164dbc695",
-  "text": "Rozpoczyna losową czystkę w lotnictwie."
+ "PUSSR_inspection_admiral_accused_tt": {
+  "src": "693e2e66a5",
+  "text": "Nastąpi wydarzenie „§YAdmirał oskarżony o zdradę§!”."
  },
  "PUSSR_inspection_popular_support_tt": {
   "src": "9295343537",

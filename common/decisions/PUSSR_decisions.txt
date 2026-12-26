@@ -778,9 +778,7 @@ SOV_paranoia_system = {
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
 			clr_country_flag = PUSSR_stalin_purge_pending_flag # the five regions below are counted here, not by the purge event
-			# a line, the purge itself hidden: its tooltip would name the accused of an event still open
-			custom_effect_tooltip = PUSSR_inspection_administration_purge_tt
-			hidden_effect = { SOV_pick_regular_purge_administration_type_effect = yes }
+			PUSSR_inspection_pick_administration_effect = yes # the vanilla random purge, without the names (build.py)
 			SOV_paranoia_low_decrease_effect = yes
 			PUSSR_inspection_popular_support_effect = yes
 			PUSSR_add_five_random_regions_effect = yes
@@ -833,9 +831,7 @@ SOV_paranoia_system = {
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
 			clr_country_flag = PUSSR_stalin_purge_pending_flag
-			# a line, the purge itself hidden: its tooltip would name the accused of an event still open
-			custom_effect_tooltip = PUSSR_inspection_army_purge_tt
-			hidden_effect = { SOV_pick_regular_purge_army_type_effect = yes }
+			PUSSR_inspection_pick_army_effect = yes # the vanilla random purge, without the names (build.py)
 			SOV_paranoia_medium_decrease_effect = yes
 			PUSSR_inspection_army_support_effect = yes
 			PUSSR_add_five_random_regions_effect = yes
@@ -888,9 +884,7 @@ SOV_paranoia_system = {
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
 			clr_country_flag = PUSSR_stalin_purge_pending_flag
-			# a line, the purge itself hidden: its tooltip would name the accused of an event still open
-			custom_effect_tooltip = PUSSR_inspection_navy_purge_tt
-			hidden_effect = { SOV_pick_regular_purge_navy_type_effect = yes }
+			PUSSR_inspection_pick_navy_effect = yes # the vanilla random purge, without the names (build.py)
 			SOV_paranoia_low_decrease_effect = yes
 			PUSSR_inspection_navy_support_effect = yes
 			PUSSR_add_five_random_regions_effect = yes
@@ -940,9 +934,7 @@ SOV_paranoia_system = {
 			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_decision_flag days = 15 }
 
 			clr_country_flag = PUSSR_stalin_purge_pending_flag
-			# a line, the purge itself hidden: its tooltip would name the accused of an event still open
-			custom_effect_tooltip = PUSSR_inspection_airforce_purge_tt
-			hidden_effect = { SOV_pick_regular_purge_airforce_type_effect = yes }
+			PUSSR_inspection_pick_airforce_effect = yes # the vanilla random purge, without the names (build.py)
 			SOV_paranoia_low_decrease_effect = yes
 			PUSSR_inspection_air_support_effect = yes
 			PUSSR_add_five_random_regions_effect = yes

@@ -2339,6 +2339,41 @@ def gen_decisions(vanilla_decisions):
 
 
 # ---------------------------------------------------------------- the campaign of the regions (social direction)
+# The branches of the random purges whose event names a person in its title (a unit_leader_event): in the tooltip of an
+# inspection they would print the accused of an event still open, so they are a line of ours and a hidden effect
+NAMED_PURGES = {
+    'SOV_regular_purge_general_accused_effect': 'PUSSR_inspection_general_accused_tt',
+    'SOV_regular_purge_general_accuses_general_effect': 'PUSSR_inspection_general_accuses_tt',
+    'SOV_trigger_regular_purge_admiral_accused_effect': 'PUSSR_inspection_admiral_accused_tt',
+}
+INSPECTION_AREAS = {'administration': 3, 'army': 4, 'navy': 3, 'airforce': 2}  # area: branches of its random list
+
+
+def gen_inspection_effects(vanilla, ver):
+    """PUSSR_inspection_pick_<area>_effect: the vanilla SOV_pick_regular_purge_<area>_type_effect with the same weights
+    and modifiers, so the tooltip of an inspection shows the events and their chances as the game counts them."""
+    nodes = {x[0]: x for x in scan_blocks(vanilla) if x[4] == 0}
+    out = [VANILLA_HEADER.format(ver=ver)]
+    for area, branches in INSPECTION_AREAS.items():
+        name = f'SOV_pick_regular_purge_{area}_type_effect'
+        if name not in nodes:
+            raise SystemExit(f'SOV_scripted_effects.txt: {name} not found - vanilla changed?')
+        block = vanilla[nodes[name][1]:nodes[name][3] + 1]
+        calls = re.findall(r'\b(SOV_\w*purge\w*_effect) = yes', block)
+        if len(calls) != branches:
+            raise SystemExit(f'{name}: {len(calls)} purges, expected {branches} - vanilla changed?')
+        for call in calls:
+            body = vanilla[nodes[call][1]:nodes[call][3] + 1]
+            if ('unit_leader_event' in body) != (call in NAMED_PURGES):
+                raise SystemExit(f'{call}: an event of a person and NAMED_PURGES of build.py disagree - vanilla changed?')
+            if call in NAMED_PURGES:
+                block = re.sub(r'(?m)^(\t+)%s = yes' % call,
+                               lambda m: f'{m.group(1)}custom_effect_tooltip = {NAMED_PURGES[call]}\n'
+                                         f'{m.group(1)}hidden_effect = {{ {call} = yes }}', block)
+        out.append(block.replace(name, f'PUSSR_inspection_pick_{area}_effect', 1))
+    return '\n\n'.join(out) + '\n'
+
+
 def gen_social_effects(vanilla_decisions, ver):
     """PUSSR_propaganda_halve_top_effect, the end of "The Politburo Answers the Requests of the Regions" (Boris, 18
     December 2026): the three most expensive campaigns of the agitprop window are halved, never below 15; when more than
@@ -2545,6 +2580,8 @@ def main():
     own['common/scripted_effects/PUSSR_start_generated_effects.txt'] = gen_start_effects()
     own['common/scripted_effects/PUSSR_social_generated_effects.txt'] = gen_social_effects(
         read(os.path.join(a.game, 'common', 'decisions', 'SOV.txt')), ver)
+    own['common/scripted_effects/PUSSR_inspection_generated_effects.txt'] = gen_inspection_effects(
+        read(os.path.join(a.game, 'common', 'scripted_effects', 'SOV_scripted_effects.txt')), ver)
     own['common/scripted_effects/PUSSR_identity_generated_effects.txt'] = ID.gen_identity_effects()
     own['common/scripted_guis/PUSSR_identity_scripted_gui.txt'] = ID.gen_scripted_gui()
     # the blocks of decisions of the slots of the tab "Comintern" (_dev/src/PUSSR_diplomacy.py)

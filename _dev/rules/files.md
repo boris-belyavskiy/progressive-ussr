@@ -62,6 +62,7 @@
   `history/countries/EST - Estonia.txt`, `LAT - Latvia.txt`, `LIT - Lithuania.txt` (в конец файла — блок `1939.1.1` с популярностями партий сохранения: на экране выбора страны
   видна поддержка коммунистов; `patch_history_baltic`, 14.12.2026),
   `common/scripted_effects/PUSSR_start_generated_effects.txt` (из `PUSSR_start.py`),
+- `common/scripted_effects/PUSSR_inspection_generated_effects.txt` (случайные чистки инспекций без имён в подсказке; копия ванильных `SOV_pick_regular_purge_*`, 26.12.2026)
   `common/scripted_effects/PUSSR_social_generated_effects.txt` (скидка кампании регионов; цены читаются из ванильного `common/decisions/SOV.txt`, 18.12.2026),
   `interface/menubar.gfx` (один спрайт: звезда вместо кубка достижений на верхней панели в партии; 11.12.2026),
   `localisation/russian/replace/PUSSR_vanilla_fixes_l_russian.yml` (не файл целиком, а пять русских надписей самой

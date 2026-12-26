@@ -387,21 +387,17 @@
   "src": "82a5ed1a27",
   "text": "Apoio à oposição na marinha: §R-2%§!"
  },
- "PUSSR_inspection_administration_purge_tt": {
-  "src": "7a19f1d843",
-  "text": "Inicia um expurgo aleatório na administração."
+ "PUSSR_inspection_general_accused_tt": {
+  "src": "616a29499e",
+  "text": "Ocorre o evento \"§YGeneral acusado de traição§!\"."
  },
- "PUSSR_inspection_army_purge_tt": {
-  "src": "558826d192",
-  "text": "Inicia um expurgo aleatório no exército."
+ "PUSSR_inspection_general_accuses_tt": {
+  "src": "5d79f4f0e7",
+  "text": "Ocorre o evento \"§YGeneral acusa general§!\"."
  },
- "PUSSR_inspection_navy_purge_tt": {
-  "src": "035dca42c9",
-  "text": "Inicia um expurgo aleatório na marinha."
- },
- "PUSSR_inspection_airforce_purge_tt": {
-  "src": "c164dbc695",
-  "text": "Inicia um expurgo aleatório na força aérea."
+ "PUSSR_inspection_admiral_accused_tt": {
+  "src": "693e2e66a5",
+  "text": "Ocorre o evento \"§YAlmirante acusado de traição§!\"."
  },
  "PUSSR_inspection_popular_support_tt": {
   "src": "9295343537",
