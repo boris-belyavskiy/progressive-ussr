@@ -880,6 +880,16 @@ APPROVED_ART = (
      'gfx/leaders/SOV/Portrait_PUSSR_nikolay_barykov.dds', (156, 210)),
     ('Портрет учёного — Алексей Крылов.png',
      'gfx/leaders/SOV/Portrait_PUSSR_alexey_krylov.dds', (156, 210)),
+    # the candidates of the fourth repeated elections of the Politburo, as rulers (the author, 26 December, G-449..452);
+    # the sprites GFX_portrait_PUSSR_ruler_* of build.py point here
+    ('Портрет правителя — Никита Хрущёв.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_ruler_khrushchev.dds', (156, 210)),
+    ('Портрет правителя — Георгий Жуков.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_ruler_zhukov.dds', (156, 210)),
+    ('Портрет правителя — Константин Рокоссовский.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_ruler_rokossovsky.dds', (156, 210)),
+    ('Портрет правителя — Леонид Говоров.png',
+     'gfx/leaders/SOV/Portrait_PUSSR_ruler_govorov.dds', (156, 210)),
     # in a game, the button of achievements of the top bar, as large as the vanilla one, in the colours of the bar (the
     # author, 11 December, G-166); build.py points the sprite GFX_achievements_button here
     ('Индикатор достижений — Звезда в цветах верхней панели.png',

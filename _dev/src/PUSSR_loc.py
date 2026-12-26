@@ -66,6 +66,25 @@ SECTIONS = [
          'Секретарь Политбюро по политической работе: партийное просвещение, экзамены и аттестация.',
          'Politburo Secretary for Political Work: Party education, examinations and certification.'),
         ('PUSSR_hero_default', 'Путешественник', 'Traveller'),  # the name until the player types an alias
+        # the rulers of the fourth repeated elections of the Politburo (the author's names, 26 December)
+        ('PUSSR_strong_manager', 'Крепкий хозяйственник', 'Capable Manager'),
+        ('PUSSR_war_hero_leader', 'Герой войны', 'War Hero'),
+        # the trait of the hero elected again in a row (the steps: PUSSR_traits.txt)
+        ('PUSSR_people_favorite_1', 'Любимец народа', 'Popular Figurehead'),
+        ('PUSSR_people_favorite_2', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_3', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_4', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_5', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_6', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_7', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_8', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_9', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_10', '$PUSSR_people_favorite_1$', '$PUSSR_people_favorite_1$'),
+        ('PUSSR_people_favorite_up_tt',
+         'Черта §Y$PUSSR_people_favorite_1$§!: ещё §G+2%§! к приросту политической власти, скорости дивизий и '
+         'поддержке войны.',
+         'Trait §Y$PUSSR_people_favorite_1$§!: another §G+2%§! to political power gain, division speed and war '
+         'support.'),
     ]),
 
     ('The hero: decisions "Change the alias" and "Change the look"', [
@@ -772,6 +791,18 @@ SECTIONS = [
         ('pussr.14.a', HERO, HERO),
         ('pussr.14.b', 'Николай Бухарин', 'Nikolay Bukharin'),
         ('pussr.14.c', 'Лев Троцкий', 'Lev Trotsky'),
+        # the later elections: the names are the game's own
+        ('pussr.18.a', HERO, HERO),
+        ('pussr.18.b', '$SOV_ivan_smirnov$', '$SOV_ivan_smirnov$'),
+        ('pussr.18.c', '$SOV_grigory_zinovyev$', '$SOV_grigory_zinovyev$'),
+        ('pussr.19.a', HERO, HERO),
+        ('pussr.19.b', '$SOV_aleksey_rykov$', '$SOV_aleksey_rykov$'),
+        ('pussr.19.c', '$SOV_lev_kamenev$', '$SOV_lev_kamenev$'),
+        ('pussr.20.a', HERO, HERO),
+        ('pussr.20.b', '$SOV_nikita_khrushchyov$', '$SOV_nikita_khrushchyov$'),
+        ('pussr.20.c', '$SOV_georgy_zhukov$', '$SOV_georgy_zhukov$'),
+        ('pussr.20.d', '$SOV_konstantin_rokossovsky$', '$SOV_konstantin_rokossovsky$'),
+        ('pussr.20.e', '$SOV_leonid_govorov$', '$SOV_leonid_govorov$'),
         ('pussr.11.t',
          'Конец эпохи Сталина',
          'The End of the Stalin Era'),

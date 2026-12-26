@@ -662,7 +662,487 @@ PUSSR_elect_trotsky_effect = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# "Popular Figurehead" and the count of the elections (the author, 26 December)
+# PUSSR_hero_wins: the victories of the hero in a row (coming to power is the first one); 0 while another one rules.
+# PUSSR_elections_held: how many times the term of the Politburo has ended (pussr.15 picks the line-up by it)
+# ---------------------------------------------------------------------------
+
+# The option of the hero of pussr.14 and pussr.18-20
+PUSSR_hero_reelected_effect = {
+	if = {
+		limit = { PUSSR_hero_is_leader = yes }
+		custom_effect_tooltip = PUSSR_leader_stays_tt
+		if = { # the variable is still the old one, the game would show the previous step: a line of text instead
+			limit = { check_variable = { PUSSR_hero_wins > 0 } check_variable = { PUSSR_hero_wins < 11 } }
+			custom_effect_tooltip = PUSSR_people_favorite_up_tt
+		}
+		hidden_effect = {
+			add_to_variable = { PUSSR_hero_wins = 1 }
+			PUSSR_people_favorite_sync_effect = yes
+		}
+	}
+	else = {
+		PUSSR_elect_hero_effect = yes
+		hidden_effect = { set_variable = { PUSSR_hero_wins = 1 } }
+	}
+}
+
+# The step of the trait of the ruling hero = victories in a row - 1
+PUSSR_people_favorite_sync_effect = {
+	if = {
+		limit = { PUSSR_hero_is_leader = yes }
+		set_temp_variable = { t_fav = PUSSR_hero_wins }
+		subtract_from_temp_variable = { t_fav = 1 }
+		clamp_temp_variable = { var = t_fav min = 0 max = 10 }
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_1 NOT = { check_variable = { t_fav = 1 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_1
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_2 NOT = { check_variable = { t_fav = 2 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_2
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_3 NOT = { check_variable = { t_fav = 3 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_3
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_4 NOT = { check_variable = { t_fav = 4 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_4
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_5 NOT = { check_variable = { t_fav = 5 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_5
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_6 NOT = { check_variable = { t_fav = 6 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_6
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_7 NOT = { check_variable = { t_fav = 7 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_7
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_8 NOT = { check_variable = { t_fav = 8 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_8
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_9 NOT = { check_variable = { t_fav = 9 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_9
+		}
+		if = {
+			limit = { has_country_leader_with_trait = PUSSR_people_favorite_10 NOT = { check_variable = { t_fav = 10 } } }
+			remove_country_leader_trait = PUSSR_people_favorite_10
+		}
+		if = {
+			limit = { check_variable = { t_fav = 1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } }
+			add_country_leader_trait = PUSSR_people_favorite_1
+		}
+		if = {
+			limit = { check_variable = { t_fav = 2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } }
+			add_country_leader_trait = PUSSR_people_favorite_2
+		}
+		if = {
+			limit = { check_variable = { t_fav = 3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } }
+			add_country_leader_trait = PUSSR_people_favorite_3
+		}
+		if = {
+			limit = { check_variable = { t_fav = 4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } }
+			add_country_leader_trait = PUSSR_people_favorite_4
+		}
+		if = {
+			limit = { check_variable = { t_fav = 5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } }
+			add_country_leader_trait = PUSSR_people_favorite_5
+		}
+		if = {
+			limit = { check_variable = { t_fav = 6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } }
+			add_country_leader_trait = PUSSR_people_favorite_6
+		}
+		if = {
+			limit = { check_variable = { t_fav = 7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } }
+			add_country_leader_trait = PUSSR_people_favorite_7
+		}
+		if = {
+			limit = { check_variable = { t_fav = 8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } }
+			add_country_leader_trait = PUSSR_people_favorite_8
+		}
+		if = {
+			limit = { check_variable = { t_fav = 9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } }
+			add_country_leader_trait = PUSSR_people_favorite_9
+		}
+		if = {
+			limit = { check_variable = { t_fav = 10 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+			add_country_leader_trait = PUSSR_people_favorite_10
+		}
+	}
+}
+
+# Every day (on_daily_SOV): power can be lost and returned not by the elections (a change of the ruling party)
+PUSSR_hero_series_guard_effect = {
+	if = {
+		limit = { NOT = { PUSSR_hero_is_leader = yes } check_variable = { PUSSR_hero_wins > 0 } }
+		set_variable = { PUSSR_hero_wins = 0 }
+	}
+	else_if = {
+		limit = { PUSSR_hero_is_leader = yes check_variable = { PUSSR_hero_wins = 0 } }
+		set_variable = { PUSSR_hero_wins = 1 }
+		PUSSR_people_favorite_sync_effect = yes
+	}
+}
+
+# A game started before this update: the elections already held are counted by the time since the hero came to power
+# (the scenario of 1939: by the date, the hero rules there since December 1936). Once
+PUSSR_elections_catch_up_effect = {
+	if = {
+		limit = {
+			has_country_flag = PUSSR_stalin_removed_flag
+			NOT = { has_country_flag = PUSSR_elections_counted_flag }
+		}
+		set_country_flag = PUSSR_elections_counted_flag
+		set_temp_variable = { t_elections = 0 }
+		if = {
+			limit = { has_global_flag = PUSSR_start_1939_done }
+			if = { limit = { date > 1940.12.22 } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { date > 1944.12.22 } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { date > 1948.12.22 } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { date > 1952.12.22 } add_to_temp_variable = { t_elections = 1 } }
+		}
+		else = {
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 1463 } } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 2924 } } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 4385 } } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 5846 } } add_to_temp_variable = { t_elections = 1 } }
+		}
+		PUSSR_elections_set_held_effect = yes
+	}
+}
+
+# t_elections elections are behind: the past victories are unknown, a ruling hero is counted as the winner of all of them
+PUSSR_elections_set_held_effect = {
+	set_variable = { PUSSR_elections_held = t_elections }
+	if = {
+		limit = { PUSSR_hero_is_leader = yes }
+		set_variable = { PUSSR_hero_wins = t_elections }
+		add_to_variable = { PUSSR_hero_wins = 1 }
+		PUSSR_people_favorite_sync_effect = yes
+	}
+	else = {
+		set_variable = { PUSSR_hero_wins = 0 }
+	}
+}
+
+# The rivals of the later elections (pussr.18-20, the author, 26 December). The traits of the first four are the vanilla
+# ones of the same men as rulers (SOV_promote_to_country_leader_*; those effects are not called, they set the flags of
+# the vanilla paths). A defeated one keeps his advisor role; a general stays a general.
+PUSSR_elect_smirnov_effect = {
+	if = {
+		limit = { SOV_ivan_smirnov = { is_hired_as_advisor = yes } }
+		deactivate_advisor = SOV_ivan_smirnov
+	}
+	add_country_leader_role = {
+		character = "SOV_ivan_smirnov"
+		country_leader = {
+			ideology = marxism
+			traits = { the_siberian_lenin }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_ivan_smirnov = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+		set_portraits = { # without the prison bars
+			character = SOV_ivan_smirnov
+			army = { small = "GFX_idea_SOV_ivan_smirnov" }
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_zinovyev_effect = {
+	if = {
+		limit = { SOV_grigory_zinovyev = { is_hired_as_advisor = yes } }
+		deactivate_advisor = SOV_grigory_zinovyev
+	}
+	add_country_leader_role = {
+		character = "SOV_grigory_zinovyev"
+		country_leader = {
+			ideology = marxism
+			traits = { born_agitator }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_grigory_zinovyev = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+		set_portraits = { # without the prison bars
+			character = SOV_grigory_zinovyev
+			army = { small = "GFX_idea_SOV_grigory_zinovyev" }
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_rykov_effect = {
+	if = {
+		limit = { SOV_aleksey_rykov = { is_hired_as_advisor = yes } }
+		deactivate_advisor = SOV_aleksey_rykov
+	}
+	add_country_leader_role = {
+		character = "SOV_aleksey_rykov"
+		country_leader = {
+			ideology = marxism
+			traits = { labor_defense_organizer }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_aleksey_rykov = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_kamenev_effect = {
+	if = {
+		limit = { SOV_lev_kamenev = { is_hired_as_advisor = yes } }
+		deactivate_advisor = SOV_lev_kamenev
+	}
+	add_country_leader_role = {
+		character = "SOV_lev_kamenev"
+		country_leader = {
+			ideology = marxism
+			traits = { the_faded_star }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_lev_kamenev = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+			clr_character_flag = SOV_imprisoned_flag
+		}
+		set_portraits = { # without the prison bars
+			character = SOV_lev_kamenev
+			army = { small = "GFX_idea_SOV_lev_kamenev" }
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+# Khrushchev and the marshals have no portrait of a ruler of their own: ours (G-449..452) goes first
+PUSSR_elect_khrushchev_effect = {
+	if = {
+		limit = { SOV_nikita_khrushchyov = { is_hired_as_advisor = yes } }
+		deactivate_advisor = nikita_khrushchyov
+	}
+	hidden_effect = {
+		set_portraits = {
+			character = SOV_nikita_khrushchyov
+			civilian = { large = "GFX_portrait_PUSSR_ruler_khrushchev" }
+		}
+	}
+	add_country_leader_role = {
+		character = "SOV_nikita_khrushchyov"
+		country_leader = {
+			ideology = marxism
+			traits = { PUSSR_strong_manager }
+			expire = "1999.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_nikita_khrushchyov = {
+			set_character_flag = PUSSR_leader_role_flag
+			clr_character_flag = SOV_exiled_flag
+		}
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_zhukov_effect = {
+	if = {
+		limit = { has_idea = georgy_zhukov }
+		deactivate_advisor = georgy_zhukov
+	}
+	hidden_effect = {
+		set_portraits = {
+			character = SOV_georgy_zhukov
+			civilian = { large = "GFX_portrait_PUSSR_ruler_zhukov" }
+		}
+	}
+	add_country_leader_role = {
+		character = "SOV_georgy_zhukov"
+		country_leader = {
+			ideology = marxism
+			traits = { PUSSR_war_hero_leader }
+			expire = "1999.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_georgy_zhukov = { set_character_flag = PUSSR_leader_role_flag }
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_rokossovsky_effect = {
+	if = {
+		limit = { has_idea = konstantin_rokossovsky }
+		deactivate_advisor = konstantin_rokossovsky
+	}
+	hidden_effect = {
+		set_portraits = {
+			character = SOV_konstantin_rokossovsky
+			civilian = { large = "GFX_portrait_PUSSR_ruler_rokossovsky" }
+		}
+	}
+	add_country_leader_role = {
+		character = "SOV_konstantin_rokossovsky"
+		country_leader = {
+			ideology = marxism
+			traits = { PUSSR_war_hero_leader }
+			expire = "1999.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_konstantin_rokossovsky = { set_character_flag = PUSSR_leader_role_flag }
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
+PUSSR_elect_govorov_effect = {
+	hidden_effect = {
+		set_portraits = {
+			character = SOV_leonid_govorov
+			civilian = { large = "GFX_portrait_PUSSR_ruler_govorov" }
+		}
+	}
+	add_country_leader_role = {
+		character = "SOV_leonid_govorov"
+		country_leader = {
+			ideology = marxism
+			traits = { PUSSR_war_hero_leader }
+			expire = "1999.1.1.1"
+		}
+		promote_leader = yes
+	}
+	hidden_effect = {
+		SOV_leonid_govorov = { set_character_flag = PUSSR_leader_role_flag }
+		PUSSR_demote_former_leaders_effect = yes
+	}
+}
+
 PUSSR_demote_former_leaders_effect = {
+	if = {
+		limit = {
+			has_character = SOV_ivan_smirnov
+			SOV_ivan_smirnov = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_ivan_smirnov ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_ivan_smirnov"
+			ideology = marxism
+		}
+		SOV_ivan_smirnov = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_grigory_zinovyev
+			SOV_grigory_zinovyev = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_grigory_zinovyev ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_grigory_zinovyev"
+			ideology = marxism
+		}
+		SOV_grigory_zinovyev = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_aleksey_rykov
+			SOV_aleksey_rykov = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_aleksey_rykov ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_aleksey_rykov"
+			ideology = marxism
+		}
+		SOV_aleksey_rykov = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_lev_kamenev
+			SOV_lev_kamenev = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_lev_kamenev ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_lev_kamenev"
+			ideology = marxism
+		}
+		SOV_lev_kamenev = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_nikita_khrushchyov
+			SOV_nikita_khrushchyov = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_nikita_khrushchyov ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_nikita_khrushchyov"
+			ideology = marxism
+		}
+		SOV_nikita_khrushchyov = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_georgy_zhukov
+			SOV_georgy_zhukov = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_georgy_zhukov ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_georgy_zhukov"
+			ideology = marxism
+		}
+		SOV_georgy_zhukov = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_konstantin_rokossovsky
+			SOV_konstantin_rokossovsky = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_konstantin_rokossovsky ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_konstantin_rokossovsky"
+			ideology = marxism
+		}
+		SOV_konstantin_rokossovsky = { clr_character_flag = PUSSR_leader_role_flag }
+	}
+	if = {
+		limit = {
+			has_character = SOV_leonid_govorov
+			SOV_leonid_govorov = { has_character_flag = PUSSR_leader_role_flag }
+			NOT = { has_country_leader = { character = SOV_leonid_govorov ruling_only = yes } }
+		}
+		remove_country_leader_role = {
+			character = "SOV_leonid_govorov"
+			ideology = marxism
+		}
+		SOV_leonid_govorov = { clr_character_flag = PUSSR_leader_role_flag }
+	}
 	if = {
 		limit = {
 			has_character = SOV_nikolay_bukharin
@@ -698,6 +1178,7 @@ PUSSR_demote_former_leaders_effect = {
 			ideology = marxism
 		}
 		SOV_PUSSR_traveller = { clr_character_flag = PUSSR_leader_role_flag }
+		set_variable = { PUSSR_hero_wins = 0 } # the series of victories is over
 		# the hero is a political advisor again, with the same trait as in the character file
 		add_advisor_role = {
 			character = "SOV_PUSSR_traveller"
@@ -759,6 +1240,7 @@ PUSSR_hero_takes_power_effect = {
 		PUSSR_stop_stalin_missions_effect = yes
 		set_country_flag = PUSSR_stalin_removed_flag
 		set_country_flag = PUSSR_hero_in_power_flag
+		set_variable = { PUSSR_hero_wins = 1 } # "Popular Figurehead": the first victory in a row
 	}
 	PUSSR_hero_becomes_leader_effect = yes
 

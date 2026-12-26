@@ -194,6 +194,7 @@ characters = {
 				original_tag = SOV
 			}
 			available = {
+				is_country_leader = no # PUSSR
 				OR = { has_completed_focus = PUSSR_new_army_doctrine has_completed_focus = SOV_positive_heroism } # PUSSR 
 				if = {
 					limit = {
@@ -249,6 +250,7 @@ characters = {
 				}
 			}
 			available = {
+				is_country_leader = no # PUSSR
 				OR = { has_completed_focus = PUSSR_combined_arms has_completed_focus = SOV_positive_heroism } # PUSSR 
 				if = {
 					limit = {
@@ -2226,6 +2228,7 @@ characters = {
 				}
 			}
 			available = {
+				is_country_leader = no # PUSSR
 				if = {
 					limit = {
 						has_dlc = "Man the Guns"

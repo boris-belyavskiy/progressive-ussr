@@ -63,6 +63,49 @@ PUSSR_trotsky_can_stand = {
 	SOV_lev_trotsky = { NOT = { has_character_flag = SOV_character_purged_flag } }
 }
 
+# The later elections (pussr.18-20, the author, 26 December)
+PUSSR_smirnov_can_stand = {
+	has_character = SOV_ivan_smirnov
+	SOV_ivan_smirnov = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_zinovyev_can_stand = {
+	has_character = SOV_grigory_zinovyev
+	SOV_grigory_zinovyev = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_rykov_can_stand = {
+	has_character = SOV_aleksey_rykov
+	SOV_aleksey_rykov = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_kamenev_can_stand = {
+	has_character = SOV_lev_kamenev
+	SOV_lev_kamenev = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_khrushchev_can_stand = {
+	has_character = SOV_nikita_khrushchyov
+	SOV_nikita_khrushchyov = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+# The soldier of the fourth elections: Zhukov; if he is purged (or gone) Rokossovsky; without both Govorov
+# (the option of the event asks for the previous one to be unable to stand)
+PUSSR_zhukov_can_stand = {
+	has_character = SOV_georgy_zhukov
+	SOV_georgy_zhukov = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_rokossovsky_can_stand = {
+	has_character = SOV_konstantin_rokossovsky
+	SOV_konstantin_rokossovsky = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
+PUSSR_govorov_can_stand = {
+	has_character = SOV_leonid_govorov
+	SOV_leonid_govorov = { NOT = { has_character_flag = SOV_character_purged_flag } }
+}
+
 # COUNTRY scope. The headquarters of the opposition works (Moscow or Leningrad).
 PUSSR_has_hq = {
 	custom_trigger_tooltip = {

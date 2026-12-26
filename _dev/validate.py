@@ -1101,6 +1101,56 @@ def check_trade_laws():
             err(f'trade laws: {rel(yml)} has no PUSSR_socialist_economy_law_tt - run make_loc.py')
 
 
+def check_politburo_elections(ours):
+    """The repeated elections of the Politburo (26.12.2026). The steps 1-10 of "Popular Figurehead" give the same three
+    bonuses, +2% a step, and the sync effect takes off and puts on each of them; whoever an election makes the leader
+    loses the role again in PUSSR_demote_former_leaders_effect and is not hired as an advisor while he rules; the
+    catch up of the count runs before the guard of the series."""
+    traits, effects = {}, {}
+    for p, tree in ours('common/country_leader').items():
+        for k, o, v, l in tree:
+            if k == 'leader_traits':
+                traits.update({name: body for name, o2, body, l2 in v})
+    for p, tree in ours('common/scripted_effects').items():
+        effects.update({name: body for name, o, body, l in tree if isinstance(body, list)})
+    steps = range(1, 11)
+    for k in steps:
+        body = traits.get(f'PUSSR_people_favorite_{k}', [])
+        for key in ('political_power_factor', 'army_speed_factor', 'war_support_factor'):
+            if first(body, key) != f'{0.02 * k:.2f}':
+                err(f'trait PUSSR_people_favorite_{k}: {key} = {0.02 * k:.2f} expected')
+    sync = list(walk(effects.get('PUSSR_people_favorite_sync_effect', [])))
+    for k in steps:
+        for command in ('remove_country_leader_trait', 'add_country_leader_trait'):
+            if not any(key == command and v == f'PUSSR_people_favorite_{k}' for key, o, v, l in sync):
+                err(f'PUSSR_people_favorite_sync_effect: no {command} = PUSSR_people_favorite_{k}')
+
+    def characters_of(body, command):
+        return {str(first(v, 'character', '')).strip('"') for key, o, v, l in walk(body) if key == command}
+
+    demoted = characters_of(effects.get('PUSSR_demote_former_leaders_effect', []), 'remove_country_leader_role')
+    elected = set()
+    for name, body in effects.items():
+        if name.startswith('PUSSR_elect_'):
+            elected |= characters_of(body, 'add_country_leader_role')
+    if len(elected) < 10:  # Bukharin, Trotsky and the eight of pussr.18-20
+        err(f'politburo elections: only {len(elected)} rivals found in the effects PUSSR_elect_*')
+    for who in sorted(elected - demoted):
+        err(f'{who}: an election makes him the leader, PUSSR_demote_former_leaders_effect does not take the role away')
+    path = os.path.join(MOD, 'common', 'characters', 'SOV.txt')
+    for k, o, v, l in parse(read(path)):
+        if k != 'characters':
+            continue
+        for who, o2, body, l2 in v:
+            for advisor in get(body, 'advisor') if who in elected else []:
+                if not any(key == 'is_country_leader' and val == 'no' for key, o3, val, l3 in walk(advisor)):
+                    err(f'characters/SOV.txt: {who} may rule, his advisor role has no is_country_leader = no (build.py)')
+    daily = read(os.path.join(MOD, 'common', 'on_actions', 'PUSSR_on_actions.txt'))
+    catch_up, guard = (daily.find(f'PUSSR_{name}_effect = yes') for name in ('elections_catch_up', 'hero_series_guard'))
+    if catch_up < 0 or guard < catch_up:
+        err('on_daily_SOV: PUSSR_elections_catch_up_effect must be called, then PUSSR_hero_series_guard_effect')
+
+
 def check_test_hooks(ours):
     """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
     by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
@@ -1695,6 +1745,7 @@ def main():
                     err(f'vanilla event {eid} not found ({rel(p)}:{l})')
 
     check_test_hooks(ours)
+    check_politburo_elections(ours)
     check_raw_conditions(ours, game)
     check_scripted_guis(ours)
     check_slot_copies(ours)

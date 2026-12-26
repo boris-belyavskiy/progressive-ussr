@@ -36,6 +36,8 @@ on_actions = {
 				limit = { has_country_flag = PUSSR_stalin_removed_flag }
 				PUSSR_ci_spain_effect = yes
 				PUSSR_anti_stalinist_catch_up_effect = yes
+				PUSSR_elections_catch_up_effect = yes # the count of the elections (26 December); before the guard
+				PUSSR_hero_series_guard_effect = yes
 			}
 		}
 	}

@@ -866,6 +866,7 @@ KAGANOVICH = 'SOV_lazar_kaganovich'  # vanilla hires him after "Finish the Five 
 # Zhukov (a theorist of the doctrine) is available after "Positive Heroism"; on our path, after focus 63 (the author,
 # 6 December: "opens Zhukov as an expert")
 ZHUKOV = 'SOV_georgy_zhukov'
+KHRUSHCHEV = 'SOV_nikita_khrushchyov'  # a candidate of the fourth repeated elections (the author, 26 December)
 POSITIVE_HEROISM = ('SOV_positive_heroism', 'PUSSR_new_army_doctrine')
 # Rokossovsky (an adviser of the high command) is available after the same vanilla focus; on our path, after focus 66
 # "Combined Arms" (the author, 6 December)
@@ -1020,6 +1021,15 @@ EXILE_ADVISORS = [  # the groups of PUSSR_scripted_triggers.txt and Trotsky
 ]  # not Litvinov (the author, 3 December): not tied to focus 12; since 7 December our focus 112 opens him (and Molotov)
 
 
+def no_advisor_while_ruling(char, where):
+    """The character may win the Politburo elections (pussr.20): while he rules, nobody hires him as an advisor."""
+    new, n = re.subn(r'(\badvisor = \{.*?\bavailable = \{)', r'\1\n\t\t\t\tis_country_leader = no # PUSSR', char,
+                     flags=re.S)
+    if n != 1:
+        raise SystemExit(f'{where}: {n} advisor conditions, expected 1 - vanilla changed?')
+    return new
+
+
 def patch_characters(text, ver):
     """Vanilla ties these advisors to focuses of the vanilla oppositions. After our focus 12 those conditions
     no longer apply; before it, and on every other path, the vanilla ones stay."""
@@ -1046,12 +1056,20 @@ def patch_characters(text, ver):
     if len(char) != 1:
         raise SystemExit(f'characters/SOV.txt: {ZHUKOV} found {len(char)} times - vanilla changed?')
     o, c = char[0][2], char[0][3]
-    edits.append((o, c, our_focus_or(text[o:c], POSITIVE_HEROISM, 1, f'characters/SOV.txt: {ZHUKOV}')))
+    edits.append((o, c, no_advisor_while_ruling(
+        our_focus_or(text[o:c], POSITIVE_HEROISM, 1, f'characters/SOV.txt: {ZHUKOV}'), f'characters/SOV.txt: {ZHUKOV}')))
     char = [n for n in nodes if n[0] == ROKOSSOVSKY and n[4] == 1]
     if len(char) != 1:
         raise SystemExit(f'characters/SOV.txt: {ROKOSSOVSKY} found {len(char)} times - vanilla changed?')
     o, c = char[0][2], char[0][3]
-    edits.append((o, c, our_focus_or(text[o:c], POSITIVE_HEROISM_ROKOSSOVSKY, 1, f'characters/SOV.txt: {ROKOSSOVSKY}')))
+    edits.append((o, c, no_advisor_while_ruling(
+        our_focus_or(text[o:c], POSITIVE_HEROISM_ROKOSSOVSKY, 1, f'characters/SOV.txt: {ROKOSSOVSKY}'),
+        f'characters/SOV.txt: {ROKOSSOVSKY}')))
+    char = [n for n in nodes if n[0] == KHRUSHCHEV and n[4] == 1]
+    if len(char) != 1:
+        raise SystemExit(f'characters/SOV.txt: {KHRUSHCHEV} found {len(char)} times - vanilla changed?')
+    o, c = char[0][2], char[0][3]
+    edits.append((o, c, no_advisor_while_ruling(text[o:c], f'characters/SOV.txt: {KHRUSHCHEV}')))
     for who, pair in ((MOLOTOV, INDIVIDUAL_SECURITY), (LITVINOV, COLLECTIVE_SECURITY)):
         char = [n for n in nodes if n[0] == who and n[4] == 1]
         if len(char) != 1:
@@ -1819,6 +1837,10 @@ def gen_gfx():
     for m in DP.MARKS:
         decisions.append(f'\tspriteType = {{\n\t\tname = "GFX_decision_PUSSR_people_{m}"\n'
                          f'\t\ttexturefile = "gfx/interface/decisions/PUSSR_decision_people_{m}.dds"\n\t}}')
+    # the rivals of the Politburo elections as rulers (textures: APPROVED_ART, _dev/make_icons.py)
+    for who in ('khrushchev', 'zhukov', 'rokossovsky', 'govorov'):
+        portraits.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_PUSSR_ruler_{who}"\n'
+                         f'\t\ttexturefile = "gfx/leaders/SOV/Portrait_PUSSR_ruler_{who}.dds"\n\t}}')
     for look in ID.LOOKS:
         portraits.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_PUSSR_hero_{look}"\n'
                          f'\t\ttexturefile = "gfx/leaders/SOV/Portrait_PUSSR_hero_{look}.dds"\n\t}}\n'

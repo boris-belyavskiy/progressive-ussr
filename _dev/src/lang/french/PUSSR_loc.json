@@ -23,6 +23,22 @@
   "src": "c3e40078fa",
   "text": "Voyageur"
  },
+ "PUSSR_strong_manager": {
+  "src": "6f6d0e74e4",
+  "text": "Gestionnaire aguerri"
+ },
+ "PUSSR_war_hero_leader": {
+  "src": "0b12ac97a5",
+  "text": "Héros de guerre"
+ },
+ "PUSSR_people_favorite_1": {
+  "src": "dd9c7ad9ae",
+  "text": "La faveur du peuple"
+ },
+ "PUSSR_people_favorite_up_tt": {
+  "src": "8fc1df3117",
+  "text": "Trait §Y$PUSSR_people_favorite_1$§! : encore §G+2%§! au gain de poids politique, à la vitesse des divisions et au soutien à la guerre."
+ },
  "PUSSR_traveller_category": {
   "src": "7d38877a20",
   "text": "Voyageur du temps"

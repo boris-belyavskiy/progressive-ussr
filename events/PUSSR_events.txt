@@ -645,13 +645,7 @@ country_event = {
 			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev14_b has_country_flag = PUSSR_test_ev14_c } }
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
-		if = {
-			limit = { NOT = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } } }
-			PUSSR_elect_hero_effect = yes
-		}
-		else = {
-			custom_effect_tooltip = PUSSR_leader_stays_tt
-		}
+		PUSSR_hero_reelected_effect = yes
 	}
 
 	option = {
@@ -711,8 +705,221 @@ country_event = {
 			}
 			country_event = { id = pussr.15 days = 30 }
 		}
+		else = { # which elections these are: the rivals of the hero depend on it
+			PUSSR_elections_catch_up_effect = yes
+			add_to_variable = { PUSSR_elections_held = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_elections_held = 1 } }
+				country_event = { id = pussr.14 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_elections_held = 2 } }
+				country_event = { id = pussr.18 }
+			}
+			else_if = {
+				limit = { check_variable = { PUSSR_elections_held = 3 } }
+				country_event = { id = pussr.19 }
+			}
+			else = {
+				country_event = { id = pussr.20 }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 18-20. The second, third and fourth repeated elections (the author, 26 December): other rivals of the hero.
+#        pussr.14 stays the first one (1940); after the fourth the line-up of pussr.20 repeats
+# ---------------------------------------------------------------------------
+country_event = {
+	id = pussr.18
+	title = pussr.10.t
+	desc = pussr.14.d
+	picture = GFX_report_event_PUSSR_politburo_elections
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.18.a
+		ai_chance = {
+			base = 100
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev18_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev18_b has_country_flag = PUSSR_test_ev18_c } }
+		}
+		trigger = { has_character = SOV_PUSSR_traveller }
+		PUSSR_hero_reelected_effect = yes
+	}
+
+	option = {
+		name = pussr.18.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev18_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev18_a has_country_flag = PUSSR_test_ev18_c } }
+		}
+		trigger = { PUSSR_smirnov_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_ivan_smirnov ruling_only = yes } } }
+			PUSSR_elect_smirnov_effect = yes
+		}
 		else = {
-			country_event = { id = pussr.14 }
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.18.c
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev18_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev18_a has_country_flag = PUSSR_test_ev18_b } }
+		}
+		trigger = { PUSSR_zinovyev_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_grigory_zinovyev ruling_only = yes } } }
+			PUSSR_elect_zinovyev_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+}
+
+country_event = {
+	id = pussr.19
+	title = pussr.10.t
+	desc = pussr.14.d
+	picture = GFX_report_event_PUSSR_politburo_elections
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.19.a
+		ai_chance = {
+			base = 100
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev19_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev19_b has_country_flag = PUSSR_test_ev19_c } }
+		}
+		trigger = { has_character = SOV_PUSSR_traveller }
+		PUSSR_hero_reelected_effect = yes
+	}
+
+	option = {
+		name = pussr.19.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev19_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev19_a has_country_flag = PUSSR_test_ev19_c } }
+		}
+		trigger = { PUSSR_rykov_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_aleksey_rykov ruling_only = yes } } }
+			PUSSR_elect_rykov_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.19.c
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev19_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev19_a has_country_flag = PUSSR_test_ev19_b } }
+		}
+		trigger = { PUSSR_kamenev_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_lev_kamenev ruling_only = yes } } }
+			PUSSR_elect_kamenev_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+}
+
+country_event = {
+	id = pussr.20
+	title = pussr.10.t
+	desc = pussr.14.d
+	picture = GFX_report_event_PUSSR_politburo_elections
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.20.a
+		ai_chance = {
+			base = 100
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev20_a } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev20_b has_country_flag = PUSSR_test_ev20_c has_country_flag = PUSSR_test_ev20_d has_country_flag = PUSSR_test_ev20_e } }
+		}
+		trigger = { has_character = SOV_PUSSR_traveller }
+		PUSSR_hero_reelected_effect = yes
+	}
+
+	option = {
+		name = pussr.20.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev20_b } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev20_a has_country_flag = PUSSR_test_ev20_c has_country_flag = PUSSR_test_ev20_d has_country_flag = PUSSR_test_ev20_e } }
+		}
+		trigger = { PUSSR_khrushchev_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_nikita_khrushchyov ruling_only = yes } } }
+			PUSSR_elect_khrushchev_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.20.c
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev20_c } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev20_a has_country_flag = PUSSR_test_ev20_b has_country_flag = PUSSR_test_ev20_d has_country_flag = PUSSR_test_ev20_e } }
+		}
+		trigger = { PUSSR_zhukov_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_georgy_zhukov ruling_only = yes } } }
+			PUSSR_elect_zhukov_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.20.d
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev20_d } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev20_a has_country_flag = PUSSR_test_ev20_b has_country_flag = PUSSR_test_ev20_c has_country_flag = PUSSR_test_ev20_e } }
+		}
+		trigger = { NOT = { PUSSR_zhukov_can_stand = yes } PUSSR_rokossovsky_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_konstantin_rokossovsky ruling_only = yes } } }
+			PUSSR_elect_rokossovsky_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
+		}
+	}
+
+	option = {
+		name = pussr.20.e
+		ai_chance = {
+			base = 0
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev20_e } # test hooks
+			modifier = { factor = 0.001 OR = { has_country_flag = PUSSR_test_ev20_a has_country_flag = PUSSR_test_ev20_b has_country_flag = PUSSR_test_ev20_c has_country_flag = PUSSR_test_ev20_d } }
+		}
+		trigger = { NOT = { PUSSR_zhukov_can_stand = yes } NOT = { PUSSR_rokossovsky_can_stand = yes } PUSSR_govorov_can_stand = yes }
+		if = {
+			limit = { NOT = { has_country_leader = { character = SOV_leonid_govorov ruling_only = yes } } }
+			PUSSR_elect_govorov_effect = yes
+		}
+		else = {
+			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
 	}
 }

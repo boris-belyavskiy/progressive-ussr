@@ -1,0 +1,453 @@
+# TEMPORARY integration test (never ships with the mod; 26.12.2026): the later Politburo elections (pussr.15 ->
+# pussr.14, 18, 19, 20), "Popular Figurehead" and its guard, the rivals and the line of the marshals. Run as LUX,
+# speed 4, about 150 s; "AF done" on day 98. The start is the one of the scenario U.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AF start"
+				set_country_flag = PUSSR_test_route
+				set_variable = { PUSSR_t_day = 0 }
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_supreme_soviet_elections
+				activate_advisor = SOV_PUSSR_traveller
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_hero_takes_power_effect = yes
+				retire_character = SOV_iosif_stalin
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 5 } }
+				if = {
+					limit = { PUSSR_hero_is_leader = yes check_variable = { PUSSR_hero_wins = 1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the start: the hero rules, one victory, no trait"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the start: the hero rules, one victory, no trait: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 10 } }
+				set_country_flag = PUSSR_test_ev14_a
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 10: pussr.15 called, the hook of pussr.14 a"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 12 } }
+				log = "PUSSRTEST AF day 12 (the first elections, the hero): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+					log = "PUSSRTEST AF ok: the first elections, the hero: hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the first elections, the hero: hero leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_people_favorite_1 NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the first elections, the hero: the trait of step 1 only"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the first elections, the hero: the trait of step 1 only: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev14_a
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 16 } }
+				set_country_flag = PUSSR_test_ev18_a
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 16: pussr.15 called, the hook of pussr.18 a"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 18 } }
+				log = "PUSSRTEST AF day 18 (the second elections, the hero): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+					log = "PUSSRTEST AF ok: the second elections, the hero: hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the second elections, the hero: hero leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_people_favorite_2 NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the second elections, the hero: the trait of step 2 only"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the second elections, the hero: the trait of step 2 only: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev18_a
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 22 } }
+				set_country_flag = PUSSR_test_ev19_b
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 22: pussr.15 called, the hook of pussr.19 b"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 24 } }
+				log = "PUSSRTEST AF day 24 (the third elections, Rykov): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_aleksey_rykov ruling_only = yes } }
+					log = "PUSSRTEST AF ok: the third elections, Rykov: rykov leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the third elections, Rykov: rykov leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_hero_wins = 0 } }
+					log = "PUSSRTEST AF ok: the third elections, Rykov: the series is over"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the third elections, Rykov: the series is over: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev19_b
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 28 } }
+				set_country_flag = PUSSR_test_ev20_a
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 28: pussr.15 called, the hook of pussr.20 a"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 30 } }
+				log = "PUSSRTEST AF day 30 (the fourth elections, the hero): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+					log = "PUSSRTEST AF ok: the fourth elections, the hero: hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the fourth elections, the hero: hero leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { check_variable = { PUSSR_hero_wins = 1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the fourth elections, the hero: back without the trait"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the fourth elections, the hero: back without the trait: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev20_a
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 34 } }
+				set_country_flag = PUSSR_test_ev20_a
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 34: pussr.15 called, the hook of pussr.20 a"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 36 } }
+				log = "PUSSRTEST AF day 36 (the fifth elections, the hero again): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_PUSSR_traveller ruling_only = yes } }
+					log = "PUSSRTEST AF ok: the fifth elections, the hero again: hero leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the fifth elections, the hero again: hero leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_people_favorite_1 NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the fifth elections, the hero again: the trait of step 1 only"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the fifth elections, the hero again: the trait of step 1 only: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev20_a
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 40 } }
+				set_country_flag = PUSSR_test_ev20_c
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 40: pussr.15 called, the hook of pussr.20 c"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 42 } }
+				log = "PUSSRTEST AF day 42 (the sixth, Zhukov): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_georgy_zhukov ruling_only = yes } }
+					log = "PUSSRTEST AF ok: the sixth, Zhukov: zhukov leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the sixth, Zhukov: zhukov leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_war_hero_leader }
+					log = "PUSSRTEST AF ok: the sixth, Zhukov: War Hero"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the sixth, Zhukov: War Hero: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev20_c
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 46 } }
+				PUSSR_elect_hero_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 48 } }
+				if = {
+					limit = { check_variable = { PUSSR_hero_wins = 1 } }
+					log = "PUSSRTEST AF ok: the hero is back by the effect, one victory"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the hero is back by the effect, one victory: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				set_variable = { PUSSR_hero_wins = 3 }
+				PUSSR_people_favorite_sync_effect = yes
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 51 } }
+				if = {
+					limit = { check_variable = { PUSSR_hero_wins = 0 } }
+					log = "PUSSRTEST AF ok: another party rules: the series is over"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF another party rules: the series is over: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				PUSSR_set_soviet_politics_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 54 } }
+				if = {
+					limit = { PUSSR_hero_is_leader = yes check_variable = { PUSSR_hero_wins = 1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the hero rules again without the trait"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the hero rules again without the trait: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				set_variable = { PUSSR_hero_wins = 30 }
+				PUSSR_people_favorite_sync_effect = yes
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_people_favorite_10 NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_2 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } }
+					log = "PUSSRTEST AF ok: thirty victories give step 10 only"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF thirty victories give step 10 only: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				set_temp_variable = { t_elections = 2 }
+				PUSSR_elections_set_held_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_hero_wins = 3 } has_country_leader_with_trait = PUSSR_people_favorite_2 NOT = { has_country_leader_with_trait = PUSSR_people_favorite_1 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_3 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_4 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_5 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_6 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_7 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_8 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_9 } NOT = { has_country_leader_with_trait = PUSSR_people_favorite_10 } }
+					log = "PUSSRTEST AF ok: the catch up of two elections: three victories, step 2"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF the catch up of two elections: three victories, step 2: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 58 } }
+				PUSSR_elect_trotsky_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 60 } }
+				log = "PUSSRTEST AF day 60 (elect trotsky): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_lev_trotsky ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect trotsky: trotsky leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect trotsky: trotsky leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = triumphant_revolutionary }
+					log = "PUSSRTEST AF ok: elect trotsky: the trait triumphant_revolutionary"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect trotsky: the trait triumphant_revolutionary: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 62 } }
+				PUSSR_elect_smirnov_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 64 } }
+				log = "PUSSRTEST AF day 64 (elect smirnov): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_ivan_smirnov ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect smirnov: smirnov leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect smirnov: smirnov leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = the_siberian_lenin }
+					log = "PUSSRTEST AF ok: elect smirnov: the trait the_siberian_lenin"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect smirnov: the trait the_siberian_lenin: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 66 } }
+				PUSSR_elect_zinovyev_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 68 } }
+				log = "PUSSRTEST AF day 68 (elect zinovyev): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_grigory_zinovyev ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect zinovyev: zinovyev leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect zinovyev: zinovyev leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = born_agitator }
+					log = "PUSSRTEST AF ok: elect zinovyev: the trait born_agitator"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect zinovyev: the trait born_agitator: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 70 } }
+				PUSSR_elect_kamenev_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 72 } }
+				log = "PUSSRTEST AF day 72 (elect kamenev): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_lev_kamenev ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect kamenev: kamenev leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect kamenev: kamenev leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = the_faded_star }
+					log = "PUSSRTEST AF ok: elect kamenev: the trait the_faded_star"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect kamenev: the trait the_faded_star: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 74 } }
+				PUSSR_elect_khrushchev_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 76 } }
+				log = "PUSSRTEST AF day 76 (elect khrushchev): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_nikita_khrushchyov ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect khrushchev: khrushchev leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect khrushchev: khrushchev leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_strong_manager }
+					log = "PUSSRTEST AF ok: elect khrushchev: the trait PUSSR_strong_manager"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect khrushchev: the trait PUSSR_strong_manager: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 78 } }
+				PUSSR_elect_rokossovsky_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 80 } }
+				log = "PUSSRTEST AF day 80 (elect rokossovsky): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_konstantin_rokossovsky ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect rokossovsky: rokossovsky leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect rokossovsky: rokossovsky leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_war_hero_leader }
+					log = "PUSSRTEST AF ok: elect rokossovsky: the trait PUSSR_war_hero_leader"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect rokossovsky: the trait PUSSR_war_hero_leader: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 82 } }
+				PUSSR_elect_govorov_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 84 } }
+				log = "PUSSRTEST AF day 84 (elect govorov): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_leonid_govorov ruling_only = yes } }
+					log = "PUSSRTEST AF ok: elect govorov: govorov leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect govorov: govorov leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				if = {
+					limit = { has_country_leader_with_trait = PUSSR_war_hero_leader }
+					log = "PUSSRTEST AF ok: elect govorov: the trait PUSSR_war_hero_leader"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF elect govorov: the trait PUSSR_war_hero_leader: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 84 } }
+				PUSSR_elect_hero_effect = yes
+				SOV_georgy_zhukov = { SOV_purge_character_effect = yes }
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 86 } }
+				set_country_flag = PUSSR_test_ev20_d
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 86: pussr.15 called, the hook of pussr.20 d"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 88 } }
+				log = "PUSSRTEST AF day 88 (Zhukov purged, Rokossovsky stands): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_konstantin_rokossovsky ruling_only = yes } }
+					log = "PUSSRTEST AF ok: Zhukov purged, Rokossovsky stands: rokossovsky leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF Zhukov purged, Rokossovsky stands: rokossovsky leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev20_d
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 90 } }
+				PUSSR_elect_hero_effect = yes
+				SOV_konstantin_rokossovsky = { SOV_purge_character_effect = yes }
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 92 } }
+				set_country_flag = PUSSR_test_ev20_e
+				country_event = { id = pussr.15 }
+				log = "PUSSRTEST AF day 92: pussr.15 called, the hook of pussr.20 e"
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 94 } }
+				log = "PUSSRTEST AF day 94 (both marshals purged, Govorov stands): wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor]"
+				if = {
+					limit = { has_country_leader = { character = SOV_leonid_govorov ruling_only = yes } }
+					log = "PUSSRTEST AF ok: both marshals purged, Govorov stands: govorov leads"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AF both marshals purged, Govorov stands: govorov leads: NOT true (wins [?PUSSR_hero_wins] held [?PUSSR_elections_held] leader [SOV.GetLeader] pp [?modifier@political_power_factor] speed [?modifier@army_speed_factor] war [?modifier@war_support_factor])"
+				}
+				clr_country_flag = PUSSR_test_ev20_e
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 98 } }
+				log = "PUSSRTEST AF done"
+			}
+		}
+	}
+}
