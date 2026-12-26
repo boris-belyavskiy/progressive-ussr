@@ -387,6 +387,22 @@
   "src": "82a5ed1a27",
   "text": "Soutien à l'opposition dans la Marine : §R-2%§!"
  },
+ "PUSSR_inspection_administration_purge_tt": {
+  "src": "7a19f1d843",
+  "text": "Lance une purge aléatoire dans l'administration."
+ },
+ "PUSSR_inspection_army_purge_tt": {
+  "src": "558826d192",
+  "text": "Lance une purge aléatoire dans l'armée."
+ },
+ "PUSSR_inspection_navy_purge_tt": {
+  "src": "035dca42c9",
+  "text": "Lance une purge aléatoire dans la marine."
+ },
+ "PUSSR_inspection_airforce_purge_tt": {
+  "src": "c164dbc695",
+  "text": "Lance une purge aléatoire dans l'aviation."
+ },
  "PUSSR_inspection_popular_support_tt": {
   "src": "9295343537",
   "text": "Soutien populaire à l'opposition : §G+2%§!"

@@ -387,6 +387,22 @@
   "src": "82a5ed1a27",
   "text": "Apoio à oposição na marinha: §R-2%§!"
  },
+ "PUSSR_inspection_administration_purge_tt": {
+  "src": "7a19f1d843",
+  "text": "Inicia um expurgo aleatório na administração."
+ },
+ "PUSSR_inspection_army_purge_tt": {
+  "src": "558826d192",
+  "text": "Inicia um expurgo aleatório no exército."
+ },
+ "PUSSR_inspection_navy_purge_tt": {
+  "src": "035dca42c9",
+  "text": "Inicia um expurgo aleatório na marinha."
+ },
+ "PUSSR_inspection_airforce_purge_tt": {
+  "src": "c164dbc695",
+  "text": "Inicia um expurgo aleatório na força aérea."
+ },
  "PUSSR_inspection_popular_support_tt": {
   "src": "9295343537",
   "text": "Apoio popular à oposição: §G+2%§!"

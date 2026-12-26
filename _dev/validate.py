@@ -1858,16 +1858,24 @@ def main():
 
     # Stalin's checks (D-115): a mark on the country that a random purge sets and a confirming event option spends
     # for five regions; our own inspections count five regions themselves, so they take the mark off first
+    inspections = 0
     for p, tree in own.items():
         if rel(p) != 'common/decisions/PUSSR_decisions.txt':
             continue
         for k, o, v, l in walk(tree):
             if k == 'remove_effect' and isinstance(v, list):
                 names = [x[0] for x in v]
-                picks = [i for i, n in enumerate(names) if n and n.startswith('SOV_pick_regular_purge_')]
+                if any(n and n.startswith('SOV_pick_regular_purge_') for n in names):
+                    err(f'an inspection shows a random purge in its tooltip: the accused of an open event is printed '
+                        f'there, call it inside hidden_effect ({rel(p)}:{l})')
+                picks = [i for i, x in enumerate(v) if x[0] == 'hidden_effect' and isinstance(x[2], list)
+                         and any(str(y[0]).startswith('SOV_pick_regular_purge_') for y in x[2])]
                 clears = [i for i, x in enumerate(v) if x[:3] == ('clr_country_flag', '=', 'PUSSR_stalin_purge_pending_flag')]
+                inspections += bool(picks)
                 if picks and not (clears and clears[0] < picks[0]):
                     err(f'an inspection starts a purge without taking off PUSSR_stalin_purge_pending_flag ({rel(p)}:{l})')
+    if inspections != 4:
+        err(f'{inspections} inspections with a hidden random purge found, expected 4')
 
     for p, tree in own.items():  # the engine rejects conditions in an advisor role created by script
         for k, o, v, l in walk(tree):

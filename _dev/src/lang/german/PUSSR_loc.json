@@ -387,6 +387,22 @@
   "src": "82a5ed1a27",
   "text": "Unterstützung der Opposition in der Marine: §R-2%§!"
  },
+ "PUSSR_inspection_administration_purge_tt": {
+  "src": "7a19f1d843",
+  "text": "Löst eine zufällige Säuberung in der Verwaltung aus."
+ },
+ "PUSSR_inspection_army_purge_tt": {
+  "src": "558826d192",
+  "text": "Löst eine zufällige Säuberung in der Armee aus."
+ },
+ "PUSSR_inspection_navy_purge_tt": {
+  "src": "035dca42c9",
+  "text": "Löst eine zufällige Säuberung in der Marine aus."
+ },
+ "PUSSR_inspection_airforce_purge_tt": {
+  "src": "c164dbc695",
+  "text": "Löst eine zufällige Säuberung in der Luftwaffe aus."
+ },
  "PUSSR_inspection_popular_support_tt": {
   "src": "9295343537",
   "text": "Volksunterstützung für die Opposition: §G+2%§!"
