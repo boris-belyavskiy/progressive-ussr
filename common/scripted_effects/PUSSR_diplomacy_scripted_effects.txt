@@ -231,6 +231,7 @@ PUSSR_ci_retry_allies_effect = {
 			if = {
 				limit = {
 					exists = yes
+					is_in_array = { array = SOV.PUSSR_ci_allies_before value = THIS } # not the twin of a gone ally
 					NOT = { original_tag = SOV }
 					NOT = { is_in_faction_with = SOV }
 					NOT = { has_war_with = SOV }
@@ -250,6 +251,7 @@ PUSSR_ci_retry_allies_effect = {
 		if = {
 			limit = {
 				exists = yes
+				is_in_array = { array = SOV.PUSSR_ci_allies_before value = THIS }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_war_with = SOV }
 			}
@@ -581,6 +583,7 @@ PUSSR_ci_add_nation_effect = {
 # COUNTRY scope: the country to remove. Free; what the decisions gave it stays (1d)
 PUSSR_ci_remove_open_effect = {
 	SOV = {
+		PUSSR_ci_cleanup_slots_effect = yes # "Yes" empties a slot with a gone country even on pause
 		if = {
 			limit = { is_in_array = { array = PUSSR_ci_o1 value = PREV } }
 			remove_from_array = { array = PUSSR_ci_o1 value = PREV }
@@ -599,6 +602,7 @@ PUSSR_ci_remove_open_effect = {
 # the covert country leaves: its small slots of peoples are emptied too
 PUSSR_ci_remove_covert_effect = {
 	SOV = {
+		PUSSR_ci_cleanup_slots_effect = yes
 		if = {
 			limit = { is_in_array = { array = PUSSR_ci_c1 value = PREV } }
 			clear_array = PUSSR_ci_c1n1
@@ -624,6 +628,7 @@ PUSSR_ci_remove_covert_effect = {
 }
 PUSSR_ci_remove_security_effect = {
 	SOV = {
+		PUSSR_ci_cleanup_slots_effect = yes
 		if = {
 			limit = { is_in_array = { array = PUSSR_ci_s1 value = PREV } }
 			remove_from_array = { array = PUSSR_ci_s1 value = PREV }
@@ -635,6 +640,7 @@ PUSSR_ci_remove_security_effect = {
 # COUNTRY scope: the people to remove from its small slot
 PUSSR_ci_remove_nation_effect = {
 	SOV = {
+		PUSSR_ci_cleanup_slots_effect = yes
 		if = {
 			limit = { is_in_array = { array = PUSSR_ci_c1n1 value = PREV } }
 			remove_from_array = { array = PUSSR_ci_c1n1 value = PREV }
@@ -805,35 +811,162 @@ PUSSR_ci_remove_confirmed_effect = {
 	clear_variable = PUSSR_ci_confirm_kind
 }
 
-# every week: a country that no longer exists leaves its slots
+# SOV scope, every day and at every removal: a country that no longer exists leaves its slots, and so does a people
+# written under a tag the game no longer opens. A dead tag taken from an array opens as its living dynamic twin (the
+# Indonesia of the focus of independence: INS dead, the Dutch East Indies D09 alive - Boris, 25 December), so a slot
+# keeps its entry only if the country opened is the one written in the array. A slot holds one entry at most: it is
+# cleared as a whole, because the dead tag cannot be named from the scope of the twin. A people may not exist
 PUSSR_ci_cleanup_slots_effect = {
-	clear_temp_array = t_dead
+	set_temp_variable = { t_gone = 0 }
+
+	# ---- open influence
+	set_temp_variable = { t_ok = 0 }
 	for_each_scope_loop = {
-		array = PUSSR_ci_open
+		array = PUSSR_ci_o1
 		if = {
-			limit = { exists = no }
-			SOV = { add_to_temp_array = { t_dead = PREV } }
+			limit = { exists = yes is_in_array = { array = SOV.PUSSR_ci_o1 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
 		}
 	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_o1^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_o1
+		set_temp_variable = { t_gone = 1 }
+	}
+	set_temp_variable = { t_ok = 0 }
 	for_each_scope_loop = {
-		array = PUSSR_ci_covert
+		array = PUSSR_ci_o2
 		if = {
-			limit = { exists = no }
-			SOV = { add_to_temp_array = { t_dead = PREV } }
+			limit = { exists = yes is_in_array = { array = SOV.PUSSR_ci_o2 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
 		}
 	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_o2^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_o2
+		set_temp_variable = { t_gone = 1 }
+	}
+	set_temp_variable = { t_ok = 0 }
 	for_each_scope_loop = {
-		array = PUSSR_ci_security
+		array = PUSSR_ci_o3
 		if = {
-			limit = { exists = no }
-			SOV = { add_to_temp_array = { t_dead = PREV } }
+			limit = { exists = yes is_in_array = { array = SOV.PUSSR_ci_o3 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
 		}
 	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_o3^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_o3
+		set_temp_variable = { t_gone = 1 }
+	}
+
+	# ---- covert influence: the small slots of peoples leave with the country
+	set_temp_variable = { t_ok = 0 }
 	for_each_scope_loop = {
-		array = t_dead
-		PUSSR_ci_remove_open_effect = yes
-		PUSSR_ci_remove_covert_effect = yes
-		PUSSR_ci_remove_security_effect = yes
+		array = PUSSR_ci_c1
+		if = {
+			limit = { exists = yes is_in_array = { array = SOV.PUSSR_ci_c1 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_c1^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_c1
+		clear_array = PUSSR_ci_c1n1
+		clear_array = PUSSR_ci_c1n2
+		set_temp_variable = { t_gone = 1 }
+	}
+	set_temp_variable = { t_ok = 0 }
+	for_each_scope_loop = {
+		array = PUSSR_ci_c2
+		if = {
+			limit = { exists = yes is_in_array = { array = SOV.PUSSR_ci_c2 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_c2^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_c2
+		clear_array = PUSSR_ci_c2n1
+		clear_array = PUSSR_ci_c2n2
+		set_temp_variable = { t_gone = 1 }
+	}
+
+	# ---- the revision of the security system
+	set_temp_variable = { t_ok = 0 }
+	for_each_scope_loop = {
+		array = PUSSR_ci_s1
+		if = {
+			limit = { exists = yes is_in_array = { array = SOV.PUSSR_ci_s1 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_s1^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_s1
+		set_temp_variable = { t_gone = 1 }
+	}
+
+	# ---- the peoples of the small slots (no `exists`: a people with no country is a lawful target)
+	set_temp_variable = { t_ok = 0 }
+	for_each_scope_loop = {
+		array = PUSSR_ci_c1n1
+		if = {
+			limit = { is_in_array = { array = SOV.PUSSR_ci_c1n1 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_c1n1^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_c1n1
+		set_temp_variable = { t_gone = 1 }
+	}
+	set_temp_variable = { t_ok = 0 }
+	for_each_scope_loop = {
+		array = PUSSR_ci_c1n2
+		if = {
+			limit = { is_in_array = { array = SOV.PUSSR_ci_c1n2 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_c1n2^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_c1n2
+		set_temp_variable = { t_gone = 1 }
+	}
+	set_temp_variable = { t_ok = 0 }
+	for_each_scope_loop = {
+		array = PUSSR_ci_c2n1
+		if = {
+			limit = { is_in_array = { array = SOV.PUSSR_ci_c2n1 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_c2n1^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_c2n1
+		set_temp_variable = { t_gone = 1 }
+	}
+	set_temp_variable = { t_ok = 0 }
+	for_each_scope_loop = {
+		array = PUSSR_ci_c2n2
+		if = {
+			limit = { is_in_array = { array = SOV.PUSSR_ci_c2n2 value = THIS } }
+			set_temp_variable = { t_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { PUSSR_ci_c2n2^num > 0 } check_variable = { t_ok < 1 } }
+		clear_array = PUSSR_ci_c2n2
+		set_temp_variable = { t_gone = 1 }
+	}
+
+	if = {
+		limit = { check_variable = { t_gone > 0 } }
+		PUSSR_ci_rebuild_effect = yes
+		PUSSR_ci_rebuild_nat_effect = yes
+		PUSSR_ci_refresh_nat_states_effect = yes
+		PUSSR_ci_refresh_security_states_effect = yes
 	}
 }
 

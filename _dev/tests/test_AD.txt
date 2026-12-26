@@ -1,0 +1,167 @@
+# TEMPORARY integration test (never ships with the mod): a country of the slots of the tab "Comintern" disappears while its
+# twin lives (Boris, 25.12.2026: Indonesia annexed, the Dutch East Indies took its place in the slot of the revision and
+# could be neither bought out nor removed). Indonesia stands in the slot of the revision and in open slot 1; Mexico,
+# France and the people of Algeria are the control. A dynamic twin of Indonesia takes one state, the rest goes to the
+# Soviet Union. A week later the slots of Indonesia are empty and the others are as they were; the entry written back by
+# hand is emptied by "Yes"; the twin is chosen and stays.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AD start"
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_adopt_new_constitution
+				set_variable = { PUSSR_t_step = 0 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_step = 1 }
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 1 } }
+				complete_national_focus = PUSSR_comintern
+				complete_national_focus = PUSSR_strategic_security
+				INS = { PUSSR_ci_add_security_effect = yes }
+				INS = { PUSSR_ci_add_open_effect = yes }
+				MEX = { PUSSR_ci_add_open_effect = yes }
+				FRA = { PUSSR_ci_add_covert_effect = yes }
+				set_variable = { PUSSR_ci_pick_slot = 4 }
+				set_variable = { PUSSR_ci_pick_k = 1 }
+				ALG = { PUSSR_ci_add_nation_effect = yes }
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_s1^num > 0 }
+						check_variable = { PUSSR_ci_o1^num > 0 }
+						check_variable = { PUSSR_ci_o2^num > 0 }
+						check_variable = { PUSSR_ci_c1^num > 0 }
+						check_variable = { PUSSR_ci_c1n1^num > 0 }
+					}
+					log = "PUSSRTEST AD ok: the slots are filled: Indonesia, Mexico, France, the people of Algeria"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the slots are filled: NOT true"
+				}
+				set_variable = { PUSSR_t_ins = INS }
+
+				# the twin, as the vanilla focus of independence makes it, with one state
+				create_dynamic_country = {
+					original_tag = INS
+					reserve_dynamic_country = yes
+					transfer_state = 1051
+					save_global_event_target_as = PUSSR_test_twin
+				}
+				# everything else of Indonesia goes to the Soviet Union: Indonesia is gone
+				clear_temp_array = t_sold
+				INS = {
+					every_owned_state = {
+						SOV = { add_to_temp_array = { t_sold = PREV } }
+					}
+				}
+				for_each_scope_loop = {
+					array = t_sold
+					SOV = { transfer_state = PREV }
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 2 } }
+				if = {
+					limit = {
+						INS = { exists = no }
+						event_target:PUSSR_test_twin = { exists = yes }
+					}
+					log = "PUSSRTEST AD ok: Indonesia is gone, its twin lives"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Indonesia is gone, its twin lives: NOT true"
+				}
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_s1^num < 1 }
+						check_variable = { PUSSR_ci_o1^num < 1 }
+						check_variable = { PUSSR_ci_security^num < 1 }
+					}
+					log = "PUSSRTEST AD ok: the slots of Indonesia are empty"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the slots of Indonesia are empty: NOT true ([?PUSSR_ci_s1^num], [?PUSSR_ci_o1^num], [?PUSSR_ci_security^num])"
+				}
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_o2^num > 0 }
+						check_variable = { PUSSR_ci_c1^num > 0 }
+						check_variable = { PUSSR_ci_c1n1^num > 0 }
+					}
+					log = "PUSSRTEST AD ok: Mexico, France and the people of Algeria stay"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Mexico, France and the people of Algeria stay: NOT true ([?PUSSR_ci_o2^num], [?PUSSR_ci_c1^num], [?PUSSR_ci_c1n1^num])"
+				}
+
+				# Boris's case written back by hand: the dead tag in the slot, then "Yes" of the question
+				add_to_array = { PUSSR_ci_s1 = PUSSR_t_ins }
+				for_each_scope_loop = {
+					array = PUSSR_ci_s1
+					log = "PUSSRTEST AD the entry of the dead Indonesia opens as [This.GetName]"
+					SOV = { set_variable = { PUSSR_ci_confirm = PREV } }
+				}
+				set_variable = { PUSSR_ci_confirm_kind = 3 }
+				PUSSR_ci_remove_confirmed_effect = yes
+				if = {
+					limit = { check_variable = { PUSSR_ci_s1^num < 1 } }
+					log = "PUSSRTEST AD ok: Yes empties the slot of the gone country"
+				}
+				else = {
+					log = "PUSSRTEST ERROR Yes empties the slot of the gone country: NOT true"
+				}
+
+				event_target:PUSSR_test_twin = { PUSSR_ci_add_security_effect = yes }
+				set_variable = { PUSSR_t_cores = 0 }
+				event_target:PUSSR_test_twin = {
+					every_core_state = {
+						SOV = { add_to_variable = { PUSSR_t_cores = 1 } }
+					}
+				}
+				log = "PUSSRTEST AD the twin has [?PUSSR_t_cores] core states of its own"
+				if = {
+					limit = { is_in_array = { array = PUSSR_ci_nations value = INS } }
+					log = "PUSSRTEST AD Indonesia is in the list of peoples"
+				}
+				event_target:PUSSR_test_twin = {
+					if = {
+						limit = { SOV = { is_in_array = { array = PUSSR_ci_nations value = PREV } } }
+						log = "PUSSRTEST AD the twin is in the list of peoples"
+					}
+				}
+			}
+
+			if = {
+				limit = { check_variable = { PUSSR_t_step = 3 } }
+				event_target:PUSSR_test_twin = {
+					if = {
+						limit = { SOV = { is_in_array = { array = PUSSR_ci_s1 value = PREV } } }
+						log = "PUSSRTEST AD ok: the twin chosen by the player stays in the slot"
+					}
+					else = {
+						log = "PUSSRTEST ERROR the twin chosen by the player stays in the slot: NOT true"
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { PUSSR_ci_o2^num > 0 }
+						check_variable = { PUSSR_ci_c1^num > 0 }
+						check_variable = { PUSSR_ci_c1n1^num > 0 }
+					}
+					log = "PUSSRTEST AD ok: the other slots still stand"
+				}
+				else = {
+					log = "PUSSRTEST ERROR the other slots still stand: NOT true"
+				}
+				log = "PUSSRTEST AD done"
+			}
+		}
+	}
+}
