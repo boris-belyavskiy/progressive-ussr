@@ -36,7 +36,14 @@ PUSSR_ci_country_busy_open = {
 		has_country_flag = PUSSR_ci_busy_comecon
 		has_country_flag = PUSSR_ci_busy_integration
 		has_country_flag = PUSSR_ci_busy_sovietise
+		has_country_flag = PUSSR_ci_busy_subjects
 	}
+}
+
+# COUNTRY scope: "Take Over the Subjects" has something to take: our subject with subjects of its own
+PUSSR_ci_has_subjects_to_take = {
+	is_subject_of = SOV
+	num_subjects > 0
 }
 
 # COUNTRY scope: a decision of the revision of the security system runs on the country

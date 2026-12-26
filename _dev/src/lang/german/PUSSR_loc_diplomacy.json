@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Schaltet die Entscheidung §Y„Wirtschaft sowjetisieren“§! frei"
  },
+ "PUSSR_ci_subjects_unlocked_tt": {
+  "src": "c41228d072",
+  "text": "Schaltet die Entscheidung §Y„Führung der Untertanen übernehmen“§! frei"
+ },
  "PUSSR_comintern_category_desc": {
   "src": "682df394c6",
   "text": "Das Ziel der Kommunistischen Parteien der ganzen Welt ist es, die Weltrevolution des Proletariats herbeizuführen. Doch die Wahl der Mittel auf dem Weg zur Revolution ist nicht weniger wichtig als das Endziel. Je weniger Blut vergossen wird und je weniger Schüsse fallen, desto besser wird die Gesellschaft sein, die wir aufbauen. Wir werden alle verfügbaren Methoden einsetzen, aber vor allem danach streben, unseren Einfluss friedlich auszubreiten."
@@ -690,6 +694,18 @@
  "PUSSR_ci_sovietise_economy_desc": {
   "src": "8fa643e553",
   "text": "Wir gleichen die Wirtschaftsgesetze von §Y[FROM.GetNameDef]§! an die gesamtsowjetischen an."
+ },
+ "PUSSR_ci_take_subjects": {
+  "src": "0b3d8b94b6",
+  "text": "Führung der Untertanen übernehmen"
+ },
+ "PUSSR_ci_take_subjects_desc": {
+  "src": "e628e7fc45",
+  "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
+ },
+ "PUSSR_ci_take_subjects_tt": {
+  "src": "4ceded0bea",
+  "text": "Alle Untertanen von §Y[FROM.GetNameDef]§! werden Marionetten der UdSSR\nDort kommen die Kommunisten an die Macht, mit mindestens §Y40%§! Unterstützung"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1127,6 +1143,14 @@
   "src": "8fa643e553",
   "text": "Wir gleichen die Wirtschaftsgesetze von §Y[FROM.GetNameDef]§! an die der Union an."
  },
+ "PUSSR_ci_take_subjects_o1": {
+  "src": "0b3d8b94b6",
+  "text": "Führung der Untertanen übernehmen"
+ },
+ "PUSSR_ci_take_subjects_o1_desc": {
+  "src": "e628e7fc45",
+  "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Offener Einfluss – 1"
@@ -1187,6 +1211,14 @@
   "src": "8fa643e553",
   "text": "Wir gleichen die Wirtschaftsgesetze von §Y[FROM.GetNameDef]§! an die der Union an."
  },
+ "PUSSR_ci_take_subjects_o2": {
+  "src": "0b3d8b94b6",
+  "text": "Führung der Untertanen übernehmen"
+ },
+ "PUSSR_ci_take_subjects_o2_desc": {
+  "src": "e628e7fc45",
+  "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Offener Einfluss – 2"
@@ -1246,6 +1278,14 @@
  "PUSSR_ci_sovietise_economy_o3_desc": {
   "src": "8fa643e553",
   "text": "Wir gleichen die Wirtschaftsgesetze von §Y[FROM.GetNameDef]§! an die der Union an."
+ },
+ "PUSSR_ci_take_subjects_o3": {
+  "src": "0b3d8b94b6",
+  "text": "Führung der Untertanen übernehmen"
+ },
+ "PUSSR_ci_take_subjects_o3_desc": {
+  "src": "e628e7fc45",
+  "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

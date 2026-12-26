@@ -162,6 +162,7 @@
 | пятилетка | plan quinquenal | ваниль |
 | экспериментальный комплекс (ванильный) | instalación experimental (морской — «instalación de ingeniería naval», наземной войны — «instalación de guerra terrestre»); наши комплексы — «complejo» | ваниль |
 | `$SOV_the_comintern$` (подстановка) | в ванильной игре даёт «La Comintern»; в связном тексте — «el Comintern» | известное расхождение |
+| субъекты (зависимые страны) | súbditos | ваниль |
 
 ## Решения Бориса для испанского (15.12.2026, Д-379, Д-380)
 

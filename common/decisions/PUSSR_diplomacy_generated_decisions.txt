@@ -323,6 +323,51 @@ PUSSR_ci_o1_category = {
 
 		ai_will_do = { factor = 0 }
 	}
+
+	PUSSR_ci_take_subjects_o1 = {
+		icon = generic_colonial_administration
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_o1 value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_integration_protocols
+			FROM = { PUSSR_ci_has_subjects_to_take = yes }
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+		cancel_trigger = {
+			hidden_trigger = { FROM = { NOT = { PUSSR_ci_has_subjects_to_take = yes } } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_subjects }
+		}
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_subjects value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_ci_take_subjects_tt
+			hidden_effect = {
+				FROM = {
+					clr_country_flag = PUSSR_ci_busy_subjects
+					PUSSR_ci_take_subjects_effect = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
 }
 
 PUSSR_ci_o2_category = {
@@ -643,6 +688,51 @@ PUSSR_ci_o2_category = {
 
 		ai_will_do = { factor = 0 }
 	}
+
+	PUSSR_ci_take_subjects_o2 = {
+		icon = generic_colonial_administration
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_o2 value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_integration_protocols
+			FROM = { PUSSR_ci_has_subjects_to_take = yes }
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+		cancel_trigger = {
+			hidden_trigger = { FROM = { NOT = { PUSSR_ci_has_subjects_to_take = yes } } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_subjects }
+		}
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_subjects value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_ci_take_subjects_tt
+			hidden_effect = {
+				FROM = {
+					clr_country_flag = PUSSR_ci_busy_subjects
+					PUSSR_ci_take_subjects_effect = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
 }
 
 PUSSR_ci_o3_category = {
@@ -959,6 +1049,51 @@ PUSSR_ci_o3_category = {
 				set_country_flag = PUSSR_ci_soviet_economy
 			}
 			PUSSR_diplomacy_sync_economy_law_effect = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	PUSSR_ci_take_subjects_o3 = {
+		icon = generic_colonial_administration
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_o3 value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_integration_protocols
+			FROM = { PUSSR_ci_has_subjects_to_take = yes }
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+		cancel_trigger = {
+			hidden_trigger = { FROM = { NOT = { PUSSR_ci_has_subjects_to_take = yes } } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_subjects }
+		}
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_subjects value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_ci_take_subjects_tt
+			hidden_effect = {
+				FROM = {
+					clr_country_flag = PUSSR_ci_busy_subjects
+					PUSSR_ci_take_subjects_effect = yes
+				}
+			}
 		}
 
 		ai_will_do = { factor = 0 }

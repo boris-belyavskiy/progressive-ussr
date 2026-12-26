@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Déverrouille la décision §Y« Soviétiser l'économie »§!"
  },
+ "PUSSR_ci_subjects_unlocked_tt": {
+  "src": "c41228d072",
+  "text": "Déverrouille la décision §Y« Reprendre la tutelle des sujets »§!"
+ },
  "PUSSR_comintern_category_desc": {
   "src": "682df394c6",
   "text": "Le but des partis communistes du monde entier est d'accomplir la Révolution mondiale du prolétariat. Mais le choix des moyens sur la voie de la Révolution n'importe pas moins que le but final. Moins le sang coulera et moins les coups de feu retentiront, meilleure sera la société que nous bâtissons. Nous agirons par toutes les méthodes disponibles, mais nous chercherons avant tout à étendre notre influence pacifiquement."
@@ -690,6 +694,18 @@
  "PUSSR_ci_sovietise_economy_desc": {
   "src": "8fa643e553",
   "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ },
+ "PUSSR_ci_take_subjects": {
+  "src": "0b3d8b94b6",
+  "text": "Reprendre la tutelle des sujets"
+ },
+ "PUSSR_ci_take_subjects_desc": {
+  "src": "e628e7fc45",
+  "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
+ },
+ "PUSSR_ci_take_subjects_tt": {
+  "src": "4ceded0bea",
+  "text": "Tous les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des marionnettes de l'URSS\nLes communistes y prennent le pouvoir, avec au moins §Y40%§! de soutien"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1127,6 +1143,14 @@
   "src": "8fa643e553",
   "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
  },
+ "PUSSR_ci_take_subjects_o1": {
+  "src": "0b3d8b94b6",
+  "text": "Reprendre la tutelle des sujets"
+ },
+ "PUSSR_ci_take_subjects_o1_desc": {
+  "src": "e628e7fc45",
+  "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Influence ouverte — 1"
@@ -1187,6 +1211,14 @@
   "src": "8fa643e553",
   "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
  },
+ "PUSSR_ci_take_subjects_o2": {
+  "src": "0b3d8b94b6",
+  "text": "Reprendre la tutelle des sujets"
+ },
+ "PUSSR_ci_take_subjects_o2_desc": {
+  "src": "e628e7fc45",
+  "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Influence ouverte — 2"
@@ -1246,6 +1278,14 @@
  "PUSSR_ci_sovietise_economy_o3_desc": {
   "src": "8fa643e553",
   "text": "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
+ },
+ "PUSSR_ci_take_subjects_o3": {
+  "src": "0b3d8b94b6",
+  "text": "Reprendre la tutelle des sujets"
+ },
+ "PUSSR_ci_take_subjects_o3_desc": {
+  "src": "e628e7fc45",
+  "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

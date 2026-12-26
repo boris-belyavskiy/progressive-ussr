@@ -2111,6 +2111,46 @@ PUSSR_ci_strike_daily_effect = {
 	}
 }
 
+# "Take Over the Subjects". COUNTRY scope: our subject. Every subject of it becomes our puppet (as the vanilla
+# SEA_Japan.txt takes the subjects of Britain) and keeps its own; the communists come to power there with at least 40%
+# (NPolitics.MIN_OVERTHROWN_GOVERNMENT_SUPPORT_RATIO of the game: a government put in by the overlord); no elections
+PUSSR_ci_take_subjects_effect = {
+	every_subject_country = {
+		if = { # the colonial name goes; a dynamic country keeps the name it was made with, the Indies twin does not
+			limit = {
+				OR = {
+					is_dynamic_country = no
+					original_tag = INS
+				}
+			}
+			drop_cosmetic_tag = yes
+		}
+		if = { # the vanilla flag: the Dutch modifiers of Indonesia go
+			limit = { original_tag = INS }
+			set_country_flag = INS_freed_from_dutch
+		}
+		SOV = {
+			set_autonomy = {
+				target = PREV
+				autonomy_state = autonomy_puppet
+				end_wars = no
+				end_civil_wars = no
+				keep_subjects = yes
+			}
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_temp_variable = { t_add = 0.4 }
+		subtract_from_temp_variable = { t_add = party_popularity@communism }
+		if = {
+			limit = { check_variable = { t_add > 0 } }
+			add_popularity = { ideology = communism popularity = var:t_add }
+		}
+	}
+}
+
 # One level up, from the last one to freedom: integrated puppet - puppet - colony - dominion; reichskommissariat -
 # reichsprotectorate - satellite; the protectorate of Japan - associate - subject; any other subject - free at once
 PUSSR_ci_autonomy_level_up_effect = {

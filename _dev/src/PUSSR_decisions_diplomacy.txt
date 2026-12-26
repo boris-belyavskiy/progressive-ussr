@@ -348,6 +348,53 @@ open = {
 		ai_will_do = { factor = 0 }
 	}
 
+	# "Take Over the Subjects" (Boris, 25 December; focus 122): a subject of ours with subjects of its own; 50 political
+	# power, 14 days; then they become our puppets with communists in power (PUSSR_ci_take_subjects_effect)
+	PUSSR_ci_take_subjects_SLOT = {
+		icon = generic_colonial_administration
+		allowed = { original_tag = SOV }
+
+		target_array = SOV.PUSSR_ci_countries
+		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+
+		visible = {
+			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
+			has_completed_focus = PUSSR_integration_protocols
+			FROM = { PUSSR_ci_has_subjects_to_take = yes }
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = SOV }
+			}
+		}
+
+		cost = 50
+		days_remove = 14
+		cancel_trigger = {
+			hidden_trigger = { FROM = { NOT = { PUSSR_ci_has_subjects_to_take = yes } } }
+		}
+		cancel_effect = {
+			FROM = { clr_country_flag = PUSSR_ci_busy_subjects }
+		}
+
+		complete_effect = {
+			FROM = { set_country_flag = { flag = PUSSR_ci_busy_subjects value = 1 days = 15 } }
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = PUSSR_ci_take_subjects_tt
+			hidden_effect = {
+				FROM = {
+					clr_country_flag = PUSSR_ci_busy_subjects
+					PUSSR_ci_take_subjects_effect = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 }
 
 covert = {

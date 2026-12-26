@@ -176,6 +176,7 @@
 | совхоз / хозрасчёт / фабричный комитет | Sowchose / wirtschaftliche Rechnungsführung / Fabrikkomitee | наш |
 | Приморье, Бобруйск, Псков, Луга | Primorje, Babrujsk, Pskow, Luga | ваниль |
 | Жуков, Рокоссовский (в тексте) / в карточках | Schukow, Rokossowski / Georgy Zhukov, Konstantin Rokossovsky | текст — ваниль; карточки — Д-362 |
+| субъекты (зависимые страны) | Untertanen | ваниль |
 
 Известные расхождения, которые решают читатели сверки или Борис: «Reisender»/«Zeitreisender» в родовой форме; «Komplex» (наши
 комплексы) рядом со «Standort» (ванильное название); Ulan Bator (карта) и Ulaanbaatar (тексты событий ванили); Kirgisistan

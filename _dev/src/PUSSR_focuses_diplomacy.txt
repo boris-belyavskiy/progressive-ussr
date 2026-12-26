@@ -591,6 +591,7 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_ci_integration_unlocked_tt
 		custom_effect_tooltip = PUSSR_ci_sovietise_unlocked_tt
+		custom_effect_tooltip = PUSSR_ci_subjects_unlocked_tt
 		custom_effect_tooltip = PUSSR_ci_protocols_tt
 		hidden_effect = {
 			add_to_variable = { PUSSR_ci_pp = 0.05 }

@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Desbloqueia a decisão §Y\"Sovietizar a economia\"§!"
  },
+ "PUSSR_ci_subjects_unlocked_tt": {
+  "src": "c41228d072",
+  "text": "Desbloqueia a decisão §Y\"Assumir a liderança dos súditos\"§!"
+ },
  "PUSSR_comintern_category_desc": {
   "src": "682df394c6",
   "text": "O objetivo dos Partidos Comunistas do mundo inteiro é realizar a Revolução Mundial do proletariado. Mas a escolha dos meios no caminho até a Revolução não é menos importante do que o objetivo final. Quanto menos sangue for derramado e quanto menos tiros forem disparados, melhor será a sociedade que estamos construindo. Usaremos todos os métodos disponíveis, mas, antes de tudo, buscaremos espalhar a nossa influência de forma pacífica."
@@ -690,6 +694,18 @@
  "PUSSR_ci_sovietise_economy_desc": {
   "src": "8fa643e553",
   "text": "§Y[FROM.GetNameDef]§! terá suas leis econômicas harmonizadas com as da União."
+ },
+ "PUSSR_ci_take_subjects": {
+  "src": "0b3d8b94b6",
+  "text": "Assumir a liderança dos súditos"
+ },
+ "PUSSR_ci_take_subjects_desc": {
+  "src": "e628e7fc45",
+  "text": "Em 14 dias, os súditos de §Y[FROM.GetNameDef]§! passarão a responder a nós."
+ },
+ "PUSSR_ci_take_subjects_tt": {
+  "src": "4ceded0bea",
+  "text": "Todos os súditos de §Y[FROM.GetNameDef]§! tornam-se fantoches da URSS\nOs comunistas chegam lá ao poder, com pelo menos §Y40%§! de apoio"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1127,6 +1143,14 @@
   "src": "8fa643e553",
   "text": "§Y[FROM.GetNameDef]§! terá suas leis econômicas harmonizadas com as da União."
  },
+ "PUSSR_ci_take_subjects_o1": {
+  "src": "0b3d8b94b6",
+  "text": "Assumir a liderança dos súditos"
+ },
+ "PUSSR_ci_take_subjects_o1_desc": {
+  "src": "e628e7fc45",
+  "text": "Em 14 dias, os súditos de §Y[FROM.GetNameDef]§! passarão a responder a nós."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Influência aberta — 1"
@@ -1187,6 +1211,14 @@
   "src": "8fa643e553",
   "text": "§Y[FROM.GetNameDef]§! terá suas leis econômicas harmonizadas com as da União."
  },
+ "PUSSR_ci_take_subjects_o2": {
+  "src": "0b3d8b94b6",
+  "text": "Assumir a liderança dos súditos"
+ },
+ "PUSSR_ci_take_subjects_o2_desc": {
+  "src": "e628e7fc45",
+  "text": "Em 14 dias, os súditos de §Y[FROM.GetNameDef]§! passarão a responder a nós."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Influência aberta — 2"
@@ -1246,6 +1278,14 @@
  "PUSSR_ci_sovietise_economy_o3_desc": {
   "src": "8fa643e553",
   "text": "§Y[FROM.GetNameDef]§! terá suas leis econômicas harmonizadas com as da União."
+ },
+ "PUSSR_ci_take_subjects_o3": {
+  "src": "0b3d8b94b6",
+  "text": "Assumir a liderança dos súditos"
+ },
+ "PUSSR_ci_take_subjects_o3_desc": {
+  "src": "e628e7fc45",
+  "text": "Em 14 dias, os súditos de §Y[FROM.GetNameDef]§! passarão a responder a nós."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

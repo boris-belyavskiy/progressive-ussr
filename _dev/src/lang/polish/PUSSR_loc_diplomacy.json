@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Odblokowuje decyzję §Y\"Sowietyzacja gospodarki\"§!"
  },
+ "PUSSR_ci_subjects_unlocked_tt": {
+  "src": "c41228d072",
+  "text": "Odblokowuje decyzję §Y\"Przejęcie zwierzchnictwa nad poddanymi\"§!"
+ },
  "PUSSR_comintern_category_desc": {
   "src": "682df394c6",
   "text": "Celem partii komunistycznych całego świata jest wzniecenie Światowej Rewolucji proletariatu. Jednak wybór środków na drodze do Rewolucji jest nie mniej ważny niż sam cel. Im mniej krwi się przeleje i im mniej padnie strzałów, tym lepsze będzie społeczeństwo, które budujemy. Będziemy działać wszelkimi dostępnymi metodami, lecz przede wszystkim będziemy dążyć do pokojowego szerzenia naszych wpływów."
@@ -690,6 +694,18 @@
  "PUSSR_ci_sovietise_economy_desc": {
   "src": "8fa643e553",
   "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ },
+ "PUSSR_ci_take_subjects": {
+  "src": "0b3d8b94b6",
+  "text": "Przejęcie zwierzchnictwa nad poddanymi"
+ },
+ "PUSSR_ci_take_subjects_desc": {
+  "src": "e628e7fc45",
+  "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
+ },
+ "PUSSR_ci_take_subjects_tt": {
+  "src": "4ceded0bea",
+  "text": "Wszyscy poddani państwa §Y[FROM.GetNameDef]§! stają się marionetkami ZSRR\nDo władzy dochodzą tam komuniści, z poparciem co najmniej §Y40%§!"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1127,6 +1143,14 @@
   "src": "8fa643e553",
   "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
  },
+ "PUSSR_ci_take_subjects_o1": {
+  "src": "0b3d8b94b6",
+  "text": "Przejęcie zwierzchnictwa nad poddanymi"
+ },
+ "PUSSR_ci_take_subjects_o1_desc": {
+  "src": "e628e7fc45",
+  "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Otwarty wpływ – 1"
@@ -1187,6 +1211,14 @@
   "src": "8fa643e553",
   "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
  },
+ "PUSSR_ci_take_subjects_o2": {
+  "src": "0b3d8b94b6",
+  "text": "Przejęcie zwierzchnictwa nad poddanymi"
+ },
+ "PUSSR_ci_take_subjects_o2_desc": {
+  "src": "e628e7fc45",
+  "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Otwarty wpływ – 2"
@@ -1246,6 +1278,14 @@
  "PUSSR_ci_sovietise_economy_o3_desc": {
   "src": "8fa643e553",
   "text": "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
+ },
+ "PUSSR_ci_take_subjects_o3": {
+  "src": "0b3d8b94b6",
+  "text": "Przejęcie zwierzchnictwa nad poddanymi"
+ },
+ "PUSSR_ci_take_subjects_o3_desc": {
+  "src": "e628e7fc45",
+  "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

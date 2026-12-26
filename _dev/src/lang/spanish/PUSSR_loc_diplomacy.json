@@ -339,6 +339,10 @@
   "src": "baa4f6e1a0",
   "text": "Desbloquea la decisión §Y«Sovietizar la economía»§!"
  },
+ "PUSSR_ci_subjects_unlocked_tt": {
+  "src": "c41228d072",
+  "text": "Desbloquea la decisión §Y«Asumir el mando de los súbditos»§!"
+ },
  "PUSSR_comintern_category_desc": {
   "src": "682df394c6",
   "text": "El objetivo de los partidos comunistas de todo el mundo es hacer la Revolución Mundial del proletariado. Pero la elección de los medios en el camino hacia la Revolución no es menos importante que el objetivo final. Cuanta menos sangre se derrame y cuantos menos disparos se oigan, mejor será la sociedad que construimos. Emplearemos todos los métodos a nuestro alcance, pero, sobre todo, procuraremos extender nuestra influencia de forma pacífica."
@@ -690,6 +694,18 @@
  "PUSSR_ci_sovietise_economy_desc": {
   "src": "8fa643e553",
   "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
+ },
+ "PUSSR_ci_take_subjects": {
+  "src": "0b3d8b94b6",
+  "text": "Asumir el mando de los súbditos"
+ },
+ "PUSSR_ci_take_subjects_desc": {
+  "src": "e628e7fc45",
+  "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
+ },
+ "PUSSR_ci_take_subjects_tt": {
+  "src": "4ceded0bea",
+  "text": "Todos los súbditos de §Y[FROM.GetNameDef]§! pasan a ser títeres de la URSS\nLos comunistas llegan allí al poder, con al menos un §Y40%§! de apoyo"
  },
  "PUSSR_likes_soviet": {
   "src": "7cc662468d",
@@ -1127,6 +1143,14 @@
   "src": "8fa643e553",
   "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
  },
+ "PUSSR_ci_take_subjects_o1": {
+  "src": "0b3d8b94b6",
+  "text": "Asumir el mando de los súbditos"
+ },
+ "PUSSR_ci_take_subjects_o1_desc": {
+  "src": "e628e7fc45",
+  "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
+ },
  "PUSSR_ci_o1_category": {
   "src": "0323cb02da",
   "text": "Influencia abierta — 1"
@@ -1187,6 +1211,14 @@
   "src": "8fa643e553",
   "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
  },
+ "PUSSR_ci_take_subjects_o2": {
+  "src": "0b3d8b94b6",
+  "text": "Asumir el mando de los súbditos"
+ },
+ "PUSSR_ci_take_subjects_o2_desc": {
+  "src": "e628e7fc45",
+  "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
+ },
  "PUSSR_ci_o2_category": {
   "src": "5690da6942",
   "text": "Influencia abierta — 2"
@@ -1246,6 +1278,14 @@
  "PUSSR_ci_sovietise_economy_o3_desc": {
   "src": "8fa643e553",
   "text": "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
+ },
+ "PUSSR_ci_take_subjects_o3": {
+  "src": "0b3d8b94b6",
+  "text": "Asumir el mando de los súbditos"
+ },
+ "PUSSR_ci_take_subjects_o3_desc": {
+  "src": "e628e7fc45",
+  "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
  },
  "PUSSR_ci_o3_category": {
   "src": "e8279e7e7e",

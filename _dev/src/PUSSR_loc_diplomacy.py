@@ -352,6 +352,8 @@ SECTIONS = [
          'Unlocks the decision §Y"Invitation to Integration"§!'),
         ('PUSSR_ci_sovietise_unlocked_tt', 'Открывает решение §Y«Советизировать экономику»§!',
          'Unlocks the decision §Y"Sovietize the Economy"§!'),
+        ('PUSSR_ci_subjects_unlocked_tt', 'Открывает решение §Y«Перехватить лидерство субъектов»§!',
+         'Unlocks the decision §Y"Take Over the Subjects"§!'),
     ]),
     ('Comintern tab', [
         ('PUSSR_comintern_category', '$SOV_the_comintern$', '$SOV_the_comintern$'),
@@ -566,6 +568,15 @@ SECTIONS = [
         ('PUSSR_ci_sovietise_economy_desc',
          'Мы гармонизируем экономические законы §Y[FROM.GetNameRuGen]§! с общесоюзными.',
          'We will harmonize the economic laws of §Y[FROM.GetNameDef]§! with those of the Union.'),
+        ('PUSSR_ci_take_subjects', 'Перехватить лидерство субъектов', 'Take Over the Subjects'),
+        ('PUSSR_ci_take_subjects_desc',
+         'Через 14 дней субъекты §Y[FROM.GetNameRuGen]§! перейдут под наше начало.',
+         'In 14 days the subjects of §Y[FROM.GetNameDef]§! will answer to us.'),
+        ('PUSSR_ci_take_subjects_tt',
+         'Все субъекты §Y[FROM.GetNameRuGen]§! становятся марионетками СССР\nК власти в них приходят коммунисты, их '
+         'поддержка — не меньше §Y40%§!',
+         'All subjects of §Y[FROM.GetNameDef]§! become puppets of the USSR\nThe communists come to power there, with '
+         'at least §Y40%§! support'),
         ('PUSSR_soviet_thaw', '$soviet_thaw$', '$soviet_thaw$'),  # the trait of Gomulka (the author, 23 December)
         # the anti-Stalinists abroad (the author, 24 December): the name of the vanilla trait, and "Likes the USSR"
         ('PUSSR_anti_stalinist_marxist', '$anti_stalinist_marxist$', '$anti_stalinist_marxist$'),
