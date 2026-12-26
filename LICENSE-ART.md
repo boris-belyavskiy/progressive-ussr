@@ -20,6 +20,19 @@ You may copy, share and adapt it **for non-commercial purposes**, provided that 
 
 Commercial use needs the author's permission: open an issue in the repository.
 
+## Source photographs
+
+Two portraits of rulers are drawn anew after photographs under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) from Wikimedia Commons; framing, shapes, colours and
+background are changed:
+
+- `gfx/leaders/SOV/Portrait_PUSSR_ruler_rokossovsky.dds` — after
+  [a photograph of K. K. Rokossovsky](https://commons.wikimedia.org/wiki/File:Маршал_Советского_Союза_дважды_Герой_Советского_Союза_Константин_Константинович_Рокоссовский_%28cropped%29.jpg)
+  (author unknown, mil.ru; cropped by Emiya1980);
+- `gfx/leaders/SOV/Portrait_PUSSR_ruler_govorov.dds` — after
+  [a photograph of L. A. Govorov](https://commons.wikimedia.org/wiki/File:Leonid_Govorov_1.jpg)
+  (Ministry of Defence of Russia).
+
 ## Not covered
 
 Hearts of Iron IV is a game by Paradox Interactive; this is an unofficial fan modification. Neither licence
