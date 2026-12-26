@@ -1135,6 +1135,21 @@ def check_politburo_elections(ours):
             elected |= characters_of(body, 'add_country_leader_role')
     if len(elected) < 10:  # Bukharin, Trotsky and the eight of pussr.18-20
         err(f'politburo elections: only {len(elected)} rivals found in the effects PUSSR_elect_*')
+    for name, body in effects.items():
+        for key, o, v, l in walk(body) if name.startswith('PUSSR_elect_') else []:
+            if key == 'add_country_leader_role' and first(first(v, 'country_leader', []), 'expire') != '"1999.1.1.1"' \
+                    and str(first(first(v, 'country_leader', []), 'expire')).strip('"') != '1999.1.1.1':
+                err(f'{name}: the role of the ruler must expire in 1999 (the elections go on after 1965)')
+    lineups = ('14', '18', '19', '20', '24', '25', '26')
+    events = {str(first(ev, 'id')): ev for p, tree in ours('events').items() for k, o, ev, l in tree
+              if k == 'country_event' and isinstance(ev, list)}
+    called = [str(first(v, 'id')) for k, o, v, l in walk(events.get('pussr.15', [])) if k == 'country_event']
+    for n in lineups:
+        if called.count(f'pussr.{n}') != 1:
+            err(f'pussr.15 must call pussr.{n} once (the elections by their number)')
+        options = get(events.get(f'pussr.{n}', []), 'option')
+        if not options or first(options[0], 'PUSSR_hero_reelected_effect') != 'yes':
+            err(f'pussr.{n}: the first option must be the hero (PUSSR_hero_reelected_effect)')
     for who in sorted(elected - demoted):
         err(f'{who}: an election makes him the leader, PUSSR_demote_former_leaders_effect does not take the role away')
     path = os.path.join(MOD, 'common', 'characters', 'SOV.txt')

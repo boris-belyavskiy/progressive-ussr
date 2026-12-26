@@ -702,7 +702,7 @@ PUSSR_elect_bukharin_effect = {
 		country_leader = {
 			ideology = marxism
 			traits = { hero_of_the_peasantry }
-			expire = "1965.1.1.1"
+			expire = "1999.1.1.1"
 		}
 		promote_leader = yes
 	}
@@ -725,7 +725,7 @@ PUSSR_elect_trotsky_effect = {
 		country_leader = {
 			ideology = marxism
 			traits = { triumphant_revolutionary }
-			expire = "1965.1.1.1"
+			expire = "1999.1.1.1"
 		}
 		promote_leader = yes
 	}
@@ -899,12 +899,18 @@ PUSSR_elections_catch_up_effect = {
 			if = { limit = { date > 1944.12.22 } add_to_temp_variable = { t_elections = 1 } }
 			if = { limit = { date > 1948.12.22 } add_to_temp_variable = { t_elections = 1 } }
 			if = { limit = { date > 1952.12.22 } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { date > 1956.12.22 } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { date > 1960.12.22 } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { date > 1964.12.22 } add_to_temp_variable = { t_elections = 1 } }
 		}
 		else = {
 			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 1463 } } add_to_temp_variable = { t_elections = 1 } }
 			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 2924 } } add_to_temp_variable = { t_elections = 1 } }
 			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 4385 } } add_to_temp_variable = { t_elections = 1 } }
 			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 5846 } } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 7307 } } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 8768 } } add_to_temp_variable = { t_elections = 1 } }
+			if = { limit = { has_country_flag = { flag = PUSSR_stalin_removed_flag days > 10229 } } add_to_temp_variable = { t_elections = 1 } }
 		}
 		PUSSR_elections_set_held_effect = yes
 	}
@@ -937,7 +943,7 @@ PUSSR_elect_smirnov_effect = {
 		country_leader = {
 			ideology = marxism
 			traits = { the_siberian_lenin }
-			expire = "1965.1.1.1"
+			expire = "1999.1.1.1"
 		}
 		promote_leader = yes
 	}
@@ -965,7 +971,7 @@ PUSSR_elect_zinovyev_effect = {
 		country_leader = {
 			ideology = marxism
 			traits = { born_agitator }
-			expire = "1965.1.1.1"
+			expire = "1999.1.1.1"
 		}
 		promote_leader = yes
 	}
@@ -993,7 +999,7 @@ PUSSR_elect_rykov_effect = {
 		country_leader = {
 			ideology = marxism
 			traits = { labor_defense_organizer }
-			expire = "1965.1.1.1"
+			expire = "1999.1.1.1"
 		}
 		promote_leader = yes
 	}
@@ -1016,7 +1022,7 @@ PUSSR_elect_kamenev_effect = {
 		country_leader = {
 			ideology = marxism
 			traits = { the_faded_star }
-			expire = "1965.1.1.1"
+			expire = "1999.1.1.1"
 		}
 		promote_leader = yes
 	}
