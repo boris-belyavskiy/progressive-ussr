@@ -645,34 +645,24 @@ PUSSR_opposition_category = {
 		remove_effect = {
 			custom_effect_tooltip = PUSSR_assassinate_stalin_outcome_tt
 			hidden_effect = {
-				# The chance of the success equals the popular support at the start of the plot. A roll of
-				# set_temp_variable_to_random takes its seed from the country (scenario ZD, 11 December); the lot is drawn as in
-				# vanilla - random_list (fixed_random_seed = no above, seed = random here), the weights are variables.
-				set_variable = { PUSSR_assassination_win_weight = PUSSR_assassination_chance }
-				multiply_variable = { PUSSR_assassination_win_weight = 10 }
-				round_variable = PUSSR_assassination_win_weight
-				set_variable = { PUSSR_assassination_fail_weight = 1000 }
-				subtract_from_variable = { PUSSR_assassination_fail_weight = PUSSR_assassination_win_weight }
-				# the seed is made of the state of the game: "seed = random" gives the same dice in every game (scenario ZG)
+				# The chance of the success equals the popular support at the start of the plot; the number is our own
+				# (PUSSR_lot_roll_effect), not the dice of the engine.
 				set_temp_variable = { t_seed_days = global.num_days }
 				set_temp_variable = { t_seed_a = PUSSR_assassination_chance }
 				set_temp_variable = { t_seed_b = PUSSR_army_support }
 				set_temp_variable = { t_seed_c = PUSSR_navy_support }
-				PUSSR_lot_seed_effect = yes
-				log = "PUSSR assassination of Stalin [GetDateText]: chance [?PUSSR_assassination_chance|1], seed [?PUSSR_lot_seed|0]"
-				random_list = {
-					log = yes
-					seed = PUSSR_lot_seed
-					var:PUSSR_assassination_win_weight = {
-						# success: what the vanilla decision does (the effect is in PUSSR_scripted_effects.txt, so that
-						# a test can call the same code)
-						PUSSR_assassination_success_effect = yes
-					}
-					var:PUSSR_assassination_fail_weight = {
-						SOV_paranoia_very_high_increase_effect = yes
-						news_event = {
-							id = NSB_soviet_communist_civil_war.008
-						}
+				PUSSR_lot_roll_effect = yes
+				log = "PUSSR assassination of Stalin [GetDateText]: chance [?PUSSR_assassination_chance|2], number [?t_lot_roll|2]"
+				if = {
+					limit = { check_variable = { t_lot_roll < PUSSR_assassination_chance } }
+					# success: what the vanilla decision does (the effect is in PUSSR_scripted_effects.txt, so that
+					# a test can call the same code)
+					PUSSR_assassination_success_effect = yes
+				}
+				else = {
+					SOV_paranoia_very_high_increase_effect = yes
+					news_event = {
+						id = NSB_soviet_communist_civil_war.008
 					}
 				}
 			}

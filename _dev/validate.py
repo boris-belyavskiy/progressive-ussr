@@ -1166,6 +1166,17 @@ def check_politburo_elections(ours):
         err('on_daily_SOV: PUSSR_elections_catch_up_effect must be called, then PUSSR_hero_series_guard_effect')
 
 
+def check_lots():
+    """The vote, the plot against Stalin and the lot of the diplomacy count their own number (26.12.2026: three civil
+    wars in a row in games of the author); the dice of the engine seeded by us stay only in the draw of the look."""
+    for path, where in (('events/PUSSR_events.txt', 'the vote pussr.10'),
+                        ('common/decisions/PUSSR_decisions.txt', 'the plot against Stalin'),
+                        ('common/scripted_effects/PUSSR_diplomacy_scripted_effects.txt', 'the lot of the diplomacy')):
+        text = read(os.path.join(MOD, path))
+        if 'PUSSR_lot_roll_effect = yes' not in text or 'seed = PUSSR_lot_seed' in text:
+            err(f'{where}: the number of the lot must come from PUSSR_lot_roll_effect, not from random_list ({path})')
+
+
 def check_test_hooks(ours):
     """Test hooks of the AI (Boris's idea, 07.12.2026): a scenario run as another country steers the AI of the USSR
     by country flags. Every place of choice has both hooks: an option of an event - add 1000 by its own flag
@@ -1761,6 +1772,7 @@ def main():
 
     check_test_hooks(ours)
     check_politburo_elections(ours)
+    check_lots()
     check_raw_conditions(ours, game)
     check_scripted_guis(ours)
     check_slot_copies(ours)

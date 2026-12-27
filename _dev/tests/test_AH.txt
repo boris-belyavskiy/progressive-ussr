@@ -1,0 +1,64 @@
+# TEMPORARY integration test (never ships with the mod; 26.12.2026): our number of the lots (PUSSR_lot_roll_effect)
+# and the real vote pussr.10. Run as LUX, speed 4, about 120 s. A: 1013 days running with the other inputs fixed - exactly
+# 816 numbers are below 80.5 (the same count the formula gives outside the game). C: the vote comes by the mission of
+# focus 10; in game.log the number, the chance and the branch of "PUSSR pussr.10" must agree. "AH done" on day 20.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AH start"
+				set_country_flag = PUSSR_test_route
+				set_variable = { PUSSR_t_day = 0 }
+				set_temp_variable = { t_n = 0 }
+				set_temp_variable = { t_hits = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { t_n < 1013 } }
+					set_temp_variable = { t_seed_days = 706956 }
+					add_to_temp_variable = { t_seed_days = t_n }
+					set_temp_variable = { t_seed_a = 80.5 }
+					set_temp_variable = { t_seed_b = 0.77 }
+					set_temp_variable = { t_seed_c = 0.66 }
+					PUSSR_lot_roll_effect = yes
+					if = {
+						limit = { check_variable = { t_lot_roll < 80.5 } }
+						add_to_temp_variable = { t_hits = 1 }
+					}
+					add_to_temp_variable = { t_n = 1 }
+				}
+				if = {
+					limit = { check_variable = { t_hits = 816 } }
+					log = "PUSSRTEST AH ok: 816 of 1013 numbers below 80.5"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AH [?t_hits] of [?t_n] numbers below 80.5, expected 816 of 1013"
+				}
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_supreme_soviet_elections
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 20 } }
+				if = {
+					limit = { has_country_flag = PUSSR_coup_started_flag }
+					log = "PUSSRTEST AH ok: the vote is over"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AH the vote is over: NOT true"
+				}
+				log = "PUSSRTEST AH done"
+			}
+		}
+	}
+}

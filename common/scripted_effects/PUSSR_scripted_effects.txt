@@ -61,6 +61,47 @@ PUSSR_init_opposition_effect = {
 	set_variable = { SOV_opposition_popular_support = 30 }
 }
 
+# The number of the lots of the vote, the plot against Stalin and the diplomacy (Boris, 26 December: three civil wars in
+# a row). The dice of random_list stay inside the engine and were never checked in the window of an event; this number
+# is counted by the mod itself and can be checked to the last digit. 0..99.9, the event happens when it is below the
+# chance in percent. 1013 is a prime and the cube modulo it takes every value once, so the frequencies are exact; no
+# product is larger than 1012 x 1012 (no overflow).
+#   input as PUSSR_lot_seed_effect (t_seed_days, t_seed_a, t_seed_b, t_seed_c); output: t_lot_roll
+PUSSR_lot_mix_effect = { # t_mix_h: the number so far, t_mix_x: the next term
+	round_temp_variable = t_mix_x
+	modulo_temp_variable = { var = t_mix_x value = 1013 }
+	add_to_temp_variable = { t_mix_h = t_mix_x }
+	add_to_temp_variable = { t_mix_h = 17 }
+	modulo_temp_variable = { var = t_mix_h value = 1013 }
+	set_temp_variable = { t_mix_s = t_mix_h }
+	multiply_temp_variable = { t_mix_s = t_mix_h }
+	modulo_temp_variable = { var = t_mix_s value = 1013 }
+	multiply_temp_variable = { t_mix_h = t_mix_s }
+	modulo_temp_variable = { var = t_mix_h value = 1013 }
+}
+
+PUSSR_lot_roll_effect = {
+	set_temp_variable = { t_mix_h = 0 }
+	set_temp_variable = { t_mix_x = t_seed_days }
+	PUSSR_lot_mix_effect = yes
+	set_temp_variable = { t_mix_x = t_seed_a }
+	multiply_temp_variable = { t_mix_x = 1000 }
+	PUSSR_lot_mix_effect = yes
+	set_temp_variable = { t_mix_x = t_seed_b }
+	multiply_temp_variable = { t_mix_x = 1000 }
+	PUSSR_lot_mix_effect = yes
+	set_temp_variable = { t_mix_x = t_seed_c }
+	multiply_temp_variable = { t_mix_x = 1000 }
+	PUSSR_lot_mix_effect = yes
+	set_temp_variable = { t_mix_x = political_power } # two games rarely have the same
+	clamp_temp_variable = { var = t_mix_x min = 0 max = 2000 }
+	multiply_temp_variable = { t_mix_x = 100 }
+	PUSSR_lot_mix_effect = yes
+	set_temp_variable = { t_lot_roll = t_mix_h }
+	multiply_temp_variable = { t_lot_roll = 100 }
+	divide_temp_variable = { t_lot_roll = 1013 }
+}
+
 # Recalculates everything from the map. Call it after any change; it also runs weekly.
 PUSSR_recalculate_support_effect = {
 	SOV = {
