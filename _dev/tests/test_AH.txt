@@ -12,6 +12,20 @@ on_actions = {
 				set_temp_variable = { t_n = 0 }
 				set_temp_variable = { t_hits = 0 }
 				while_loop_effect = {
+					limit = { check_variable = { t_n < 1000 } }
+					set_temp_variable = { t_seed_days = 706956 }
+					add_to_temp_variable = { t_seed_days = t_n }
+					set_temp_variable = { t_seed_a = 80.5 }
+					set_temp_variable = { t_seed_b = 0.77 }
+					set_temp_variable = { t_seed_c = 0.66 }
+					PUSSR_lot_roll_effect = yes
+					if = {
+						limit = { check_variable = { t_lot_roll < 80.5 } }
+						add_to_temp_variable = { t_hits = 1 }
+					}
+					add_to_temp_variable = { t_n = 1 }
+				}
+				while_loop_effect = {
 					limit = { check_variable = { t_n < 1013 } }
 					set_temp_variable = { t_seed_days = 706956 }
 					add_to_temp_variable = { t_seed_days = t_n }
@@ -34,6 +48,12 @@ on_actions = {
 				}
 				complete_national_focus = PUSSR_critical_theory
 				complete_national_focus = PUSSR_lead_ideological_apparatus
+				set_variable = { PUSSR_hq_state = 195 }
+				195 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				set_variable = { PUSSR_popular_support_bonus = 40 }
 				complete_national_focus = PUSSR_infiltrate_the_nkvd
 				complete_national_focus = PUSSR_standard_party_exam
 				complete_national_focus = PUSSR_political_purge_campaign
@@ -56,6 +76,13 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR AH the vote is over: NOT true"
+				}
+				if = {
+					limit = { PUSSR_hero_is_leader = yes NOT = { has_civil_war = yes } }
+					log = "PUSSRTEST AH the vote ended without a war, support [?PUSSR_popular_support|2]"
+				}
+				else = {
+					log = "PUSSRTEST AH the vote ended with a civil war, support [?PUSSR_popular_support|2]"
 				}
 				log = "PUSSRTEST AH done"
 			}
