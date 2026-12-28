@@ -139,3 +139,4 @@
 - Правило альянса о политвласти — только переключатель (`common/factions/rules`), десятую часть `political_power_daily`
   переводит `PUSSR_ci_pp_share_effect` каждый день (прогон AJ, 28.12.2026).
 - Корабли скрипт видит только по классу: `num_ships_with_type@<корпус>` = 0, `has_navy_size` принимает лишь архетипы (прогон AJ, 28.12.2026, Н-40). Самолёты по архетипу шасси читаются точно (`num_deployed_planes_with_type@`). Имена, которые читаются переменной, объявляются в `common/synchronized_dynamic_tokens/PUSSR_tokens.txt` (генерирует `build.py`).
+- 28.12.2026 (прогон AK): команды `release_puppet` и `puppet` из скрипта не вызывают `on_release_as_puppet` — отметку в тесте ставить флагом; меню игрока проверяется только глазами. `SOV = { remove_from_faction = TAG }` исключает из альянса, в скоупе самой страны — нет. `modifier@min_export` обновляется в тот же тик после `force_update_dynamic_modifier`.

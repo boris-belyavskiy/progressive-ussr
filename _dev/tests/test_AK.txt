@@ -71,11 +71,15 @@ on_actions = {
 				if = { limit = { check_variable = { t_n = t_want } } log = "PUSSRTEST AK ok: the count of the Comecon is the members and the Union ([?t_n])" }
 				else = { log = "PUSSRTEST ERROR AK the count of the Comecon: NOT true (counted [?t_n], variable [?t_want])" }
 				SOV = { end_puppet = EST }
-				EST = { remove_from_faction = EST }
+				SOV = { remove_from_faction = EST }
 			}
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_ak_7 } date > 1936.1.27 }
 				set_global_flag = PUSSR_ak_7
+				if = { limit = { EST = { is_subject_of = SOV } } log = "PUSSRTEST AK note: Estonia is still a subject" }
+				if = { limit = { EST = { is_in_faction_with = SOV } } log = "PUSSRTEST AK note: Estonia is still in the alliance" }
+				if = { limit = { EST = { has_country_flag = PUSSR_ci_released } } log = "PUSSRTEST AK note: Estonia keeps the mark of a release" }
+				if = { limit = { EST = { has_country_flag = PUSSR_ci_comecon } } log = "PUSSRTEST AK note: Estonia is in the Comecon" }
 				if = { limit = { EST = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = PUSSR_ci_released } NOT = { has_country_flag = PUSSR_ci_comecon } } } log = "PUSSRTEST AK ok: a country that left: no mark, not back in the Comecon" }
 				else = { log = "PUSSRTEST ERROR AK a country that left: no mark, not back in the Comecon: NOT true" }
 				# the floor of 10% of the resources to market: 45 members with the law "Export Focus"
