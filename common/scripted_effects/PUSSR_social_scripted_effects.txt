@@ -31,7 +31,8 @@ PUSSR_solidarity_catch_up_effect = {
 # under the rule, the share of all it has; then every month the share of what has come since the last time, so it always
 # keeps the rest. PUSSR_smp_last - what was left the last time, PUSSR_smp_rate - the share it has already given once
 # (it stays when the country is freed: a quarter is not taken twice). Numbers in thousands.
-# The same as vanilla events/NSB_Soviet.txt does (max_available_manpower_k, add_manpower with a negative variable)
+# The free manpower is manpower_k: max_available_manpower_k is all the recruitable population with the soldiers in it
+# and add_manpower does not change it (run AI, 28.12.2026)
 PUSSR_subject_manpower_effect = {
 	every_other_country = { # no longer a subject: the growth is counted from nothing if it comes back
 		limit = {
@@ -60,7 +61,7 @@ PUSSR_subject_manpower_effect = {
 		}
 		if = {
 			limit = { check_variable = { t_new > 0 } }
-			set_temp_variable = { t_free = max_available_manpower_k }
+			set_temp_variable = { t_free = manpower_k }
 			set_temp_variable = { t_in = 0 } # the growth since the last time
 			if = {
 				limit = { has_variable = PUSSR_smp_last }
@@ -103,22 +104,30 @@ PUSSR_subject_manpower_effect = {
 	}
 }
 
-# SOV scope, on_daily_SOV: the first pass the day after focus 21 or 130 (also a game in progress), then on_monthly_SOV
+# SOV scope, on_daily_SOV: the first pass the day after focus 21 or 130 (also a game in progress), then on_monthly_SOV.
+# One call even when both focuses are found on the same day
 PUSSR_subject_manpower_start_effect = {
 	if = {
 		limit = {
-			has_completed_focus = PUSSR_freedom_of_the_press
-			NOT = { has_country_flag = PUSSR_smp_started_press }
+			OR = {
+				AND = {
+					has_completed_focus = PUSSR_freedom_of_the_press
+					NOT = { has_country_flag = PUSSR_smp_started_press }
+				}
+				AND = {
+					has_completed_focus = PUSSR_family_of_nations
+					NOT = { has_country_flag = PUSSR_smp_started_family }
+				}
+			}
 		}
-		set_country_flag = PUSSR_smp_started_press
-		PUSSR_subject_manpower_effect = yes
-	}
-	if = {
-		limit = {
-			has_completed_focus = PUSSR_family_of_nations
-			NOT = { has_country_flag = PUSSR_smp_started_family }
+		if = {
+			limit = { has_completed_focus = PUSSR_freedom_of_the_press }
+			set_country_flag = PUSSR_smp_started_press
 		}
-		set_country_flag = PUSSR_smp_started_family
+		if = {
+			limit = { has_completed_focus = PUSSR_family_of_nations }
+			set_country_flag = PUSSR_smp_started_family
+		}
 		PUSSR_subject_manpower_effect = yes
 	}
 }

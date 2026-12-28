@@ -13,6 +13,9 @@ on_actions = {
 					# must already stand (14 December 2026: the player must not wait for the first day)
 					# the Baltic states at the first frame: the histories of the three countries set the communists (the screen of the choice of a country reads them)
 					if = { limit = { EST = { communism > 0.28 } LAT = { communism > 0.28 } LIT = { communism > 0.33 } } log = "PUSSRTEST ZX ok: first frame: Estonia, Latvia, Lithuania: the communists of the save" } else = { log = "PUSSRTEST ZX ERROR: first frame: Estonia, Latvia, Lithuania: the communists of the save" }
+					# 28.12.2026: the manifest "Communist Hegemony" stands at the first frame
+					if = { limit = { has_country_flag = PUSSR_ci_heg_manifest } log = "PUSSRTEST ZX ok: first frame: the manifest Communist Hegemony" } else = { log = "PUSSRTEST ZX ERROR: first frame: the manifest Communist Hegemony" }
+					log = "PUSSRTEST ZX first frame: share of victory points [?PUSSR_ci_heg_share], opinion [?PUSSR_ci_heg_op_now]"
 					log = "PUSSRTEST ZX [GetDateText] first frame: factories civilian [?THIS.num_of_civilian_factories|0], military [?THIS.num_of_military_factories|0]"
 					log = "PUSSRTEST ZX first frame: army in divisions [?deployed_army_manpower_k] thousand"
 					if = { limit = { has_global_flag = PUSSR_start_1939_history } log = "PUSSRTEST ZX ok: first frame: the history effect has run" } else = { log = "PUSSRTEST ZX ERROR: first frame: the history effect has not run" }
@@ -35,6 +38,12 @@ on_actions = {
 					date > 1939.8.16
 				}
 				set_global_flag = PUSSR_zx_done
+				# 28.12.2026: the bar of the manifest is the share; "Communist Influence" on the USSR only from 25%
+				set_variable = { PUSSR_t_ful = faction_manifest_fulfillment }
+				set_temp_variable = { t_d = PUSSR_t_ful }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_share }
+				if = { limit = { check_variable = { t_d > -0.021 } check_variable = { t_d < 0.021 } } log = "PUSSRTEST ZX ok: the bar of the manifest is the share [?PUSSR_ci_heg_share]" } else = { log = "PUSSRTEST ZX ERROR: the bar of the manifest is the share: bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share]" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } log = "PUSSRTEST ZX the USSR has Communist Influence at the start" } else = { log = "PUSSRTEST ZX the USSR has no Communist Influence at the start" }
 				log = "PUSSRTEST ZX [GetDateText] start 1939 as the Soviet Union (a human): the hero [SOV.PUSSR_GetHeroName], the leader [THIS.GetLeader], political power [?THIS.political_power|0]"
 				log = "PUSSRTEST ZX day 1: army in divisions [?deployed_army_manpower_k] thousand"
 

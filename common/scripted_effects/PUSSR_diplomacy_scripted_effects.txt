@@ -1412,10 +1412,11 @@ PUSSR_comecon_sov_update_effect = {
 }
 
 # SOV scope: after focus 130 a subject in the Comecon gives the Soviet Union half of its dockyards, rounded down
-# (the author, 28.12.2026). No modifier of the game does it, so the dockyards are moved as offsite buildings (vanilla
-# 16_taog_on_actions.txt takes them with a negative level). PUSSR_ci_yards_given of a country - how many it gives now,
-# PUSSR_ci_yards_now of the Soviet Union - how many it has got; only the difference is moved. Every week and when a
-# country leaves the alliance
+# (the author, 28.12.2026). The game takes no dockyards from a subject (a negative add_offsite_building removes only
+# buildings given before: run AI), so the Soviet Union gets offsite dockyards and the dockyard output of the subject
+# falls by the same share (PUSSR_ci_yards_out in its "Comecon" modifier). PUSSR_ci_yards_given of a country - how many
+# the Soviet Union has for it, PUSSR_ci_yards_now - how many it has got in all; only the difference is moved. Every
+# week and when a country leaves the alliance
 PUSSR_comecon_yards_effect = {
 	set_temp_variable = { t_sum = 0 }
 	every_other_country = {
@@ -1426,33 +1427,33 @@ PUSSR_comecon_yards_effect = {
 			}
 		}
 		set_temp_variable = { t_want = 0 }
+		set_temp_variable = { t_out = 0 }
 		if = {
 			limit = {
 				is_subject_of = SOV
 				has_country_flag = PUSSR_ci_comecon
 				SOV = { has_completed_focus = PUSSR_family_of_nations }
 			}
+			set_temp_variable = { t_all = 0 }
 			every_owned_state = {
 				limit = { is_controlled_by = PREV }
-				add_to_temp_variable = { t_want = building_level@dockyard }
+				add_to_temp_variable = { t_all = building_level@dockyard }
 			}
+			set_temp_variable = { t_want = t_all }
 			multiply_temp_variable = { t_want = 0.5 }
 			subtract_from_temp_variable = { t_want = 0.25 } # so that rounding goes down
 			round_temp_variable = t_want
 			clamp_temp_variable = { var = t_want min = 0 }
+			if = {
+				limit = { check_variable = { t_want > 0 } }
+				set_temp_variable = { t_out = t_want }
+				divide_temp_variable = { t_out = t_all }
+				multiply_temp_variable = { t_out = -1 }
+			}
 		}
-		set_temp_variable = { t_given = 0 }
-		if = {
-			limit = { has_variable = PUSSR_ci_yards_given }
-			set_temp_variable = { t_given = PUSSR_ci_yards_given }
-		}
-		if = {
-			limit = { NOT = { check_variable = { t_given = t_want } } }
-			set_temp_variable = { t_delta = t_given }
-			subtract_from_temp_variable = { t_delta = t_want }
-			add_offsite_building = { type = dockyard level = t_delta }
-			set_variable = { PUSSR_ci_yards_given = t_want }
-		}
+		set_variable = { PUSSR_ci_yards_given = t_want }
+		set_variable = { PUSSR_ci_yards_out = t_out }
+		force_update_dynamic_modifier = yes
 		add_to_temp_variable = { t_sum = t_want }
 	}
 	every_possible_country = { # a country that is no more has taken its dockyards with it

@@ -1,0 +1,414 @@
+# TEMPORARY scenario (never ships with the mod): the manifest "Communist Hegemony", the manpower and the dockyards of
+# the subjects, the railways of focus 54 in Tuva and Mongolia (28.12.2026). We play the USSR.
+# Run: bash _dev/tests/run_test.sh AI SOV 4 240. One step a day by the date.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_1 } date > 1936.1.2 }
+				set_global_flag = PUSSR_ai_1
+				TUR = { set_politics = { ruling_party = neutrality elections_allowed = no } }
+				set_variable = { PUSSR_t_op0 = SWE.opinion@SOV }
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_comintern
+				complete_national_focus = PUSSR_far_east_logistics
+				if = { limit = { has_country_flag = PUSSR_ci_heg_manifest } log = "PUSSRTEST AI ok: focus 107: the flag of the manifest" }
+				else = { log = "PUSSRTEST ERROR AI focus 107: the flag of the manifest: NOT true" }
+				if = { limit = { check_variable = { global.PUSSR_vp_all > 6249 } check_variable = { global.PUSSR_vp_all < 6251 } } log = "PUSSRTEST AI ok: victory points of the world 6250 ([?global.PUSSR_vp_all])" }
+				else = { log = "PUSSRTEST ERROR AI victory points of the world 6250: NOT true ([?global.PUSSR_vp_all])" }
+				log = "PUSSRTEST AI share at the start [?PUSSR_ci_heg_share] (red [?global.PUSSR_vp_red]), opinion [?PUSSR_ci_heg_op_now]"
+				set_temp_variable = { t_d = SWE.opinion@SOV }
+				subtract_from_temp_variable = { t_d = PUSSR_t_op0 }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_op_now }
+				if = { limit = { check_variable = { t_d > -0.6 } check_variable = { t_d < 0.6 } } log = "PUSSRTEST AI ok: opinion of Sweden grew by the number of the manifest (was [?PUSSR_t_op0], now [?SWE.opinion@SOV], number [?PUSSR_ci_heg_op_now])" }
+				else = { log = "PUSSRTEST ERROR AI opinion of Sweden grew by the number of the manifest: NOT true (was [?PUSSR_t_op0], now [?SWE.opinion@SOV], number [?PUSSR_ci_heg_op_now])" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_2 } date > 1936.1.4 }
+				set_global_flag = PUSSR_ai_2
+				puppet = POL
+				puppet = DEN
+				set_autonomy = { target = HOL autonomy_state = autonomy_puppet keep_subjects = yes end_wars = no end_civil_wars = no }
+				HOL = { set_country_flag = PUSSR_ci_comecon PUSSR_comecon_refresh_effect = yes }
+				DEN = { set_country_flag = PUSSR_ci_comecon PUSSR_comecon_refresh_effect = yes }
+				PUSSR_comecon_sov_update_effect = yes
+				if = { limit = { POL = { is_subject_of = SOV } HOL = { is_subject_of = SOV } DEN = { is_subject_of = SOV } } log = "PUSSRTEST AI ok: POL, HOL, DEN are our subjects" }
+				else = { log = "PUSSRTEST ERROR AI POL, HOL, DEN are our subjects: NOT true" }
+				set_variable = { PUSSR_t_ful = faction_manifest_fulfillment }
+				set_temp_variable = { t_d = PUSSR_t_ful }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_share }
+				if = { limit = { check_variable = { t_d > -0.021 } check_variable = { t_d < 0.021 } } log = "PUSSRTEST AI ok: day 4: the bar of the manifest is the share (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				else = { log = "PUSSRTEST ERROR AI day 4: the bar of the manifest is the share: NOT true (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				if = { limit = { has_railway_level = { state = 329 level = 1 } } log = "PUSSRTEST AI ok: focus 54: railway in state 329" }
+				else = { log = "PUSSRTEST ERROR AI focus 54: railway in state 329: NOT true" }
+				if = { limit = { has_railway_level = { state = 330 level = 1 } } log = "PUSSRTEST AI ok: focus 54: railway in state 330" }
+				else = { log = "PUSSRTEST ERROR AI focus 54: railway in state 330: NOT true" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_3 } date > 1936.1.5 }
+				set_global_flag = PUSSR_ai_3
+				set_variable = { PUSSR_t_sov5 = manpower_k }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_4 } date > 1936.1.6 }
+				set_global_flag = PUSSR_ai_4
+				set_variable = { PUSSR_t_sov6 = manpower_k }
+				set_variable = { PUSSR_t_pol = POL.manpower_k }
+				set_variable = { PUSSR_t_hol = HOL.manpower_k }
+				set_variable = { PUSSR_t_den = DEN.manpower_k }
+				log = "PUSSRTEST AI Poland: free [?POL.manpower_k], max_available [?POL.max_available_manpower_k], max_manpower_k [?POL.max_manpower_k]; HOL [?PUSSR_t_hol], DEN [?PUSSR_t_den], USSR [?PUSSR_t_sov6]"
+				set_temp_variable = { t_d = POL.manpower_k }
+				multiply_temp_variable = { t_d = 1000 }
+				set_temp_variable = { t_lo = t_d }
+				subtract_from_temp_variable = { t_lo = 1000 }
+				set_temp_variable = { t_hi = t_d }
+				add_to_temp_variable = { t_hi = 1000 }
+				if = { limit = { POL = { has_manpower > t_lo has_manpower < t_hi } } log = "PUSSRTEST AI ok: manpower_k is the free manpower of has_manpower ([?POL.manpower_k])" }
+				else = { log = "PUSSRTEST ERROR AI manpower_k is the free manpower of has_manpower: NOT true ([?POL.manpower_k])" }
+				complete_national_focus = PUSSR_freedom_of_the_press
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_5 } date > 1936.1.7 }
+				set_global_flag = PUSSR_ai_5
+				set_temp_variable = { t_r = POL.manpower_k }
+				divide_temp_variable = { t_r = PUSSR_t_pol }
+				if = { limit = { check_variable = { t_r > 0.72 } check_variable = { t_r < 0.79 } } log = "PUSSRTEST AI ok: focus 21: Poland keeps three quarters ([?t_r], free [?POL.manpower_k])" }
+				else = { log = "PUSSRTEST ERROR AI focus 21: Poland keeps three quarters: NOT true ([?t_r], free [?POL.manpower_k])" }
+				if = { limit = { POL = { check_variable = { PUSSR_smp_rate > 0.249 } check_variable = { PUSSR_smp_rate < 0.251 } } } log = "PUSSRTEST AI ok: focus 21: the share of Poland is 0.25 ([?POL.PUSSR_smp_rate])" }
+				else = { log = "PUSSRTEST ERROR AI focus 21: the share of Poland is 0.25: NOT true ([?POL.PUSSR_smp_rate])" }
+				set_temp_variable = { t_gain = manpower_k }
+				subtract_from_temp_variable = { t_gain = PUSSR_t_sov6 }
+				subtract_from_temp_variable = { t_gain = PUSSR_t_sov6 }
+				add_to_temp_variable = { t_gain = PUSSR_t_sov5 }
+				set_temp_variable = { t_exp = PUSSR_t_pol }
+				add_to_temp_variable = { t_exp = PUSSR_t_hol }
+				add_to_temp_variable = { t_exp = PUSSR_t_den }
+				multiply_temp_variable = { t_exp = 0.25 }
+				set_temp_variable = { t_r = t_gain }
+				divide_temp_variable = { t_r = t_exp }
+				if = { limit = { check_variable = { t_r > 0.85 } check_variable = { t_r < 1.15 } } log = "PUSSRTEST AI ok: focus 21: the USSR got a quarter of the three (got [?t_gain], expected [?t_exp])" }
+				else = { log = "PUSSRTEST ERROR AI focus 21: the USSR got a quarter of the three: NOT true (got [?t_gain], expected [?t_exp])" }
+				set_variable = { PUSSR_t_last = POL.PUSSR_smp_last }
+				PUSSR_subject_manpower_effect = yes
+				set_temp_variable = { t_d = POL.PUSSR_smp_last }
+				subtract_from_temp_variable = { t_d = PUSSR_t_last }
+				log = "PUSSRTEST AI look: a second call the same day moved the last count by [?t_d]"
+				log = "PUSSRTEST AI Poland free before the gift [?POL.manpower_k]"
+				POL = { add_manpower = 100000 }
+				log = "PUSSRTEST AI Poland free right after the gift [?POL.manpower_k]"
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_6 } date > 1936.1.9 }
+				set_global_flag = PUSSR_ai_6
+				set_temp_variable = { t_f = POL.manpower_k }
+				set_temp_variable = { t_in = t_f }
+				subtract_from_temp_variable = { t_in = POL.PUSSR_smp_last }
+				if = { limit = { check_variable = { t_in > 80 } check_variable = { t_in < 140 } } log = "PUSSRTEST AI ok: Poland grew by about 100 thousand ([?t_in])" }
+				else = { log = "PUSSRTEST ERROR AI Poland grew by about 100 thousand: NOT true ([?t_in])" }
+				set_variable = { PUSSR_t_e = t_in }
+				multiply_variable = { PUSSR_t_e = -0.25 }
+				add_to_variable = { PUSSR_t_e = t_f }
+				PUSSR_subject_manpower_effect = yes
+				log = "PUSSRTEST AI Poland free [?t_f], growth [?t_in], expected after [?PUSSR_t_e]"
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_7 } date > 1936.1.10 }
+				set_global_flag = PUSSR_ai_7
+				set_temp_variable = { t_r = POL.manpower_k }
+				divide_temp_variable = { t_r = PUSSR_t_e }
+				if = { limit = { check_variable = { t_r > 0.96 } check_variable = { t_r < 1.04 } } log = "PUSSRTEST AI ok: a quarter of the growth only (free [?POL.manpower_k], expected [?PUSSR_t_e])" }
+				else = { log = "PUSSRTEST ERROR AI a quarter of the growth only: NOT true (free [?POL.manpower_k], expected [?PUSSR_t_e])" }
+				set_variable = { PUSSR_t_hol2 = HOL.manpower_k }
+				set_variable = { PUSSR_t_yhol = HOL.num_of_naval_factories }
+				set_variable = { PUSSR_t_yden = DEN.num_of_naval_factories }
+				set_variable = { PUSSR_t_ysov = num_of_naval_factories }
+				log = "PUSSRTEST AI dockyards before 130: HOL [?PUSSR_t_yhol], DEN [?PUSSR_t_yden], USSR [?PUSSR_t_ysov]"
+				complete_national_focus = PUSSR_family_of_nations
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_8 } date > 1936.1.11 }
+				set_global_flag = PUSSR_ai_8
+				set_temp_variable = { t_r = HOL.manpower_k }
+				divide_temp_variable = { t_r = PUSSR_t_hol2 }
+				if = { limit = { check_variable = { t_r > 0.83 } check_variable = { t_r < 0.9 } } log = "PUSSRTEST AI ok: focus 130: a member of the Comecon gives 10% more ([?t_r])" }
+				else = { log = "PUSSRTEST ERROR AI focus 130: a member of the Comecon gives 10% more: NOT true ([?t_r])" }
+				if = { limit = { HOL = { check_variable = { PUSSR_smp_rate > 0.349 } check_variable = { PUSSR_smp_rate < 0.351 } } } log = "PUSSRTEST AI ok: focus 130: the share of the Netherlands is 0.35 ([?HOL.PUSSR_smp_rate])" }
+				else = { log = "PUSSRTEST ERROR AI focus 130: the share of the Netherlands is 0.35: NOT true ([?HOL.PUSSR_smp_rate])" }
+				if = { limit = { POL = { check_variable = { PUSSR_smp_rate > 0.249 } check_variable = { PUSSR_smp_rate < 0.251 } } } log = "PUSSRTEST AI ok: focus 130: Poland outside the Comecon stays at 0.25 ([?POL.PUSSR_smp_rate])" }
+				else = { log = "PUSSRTEST ERROR AI focus 130: Poland outside the Comecon stays at 0.25: NOT true ([?POL.PUSSR_smp_rate])" }
+				if = { limit = { HOL = { check_variable = { PUSSR_ci_yards_given = 1 } } } log = "PUSSRTEST AI ok: dockyards: the Netherlands give 1 ([?HOL.PUSSR_ci_yards_given])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards: the Netherlands give 1: NOT true ([?HOL.PUSSR_ci_yards_given])" }
+				if = { limit = { DEN = { check_variable = { PUSSR_ci_yards_given = 2 } } } log = "PUSSRTEST AI ok: dockyards: Denmark gives 2 ([?DEN.PUSSR_ci_yards_given])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards: Denmark gives 2: NOT true ([?DEN.PUSSR_ci_yards_given])" }
+				if = { limit = { POL = { NOT = { has_variable = PUSSR_ci_yards_given } } } log = "PUSSRTEST AI ok: dockyards: Poland outside the Comecon gives none" }
+				else = { log = "PUSSRTEST ERROR AI dockyards: Poland outside the Comecon gives none: NOT true" }
+				if = { limit = { check_variable = { PUSSR_ci_yards_now = 3 } } log = "PUSSRTEST AI ok: dockyards: the USSR got 3 ([?PUSSR_ci_yards_now])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards: the USSR got 3: NOT true ([?PUSSR_ci_yards_now])" }
+				if = { limit = { check_variable = { HOL.PUSSR_ci_yards_out > -0.34 } check_variable = { HOL.PUSSR_ci_yards_out < -0.32 } } log = "PUSSRTEST AI ok: dockyards: the output of the Netherlands -33% ([?HOL.PUSSR_ci_yards_out])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards: the output of the Netherlands -33%: NOT true ([?HOL.PUSSR_ci_yards_out])" }
+				if = { limit = { check_variable = { DEN.PUSSR_ci_yards_out > -0.51 } check_variable = { DEN.PUSSR_ci_yards_out < -0.49 } } log = "PUSSRTEST AI ok: dockyards: the output of Denmark -50% ([?DEN.PUSSR_ci_yards_out])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards: the output of Denmark -50%: NOT true ([?DEN.PUSSR_ci_yards_out])" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_9 } date > 1936.1.12 }
+				set_global_flag = PUSSR_ai_9
+				set_temp_variable = { t_h = HOL.num_of_naval_factories }
+				subtract_from_temp_variable = { t_h = PUSSR_t_yhol }
+				set_temp_variable = { t_n = DEN.num_of_naval_factories }
+				subtract_from_temp_variable = { t_n = PUSSR_t_yden }
+				set_temp_variable = { t_s = num_of_naval_factories }
+				subtract_from_temp_variable = { t_s = PUSSR_t_ysov }
+				if = { limit = { check_variable = { t_h = 0 } } log = "PUSSRTEST AI ok: dockyards counted: the Netherlands keep their buildings ([?t_h])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards counted: the Netherlands keep their buildings: NOT true ([?t_h])" }
+				if = { limit = { check_variable = { t_n = 0 } } log = "PUSSRTEST AI ok: dockyards counted: Denmark keeps its buildings ([?t_n])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards counted: Denmark keeps its buildings: NOT true ([?t_n])" }
+				log = "PUSSRTEST AI dockyard output of the Netherlands [?HOL.modifier@industrial_capacity_dockyard]"
+				if = { limit = { check_variable = { t_s = 3 } } log = "PUSSRTEST AI ok: dockyards counted: the USSR +3 ([?t_s])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards counted: the USSR +3: NOT true ([?t_s])" }
+				annex_country = { target = DEN transfer_troops = yes }
+				end_puppet = POL
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_10 } date > 1936.1.13 }
+				set_global_flag = PUSSR_ai_10
+				PUSSR_subject_manpower_effect = yes
+				if = { limit = { POL = { NOT = { has_variable = PUSSR_smp_last } } } log = "PUSSRTEST AI ok: a freed country: the count of the growth is dropped" }
+				else = { log = "PUSSRTEST ERROR AI a freed country: the count of the growth is dropped: NOT true" }
+				puppet = POL
+				set_variable = { PUSSR_t_p0 = POL.manpower_k }
+				PUSSR_subject_manpower_effect = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_11 } date > 1936.1.14 }
+				set_global_flag = PUSSR_ai_11
+				set_temp_variable = { t_r = POL.manpower_k }
+				divide_temp_variable = { t_r = PUSSR_t_p0 }
+				if = { limit = { check_variable = { t_r > 0.97 } } log = "PUSSRTEST AI ok: a subject again: no second quarter ([?t_r])" }
+				else = { log = "PUSSRTEST ERROR AI a subject again: no second quarter: NOT true ([?t_r])" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_12 } date > 1936.1.19 }
+				set_global_flag = PUSSR_ai_12
+				if = { limit = { check_variable = { PUSSR_ci_yards_now = 1 } } log = "PUSSRTEST AI ok: dockyards of the annexed Denmark left the count ([?PUSSR_ci_yards_now])" }
+				else = { log = "PUSSRTEST ERROR AI dockyards of the annexed Denmark left the count: NOT true ([?PUSSR_ci_yards_now])" }
+				set_variable = { PUSSR_t_ysov2 = num_of_naval_factories }
+				end_puppet = HOL
+				remove_from_faction = HOL
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_13 } date > 1936.1.22 }
+				set_global_flag = PUSSR_ai_13
+				if = { limit = { HOL = { NOT = { has_country_flag = PUSSR_ci_comecon } check_variable = { PUSSR_ci_yards_given = 0 } } } log = "PUSSRTEST AI ok: left the alliance: no Comecon, no dockyards given ([?HOL.PUSSR_ci_yards_given])" }
+				else = { log = "PUSSRTEST ERROR AI left the alliance: no Comecon, no dockyards given: NOT true ([?HOL.PUSSR_ci_yards_given])" }
+				if = { limit = { check_variable = { PUSSR_ci_yards_now = 0 } } log = "PUSSRTEST AI ok: left the alliance: the USSR has given them back ([?PUSSR_ci_yards_now])" }
+				else = { log = "PUSSRTEST ERROR AI left the alliance: the USSR has given them back: NOT true ([?PUSSR_ci_yards_now])" }
+				set_temp_variable = { t_h = HOL.num_of_naval_factories }
+				subtract_from_temp_variable = { t_h = PUSSR_t_yhol }
+				if = { limit = { check_variable = { t_h = 0 } } log = "PUSSRTEST AI ok: left the alliance: the dockyards of the Netherlands as before ([?t_h])" }
+				else = { log = "PUSSRTEST ERROR AI left the alliance: the dockyards of the Netherlands as before: NOT true ([?t_h])" }
+				if = { limit = { HOL = { check_variable = { PUSSR_ci_yards_out = 0 } } } log = "PUSSRTEST AI ok: left the alliance: the output of the Netherlands is whole ([?HOL.PUSSR_ci_yards_out])" }
+				else = { log = "PUSSRTEST ERROR AI left the alliance: the output of the Netherlands is whole: NOT true ([?HOL.PUSSR_ci_yards_out])" }
+				set_temp_variable = { t_s = num_of_naval_factories }
+				subtract_from_temp_variable = { t_s = PUSSR_t_ysov2 }
+				if = { limit = { check_variable = { t_s = -1 } } log = "PUSSRTEST AI ok: left the alliance: the USSR has one dockyard less ([?t_s])" }
+				else = { log = "PUSSRTEST ERROR AI left the alliance: the USSR has one dockyard less: NOT true ([?t_s])" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_14 } date > 1936.1.23 }
+				set_global_flag = PUSSR_ai_14
+				every_other_country = {
+					limit = { is_major = no NOT = { has_government = communism } NOT = { tag = SWE } NOT = { tag = TUR } NOT = { tag = ITA } NOT = { tag = MON } NOT = { tag = POL } NOT = { tag = HOL } NOT = { tag = DEN } }
+					if = {
+						limit = { SOV = { check_variable = { PUSSR_ci_heg_share < 0.3 } } }
+						set_country_flag = PUSSR_t_red
+						set_politics = { ruling_party = communism elections_allowed = no }
+						SOV = { PUSSR_hegemony_refresh_effect = yes }
+					}
+				}
+				every_other_country = {
+					limit = { NOT = { has_government = communism } NOT = { tag = SWE } NOT = { tag = TUR } NOT = { tag = ITA } NOT = { tag = MON } NOT = { tag = POL } NOT = { tag = HOL } NOT = { tag = DEN } }
+					if = {
+						limit = { SOV = { check_variable = { PUSSR_ci_heg_share < 0.3 } } }
+						set_country_flag = PUSSR_t_red
+						set_politics = { ruling_party = communism elections_allowed = no }
+						SOV = { PUSSR_hegemony_refresh_effect = yes }
+					}
+				}
+				log = "PUSSRTEST AI share driven to 0.3: [?PUSSR_ci_heg_share], opinion [?PUSSR_ci_heg_op_now]"
+				if = { limit = { check_variable = { PUSSR_ci_heg_share > 0.5 } } log = "PUSSRTEST AI step skipped a threshold 0.5, share [?PUSSR_ci_heg_share]" }
+				give_guarantee = SWE
+				if = { limit = { SOV = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.19 } check_variable = { PUSSR_ci_heg_drift < 0.21 } } } log = "PUSSRTEST AI ok: share 25-50%: SOV influence 0.2 ([?SOV.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share 25-50%: SOV influence 0.2: NOT true ([?SOV.PUSSR_ci_heg_drift])" }
+				if = { limit = { MON = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.19 } check_variable = { PUSSR_ci_heg_drift < 0.21 } } } log = "PUSSRTEST AI ok: share 25-50%: MON influence 0.2 ([?MON.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share 25-50%: MON influence 0.2: NOT true ([?MON.PUSSR_ci_heg_drift])" }
+				if = { limit = { TUR = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share 25-50%: TUR has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share 25-50%: TUR has no influence: NOT true" }
+				if = { limit = { SWE = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share 25-50%: SWE has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share 25-50%: SWE has no influence: NOT true" }
+				if = { limit = { ITA = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share 25-50%: ITA has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share 25-50%: ITA has no influence: NOT true" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_15 } date > 1936.1.24 }
+				set_global_flag = PUSSR_ai_15
+				set_variable = { PUSSR_t_pop = SWE.party_popularity@communism }
+				set_variable = { PUSSR_t_ful = faction_manifest_fulfillment }
+				set_temp_variable = { t_d = PUSSR_t_ful }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_share }
+				if = { limit = { check_variable = { t_d > -0.021 } check_variable = { t_d < 0.021 } } log = "PUSSRTEST AI ok: share 30%: the bar of the manifest is the share (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				else = { log = "PUSSRTEST ERROR AI share 30%: the bar of the manifest is the share: NOT true (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				if = { limit = { SWE = { is_guaranteed_by = SOV } } log = "PUSSRTEST AI ok: from 25%: a guarantee to a democracy stands" }
+				else = { log = "PUSSRTEST ERROR AI from 25%: a guarantee to a democracy stands: NOT true" }
+				log = "PUSSRTEST AI modifiers: drift from guarantees [?modifier@communism_drift_from_guarantees], other ideologies [?modifier@can_guarantee_other_ideologies]"
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_16 } date > 1936.1.30 }
+				set_global_flag = PUSSR_ai_16
+				set_temp_variable = { t_d = SWE.party_popularity@communism }
+				subtract_from_temp_variable = { t_d = PUSSR_t_pop }
+				log = "PUSSRTEST AI look: communism in Sweden grew by [?t_d] in six days of our guarantee (about 0.007 expected)"
+				MON = { set_politics = { ruling_party = neutrality elections_allowed = no } }
+				log = "PUSSRTEST AI Poland free before the second gift [?POL.manpower_k], last count [?POL.PUSSR_smp_last]"
+				set_variable = { PUSSR_t_l2 = POL.PUSSR_smp_last }
+				POL = { add_manpower = 100000 }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_17 } date > 1936.2.2 }
+				set_global_flag = PUSSR_ai_17
+				if = { limit = { MON = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: not communist, share below 50%: MON has no influence" }
+				else = { log = "PUSSRTEST ERROR AI not communist, share below 50%: MON has no influence: NOT true" }
+				MON = { set_politics = { ruling_party = communism elections_allowed = no } }
+				set_temp_variable = { t_d = POL.PUSSR_smp_last }
+				subtract_from_temp_variable = { t_d = PUSSR_t_l2 }
+				if = { limit = { NOT = { check_variable = { t_d = 0 } } } log = "PUSSRTEST AI ok: the month: the monthly call has counted Poland ([?t_d])" }
+				else = { log = "PUSSRTEST ERROR AI the month: the monthly call has counted Poland: NOT true ([?t_d])" }
+				log = "PUSSRTEST AI look: the month: the last count of Poland changed by [?t_d], free [?POL.manpower_k]"
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_18 } date > 1936.2.9 }
+				set_global_flag = PUSSR_ai_18
+				if = { limit = { MON = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.19 } check_variable = { PUSSR_ci_heg_drift < 0.21 } } } log = "PUSSRTEST AI ok: communist again: MON influence 0.2 ([?MON.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI communist again: MON influence 0.2: NOT true ([?MON.PUSSR_ci_heg_drift])" }
+				every_other_country = {
+					limit = { is_major = no NOT = { has_government = communism } NOT = { tag = SWE } NOT = { tag = TUR } NOT = { tag = ITA } NOT = { tag = MON } NOT = { tag = POL } NOT = { tag = HOL } NOT = { tag = DEN } }
+					if = {
+						limit = { SOV = { check_variable = { PUSSR_ci_heg_share < 0.55 } } }
+						set_country_flag = PUSSR_t_red
+						set_politics = { ruling_party = communism elections_allowed = no }
+						SOV = { PUSSR_hegemony_refresh_effect = yes }
+					}
+				}
+				every_other_country = {
+					limit = { NOT = { has_government = communism } NOT = { tag = SWE } NOT = { tag = TUR } NOT = { tag = ITA } NOT = { tag = MON } NOT = { tag = POL } NOT = { tag = HOL } NOT = { tag = DEN } }
+					if = {
+						limit = { SOV = { check_variable = { PUSSR_ci_heg_share < 0.55 } } }
+						set_country_flag = PUSSR_t_red
+						set_politics = { ruling_party = communism elections_allowed = no }
+						SOV = { PUSSR_hegemony_refresh_effect = yes }
+					}
+				}
+				log = "PUSSRTEST AI share driven to 0.55: [?PUSSR_ci_heg_share], opinion [?PUSSR_ci_heg_op_now]"
+				if = { limit = { check_variable = { PUSSR_ci_heg_share > 0.75 } } log = "PUSSRTEST AI step skipped a threshold 0.75, share [?PUSSR_ci_heg_share]" }
+				if = { limit = { TUR = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.09 } check_variable = { PUSSR_ci_heg_drift < 0.11 } } } log = "PUSSRTEST AI ok: share 50-75%: TUR influence 0.1 ([?TUR.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share 50-75%: TUR influence 0.1: NOT true ([?TUR.PUSSR_ci_heg_drift])" }
+				if = { limit = { MON = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.19 } check_variable = { PUSSR_ci_heg_drift < 0.21 } } } log = "PUSSRTEST AI ok: share 50-75%: MON influence 0.2 ([?MON.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share 50-75%: MON influence 0.2: NOT true ([?MON.PUSSR_ci_heg_drift])" }
+				if = { limit = { SWE = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share 50-75%: SWE has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share 50-75%: SWE has no influence: NOT true" }
+				if = { limit = { ITA = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share 50-75%: ITA has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share 50-75%: ITA has no influence: NOT true" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_19 } date > 1936.2.10 }
+				set_global_flag = PUSSR_ai_19
+				set_variable = { PUSSR_t_op0 = SWE.opinion@SOV }
+				set_variable = { PUSSR_t_num0 = PUSSR_ci_heg_op_now }
+				every_other_country = {
+					limit = { is_major = no NOT = { has_government = communism } NOT = { tag = SWE } NOT = { tag = TUR } NOT = { tag = ITA } NOT = { tag = MON } NOT = { tag = POL } NOT = { tag = HOL } NOT = { tag = DEN } }
+					if = {
+						limit = { SOV = { check_variable = { PUSSR_ci_heg_share < 0.78 } } }
+						set_country_flag = PUSSR_t_red
+						set_politics = { ruling_party = communism elections_allowed = no }
+						SOV = { PUSSR_hegemony_refresh_effect = yes }
+					}
+				}
+				every_other_country = {
+					limit = { NOT = { has_government = communism } NOT = { tag = SWE } NOT = { tag = TUR } NOT = { tag = ITA } NOT = { tag = MON } NOT = { tag = POL } NOT = { tag = HOL } NOT = { tag = DEN } }
+					if = {
+						limit = { SOV = { check_variable = { PUSSR_ci_heg_share < 0.78 } } }
+						set_country_flag = PUSSR_t_red
+						set_politics = { ruling_party = communism elections_allowed = no }
+						SOV = { PUSSR_hegemony_refresh_effect = yes }
+					}
+				}
+				log = "PUSSRTEST AI share driven to 0.78: [?PUSSR_ci_heg_share], opinion [?PUSSR_ci_heg_op_now]"
+				if = { limit = { check_variable = { PUSSR_ci_heg_share > 0.99 } } log = "PUSSRTEST AI step skipped a threshold 0.99, share [?PUSSR_ci_heg_share]" }
+				if = { limit = { TUR = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.19 } check_variable = { PUSSR_ci_heg_drift < 0.21 } } } log = "PUSSRTEST AI ok: share from 75%: TUR influence 0.2 ([?TUR.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share from 75%: TUR influence 0.2: NOT true ([?TUR.PUSSR_ci_heg_drift])" }
+				if = { limit = { MON = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.19 } check_variable = { PUSSR_ci_heg_drift < 0.21 } } } log = "PUSSRTEST AI ok: share from 75%: MON influence 0.2 ([?MON.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share from 75%: MON influence 0.2: NOT true ([?MON.PUSSR_ci_heg_drift])" }
+				if = { limit = { SWE = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.09 } check_variable = { PUSSR_ci_heg_drift < 0.11 } } } log = "PUSSRTEST AI ok: share from 75%: SWE influence 0.1 ([?SWE.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share from 75%: SWE influence 0.1: NOT true ([?SWE.PUSSR_ci_heg_drift])" }
+				if = { limit = { ITA = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } check_variable = { PUSSR_ci_heg_drift > 0.09 } check_variable = { PUSSR_ci_heg_drift < 0.11 } } } log = "PUSSRTEST AI ok: share from 75%: ITA influence 0.1 ([?ITA.PUSSR_ci_heg_drift])" }
+				else = { log = "PUSSRTEST ERROR AI share from 75%: ITA influence 0.1: NOT true ([?ITA.PUSSR_ci_heg_drift])" }
+				set_temp_variable = { t_d = SWE.opinion@SOV }
+				subtract_from_temp_variable = { t_d = PUSSR_t_op0 }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_op_now }
+				add_to_temp_variable = { t_d = PUSSR_t_num0 }
+				if = { limit = { check_variable = { t_d > -0.6 } check_variable = { t_d < 0.6 } } log = "PUSSRTEST AI ok: the opinion changed by the change of the number, one modifier (was [?PUSSR_t_op0], now [?SWE.opinion@SOV], numbers [?PUSSR_t_num0] -> [?PUSSR_ci_heg_op_now])" }
+				else = { log = "PUSSRTEST ERROR AI the opinion changed by the change of the number, one modifier: NOT true (was [?PUSSR_t_op0], now [?SWE.opinion@SOV], numbers [?PUSSR_t_num0] -> [?PUSSR_ci_heg_op_now])" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_20 } date > 1936.2.11 }
+				set_global_flag = PUSSR_ai_20
+				set_variable = { PUSSR_t_ful = faction_manifest_fulfillment }
+				set_temp_variable = { t_d = PUSSR_t_ful }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_share }
+				if = { limit = { check_variable = { t_d > -0.021 } check_variable = { t_d < 0.021 } } log = "PUSSRTEST AI ok: share 78%: the bar of the manifest is the share (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				else = { log = "PUSSRTEST ERROR AI share 78%: the bar of the manifest is the share: NOT true (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				every_other_country = { limit = { has_country_flag = PUSSR_t_red } set_politics = { ruling_party = democratic elections_allowed = no } }
+				PUSSR_hegemony_refresh_effect = yes
+				if = { limit = { check_variable = { PUSSR_ci_heg_share < 0.5 } } log = "PUSSRTEST AI ok: the governments back: the share fell ([?PUSSR_ci_heg_share])" }
+				else = { log = "PUSSRTEST ERROR AI the governments back: the share fell: NOT true ([?PUSSR_ci_heg_share])" }
+				if = { limit = { TUR = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share fell: TUR has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share fell: TUR has no influence: NOT true" }
+				if = { limit = { SWE = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share fell: SWE has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share fell: SWE has no influence: NOT true" }
+				if = { limit = { ITA = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: share fell: ITA has no influence" }
+				else = { log = "PUSSRTEST ERROR AI share fell: ITA has no influence: NOT true" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_21 } date > 1936.2.12 }
+				set_global_flag = PUSSR_ai_21
+				dismantle_faction = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_22 } date > 1936.2.13 }
+				set_global_flag = PUSSR_ai_22
+				if = { limit = { NOT = { has_country_flag = PUSSR_ci_heg_manifest } } log = "PUSSRTEST AI ok: no alliance: the flag is gone" }
+				else = { log = "PUSSRTEST ERROR AI no alliance: the flag is gone: NOT true" }
+				if = { limit = { check_variable = { PUSSR_ci_heg_op_now = 0 } } log = "PUSSRTEST AI ok: no alliance: no number of opinion ([?PUSSR_ci_heg_op_now])" }
+				else = { log = "PUSSRTEST ERROR AI no alliance: no number of opinion: NOT true ([?PUSSR_ci_heg_op_now])" }
+				if = { limit = { SWE = { check_variable = { PUSSR_ci_heg_op = 0 } } } log = "PUSSRTEST AI ok: no alliance: Sweden has no opinion modifier ([?SWE.PUSSR_ci_heg_op])" }
+				else = { log = "PUSSRTEST ERROR AI no alliance: Sweden has no opinion modifier: NOT true ([?SWE.PUSSR_ci_heg_op])" }
+				if = { limit = { SOV = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: no alliance: SOV has no influence" }
+				else = { log = "PUSSRTEST ERROR AI no alliance: SOV has no influence: NOT true" }
+				if = { limit = { MON = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } } } log = "PUSSRTEST AI ok: no alliance: MON has no influence" }
+				else = { log = "PUSSRTEST ERROR AI no alliance: MON has no influence: NOT true" }
+				create_faction_from_template = faction_template_comintern
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ai_23 } date > 1936.2.15 }
+				set_global_flag = PUSSR_ai_23
+				if = { limit = { has_country_flag = PUSSR_ci_heg_manifest } log = "PUSSRTEST AI ok: a new alliance: the manifest again" }
+				else = { log = "PUSSRTEST ERROR AI a new alliance: the manifest again: NOT true" }
+				set_variable = { PUSSR_t_ful = faction_manifest_fulfillment }
+				set_temp_variable = { t_d = PUSSR_t_ful }
+				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_share }
+				if = { limit = { check_variable = { t_d > -0.021 } check_variable = { t_d < 0.021 } } log = "PUSSRTEST AI ok: new alliance: the bar of the manifest is the share (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				else = { log = "PUSSRTEST ERROR AI new alliance: the bar of the manifest is the share: NOT true (bar [?PUSSR_t_ful], share [?PUSSR_ci_heg_share])" }
+				log = "PUSSRTEST AI done"
+			}
+		}
+	}
+}

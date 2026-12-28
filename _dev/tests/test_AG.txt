@@ -2,6 +2,7 @@
 # (PUSSR_purge_lot_army_effect, _navy_effect) and, for comparison, the dice of the game. Run as LUX, speed 4, about
 # 150 s. Each week: three vanilla picks (logged only), our lot for the army and the navy (the lines "PUSSR purge lot"),
 # the marks taken off. Week 10: the vanilla effect itself - its line "This is ..." must name the one of the lot.
+# Weeks 11-12 (28.12.2026): the third trial of the exiles (the Right, event pussr.23): the trial counted, five regions.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -60,6 +61,53 @@ on_actions = {
 			}
 			if = {
 				limit = { check_variable = { PUSSR_t_week = 11 } }
+				set_variable = { PUSSR_hq_state = 219 }
+				219 = {
+					set_state_flag = PUSSR_hq_state
+					PUSSR_join_opposition_effect = yes
+				}
+				PUSSR_recalculate_support_effect = yes
+				every_character = {
+					limit = {
+						PUSSR_is_right_group = yes
+						PUSSR_can_be_exiled = yes
+					}
+					PUSSR_exile_character_effect = yes
+					log = "PUSSRTEST AG exiled [THIS.GetName]"
+				}
+				set_country_flag = PUSSR_right_exiled_flag
+				set_variable = { PUSSR_t_trial0 = SOV_moscow_trial_index }
+				set_variable = { PUSSR_t_reg0 = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_variable = { PREV.PUSSR_t_reg0 = 1 }
+				}
+				country_event = { id = pussr.23 }
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_week = 12 } }
+				set_temp_variable = { t_trial = SOV_moscow_trial_index }
+				subtract_from_temp_variable = { t_trial = PUSSR_t_trial0 }
+				if = {
+					limit = { check_variable = { t_trial = 1 } }
+					log = "PUSSRTEST AG ok: the trial of the Right is counted"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AG the trial of the Right is counted: NOT true ([?t_trial])"
+				}
+				set_temp_variable = { t_reg = 0 }
+				every_owned_state = {
+					limit = { has_state_flag = PUSSR_opposition_state }
+					add_to_temp_variable = { t_reg = 1 }
+				}
+				subtract_from_temp_variable = { t_reg = PUSSR_t_reg0 }
+				if = {
+					limit = { check_variable = { t_reg > 4 } }
+					log = "PUSSRTEST AG ok: the trial of the Right: five regions more ([?t_reg])"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AG the trial of the Right: five regions more: NOT true ([?t_reg])"
+				}
 				log = "PUSSRTEST AG done"
 			}
 		}
