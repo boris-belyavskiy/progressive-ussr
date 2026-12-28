@@ -1195,7 +1195,7 @@ PUSSR_score_country_effect = {
 		multiply_temp_variable = { t_part = 10 }
 		add_to_temp_variable = { t_navy = t_part }
 	}
-	multiply_temp_variable = { t_navy = 0.4 }
+	multiply_temp_variable = { t_navy = 0.3 }
 	add_to_temp_variable = { t_score = t_navy }
 	# the air force
 	set_temp_variable = { t_air = 0 }
@@ -1262,7 +1262,7 @@ PUSSR_score_country_effect = {
 	set_temp_variable = { t_part = num_of_nukes }
 	multiply_temp_variable = { t_part = 50 }
 	add_to_temp_variable = { t_air = t_part }
-	multiply_temp_variable = { t_air = 0.08 }
+	multiply_temp_variable = { t_air = 0.06 }
 	add_to_temp_variable = { t_score = t_air }
 	set_variable = { PUSSR_score_navy = t_navy }
 	set_variable = { PUSSR_score_air = t_air }
