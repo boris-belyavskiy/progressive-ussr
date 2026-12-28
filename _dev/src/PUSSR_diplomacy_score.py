@@ -289,7 +289,7 @@ def _sort_effects():
 
 
 # ---------------------------------------------------------------- the window
-WINDOW_W, WINDOW_H = 1140, 660
+WINDOW_W, WINDOW_H = 1170, 660
 NAME_X, FACTION_X, FIRST_X, STEP, COL_W = 58, 268, 452, 96, 94
 ROW_H = 28
 
@@ -326,10 +326,9 @@ def gen_gui():
            f'\t\tsize = {{ width = {WINDOW_W} height = {WINDOW_H} }}',
            '\t\torientation = center',
            '\t\tmoveable = yes',
-           '\t\tclipping = no',
-           '\t\tbackground = {',
+           '\t\tbackground = { # opaque: without it the figures hang over the map',
            '\t\t\tname = "Background"',
-           '\t\t\tquadTextureSprite = "GFX_tiled_window_transparent"',
+           '\t\t\tquadTextureSprite = "GFX_tiled_window_1b_border"',
            '\t\t}']
     _text(out, 'PUSSR_score_title', 0, 14, 'PUSSR_score_title', WINDOW_W, font='hoi_24header', centre=True, h=30)
     out += ['\t\tbuttonType = {',
@@ -354,6 +353,12 @@ def gen_gui():
             '\t\t\tname = "PUSSR_score_rows"',
             '\t\t\tposition = { x = 8 y = 94 }',
             f'\t\t\tsize = {{ width = {WINDOW_W - 16} height = {WINDOW_H - 140} }}',
+            '\t\t\tclipping = yes # the list scrolls inside its own frame (as the ideas of countrypoliticsview.gui)',
+            '\t\t\tmargin = { top = 4 bottom = 4 }',
+            '\t\t\tbackground = {',
+            '\t\t\t\tname = "Background"',
+            '\t\t\t\tquadTextureSprite = "GFX_tiled_window_1b_thin_border"',
+            '\t\t\t}',
             '\t\t\tverticalScrollbar = "right_vertical_slider"',
             '\t\t\tscroll_wheel_factor = 40',
             '\t\t\tsmooth_scrolling = yes',

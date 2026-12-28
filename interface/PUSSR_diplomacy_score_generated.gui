@@ -22,28 +22,27 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "PUSSR_score_window"
-		position = { x = -570 y = -330 }
-		size = { width = 1140 height = 660 }
+		position = { x = -585 y = -330 }
+		size = { width = 1170 height = 660 }
 		orientation = center
 		moveable = yes
-		clipping = no
-		background = {
+		background = { # opaque: without it the figures hang over the map
 			name = "Background"
-			quadTextureSprite = "GFX_tiled_window_transparent"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_title"
 			position = { x = 0 y = 14 }
 			text = "PUSSR_score_title"
 			font = "hoi_24header"
-			maxWidth = 1140
+			maxWidth = 1170
 			maxHeight = 30
 			fixedsize = yes
 			format = centre
 		}
 		buttonType = {
 			name = "PUSSR_score_close_button"
-			position = { x = 1096 y = 10 }
+			position = { x = 1126 y = 10 }
 			quadTextureSprite = "GFX_closebutton"
 			clicksound = click_close
 		}
@@ -132,15 +131,21 @@ guiTypes = {
 		containerWindowType = {
 			name = "PUSSR_score_rows"
 			position = { x = 8 y = 94 }
-			size = { width = 1124 height = 520 }
+			size = { width = 1154 height = 520 }
+			clipping = yes # the list scrolls inside its own frame (as the ideas of countrypoliticsview.gui)
+			margin = { top = 4 bottom = 4 }
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1b_thin_border"
+			}
 			verticalScrollbar = "right_vertical_slider"
 			scroll_wheel_factor = 40
 			smooth_scrolling = yes
 			gridBoxType = {
 				name = "PUSSR_score_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 1096 height = 100%% }
-				slotsize = { width = 1096 height = 28 }
+				size = { width = 1126 height = 100%% }
+				slotsize = { width = 1126 height = 28 }
 				max_slots_horizontal = 1
 				format = "UPPER_LEFT"
 			}
@@ -150,7 +155,7 @@ guiTypes = {
 			position = { x = 16 y = 626 }
 			text = "PUSSR_score_footer"
 			font = "hoi_16mbs"
-			maxWidth = 1108
+			maxWidth = 1138
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
@@ -161,7 +166,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "PUSSR_score_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 1096 height = 28 }
+		size = { width = 1126 height = 28 }
 		iconType = {
 			name = "PUSSR_score_row_flag"
 			position = { x = 8 y = 5 }
