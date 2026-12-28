@@ -57,6 +57,20 @@ PUSSR_ci_support_dynamic_modifier = {
 }
 
 ###############################################################################
+# "Communist Influence" (28.12.2026): on the countries while the manifest "Communist Hegemony" is far enough
+# (PUSSR_hegemony_influence_effect), on the communist ones too: a guard against a change of ideology. Gone when the
+# Soviet Union leads no faction (also when it is no more, so the weekly pass of its on_actions does not run)
+###############################################################################
+PUSSR_ci_hegemony_influence = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { is_faction_leader = no } }
+
+	icon = GFX_idea_PUSSR_soviet_influence
+
+	communism_drift = PUSSR_ci_heg_drift
+}
+
+###############################################################################
 # The modifier "Comecon" (the design document, 7-9): one variant for an independent country, another for a subject of
 # the Soviet Union; PUSSR_comecon_refresh_effect swaps them when the status changes (also every week)
 ###############################################################################

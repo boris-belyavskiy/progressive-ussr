@@ -3115,6 +3115,21 @@ focus = {
 		hidden_effect = {
 			PUSSR_comintern_spirit_effect = yes
 		}
+		# 28.12.2026: the alliance takes the manifest "Communist Hegemony" (the line of the game in the tooltip), the
+		# count of its bar and what follows from it at once
+		if = {
+			limit = {
+				has_dlc = "No Compromise, No Surrender"
+				is_faction_leader = yes
+			}
+			set_faction_manifest = PUSSR_manifest_communist_hegemony
+		}
+		hidden_effect = {
+			if = {
+				limit = { is_faction_leader = yes }
+				PUSSR_hegemony_set_effect = yes
+			}
+		}
 	}
 }
 

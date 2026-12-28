@@ -20,6 +20,7 @@ _dev/README.md. This module only copies, for every slot, what is the same for al
 The texts of the copies and of the blocks are in PUSSR_loc_diplomacy.py (it reads SLOTS and the names of the decisions from
 here). The slot of the revision of the security system is hand-written (it exists once).
 """
+import glob
 import os
 import re
 
@@ -52,6 +53,41 @@ HEAD = ('# =====================================================================
 
 def slots_of(kind):
     return [s for s in SLOTS if s[1] == kind]
+
+
+# The manifest "Communist Hegemony" (28.12.2026): the opinion of the countries about the Soviet Union goes from +1 to
+# HEG_OPINION_MAX with the share of the victory points held by the communists - a modifier for every value (an opinion
+# modifier takes a number only)
+HEG_OPINION_MAX = 50
+
+
+def gen_opinion_modifiers():
+    out = [HEAD, 'opinion_modifiers = {']
+    out += [f'\tPUSSR_ci_hegemony_opinion_{n} = {{\n\t\tvalue = {n}\n\t}}' for n in range(1, HEG_OPINION_MAX + 1)]
+    return '\n'.join(out) + '\n}\n'
+
+
+def gen_vp_effects(game):
+    """The victory points of every state of the game as a variable of the state: the game has no variable or trigger
+    that reads them. From history/states of the installed version; the points that a focus or an event adds later in a
+    game are not seen."""
+    block = re.compile(r'(?<![a-z_])victory_points\s*=\s*\{\s*(\d+)\s+([\d.]+)\s*\}')
+    states = {}
+    for p in glob.glob(os.path.join(game, 'history', 'states', '*.txt')):
+        with open(p, encoding='utf-8-sig', errors='replace') as fh:
+            t = re.sub(r'#.*', '', fh.read())
+        found = block.findall(t)
+        if len(found) != len(re.findall(r'(?<![a-z_])victory_points\s*=\s*\{', t)):
+            raise SystemExit(f'{os.path.basename(p)}: a victory_points block that PUSSR_diplomacy.py cannot read')
+        points = {province: float(value) for province, value in found}  # the same province twice: the later one
+        if points:
+            states[int(re.search(r'\bid\s*=\s*(\d+)', t).group(1))] = sum(points.values())
+    if len(states) < 300:
+        raise SystemExit(f'PUSSR_diplomacy.py: victory points found in {len(states)} states only')
+    out = [HEAD, '# Any scope: the victory points of the states (the manifest "Communist Hegemony")',
+           'PUSSR_vp_init_effect = {']
+    out += [f'\t{i} = {{ set_variable = {{ PUSSR_vp = {v:g} }} }}' for i, v in sorted(states.items())]
+    return '\n'.join(out) + '\n}\n', len(states), sum(states.values())
 
 
 def blocks_of(key, kind):

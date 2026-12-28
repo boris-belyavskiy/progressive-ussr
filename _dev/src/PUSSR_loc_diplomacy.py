@@ -1040,6 +1040,37 @@ SECTIONS = [
         ('PUSSR_comintern_opinion', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_ci_refused_opinion', 'Отказ от предложения СССР', 'Refused a Soviet offer'),
     ]),
+    ('The manifest "Communist Hegemony"', [
+        ('PUSSR_manifest_communist_hegemony_name', 'Коммунистическая гегемония', 'Communist Hegemony'),
+        ('PUSSR_manifest_communist_hegemony_desc',
+         'Судьбу мира решают не числом флагов, а весом стран, которые их поднимают. Чем больше крупных городов и '
+         'промышленных центров в руках коммунистов, тем внимательнее нас слушают все остальные.',
+         'The fate of the world is decided not by the number of flags but by the weight of the nations that raise '
+         'them. The more great cities and industrial centres the communists hold, the more closely everyone else '
+         'listens to us.'),
+        ('PUSSR_ci_heg_completed_tt', 'Победные очки под контролем коммунистов',
+         'Victory points under communist control'),
+        ('PUSSR_ci_heg_total_tt', 'Победные очки всего мира', 'Victory points of the whole world'),
+        ('PUSSR_heg_opinion', 'Авторитет', 'Authority'),
+        ('PUSSR_heg_guarantees', 'Гарантии', 'Guarantees'),
+        ('PUSSR_heg_neutrals', 'Влияние на нейтралов', 'Influence on the Neutral'),
+        ('PUSSR_heg_all', 'Влияние на весь мир', 'Influence on the World'),
+        ('PUSSR_heg_opinion_tt', 'Мнение всех стран о нас: от §G+1§! до §G+50§!, по доле победных очков',
+         "Every country's opinion of us: from §G+1§! to §G+50§!, with the share of victory points"),
+        ('PUSSR_heg_communists_tt',
+         'Коммунистические страны получают §Y«Коммунистическое влияние»§!: поддержка коммунизма §G+0,2§! в день',
+         'Communist countries get §YCommunist Influence§!: communism support §G+0.2§! a day'),
+        ('PUSSR_heg_neutrals_tt',
+         'Нейтральные страны получают §Y«Коммунистическое влияние»§!: поддержка коммунизма §G+0,1§! в день',
+         'Neutral countries get §YCommunist Influence§!: communism support §G+0.1§! a day'),
+        ('PUSSR_heg_all_tt',
+         '§Y«Коммунистическое влияние»§! получают и фашистские, и демократические страны (§G+0,1§! в день), у '
+         'нейтральных оно растёт до §G+0,2§!',
+         'Fascist and democratic countries get §YCommunist Influence§! too (§G+0.1§! a day); in neutral countries it '
+         'rises to §G+0.2§!'),
+        ('PUSSR_ci_hegemony_influence', 'Коммунистическое влияние', 'Communist Influence'),
+    ] + [(f'PUSSR_ci_hegemony_opinion_{_n}', '$PUSSR_manifest_communist_hegemony_name$',
+          '$PUSSR_manifest_communist_hegemony_name$') for _n in range(1, 51)]),
 ]
 
 

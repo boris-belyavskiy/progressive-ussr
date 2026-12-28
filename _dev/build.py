@@ -2589,6 +2589,9 @@ def main():
     own['common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt'] = DP.gen_categories()
     own['common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt'] = DP.gen_scripted_gui()
     own['common/scripted_effects/PUSSR_diplomacy_generated_effects.txt'] = DP.gen_effects()
+    # the manifest "Communist Hegemony": the victory points of the states and the opinion modifiers +1...+50
+    own['common/scripted_effects/PUSSR_diplomacy_vp_generated_effects.txt'], vp_states, vp_total = DP.gen_vp_effects(a.game)
+    own['common/opinion_modifiers/PUSSR_diplomacy_generated_opinion_modifiers.txt'] = DP.gen_opinion_modifiers()
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)
         parse(read(os.path.join(MOD, rel)))
@@ -2610,6 +2613,7 @@ def main():
     print(f'Our focus tree: the root in column {tree_x}, the window of continuous focuses at {CONT_POS}')
     print(f'Zones: {n_states} states, total weight {total}: ' +
           ', '.join(f'{z} {len(Z.ZONES[z])}x{Z.ZONE_RULES[z][0]}' for z in ZONE_ORDER))
+    print(f'Victory points: {vp_total:g} in {vp_states} states')
 
 
 if __name__ == '__main__':

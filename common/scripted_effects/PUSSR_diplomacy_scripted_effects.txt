@@ -86,6 +86,155 @@ PUSSR_comintern_opinion_effect = {
 	}
 }
 
+###############################################################################
+# The manifest "Communist Hegemony" after focus 107 (the author, 28.12.2026). The share of the victory points of the
+# states that the communists control; with it the opinion of every country about us (+1...+50), the guarantees from 25%
+# (the manifest itself, common/factions/goals) and "Communist Influence" from 50% and 75%. All of it while the Soviet
+# Union leads a faction. The manifest needs "No Compromise, No Surrender", the rest works without it.
+###############################################################################
+
+# The alliance takes the manifest (focus 107; the day after for a game in progress or a new faction of a civil war)
+PUSSR_hegemony_set_effect = {
+	set_country_flag = PUSSR_ci_heg_manifest
+	PUSSR_hegemony_refresh_effect = yes
+	if = {
+		limit = { has_dlc = "No Compromise, No Surrender" }
+		set_faction_manifest = PUSSR_manifest_communist_hegemony
+	}
+}
+
+PUSSR_hegemony_daily_effect = {
+	if = {
+		limit = {
+			is_faction_leader = yes
+			NOT = { has_country_flag = PUSSR_ci_heg_manifest }
+		}
+		PUSSR_hegemony_set_effect = yes
+	}
+	else_if = {
+		limit = {
+			is_faction_leader = no
+			has_country_flag = PUSSR_ci_heg_manifest
+		}
+		clr_country_flag = PUSSR_ci_heg_manifest
+		PUSSR_hegemony_refresh_effect = yes
+	}
+}
+
+# Every week: the count of the victory points and what follows from the share
+PUSSR_hegemony_refresh_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = PUSSR_vp_ready } }
+		PUSSR_vp_init_effect = yes
+		set_global_flag = PUSSR_vp_ready
+	}
+	set_variable = { global.PUSSR_vp_all = 0 }
+	set_variable = { global.PUSSR_vp_red = 0 }
+	every_state = {
+		limit = { check_variable = { PUSSR_vp > 0 } }
+		add_to_variable = { global.PUSSR_vp_all = PUSSR_vp }
+		if = {
+			limit = { controller = { has_government = communism } }
+			add_to_variable = { global.PUSSR_vp_red = PUSSR_vp }
+		}
+	}
+	set_variable = { PUSSR_ci_heg_share = 0 }
+	set_variable = { PUSSR_ci_heg_op_now = 0 }
+	if = {
+		limit = {
+			is_faction_leader = yes
+			check_variable = { global.PUSSR_vp_all > 0 }
+		}
+		set_variable = { PUSSR_ci_heg_share = global.PUSSR_vp_red }
+		divide_variable = { PUSSR_ci_heg_share = global.PUSSR_vp_all }
+		set_variable = { PUSSR_ci_heg_op_now = PUSSR_ci_heg_share }
+		multiply_variable = { PUSSR_ci_heg_op_now = 50 }
+		round_variable = PUSSR_ci_heg_op_now
+		clamp_variable = {
+			var = PUSSR_ci_heg_op_now
+			min = 1
+			max = 50
+		}
+	}
+	PUSSR_hegemony_opinion_effect = yes
+	PUSSR_hegemony_influence_effect = yes
+}
+
+# Every country holds one opinion modifier at most: PUSSR_ci_heg_op of the country is its number
+PUSSR_hegemony_opinion_effect = {
+	every_other_country = {
+		limit = { NOT = { check_variable = { PUSSR_ci_heg_op = SOV.PUSSR_ci_heg_op_now } } }
+		if = {
+			limit = { check_variable = { PUSSR_ci_heg_op > 0 } }
+			meta_effect = {
+				text = {
+					remove_opinion_modifier = { target = SOV modifier = PUSSR_ci_hegemony_opinion_[N] }
+				}
+				N = "[?PUSSR_ci_heg_op|0]"
+			}
+		}
+		set_variable = { PUSSR_ci_heg_op = SOV.PUSSR_ci_heg_op_now }
+		if = {
+			limit = { check_variable = { PUSSR_ci_heg_op > 0 } }
+			meta_effect = {
+				text = {
+					add_opinion_modifier = { target = SOV modifier = PUSSR_ci_hegemony_opinion_[N] }
+				}
+				N = "[?PUSSR_ci_heg_op|0]"
+			}
+		}
+	}
+}
+
+# "Communist Influence": communist countries, the Soviet Union too, from 25% of the share (+0.2 a day, the guard of
+# their ideology); neutral countries from 50% (+0.1) and from 75% (+0.2); fascist and democratic ones from 75% (+0.1)
+PUSSR_hegemony_influence_effect = {
+	every_country = {
+		set_temp_variable = { t_drift = 0 }
+		if = {
+			limit = {
+				has_government = communism
+				check_variable = { var = SOV.PUSSR_ci_heg_share value = 0.25 compare = greater_than_or_equals }
+			}
+			set_temp_variable = { t_drift = 0.2 }
+		}
+		else_if = {
+			limit = { has_government = neutrality }
+			if = {
+				limit = { check_variable = { var = SOV.PUSSR_ci_heg_share value = 0.75 compare = greater_than_or_equals } }
+				set_temp_variable = { t_drift = 0.2 }
+			}
+			else_if = {
+				limit = { check_variable = { var = SOV.PUSSR_ci_heg_share value = 0.5 compare = greater_than_or_equals } }
+				set_temp_variable = { t_drift = 0.1 }
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_government = democratic
+					has_government = fascism
+				}
+				check_variable = { var = SOV.PUSSR_ci_heg_share value = 0.75 compare = greater_than_or_equals }
+			}
+			set_temp_variable = { t_drift = 0.1 }
+		}
+		if = {
+			limit = { check_variable = { t_drift > 0 } }
+			set_variable = { PUSSR_ci_heg_drift = t_drift }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } }
+				add_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence }
+			}
+			force_update_dynamic_modifier = yes
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } }
+			remove_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence }
+		}
+	}
+}
+
 # Focus 114 "Integrate Mongolia": the law "Socialist Economy" goes to Mongolia only if the Soviet Union has it when the
 # focus is done (the design document, 18e; "Soviet economy" is our law, Boris, 7 December)
 PUSSR_integrate_mongolia_effect = {
@@ -205,6 +354,7 @@ PUSSR_civil_war_keep_faction_effect = {
 		if = {
 			limit = { is_in_faction = no }
 			create_faction_from_template = faction_template_comintern
+			clr_country_flag = PUSSR_ci_heg_manifest # the template brings the manifest of the game: ours again tomorrow
 		}
 		else_if = {
 			limit = { is_faction_leader = no }
@@ -223,6 +373,7 @@ PUSSR_ci_retry_allies_effect = {
 	if = {
 		limit = { is_in_faction = no }
 		create_faction_from_template = faction_template_comintern
+		clr_country_flag = PUSSR_ci_heg_manifest
 	}
 	if = {
 		limit = { is_faction_leader = yes }
