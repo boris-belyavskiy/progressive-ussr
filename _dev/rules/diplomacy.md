@@ -135,3 +135,4 @@
   `industrial_capacity_dockyard` (`PUSSR_ci_yards_out`), счёт — `PUSSR_ci_yards_given` / `_now`.
 - Правило альянса о политвласти — только переключатель (`common/factions/rules`), десятую часть `political_power_daily`
   переводит `PUSSR_ci_pp_share_effect` каждый день (прогон AJ, 28.12.2026).
+- Корабли скрипт видит только по классу: `num_ships_with_type@<корпус>` = 0, `has_navy_size` принимает лишь архетипы (прогон AJ, 28.12.2026, Н-40). Самолёты по архетипу шасси читаются точно (`num_deployed_planes_with_type@`). Имена, которые читаются переменной, объявляются в `common/synchronized_dynamic_tokens/PUSSR_tokens.txt` (генерирует `build.py`).
