@@ -1412,7 +1412,7 @@
  PUSSR_score_col_air:0 "Luftwaffe"
  PUSSR_score_col_total_tt:0 "Summe der sechs Spalten. Danach zählt das Manifest §Y$PUSSR_manifest_communist_hegemony_name$§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_people_tt:0 "Bevölkerung unter Kontrolle: §Y1§! Punkt je Million\n$PUSSR_score_sort_tt$"
- PUSSR_score_col_res_tt:0 "Förderung eigener Regionen, je 10: Stahl und Kohle §Y1§!, Aluminium, Wolfram, Chrom §Y2§!, Öl und Kautschuk §Y3§!; alles × §Y0,8§!\n$PUSSR_score_sort_tt$"
+ PUSSR_score_col_res_tt:0 "Förderung eigener Regionen, je 10: Stahl und Kohle §Y1§!, Aluminium, Wolfram, Chrom §Y2§!, Öl und Kautschuk §Y3§!; alles × §Y0,5§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_ind_tt:0 "Zivile Fabriken × §Y2§!, Rüstungsfabriken, Werften, Reaktoren × §Y1§!, kommerzielle Reaktoren × §Y2§!; alles × §Y0,7§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_army_tt:0 "Soldaten in Divisionen (Tsd.) × Ausrüstungsgrad (§Y0,5§! bis §Y1,25§! mit Lager) plus Punkte der Ausrüstung; alles × §Y0,1§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_navy_tt:0 "Zerstörer und U-Boot §Y1§!, Kreuzer §Y3§! und §Y5§!, Schlachtkreuzer §Y7§!, Schlachtschiff §Y10§!, Träger §Y15§!, Versorger §Y0,25§!; alles × §Y0,7§!\n$PUSSR_score_sort_tt$"

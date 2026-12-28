@@ -1078,9 +1078,9 @@ SECTIONS = [
          'People under control: §Y1§! point for a million\n$PUSSR_score_sort_tt$'),
         ('PUSSR_score_col_res_tt',
          'Добыча в своих регионах, за 10 единиц: сталь и уголь §Y1§!, алюминий, вольфрам и хром §Y2§!, нефть и '
-         'каучук §Y3§!; всё × §Y0,8§!\n$PUSSR_score_sort_tt$',
+         'каучук §Y3§!; всё × §Y0,5§!\n$PUSSR_score_sort_tt$',
          'Output of our own states, for 10 units: steel and coal §Y1§!, aluminium, tungsten and chromium §Y2§!, oil and '
-         'rubber §Y3§!; all × §Y0.8§!\n$PUSSR_score_sort_tt$'),
+         'rubber §Y3§!; all × §Y0.5§!\n$PUSSR_score_sort_tt$'),
         ('PUSSR_score_col_ind_tt',
          'Фабрики × §Y2§!, военные заводы, верфи и реакторы × §Y1§!, коммерческие реакторы × §Y2§!; всё × §Y0,7§!\n'
          '$PUSSR_score_sort_tt$',

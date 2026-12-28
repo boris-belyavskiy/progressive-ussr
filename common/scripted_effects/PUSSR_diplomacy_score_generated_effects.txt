@@ -41,7 +41,7 @@ PUSSR_score_count_effect = {
 		set_temp_variable = { t_part = resource@rubber }
 		multiply_temp_variable = { t_part = 3 }
 		add_to_temp_variable = { t_res = t_part }
-		multiply_temp_variable = { t_res = 0.08 }
+		multiply_temp_variable = { t_res = 0.05 }
 		set_temp_variable = { t_ind = 0 }
 		set_temp_variable = { t_part = building_level@industrial_complex }
 		multiply_temp_variable = { t_part = 2 }

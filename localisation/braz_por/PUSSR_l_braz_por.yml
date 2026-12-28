@@ -1412,7 +1412,7 @@
  PUSSR_score_col_air:0 "Aviação"
  PUSSR_score_col_total_tt:0 "Soma das seis colunas. O manifesto §Y$PUSSR_manifest_communist_hegemony_name$§! é contado por ela\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_people_tt:0 "População controlada: §Y1§! ponto por milhão\n$PUSSR_score_sort_tt$"
- PUSSR_score_col_res_tt:0 "Produção das nossas regiões, por 10: aço e carvão §Y1§!, alumínio, tungstênio e cromo §Y2§!, petróleo e borracha §Y3§!; × §Y0,8§!\n$PUSSR_score_sort_tt$"
+ PUSSR_score_col_res_tt:0 "Produção das nossas regiões, por 10: aço e carvão §Y1§!, alumínio, tungstênio e cromo §Y2§!, petróleo e borracha §Y3§!; × §Y0,5§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_ind_tt:0 "Fábricas civis × §Y2§!, militares, estaleiros e reatores × §Y1§!, reatores comerciais × §Y2§!; × §Y0,7§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_army_tt:0 "Soldados em divisões (mil) × equipamento (de §Y0,5§! a §Y1,25§! com estoque) mais os pontos do material; × §Y0,1§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_navy_tt:0 "Contratorpedeiro e submarino §Y1§!, cruzadores §Y3§! e §Y5§!, de batalha §Y7§!, encouraçado §Y10§!, porta-aviões §Y15§!, apoio §Y0,25§!; × §Y0,7§!\n$PUSSR_score_sort_tt$"

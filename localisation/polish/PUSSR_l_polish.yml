@@ -1412,7 +1412,7 @@
  PUSSR_score_col_air:0 "Lotnictwo"
  PUSSR_score_col_total_tt:0 "Suma sześciu kolumn. Według niej liczony jest manifest §Y$PUSSR_manifest_communist_hegemony_name$§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_people_tt:0 "Ludność pod kontrolą: §Y1§! punkt za milion\n$PUSSR_score_sort_tt$"
- PUSSR_score_col_res_tt:0 "Wydobycie własnych regionów, za 10: stal i węgiel §Y1§!, aluminium, wolfram i chrom §Y2§!, ropa i kauczuk §Y3§!; × §Y0,8§!\n$PUSSR_score_sort_tt$"
+ PUSSR_score_col_res_tt:0 "Wydobycie własnych regionów, za 10: stal i węgiel §Y1§!, aluminium, wolfram i chrom §Y2§!, ropa i kauczuk §Y3§!; × §Y0,5§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_ind_tt:0 "Fabryki cywilne × §Y2§!, wojskowe, stocznie i reaktory × §Y1§!, reaktory komercyjne × §Y2§!; × §Y0,7§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_army_tt:0 "Żołnierze w dywizjach (tys.) × wyposażenie (od §Y0,5§! do §Y1,25§! z zapasem) plus punkty sprzętu; × §Y0,1§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_navy_tt:0 "Niszczyciel i okręt podwodny §Y1§!, krążowniki §Y3§! i §Y5§!, liniowy §Y7§!, pancernik §Y10§!, lotniskowiec §Y15§!, wsparcie §Y0,25§!; × §Y0,7§!\n$PUSSR_score_sort_tt$"

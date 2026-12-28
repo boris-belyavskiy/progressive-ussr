@@ -1412,7 +1412,7 @@
  PUSSR_score_col_air:0 "Air Force"
  PUSSR_score_col_total_tt:0 "The sum of the six columns. The manifest §Y$PUSSR_manifest_communist_hegemony_name$§! is counted by it\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_people_tt:0 "People under control: §Y1§! point for a million\n$PUSSR_score_sort_tt$"
- PUSSR_score_col_res_tt:0 "Output of our own states, for 10 units: steel and coal §Y1§!, aluminium, tungsten and chromium §Y2§!, oil and rubber §Y3§!; all × §Y0.8§!\n$PUSSR_score_sort_tt$"
+ PUSSR_score_col_res_tt:0 "Output of our own states, for 10 units: steel and coal §Y1§!, aluminium, tungsten and chromium §Y2§!, oil and rubber §Y3§!; all × §Y0.5§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_ind_tt:0 "Civilian factories × §Y2§!, military factories, dockyards and reactors × §Y1§!, commercial reactors × §Y2§!; all × §Y0.7§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_army_tt:0 "Men in the divisions (thousands) × how well they are armed (from §Y0.5§! to §Y1.25§! with the stockpile) plus the points of the equipment; all × §Y0.1§!\n$PUSSR_score_sort_tt$"
  PUSSR_score_col_navy_tt:0 "Destroyer and submarine §Y1§!, cruisers §Y3§! and §Y5§!, battlecruiser §Y7§!, battleship §Y10§!, carrier §Y15§!, support ships §Y0.25§!; all × §Y0.7§!\n$PUSSR_score_sort_tt$"

@@ -1192,8 +1192,8 @@
   "text": "Bevölkerung unter Kontrolle: §Y1§! Punkt je Million\n$PUSSR_score_sort_tt$"
  },
  "PUSSR_score_col_res_tt": {
-  "src": "ac47089169",
-  "text": "Förderung eigener Regionen, je 10: Stahl und Kohle §Y1§!, Aluminium, Wolfram, Chrom §Y2§!, Öl und Kautschuk §Y3§!; alles × §Y0,8§!\n$PUSSR_score_sort_tt$"
+  "src": "0028d47921",
+  "text": "Förderung eigener Regionen, je 10: Stahl und Kohle §Y1§!, Aluminium, Wolfram, Chrom §Y2§!, Öl und Kautschuk §Y3§!; alles × §Y0,5§!\n$PUSSR_score_sort_tt$"
  },
  "PUSSR_score_col_ind_tt": {
   "src": "3d68520c50",

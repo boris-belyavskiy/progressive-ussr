@@ -21,7 +21,7 @@ HEAD = ('# =====================================================================
         '# =====================================================================\n')
 
 # ---------------------------------------------------------------- the weights of the six scales (the author)
-SCORE_WEIGHTS = {'people': 1.0, 'res': 0.8, 'ind': 0.7, 'army': 0.1, 'navy': 0.7, 'air': 0.08}
+SCORE_WEIGHTS = {'people': 1.0, 'res': 0.5, 'ind': 0.7, 'army': 0.1, 'navy': 0.7, 'air': 0.08}
 
 # ---------------------------------------------------------------- the inside of the scales
 PEOPLE_PER_POINT = 1000  # thousand people: a point for a million under control
