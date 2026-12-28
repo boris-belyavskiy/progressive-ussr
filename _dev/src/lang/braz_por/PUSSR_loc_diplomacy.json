@@ -268,8 +268,16 @@
   "text": "Os povos que vivem na União devem se tornar cidadãos de pleno direito, e não súditos. Abriremos para eles o caminho para as escolas soviéticas, as fábricas e os órgãos de poder, e cada território que adotar o modo de vida soviético entrará na família única de povos."
  },
  "PUSSR_ci_family_tt": {
-  "src": "249693e0af",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+  "src": "cdf6ee3402",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+ },
+ "PUSSR_ci_family_subjects": {
+  "src": "0cfc74ca3d",
+  "text": "Súditos no §YCOMECON§! nos dão mais §G+10%§! de mão de obra e §G50%§! dos estaleiros"
+ },
+ "PUSSR_comecon_subject_line_on": {
+  "src": "a2b4d65491",
+  "text": "Mão de obra para a URSS: §G+10%§!\nEstaleiros para a URSS: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",
@@ -1106,6 +1114,58 @@
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
   "text": "Proposta da URSS recusada"
+ },
+ "PUSSR_manifest_communist_hegemony_name": {
+  "src": "0e3ea5e56a",
+  "text": "Hegemonia Comunista"
+ },
+ "PUSSR_manifest_communist_hegemony_desc": {
+  "src": "8b4de6bf69",
+  "text": "O destino do mundo não se decide pelo número de bandeiras, mas pelo peso dos países que as erguem. Quanto mais grandes cidades e centros industriais os comunistas controlam, mais atentamente os outros nos ouvem."
+ },
+ "PUSSR_ci_heg_completed_tt": {
+  "src": "d1ae66fab8",
+  "text": "Pontos de vitória sob controle comunista"
+ },
+ "PUSSR_ci_heg_total_tt": {
+  "src": "3f8efdc8ef",
+  "text": "Pontos de vitória do mundo inteiro"
+ },
+ "PUSSR_heg_opinion": {
+  "src": "4ab18d88bc",
+  "text": "Autoridade"
+ },
+ "PUSSR_heg_guarantees": {
+  "src": "6867aef7a4",
+  "text": "Garantias e coesão"
+ },
+ "PUSSR_heg_neutrals": {
+  "src": "be22d99dab",
+  "text": "Influência nos neutros"
+ },
+ "PUSSR_heg_all": {
+  "src": "866beced24",
+  "text": "Influência no mundo"
+ },
+ "PUSSR_heg_opinion_tt": {
+  "src": "b831416baa",
+  "text": "Opinião de todos os países sobre nós: de §G+1§! a §G+50§!, conforme os pontos de vitória"
+ },
+ "PUSSR_heg_communists_tt": {
+  "src": "8311bd38ab",
+  "text": "Países comunistas recebem §Y\"Influência Comunista\"§!: apoio ao comunismo §G+0,2§! por dia"
+ },
+ "PUSSR_heg_neutrals_tt": {
+  "src": "b5304cdea1",
+  "text": "Países neutros recebem §Y\"Influência Comunista\"§!: apoio ao comunismo §G+0,1§! por dia"
+ },
+ "PUSSR_heg_all_tt": {
+  "src": "71178e5043",
+  "text": "Países fascistas e democráticos também recebem §Y\"Influência Comunista\"§! (§G+0,1§! por dia); nos neutros ela sobe para §G+0,2§!"
+ },
+ "PUSSR_ci_hegemony_influence": {
+  "src": "8b797c75aa",
+  "text": "Influência Comunista"
  },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",

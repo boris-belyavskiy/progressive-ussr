@@ -268,8 +268,16 @@
   "text": "Los pueblos que viven en la Unión deben convertirse en ciudadanos de pleno derecho, no en súbditos. Les abriremos el camino a las escuelas, las fábricas y los órganos de poder soviéticos, y cada tierra que adopte el modo de vida soviético entrará en una sola familia de pueblos."
  },
  "PUSSR_ci_family_tt": {
-  "src": "249693e0af",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+  "src": "cdf6ee3402",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+ },
+ "PUSSR_ci_family_subjects": {
+  "src": "0cfc74ca3d",
+  "text": "Los súbditos del §YCAME§! nos dan un §G+10%§! más de mano de obra y el §G50%§! de sus astilleros"
+ },
+ "PUSSR_comecon_subject_line_on": {
+  "src": "a2b4d65491",
+  "text": "Mano de obra para la URSS: §G+10%§!\nAstilleros para la URSS: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",
@@ -1106,6 +1114,58 @@
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
   "text": "Oferta de la URSS rechazada"
+ },
+ "PUSSR_manifest_communist_hegemony_name": {
+  "src": "0e3ea5e56a",
+  "text": "Hegemonía comunista"
+ },
+ "PUSSR_manifest_communist_hegemony_desc": {
+  "src": "8b4de6bf69",
+  "text": "El destino del mundo no lo decide el número de banderas, sino el peso de los países que las alzan. Cuantas más grandes ciudades y centros industriales tengan los comunistas, más atentos nos escuchan los demás."
+ },
+ "PUSSR_ci_heg_completed_tt": {
+  "src": "d1ae66fab8",
+  "text": "Puntos de victoria bajo control comunista"
+ },
+ "PUSSR_ci_heg_total_tt": {
+  "src": "3f8efdc8ef",
+  "text": "Puntos de victoria de todo el mundo"
+ },
+ "PUSSR_heg_opinion": {
+  "src": "4ab18d88bc",
+  "text": "Autoridad"
+ },
+ "PUSSR_heg_guarantees": {
+  "src": "6867aef7a4",
+  "text": "Garantías y cohesión"
+ },
+ "PUSSR_heg_neutrals": {
+  "src": "be22d99dab",
+  "text": "Influencia en los neutrales"
+ },
+ "PUSSR_heg_all": {
+  "src": "866beced24",
+  "text": "Influencia en el mundo"
+ },
+ "PUSSR_heg_opinion_tt": {
+  "src": "b831416baa",
+  "text": "Opinión de todos los países sobre nosotros: de §G+1§! a §G+50§!, según los puntos de victoria"
+ },
+ "PUSSR_heg_communists_tt": {
+  "src": "8311bd38ab",
+  "text": "Los países comunistas reciben §Y«Influencia comunista»§!: apoyo al comunismo §G+0,2§! al día"
+ },
+ "PUSSR_heg_neutrals_tt": {
+  "src": "b5304cdea1",
+  "text": "Los países neutrales reciben §Y«Influencia comunista»§!: apoyo al comunismo §G+0,1§! al día"
+ },
+ "PUSSR_heg_all_tt": {
+  "src": "71178e5043",
+  "text": "Los países fascistas y democráticos también reciben §Y«Influencia comunista»§! (§G+0,1§! al día); en los neutrales sube a §G+0,2§!"
+ },
+ "PUSSR_ci_hegemony_influence": {
+  "src": "8b797c75aa",
+  "text": "Influencia comunista"
  },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",

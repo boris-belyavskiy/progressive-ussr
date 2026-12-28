@@ -268,8 +268,16 @@
   "text": "Die Völker, die in der Union leben, sollen vollwertige Bürger sein und keine Untertanen. Wir öffnen ihnen den Weg in die sowjetischen Schulen, in die Fabriken und in die Machtorgane, und jedes Gebiet, das die sowjetische Lebensweise angenommen hat, wird in die eine Familie der Völker eintreten."
  },
  "PUSSR_ci_family_tt": {
-  "src": "249693e0af",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+  "src": "cdf6ee3402",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+ },
+ "PUSSR_ci_family_subjects": {
+  "src": "0cfc74ca3d",
+  "text": "Untertanen im §YRGW§! geben uns §G+10%§! mehr Soldaten und §G50%§! der Werften"
+ },
+ "PUSSR_comecon_subject_line_on": {
+  "src": "a2b4d65491",
+  "text": "Soldaten für die UdSSR: §G+10%§!\nWerften für die UdSSR: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",
@@ -1106,6 +1114,58 @@
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
   "text": "Angebot der UdSSR abgelehnt"
+ },
+ "PUSSR_manifest_communist_hegemony_name": {
+  "src": "0e3ea5e56a",
+  "text": "Kommunistische Hegemonie"
+ },
+ "PUSSR_manifest_communist_hegemony_desc": {
+  "src": "8b4de6bf69",
+  "text": "Über das Schicksal der Welt entscheidet nicht die Zahl der Flaggen, sondern das Gewicht der Länder, die sie hissen. Je mehr große Städte und Industriezentren die Kommunisten halten, desto aufmerksamer hört man uns zu."
+ },
+ "PUSSR_ci_heg_completed_tt": {
+  "src": "d1ae66fab8",
+  "text": "Siegpunkte unter kommunistischer Kontrolle"
+ },
+ "PUSSR_ci_heg_total_tt": {
+  "src": "3f8efdc8ef",
+  "text": "Siegpunkte der ganzen Welt"
+ },
+ "PUSSR_heg_opinion": {
+  "src": "4ab18d88bc",
+  "text": "Autorität"
+ },
+ "PUSSR_heg_guarantees": {
+  "src": "6867aef7a4",
+  "text": "Garantien und Zusammenhalt"
+ },
+ "PUSSR_heg_neutrals": {
+  "src": "be22d99dab",
+  "text": "Einfluss auf Neutrale"
+ },
+ "PUSSR_heg_all": {
+  "src": "866beced24",
+  "text": "Einfluss auf die Welt"
+ },
+ "PUSSR_heg_opinion_tt": {
+  "src": "b831416baa",
+  "text": "Meinung aller Länder über uns: §G+1§! bis §G+50§!, nach Anteil der Siegpunkte"
+ },
+ "PUSSR_heg_communists_tt": {
+  "src": "8311bd38ab",
+  "text": "Kommunistische Länder erhalten §Y„Kommunistischen Einfluss“§!: Kommunismus §G+0,2§! pro Tag"
+ },
+ "PUSSR_heg_neutrals_tt": {
+  "src": "b5304cdea1",
+  "text": "Neutrale Länder erhalten §Y„Kommunistischen Einfluss“§!: Kommunismus §G+0,1§! pro Tag"
+ },
+ "PUSSR_heg_all_tt": {
+  "src": "71178e5043",
+  "text": "Auch faschistische und demokratische Länder erhalten §Y„Kommunistischen Einfluss“§! (§G+0,1§! pro Tag), bei neutralen steigt er auf §G+0,2§!"
+ },
+ "PUSSR_ci_hegemony_influence": {
+  "src": "8b797c75aa",
+  "text": "Kommunistischer Einfluss"
  },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",

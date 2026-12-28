@@ -104,8 +104,12 @@
   "text": "$PUSSR_solidarity_intro$\nKonsumgüterfabriken: §R+5%§!\nFabrikleistung: §G+5%§!\nSchiffswerft-Produktionsleistung: §G+5%§!"
  },
  "PUSSR_solidarity_press_tt": {
-  "src": "c87e8ea28e",
-  "text": "$PUSSR_solidarity_intro$\nZivilspionage an andere: §R+20%§!\nMinimale Kapitulationsgrenze: §G+10%§!\nRessourcenmangel-Malus: §G-10%§!"
+  "src": "1def239194",
+  "text": "$PUSSR_solidarity_intro$\nZivilspionage an andere: §R+20%§!\nMinimale Kapitulationsgrenze: §G+10%§!\nSoldaten der Untertanen: §G+25%§!\nUntertanen geben uns ein Viertel ihrer freien Soldaten, dann monatlich ein Viertel des Zuwachses."
+ },
+ "PUSSR_subject_manpower_line_on": {
+  "src": "e7c12f0654",
+  "text": "Soldaten der Untertanen: §G+25%§!\n"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "6399b40017",

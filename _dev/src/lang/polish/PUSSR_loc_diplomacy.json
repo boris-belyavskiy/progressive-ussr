@@ -268,8 +268,16 @@
   "text": "Ludy żyjące w Związku powinny stać się jego pełnoprawnymi obywatelami, a nie poddanymi. Otworzymy im drogę do radzieckich szkół, zakładów i organów władzy, a każda kraina, która przyjęła radziecki ład, wejdzie do jednej rodziny narodów."
  },
  "PUSSR_ci_family_tt": {
-  "src": "249693e0af",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!"
+  "src": "cdf6ee3402",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+ },
+ "PUSSR_ci_family_subjects": {
+  "src": "0cfc74ca3d",
+  "text": "Poddani w §YRWPG§! dają nam jeszcze §G+10%§! zasobów ludzkich i §G50%§! stoczni"
+ },
+ "PUSSR_comecon_subject_line_on": {
+  "src": "a2b4d65491",
+  "text": "Zasoby ludzkie dla ZSRR: §G+10%§!\nStocznie dla ZSRR: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",
@@ -1106,6 +1114,58 @@
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
   "text": "Odrzucenie propozycji ZSRR"
+ },
+ "PUSSR_manifest_communist_hegemony_name": {
+  "src": "0e3ea5e56a",
+  "text": "Komunistyczna hegemonia"
+ },
+ "PUSSR_manifest_communist_hegemony_desc": {
+  "src": "8b4de6bf69",
+  "text": "O losach świata decyduje nie liczba sztandarów, lecz waga państw, które je wznoszą. Im więcej wielkich miast i ośrodków przemysłowych trzymają komuniści, tym uważniej słuchają nas pozostali."
+ },
+ "PUSSR_ci_heg_completed_tt": {
+  "src": "d1ae66fab8",
+  "text": "Punkty zwycięstwa pod kontrolą komunistów"
+ },
+ "PUSSR_ci_heg_total_tt": {
+  "src": "3f8efdc8ef",
+  "text": "Punkty zwycięstwa całego świata"
+ },
+ "PUSSR_heg_opinion": {
+  "src": "4ab18d88bc",
+  "text": "Autorytet"
+ },
+ "PUSSR_heg_guarantees": {
+  "src": "6867aef7a4",
+  "text": "Gwarancje i spójność"
+ },
+ "PUSSR_heg_neutrals": {
+  "src": "be22d99dab",
+  "text": "Wpływ na neutralnych"
+ },
+ "PUSSR_heg_all": {
+  "src": "866beced24",
+  "text": "Wpływ na świat"
+ },
+ "PUSSR_heg_opinion_tt": {
+  "src": "b831416baa",
+  "text": "Opinia wszystkich państw o nas: od §G+1§! do §G+50§!, według udziału punktów zwycięstwa"
+ },
+ "PUSSR_heg_communists_tt": {
+  "src": "8311bd38ab",
+  "text": "Państwa komunistyczne otrzymują §Y„Komunistyczne wpływy”§!: poparcie komunizmu §G+0,2§! dziennie"
+ },
+ "PUSSR_heg_neutrals_tt": {
+  "src": "b5304cdea1",
+  "text": "Państwa neutralne otrzymują §Y„Komunistyczne wpływy”§!: poparcie komunizmu §G+0,1§! dziennie"
+ },
+ "PUSSR_heg_all_tt": {
+  "src": "71178e5043",
+  "text": "§Y„Komunistyczne wpływy”§! otrzymują też państwa faszystowskie i demokratyczne (§G+0,1§! dziennie), u neutralnych rosną do §G+0,2§!"
+ },
+ "PUSSR_ci_hegemony_influence": {
+  "src": "8b797c75aa",
+  "text": "Komunistyczne wpływy"
  },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",
