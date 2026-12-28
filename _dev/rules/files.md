@@ -87,8 +87,8 @@
   `common/decisions/PUSSR_diplomacy_generated_decisions.txt`, `common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt`,
   `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`, `interface/PUSSR_diplomacy_generated.gui`,
   `common/scripted_effects/PUSSR_diplomacy_generated_effects.txt` (списки и флаги значков народов, 18.12.2026).
-  `common/scripted_effects/PUSSR_diplomacy_vp_generated_effects.txt` (победные очки каждого региона из `history/states` игры
-  переменной `PUSSR_vp`) и `common/opinion_modifiers/PUSSR_diplomacy_generated_opinion_modifiers.txt` (мнение +1…+50) —
+  `common/scripted_effects/PUSSR_diplomacy_score_generated_effects.txt` (провинции каждого региона из `history/states` игры
+  и подсчёт счёта стран), `common/synchronized_dynamic_tokens/PUSSR_tokens.txt` (имена, читаемые переменной, для сетевой игры) и `common/opinion_modifiers/PUSSR_diplomacy_generated_opinion_modifiers.txt` (мнение +1…+50) —
   манифест «Коммунистическая гегемония» (28.12.2026).
 - Из `PUSSR_loc*.py`: оба файла `PUSSR_l_russian.yml` и `PUSSR_l_english.yml` в `localisation`.
 
