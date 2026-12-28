@@ -81,7 +81,7 @@ PUSSR_comintern_category = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# the slot of the revision: a neighbour or a country that can be reached by sea (15a)
+	# the slot of the revision: a neighbour (of ours, of our ally or subject) or a country that can be reached by sea (15a)
 	PUSSR_ci_pick_security = {
 		icon = generic_prepare_civil_war
 		allowed = { original_tag = SOV }

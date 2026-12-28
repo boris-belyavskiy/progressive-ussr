@@ -472,8 +472,8 @@
   "text": "Mostrar no mapa os países que podem ocupar um espaço de influência secreta (§Y25§! de poder político)"
  },
  "PUSSR_ci_pick_security_tt": {
-  "src": "2143615c17",
-  "text": "Mostrar no mapa os nossos vizinhos e os países que podem ser alcançados por mar (§Y25§! de poder político)"
+  "src": "12cd42f4f5",
+  "text": "Mostrar no mapa os nossos vizinhos, os vizinhos dos nossos aliados e súditos e os países que podem ser alcançados por mar (§Y25§! de poder político)"
  },
  "PUSSR_ci_picking_hint": {
   "src": "ef4fc3d157",

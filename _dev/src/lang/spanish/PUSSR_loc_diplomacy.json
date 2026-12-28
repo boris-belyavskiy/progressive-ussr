@@ -472,8 +472,8 @@
   "text": "Muestra en el mapa los países que se pueden asignar a un espacio de influencia encubierta (§Y25§! de poder político)"
  },
  "PUSSR_ci_pick_security_tt": {
-  "src": "2143615c17",
-  "text": "Muestra en el mapa los países vecinos y los que se pueden alcanzar por mar (§Y25§! de poder político)"
+  "src": "12cd42f4f5",
+  "text": "Muestra en el mapa los países vecinos, los vecinos de nuestros aliados y súbditos y los que se pueden alcanzar por mar (§Y25§! de poder político)"
  },
  "PUSSR_ci_picking_hint": {
   "src": "ef4fc3d157",

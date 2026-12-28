@@ -1208,7 +1208,7 @@
  PUSSR_ci_cancel_button:0 "Anuluj wybór"
  PUSSR_ci_pick_open_tt:0 "Pokaż na mapie państwa, które można umieścić w miejscu otwartego wpływu (§Y25§! siły politycznej)"
  PUSSR_ci_pick_covert_tt:0 "Pokaż na mapie państwa, które można umieścić w miejscu tajnego wpływu (§Y25§! siły politycznej)"
- PUSSR_ci_pick_security_tt:0 "Pokaż na mapie naszych sąsiadów i państwa, do których można dotrzeć morzem (§Y25§! siły politycznej)"
+ PUSSR_ci_pick_security_tt:0 "Pokaż na mapie naszych sąsiadów, sąsiadów naszych sojuszników i poddanych oraz państwa, do których można dotrzeć morzem (§Y25§! siły politycznej)"
  PUSSR_ci_picking_hint:0 "Kliknij na mapie ikonę na stolicy wybranego państwa."
  PUSSR_ci_flag_tt:0 "§Y[THIS.GetName]§!\nKliknij, aby usunąć państwo z miejsca"
  PUSSR_ci_yes_button:0 "Tak"

@@ -472,8 +472,8 @@
   "text": "Auf der Karte die Länder anzeigen, die einen Platz für Verdeckten Einfluss belegen können (§Y25§! Politische Macht)"
  },
  "PUSSR_ci_pick_security_tt": {
-  "src": "2143615c17",
-  "text": "Auf der Karte unsere Nachbarn und die auf dem Seeweg erreichbaren Länder anzeigen (§Y25§! Politische Macht)"
+  "src": "12cd42f4f5",
+  "text": "Auf der Karte unsere Nachbarn, die Nachbarn unserer Verbündeten und Untertanen sowie die auf dem Seeweg erreichbaren Länder anzeigen (§Y25§! Politische Macht)"
  },
  "PUSSR_ci_picking_hint": {
   "src": "ef4fc3d157",

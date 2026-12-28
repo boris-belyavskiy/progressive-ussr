@@ -1208,7 +1208,7 @@
  PUSSR_ci_cancel_button:0 "Cancel Selection"
  PUSSR_ci_pick_open_tt:0 "Show on the map the countries that can be placed in an Open Influence slot (§Y25§! political power)"
  PUSSR_ci_pick_covert_tt:0 "Show on the map the countries that can be placed in a Covert Influence slot (§Y25§! political power)"
- PUSSR_ci_pick_security_tt:0 "Show on the map our neighbors and the countries that can be reached by sea (§Y25§! political power)"
+ PUSSR_ci_pick_security_tt:0 "Show on the map our neighbors, the neighbors of our allies and subjects, and the countries that can be reached by sea (§Y25§! political power)"
  PUSSR_ci_picking_hint:0 "On the map, click the icon on the capital of the country you want."
  PUSSR_ci_flag_tt:0 "§Y[THIS.GetName]§!\nClick to remove the country from the slot"
  PUSSR_ci_yes_button:0 "Yes"

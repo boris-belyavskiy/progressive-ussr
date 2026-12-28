@@ -84,11 +84,18 @@ PUSSR_ci_country_busy_covert = {
 }
 
 # COUNTRY scope: the slot "Revision of the Security System" takes a neighbour of the Soviet Union or a country that
-# can be reached by sea (15a)
+# can be reached by sea (15a), and a neighbour of our ally or subject (the author, 27 December: Switzerland next to
+# our puppets). is_neighbor_of counts only the land the Soviet Union controls itself
 PUSSR_ci_security_target_ok = {
 	OR = {
 		is_neighbor_of = SOV
 		any_owned_state = { is_coastal = yes }
+		any_neighbor_country = {
+			OR = {
+				is_ally_with = SOV # the alliance, the subjects
+				PUSSR_ci_our_ally = yes # the allies thrown out for the time of the civil war
+			}
+		}
 	}
 }
 

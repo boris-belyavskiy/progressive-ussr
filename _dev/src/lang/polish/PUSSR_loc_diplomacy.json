@@ -472,8 +472,8 @@
   "text": "Pokaż na mapie państwa, które można umieścić w miejscu tajnego wpływu (§Y25§! siły politycznej)"
  },
  "PUSSR_ci_pick_security_tt": {
-  "src": "2143615c17",
-  "text": "Pokaż na mapie naszych sąsiadów i państwa, do których można dotrzeć morzem (§Y25§! siły politycznej)"
+  "src": "12cd42f4f5",
+  "text": "Pokaż na mapie naszych sąsiadów, sąsiadów naszych sojuszników i poddanych oraz państwa, do których można dotrzeć morzem (§Y25§! siły politycznej)"
  },
  "PUSSR_ci_picking_hint": {
   "src": "ef4fc3d157",

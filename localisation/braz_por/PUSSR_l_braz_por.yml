@@ -1208,7 +1208,7 @@
  PUSSR_ci_cancel_button:0 "Cancelar seleção"
  PUSSR_ci_pick_open_tt:0 "Mostrar no mapa os países que podem ocupar um espaço de influência aberta (§Y25§! de poder político)"
  PUSSR_ci_pick_covert_tt:0 "Mostrar no mapa os países que podem ocupar um espaço de influência secreta (§Y25§! de poder político)"
- PUSSR_ci_pick_security_tt:0 "Mostrar no mapa os nossos vizinhos e os países que podem ser alcançados por mar (§Y25§! de poder político)"
+ PUSSR_ci_pick_security_tt:0 "Mostrar no mapa os nossos vizinhos, os vizinhos dos nossos aliados e súditos e os países que podem ser alcançados por mar (§Y25§! de poder político)"
  PUSSR_ci_picking_hint:0 "Clique no mapa no ícone da capital do país desejado."
  PUSSR_ci_flag_tt:0 "§Y[THIS.GetName]§!\nClique para remover o país do espaço"
  PUSSR_ci_yes_button:0 "Sim"

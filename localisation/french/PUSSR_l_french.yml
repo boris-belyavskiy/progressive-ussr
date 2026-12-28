@@ -1208,7 +1208,7 @@
  PUSSR_ci_cancel_button:0 "Annuler le choix"
  PUSSR_ci_pick_open_tt:0 "Afficher sur la carte les pays qu'on peut placer dans un emplacement d'influence ouverte (§Y25§! de poids politique)"
  PUSSR_ci_pick_covert_tt:0 "Afficher sur la carte les pays qu'on peut placer dans un emplacement d'influence secrète (§Y25§! de poids politique)"
- PUSSR_ci_pick_security_tt:0 "Afficher sur la carte nos voisins et les pays accessibles par mer (§Y25§! de poids politique)"
+ PUSSR_ci_pick_security_tt:0 "Afficher sur la carte nos voisins, les voisins de nos alliés et de nos sujets, ainsi que les pays accessibles par mer (§Y25§! de poids politique)"
  PUSSR_ci_picking_hint:0 "Sur la carte, cliquez sur l'icône de la capitale du pays voulu."
  PUSSR_ci_flag_tt:0 "§Y[THIS.GetName]§!\nCliquez pour retirer le pays de l'emplacement"
  PUSSR_ci_yes_button:0 "Oui"

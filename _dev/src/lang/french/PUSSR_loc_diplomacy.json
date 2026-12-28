@@ -472,8 +472,8 @@
   "text": "Afficher sur la carte les pays qu'on peut placer dans un emplacement d'influence secrète (§Y25§! de poids politique)"
  },
  "PUSSR_ci_pick_security_tt": {
-  "src": "2143615c17",
-  "text": "Afficher sur la carte nos voisins et les pays accessibles par mer (§Y25§! de poids politique)"
+  "src": "12cd42f4f5",
+  "text": "Afficher sur la carte nos voisins, les voisins de nos alliés et de nos sujets, ainsi que les pays accessibles par mer (§Y25§! de poids politique)"
  },
  "PUSSR_ci_picking_hint": {
   "src": "ef4fc3d157",

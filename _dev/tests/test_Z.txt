@@ -1118,6 +1118,27 @@ on_actions = {
 				else = {
 					log = "PUSSRTEST ERROR bases: Finland accepted and joined the Union: NOT true"
 				}
+				# the slot of the revision takes a neighbour of our subject: Switzerland once Austria is our puppet
+				if = {
+					limit = {
+						country_exists = AUS
+						SWI = { PUSSR_ci_security_target_ok = no }
+					}
+					SOV = { puppet = AUS }
+					if = {
+						limit = {
+							SWI = { PUSSR_ci_security_target_ok = yes }
+							PAR = { PUSSR_ci_security_target_ok = no }
+						}
+						log = "PUSSRTEST Z ok: revision: a neighbour of our puppet can be chosen, a far landlocked country cannot"
+					}
+					else = {
+						log = "PUSSRTEST ERROR revision: a neighbour of our puppet can be chosen, a far landlocked country cannot: NOT true"
+					}
+				}
+				else = {
+					log = "PUSSRTEST ERROR revision: Switzerland is closed before the puppet, Austria exists: NOT true"
+				}
 				log = "PUSSRTEST Z done"
 			}
 		}

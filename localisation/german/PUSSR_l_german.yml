@@ -1208,7 +1208,7 @@
  PUSSR_ci_cancel_button:0 "Auswahl aufheben"
  PUSSR_ci_pick_open_tt:0 "Auf der Karte die Länder anzeigen, die einen Platz für Offenen Einfluss belegen können (§Y25§! Politische Macht)"
  PUSSR_ci_pick_covert_tt:0 "Auf der Karte die Länder anzeigen, die einen Platz für Verdeckten Einfluss belegen können (§Y25§! Politische Macht)"
- PUSSR_ci_pick_security_tt:0 "Auf der Karte unsere Nachbarn und die auf dem Seeweg erreichbaren Länder anzeigen (§Y25§! Politische Macht)"
+ PUSSR_ci_pick_security_tt:0 "Auf der Karte unsere Nachbarn, die Nachbarn unserer Verbündeten und Untertanen sowie die auf dem Seeweg erreichbaren Länder anzeigen (§Y25§! Politische Macht)"
  PUSSR_ci_picking_hint:0 "Auf der Karte das Symbol auf der Hauptstadt des gewünschten Landes anklicken."
  PUSSR_ci_flag_tt:0 "§Y[THIS.GetName]§!\nAnklicken, um das Land aus dem Platz zu entfernen"
  PUSSR_ci_yes_button:0 "Ja"
