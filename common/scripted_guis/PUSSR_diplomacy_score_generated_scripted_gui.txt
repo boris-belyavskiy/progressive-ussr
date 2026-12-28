@@ -27,6 +27,8 @@ scripted_gui = {
 			PUSSR_score_sort_army_button_click = { set_temp_variable = { t_col = 4 } PUSSR_score_click_effect = yes }
 			PUSSR_score_sort_navy_button_click = { set_temp_variable = { t_col = 5 } PUSSR_score_click_effect = yes }
 			PUSSR_score_sort_air_button_click = { set_temp_variable = { t_col = 6 } PUSSR_score_click_effect = yes }
+			PUSSR_score_sort_country_button_click = { set_temp_variable = { t_col = 7 } PUSSR_score_click_effect = yes }
+			PUSSR_score_sort_faction_button_click = { set_temp_variable = { t_col = 8 } PUSSR_score_click_effect = yes }
 		}
 		triggers = {
 			PUSSR_score_row_faction_visible = { is_in_faction = yes }

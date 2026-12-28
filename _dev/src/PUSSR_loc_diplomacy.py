@@ -22,6 +22,23 @@ for _ours, _van in COPIES:
 
 _INTRO = ('$PUSSR_comintern_intro$\n', '$PUSSR_comintern_intro$\n')
 
+# the tooltips of the window "Great Power Score"
+SORT_RU = 'Щелчок: по убыванию, ещё раз: по возрастанию'
+SORT_EN = 'Click: from the largest, again: from the smallest'
+# the order of the lines: resources as the trade window shows them from left to right
+SCORE_RESOURCES = (('oil', 'Нефть', 'Oil'), ('aluminium', 'Алюминий', 'Aluminium'), ('rubber', 'Каучук', 'Rubber'),
+                   ('tungsten', 'Вольфрам', 'Tungsten'), ('steel', 'Сталь', 'Steel'), ('chromium', 'Хром', 'Chromium'),
+                   ('coal', 'Уголь', 'Coal'))
+SCORE_BUILDINGS = (('civ', 'Фабрики', 'Civilian factories'), ('mil', 'Военные заводы', 'Military factories'),
+                   ('dock', 'Верфи', 'Dockyards'), ('reac', 'Ядерные реакторы', 'Nuclear reactors'))
+SCORE_SHIPS = (('carrier', 'Авианосцы', 'Carriers'), ('battleship', 'Линкоры', 'Battleships'),
+               ('battle_cruiser', 'Линейные крейсеры', 'Battlecruisers'),
+               ('heavy_cruiser', 'Тяжёлые крейсеры', 'Heavy cruisers'), ('light_cruiser', 'Лёгкие крейсеры', 'Light cruisers'),
+               ('destroyer', 'Эсминцы', 'Destroyers'), ('submarine', 'Подлодки', 'Submarines'),
+               ('support', 'Корабли поддержки и ремонтные', 'Support and repair ships'))
+SCORE_PLANES = (('large', 'Крупные самолёты', 'Large planes'), ('medium', 'Средние самолёты', 'Medium planes'),
+                ('small', 'Малые самолёты', 'Small planes'), ('trans', 'Транспортные самолёты', 'Transport planes'))
+
 SECTIONS = [
     ('Diplomacy focuses', _COPY_ROWS + [
         ('PUSSR_annex_tannu_tuva_desc',
@@ -1077,38 +1094,69 @@ SECTIONS = [
         ('PUSSR_score_col_navy', 'Флот', 'Navy'),
         ('PUSSR_score_col_air', 'Авиация', 'Air Force'),
         ('PUSSR_score_col_total_tt',
-         'Сумма шести колонок. По ней считается манифест §Y$PUSSR_manifest_communist_hegemony_name$§!\n$PUSSR_score_sort_tt$',
-         'The sum of the six columns. The manifest §Y$PUSSR_manifest_communist_hegemony_name$§! is counted by it\n'
-         '$PUSSR_score_sort_tt$'),
-        ('PUSSR_score_col_people_tt', 'Население под контролем: §Y1§! очко за миллион\n$PUSSR_score_sort_tt$',
-         'People under control: §Y1§! point for a million\n$PUSSR_score_sort_tt$'),
+         'Сумма шести колонок, в каждой уже учтён её вес:\nНаселение × §Y1§!\nРесурсы × §Y0,5§!\nЗаводы × §Y0,7§!\n'
+         'Армия × §Y0,1§!\nФлот × §Y0,7§!\nАвиация × §Y0,08§!\nПо этой сумме считается манифест '
+         '§YКоммунистическая гегемония§!\n' + SORT_RU,
+         'The sum of the six columns, each already with its weight:\nPeople × §Y1§!\nResources × §Y0.5§!\nIndustry × '
+         '§Y0.7§!\nArmy × §Y0.1§!\nNavy × §Y0.7§!\nAir Force × §Y0.08§!\nThe manifest §YCommunist Hegemony§! is '
+         'counted by this sum\n' + SORT_EN),
+        ('PUSSR_score_col_people_tt', 'Население под контролем: §Y1§! очко за миллион\n' + SORT_RU,
+         'People under control: §Y1§! point for a million\n' + SORT_EN),
         ('PUSSR_score_col_res_tt',
          'Добыча в своих регионах, за 10 единиц: сталь и уголь §Y1§!, алюминий, вольфрам и хром §Y2§!, нефть и '
-         'каучук §Y3§!; всё × §Y0,5§!\n$PUSSR_score_sort_tt$',
+         'каучук §Y3§!\n' + SORT_RU,
          'Output of our own states, for 10 units: steel and coal §Y1§!, aluminium, tungsten and chromium §Y2§!, oil and '
-         'rubber §Y3§!; all × §Y0.5§!\n$PUSSR_score_sort_tt$'),
+         'rubber §Y3§!\n' + SORT_EN),
         ('PUSSR_score_col_ind_tt',
-         'Фабрики × §Y2§!, военные заводы, верфи и реакторы × §Y1§!, коммерческие реакторы × §Y2§!; всё × §Y0,7§!\n'
-         '$PUSSR_score_sort_tt$',
-         'Civilian factories × §Y2§!, military factories, dockyards and reactors × §Y1§!, commercial reactors × §Y2§!; '
-         'all × §Y0.7§!\n$PUSSR_score_sort_tt$'),
+         'Фабрики × §Y2§!, военные заводы, верфи и реакторы × §Y1§!, коммерческие реакторы × §Y2§!\n' + SORT_RU,
+         'Civilian factories × §Y2§!, military factories, dockyards and reactors × §Y1§!, commercial reactors × '
+         '§Y2§!\n' + SORT_EN),
         ('PUSSR_score_col_army_tt',
          'Солдаты в войсках (тыс.) × обеспеченность техникой (от §Y0,5§! до §Y1,25§! с запасом на складе) и очки самой '
-         'техники; всё × §Y0,1§!\n$PUSSR_score_sort_tt$',
+         'техники\n' + SORT_RU,
          'Men in the divisions (thousands) × how well they are armed (from §Y0.5§! to §Y1.25§! with the stockpile) plus '
-         'the points of the equipment; all × §Y0.1§!\n$PUSSR_score_sort_tt$'),
+         'the points of the equipment\n' + SORT_EN),
         ('PUSSR_score_col_navy_tt',
          'Эсминец и подлодка §Y1§!, крейсеры §Y3§! и §Y5§!, линейный крейсер §Y7§!, линкор §Y10§!, авианосец §Y15§!, '
-         'корабли поддержки §Y0,25§!; всё × §Y0,7§!\n$PUSSR_score_sort_tt$',
+         'корабли поддержки §Y0,25§!\n' + SORT_RU,
          'Destroyer and submarine §Y1§!, cruisers §Y3§! and §Y5§!, battlecruiser §Y7§!, battleship §Y10§!, carrier '
-         '§Y15§!, support ships §Y0.25§!; all × §Y0.7§!\n$PUSSR_score_sort_tt$'),
+         '§Y15§!, support ships §Y0.25§!\n' + SORT_EN),
         ('PUSSR_score_col_air_tt',
-         'Самолёты в авиакрыльях: лёгкий и транспортный §Y1§!, средний §Y3§!, крупный §Y5§!, атомная бомба §Y50§!; всё × '
-         '§Y0,08§!\n$PUSSR_score_sort_tt$',
-         'Planes in the air wings: small and transport §Y1§!, medium §Y3§!, large §Y5§!, an atomic bomb §Y50§!; all × '
-         '§Y0.08§!\n$PUSSR_score_sort_tt$'),
-        ('PUSSR_score_sort_tt', 'Щелчок: по убыванию, ещё раз: по возрастанию',
-         'Click: from the largest, again: from the smallest'),
+         'Самолёты в авиакрыльях: малый и транспортный §Y1§!, средний §Y3§!, крупный §Y5§!, атомная бомба '
+         '§Y50§!\n' + SORT_RU,
+         'Planes in the air wings: small and transport §Y1§!, medium §Y3§!, large §Y5§!, an atomic bomb §Y50§!\n'
+         + SORT_EN),
+        ('PUSSR_score_col_country_tt', 'Щелчок: по алфавиту, ещё раз: в обратном порядке',
+         'Click: alphabetically, again: the other way round'),
+        ('PUSSR_score_col_faction_tt', 'Щелчок: альянсы по алфавиту, ещё раз: в обратном порядке',
+         'Click: factions alphabetically, again: the other way round'),
+        # the tooltips of the cells (THIS - the country of the row)
+        ('PUSSR_score_cell_people_tt',
+         'Население: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! млн',
+         'Population: §Y[?THIS.PUSSR_score_pop_i|0].[?THIS.PUSSR_score_pop_d|0]§! million'),
+        ('PUSSR_score_cell_res_tt',
+         '\n'.join(f'{ru}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, ru, _ in SCORE_RESOURCES),
+         '\n'.join(f'{en}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, _, en in SCORE_RESOURCES)),
+        ('PUSSR_score_cell_ind_tt',
+         '\n'.join(f'{ru}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, ru, _ in SCORE_BUILDINGS),
+         '\n'.join(f'{en}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, _, en in SCORE_BUILDINGS)),
+        ('PUSSR_score_cell_army_tt',
+         'Численность войск: §Y[?THIS.PUSSR_score_men_i|0],[?THIS.PUSSR_score_men_d1|0][?THIS.PUSSR_score_men_d2|0]§! '
+         'млн',
+         'Men in the divisions: §Y[?THIS.PUSSR_score_men_i|0].[?THIS.PUSSR_score_men_d1|0]'
+         '[?THIS.PUSSR_score_men_d2|0]§! million'),
+        ('PUSSR_score_cell_navy_tt',
+         '\n'.join(f'{ru}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, ru, _ in SCORE_SHIPS),
+         '\n'.join(f'{en}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, _, en in SCORE_SHIPS)),
+        ('PUSSR_score_cell_air_tt',
+         '\n'.join(f'{ru}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, ru, _ in SCORE_PLANES)
+         + '[This.PUSSR_GetScoreBombs]',
+         '\n'.join(f'{en}: §Y[?THIS.PUSSR_score_n_{k}|0]§!' for k, _, en in SCORE_PLANES)
+         + '[This.PUSSR_GetScoreBombs]'),
+        ('PUSSR_score_bombs_line', '\nАтомные бомбы: §Y[?THIS.PUSSR_score_n_bombs|0]§!',
+         '\nAtomic bombs: §Y[?THIS.PUSSR_score_n_bombs|0]§!'),
+        ('PUSSR_score_bombs_none', '', ''),
+        ('PUSSR_score_abc_lang', 'ru', 'en'),
         ('PUSSR_score_footer',
          'Весь мир: §Y[?global.PUSSR_score_all|0]§!   Коммунистические страны: §R[?global.PUSSR_score_red|0]§! '
          '(§R[?global.PUSSR_score_pct|1]%§!)',
@@ -1122,20 +1170,23 @@ SECTIONS = [
         ('air', 'PUSSR_score_air'))]),
     ('The manifest "Communist Hegemony"', [
         ('PUSSR_manifest_communist_hegemony_name', 'Коммунистическая гегемония', 'Communist Hegemony'),
-        ('PUSSR_manifest_communist_hegemony_desc',
-         'Судьбу мира решают не числом флагов, а весом стран, которые их поднимают. Чем больше крупных городов и '
-         'промышленных центров в руках коммунистов, тем внимательнее нас слушают все остальные.',
-         'The fate of the world is decided not by the number of flags but by the weight of the nations that raise '
-         'them. The more great cities and industrial centres the communists hold, the more closely everyone else '
-         'listens to us.'),
+        ('PUSSR_manifest_communist_hegemony_desc',  # the author's text, 28.12.2026
+         'Коммунистическое влияние растет по всему миру. И мы сделаем все возможное, чтобы красный стал главным '
+         'политическим цветом на планете, по возможности, мирно. Чем большее влияние у коммунистических стран в счете '
+         'держав, тем легче нам будет добиться своего.',
+         'Communist influence is growing all over the world. And we will do everything possible to make red the main '
+         'political colour of the planet, peacefully if we can. The greater the weight of the communist countries in the '
+         'score of the powers, the easier it will be for us to get our way.'),
         ('PUSSR_ci_heg_completed_tt', 'Счёт коммунистических стран', 'Score of the communist countries'),
         ('PUSSR_ci_heg_total_tt', 'Счёт всех стран', 'Score of all countries'),
         ('PUSSR_heg_opinion', 'Авторитет', 'Authority'),
         ('PUSSR_heg_guarantees', 'Гарантии и сплочённость', 'Guarantees and Cohesion'),
         ('PUSSR_heg_neutrals', 'Влияние на нейтралов', 'Influence on the Neutral'),
         ('PUSSR_heg_all', 'Влияние на весь мир', 'Influence on the World'),
-        ('PUSSR_heg_opinion_tt', 'Мнение всех стран о нас: от §G+1§! до §G+50§!, по доле в счёте стран',
-         "Every country's opinion of us: from §G+1§! to §G+50§!, with our share of the country score"),
+        ('PUSSR_heg_opinion_tt',
+         'Мнение всех стран о нас: от §G+1§! до §G+50§!, по доле в счёте стран. Сейчас: §G+[?SOV.PUSSR_ci_heg_op_now|0]§!',
+         "Every country's opinion of us: from §G+1§! to §G+50§!, with our share of the country score. Now: "
+         '§G+[?SOV.PUSSR_ci_heg_op_now|0]§!'),
         ('PUSSR_heg_communists_tt',
          'Коммунистические страны получают §Y«Коммунистическое влияние»§!: поддержка коммунизма §G+0,2§! в день',
          'Communist countries get §YCommunist Influence§!: communism support §G+0.2§! a day'),

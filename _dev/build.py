@@ -2605,6 +2605,8 @@ def main():
     # the manifest "Communist Hegemony": the score of the countries and the opinion modifiers +1...+50
     own['common/scripted_effects/PUSSR_diplomacy_score_generated_effects.txt'] = SC.gen_count(a.game)
     own['common/scripted_guis/PUSSR_diplomacy_score_generated_scripted_gui.txt'] = SC.gen_scripted_gui()
+    own['common/scripted_effects/PUSSR_diplomacy_score_names_generated_effects.txt'] = SC.gen_names(a.game)
+    own['common/scripted_localisation/PUSSR_diplomacy_score_generated_loc.txt'] = SC.gen_scripted_loc()
     own['common/opinion_modifiers/PUSSR_diplomacy_generated_opinion_modifiers.txt'] = DP.gen_opinion_modifiers()
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)

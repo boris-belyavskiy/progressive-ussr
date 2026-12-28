@@ -22,8 +22,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "PUSSR_score_window"
-		position = { x = -585 y = -330 }
-		size = { width = 1170 height = 660 }
+		position = { x = -590 y = -330 }
+		size = { width = 1180 height = 660 }
 		orientation = center
 		moveable = yes
 		background = { # opaque: without it the figures hang over the map
@@ -35,39 +35,38 @@ guiTypes = {
 			position = { x = 0 y = 14 }
 			text = "PUSSR_score_title"
 			font = "hoi_24header"
-			maxWidth = 1170
+			maxWidth = 1180
 			maxHeight = 30
 			fixedsize = yes
 			format = centre
 		}
 		buttonType = {
 			name = "PUSSR_score_close_button"
-			position = { x = 1126 y = 10 }
+			position = { x = 1136 y = 10 }
 			quadTextureSprite = "GFX_closebutton"
 			clicksound = click_close
 		}
-		instantTextBoxType = {
-			name = "PUSSR_score_head_country"
-			position = { x = 58 y = 62 }
-			text = "PUSSR_score_col_country"
-			font = "hoi_16mbs"
-			maxWidth = 200
-			maxHeight = 22
-			fixedsize = yes
+		buttonType = {
+			name = "PUSSR_score_sort_country_button"
+			position = { x = 26 y = 56 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "PUSSR_score_col_country"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_score_col_country_tt"
+			clicksound = click_default
 		}
-		instantTextBoxType = {
-			name = "PUSSR_score_head_faction"
-			position = { x = 268 y = 62 }
-			text = "PUSSR_score_col_faction"
-			font = "hoi_16mbs"
-			maxWidth = 176
-			maxHeight = 22
-			fixedsize = yes
-			format = centre
+		buttonType = {
+			name = "PUSSR_score_sort_faction_button"
+			position = { x = 278 y = 56 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "PUSSR_score_col_faction"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_score_col_faction_tt"
+			clicksound = click_default
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_total_button"
-			position = { x = 452 y = 56 }
+			position = { x = 462 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_total"
 			buttonFont = "hoi_16mbs"
@@ -76,7 +75,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_people_button"
-			position = { x = 548 y = 56 }
+			position = { x = 558 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_people"
 			buttonFont = "hoi_16mbs"
@@ -85,7 +84,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_res_button"
-			position = { x = 644 y = 56 }
+			position = { x = 654 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_res"
 			buttonFont = "hoi_16mbs"
@@ -94,7 +93,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_ind_button"
-			position = { x = 740 y = 56 }
+			position = { x = 750 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_ind"
 			buttonFont = "hoi_16mbs"
@@ -103,7 +102,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_army_button"
-			position = { x = 836 y = 56 }
+			position = { x = 846 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_army"
 			buttonFont = "hoi_16mbs"
@@ -112,7 +111,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_navy_button"
-			position = { x = 932 y = 56 }
+			position = { x = 942 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_navy"
 			buttonFont = "hoi_16mbs"
@@ -121,7 +120,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_score_sort_air_button"
-			position = { x = 1028 y = 56 }
+			position = { x = 1038 y = 56 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonText = "PUSSR_score_col_air"
 			buttonFont = "hoi_16mbs"
@@ -131,7 +130,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "PUSSR_score_rows"
 			position = { x = 8 y = 94 }
-			size = { width = 1154 height = 520 }
+			size = { width = 1164 height = 520 }
 			clipping = yes # the list scrolls inside its own frame (as the ideas of countrypoliticsview.gui)
 			margin = { top = 4 bottom = 4 }
 			background = {
@@ -144,21 +143,22 @@ guiTypes = {
 			gridBoxType = {
 				name = "PUSSR_score_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 1126 height = 100%% }
-				slotsize = { width = 1126 height = 28 }
+				size = { width = 1136 height = 100%% }
+				slotsize = { width = 1136 height = 28 }
 				max_slots_horizontal = 1
 				format = "UPPER_LEFT"
 			}
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_footer"
-			position = { x = 16 y = 626 }
+			position = { x = 16 y = 614 }
 			text = "PUSSR_score_footer"
 			font = "hoi_16mbs"
-			maxWidth = 1138
-			maxHeight = 22
+			maxWidth = 1148
+			maxHeight = 40
 			fixedsize = yes
 			format = centre
+			vertical_alignment = center
 		}
 	}
 
@@ -166,35 +166,34 @@ guiTypes = {
 	containerWindowType = {
 		name = "PUSSR_score_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 1126 height = 28 }
+		size = { width = 1136 height = 28 }
 		iconType = {
 			name = "PUSSR_score_row_flag"
-			position = { x = 8 y = 5 }
+			position = { x = 18 y = 5 }
 			spriteType = "GFX_flag_small2"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_name"
-			position = { x = 50 y = 4 }
+			position = { x = 68 y = 4 }
 			text = "PUSSR_score_row_name"
 			font = "hoi_16mbs"
-			maxWidth = 208
+			maxWidth = 196
 			maxHeight = 22
 			fixedsize = yes
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_faction"
-			position = { x = 260 y = 4 }
+			position = { x = 274 y = 4 }
 			text = "PUSSR_score_row_faction"
 			font = "hoi_16mbs"
-			maxWidth = 176
+			maxWidth = 180
 			maxHeight = 22
 			fixedsize = yes
-			format = centre
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_total"
-			position = { x = 444 y = 4 }
+			position = { x = 454 y = 4 }
 			text = "PUSSR_score_row_total"
 			font = "hoi_16mbs"
 			maxWidth = 94
@@ -204,63 +203,69 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_people"
-			position = { x = 540 y = 4 }
+			position = { x = 550 y = 4 }
 			text = "PUSSR_score_row_people"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_people_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_res"
-			position = { x = 636 y = 4 }
+			position = { x = 646 y = 4 }
 			text = "PUSSR_score_row_res"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_res_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_ind"
-			position = { x = 732 y = 4 }
+			position = { x = 742 y = 4 }
 			text = "PUSSR_score_row_ind"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_ind_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_army"
-			position = { x = 828 y = 4 }
+			position = { x = 838 y = 4 }
 			text = "PUSSR_score_row_army"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_army_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_navy"
-			position = { x = 924 y = 4 }
+			position = { x = 934 y = 4 }
 			text = "PUSSR_score_row_navy"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_navy_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_air"
-			position = { x = 1020 y = 4 }
+			position = { x = 1030 y = 4 }
 			text = "PUSSR_score_row_air"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_air_tt"
 		}
 	}
 }

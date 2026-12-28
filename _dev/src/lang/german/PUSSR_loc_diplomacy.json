@@ -1188,36 +1188,72 @@
   "text": "Luftwaffe"
  },
  "PUSSR_score_col_total_tt": {
-  "src": "fb0bb078b3",
-  "text": "Summe der sechs Spalten. Danach zählt das Manifest §Y$PUSSR_manifest_communist_hegemony_name$§!\n$PUSSR_score_sort_tt$"
+  "src": "990c0870ae",
+  "text": "Summe der sechs Spalten, jede schon mit ihrem Gewicht:\nBevölkerung × §Y1§!\nRessourcen × §Y0,5§!\nIndustrie × §Y0,7§!\nArmee × §Y0,1§!\nMarine × §Y0,7§!\nLuftwaffe × §Y0,08§!\nNach dieser Summe wird das Manifest §YKommunistische Hegemonie§! berechnet\nKlick: absteigend, erneut: aufsteigend"
  },
  "PUSSR_score_col_people_tt": {
-  "src": "b8bc65cb95",
-  "text": "Bevölkerung unter Kontrolle: §Y1§! Punkt je Million\n$PUSSR_score_sort_tt$"
+  "src": "b61ab30d98",
+  "text": "Bevölkerung unter Kontrolle: §Y1§! Punkt je Million\nKlick: absteigend, erneut: aufsteigend"
  },
  "PUSSR_score_col_res_tt": {
-  "src": "0028d47921",
-  "text": "Förderung eigener Regionen, je 10: Stahl und Kohle §Y1§!, Aluminium, Wolfram, Chrom §Y2§!, Öl und Kautschuk §Y3§!; alles × §Y0,5§!\n$PUSSR_score_sort_tt$"
+  "src": "1406e9bb15",
+  "text": "Förderung der eigenen Regionen, je 10 Einheiten: Stahl und Kohle §Y1§!, Aluminium, Wolfram und Chrom §Y2§!, Öl und Kautschuk §Y3§!\nKlick: absteigend, erneut: aufsteigend"
  },
  "PUSSR_score_col_ind_tt": {
-  "src": "3d68520c50",
-  "text": "Zivile Fabriken × §Y2§!, Rüstungsfabriken, Werften, Reaktoren × §Y1§!, kommerzielle Reaktoren × §Y2§!; alles × §Y0,7§!\n$PUSSR_score_sort_tt$"
+  "src": "aef5dd5f83",
+  "text": "Zivile Fabriken × §Y2§!, Militärfabriken, Werften und Reaktoren × §Y1§!, kommerzielle Reaktoren × §Y2§!\nKlick: absteigend, erneut: aufsteigend"
  },
  "PUSSR_score_col_army_tt": {
-  "src": "ae96c32368",
-  "text": "Soldaten in Divisionen (Tsd.) × Ausrüstungsgrad (§Y0,5§! bis §Y1,25§! mit Lager) plus Punkte der Ausrüstung; alles × §Y0,1§!\n$PUSSR_score_sort_tt$"
+  "src": "330be3e20c",
+  "text": "Soldaten in den Divisionen (Tausend) × Ausrüstungsgrad (von §Y0,5§! bis §Y1,25§! mit Lagerbestand) plus Punkte der Ausrüstung\nKlick: absteigend, erneut: aufsteigend"
  },
  "PUSSR_score_col_navy_tt": {
-  "src": "808bb66132",
-  "text": "Zerstörer und U-Boot §Y1§!, Kreuzer §Y3§! und §Y5§!, Schlachtkreuzer §Y7§!, Schlachtschiff §Y10§!, Träger §Y15§!, Versorger §Y0,25§!; alles × §Y0,7§!\n$PUSSR_score_sort_tt$"
+  "src": "63ded34179",
+  "text": "Zerstörer und U-Boot §Y1§!, Kreuzer §Y3§! und §Y5§!, Schlachtkreuzer §Y7§!, Schlachtschiff §Y10§!, Träger §Y15§!, Versorgungsschiffe §Y0,25§!\nKlick: absteigend, erneut: aufsteigend"
  },
  "PUSSR_score_col_air_tt": {
-  "src": "e03cec09c8",
-  "text": "Flugzeuge in Geschwadern: klein und Transport §Y1§!, mittel §Y3§!, groß §Y5§!, Atombombe §Y50§!; alles × §Y0,08§!\n$PUSSR_score_sort_tt$"
+  "src": "991c82b296",
+  "text": "Flugzeuge in Geschwadern: klein und Transport §Y1§!, mittel §Y3§!, groß §Y5§!, Atombombe §Y50§!\nKlick: absteigend, erneut: aufsteigend"
  },
- "PUSSR_score_sort_tt": {
-  "src": "4381e8dc01",
-  "text": "Klick: absteigend, erneut: aufsteigend"
+ "PUSSR_score_col_country_tt": {
+  "src": "4b941a405c",
+  "text": "Klick: alphabetisch, erneut: umgekehrt"
+ },
+ "PUSSR_score_col_faction_tt": {
+  "src": "b9b8f8affa",
+  "text": "Klick: Bündnisse alphabetisch, erneut: umgekehrt"
+ },
+ "PUSSR_score_cell_people_tt": {
+  "src": "56d7b16a45",
+  "text": "Bevölkerung: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! Mio."
+ },
+ "PUSSR_score_cell_res_tt": {
+  "src": "516a708fbd",
+  "text": "Öl: §Y[?THIS.PUSSR_score_n_oil|0]§!\nAluminium: §Y[?THIS.PUSSR_score_n_aluminium|0]§!\nKautschuk: §Y[?THIS.PUSSR_score_n_rubber|0]§!\nWolfram: §Y[?THIS.PUSSR_score_n_tungsten|0]§!\nStahl: §Y[?THIS.PUSSR_score_n_steel|0]§!\nChrom: §Y[?THIS.PUSSR_score_n_chromium|0]§!\nKohle: §Y[?THIS.PUSSR_score_n_coal|0]§!"
+ },
+ "PUSSR_score_cell_ind_tt": {
+  "src": "4df0007919",
+  "text": "Zivile Fabriken: §Y[?THIS.PUSSR_score_n_civ|0]§!\nMilitärfabriken: §Y[?THIS.PUSSR_score_n_mil|0]§!\nWerften: §Y[?THIS.PUSSR_score_n_dock|0]§!\nKernreaktoren: §Y[?THIS.PUSSR_score_n_reac|0]§!"
+ },
+ "PUSSR_score_cell_army_tt": {
+  "src": "fd660e1844",
+  "text": "Soldaten in den Divisionen: §Y[?THIS.PUSSR_score_men_i|0],[?THIS.PUSSR_score_men_d1|0][?THIS.PUSSR_score_men_d2|0]§! Mio."
+ },
+ "PUSSR_score_cell_navy_tt": {
+  "src": "2478a348e7",
+  "text": "Flugzeugträger: §Y[?THIS.PUSSR_score_n_carrier|0]§!\nSchlachtschiffe: §Y[?THIS.PUSSR_score_n_battleship|0]§!\nSchlachtkreuzer: §Y[?THIS.PUSSR_score_n_battle_cruiser|0]§!\nSchwere Kreuzer: §Y[?THIS.PUSSR_score_n_heavy_cruiser|0]§!\nLeichte Kreuzer: §Y[?THIS.PUSSR_score_n_light_cruiser|0]§!\nZerstörer: §Y[?THIS.PUSSR_score_n_destroyer|0]§!\nU-Boote: §Y[?THIS.PUSSR_score_n_submarine|0]§!\nVersorgungs- und Werkstattschiffe: §Y[?THIS.PUSSR_score_n_support|0]§!"
+ },
+ "PUSSR_score_cell_air_tt": {
+  "src": "1819cc85dd",
+  "text": "Große Flugzeuge: §Y[?THIS.PUSSR_score_n_large|0]§!\nMittlere Flugzeuge: §Y[?THIS.PUSSR_score_n_medium|0]§!\nKleine Flugzeuge: §Y[?THIS.PUSSR_score_n_small|0]§!\nTransportflugzeuge: §Y[?THIS.PUSSR_score_n_trans|0]§![This.PUSSR_GetScoreBombs]"
+ },
+ "PUSSR_score_bombs_line": {
+  "src": "ae6658d9a0",
+  "text": "\nAtombomben: §Y[?THIS.PUSSR_score_n_bombs|0]§!"
+ },
+ "PUSSR_score_abc_lang": {
+  "src": "67b8b1c4fe",
+  "text": "en"
  },
  "PUSSR_score_footer": {
   "src": "d81668abd2",
@@ -1228,8 +1264,8 @@
   "text": "Kommunistische Hegemonie"
  },
  "PUSSR_manifest_communist_hegemony_desc": {
-  "src": "8b4de6bf69",
-  "text": "Über das Schicksal der Welt entscheidet nicht die Zahl der Flaggen, sondern das Gewicht der Länder, die sie hissen. Je mehr große Städte und Industriezentren die Kommunisten halten, desto aufmerksamer hört man uns zu."
+  "src": "826a09c46a",
+  "text": "Der kommunistische Einfluss wächst in der ganzen Welt. Und wir werden alles tun, damit Rot zur wichtigsten politischen Farbe des Planeten wird, wenn möglich friedlich. Je größer das Gewicht der kommunistischen Länder in der Mächtewertung ist, desto leichter werden wir unser Ziel erreichen."
  },
  "PUSSR_ci_heg_completed_tt": {
   "src": "b2e2c2da5e",
@@ -1256,8 +1292,8 @@
   "text": "Einfluss auf die Welt"
  },
  "PUSSR_heg_opinion_tt": {
-  "src": "562a02de4d",
-  "text": "Meinung aller Länder über uns: §G+1§! bis §G+50§!, nach Anteil an der Länderwertung"
+  "src": "26cc8b895e",
+  "text": "Meinung aller Länder über uns: von §G+1§! bis §G+50§!, nach unserem Anteil an der Länderwertung. Jetzt: §G+[?SOV.PUSSR_ci_heg_op_now|0]§!"
  },
  "PUSSR_heg_communists_tt": {
   "src": "8311bd38ab",

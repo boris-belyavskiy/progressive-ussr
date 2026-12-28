@@ -1808,7 +1808,9 @@ def main():
     for p, tree in parsed.items():
         for k, o, v, l in walk(tree):
             if v in ('yes', 'no') and k and (k.startswith('PUSSR_') or (k.startswith('SOV_') and not from_vanilla(p))):
-                if k not in defined:
+                # meta_effect: a name with [LANG] is the two effects of the languages of the sorting by names
+                names = [k.replace('[LANG]', lang) for lang in ('ru', 'en')] if '[LANG]' in k else [k]
+                if any(n not in defined for n in names):
                     err(f'unknown scripted effect/trigger {k} ({rel(p)}:{l})')
 
     decisions = set()
