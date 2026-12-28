@@ -20,7 +20,6 @@ _dev/README.md. This module only copies, for every slot, what is the same for al
 The texts of the copies and of the blocks are in PUSSR_loc_diplomacy.py (it reads SLOTS and the names of the decisions from
 here). The slot of the revision of the security system is hand-written (it exists once).
 """
-import glob
 import os
 import re
 
@@ -66,101 +65,6 @@ def gen_opinion_modifiers():
     out += [f'\tPUSSR_ci_hegemony_opinion_{n} = {{\n\t\tvalue = {n}\n\t}}' for n in range(1, HEG_OPINION_MAX + 1)]
     return '\n'.join(out) + '\n}\n'
 
-
-def slots_of(kind):
-    return [s for s in SLOTS if s[1] == kind]
-
-
-# The manifest "Communist Hegemony" (28.12.2026): the opinion of the countries about the Soviet Union goes from +1 to
-# HEG_OPINION_MAX with the share of the victory points held by the communists - a modifier for every value (an opinion
-# modifier takes a number only)
-HEG_OPINION_MAX = 50
-
-
-def gen_opinion_modifiers():
-    out = [HEAD, 'opinion_modifiers = {']
-    out += [f'\tPUSSR_ci_hegemony_opinion_{n} = {{\n\t\tvalue = {n}\n\t}}' for n in range(1, HEG_OPINION_MAX + 1)]
-    return '\n'.join(out) + '\n}\n'
-
-
-# The score of the countries (the author, 28.12.2026), like the column "Score" of the table of countries of the game.
-# The army and the industry as the game counts them (00_defines.lua). The territory is our own, by the population under
-# control: a point for SCORE_PEOPLE thousand people (the author). The navy and the air force are our own too, because
-# scripts get no fleets and no air superiority: every ship by its class, every plane of the air wings by its size, an
-# atomic bomb in the air force. SCORE_PEOPLE, the weights of the classes, SCORE_NAVY and SCORE_AIR are the author's
-SCORE_ARMY, SCORE_PEOPLE, SCORE_NAVY, SCORE_AIR = 0.15, 2000, 0.36, 0.06
-SCORE_SHIPS = (('destroyer', 1), ('light_cruiser', 3), ('heavy_cruiser', 5), ('battle_cruiser', 7), ('battleship', 10),
-               ('carrier', 15), ('submarine', 1), ('support_ship', 0.25), ('repair_ship', 0.25))
-# Only the class of a ship is seen: num_ships_with_type@<hull> is 0 (run AJ, 28.12.2026), so a cruiser, fleet, nuclear
-# or missile submarine counts as a submarine, a pykrete or escort carrier as a carrier, a super heavy or modern
-# battleship as a battleship
-SCORE_PLANES = (
-    (1, ('small_plane_airframe', 'small_plane_cas_airframe', 'small_plane_naval_bomber_airframe',
-         'small_plane_suicide_airframe', 'cv_small_plane_airframe', 'cv_small_plane_cas_airframe',
-         'cv_small_plane_naval_bomber_airframe', 'cv_small_plane_suicide_airframe', 'jet_fighter_equipment',
-         'rocket_interceptor_equipment', 'transport_plane_equipment')),
-    (3, ('medium_plane_airframe', 'medium_plane_fighter_airframe', 'medium_plane_scout_plane_airframe',
-         'jet_tac_bomber_equipment')),
-    (5, ('large_plane_airframe', 'large_plane_maritime_patrol_plane_airframe', 'jet_strat_bomber_equipment',
-         'mothership_equipment', 'strat_bomber_intercontinental_equipment')))
-SCORE_BOMB = 50
-
-
-# The names that the effects read as variables: declared, or a multiplayer game may go out of sync (the game's own
-# common/synchronized_dynamic_tokens/tokens.txt has some of them)
-VANILLA_TOKENS = ('carrier', 'submarine', 'support_ship', 'small_plane_airframe', 'small_plane_cas_airframe',
-                  'small_plane_naval_bomber_airframe', 'medium_plane_airframe')
-
-
-def gen_tokens():
-    names = [key for key, _ in SCORE_SHIPS] + [key for _, keys in SCORE_PLANES for key in keys]
-    return '\n'.join([n for n in names if n not in VANILLA_TOKENS] + ['PUSSR_urban_complex']) + '\n'
-
-
-def gen_score_effects():
-    """The count of the score."""
-    out = [HEAD, '# The score of the countries for the manifest "Communist Hegemony":',
-           '# PUSSR_score of a country, global.PUSSR_score_all - of all countries, _red - of the communist ones',
-           '',
-           '# Any scope: every country counted anew, the territory in one pass over the states. The points of a state are',
-           '# added and not its people: the people of the world in thousands would not fit in a variable',
-           'PUSSR_score_count_effect = {',
-           '\tevery_country = { set_variable = { PUSSR_score_land = 0 } }',
-           '\tevery_state = {',
-           '\t\tset_temp_variable = { t_land = state_population_k }',
-           f'\t\tdivide_temp_variable = {{ t_land = {SCORE_PEOPLE} }}',
-           '\t\tcontroller = { add_to_variable = { PUSSR_score_land = t_land } }', '\t}',
-           '\tset_variable = { global.PUSSR_score_all = 0 }', '\tset_variable = { global.PUSSR_score_red = 0 }',
-           '\tevery_country = {', '\t\tPUSSR_score_country_effect = yes',
-           '\t\tadd_to_variable = { global.PUSSR_score_all = PUSSR_score }',
-           '\t\tif = {', '\t\t\tlimit = { has_government = communism }',
-           '\t\t\tadd_to_variable = { global.PUSSR_score_red = PUSSR_score }', '\t\t}', '\t}', '}', '',
-           '# COUNTRY scope, after the territory is counted', 'PUSSR_score_country_effect = {',
-            '\t# the army, the industry, the territory',
-            '\tset_temp_variable = { t_score = num_divisions }',
-            f'\tmultiply_temp_variable = {{ t_score = {SCORE_ARMY} }}',
-            '\tadd_to_temp_variable = { t_score = num_of_controlled_factories }',
-            '\tadd_to_temp_variable = { t_score = PUSSR_score_land }',
-            '\t# the navy', '\tset_temp_variable = { t_navy = 0 }']
-
-    def add(total, value, weight):
-        return [f'\tset_temp_variable = {{ t_part = {value} }}', f'\tmultiply_temp_variable = {{ t_part = {weight:g} }}',
-                f'\tadd_to_temp_variable = {{ {total} = t_part }}']
-
-    for key, weight in SCORE_SHIPS:
-        out += add('t_navy', f'num_ships_with_type@{key}', weight)
-    out += [f'\tmultiply_temp_variable = {{ t_navy = {SCORE_NAVY} }}',
-            '\tadd_to_temp_variable = { t_score = t_navy }',
-            '\t# the air force', '\tset_temp_variable = { t_air = 0 }']
-    for weight, keys in SCORE_PLANES:
-        for key in keys:
-            out += add('t_air', f'num_deployed_planes_with_type@{key}', weight)
-    out += add('t_air', 'num_of_nukes', SCORE_BOMB)
-    out += [f'\tmultiply_temp_variable = {{ t_air = {SCORE_AIR} }}',
-            '\tadd_to_temp_variable = { t_score = t_air }',
-            '\tset_variable = { PUSSR_score_navy = t_navy }', '\tset_variable = { PUSSR_score_air = t_air }',
-            '\tset_variable = { PUSSR_score = t_score }', '}']
-    return '\n'.join(out) + '\n'
 
 def blocks_of(key, kind):
     """The blocks of a slot: [(name of the block without PUSSR_ci_ and _category, window gui, condition of the block)].

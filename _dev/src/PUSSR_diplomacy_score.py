@@ -45,7 +45,7 @@ BOMB = 50
 # the templates ask for, every kind weighed by its points: from 0.5 (a shortage) to 1.25 (with the stock, which counts
 # up to a quarter of what is asked). Points for 100 pieces
 EQUIPMENT = (('infantry_equipment', 0.5), ('motorbike_equipment', 1.5), ('motorized_equipment', 2.5),
-             ('artillery_equipment', 4), ('rocket_artillery_equipment', 4), ('motorized_rocket_equipment', 4),
+             ('artillery_equipment', 4), ('rocket_artillery_equipment', 4), ('motorized_rocket_equipment', 12),
              ('anti_air_equipment', 4), ('anti_tank_equipment', 4), ('support_equipment', 4),
              ('armored_car_equipment', 5), ('light_tank_chassis', 6), ('mechanized_equipment', 8),
              ('amphibious_mechanized_equipment', 8), ('helicopter_equipment', 9), ('amphibious_tank_chassis', 10),
@@ -239,7 +239,13 @@ def _sort_effects():
            f'\t\tset_temp_variable = {{ t_key = {COLUMNS[0][1]} }}']
     for n, (_, var) in enumerate(COLUMNS[1:], 1):
         out += [f'\t\tif = {{ limit = {{ check_variable = {{ t_sort = {n} }} }} set_temp_variable = {{ t_key = {var} }} }}']
-    out += ['\t\tif = { limit = { check_variable = { t_asc = 1 } } multiply_temp_variable = { t_key = -1 } }',
+    out += ['\t\tif = { # from the smallest: a million minus the value, the keys stay positive for the search',
+            '\t\t\tlimit = { check_variable = { t_asc = 1 } }',
+            '\t\t\tset_temp_variable = { t_inv = 1000000 }',
+            '\t\t\tsubtract_from_temp_variable = { t_inv = t_key }',
+            '\t\t\tset_temp_variable = { t_key = t_inv }',
+            '\t\t}',
+            '\t\telse = { add_to_temp_variable = { t_key = 1 } }',
             '\t\tadd_to_temp_array = { t_ids = THIS }',
             '\t\tadd_to_temp_array = { t_vals = t_key }',
             '\t\tadd_to_temp_variable = { t_n = 1 }',
@@ -249,7 +255,7 @@ def _sort_effects():
             '\t\tvalue = t_step',
             '\t\tfind_highest_in_array = { array = t_vals value = t_max index = t_best }',
             '\t\tadd_to_array = { PUSSR_score_list = t_ids^t_best }',
-            '\t\tset_temp_variable = { t_vals^t_best = -2000000 }',
+            '\t\tset_temp_variable = { t_vals^t_best = -1 }',
             '\t}',
             '}', '',
             '# A click on the name of a column: from the largest, the second click from the smallest, and so on',
@@ -354,7 +360,7 @@ def gen_gui():
             '\t\t\tgridBoxType = {',
             '\t\t\t\tname = "PUSSR_score_grid"',
             '\t\t\t\tposition = { x = 0 y = 0 }',
-            f'\t\t\t\tsize = {{ width = {WINDOW_W - 44} height = {ROW_H} }}',
+            f'\t\t\t\tsize = {{ width = {WINDOW_W - 44} height = 100%% }}',
             f'\t\t\t\tslotsize = {{ width = {WINDOW_W - 44} height = {ROW_H} }}',
             '\t\t\t\tmax_slots_horizontal = 1',
             '\t\t\t\tformat = "UPPER_LEFT"',

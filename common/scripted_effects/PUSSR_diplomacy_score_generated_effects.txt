@@ -203,8 +203,8 @@ PUSSR_score_army_effect = {
 			if = { limit = { check_variable = { t_s < 0 } } set_temp_variable = { t_s = t_cap } } # overflow
 			clamp_temp_variable = { var = t_s max = t_cap }
 			add_to_temp_variable = { t_h = t_s }
-			multiply_temp_variable = { t_h = 40 }
-			multiply_temp_variable = { t_n = 40 }
+			multiply_temp_variable = { t_h = 120 }
+			multiply_temp_variable = { t_n = 120 }
 			add_to_temp_variable = { t_have = t_h }
 			add_to_temp_variable = { t_need = t_n }
 		}
@@ -950,7 +950,13 @@ PUSSR_score_sort_effect = {
 		if = { limit = { check_variable = { t_sort = 4 } } set_temp_variable = { t_key = PUSSR_score_army } }
 		if = { limit = { check_variable = { t_sort = 5 } } set_temp_variable = { t_key = PUSSR_score_navy } }
 		if = { limit = { check_variable = { t_sort = 6 } } set_temp_variable = { t_key = PUSSR_score_air } }
-		if = { limit = { check_variable = { t_asc = 1 } } multiply_temp_variable = { t_key = -1 } }
+		if = { # from the smallest: a million minus the value, the keys stay positive for the search
+			limit = { check_variable = { t_asc = 1 } }
+			set_temp_variable = { t_inv = 1000000 }
+			subtract_from_temp_variable = { t_inv = t_key }
+			set_temp_variable = { t_key = t_inv }
+		}
+		else = { add_to_temp_variable = { t_key = 1 } }
 		add_to_temp_array = { t_ids = THIS }
 		add_to_temp_array = { t_vals = t_key }
 		add_to_temp_variable = { t_n = 1 }
@@ -960,7 +966,7 @@ PUSSR_score_sort_effect = {
 		value = t_step
 		find_highest_in_array = { array = t_vals value = t_max index = t_best }
 		add_to_array = { PUSSR_score_list = t_ids^t_best }
-		set_temp_variable = { t_vals^t_best = -2000000 }
+		set_temp_variable = { t_vals^t_best = -1 }
 	}
 }
 

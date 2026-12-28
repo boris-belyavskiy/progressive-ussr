@@ -139,7 +139,7 @@ guiTypes = {
 			gridBoxType = {
 				name = "PUSSR_score_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 1096 height = 28 }
+				size = { width = 1096 height = 100%% }
 				slotsize = { width = 1096 height = 28 }
 				max_slots_horizontal = 1
 				format = "UPPER_LEFT"

@@ -1252,6 +1252,36 @@ on_actions = {
 				log = "PUSSRTEST AJ by navy: first [?PUSSR_score_list^0.GetTag] [?PUSSR_score_list^0.PUSSR_score_navy]"
 				if = { limit = { check_variable = { PUSSR_score_asc = 0 } check_variable = { var = PUSSR_score_list^0.PUSSR_score_navy value = PUSSR_score_list^1.PUSSR_score_navy compare = greater_than_or_equals } } log = "PUSSRTEST AJ ok: another column: from the largest" }
 				else = { log = "PUSSRTEST ERROR AJ another column: from the largest: NOT true" }
+				set_temp_variable = { t_col = 0 }
+				PUSSR_score_click_effect = yes
+				every_country = { set_variable = { PUSSR_t_seen = 0 } }
+				for_each_scope_loop = { array = PUSSR_score_list add_to_variable = { PUSSR_t_seen = 1 } }
+				set_temp_variable = { t_cnt = 0 }
+				set_temp_variable = { t_bad = 0 }
+				every_country = { add_to_temp_variable = { t_cnt = 1 } if = { limit = { NOT = { check_variable = { PUSSR_t_seen = 1 } } } add_to_temp_variable = { t_bad = 1 } } }
+				set_temp_variable = { t_len = PUSSR_score_list^num }
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_len = t_cnt } } log = "PUSSRTEST AJ ok: every country stands once in the list (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
+				else = { log = "PUSSRTEST ERROR AJ every country stands once in the list: NOT true (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
+				set_temp_variable = { t_col = 5 }
+				PUSSR_score_click_effect = yes
+				every_country = { set_variable = { PUSSR_t_seen = 0 } }
+				for_each_scope_loop = { array = PUSSR_score_list add_to_variable = { PUSSR_t_seen = 1 } }
+				set_temp_variable = { t_cnt = 0 }
+				set_temp_variable = { t_bad = 0 }
+				every_country = { add_to_temp_variable = { t_cnt = 1 } if = { limit = { NOT = { check_variable = { PUSSR_t_seen = 1 } } } add_to_temp_variable = { t_bad = 1 } } }
+				set_temp_variable = { t_len = PUSSR_score_list^num }
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_len = t_cnt } } log = "PUSSRTEST AJ ok: every country stands once in the list (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
+				else = { log = "PUSSRTEST ERROR AJ every country stands once in the list: NOT true (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
+				set_temp_variable = { t_col = 5 }
+				PUSSR_score_click_effect = yes
+				every_country = { set_variable = { PUSSR_t_seen = 0 } }
+				for_each_scope_loop = { array = PUSSR_score_list add_to_variable = { PUSSR_t_seen = 1 } }
+				set_temp_variable = { t_cnt = 0 }
+				set_temp_variable = { t_bad = 0 }
+				every_country = { add_to_temp_variable = { t_cnt = 1 } if = { limit = { NOT = { check_variable = { PUSSR_t_seen = 1 } } } add_to_temp_variable = { t_bad = 1 } } }
+				set_temp_variable = { t_len = PUSSR_score_list^num }
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_len = t_cnt } } log = "PUSSRTEST AJ ok: every country stands once in the list (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
+				else = { log = "PUSSRTEST ERROR AJ every country stands once in the list: NOT true (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
 				clr_country_flag = PUSSR_score_open
 				if = { limit = { check_variable = { global.PUSSR_score_all > 1000 } check_variable = { global.PUSSR_score_red > 0 } } log = "PUSSRTEST AJ ok: the score is counted" }
 				else = { log = "PUSSRTEST ERROR AJ the score is counted: NOT true" }
