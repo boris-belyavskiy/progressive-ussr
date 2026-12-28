@@ -14,6 +14,8 @@ description by the key of the idea itself, so the descriptions are written here,
 # at the author's word ("a bit shorter"): the window holds 12 lines without the mouse wheel (the screenshot of the author, 14 December), about 520 signs; validate.py warns above 560.
 REPLACE_VANILLA = {
     'russian': {
+        'RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP':
+            '§Y[ROOT.GetNameDefCap]§! не может освободить это государство, пока не выполнит фокус §Y$PUSSR_internationalise_experience$§!, §Y$SOV_autonomous_soviet_republics$§! или §Y$SOV_reconvene_the_zemsky_sobor$§!.',
         'SOV_BLITZKRIEG_DESC':
             'Демократической советской оппозиции удалось мирно сместить Сталина после выборов в Верховный Совет. Страна оправляется после Большого Террора: голод и дефицит забыты благодаря широким реформам. Советские военные специалисты помогли одолеть фашистов в Испании.\\n\\n'
             'На границах неспокойно: на Востоке бушует японо-китайская война, в Европе близится конфликт Германии и Польши. СССР предстоит реформировать армию и найти союзников против фашистов, а Политбюро рассчитывает расширить влияние через тайные договоры с Германией.',
@@ -25,6 +27,8 @@ REPLACE_VANILLA = {
             'Республике нужно залечить раны и не дать партнёрам по коалиции расколоть её.',
     },
     'english': {
+        'RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP':
+            '§Y[ROOT.GetNameDefCap]§! may not release this country unless first completing the focus §Y$PUSSR_internationalise_experience$§!, §Y$SOV_autonomous_soviet_republics$§! or §Y$SOV_reconvene_the_zemsky_sobor$§!.',
         'SOV_BLITZKRIEG_DESC':
             "The democratic Soviet opposition peacefully removed Stalin after the Supreme Soviet elections. The country is recovering from the Great Terror: famine and shortages are forgotten thanks to broad reforms. Soviet military experts helped defeat the fascists in Spain.\\n\\n"
             'The borders are restless: the Sino-Japanese War rages in the East, and in Europe a conflict between Germany and Poland draws near. The USSR must reform its army and find allies against the fascists, while the Politburo hopes to widen its influence through secret deals with Germany.',

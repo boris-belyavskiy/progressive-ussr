@@ -1299,7 +1299,7 @@
  PUSSR_comecon_dynamic_modifier:0 "RWPG"
  PUSSR_comecon_subject_dynamic_modifier:0 "RWPG"
  PUSSR_comecon_sov_dynamic_modifier:0 "RWPG"
- PUSSR_ci_comecon_sov_tt:0 "Modyfikator §YRWPG§! za nowego członka:\nFabryki dóbr konsumpcyjnych: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
+ PUSSR_ci_comecon_sov_tt:0 "Modyfikator §YRWPG§! za nowego członka:\nFabryki dóbr konsumpcyjnych: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§! (łącznie nie mniej niż 10%)"
  PUSSR_ci_comecon_joined_tt:0 "Otrzymujemy modyfikator §YRWPG§!:\nFabryki dóbr konsumpcyjnych: §G-15%§!\nWydajność pozyskiwania surowców: §G+1%§! za każdego członka RWPG"
  pussr.810.t:0 "Bazy radzieckie"
  pussr.810.d:0 "Moskwa proponuje rozmieścić w naszym kraju radzieckie bazy wojskowe: prawo przemarszu dla wojsk, lotnictwa i floty oraz pakt o nieagresji. Związek Radziecki jest potężny i odmowa może nas drogo kosztować."
@@ -1397,6 +1397,9 @@
  pussr.802.d:0 "Rząd w Ułan Bator odrzucił naszą propozycję. Stosunki z Mongolią wyraźnie ochłodły."
  PUSSR_comintern_opinion:0 "$SOV_the_comintern$"
  PUSSR_ci_refused_opinion:0 "Odrzucenie propozycji ZSRR"
+
+ # The puppets we release
+ PUSSR_ci_released_tt:0 "Uwalniane przez nas państwa marionetkowe i rządy kolaboracyjne wstępują do §YRWPG§! i przyjmują gospodarkę socjalistyczną"
 
  # The window "Great Power Score"
  PUSSR_score_star_tt:0 "Mocarstwa"

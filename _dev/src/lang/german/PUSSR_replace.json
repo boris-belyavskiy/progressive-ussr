@@ -1,4 +1,8 @@
 {
+ "RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP": {
+  "src": "bfd1bcc020",
+  "text": "§Y[ROOT.GetNameDefCap]§! kann dieses Land erst freigeben, wenn der Schwerpunkt „§Y$PUSSR_internationalise_experience$§!“, „§Y$SOV_autonomous_soviet_republics$§!“ oder „§Y$SOV_reconvene_the_zemsky_sobor$§!“ abgeschlossen wurde."
+ },
  "SOV_BLITZKRIEG_DESC": {
   "src": "5bff3016f9",
   "text": "Die demokratische sowjetische Opposition setzte Stalin nach der Wahl zum Obersten Sowjet friedlich ab. Das Land erholt sich vom Großen Terror: Hunger und Mangel sind durch breite Reformen vergessen. Sowjetische Militärexperten halfen, die Faschisten in Spanien zu besiegen.\\n\\nAn den Grenzen brodelt es: Im Osten tobt der Japanisch-Chinesische Krieg, in Europa droht ein deutsch-polnischer Konflikt. Die UdSSR muss die Armee reformieren und Verbündete gegen Faschisten finden; das Politbüro will den Einfluss durch Geheimabkommen mit Deutschland ausweiten."

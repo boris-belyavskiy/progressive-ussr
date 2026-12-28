@@ -1299,7 +1299,7 @@
  PUSSR_comecon_dynamic_modifier:0 "CAME"
  PUSSR_comecon_subject_dynamic_modifier:0 "CAME"
  PUSSR_comecon_sov_dynamic_modifier:0 "CAME"
- PUSSR_ci_comecon_sov_tt:0 "Modificador §YCAME§! por el nuevo miembro:\nFábricas de bienes de consumo: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
+ PUSSR_ci_comecon_sov_tt:0 "Modificador §YCAME§! por el nuevo miembro:\nFábricas de bienes de consumo: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§! (en total, no menos del 10 %)"
  PUSSR_ci_comecon_joined_tt:0 "Obtenemos el modificador §YCAME§!:\nFábricas de bienes de consumo: §G-15%§!\nEficacia de ganancia de recursos: §G+1%§! por miembro del CAME"
  pussr.810.t:0 "Bases soviéticas"
  pussr.810.d:0 "Moscú nos propone alojar bases militares soviéticas en nuestro país: paso de tropas, aviación y armada, y un pacto de no agresión. La Unión Soviética es fuerte y rechazar la oferta puede salirnos muy caro."
@@ -1397,6 +1397,9 @@
  pussr.802.d:0 "El gobierno de Ulán Bator ha rechazado nuestra oferta. Las relaciones con Mongolia se han enfriado notablemente."
  PUSSR_comintern_opinion:0 "$SOV_the_comintern$"
  PUSSR_ci_refused_opinion:0 "Oferta de la URSS rechazada"
+
+ # The puppets we release
+ PUSSR_ci_released_tt:0 "Las marionetas que liberemos y los gobiernos colaboracionistas ingresan en el §YCAME§! y adoptan nuestra economía socialista"
 
  # The window "Great Power Score"
  PUSSR_score_star_tt:0 "Potencias"

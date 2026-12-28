@@ -634,6 +634,9 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_ci_fleet_unlocked_tt
 		custom_effect_tooltip = PUSSR_ci_experience_tt
+		# 28.12.2026: the Soviet republics may be released, and the countries we release join the Comecon
+		custom_effect_tooltip = SOV_autonomous_soviet_republics_tt
+		custom_effect_tooltip = PUSSR_ci_released_tt
 		hidden_effect = {
 			add_to_variable = { PUSSR_ci_autonomy = -0.5 }
 			add_to_variable = { PUSSR_ci_annex = -0.5 }

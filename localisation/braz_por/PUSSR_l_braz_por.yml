@@ -1299,7 +1299,7 @@
  PUSSR_comecon_dynamic_modifier:0 "COMECON"
  PUSSR_comecon_subject_dynamic_modifier:0 "COMECON"
  PUSSR_comecon_sov_dynamic_modifier:0 "COMECON"
- PUSSR_ci_comecon_sov_tt:0 "Modificador §YCOMECON§! pelo novo membro:\nFábricas de bens de consumo: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
+ PUSSR_ci_comecon_sov_tt:0 "Modificador §YCOMECON§! pelo novo membro:\nFábricas de bens de consumo: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§! (no total, nunca abaixo de 10%)"
  PUSSR_ci_comecon_joined_tt:0 "Recebemos o modificador §YCOMECON§!:\nFábricas de bens de consumo: §G-15%§!\nEficiência de ganho de recursos: §G+1%§! por membro do COMECON"
  pussr.810.t:0 "Bases soviéticas"
  pussr.810.d:0 "Moscou propõe instalar bases militares soviéticas em nosso país: passagem de tropas, aviação e frota e um pacto de não agressão. A União Soviética é forte, e uma recusa pode nos custar caro."
@@ -1397,6 +1397,9 @@
  pussr.802.d:0 "O governo em Ulaanbaatar recusou a nossa oferta. As nossas relações com a Mongólia esfriaram visivelmente."
  PUSSR_comintern_opinion:0 "$SOV_the_comintern$"
  PUSSR_ci_refused_opinion:0 "Proposta da URSS recusada"
+
+ # The puppets we release
+ PUSSR_ci_released_tt:0 "Os fantoches que libertarmos e os governos colaboracionistas entram no §YCOMECON§! e adotam a nossa economia socialista"
 
  # The window "Great Power Score"
  PUSSR_score_star_tt:0 "Potências"

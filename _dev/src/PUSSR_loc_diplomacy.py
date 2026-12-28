@@ -631,9 +631,9 @@ SECTIONS = [
         ('PUSSR_comecon_sov_dynamic_modifier', 'СЭВ', 'COMECON'),
         ('PUSSR_ci_comecon_sov_tt',
          'Модификатор §YСЭВ§! за новую участницу:\nФабрики, производящие товары народного потребления: §G-1%§!\n'
-         '$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!',
+         '$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§! (в сумме не ниже 10%)',
          '§YCOMECON§! modifier for the new member:\nConsumer Goods Factories: §G-1%§!\n'
-         '$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!'),
+         '$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§! (not below 10% in total)'),
         ('PUSSR_ci_comecon_joined_tt',
          'Получаем модификатор §YСЭВ§!:\nФабрики, производящие товары народного потребления: §G-15%§!\n'
          'Эффективность увеличения ресурсов: §G+1%§! за каждого члена СЭВ',
@@ -1057,6 +1057,12 @@ SECTIONS = [
          'noticeably.'),
         ('PUSSR_comintern_opinion', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_ci_refused_opinion', 'Отказ от предложения СССР', 'Refused a Soviet offer'),
+    ]),
+    ('The puppets we release', [
+        ('PUSSR_ci_released_tt',
+         'Отпущенные нами марионетки и коллаборационистские правительства вступают в §YСЭВ§! и получают '
+         'социалистическую экономику',
+         'Puppets we release and collaboration governments join §YCOMECON§! and take our socialist economy'),
     ]),
     ('The window "Great Power Score"', [
         ('PUSSR_score_star_tt', 'Счёт держав', 'Great Power Score'),

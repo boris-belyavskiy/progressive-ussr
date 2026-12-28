@@ -1197,6 +1197,15 @@ def patch_decisions_sov(text, ver):
     return VANILLA_HEADER.format(ver=ver) + text
 
 
+# focus 123 "Internationalisation of the Soviet Experience" allows releasing the Soviet republics, as the vanilla focus
+# "Autonomous Soviet Republics" does (the author, 28.12.2026): the four conditions of the diplomatic triggers
+RELEASE_REPUBLICS = ('SOV_autonomous_soviet_republics', 'PUSSR_internationalise_experience')
+
+
+def patch_diplomacy_triggers(text, ver):
+    return VANILLA_HEADER.format(ver=ver) + our_focus_or(text, RELEASE_REPUBLICS, 4, 'diplomacy_scripted_triggers.txt')
+
+
 def patch_sov_decision_categories(text, ver):
     text = our_focus_counts(text, AGITPROP, 1, 'SOV_decision_categories.txt')
     return VANILLA_HEADER.format(ver=ver) + our_focus_or(text, NATIONAL_ACADEMIES, 1, 'SOV_decision_categories.txt')
@@ -2533,6 +2542,7 @@ def main():
         ('interface/countryconstructionsview.gui', lambda t: patch_construction_gui(t, ver)),
         ('common/decisions/SOV.txt', lambda t: patch_decisions_sov(t, ver)),
         ('common/decisions/categories/SOV_decision_categories.txt', lambda t: patch_sov_decision_categories(t, ver)),
+        ('common/scripted_triggers/diplomacy_scripted_triggers.txt', lambda t: patch_diplomacy_triggers(t, ver)),
         ('common/scripted_localisation/NSB_soviet_scripted_loc.txt', lambda t: patch_nsb_soviet_scripted_loc(t, ver)),
         ('interface/special_projects/scientist_roster.gui', lambda t: patch_scientist_roster_gui(t, ver)),
         ('interface/special_projects/facility_roster.gui', lambda t: patch_facility_roster_gui(t, ver)),

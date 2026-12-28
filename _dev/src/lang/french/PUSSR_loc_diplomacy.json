@@ -776,8 +776,8 @@
   "text": "Comecom"
  },
  "PUSSR_ci_comecon_sov_tt": {
-  "src": "c76482198d",
-  "text": "Modificateur §YComecom§! par nouveau membre :\nUsines de biens de consommation : §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$ : §G-1%§!"
+  "src": "dd80b59e7b",
+  "text": "Modificateur §YComecom§! par nouveau membre :\nUsines de biens de consommation : §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$ : §G-1%§! (pas moins de 10 % au total)"
  },
  "PUSSR_ci_comecon_joined_tt": {
   "src": "2296e3a328",
@@ -1138,6 +1138,10 @@
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
   "text": "Offre de l'URSS refusée"
+ },
+ "PUSSR_ci_released_tt": {
+  "src": "4ce1832f71",
+  "text": "Les fantoches que nous libérons et les gouvernements de collaboration rejoignent le §YComecom§! et adoptent notre économie socialiste"
  },
  "PUSSR_score_star_tt": {
   "src": "3f1d268089",

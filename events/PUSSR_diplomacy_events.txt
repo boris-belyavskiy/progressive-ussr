@@ -332,13 +332,8 @@ country_event = {
 		}
 		custom_effect_tooltip = PUSSR_ci_comecon_joined_tt
 		hidden_effect = {
-			set_country_flag = PUSSR_ci_comecon
-			set_variable = { PUSSR_ci_comecon_day = global.num_days } # the clock "60 days in the Comecon" (8-7)
-			PUSSR_comecon_refresh_effect = yes
-			SOV = {
-				PUSSR_comecon_sov_update_effect = yes
-				country_event = { id = pussr.841 hours = 6 }
-			}
+			PUSSR_comecon_join_effect = yes
+			SOV = { country_event = { id = pussr.841 hours = 6 } }
 		}
 	}
 

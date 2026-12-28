@@ -1,4 +1,8 @@
 {
+ "RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP": {
+  "src": "bfd1bcc020",
+  "text": "§Y[ROOT.GetNameDefCap]§! pode não liberar esse país a menos que conclua primeiro o foco §Y$PUSSR_internationalise_experience$§!, §Y$SOV_autonomous_soviet_republics$§! ou §Y$SOV_reconvene_the_zemsky_sobor$§!."
+ },
  "SOV_BLITZKRIEG_DESC": {
   "src": "5bff3016f9",
   "text": "A oposição democrática soviética afastou Stalin pacificamente após as eleições para o Supremo Soviético. O país se recupera do Grande Terror: fome e escassez ficaram para trás graças às amplas reformas. Especialistas militares soviéticos ajudaram a vencer os fascistas na Espanha.\\n\\nAs fronteiras estão inquietas: no Leste, a Guerra Sino-Japonesa arde e, na Europa, se avizinha um conflito entre Alemanha e Polônia. A URSS deve reformar o exército e buscar aliados antifascistas, e o Politburo espera ampliar a influência com pactos secretos com a Alemanha."

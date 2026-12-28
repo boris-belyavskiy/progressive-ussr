@@ -776,8 +776,8 @@
   "text": "RGW"
  },
  "PUSSR_ci_comecon_sov_tt": {
-  "src": "c76482198d",
-  "text": "§YRGW§!-Modifikator je neues Mitglied:\nKonsumgüterfabriken: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§!"
+  "src": "dd80b59e7b",
+  "text": "§YRGW§!-Modifikator je neues Mitglied:\nKonsumgüterfabriken: §G-1%§!\n$MODIFIER_MIN_EXPORT_FACTOR$: §G-1%§! (insgesamt nicht unter 10 %)"
  },
  "PUSSR_ci_comecon_joined_tt": {
   "src": "2296e3a328",
@@ -1138,6 +1138,10 @@
  "PUSSR_ci_refused_opinion": {
   "src": "4b49645de5",
   "text": "Angebot der UdSSR abgelehnt"
+ },
+ "PUSSR_ci_released_tt": {
+  "src": "4ce1832f71",
+  "text": "Von uns freigegebene Marionetten und Kollaborationsregierungen treten dem §YRGW§! bei und erhalten die sozialistische Wirtschaft"
  },
  "PUSSR_score_star_tt": {
   "src": "3f1d268089",

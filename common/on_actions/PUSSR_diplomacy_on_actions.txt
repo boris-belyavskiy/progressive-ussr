@@ -3,6 +3,18 @@
 ###############################################################################
 on_actions = {
 
+	# ROOT - the country released, FROM - the overlord: released by the Soviet Union (the menu "Grant independence" and
+	# the occupied territories). The puppets of a peace conference (on_puppet) get no mark (the author, 28.12.2026)
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = { FROM = { tag = SOV } }
+				set_country_flag = PUSSR_ci_released
+				clr_country_flag = PUSSR_ci_package_done
+			}
+		}
+	}
+
 	# every week after focus 107: the opinion of the communists (PUSSR_comintern_opinion_effect) follows who is
 	# communist; the law of the subjects follows the Soviet Union's (the AI may change a law of its own)
 	# every day: a country that no longer exists leaves the slots of the tab "Comintern"
@@ -21,10 +33,15 @@ on_actions = {
 				limit = { has_completed_focus = PUSSR_comintern }
 				PUSSR_ci_cleanup_slots_effect = yes # first: the rest of the day works on the slots that are left
 				PUSSR_ci_daily_clocks_effect = yes
+				PUSSR_ci_released_package_effect = yes # focus 123: our released puppets join the Comecon
 				PUSSR_comecon_catch_up_effect = yes # after the leavers are gone
 				PUSSR_hegemony_daily_effect = yes # the manifest "Communist Hegemony" (also for a game in progress)
 				PUSSR_ci_pp_rule_set_effect = yes # focus 130: the rule of political power (28.12.2026)
 				PUSSR_ci_pp_share_effect = yes
+				if = { # the trade law may have changed: the floor of 10% of the resources to market (28.12.2026)
+					limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_sov_dynamic_modifier } }
+					PUSSR_comecon_export_cap_effect = yes
+				}
 				for_each_scope_loop = {
 					array = PUSSR_ci_open
 					PUSSR_ci_days_left_effect = yes

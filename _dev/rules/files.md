@@ -53,6 +53,7 @@
   (описание фокуса выше и с прокруткой), `common/technologies/industry.txt` (технологии вкладки «Промышленность» дают
   прорыв нашей области; вкладка «Электроника» с 18.12.2026 ванильная), `interface/countrystateview.gfx` (полоса значков зданий с пятью нашими кадрами 32–36),
   `events/NSB_Soviet.txt` (одна строка: картинка события о начале паранойи Сталина на нашем пути),
+  `common/scripted_triggers/diplomacy_scripted_triggers.txt` (фокус 123 разрешает отпускать советские республики; `patch_diplomacy_triggers`, 28.12.2026),
   `common/military_industrial_organization/organizations/SOV_organization.txt` (наша черта ГАЗа; `patch_sov_mio`, 23.12.2026),
   `common/characters/POL.txt` (Гомулка носит нашу копию черты с приростом автономии −0,5 из
   `common/country_leader/PUSSR_diplomacy_traits.txt`; `patch_characters_pol`, 23.12.2026),

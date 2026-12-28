@@ -1,4 +1,8 @@
 {
+ "RULE_ALLOW_RELEASE_NATIONS_SOVIET_TOOLTIP": {
+  "src": "bfd1bcc020",
+  "text": "§Y[ROOT.GetNameDefCap]§! może nie wyzwalać tego kraju, chyba że najpierw zrealizuje cel §Y$PUSSR_internationalise_experience$§!, §Y$SOV_autonomous_soviet_republics$§! albo §Y$SOV_reconvene_the_zemsky_sobor$§!."
+ },
  "SOV_BLITZKRIEG_DESC": {
   "src": "5bff3016f9",
   "text": "Demokratycznej opozycji radzieckiej udało się pokojowo odsunąć Stalina po wyborach do Rady Najwyższej. Kraj podnosi się po Wielkim Terrorze: dzięki szerokim reformom zapomniano o głodzie i niedoborach. Radzieccy specjaliści wojskowi pomogli pokonać faszystów w Hiszpanii.\\n\\nNa granicach niespokojnie: na Wschodzie szaleje wojna chińsko-japońska, w Europie zbliża się konflikt Niemiec z Polską. ZSRR musi zreformować armię i znaleźć sojuszników przeciw faszystom, a Politbiuro liczy na wzrost wpływów dzięki tajnym układom z Niemcami."
