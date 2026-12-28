@@ -219,6 +219,30 @@
   "src": "5c8298c083",
   "text": "Dodaje ducha narodowego §Y$PUSSR_comintern_dynamic_modifier$§!:\nPaństwa komunistyczne: opinia o nas §G+25§!"
  },
+ "PUSSR_comintern_line_pp": {
+  "src": "5fc9e9d924",
+  "text": "Siła polityczna od członków sojuszu: §G+[?SOV.PUSSR_ci_pp_got|2]§! dziennie\n"
+ },
+ "rule_group_PUSSR_political_power": {
+  "src": "d6da24f5f6",
+  "text": "Siła polityczna"
+ },
+ "PUSSR_pp_rule_contribution": {
+  "src": "862ed57cc1",
+  "text": "Dziesiąta część siły dla lidera"
+ },
+ "PUSSR_pp_rule_contribution_tt": {
+  "src": "54dea10234",
+  "text": "Każdy członek oddaje liderowi sojuszu §Y10%§! dziennego przyrostu swojej siły politycznej"
+ },
+ "PUSSR_pp_rule_own": {
+  "src": "74e0d27af8",
+  "text": "Każdy zachowuje swoją siłę"
+ },
+ "PUSSR_pp_rule_own_tt": {
+  "src": "e71d4ddb46",
+  "text": "Każde państwo samo korzysta ze swojej siły politycznej"
+ },
  "PUSSR_comintern_line_opinion": {
   "src": "42b25241ac",
   "text": "Państwa komunistyczne: opinia o nas §G+25§!\n"

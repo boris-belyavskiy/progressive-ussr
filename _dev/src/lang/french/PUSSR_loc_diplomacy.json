@@ -219,6 +219,30 @@
   "src": "5c8298c083",
   "text": "Ajoute l'esprit national §Y$PUSSR_comintern_dynamic_modifier$§! :\nPays communistes : leur opinion à notre égard §G+25§!"
  },
+ "PUSSR_comintern_line_pp": {
+  "src": "5fc9e9d924",
+  "text": "Pouvoir politique des membres de l’alliance : §G+[?SOV.PUSSR_ci_pp_got|2]§! par jour\n"
+ },
+ "rule_group_PUSSR_political_power": {
+  "src": "d6da24f5f6",
+  "text": "Pouvoir politique"
+ },
+ "PUSSR_pp_rule_contribution": {
+  "src": "862ed57cc1",
+  "text": "Un dixième du pouvoir au chef"
+ },
+ "PUSSR_pp_rule_contribution_tt": {
+  "src": "54dea10234",
+  "text": "Chaque membre donne au chef de l’alliance §Y10%§! de son gain quotidien de pouvoir politique"
+ },
+ "PUSSR_pp_rule_own": {
+  "src": "74e0d27af8",
+  "text": "Chacun garde son pouvoir"
+ },
+ "PUSSR_pp_rule_own_tt": {
+  "src": "e71d4ddb46",
+  "text": "Chaque pays utilise lui-même son pouvoir politique"
+ },
  "PUSSR_comintern_line_opinion": {
   "src": "42b25241ac",
   "text": "Pays communistes : leur opinion à notre égard §G+25§!\n"
