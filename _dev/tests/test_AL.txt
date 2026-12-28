@@ -58,7 +58,7 @@ on_actions = {
 					if = { limit = { check_variable = { t_abc < t_prev } } add_to_temp_variable = { t_bad = 1 } }
 					set_temp_variable = { t_prev = t_abc }
 					add_to_temp_variable = { t_cnt = 1 }
-					if = { limit = { check_variable = { t_cnt < 9 } } log = "PUSSRTEST AL by name [?t_cnt|0]: [This.GetName] ([?t_abc|0])" }
+					log = "PUSSRTEST AL by name [?t_cnt|0]: [This.GetName] ([?t_abc|0])"
 				}
 				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_cnt > 60 } } log = "PUSSRTEST AL ok: by name from A: [?t_cnt|0] countries in order" }
 				else = { log = "PUSSRTEST ERROR AL by name from A: [?t_bad|0] out of order of [?t_cnt|0]" }

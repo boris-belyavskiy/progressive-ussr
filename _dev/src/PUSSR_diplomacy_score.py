@@ -166,42 +166,89 @@ def _templates(game):
     return found
 
 
+def _script_words(game, folders, pattern):
+    found = set()
+    for root in (game, MOD_DIR):
+        for folder in folders:
+            for p in glob.glob(os.path.join(root, folder, '**', '*.txt'), recursive=True):
+                with open(p, encoding='utf-8-sig', errors='replace') as fh:
+                    found.update(re.findall(pattern, re.sub(r'#.*', '', fh.read())))
+    return sorted(found)
+
+
+def _resolve(texts, name, ideology, autonomy):
+    """The text the game shows for a country (by its tag or cosmetic tag); None - there is none of its own."""
+    keys = [f'{name}_{ideology}_{autonomy}', f'{name}_{autonomy}'] if autonomy else [f'{name}_{ideology}', name]
+    for key in keys:
+        value = texts.get(key)
+        if value and '$' not in value and '[' not in value:
+            return value
+    return None
+
+
 def gen_names(game):
     """Script cannot compare strings: the place of every name in the alphabet is counted here, from the texts of the
-    game and of the mod. A country with a name of its overlord or a cosmetic tag stands by its own name."""
+    game and of the mod, for every language of the mod. The names by the tag, by the cosmetic tag (dominions,
+    mandates...) and by the autonomy state; a name made of the overlord's words stands by the country's own name."""
     tags = _tags(game)
     templates = _templates(game)
-    key = re.compile(r'^[A-Z][A-Z0-9]{2}(_(%s))?$' % '|'.join(IDEOLOGIES))
+    cosmetic = [c for c in _script_words(game, ('common', 'history', 'events'), r'set_cosmetic_tag\s*=\s*(\w+)')
+                if c not in tags]
+    autonomy = _script_words(game, (os.path.join('common', 'autonomous_states'),), r'\bid\s*=\s*(autonomy_\w+)')
+    wanted = {n + i + a for n in tags + cosmetic for i in [''] + [f'_{x}' for x in IDEOLOGIES]
+              for a in [''] + [f'_{x}' for x in autonomy]}
     out = [HEAD, '# t_abc - the place of the name of a country, t_fab - of the name of a faction (COUNTRY scope)', '']
     for lang, short in LANGUAGES:
         texts, factions = {}, {}
         for root in (game, MOD_DIR):
             folder = os.path.join(root, 'localisation', lang)
-            texts.update(_loc(folder, key.match))
+            texts.update(_loc(folder, wanted.__contains__))
             factions.update(_loc(folder, set(templates.values()).__contains__))
-        names = {}
-        for tag in tags:
-            base = texts.get(tag, tag)
-            if '$' in base or '[' in base:
-                base = tag
-            row = {}
-            for ideology in IDEOLOGIES:
-                name = texts.get(f'{tag}_{ideology}', base)
-                row[ideology] = _abc(base if '$' in name or '[' in name else name, lang)
-            names[tag] = row
-        order = {n: i for i, n in enumerate(sorted({n for row in names.values() for n in row.values()}), 1)}
+        rows = {}  # name -> (the sort keys by ideology, by (autonomy, ideology) where it differs)
+        for name in tags + cosmetic:
+            plain = {i: _resolve(texts, name, i, None) for i in IDEOLOGIES}
+            if name in tags:
+                plain = {i: v or name for i, v in plain.items()}
+            plain = {i: _abc(v, lang) for i, v in plain.items() if v}
+            special = {}
+            for state in autonomy:
+                for i in IDEOLOGIES:
+                    v = _resolve(texts, name, i, state)
+                    if v and _abc(v, lang) != plain.get(i):
+                        special[(state, i)] = _abc(v, lang)
+            if plain or special:
+                rows[name] = (plain, special)
+        order = {n: i for i, n in enumerate(sorted({v for p, sp in rows.values()
+                                                   for v in list(p.values()) + list(sp.values())}), 1)}
         if len(order) >= 4999:
             raise SystemExit('PUSSR_diplomacy_score.py: too many names for the sorting')
+
+        def entry(word, limit, plain, special):
+            lines = [f'\t{word} = {{', f'\t\tlimit = {{ {limit} }}']
+            values = {order[v] for v in plain.values()}
+            if len(plain) == 4 and len(values) == 1:
+                lines += [f'\t\tset_temp_variable = {{ t_abc = {values.pop()} }}']
+            else:
+                lines += [f'\t\tif = {{ limit = {{ has_government = {i} }} set_temp_variable = {{ t_abc = {order[v]} }} }}'
+                          for i, v in plain.items()]
+            for state in autonomy:
+                by = {i: order[v] for (st, i), v in special.items() if st == state}
+                if len(by) == 4 and len(set(by.values())) == 1:
+                    lines += [f'\t\tif = {{ limit = {{ has_autonomy_state = {state} }} '
+                              f'set_temp_variable = {{ t_abc = {by["neutrality"]} }} }}']
+                else:
+                    lines += [f'\t\tif = {{ limit = {{ has_autonomy_state = {state} has_government = {i} }} '
+                              f'set_temp_variable = {{ t_abc = {v} }} }}' for i, v in by.items()]
+            return lines + ['\t}']
+
         out += [f'PUSSR_score_abc_{short}_effect = {{', '\tset_temp_variable = { t_abc = 4999 }']
-        for n, tag in enumerate(tags):
-            row = names[tag]
-            out += [f'\t{"if" if n == 0 else "else_if"} = {{', f'\t\tlimit = {{ original_tag = {tag} }}',
-                    f'\t\tset_temp_variable = {{ t_abc = {order[row["neutrality"]]} }}']
-            for ideology in IDEOLOGIES[:3]:
-                if row[ideology] != row['neutrality']:
-                    out += [f'\t\tif = {{ limit = {{ has_government = {ideology} }} '
-                            f'set_temp_variable = {{ t_abc = {order[row[ideology]]} }} }}']
-            out += ['\t}']
+        # the own name of the tag first, the cosmetic tag (if the country has one) over it
+        for names, trigger in ((tags, 'original_tag'), (cosmetic, 'has_cosmetic_tag')):
+            word = 'if'
+            for name in names:
+                if name in rows:
+                    out += entry(word, f'{trigger} = {name}', *rows[name])
+                    word = 'else_if'
         out += ['}', '']
         shown = {t: _abc(factions.get(k, k), lang) for t, k in templates.items()}
         rank = {n: i for i, n in enumerate(sorted(set(shown.values())), 1)}
@@ -585,7 +632,7 @@ def gen_gui():
            '\t\t\tname = "Background"',
            '\t\t\tquadTextureSprite = "GFX_tiled_window_1b_border"',
            '\t\t}']
-    _text(out, 'PUSSR_score_title', 0, 14, 'PUSSR_score_title', WINDOW_W, font='hoi_24header', centre=True, h=30)
+    _text(out, 'PUSSR_score_title', 0, 24, 'PUSSR_score_title', WINDOW_W, font='hoi_24header', centre=True, h=30)
     out += ['\t\tbuttonType = {',
             '\t\t\tname = "PUSSR_score_close_button"',
             f'\t\t\tposition = {{ x = {WINDOW_W - 44} y = 10 }}',
@@ -634,7 +681,7 @@ def gen_gui():
             '\t\t\t\tformat = "UPPER_LEFT"',
             '\t\t\t}',
             '\t\t}']
-    _text(out, 'PUSSR_score_footer', 16, WINDOW_H - 46, 'PUSSR_score_footer', WINDOW_W - 32, centre=True, h=40,
+    _text(out, 'PUSSR_score_footer', 16, WINDOW_H - 52, 'PUSSR_score_footer', WINDOW_W - 32, centre=True, h=40,
           extra=('vertical_alignment = center',))
     out += ['\t}', '',
             '\t# a row of a country (change_scope: THIS is the country)',

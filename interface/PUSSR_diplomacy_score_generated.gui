@@ -32,7 +32,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_title"
-			position = { x = 0 y = 14 }
+			position = { x = 0 y = 24 }
 			text = "PUSSR_score_title"
 			font = "hoi_24header"
 			maxWidth = 1180
@@ -151,7 +151,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_footer"
-			position = { x = 16 y = 614 }
+			position = { x = 16 y = 608 }
 			text = "PUSSR_score_footer"
 			font = "hoi_16mbs"
 			maxWidth = 1148
