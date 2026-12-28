@@ -6677,7 +6677,7 @@ focus = {
 			add_to_variable = { PUSSR_sol_surrender = 0.10 }
 			force_update_dynamic_modifier = yes
 		}
-		# 28.12.2026: the subjects give a quarter of their free manpower, then a quarter of the growth every month
+		# 28.12.2026: the subjects give a tenth of their free manpower, then a tenth of the growth every month
 		# (PUSSR_subject_manpower_effect: at the next day, on_daily_SOV)
 	}
 }

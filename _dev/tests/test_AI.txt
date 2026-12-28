@@ -72,10 +72,10 @@ on_actions = {
 				set_global_flag = PUSSR_ai_5
 				set_temp_variable = { t_r = POL.manpower_k }
 				divide_temp_variable = { t_r = PUSSR_t_pol }
-				if = { limit = { check_variable = { t_r > 0.72 } check_variable = { t_r < 0.79 } } log = "PUSSRTEST AI ok: focus 21: Poland keeps three quarters ([?t_r], free [?POL.manpower_k])" }
-				else = { log = "PUSSRTEST ERROR AI focus 21: Poland keeps three quarters: NOT true ([?t_r], free [?POL.manpower_k])" }
-				if = { limit = { POL = { check_variable = { PUSSR_smp_rate > 0.249 } check_variable = { PUSSR_smp_rate < 0.251 } } } log = "PUSSRTEST AI ok: focus 21: the share of Poland is 0.25 ([?POL.PUSSR_smp_rate])" }
-				else = { log = "PUSSRTEST ERROR AI focus 21: the share of Poland is 0.25: NOT true ([?POL.PUSSR_smp_rate])" }
+				if = { limit = { check_variable = { t_r > 0.87 } check_variable = { t_r < 0.93 } } log = "PUSSRTEST AI ok: focus 21: Poland keeps nine tenths ([?t_r], free [?POL.manpower_k])" }
+				else = { log = "PUSSRTEST ERROR AI focus 21: Poland keeps nine tenths: NOT true ([?t_r], free [?POL.manpower_k])" }
+				if = { limit = { POL = { check_variable = { PUSSR_smp_rate > 0.099 } check_variable = { PUSSR_smp_rate < 0.101 } } } log = "PUSSRTEST AI ok: focus 21: the share of Poland is 0.10 ([?POL.PUSSR_smp_rate])" }
+				else = { log = "PUSSRTEST ERROR AI focus 21: the share of Poland is 0.10: NOT true ([?POL.PUSSR_smp_rate])" }
 				set_temp_variable = { t_gain = manpower_k }
 				subtract_from_temp_variable = { t_gain = PUSSR_t_sov6 }
 				subtract_from_temp_variable = { t_gain = PUSSR_t_sov6 }
@@ -83,11 +83,11 @@ on_actions = {
 				set_temp_variable = { t_exp = PUSSR_t_pol }
 				add_to_temp_variable = { t_exp = PUSSR_t_hol }
 				add_to_temp_variable = { t_exp = PUSSR_t_den }
-				multiply_temp_variable = { t_exp = 0.25 }
+				multiply_temp_variable = { t_exp = 0.10 }
 				set_temp_variable = { t_r = t_gain }
 				divide_temp_variable = { t_r = t_exp }
-				if = { limit = { check_variable = { t_r > 0.85 } check_variable = { t_r < 1.15 } } log = "PUSSRTEST AI ok: focus 21: the USSR got a quarter of the three (got [?t_gain], expected [?t_exp])" }
-				else = { log = "PUSSRTEST ERROR AI focus 21: the USSR got a quarter of the three: NOT true (got [?t_gain], expected [?t_exp])" }
+				if = { limit = { check_variable = { t_r > 0.85 } check_variable = { t_r < 1.15 } } log = "PUSSRTEST AI ok: focus 21: the USSR got a tenth of the three (got [?t_gain], expected [?t_exp])" }
+				else = { log = "PUSSRTEST ERROR AI focus 21: the USSR got a tenth of the three: NOT true (got [?t_gain], expected [?t_exp])" }
 				set_variable = { PUSSR_t_last = POL.PUSSR_smp_last }
 				PUSSR_subject_manpower_effect = yes
 				set_temp_variable = { t_d = POL.PUSSR_smp_last }
@@ -106,7 +106,7 @@ on_actions = {
 				if = { limit = { check_variable = { t_in > 80 } check_variable = { t_in < 140 } } log = "PUSSRTEST AI ok: Poland grew by about 100 thousand ([?t_in])" }
 				else = { log = "PUSSRTEST ERROR AI Poland grew by about 100 thousand: NOT true ([?t_in])" }
 				set_variable = { PUSSR_t_e = t_in }
-				multiply_variable = { PUSSR_t_e = -0.25 }
+				multiply_variable = { PUSSR_t_e = -0.10 }
 				add_to_variable = { PUSSR_t_e = t_f }
 				PUSSR_subject_manpower_effect = yes
 				log = "PUSSRTEST AI Poland free [?t_f], growth [?t_in], expected after [?PUSSR_t_e]"
@@ -116,8 +116,8 @@ on_actions = {
 				set_global_flag = PUSSR_ai_7
 				set_temp_variable = { t_r = POL.manpower_k }
 				divide_temp_variable = { t_r = PUSSR_t_e }
-				if = { limit = { check_variable = { t_r > 0.96 } check_variable = { t_r < 1.04 } } log = "PUSSRTEST AI ok: a quarter of the growth only (free [?POL.manpower_k], expected [?PUSSR_t_e])" }
-				else = { log = "PUSSRTEST ERROR AI a quarter of the growth only: NOT true (free [?POL.manpower_k], expected [?PUSSR_t_e])" }
+				if = { limit = { check_variable = { t_r > 0.96 } check_variable = { t_r < 1.04 } } log = "PUSSRTEST AI ok: a tenth of the growth only (free [?POL.manpower_k], expected [?PUSSR_t_e])" }
+				else = { log = "PUSSRTEST ERROR AI a tenth of the growth only: NOT true (free [?POL.manpower_k], expected [?PUSSR_t_e])" }
 				set_variable = { PUSSR_t_hol2 = HOL.manpower_k }
 				set_variable = { PUSSR_t_yhol = HOL.num_of_naval_factories }
 				set_variable = { PUSSR_t_yden = DEN.num_of_naval_factories }
@@ -130,12 +130,12 @@ on_actions = {
 				set_global_flag = PUSSR_ai_8
 				set_temp_variable = { t_r = HOL.manpower_k }
 				divide_temp_variable = { t_r = PUSSR_t_hol2 }
-				if = { limit = { check_variable = { t_r > 0.83 } check_variable = { t_r < 0.9 } } log = "PUSSRTEST AI ok: focus 130: a member of the Comecon gives 10% more ([?t_r])" }
-				else = { log = "PUSSRTEST ERROR AI focus 130: a member of the Comecon gives 10% more: NOT true ([?t_r])" }
+				if = { limit = { check_variable = { t_r > 0.68 } check_variable = { t_r < 0.76 } } log = "PUSSRTEST AI ok: focus 130: a member of the Comecon gives 25% more ([?t_r])" }
+				else = { log = "PUSSRTEST ERROR AI focus 130: a member of the Comecon gives 25% more: NOT true ([?t_r])" }
 				if = { limit = { HOL = { check_variable = { PUSSR_smp_rate > 0.349 } check_variable = { PUSSR_smp_rate < 0.351 } } } log = "PUSSRTEST AI ok: focus 130: the share of the Netherlands is 0.35 ([?HOL.PUSSR_smp_rate])" }
 				else = { log = "PUSSRTEST ERROR AI focus 130: the share of the Netherlands is 0.35: NOT true ([?HOL.PUSSR_smp_rate])" }
-				if = { limit = { POL = { check_variable = { PUSSR_smp_rate > 0.249 } check_variable = { PUSSR_smp_rate < 0.251 } } } log = "PUSSRTEST AI ok: focus 130: Poland outside the Comecon stays at 0.25 ([?POL.PUSSR_smp_rate])" }
-				else = { log = "PUSSRTEST ERROR AI focus 130: Poland outside the Comecon stays at 0.25: NOT true ([?POL.PUSSR_smp_rate])" }
+				if = { limit = { POL = { check_variable = { PUSSR_smp_rate > 0.099 } check_variable = { PUSSR_smp_rate < 0.101 } } } log = "PUSSRTEST AI ok: focus 130: Poland outside the Comecon stays at 0.10 ([?POL.PUSSR_smp_rate])" }
+				else = { log = "PUSSRTEST ERROR AI focus 130: Poland outside the Comecon stays at 0.10: NOT true ([?POL.PUSSR_smp_rate])" }
 				if = { limit = { HOL = { check_variable = { PUSSR_ci_yards_given = 1 } } } log = "PUSSRTEST AI ok: dockyards: the Netherlands give 1 ([?HOL.PUSSR_ci_yards_given])" }
 				else = { log = "PUSSRTEST ERROR AI dockyards: the Netherlands give 1: NOT true ([?HOL.PUSSR_ci_yards_given])" }
 				if = { limit = { DEN = { check_variable = { PUSSR_ci_yards_given = 2 } } } log = "PUSSRTEST AI ok: dockyards: Denmark gives 2 ([?DEN.PUSSR_ci_yards_given])" }

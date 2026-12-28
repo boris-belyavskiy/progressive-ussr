@@ -71,7 +71,7 @@ def gen_opinion_modifiers():
 # The army, the industry and the territory as the game counts them (00_defines.lua); the navy and the air force are
 # our own, because scripts get no fleets and no air superiority: every ship by its class, every plane of the air wings
 # by its size, an atomic bomb in the air force. The weights of the classes and SCORE_NAVY, SCORE_AIR are the author's
-SCORE_ARMY, SCORE_PROVINCE, SCORE_NAVY, SCORE_AIR = 0.15, 0.1, 0.3, 0.06
+SCORE_ARMY, SCORE_PROVINCE, SCORE_NAVY, SCORE_AIR = 0.15, 0.1, 0.36, 0.06
 SCORE_SHIPS = (('destroyer', 1), ('light_cruiser', 3), ('heavy_cruiser', 5), ('battle_cruiser', 7), ('battleship', 10),
                ('carrier', 15), ('submarine', 1), ('support_ship', 0.25), ('repair_ship', 0.25))
 # Only the class of a ship is seen: num_ships_with_type@<hull> is 0 (run AJ, 28.12.2026), so a cruiser, fleet, nuclear

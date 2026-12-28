@@ -1153,7 +1153,7 @@ PUSSR_score_country_effect = {
 	set_temp_variable = { t_part = num_ships_with_type@repair_ship }
 	multiply_temp_variable = { t_part = 0.25 }
 	add_to_temp_variable = { t_navy = t_part }
-	multiply_temp_variable = { t_navy = 0.3 }
+	multiply_temp_variable = { t_navy = 0.36 }
 	add_to_temp_variable = { t_score = t_navy }
 	# the air force
 	set_temp_variable = { t_air = 0 }

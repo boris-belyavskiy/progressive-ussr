@@ -296,12 +296,12 @@
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
  },
  "PUSSR_ci_family_subjects": {
-  "src": "0cfc74ca3d",
-  "text": "Untertanen im §YRGW§! geben uns §G+10%§! mehr Soldaten und §G50%§! der Werften"
+  "src": "be714ab0ab",
+  "text": "Untertanen im §YRGW§! geben uns §G+25%§! mehr Soldaten und §G50%§! der Werften"
  },
  "PUSSR_comecon_subject_line_on": {
-  "src": "a2b4d65491",
-  "text": "Soldaten für die UdSSR: §G+10%§!\nWerften für die UdSSR: §G50%§!\n"
+  "src": "a6704990b8",
+  "text": "Soldaten für die UdSSR: §G+25%§!\nWerften für die UdSSR: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",

@@ -104,12 +104,12 @@
   "text": "$PUSSR_solidarity_intro$\nFacteur d'usines de biens de conso. : §R+5%§!\nProduction des usines : §G+5%§!\nProduction des chantiers navals : §G+5%§!"
  },
  "PUSSR_solidarity_press_tt": {
-  "src": "1def239194",
-  "text": "$PUSSR_solidarity_intro$\nTransmission des renseign. civils : §R+20%§!\nLimite de capitulation minimale : §G+10%§!\nEffectifs des sujets : §G+25%§!\nLes sujets nous donnent un quart de leurs réserves libres, puis chaque mois un quart de leur hausse."
+  "src": "151148b2a1",
+  "text": "$PUSSR_solidarity_intro$\nTransmission des renseign. civils : §R+20%§!\nLimite de capitulation minimale : §G+10%§!\nEffectifs des sujets : §G+10%§!\nLes sujets nous donnent un dixième de leurs réserves libres, puis chaque mois un dixième de leur hausse."
  },
  "PUSSR_subject_manpower_line_on": {
-  "src": "e7c12f0654",
-  "text": "Effectifs des sujets : §G+25%§!\n"
+  "src": "54d14fabd8",
+  "text": "Effectifs des sujets : §G+10%§!\n"
  },
  "PUSSR_solidarity_hegemony_tt": {
   "src": "6399b40017",

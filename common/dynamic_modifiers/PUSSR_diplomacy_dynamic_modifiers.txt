@@ -88,7 +88,7 @@ PUSSR_comecon_subject_dynamic_modifier = {
 
 	icon = GFX_idea_PUSSR_comecon
 
-	# after focus 130: 10% more of the manpower and half of the dockyards for the Soviet Union (moved by effects)
+	# after focus 130: 25% more of the manpower and half of the dockyards for the Soviet Union (moved by effects)
 	custom_modifier_tooltip = PUSSR_comecon_subject_line
 	industrial_capacity_dockyard = PUSSR_ci_yards_out
 

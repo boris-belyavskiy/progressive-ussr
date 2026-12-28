@@ -296,12 +296,12 @@
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
  },
  "PUSSR_ci_family_subjects": {
-  "src": "0cfc74ca3d",
-  "text": "Les sujets du §YComecom§! nous donnent §G+10%§! d’effectifs et §G50%§! de leurs chantiers"
+  "src": "be714ab0ab",
+  "text": "Les sujets du §YComecom§! nous donnent §G+25%§! d’effectifs et §G50%§! de leurs chantiers"
  },
  "PUSSR_comecon_subject_line_on": {
-  "src": "a2b4d65491",
-  "text": "Effectifs pour l’URSS : §G+10%§!\nChantiers pour l’URSS : §G50%§!\n"
+  "src": "a6704990b8",
+  "text": "Effectifs pour l’URSS : §G+25%§!\nChantiers pour l’URSS : §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",

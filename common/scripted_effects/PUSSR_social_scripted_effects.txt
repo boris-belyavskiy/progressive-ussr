@@ -27,10 +27,10 @@ PUSSR_solidarity_catch_up_effect = {
 }
 
 # The manpower of the subjects (the author, 28.12.2026). SOV scope. A country that is our subject gives a share of its
-# free manpower to the Soviet Union: 25% after focus 21, 10% more in the Comecon after focus 130. Once, when it comes
+# free manpower to the Soviet Union: 10% after focus 21, 25% more in the Comecon after focus 130. Once, when it comes
 # under the rule, the share of all it has; then every month the share of what has come since the last time, so it always
 # keeps the rest. PUSSR_smp_last - what was left the last time, PUSSR_smp_rate - the share it has already given once
-# (it stays when the country is freed: a quarter is not taken twice). Numbers in thousands.
+# (it stays when the country is freed: the same share is not taken twice). Numbers in thousands.
 # The free manpower is manpower_k: max_available_manpower_k is all the recruitable population with the soldiers in it
 # and add_manpower does not change it (run AI, 28.12.2026)
 PUSSR_subject_manpower_effect = {
@@ -50,14 +50,14 @@ PUSSR_subject_manpower_effect = {
 		set_temp_variable = { t_new = 0 }
 		if = {
 			limit = { SOV = { has_completed_focus = PUSSR_freedom_of_the_press } }
-			add_to_temp_variable = { t_new = 0.25 }
+			add_to_temp_variable = { t_new = 0.10 }
 		}
 		if = {
 			limit = {
 				has_country_flag = PUSSR_ci_comecon
 				SOV = { has_completed_focus = PUSSR_family_of_nations }
 			}
-			add_to_temp_variable = { t_new = 0.10 }
+			add_to_temp_variable = { t_new = 0.25 }
 		}
 		if = {
 			limit = { check_variable = { t_new > 0 } }

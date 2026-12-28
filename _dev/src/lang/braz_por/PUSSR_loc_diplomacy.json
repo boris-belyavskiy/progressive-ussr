@@ -296,12 +296,12 @@
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
  },
  "PUSSR_ci_family_subjects": {
-  "src": "0cfc74ca3d",
-  "text": "Súditos no §YCOMECON§! nos dão mais §G+10%§! de mão de obra e §G50%§! dos estaleiros"
+  "src": "be714ab0ab",
+  "text": "Súditos no §YCOMECON§! nos dão mais §G+25%§! de mão de obra e §G50%§! dos estaleiros"
  },
  "PUSSR_comecon_subject_line_on": {
-  "src": "a2b4d65491",
-  "text": "Mão de obra para a URSS: §G+10%§!\nEstaleiros para a URSS: §G50%§!\n"
+  "src": "a6704990b8",
+  "text": "Mão de obra para a URSS: §G+25%§!\nEstaleiros para a URSS: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",

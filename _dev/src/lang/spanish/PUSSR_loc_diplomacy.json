@@ -296,12 +296,12 @@
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
  },
  "PUSSR_ci_family_subjects": {
-  "src": "0cfc74ca3d",
-  "text": "Los súbditos del §YCAME§! nos dan un §G+10%§! más de mano de obra y el §G50%§! de sus astilleros"
+  "src": "be714ab0ab",
+  "text": "Los súbditos del §YCAME§! nos dan un §G+25%§! más de mano de obra y el §G50%§! de sus astilleros"
  },
  "PUSSR_comecon_subject_line_on": {
-  "src": "a2b4d65491",
-  "text": "Mano de obra para la URSS: §G+10%§!\nAstilleros para la URSS: §G50%§!\n"
+  "src": "a6704990b8",
+  "text": "Mano de obra para la URSS: §G+25%§!\nAstilleros para la URSS: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",

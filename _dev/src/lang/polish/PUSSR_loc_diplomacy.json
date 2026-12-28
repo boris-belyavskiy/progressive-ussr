@@ -296,12 +296,12 @@
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
  },
  "PUSSR_ci_family_subjects": {
-  "src": "0cfc74ca3d",
-  "text": "Poddani w §YRWPG§! dają nam jeszcze §G+10%§! zasobów ludzkich i §G50%§! stoczni"
+  "src": "be714ab0ab",
+  "text": "Poddani w §YRWPG§! dają nam jeszcze §G+25%§! zasobów ludzkich i §G50%§! stoczni"
  },
  "PUSSR_comecon_subject_line_on": {
-  "src": "a2b4d65491",
-  "text": "Zasoby ludzkie dla ZSRR: §G+10%§!\nStocznie dla ZSRR: §G50%§!\n"
+  "src": "a6704990b8",
+  "text": "Zasoby ludzkie dla ZSRR: §G+25%§!\nStocznie dla ZSRR: §G50%§!\n"
  },
  "PUSSR_integration_category": {
   "src": "b6a841b61a",
