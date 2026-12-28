@@ -197,6 +197,17 @@ on_actions = {
 	# 07_nsb_on_actions.txt, copied on our flag and our counter; 11 December)
 	on_monthly_SOV = {
 		effect = {
+			if = { # 28.12.2026: the share of the manpower of the subjects
+				limit = {
+					SOV = {
+						OR = {
+							has_completed_focus = PUSSR_freedom_of_the_press
+							has_completed_focus = PUSSR_family_of_nations
+						}
+					}
+				}
+				SOV = { PUSSR_subject_manpower_effect = yes }
+			}
 			if = {
 				limit = { has_global_flag = PUSSR_civil_war_flag }
 				add_to_variable = { SOV.PUSSR_civil_war_months = 1 }

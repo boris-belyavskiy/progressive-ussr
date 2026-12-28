@@ -89,7 +89,7 @@ PUSSR_comintern_opinion_effect = {
 ###############################################################################
 # The manifest "Communist Hegemony" after focus 107 (the author, 28.12.2026). The share of the victory points of the
 # states that the communists control; with it the opinion of every country about us (+1...+50), the guarantees from 25%
-# (the manifest itself, common/factions/goals) and "Communist Influence" from 50% and 75%. All of it while the Soviet
+# (the manifest itself, common/factions/goals) and "Communist Influence" from 25% (communists), 50% and 75%. All of it while the Soviet
 # Union leads a faction. The manifest needs "No Compromise, No Surrender", the rest works without it.
 ###############################################################################
 
@@ -170,7 +170,7 @@ PUSSR_hegemony_opinion_effect = {
 				text = {
 					remove_opinion_modifier = { target = SOV modifier = PUSSR_ci_hegemony_opinion_[N] }
 				}
-				N = "[?PUSSR_ci_heg_op|0]"
+				N = "[?PUSSR_ci_heg_op]"
 			}
 		}
 		set_variable = { PUSSR_ci_heg_op = SOV.PUSSR_ci_heg_op_now }
@@ -180,7 +180,7 @@ PUSSR_hegemony_opinion_effect = {
 				text = {
 					add_opinion_modifier = { target = SOV modifier = PUSSR_ci_hegemony_opinion_[N] }
 				}
-				N = "[?PUSSR_ci_heg_op|0]"
+				N = "[?PUSSR_ci_heg_op]"
 			}
 		}
 	}
@@ -1411,6 +1411,71 @@ PUSSR_comecon_sov_update_effect = {
 	}
 }
 
+# SOV scope: after focus 130 a subject in the Comecon gives the Soviet Union half of its dockyards, rounded down
+# (the author, 28.12.2026). No modifier of the game does it, so the dockyards are moved as offsite buildings (vanilla
+# 16_taog_on_actions.txt takes them with a negative level). PUSSR_ci_yards_given of a country - how many it gives now,
+# PUSSR_ci_yards_now of the Soviet Union - how many it has got; only the difference is moved. Every week and when a
+# country leaves the alliance
+PUSSR_comecon_yards_effect = {
+	set_temp_variable = { t_sum = 0 }
+	every_other_country = {
+		limit = {
+			OR = {
+				has_variable = PUSSR_ci_yards_given
+				has_country_flag = PUSSR_ci_comecon
+			}
+		}
+		set_temp_variable = { t_want = 0 }
+		if = {
+			limit = {
+				is_subject_of = SOV
+				has_country_flag = PUSSR_ci_comecon
+				SOV = { has_completed_focus = PUSSR_family_of_nations }
+			}
+			every_owned_state = {
+				limit = { is_controlled_by = PREV }
+				add_to_temp_variable = { t_want = building_level@dockyard }
+			}
+			multiply_temp_variable = { t_want = 0.5 }
+			subtract_from_temp_variable = { t_want = 0.25 } # so that rounding goes down
+			round_temp_variable = t_want
+			clamp_temp_variable = { var = t_want min = 0 }
+		}
+		set_temp_variable = { t_given = 0 }
+		if = {
+			limit = { has_variable = PUSSR_ci_yards_given }
+			set_temp_variable = { t_given = PUSSR_ci_yards_given }
+		}
+		if = {
+			limit = { NOT = { check_variable = { t_given = t_want } } }
+			set_temp_variable = { t_delta = t_given }
+			subtract_from_temp_variable = { t_delta = t_want }
+			add_offsite_building = { type = dockyard level = t_delta }
+			set_variable = { PUSSR_ci_yards_given = t_want }
+		}
+		add_to_temp_variable = { t_sum = t_want }
+	}
+	every_possible_country = { # a country that is no more has taken its dockyards with it
+		limit = {
+			exists = no
+			check_variable = { PUSSR_ci_yards_given > 0 }
+		}
+		set_variable = { PUSSR_ci_yards_given = 0 }
+	}
+	set_temp_variable = { t_now = 0 }
+	if = {
+		limit = { has_variable = PUSSR_ci_yards_now }
+		set_temp_variable = { t_now = PUSSR_ci_yards_now }
+	}
+	if = {
+		limit = { NOT = { check_variable = { t_sum = t_now } } }
+		set_temp_variable = { t_delta = t_sum }
+		subtract_from_temp_variable = { t_delta = t_now }
+		add_offsite_building = { type = dockyard level = t_delta }
+		set_variable = { PUSSR_ci_yards_now = t_sum }
+	}
+}
+
 # SOV scope: the republic of Spain (the author, 21 and 22 December). Called when Spain accepts "Invitation to
 # Integration" (pussr.850.a) and every day.
 # 1) A Spain that accepted and is still our subject gets "Subvert Soviet Control" and "War of Independence" marked
@@ -1565,7 +1630,10 @@ PUSSR_ci_left_alliance_effect = {
 			limit = { has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } }
 			remove_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier }
 		}
-		SOV = { PUSSR_comecon_sov_update_effect = yes }
+		SOV = {
+			PUSSR_comecon_sov_update_effect = yes
+			PUSSR_comecon_yards_effect = yes
+		}
 	}
 }
 
@@ -1599,6 +1667,7 @@ PUSSR_ci_weekly_clocks_effect = {
 		PUSSR_comecon_refresh_effect = yes
 	}
 	PUSSR_comecon_sov_update_effect = yes
+	PUSSR_comecon_yards_effect = yes
 }
 
 # SOV scope, every day after 107: a game where the Comecon was there before 23 December 2026 has no resource lines

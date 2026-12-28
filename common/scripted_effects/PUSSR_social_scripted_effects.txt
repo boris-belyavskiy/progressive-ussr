@@ -20,14 +20,106 @@ PUSSR_solidarity_catch_up_effect = {
 		force_update_dynamic_modifier = yes
 	}
 	if = {
-		limit = { has_completed_focus = PUSSR_freedom_of_the_press check_variable = { PUSSR_sol_lack = 0 } }
-		set_variable = { PUSSR_sol_lack = -0.10 }
-		force_update_dynamic_modifier = yes
-	}
-	if = {
 		limit = { has_completed_focus = PUSSR_cultural_hegemony check_variable = { PUSSR_sol_medal = 0 } }
 		set_variable = { PUSSR_sol_medal = -0.75 }
 		force_update_dynamic_modifier = yes
+	}
+}
+
+# The manpower of the subjects (the author, 28.12.2026). SOV scope. A country that is our subject gives a share of its
+# free manpower to the Soviet Union: 25% after focus 21, 10% more in the Comecon after focus 130. Once, when it comes
+# under the rule, the share of all it has; then every month the share of what has come since the last time, so it always
+# keeps the rest. PUSSR_smp_last - what was left the last time, PUSSR_smp_rate - the share it has already given once
+# (it stays when the country is freed: a quarter is not taken twice). Numbers in thousands.
+# The same as vanilla events/NSB_Soviet.txt does (max_available_manpower_k, add_manpower with a negative variable)
+PUSSR_subject_manpower_effect = {
+	every_other_country = { # no longer a subject: the growth is counted from nothing if it comes back
+		limit = {
+			has_variable = PUSSR_smp_last
+			NOT = { is_subject_of = SOV }
+		}
+		clear_variable = PUSSR_smp_last
+	}
+	every_other_country = {
+		limit = {
+			is_subject_of = SOV
+			has_capitulated = no
+			has_civil_war = no
+		}
+		set_temp_variable = { t_new = 0 }
+		if = {
+			limit = { SOV = { has_completed_focus = PUSSR_freedom_of_the_press } }
+			add_to_temp_variable = { t_new = 0.25 }
+		}
+		if = {
+			limit = {
+				has_country_flag = PUSSR_ci_comecon
+				SOV = { has_completed_focus = PUSSR_family_of_nations }
+			}
+			add_to_temp_variable = { t_new = 0.10 }
+		}
+		if = {
+			limit = { check_variable = { t_new > 0 } }
+			set_temp_variable = { t_free = max_available_manpower_k }
+			set_temp_variable = { t_in = 0 } # the growth since the last time
+			if = {
+				limit = { has_variable = PUSSR_smp_last }
+				set_temp_variable = { t_in = t_free }
+				subtract_from_temp_variable = { t_in = PUSSR_smp_last }
+				clamp_temp_variable = { var = t_in min = 0 }
+			}
+			set_temp_variable = { t_take = t_in }
+			multiply_temp_variable = { t_take = t_new }
+			set_temp_variable = { t_old = 0 }
+			if = {
+				limit = { has_variable = PUSSR_smp_rate }
+				set_temp_variable = { t_old = PUSSR_smp_rate }
+			}
+			if = { # a higher share: the difference from what it had before the growth, once
+				limit = { check_variable = { t_new > t_old } }
+				set_temp_variable = { t_once = t_free }
+				subtract_from_temp_variable = { t_once = t_in }
+				set_temp_variable = { t_diff = t_new }
+				subtract_from_temp_variable = { t_diff = t_old }
+				multiply_temp_variable = { t_once = t_diff }
+				set_temp_variable = { t_rest = 1 }
+				subtract_from_temp_variable = { t_rest = t_old }
+				divide_temp_variable = { t_once = t_rest }
+				add_to_temp_variable = { t_take = t_once }
+				set_variable = { PUSSR_smp_rate = t_new }
+			}
+			clamp_temp_variable = { var = t_take min = 0 max = 2000 }
+			set_variable = { PUSSR_smp_last = t_free }
+			subtract_from_variable = { PUSSR_smp_last = t_take }
+			if = {
+				limit = { check_variable = { t_take > 0 } }
+				multiply_temp_variable = { t_take = 1000 }
+				round_temp_variable = t_take
+				SOV = { add_manpower = t_take }
+				multiply_temp_variable = { t_take = -1 }
+				add_manpower = t_take
+			}
+		}
+	}
+}
+
+# SOV scope, on_daily_SOV: the first pass the day after focus 21 or 130 (also a game in progress), then on_monthly_SOV
+PUSSR_subject_manpower_start_effect = {
+	if = {
+		limit = {
+			has_completed_focus = PUSSR_freedom_of_the_press
+			NOT = { has_country_flag = PUSSR_smp_started_press }
+		}
+		set_country_flag = PUSSR_smp_started_press
+		PUSSR_subject_manpower_effect = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = PUSSR_family_of_nations
+			NOT = { has_country_flag = PUSSR_smp_started_family }
+		}
+		set_country_flag = PUSSR_smp_started_family
+		PUSSR_subject_manpower_effect = yes
 	}
 }
 

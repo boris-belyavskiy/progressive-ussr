@@ -88,6 +88,9 @@ PUSSR_comecon_subject_dynamic_modifier = {
 
 	icon = GFX_idea_PUSSR_comecon
 
+	# after focus 130: 10% more of the manpower and half of the dockyards for the Soviet Union (moved by effects)
+	custom_modifier_tooltip = PUSSR_comecon_subject_line
+
 	consumer_goods_factor = -0.15
 	local_resources_factor = PUSSR_ci_comecon_res
 	master_ideology_drift = 0.3

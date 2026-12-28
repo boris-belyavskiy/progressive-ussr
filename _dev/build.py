@@ -1566,6 +1566,8 @@ def gen_start_effects():
     s += [f'\t\tadd_faction_goal = {g}' for g in ST.START_1939_FACTION_GOALS]
     s += [f'\t\tset_faction_rule = {r}' for r in ST.START_1939_FACTION_RULES]
     s += ['\t\tset_faction_research_unlocked = yes', '\t\tset_faction_military_unlocked = yes', '\t}']
+    s += ['\t# the manifest "Communist Hegemony" of focus 107 (28.12.2026): seen at the first frame, not after the first day',
+          '\tif = { limit = { is_faction_leader = yes } PUSSR_hegemony_set_effect = yes }']
     # 8b. the spy master of the faction (La Resistance); the agency, its upgrades and the operatives are made by the history (14 December:
     # the player sees them at the first frame, not after the first day)
     s += ['\t# 8b. the spy master of the faction: the agency, its upgrades and the operatives are made by the history',

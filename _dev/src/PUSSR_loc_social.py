@@ -153,9 +153,14 @@ SECTIONS = [
          'Dockyard Output: §G+5%§!'),
         ('PUSSR_solidarity_press_tt',
          '$PUSSR_solidarity_intro$\nГражданские разведданные другим: §R+20%§!\n'
-         'Минимальный лимит капитуляции: §G+10%§!\nШтраф за нехватку ресурсов: §G-10%§!',
+         'Минимальный лимит капитуляции: §G+10%§!\nЛюдские ресурсы субъектов: §G+25%§!\n'
+         'Субъекты передают нам четверть свободных людей, затем каждый месяц — четверть прироста.',
          '$PUSSR_solidarity_intro$\nCivilian intelligence to others: §R+20%§!\nMinimum Surrender Limit: §G+10%§!\n'
-         'Lack of Resources Penalty: §G-10%§!'),
+         'Manpower from Subjects: §G+25%§!\n'
+         'Subjects give us a quarter of their free manpower, then every month a quarter of its growth.'),
+        ('PUSSR_solidarity_manpower_line', '[SOV.PUSSR_GetSubjectManpowerLine]', '[SOV.PUSSR_GetSubjectManpowerLine]'),
+        ('PUSSR_subject_manpower_line_on', 'Людские ресурсы субъектов: §G+25%§!\n', 'Manpower from Subjects: §G+25%§!\n'),
+        ('PUSSR_subject_line_empty', '', ''),
         ('PUSSR_solidarity_hegemony_tt',
          '$PUSSR_solidarity_intro$\nЯчейки для оперативников: §G+1§!\nСтоимость награждения: §G-75%§!',
          '$PUSSR_solidarity_intro$\nOperative Slots: §G+1§!\nGrant Medal Cost: §G-75%§!'),
