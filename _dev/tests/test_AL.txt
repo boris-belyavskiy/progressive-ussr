@@ -1,0 +1,99 @@
+# TEMPORARY scenario (never ships with the mod): the window "Great Power Score" - the numbers of the tooltips agree
+# with the score, the sorting by country and by faction (28.12.2026). We play the USSR.
+# Run: bash _dev/tests/run_test.sh AL SOV 4 90.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_al_1 } date > 1936.1.3 }
+				set_global_flag = PUSSR_al_1
+				PUSSR_score_toggle_effect = yes
+				every_country = {
+					limit = { OR = { tag = SOV tag = ENG tag = GER tag = USA } }
+					log = "PUSSRTEST AL [This.GetName]: people [?PUSSR_score_pop_i|0].[?PUSSR_score_pop_d|0] mln (score [?PUSSR_score_people]), men [?PUSSR_score_men_i|0].[?PUSSR_score_men_d1|0][?PUSSR_score_men_d2|0] mln ([?deployed_army_manpower_k] k)"
+					log = "PUSSRTEST AL [This.GetName]: oil [?PUSSR_score_n_oil], aluminium [?PUSSR_score_n_aluminium], rubber [?PUSSR_score_n_rubber], tungsten [?PUSSR_score_n_tungsten], steel [?PUSSR_score_n_steel], chromium [?PUSSR_score_n_chromium], coal [?PUSSR_score_n_coal]; civ [?PUSSR_score_n_civ], mil [?PUSSR_score_n_mil], dock [?PUSSR_score_n_dock], reac [?PUSSR_score_n_reac]"
+					log = "PUSSRTEST AL [This.GetName]: carriers [?PUSSR_score_n_carrier], battleships [?PUSSR_score_n_battleship], battlecruisers [?PUSSR_score_n_battle_cruiser], heavy [?PUSSR_score_n_heavy_cruiser], light [?PUSSR_score_n_light_cruiser], destroyers [?PUSSR_score_n_destroyer], subs [?PUSSR_score_n_submarine], support [?PUSSR_score_n_support]; planes large [?PUSSR_score_n_large], medium [?PUSSR_score_n_medium], small [?PUSSR_score_n_small], transport [?PUSSR_score_n_trans], bombs [?PUSSR_score_n_bombs]"
+					# the people of the tooltip are the people of the score: a point for a million
+					set_temp_variable = { t_d = PUSSR_score_people }
+					multiply_temp_variable = { t_d = 10 }
+					subtract_from_temp_variable = { t_d = PUSSR_score_n_people }
+					if = { limit = { check_variable = { t_d > -2 } check_variable = { t_d < 2 } check_variable = { PUSSR_score_n_people > 100 } } log = "PUSSRTEST AL ok: [This.GetName]: people agree with the score" }
+					else = { log = "PUSSRTEST ERROR AL [This.GetName]: people and the score differ by [?t_d] hundred thousand" }
+					# the resources of the tooltip give the column: per 10 units x 0.5
+					set_temp_variable = { t_w = PUSSR_score_n_steel }
+					add_to_temp_variable = { t_w = PUSSR_score_n_coal }
+					set_temp_variable = { t_2 = PUSSR_score_n_aluminium }
+					add_to_temp_variable = { t_2 = PUSSR_score_n_tungsten }
+					add_to_temp_variable = { t_2 = PUSSR_score_n_chromium }
+					multiply_temp_variable = { t_2 = 2 }
+					add_to_temp_variable = { t_w = t_2 }
+					set_temp_variable = { t_3 = PUSSR_score_n_oil }
+					add_to_temp_variable = { t_3 = PUSSR_score_n_rubber }
+					multiply_temp_variable = { t_3 = 3 }
+					add_to_temp_variable = { t_w = t_3 }
+					multiply_temp_variable = { t_w = 0.05 }
+					subtract_from_temp_variable = { t_w = PUSSR_score_res }
+					if = { limit = { check_variable = { t_w > -2 } check_variable = { t_w < 2 } } log = "PUSSRTEST AL ok: [This.GetName]: resources agree with the score" }
+					else = { log = "PUSSRTEST ERROR AL [This.GetName]: resources and the score differ by [?t_w]" }
+					set_temp_variable = { t_p = PUSSR_score_n_large }
+					add_to_temp_variable = { t_p = PUSSR_score_n_medium }
+					add_to_temp_variable = { t_p = PUSSR_score_n_small }
+					add_to_temp_variable = { t_p = PUSSR_score_n_trans }
+					log = "PUSSRTEST AL [This.GetName]: planes of the four lines [?t_p], deployed [?num_deployed_planes]"
+				}
+				set_temp_variable = { t_humans = 1 }
+				SOV = {
+					PUSSR_score_name_effect = yes
+					if = { limit = { check_variable = { t_abc = 1103 } } log = "PUSSRTEST AL ok: the language of the game is Russian ([?t_abc])" }
+					else = { log = "PUSSRTEST AL note: the place of our name is [?t_abc] (Russian 1103, else English)" }
+				}
+				set_temp_variable = { t_col = 7 }
+				PUSSR_score_click_effect = yes
+				set_temp_variable = { t_prev = 0 }
+				set_temp_variable = { t_bad = 0 }
+				set_temp_variable = { t_cnt = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_score_list
+					PUSSR_score_name_effect = yes
+					if = { limit = { check_variable = { t_abc < t_prev } } add_to_temp_variable = { t_bad = 1 } }
+					set_temp_variable = { t_prev = t_abc }
+					add_to_temp_variable = { t_cnt = 1 }
+					if = { limit = { check_variable = { t_cnt < 9 } } log = "PUSSRTEST AL by name [?t_cnt|0]: [This.GetName] ([?t_abc|0])" }
+				}
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_cnt > 60 } } log = "PUSSRTEST AL ok: by name from A: [?t_cnt|0] countries in order" }
+				else = { log = "PUSSRTEST ERROR AL by name from A: [?t_bad|0] out of order of [?t_cnt|0]" }
+				PUSSR_score_click_effect = yes
+				set_temp_variable = { t_prev = 100000 }
+				set_temp_variable = { t_bad = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_score_list
+					PUSSR_score_name_effect = yes
+					if = { limit = { check_variable = { t_abc > t_prev } } add_to_temp_variable = { t_bad = 1 } }
+					set_temp_variable = { t_prev = t_abc }
+				}
+				if = { limit = { check_variable = { t_bad = 0 } } log = "PUSSRTEST AL ok: by name, the other way round" }
+				else = { log = "PUSSRTEST ERROR AL by name, the other way round: [?t_bad|0] out of order" }
+				set_temp_variable = { t_col = 8 }
+				PUSSR_score_click_effect = yes
+				set_temp_variable = { t_prev = 0 }
+				set_temp_variable = { t_bad = 0 }
+				set_temp_variable = { t_free = 0 }
+				set_temp_variable = { t_cnt = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_score_list
+					add_to_temp_variable = { t_cnt = 1 }
+					if = {
+						limit = { is_in_faction = yes }
+						if = { limit = { OR = { check_variable = { PUSSR_score_g < t_prev } check_variable = { t_free = 1 } } } add_to_temp_variable = { t_bad = 1 } }
+						set_temp_variable = { t_prev = PUSSR_score_g }
+					}
+					else = { set_temp_variable = { t_free = 1 } }
+					if = { limit = { check_variable = { t_cnt < 16 } } log = "PUSSRTEST AL by faction [?t_cnt|0]: [This.GetName] - [This.GetFactionName] ([?PUSSR_score_g|0])" }
+				}
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_prev > 1 } } log = "PUSSRTEST AL ok: by faction: [?t_prev|0] factions, each in one piece, the others below" }
+				else = { log = "PUSSRTEST ERROR AL by faction: [?t_bad|0] out of order, [?t_prev|0] factions" }
+				log = "PUSSRTEST AL done"
+			}
+		}
+	}
+}
