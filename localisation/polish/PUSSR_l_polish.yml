@@ -1430,7 +1430,7 @@
  PUSSR_score_cell_air_tt:0 "Duże samoloty: §Y[?THIS.PUSSR_score_n_large|0]§!\nŚrednie samoloty: §Y[?THIS.PUSSR_score_n_medium|0]§!\nMałe samoloty: §Y[?THIS.PUSSR_score_n_small|0]§!\nSamoloty transportowe: §Y[?THIS.PUSSR_score_n_trans|0]§![This.PUSSR_GetScoreBombs]"
  PUSSR_score_bombs_line:0 "\nBomby atomowe: §Y[?THIS.PUSSR_score_n_bombs|0]§!"
  PUSSR_score_bombs_none:0 ""
- PUSSR_score_abc_lang:0 "en"
+ PUSSR_score_abc_lang:0 "pl"
  PUSSR_score_footer:0 "Świat: §Y[?global.PUSSR_score_all|0]§!   Państwa komunistyczne: §R[?global.PUSSR_score_red|0]§! (§R[?global.PUSSR_score_pct|1]%§!)"
  PUSSR_score_row_name:0 "[THIS.GetName]"
  PUSSR_score_row_faction:0 "[THIS.GetFactionName]"

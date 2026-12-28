@@ -9,7 +9,7 @@ it. build.py writes:
 - gen_gui()       interface/PUSSR_diplomacy_score_generated.gui: the star of the top bar and the window
 - gen_scripted_gui() common/scripted_guis/PUSSR_diplomacy_score_generated_scripted_gui.txt: their logic
 - gen_names()     common/scripted_effects/PUSSR_diplomacy_score_names_generated_effects.txt: the places of the names of
-                  the countries and factions in the alphabet (Russian and English), for the sorting of the window
+                  the countries and factions in the alphabet of every language of the mod, for the sorting of the window
 - gen_scripted_loc() common/scripted_localisation/PUSSR_diplomacy_score_generated_loc.txt
 
 The texts are in PUSSR_loc_diplomacy.py.
@@ -17,6 +17,7 @@ The texts are in PUSSR_loc_diplomacy.py.
 import glob
 import os
 import re
+import unicodedata
 
 MOD_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -53,6 +54,13 @@ BUILDING_COUNT = {'industrial_complex': 'civ', 'arms_factory': 'mil', 'dockyard'
                   'nuclear_reactor_heavy_water': 'reac', 'commercial_nuclear_reactor': 'reac'}
 COUNTS = ('people',) + tuple(k for k, _ in RESOURCES) + ('civ', 'mil', 'dock', 'reac')  # counted over the states
 IDEOLOGIES = ('democratic', 'communism', 'fascism', 'neutrality')
+# the languages with their own order: the folder of the texts -> the word of the key PUSSR_score_abc_lang of that
+# language (a language the mod is not translated into shows the English key and so takes the English order)
+LANGUAGES = (('russian', 'ru'), ('english', 'en'), ('german', 'de'), ('french', 'fr'), ('spanish', 'es'),
+             ('polish', 'pl'), ('braz_por', 'br'))
+# the letters that stand on their own in an alphabet, after the letter they are made of; every other accent is dropped
+OWN_LETTERS = {'russian': '', 'spanish': 'ñ', 'polish': 'ąćęłńóśźż'}
+LETTER_AFTER = {'ñ': 'n', 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z'}
 # The army: the men in the divisions (thousands) x K plus the points of the equipment itself. K - what is there of what
 # the templates ask for, every kind weighed by its points: from 0.5 (a shortage) to 1.25 (with the stock, which counts
 # up to a quarter of what is asked). Points for 100 pieces
@@ -111,8 +119,22 @@ def _loc(folder, wanted):
     return found
 
 
-def _abc(name):
-    return name.lower().replace('ё', 'е').strip()
+def _abc(name, lang):
+    """The key of a name in the alphabet of a language: ё as е; ä, é, ç... as the plain letter, ß as ss; ñ and the
+    Polish letters right after their base letter."""
+    name = re.sub(r'§.|["„“”«»\'’]', '', name).casefold().replace('ё', 'е').strip()
+    own = OWN_LETTERS.get(lang, '')
+    out = []
+    for ch in name.replace('œ', 'oe').replace('æ', 'ae'):
+        if ch in own:
+            out.append(LETTER_AFTER[ch] + '\uffff')
+        elif ch == 'й':
+            out.append(ch)
+        elif ch == 'ł':
+            out.append('l')
+        else:
+            out.append(''.join(c for c in unicodedata.normalize('NFD', ch) if not unicodedata.combining(c)))
+    return ''.join(out)
 
 
 def _tags(game):
@@ -151,7 +173,7 @@ def gen_names(game):
     templates = _templates(game)
     key = re.compile(r'^[A-Z][A-Z0-9]{2}(_(%s))?$' % '|'.join(IDEOLOGIES))
     out = [HEAD, '# t_abc - the place of the name of a country, t_fab - of the name of a faction (COUNTRY scope)', '']
-    for lang, short in (('russian', 'ru'), ('english', 'en')):
+    for lang, short in LANGUAGES:
         texts, factions = {}, {}
         for root in (game, MOD_DIR):
             folder = os.path.join(root, 'localisation', lang)
@@ -165,7 +187,7 @@ def gen_names(game):
             row = {}
             for ideology in IDEOLOGIES:
                 name = texts.get(f'{tag}_{ideology}', base)
-                row[ideology] = _abc(base if '$' in name or '[' in name else name)
+                row[ideology] = _abc(base if '$' in name or '[' in name else name, lang)
             names[tag] = row
         order = {n: i for i, n in enumerate(sorted({n for row in names.values() for n in row.values()}), 1)}
         if len(order) >= 4999:
@@ -181,7 +203,7 @@ def gen_names(game):
                             f'set_temp_variable = {{ t_abc = {order[row[ideology]]} }} }}']
             out += ['\t}']
         out += ['}', '']
-        shown = {t: _abc(factions.get(k, k)) for t, k in templates.items()}
+        shown = {t: _abc(factions.get(k, k), lang) for t, k in templates.items()}
         rank = {n: i for i, n in enumerate(sorted(set(shown.values())), 1)}
         out += [f'PUSSR_score_faction_{short}_effect = {{', '\tset_temp_variable = { t_fab = 150 }']
         for n, t in enumerate(sorted(shown)):
