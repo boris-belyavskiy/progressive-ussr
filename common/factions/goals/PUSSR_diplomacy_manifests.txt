@@ -1,7 +1,7 @@
 ###############################################################################
 # Progressive USSR - diplomacy direction: the manifest "Communist Hegemony" of the Comintern after focus 107 (the
 # author, 28.12.2026), built like the vanilla faction_manifest_strategic_resource_control. The bar is the share of the
-# victory points of the states that the communists control (PUSSR_hegemony_refresh_effect, every week). The manifest
+# communist countries in the score of all countries (PUSSR_score_count_effect, every week). The manifest
 # itself gives only the guarantees from 25%; the opinion and "Communist Influence" (communists from 25%, neutral
 # countries from 50%, all from 75%) are given by the mod's effects, the lines here say what they are.
 ###############################################################################
@@ -14,8 +14,8 @@ PUSSR_manifest_communist_hegemony = {
 		completed_amount_custom_tooltip = PUSSR_ci_heg_completed_tt
 		total_amount_custom_tooltip = PUSSR_ci_heg_total_tt
 
-		total_amount = global.PUSSR_vp_all
-		completed_amount = global.PUSSR_vp_red
+		total_amount = global.PUSSR_score_all
+		completed_amount = global.PUSSR_score_red
 
 		progress_sections = {
 			PUSSR_heg_opinion = {

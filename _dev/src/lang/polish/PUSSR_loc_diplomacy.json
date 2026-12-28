@@ -1148,12 +1148,12 @@
   "text": "O losach świata decyduje nie liczba sztandarów, lecz waga państw, które je wznoszą. Im więcej wielkich miast i ośrodków przemysłowych trzymają komuniści, tym uważniej słuchają nas pozostali."
  },
  "PUSSR_ci_heg_completed_tt": {
-  "src": "d1ae66fab8",
-  "text": "Punkty zwycięstwa pod kontrolą komunistów"
+  "src": "b2e2c2da5e",
+  "text": "Wynik państw komunistycznych"
  },
  "PUSSR_ci_heg_total_tt": {
-  "src": "3f8efdc8ef",
-  "text": "Punkty zwycięstwa całego świata"
+  "src": "d2bddf4746",
+  "text": "Wynik wszystkich państw"
  },
  "PUSSR_heg_opinion": {
   "src": "4ab18d88bc",
@@ -1172,8 +1172,8 @@
   "text": "Wpływ na świat"
  },
  "PUSSR_heg_opinion_tt": {
-  "src": "b831416baa",
-  "text": "Opinia wszystkich państw o nas: od §G+1§! do §G+50§!, według udziału punktów zwycięstwa"
+  "src": "562a02de4d",
+  "text": "Opinia wszystkich państw o nas: od §G+1§! do §G+50§!, według udziału w punktacji państw"
  },
  "PUSSR_heg_communists_tt": {
   "src": "8311bd38ab",

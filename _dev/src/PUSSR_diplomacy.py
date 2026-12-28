@@ -67,28 +67,100 @@ def gen_opinion_modifiers():
     return '\n'.join(out) + '\n}\n'
 
 
-def gen_vp_effects(game):
-    """The victory points of every state of the game as a variable of the state: the game has no variable or trigger
-    that reads them. From history/states of the installed version; the points that a focus or an event adds later in a
-    game are not seen."""
-    block = re.compile(r'(?<![a-z_])victory_points\s*=\s*\{\s*(\d+)\s+([\d.]+)\s*\}')
-    states = {}
+# The score of the countries (the author, 28.12.2026), like the column "Score" of the table of countries of the game.
+# The army, the industry and the territory as the game counts them (00_defines.lua); the navy and the air force are
+# our own, because scripts get no fleets and no air superiority: every ship by its class, every plane of the air wings
+# by its size, an atomic bomb in the air force. The weights of the classes and SCORE_NAVY, SCORE_AIR are the author's
+SCORE_ARMY, SCORE_PROVINCE, SCORE_NAVY, SCORE_AIR = 0.15, 0.1, 0.4, 0.08
+SCORE_SHIPS = (('destroyer', 1), ('light_cruiser', 3), ('heavy_cruiser', 5), ('battle_cruiser', 7), ('battleship', 10),
+               ('carrier', 15), ('submarine', 1), ('support_ship', 0.25), ('repair_ship', 0.25))
+# a special hull counts in its class above, so here is the difference from the weight of the class
+SCORE_HULLS = (('ship_hull_cruiser_submarine', 2, 1), ('ship_hull_fleet_submarine', 3, 1),
+               ('ship_hull_nuclear_submarine', 5, 1), ('ship_hull_midget_submarine', 0.5, 1),
+               ('ship_hull_super_heavy_1', 15, 10), ('ship_hull_heavy_modern', 15, 10),
+               ('ship_hull_mega_carrier', 25, 15), ('ship_hull_carrier_modern', 20, 15),
+               ('ship_hull_escort_carrier', 7, 15),
+               ('ship_hull_carrier_submarine', 5, 16),  # it is of both types, submarine and carrier
+               ('nuclear_submarine', 5, 1), ('nuclear_missile_submarine', 15, 1))  # without "Man the Guns"
+# The missiles of a nuclear submarine are a module, which scripts do not see: a country that has finished the project
+# of such submarines has all its nuclear submarines at SCORE_MISSILE_SUB (the author, 28.12.2026)
+SCORE_MISSILE_PROJECT = 'sp:sp_naval_nuclear_missile_submarine'
+SCORE_MISSILE_SUB, SCORE_NUCLEAR_SUB = 15, 5
+SCORE_PLANES = (
+    (1, ('small_plane_airframe', 'small_plane_cas_airframe', 'small_plane_naval_bomber_airframe',
+         'small_plane_suicide_airframe', 'cv_small_plane_airframe', 'cv_small_plane_cas_airframe',
+         'cv_small_plane_naval_bomber_airframe', 'cv_small_plane_suicide_airframe', 'jet_fighter_equipment',
+         'rocket_interceptor_equipment', 'transport_plane_equipment')),
+    (3, ('medium_plane_airframe', 'medium_plane_fighter_airframe', 'medium_plane_scout_plane_airframe',
+         'jet_tac_bomber_equipment')),
+    (5, ('large_plane_airframe', 'large_plane_maritime_patrol_plane_airframe', 'jet_strat_bomber_equipment',
+         'mothership_equipment', 'strat_bomber_intercontinental_equipment')))
+SCORE_BOMB = 50
+
+
+def gen_score_effects(game):
+    """The provinces of every state of the game (the game has no variable for them) and the count of the score."""
+    provinces = {}
     for p in glob.glob(os.path.join(game, 'history', 'states', '*.txt')):
         with open(p, encoding='utf-8-sig', errors='replace') as fh:
             t = re.sub(r'#.*', '', fh.read())
-        found = block.findall(t)
-        if len(found) != len(re.findall(r'(?<![a-z_])victory_points\s*=\s*\{', t)):
-            raise SystemExit(f'{os.path.basename(p)}: a victory_points block that PUSSR_diplomacy.py cannot read')
-        points = {province: float(value) for province, value in found}  # the same province twice: the later one
-        if points:
-            states[int(re.search(r'\bid\s*=\s*(\d+)', t).group(1))] = sum(points.values())
-    if len(states) < 300:
-        raise SystemExit(f'PUSSR_diplomacy.py: victory points found in {len(states)} states only')
-    out = [HEAD, '# Any scope: the victory points of the states (the manifest "Communist Hegemony")',
-           'PUSSR_vp_init_effect = {']
-    out += [f'\t{i} = {{ set_variable = {{ PUSSR_vp = {v:g} }} }}' for i, v in sorted(states.items())]
-    return '\n'.join(out) + '\n}\n', len(states), sum(states.values())
+        found = re.search(r'(?<![a-z_])provinces\s*=\s*\{([^}]*)\}', t)
+        if not found:
+            raise SystemExit(f'{os.path.basename(p)}: no provinces that PUSSR_diplomacy.py can read')
+        provinces[int(re.search(r'\bid\s*=\s*(\d+)', t).group(1))] = len(found.group(1).split())
+    if len(provinces) < 500:
+        raise SystemExit(f'PUSSR_diplomacy.py: provinces found in {len(provinces)} states only')
+    out = [HEAD, '# The score of the countries for the manifest "Communist Hegemony":',
+           '# PUSSR_score of a country, global.PUSSR_score_all - of all countries, _red - of the communist ones',
+           '', '# Any scope: the provinces of the states', 'PUSSR_prov_init_effect = {']
+    out += [f'\t{i} = {{ set_variable = {{ PUSSR_prov = {n} }} }}' for i, n in sorted(provinces.items())]
+    out += ['}', '',
+            '# Any scope: every country counted anew, the territory in one pass over the states',
+            'PUSSR_score_count_effect = {',
+            '\tif = {', '\t\tlimit = { NOT = { has_global_flag = PUSSR_prov_ready } }',
+            '\t\tPUSSR_prov_init_effect = yes', '\t\tset_global_flag = PUSSR_prov_ready', '\t}',
+            '\tevery_country = { set_variable = { PUSSR_score_prov = 0 } }',
+            '\tevery_state = {', '\t\tlimit = { check_variable = { PUSSR_prov > 0 } }',
+            '\t\tcontroller = { add_to_variable = { PUSSR_score_prov = PREV.PUSSR_prov } }', '\t}',
+            '\tset_variable = { global.PUSSR_score_all = 0 }', '\tset_variable = { global.PUSSR_score_red = 0 }',
+            '\tevery_country = {', '\t\tPUSSR_score_country_effect = yes',
+            '\t\tadd_to_variable = { global.PUSSR_score_all = PUSSR_score }',
+            '\t\tif = {', '\t\t\tlimit = { has_government = communism }',
+            '\t\t\tadd_to_variable = { global.PUSSR_score_red = PUSSR_score }', '\t\t}', '\t}', '}', '',
+            '# COUNTRY scope, after the provinces are counted', 'PUSSR_score_country_effect = {',
+            '\t# the army, the industry, the territory',
+            '\tset_temp_variable = { t_score = num_divisions }',
+            f'\tmultiply_temp_variable = {{ t_score = {SCORE_ARMY} }}',
+            '\tadd_to_temp_variable = { t_score = num_of_controlled_factories }',
+            '\tset_temp_variable = { t_part = PUSSR_score_prov }',
+            f'\tmultiply_temp_variable = {{ t_part = {SCORE_PROVINCE} }}',
+            '\tadd_to_temp_variable = { t_score = t_part }',
+            '\t# the navy', '\tset_temp_variable = { t_navy = 0 }']
 
+    def add(total, value, weight):
+        return [f'\tset_temp_variable = {{ t_part = {value} }}', f'\tmultiply_temp_variable = {{ t_part = {weight:g} }}',
+                f'\tadd_to_temp_variable = {{ {total} = t_part }}']
+
+    for key, weight in SCORE_SHIPS:
+        out += add('t_navy', f'num_ships_with_type@{key}', weight)
+    for key, weight, base in SCORE_HULLS:
+        out += add('t_navy', f'num_ships_with_type@{key}', weight - base)
+    out += ['\tif = {', f'\t\tlimit = {{ is_special_project_completed = {SCORE_MISSILE_PROJECT} }}']
+    out += ['\t' + line for line in add('t_navy', 'num_ships_with_type@ship_hull_nuclear_submarine',
+                                        SCORE_MISSILE_SUB - SCORE_NUCLEAR_SUB)]
+    out += ['\t}']
+    out += [f'\tmultiply_temp_variable = {{ t_navy = {SCORE_NAVY} }}',
+            '\tadd_to_temp_variable = { t_score = t_navy }',
+            '\t# the air force', '\tset_temp_variable = { t_air = 0 }']
+    for weight, keys in SCORE_PLANES:
+        for key in keys:
+            out += add('t_air', f'num_deployed_planes_with_type@{key}', weight)
+    out += add('t_air', 'num_of_nukes', SCORE_BOMB)
+    out += [f'\tmultiply_temp_variable = {{ t_air = {SCORE_AIR} }}',
+            '\tadd_to_temp_variable = { t_score = t_air }',
+            '\tset_variable = { PUSSR_score_navy = t_navy }', '\tset_variable = { PUSSR_score_air = t_air }',
+            '\tset_variable = { PUSSR_score = t_score }', '}']
+    return '\n'.join(out) + '\n', len(provinces), sum(provinces.values())
 
 def blocks_of(key, kind):
     """The blocks of a slot: [(name of the block without PUSSR_ci_ and _category, window gui, condition of the block)].

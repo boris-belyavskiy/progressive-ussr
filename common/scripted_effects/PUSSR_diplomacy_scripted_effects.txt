@@ -87,8 +87,8 @@ PUSSR_comintern_opinion_effect = {
 }
 
 ###############################################################################
-# The manifest "Communist Hegemony" after focus 107 (the author, 28.12.2026). The share of the victory points of the
-# states that the communists control; with it the opinion of every country about us (+1...+50), the guarantees from 25%
+# The manifest "Communist Hegemony" after focus 107 (the author, 28.12.2026). The share of the communist countries in
+# the score of all countries; with it the opinion of every country about us (+1...+50), the guarantees from 25%
 # (the manifest itself, common/factions/goals) and "Communist Influence" from 25% (communists), 50% and 75%. All of it while the Soviet
 # Union leads a faction. The manifest needs "No Compromise, No Surrender", the rest works without it.
 ###############################################################################
@@ -122,32 +122,18 @@ PUSSR_hegemony_daily_effect = {
 	}
 }
 
-# Every week: the count of the victory points and what follows from the share
+# Every week: the score of the countries (PUSSR_score_count_effect, generated) and what follows from the share
 PUSSR_hegemony_refresh_effect = {
-	if = {
-		limit = { NOT = { has_global_flag = PUSSR_vp_ready } }
-		PUSSR_vp_init_effect = yes
-		set_global_flag = PUSSR_vp_ready
-	}
-	set_variable = { global.PUSSR_vp_all = 0 }
-	set_variable = { global.PUSSR_vp_red = 0 }
-	every_state = {
-		limit = { check_variable = { PUSSR_vp > 0 } }
-		add_to_variable = { global.PUSSR_vp_all = PUSSR_vp }
-		if = {
-			limit = { controller = { has_government = communism } }
-			add_to_variable = { global.PUSSR_vp_red = PUSSR_vp }
-		}
-	}
+	PUSSR_score_count_effect = yes
 	set_variable = { PUSSR_ci_heg_share = 0 }
 	set_variable = { PUSSR_ci_heg_op_now = 0 }
 	if = {
 		limit = {
 			is_faction_leader = yes
-			check_variable = { global.PUSSR_vp_all > 0 }
+			check_variable = { global.PUSSR_score_all > 0 }
 		}
-		set_variable = { PUSSR_ci_heg_share = global.PUSSR_vp_red }
-		divide_variable = { PUSSR_ci_heg_share = global.PUSSR_vp_all }
+		set_variable = { PUSSR_ci_heg_share = global.PUSSR_score_red }
+		divide_variable = { PUSSR_ci_heg_share = global.PUSSR_score_all }
 		set_variable = { PUSSR_ci_heg_op_now = PUSSR_ci_heg_share }
 		multiply_variable = { PUSSR_ci_heg_op_now = 50 }
 		round_variable = PUSSR_ci_heg_op_now

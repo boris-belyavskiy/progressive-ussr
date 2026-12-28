@@ -1148,12 +1148,12 @@
   "text": "O destino do mundo não se decide pelo número de bandeiras, mas pelo peso dos países que as erguem. Quanto mais grandes cidades e centros industriais os comunistas controlam, mais atentamente os outros nos ouvem."
  },
  "PUSSR_ci_heg_completed_tt": {
-  "src": "d1ae66fab8",
-  "text": "Pontos de vitória sob controle comunista"
+  "src": "b2e2c2da5e",
+  "text": "Pontuação dos países comunistas"
  },
  "PUSSR_ci_heg_total_tt": {
-  "src": "3f8efdc8ef",
-  "text": "Pontos de vitória do mundo inteiro"
+  "src": "d2bddf4746",
+  "text": "Pontuação de todos os países"
  },
  "PUSSR_heg_opinion": {
   "src": "4ab18d88bc",
@@ -1172,8 +1172,8 @@
   "text": "Influência no mundo"
  },
  "PUSSR_heg_opinion_tt": {
-  "src": "b831416baa",
-  "text": "Opinião de todos os países sobre nós: de §G+1§! a §G+50§!, conforme os pontos de vitória"
+  "src": "562a02de4d",
+  "text": "Opinião de todos os países sobre nós: de §G+1§! a §G+50§!, conforme a pontuação"
  },
  "PUSSR_heg_communists_tt": {
   "src": "8311bd38ab",

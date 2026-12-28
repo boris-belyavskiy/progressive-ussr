@@ -1148,12 +1148,12 @@
   "text": "Über das Schicksal der Welt entscheidet nicht die Zahl der Flaggen, sondern das Gewicht der Länder, die sie hissen. Je mehr große Städte und Industriezentren die Kommunisten halten, desto aufmerksamer hört man uns zu."
  },
  "PUSSR_ci_heg_completed_tt": {
-  "src": "d1ae66fab8",
-  "text": "Siegpunkte unter kommunistischer Kontrolle"
+  "src": "b2e2c2da5e",
+  "text": "Punktzahl der kommunistischen Länder"
  },
  "PUSSR_ci_heg_total_tt": {
-  "src": "3f8efdc8ef",
-  "text": "Siegpunkte der ganzen Welt"
+  "src": "d2bddf4746",
+  "text": "Punktzahl aller Länder"
  },
  "PUSSR_heg_opinion": {
   "src": "4ab18d88bc",
@@ -1172,8 +1172,8 @@
   "text": "Einfluss auf die Welt"
  },
  "PUSSR_heg_opinion_tt": {
-  "src": "b831416baa",
-  "text": "Meinung aller Länder über uns: §G+1§! bis §G+50§!, nach Anteil der Siegpunkte"
+  "src": "562a02de4d",
+  "text": "Meinung aller Länder über uns: §G+1§! bis §G+50§!, nach Anteil an der Länderwertung"
  },
  "PUSSR_heg_communists_tt": {
   "src": "8311bd38ab",

@@ -14,9 +14,9 @@ on_actions = {
 				complete_national_focus = PUSSR_far_east_logistics
 				if = { limit = { has_country_flag = PUSSR_ci_heg_manifest } log = "PUSSRTEST AI ok: focus 107: the flag of the manifest" }
 				else = { log = "PUSSRTEST ERROR AI focus 107: the flag of the manifest: NOT true" }
-				if = { limit = { check_variable = { global.PUSSR_vp_all > 6249 } check_variable = { global.PUSSR_vp_all < 6251 } } log = "PUSSRTEST AI ok: victory points of the world 6250 ([?global.PUSSR_vp_all])" }
-				else = { log = "PUSSRTEST ERROR AI victory points of the world 6250: NOT true ([?global.PUSSR_vp_all])" }
-				log = "PUSSRTEST AI share at the start [?PUSSR_ci_heg_share] (red [?global.PUSSR_vp_red]), opinion [?PUSSR_ci_heg_op_now]"
+				if = { limit = { check_variable = { global.PUSSR_score_all > 1000 } check_variable = { global.PUSSR_score_all < 20000 } } log = "PUSSRTEST AI ok: the score of the world is counted ([?global.PUSSR_score_all])" }
+				else = { log = "PUSSRTEST ERROR AI the score of the world is counted: NOT true ([?global.PUSSR_score_all])" }
+				log = "PUSSRTEST AI share at the start [?PUSSR_ci_heg_share] (red [?global.PUSSR_score_red]), opinion [?PUSSR_ci_heg_op_now]"
 				set_temp_variable = { t_d = SWE.opinion@SOV }
 				subtract_from_temp_variable = { t_d = PUSSR_t_op0 }
 				subtract_from_temp_variable = { t_d = PUSSR_ci_heg_op_now }

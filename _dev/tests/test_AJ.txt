@@ -1183,8 +1183,43 @@ on_actions = {
 				else = { log = "PUSSRTEST ERROR AJ focus 130: the rule of a tenth is active: NOT true" }
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_2 } date > 1936.1.4 }
+				limit = { NOT = { has_global_flag = PUSSR_aj_2 } date > 1936.1.3 }
 				set_global_flag = PUSSR_aj_2
+				PUSSR_score_count_effect = yes
+				log = "PUSSRTEST AJ score world [?global.PUSSR_score_all], communists [?global.PUSSR_score_red]"
+				log = "PUSSRTEST AJ score SOV: all [?SOV.PUSSR_score], navy [?SOV.PUSSR_score_navy], air [?SOV.PUSSR_score_air], provinces [?SOV.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score ENG: all [?ENG.PUSSR_score], navy [?ENG.PUSSR_score_navy], air [?ENG.PUSSR_score_air], provinces [?ENG.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score USA: all [?USA.PUSSR_score], navy [?USA.PUSSR_score_navy], air [?USA.PUSSR_score_air], provinces [?USA.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score GER: all [?GER.PUSSR_score], navy [?GER.PUSSR_score_navy], air [?GER.PUSSR_score_air], provinces [?GER.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score FRA: all [?FRA.PUSSR_score], navy [?FRA.PUSSR_score_navy], air [?FRA.PUSSR_score_air], provinces [?FRA.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score JAP: all [?JAP.PUSSR_score], navy [?JAP.PUSSR_score_navy], air [?JAP.PUSSR_score_air], provinces [?JAP.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score ITA: all [?ITA.PUSSR_score], navy [?ITA.PUSSR_score_navy], air [?ITA.PUSSR_score_air], provinces [?ITA.PUSSR_score_prov]"
+				log = "PUSSRTEST AJ score SWI: all [?SWI.PUSSR_score], navy [?SWI.PUSSR_score_navy], air [?SWI.PUSSR_score_air], provinces [?SWI.PUSSR_score_prov]"
+				SOV = { log = "PUSSRTEST AJ hulls SOV: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
+				SOV = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes SOV: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
+				ENG = { log = "PUSSRTEST AJ hulls ENG: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
+				ENG = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes ENG: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
+				GER = { log = "PUSSRTEST AJ hulls GER: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
+				GER = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes GER: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
+				SWE = { log = "PUSSRTEST AJ hulls SWE: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
+				SWE = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes SWE: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
+				JAP = { log = "PUSSRTEST AJ hulls JAP: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
+				JAP = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes JAP: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
+				if = { limit = { check_variable = { global.PUSSR_score_all > 1000 } check_variable = { global.PUSSR_score_red > 0 } } log = "PUSSRTEST AJ ok: the score is counted" }
+				else = { log = "PUSSRTEST ERROR AJ the score is counted: NOT true" }
+				set_temp_variable = { t_b = PUSSR_score_air }
+				add_nuclear_bombs = 2
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_aj_3 } date > 1936.1.4 }
+				set_global_flag = PUSSR_aj_3
+				PUSSR_score_count_effect = yes
+				if = { limit = { check_variable = { num_of_nukes = 2 } } log = "PUSSRTEST AJ ok: two atomic bombs in the stockpile ([?num_of_nukes])" }
+				else = { log = "PUSSRTEST ERROR AJ two atomic bombs in the stockpile: NOT true ([?num_of_nukes])" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_aj_4 } date > 1936.1.5 }
+				set_global_flag = PUSSR_aj_4
 				set_temp_variable = { t_d = PUSSR_ci_pp_got }
 				subtract_from_temp_variable = { t_d = MON.PUSSR_ci_pp_paid }
 				subtract_from_temp_variable = { t_d = TAN.PUSSR_ci_pp_paid }
@@ -1196,13 +1231,13 @@ on_actions = {
 				SOV = { set_occupation_law = foreign_civilian_oversight }
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_3 } date > 1936.1.5 }
-				set_global_flag = PUSSR_aj_3
+				limit = { NOT = { has_global_flag = PUSSR_aj_5 } date > 1936.1.6 }
+				set_global_flag = PUSSR_aj_5
 				set_variable = { PUSSR_t_pp = political_power }
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_4 } date > 1936.1.6 }
-				set_global_flag = PUSSR_aj_4
+				limit = { NOT = { has_global_flag = PUSSR_aj_6 } date > 1936.1.7 }
+				set_global_flag = PUSSR_aj_6
 				set_temp_variable = { t_d = political_power }
 				subtract_from_temp_variable = { t_d = PUSSR_t_pp }
 				subtract_from_temp_variable = { t_d = political_power_daily }
@@ -1214,27 +1249,27 @@ on_actions = {
 				set_faction_rule = PUSSR_pp_rule_own
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_5 } date > 1936.1.7 }
-				set_global_flag = PUSSR_aj_5
+				limit = { NOT = { has_global_flag = PUSSR_aj_7 } date > 1936.1.8 }
+				set_global_flag = PUSSR_aj_7
 				if = { limit = { check_variable = { PUSSR_ci_pp_got = 0 } } log = "PUSSRTEST AJ ok: the other rule: nothing is given ([?PUSSR_ci_pp_got])" }
 				else = { log = "PUSSRTEST ERROR AJ the other rule: nothing is given: NOT true ([?PUSSR_ci_pp_got])" }
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_6 } date > 1936.1.9 }
-				set_global_flag = PUSSR_aj_6
+				limit = { NOT = { has_global_flag = PUSSR_aj_8 } date > 1936.1.10 }
+				set_global_flag = PUSSR_aj_8
 				if = { limit = { has_active_rule = PUSSR_pp_rule_own } log = "PUSSRTEST AJ ok: the choice of the player stays" }
 				else = { log = "PUSSRTEST ERROR AJ the choice of the player stays: NOT true" }
 				dismantle_faction = yes
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_7 } date > 1936.1.10 }
-				set_global_flag = PUSSR_aj_7
+				limit = { NOT = { has_global_flag = PUSSR_aj_9 } date > 1936.1.11 }
+				set_global_flag = PUSSR_aj_9
 				create_faction_from_template = faction_template_comintern
 				add_to_faction = MON
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_aj_8 } date > 1936.1.12 }
-				set_global_flag = PUSSR_aj_8
+				limit = { NOT = { has_global_flag = PUSSR_aj_10 } date > 1936.1.13 }
+				set_global_flag = PUSSR_aj_10
 				if = { limit = { has_active_rule = PUSSR_pp_rule_contribution } log = "PUSSRTEST AJ ok: a new alliance: the rule of a tenth again" }
 				else = { log = "PUSSRTEST ERROR AJ a new alliance: the rule of a tenth again: NOT true" }
 				if = { limit = { check_variable = { PUSSR_ci_pp_got > 0 } } log = "PUSSRTEST AJ ok: a new alliance: the tenth is given ([?PUSSR_ci_pp_got])" }

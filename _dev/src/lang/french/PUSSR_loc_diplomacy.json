@@ -1148,12 +1148,12 @@
   "text": "Le sort du monde ne se joue pas au nombre de drapeaux, mais au poids des pays qui les lèvent. Plus les communistes tiennent de grandes villes et de centres industriels, plus les autres nous écoutent."
  },
  "PUSSR_ci_heg_completed_tt": {
-  "src": "d1ae66fab8",
-  "text": "Points de victoire sous contrôle communiste"
+  "src": "b2e2c2da5e",
+  "text": "Score des pays communistes"
  },
  "PUSSR_ci_heg_total_tt": {
-  "src": "3f8efdc8ef",
-  "text": "Points de victoire du monde entier"
+  "src": "d2bddf4746",
+  "text": "Score de tous les pays"
  },
  "PUSSR_heg_opinion": {
   "src": "4ab18d88bc",
@@ -1172,8 +1172,8 @@
   "text": "Influence sur le monde"
  },
  "PUSSR_heg_opinion_tt": {
-  "src": "b831416baa",
-  "text": "Opinion de tous les pays envers nous : de §G+1§! à §G+50§!, selon la part des points de victoire"
+  "src": "562a02de4d",
+  "text": "Opinion de tous les pays envers nous : de §G+1§! à §G+50§!, selon notre part du score des pays"
  },
  "PUSSR_heg_communists_tt": {
   "src": "8311bd38ab",
