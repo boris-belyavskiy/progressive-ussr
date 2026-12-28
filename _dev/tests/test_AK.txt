@@ -1,0 +1,106 @@
+# TEMPORARY scenario (never ships with the mod): the puppets we release and the collaboration governments join the
+# Comecon after focus 123; the floor of 10% of the resources to market (28.12.2026). We play the USSR.
+# Run: bash _dev/tests/run_test.sh AK SOV 4 200. One step a day by the date.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_1 } date > 1936.1.2 }
+				set_global_flag = PUSSR_ak_1
+				TUR = { set_politics = { ruling_party = neutrality elections_allowed = no } }
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_comintern
+				SOV = { annex_country = { target = EST } annex_country = { target = LAT } annex_country = { target = LIT } }
+				SOV = { puppet = POL }
+				if = { limit = { NOT = { country_exists = EST } POL = { is_subject_of = SOV } } log = "PUSSRTEST AK ok: the set up: the Baltics are ours, Poland is a puppet of a script" }
+				else = { log = "PUSSRTEST ERROR AK the set up: NOT true" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_2 } date > 1936.1.4 }
+				set_global_flag = PUSSR_ak_2
+				SOV = { release_puppet = EST }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_3 } date > 1936.1.6 }
+				set_global_flag = PUSSR_ak_3
+				if = { limit = { EST = { is_subject_of = SOV } } log = "PUSSRTEST AK ok: Estonia is released as our puppet" }
+				else = { log = "PUSSRTEST ERROR AK Estonia is released as our puppet: NOT true" }
+				if = { limit = { EST = { has_country_flag = PUSSR_ci_released } } log = "PUSSRTEST AK ok: release_puppet calls on_release_as_puppet: the mark is set" }
+				else = {
+					log = "PUSSRTEST AK PROBE: release_puppet does not call on_release_as_puppet, the mark is set by the test"
+					EST = { set_country_flag = PUSSR_ci_released }
+				}
+				if = { limit = { EST = { NOT = { has_country_flag = PUSSR_ci_comecon } NOT = { has_country_flag = PUSSR_ci_soviet_economy } } } log = "PUSSRTEST AK ok: before focus 123: no Comecon and no economy" }
+				else = { log = "PUSSRTEST ERROR AK before focus 123: no Comecon and no economy: NOT true" }
+				complete_national_focus = PUSSR_internationalise_experience
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_4 } date > 1936.1.8 }
+				set_global_flag = PUSSR_ak_4
+				if = { limit = { EST = { has_country_flag = PUSSR_ci_comecon has_country_flag = PUSSR_ci_soviet_economy has_dynamic_modifier = { modifier = PUSSR_comecon_subject_dynamic_modifier } } } log = "PUSSRTEST AK ok: after focus 123: the released puppet is in the Comecon" }
+				else = { log = "PUSSRTEST ERROR AK after focus 123: the released puppet is in the Comecon: NOT true" }
+				if = { limit = { POL = { NOT = { has_country_flag = PUSSR_ci_comecon } NOT = { has_country_flag = PUSSR_ci_soviet_economy } } } log = "PUSSRTEST AK ok: a puppet not released by us gets nothing" }
+				else = { log = "PUSSRTEST ERROR AK a puppet not released by us gets nothing: NOT true" }
+				add_ideas = PUSSR_socialist_economy
+				SOV = { release_puppet = LAT }
+				set_temp_variable = { country_to_initiate = LIT }
+				instantiate_collaboration_government = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_5 } date > 1936.1.11 }
+				set_global_flag = PUSSR_ak_5
+				if = { limit = { NOT = { LAT = { has_country_flag = PUSSR_ci_released } } } log = "PUSSRTEST AK PROBE: no mark on Latvia, set by the test" LAT = { set_country_flag = PUSSR_ci_released } }
+				if = { limit = { LIT = { is_subject_of = SOV has_autonomy_state = autonomy_collaboration_government } } log = "PUSSRTEST AK ok: Lithuania is our collaboration government" }
+				else = { log = "PUSSRTEST ERROR AK Lithuania is our collaboration government: NOT true" }
+				if = { limit = { LIT = { has_country_flag = PUSSR_ci_comecon has_country_flag = PUSSR_ci_soviet_economy } } log = "PUSSRTEST AK ok: the collaboration government is in the Comecon" }
+				else = { log = "PUSSRTEST ERROR AK the collaboration government is in the Comecon: NOT true" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_6 } date > 1936.1.18 }
+				set_global_flag = PUSSR_ak_6
+				if = { limit = { LAT = { has_country_flag = PUSSR_ci_comecon } } log = "PUSSRTEST AK ok: released after the focus: in the Comecon" }
+				else = { log = "PUSSRTEST ERROR AK released after the focus: in the Comecon: NOT true" }
+				if = { limit = { EST = { has_idea = PUSSR_socialist_economy } LIT = { has_idea = PUSSR_socialist_economy } } log = "PUSSRTEST AK ok: the law of the Union reached the puppets in a week" }
+				else = { log = "PUSSRTEST ERROR AK the law of the Union reached the puppets in a week: NOT true" }
+				set_temp_variable = { t_want = PUSSR_ci_comecon_n }
+				set_temp_variable = { t_n = 1 }
+				every_other_country = {
+					limit = { exists = yes has_country_flag = PUSSR_ci_comecon }
+					add_to_temp_variable = { t_n = 1 }
+				}
+				if = { limit = { check_variable = { t_n = t_want } } log = "PUSSRTEST AK ok: the count of the Comecon is the members and the Union ([?t_n])" }
+				else = { log = "PUSSRTEST ERROR AK the count of the Comecon: NOT true (counted [?t_n], variable [?t_want])" }
+				SOV = { end_puppet = EST }
+				EST = { remove_from_faction = EST }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_ak_7 } date > 1936.1.27 }
+				set_global_flag = PUSSR_ak_7
+				if = { limit = { EST = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = PUSSR_ci_released } NOT = { has_country_flag = PUSSR_ci_comecon } } } log = "PUSSRTEST AK ok: a country that left: no mark, not back in the Comecon" }
+				else = { log = "PUSSRTEST ERROR AK a country that left: no mark, not back in the Comecon: NOT true" }
+				# the floor of 10% of the resources to market: 45 members with the law "Export Focus"
+				add_ideas = export_focus
+				set_variable = { PUSSR_ci_comecon_n = 45 }
+				PUSSR_comecon_export_cap_effect = yes
+				set_temp_variable = { t_total = modifier@min_export }
+				set_variable = { PUSSR_t_first = PUSSR_ci_comecon_export }
+				if = { limit = { check_variable = { t_total > 0.099 } check_variable = { t_total < 0.101 } } log = "PUSSRTEST AK ok: the floor: total [?t_total|3], the share of the Comecon [?PUSSR_ci_comecon_export|3]" }
+				else = { log = "PUSSRTEST ERROR AK the floor of 10%: NOT true (total [?t_total|3], share [?PUSSR_ci_comecon_export|3])" }
+				PUSSR_comecon_export_cap_effect = yes
+				if = { limit = { check_variable = { PUSSR_ci_comecon_export = PUSSR_t_first } } log = "PUSSRTEST AK ok: a second count changes nothing" }
+				else = { log = "PUSSRTEST ERROR AK a second count changes nothing: NOT true (was [?PUSSR_t_first|3], now [?PUSSR_ci_comecon_export|3])" }
+				add_ideas = closed_economy
+				PUSSR_comecon_export_cap_effect = yes
+				set_temp_variable = { t_total = modifier@min_export }
+				if = { limit = { check_variable = { PUSSR_ci_comecon_export > -0.001 } check_variable = { PUSSR_ci_comecon_export < 0.001 } check_variable = { t_total < 0.001 } } log = "PUSSRTEST AK ok: closed economy: the Comecon takes nothing, total [?t_total|3]" }
+				else = { log = "PUSSRTEST ERROR AK closed economy: NOT true (total [?t_total|3], share [?PUSSR_ci_comecon_export|3])" }
+				add_ideas = export_focus
+				PUSSR_comecon_export_cap_effect = yes
+				set_temp_variable = { t_total = modifier@min_export }
+				if = { limit = { check_variable = { t_total > 0.099 } } log = "PUSSRTEST AK ok: back from closed economy: total [?t_total|3]" }
+				else = { log = "PUSSRTEST ERROR AK back from closed economy: NOT true (total [?t_total|3])" }
+				log = "PUSSRTEST AK done"
+			}
+		}
+	}
+}
