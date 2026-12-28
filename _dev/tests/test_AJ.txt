@@ -1240,18 +1240,29 @@ on_actions = {
 				set_variable = { PUSSR_score_sort = 0 }
 				set_variable = { PUSSR_score_asc = 0 }
 				PUSSR_score_count_effect = yes
-				log = "PUSSRTEST AJ list: [?PUSSR_score_list^num] countries, first [?PUSSR_score_list^0.GetTag] [?PUSSR_score_list^0.PUSSR_score], second [?PUSSR_score_list^1.GetTag] [?PUSSR_score_list^1.PUSSR_score]"
-				if = { limit = { check_variable = { PUSSR_score_list^num > 50 } check_variable = { var = PUSSR_score_list^0.PUSSR_score value = PUSSR_score_list^1.PUSSR_score compare = greater_than_or_equals } } log = "PUSSRTEST AJ ok: the list: from the largest" }
-				else = { log = "PUSSRTEST ERROR AJ the list: from the largest: NOT true" }
+				set_temp_variable = { t_k = 0 }
+				for_each_scope_loop = { array = PUSSR_score_list if = { limit = { check_variable = { t_k < 7 } } log = "PUSSRTEST AJ total [?t_k]: [THIS.GetTag] [?PUSSR_score]" } add_to_temp_variable = { t_k = 1 } }
+				set_temp_variable = { t_bad = 0 }
+				set_temp_variable = { t_prev = 100000000 }
+				for_each_scope_loop = { array = PUSSR_score_list if = { limit = { check_variable = { PUSSR_score > t_prev } } add_to_temp_variable = { t_bad = 1 } } set_temp_variable = { t_prev = PUSSR_score } }
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { PUSSR_score_list^num > 50 } } log = "PUSSRTEST AJ ok: the list: from the largest (wrong [?t_bad], rows [?PUSSR_score_list^num])" }
+				else = { log = "PUSSRTEST ERROR AJ the list: from the largest: NOT true (wrong [?t_bad], rows [?PUSSR_score_list^num])" }
 				set_temp_variable = { t_col = 0 }
 				PUSSR_score_click_effect = yes
-				if = { limit = { check_variable = { PUSSR_score_asc = 1 } check_variable = { var = PUSSR_score_list^0.PUSSR_score value = PUSSR_score_list^1.PUSSR_score compare = less_than_or_equals } } log = "PUSSRTEST AJ ok: the second click: from the smallest" }
-				else = { log = "PUSSRTEST ERROR AJ the second click: from the smallest: NOT true" }
+				set_temp_variable = { t_bad = 0 }
+				set_temp_variable = { t_prev = -1 }
+				for_each_scope_loop = { array = PUSSR_score_list if = { limit = { check_variable = { PUSSR_score < t_prev } } add_to_temp_variable = { t_bad = 1 } } set_temp_variable = { t_prev = PUSSR_score } }
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { PUSSR_score_list^num > 50 } } log = "PUSSRTEST AJ ok: the second click: from the smallest (wrong [?t_bad], rows [?PUSSR_score_list^num])" }
+				else = { log = "PUSSRTEST ERROR AJ the second click: from the smallest: NOT true (wrong [?t_bad], rows [?PUSSR_score_list^num])" }
 				set_temp_variable = { t_col = 5 }
 				PUSSR_score_click_effect = yes
-				log = "PUSSRTEST AJ by navy: first [?PUSSR_score_list^0.GetTag] [?PUSSR_score_list^0.PUSSR_score_navy]"
-				if = { limit = { check_variable = { PUSSR_score_asc = 0 } check_variable = { var = PUSSR_score_list^0.PUSSR_score_navy value = PUSSR_score_list^1.PUSSR_score_navy compare = greater_than_or_equals } } log = "PUSSRTEST AJ ok: another column: from the largest" }
-				else = { log = "PUSSRTEST ERROR AJ another column: from the largest: NOT true" }
+				set_temp_variable = { t_k = 0 }
+				for_each_scope_loop = { array = PUSSR_score_list if = { limit = { check_variable = { t_k < 7 } } log = "PUSSRTEST AJ navy [?t_k]: [THIS.GetTag] [?PUSSR_score_navy]" } add_to_temp_variable = { t_k = 1 } }
+				set_temp_variable = { t_bad = 0 }
+				set_temp_variable = { t_prev = 100000000 }
+				for_each_scope_loop = { array = PUSSR_score_list if = { limit = { check_variable = { PUSSR_score_navy > t_prev } } add_to_temp_variable = { t_bad = 1 } } set_temp_variable = { t_prev = PUSSR_score_navy } }
+				if = { limit = { check_variable = { t_bad = 0 } check_variable = { PUSSR_score_list^num > 50 } } log = "PUSSRTEST AJ ok: another column: from the largest (wrong [?t_bad], rows [?PUSSR_score_list^num])" }
+				else = { log = "PUSSRTEST ERROR AJ another column: from the largest: NOT true (wrong [?t_bad], rows [?PUSSR_score_list^num])" }
 				set_temp_variable = { t_col = 0 }
 				PUSSR_score_click_effect = yes
 				every_country = { set_variable = { PUSSR_t_seen = 0 } }
@@ -1283,6 +1294,19 @@ on_actions = {
 				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_len = t_cnt } } log = "PUSSRTEST AJ ok: every country stands once in the list (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
 				else = { log = "PUSSRTEST ERROR AJ every country stands once in the list: NOT true (countries [?t_cnt], in the list [?t_len], wrong [?t_bad], asc [?PUSSR_score_asc])" }
 				clr_country_flag = PUSSR_score_open
+				set_temp_variable = { t_w_people = 0 }
+				every_country = { add_to_temp_variable = { t_w_people = PUSSR_score_people } }
+				set_temp_variable = { t_w_res = 0 }
+				every_country = { add_to_temp_variable = { t_w_res = PUSSR_score_res } }
+				set_temp_variable = { t_w_ind = 0 }
+				every_country = { add_to_temp_variable = { t_w_ind = PUSSR_score_ind } }
+				set_temp_variable = { t_w_army = 0 }
+				every_country = { add_to_temp_variable = { t_w_army = PUSSR_score_army } }
+				set_temp_variable = { t_w_navy = 0 }
+				every_country = { add_to_temp_variable = { t_w_navy = PUSSR_score_navy } }
+				set_temp_variable = { t_w_air = 0 }
+				every_country = { add_to_temp_variable = { t_w_air = PUSSR_score_air } }
+				log = "PUSSRTEST AJ world scales: people [?t_w_people], res [?t_w_res], ind [?t_w_ind], army [?t_w_army], navy [?t_w_navy], air [?t_w_air], all [?global.PUSSR_score_all], communists % [?global.PUSSR_score_pct]"
 				if = { limit = { check_variable = { global.PUSSR_score_all > 1000 } check_variable = { global.PUSSR_score_red > 0 } } log = "PUSSRTEST AJ ok: the score is counted" }
 				else = { log = "PUSSRTEST ERROR AJ the score is counted: NOT true" }
 				set_temp_variable = { t_b = PUSSR_score_air }
