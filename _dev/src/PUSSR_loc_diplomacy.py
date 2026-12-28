@@ -1058,6 +1058,62 @@ SECTIONS = [
         ('PUSSR_comintern_opinion', '$SOV_the_comintern$', '$SOV_the_comintern$'),
         ('PUSSR_ci_refused_opinion', 'Отказ от предложения СССР', 'Refused a Soviet offer'),
     ]),
+    ('The window "Great Power Score"', [
+        ('PUSSR_score_star_tt', 'Счёт держав', 'Great Power Score'),
+        ('PUSSR_score_title', 'Счёт держав', 'Great Power Score'),
+        ('PUSSR_score_col_country', 'Страна', 'Country'),
+        ('PUSSR_score_col_faction', 'Альянс', 'Faction'),
+        ('PUSSR_score_col_total', 'Всего', 'Total'),
+        ('PUSSR_score_col_people', 'Население', 'People'),
+        ('PUSSR_score_col_res', 'Ресурсы', 'Resources'),
+        ('PUSSR_score_col_ind', 'Заводы', 'Industry'),
+        ('PUSSR_score_col_army', 'Армия', 'Army'),
+        ('PUSSR_score_col_navy', 'Флот', 'Navy'),
+        ('PUSSR_score_col_air', 'Авиация', 'Air Force'),
+        ('PUSSR_score_col_total_tt',
+         'Сумма шести колонок. По ней считается манифест §Y$PUSSR_manifest_communist_hegemony_name$§!\n$PUSSR_score_sort_tt$',
+         'The sum of the six columns. The manifest §Y$PUSSR_manifest_communist_hegemony_name$§! is counted by it\n'
+         '$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_col_people_tt', 'Население под контролем: §Y1§! очко за миллион\n$PUSSR_score_sort_tt$',
+         'People under control: §Y1§! point for a million\n$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_col_res_tt',
+         'Добыча в своих регионах, за 10 единиц: сталь и уголь §Y1§!, алюминий, вольфрам и хром §Y2§!, нефть и '
+         'каучук §Y3§!; всё × §Y0,8§!\n$PUSSR_score_sort_tt$',
+         'Output of our own states, for 10 units: steel and coal §Y1§!, aluminium, tungsten and chromium §Y2§!, oil and '
+         'rubber §Y3§!; all × §Y0.8§!\n$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_col_ind_tt',
+         'Фабрики × §Y2§!, военные заводы, верфи и реакторы × §Y1§!, коммерческие реакторы × §Y2§!; всё × §Y0,7§!\n'
+         '$PUSSR_score_sort_tt$',
+         'Civilian factories × §Y2§!, military factories, dockyards and reactors × §Y1§!, commercial reactors × §Y2§!; '
+         'all × §Y0.7§!\n$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_col_army_tt',
+         'Солдаты в войсках (тыс.) × обеспеченность техникой (от §Y0,5§! до §Y1,25§! с запасом на складе) и очки самой '
+         'техники; всё × §Y0,1§!\n$PUSSR_score_sort_tt$',
+         'Men in the divisions (thousands) × how well they are armed (from §Y0.5§! to §Y1.25§! with the stockpile) plus '
+         'the points of the equipment; all × §Y0.1§!\n$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_col_navy_tt',
+         'Эсминец и подлодка §Y1§!, крейсеры §Y3§! и §Y5§!, линейный крейсер §Y7§!, линкор §Y10§!, авианосец §Y15§!, '
+         'корабли поддержки §Y0,25§!; всё × §Y0,7§!\n$PUSSR_score_sort_tt$',
+         'Destroyer and submarine §Y1§!, cruisers §Y3§! and §Y5§!, battlecruiser §Y7§!, battleship §Y10§!, carrier '
+         '§Y15§!, support ships §Y0.25§!; all × §Y0.7§!\n$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_col_air_tt',
+         'Самолёты в авиакрыльях: лёгкий и транспортный §Y1§!, средний §Y3§!, крупный §Y5§!, атомная бомба §Y50§!; всё × '
+         '§Y0,08§!\n$PUSSR_score_sort_tt$',
+         'Planes in the air wings: small and transport §Y1§!, medium §Y3§!, large §Y5§!, an atomic bomb §Y50§!; all × '
+         '§Y0.08§!\n$PUSSR_score_sort_tt$'),
+        ('PUSSR_score_sort_tt', 'Щелчок: по убыванию, ещё раз: по возрастанию',
+         'Click: from the largest, again: from the smallest'),
+        ('PUSSR_score_footer',
+         'Весь мир: §Y[?global.PUSSR_score_all|0]§!   Коммунистические страны: §R[?global.PUSSR_score_red|0]§! '
+         '(§R[?global.PUSSR_score_pct|1]%§!)',
+         'The world: §Y[?global.PUSSR_score_all|0]§!   Communist countries: §R[?global.PUSSR_score_red|0]§! '
+         '(§R[?global.PUSSR_score_pct|1]%§!)'),
+        ('PUSSR_score_row_name', '[THIS.GetName]', '[THIS.GetName]'),
+        ('PUSSR_score_row_faction', '[THIS.GetFactionName]', '[THIS.GetFactionName]'),
+    ] + [(f'PUSSR_score_row_{_k}', f'[?THIS.{_v}|0]', f'[?THIS.{_v}|0]') for _k, _v in (
+        ('total', 'PUSSR_score'), ('people', 'PUSSR_score_people'), ('res', 'PUSSR_score_res'),
+        ('ind', 'PUSSR_score_ind'), ('army', 'PUSSR_score_army'), ('navy', 'PUSSR_score_navy'),
+        ('air', 'PUSSR_score_air'))]),
     ('The manifest "Communist Hegemony"', [
         ('PUSSR_manifest_communist_hegemony_name', 'Коммунистическая гегемония', 'Communist Hegemony'),
         ('PUSSR_manifest_communist_hegemony_desc',

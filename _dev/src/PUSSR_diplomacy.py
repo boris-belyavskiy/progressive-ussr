@@ -67,6 +67,22 @@ def gen_opinion_modifiers():
     return '\n'.join(out) + '\n}\n'
 
 
+def slots_of(kind):
+    return [s for s in SLOTS if s[1] == kind]
+
+
+# The manifest "Communist Hegemony" (28.12.2026): the opinion of the countries about the Soviet Union goes from +1 to
+# HEG_OPINION_MAX with the share of the victory points held by the communists - a modifier for every value (an opinion
+# modifier takes a number only)
+HEG_OPINION_MAX = 50
+
+
+def gen_opinion_modifiers():
+    out = [HEAD, 'opinion_modifiers = {']
+    out += [f'\tPUSSR_ci_hegemony_opinion_{n} = {{\n\t\tvalue = {n}\n\t}}' for n in range(1, HEG_OPINION_MAX + 1)]
+    return '\n'.join(out) + '\n}\n'
+
+
 # The score of the countries (the author, 28.12.2026), like the column "Score" of the table of countries of the game.
 # The army and the industry as the game counts them (00_defines.lua). The territory is our own, by the population under
 # control: a point for SCORE_PEOPLE thousand people (the author). The navy and the air force are our own too, because

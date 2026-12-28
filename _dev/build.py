@@ -96,6 +96,7 @@ from pdx import parse, get, first  # noqa: E402
 import PUSSR_zones as Z  # noqa: E402
 import PUSSR_identity as ID  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
+import PUSSR_diplomacy_score as SC  # noqa: E402
 import PUSSR_loc_science as LS  # noqa: E402
 import PUSSR_art as ART  # noqa: E402
 import PUSSR_start as ST  # noqa: E402
@@ -2592,16 +2593,18 @@ def main():
     own['common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt'] = DP.gen_scripted_gui()
     own['common/scripted_effects/PUSSR_diplomacy_generated_effects.txt'] = DP.gen_effects()
     # the manifest "Communist Hegemony": the score of the countries and the opinion modifiers +1...+50
-    own['common/scripted_effects/PUSSR_diplomacy_score_generated_effects.txt'] = DP.gen_score_effects()
+    own['common/scripted_effects/PUSSR_diplomacy_score_generated_effects.txt'] = SC.gen_count(a.game)
+    own['common/scripted_guis/PUSSR_diplomacy_score_generated_scripted_gui.txt'] = SC.gen_scripted_gui()
     own['common/opinion_modifiers/PUSSR_diplomacy_generated_opinion_modifiers.txt'] = DP.gen_opinion_modifiers()
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)
         parse(read(os.path.join(MOD, rel)))
     # names that effects read as variables, for multiplayer (a list of words, not script: not parsed)
-    write(os.path.join(MOD, 'common', 'synchronized_dynamic_tokens', 'PUSSR_tokens.txt'), DP.gen_tokens(), False)
+    write(os.path.join(MOD, 'common', 'synchronized_dynamic_tokens', 'PUSSR_tokens.txt'), SC.gen_tokens(a.game), False)
     check_orphan_overrides({rel for rel, _ in patches} | set(own))
     write(os.path.join(MOD, 'interface', 'PUSSR_identity.gui'), ID.gen_gui(), False)
     write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_generated.gui'), DP.gen_gui(), False)
+    write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_score_generated.gui'), SC.gen_gui(), False)
     for rel, text in gen_gfx().items():
         write(os.path.join(MOD, rel), text, False)
     for rel, text in gen_backgrounds().items():

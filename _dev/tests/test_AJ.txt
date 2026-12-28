@@ -1187,14 +1187,14 @@ on_actions = {
 				set_global_flag = PUSSR_aj_2
 				PUSSR_score_count_effect = yes
 				log = "PUSSRTEST AJ score world [?global.PUSSR_score_all], communists [?global.PUSSR_score_red]"
-				log = "PUSSRTEST AJ score SOV: all [?SOV.PUSSR_score], navy [?SOV.PUSSR_score_navy], air [?SOV.PUSSR_score_air], territory [?SOV.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score ENG: all [?ENG.PUSSR_score], navy [?ENG.PUSSR_score_navy], air [?ENG.PUSSR_score_air], territory [?ENG.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score USA: all [?USA.PUSSR_score], navy [?USA.PUSSR_score_navy], air [?USA.PUSSR_score_air], territory [?USA.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score GER: all [?GER.PUSSR_score], navy [?GER.PUSSR_score_navy], air [?GER.PUSSR_score_air], territory [?GER.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score FRA: all [?FRA.PUSSR_score], navy [?FRA.PUSSR_score_navy], air [?FRA.PUSSR_score_air], territory [?FRA.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score JAP: all [?JAP.PUSSR_score], navy [?JAP.PUSSR_score_navy], air [?JAP.PUSSR_score_air], territory [?JAP.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score ITA: all [?ITA.PUSSR_score], navy [?ITA.PUSSR_score_navy], air [?ITA.PUSSR_score_air], territory [?ITA.PUSSR_score_land]"
-				log = "PUSSRTEST AJ score SWI: all [?SWI.PUSSR_score], navy [?SWI.PUSSR_score_navy], air [?SWI.PUSSR_score_air], territory [?SWI.PUSSR_score_land]"
+				log = "PUSSRTEST AJ score SOV: all [?SOV.PUSSR_score], people [?SOV.PUSSR_score_people], res [?SOV.PUSSR_score_res], ind [?SOV.PUSSR_score_ind], army [?SOV.PUSSR_score_army], navy [?SOV.PUSSR_score_navy], air [?SOV.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score ENG: all [?ENG.PUSSR_score], people [?ENG.PUSSR_score_people], res [?ENG.PUSSR_score_res], ind [?ENG.PUSSR_score_ind], army [?ENG.PUSSR_score_army], navy [?ENG.PUSSR_score_navy], air [?ENG.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score USA: all [?USA.PUSSR_score], people [?USA.PUSSR_score_people], res [?USA.PUSSR_score_res], ind [?USA.PUSSR_score_ind], army [?USA.PUSSR_score_army], navy [?USA.PUSSR_score_navy], air [?USA.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score GER: all [?GER.PUSSR_score], people [?GER.PUSSR_score_people], res [?GER.PUSSR_score_res], ind [?GER.PUSSR_score_ind], army [?GER.PUSSR_score_army], navy [?GER.PUSSR_score_navy], air [?GER.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score FRA: all [?FRA.PUSSR_score], people [?FRA.PUSSR_score_people], res [?FRA.PUSSR_score_res], ind [?FRA.PUSSR_score_ind], army [?FRA.PUSSR_score_army], navy [?FRA.PUSSR_score_navy], air [?FRA.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score JAP: all [?JAP.PUSSR_score], people [?JAP.PUSSR_score_people], res [?JAP.PUSSR_score_res], ind [?JAP.PUSSR_score_ind], army [?JAP.PUSSR_score_army], navy [?JAP.PUSSR_score_navy], air [?JAP.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score ITA: all [?ITA.PUSSR_score], people [?ITA.PUSSR_score_people], res [?ITA.PUSSR_score_res], ind [?ITA.PUSSR_score_ind], army [?ITA.PUSSR_score_army], navy [?ITA.PUSSR_score_navy], air [?ITA.PUSSR_score_air]"
+				log = "PUSSRTEST AJ score SWI: all [?SWI.PUSSR_score], people [?SWI.PUSSR_score_people], res [?SWI.PUSSR_score_res], ind [?SWI.PUSSR_score_ind], army [?SWI.PUSSR_score_army], navy [?SWI.PUSSR_score_navy], air [?SWI.PUSSR_score_air]"
 				SOV = { log = "PUSSRTEST AJ hulls SOV: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
 				SOV = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes SOV: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
 				ENG = { log = "PUSSRTEST AJ hulls ENG: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
@@ -1231,6 +1231,28 @@ on_actions = {
 				else = { log = "PUSSRTEST AJ navy GER ship_hull_light_1 no" }
 				if = { limit = { GER = { has_navy_size = { size > 58 archetype = ship_hull_light_1 } } } log = "PUSSRTEST AJ navy GER ship_hull_light_1 more than 58" }
 				GER = { log = "PUSSRTEST AJ equipment GER: sub_1 [?num_equipment@ship_hull_submarine_1], sub_2 [?num_equipment@ship_hull_submarine_2]" }
+				SOV = { set_temp_variable = { t_n = num_target_equipment_in_armies_k@infantry_equipment } set_temp_variable = { t_h = num_equipment_in_armies_k@infantry_equipment } log = "PUSSRTEST AJ army SOV: men [?deployed_army_manpower_k], rifles asked [?t_n], there [?t_h]" }
+				GER = { set_temp_variable = { t_n = num_target_equipment_in_armies_k@infantry_equipment } set_temp_variable = { t_h = num_equipment_in_armies_k@infantry_equipment } log = "PUSSRTEST AJ army GER: men [?deployed_army_manpower_k], rifles asked [?t_n], there [?t_h]" }
+				FRA = { set_temp_variable = { t_n = num_target_equipment_in_armies_k@infantry_equipment } set_temp_variable = { t_h = num_equipment_in_armies_k@infantry_equipment } log = "PUSSRTEST AJ army FRA: men [?deployed_army_manpower_k], rifles asked [?t_n], there [?t_h]" }
+				if = { limit = { SOV = { check_variable = { PUSSR_score_army > 0 } } check_variable = { global.PUSSR_score_pct > 0 } } log = "PUSSRTEST AJ ok: the army and the share are counted" }
+				else = { log = "PUSSRTEST ERROR AJ the army and the share are counted: NOT true" }
+				set_country_flag = PUSSR_score_open
+				set_variable = { PUSSR_score_sort = 0 }
+				set_variable = { PUSSR_score_asc = 0 }
+				PUSSR_score_count_effect = yes
+				log = "PUSSRTEST AJ list: [?PUSSR_score_list^num] countries, first [?PUSSR_score_list^0.GetTag] [?PUSSR_score_list^0.PUSSR_score], second [?PUSSR_score_list^1.GetTag] [?PUSSR_score_list^1.PUSSR_score]"
+				if = { limit = { check_variable = { PUSSR_score_list^num > 50 } check_variable = { var = PUSSR_score_list^0.PUSSR_score value = PUSSR_score_list^1.PUSSR_score compare = greater_than_or_equals } } log = "PUSSRTEST AJ ok: the list: from the largest" }
+				else = { log = "PUSSRTEST ERROR AJ the list: from the largest: NOT true" }
+				set_temp_variable = { t_col = 0 }
+				PUSSR_score_click_effect = yes
+				if = { limit = { check_variable = { PUSSR_score_asc = 1 } check_variable = { var = PUSSR_score_list^0.PUSSR_score value = PUSSR_score_list^1.PUSSR_score compare = less_than_or_equals } } log = "PUSSRTEST AJ ok: the second click: from the smallest" }
+				else = { log = "PUSSRTEST ERROR AJ the second click: from the smallest: NOT true" }
+				set_temp_variable = { t_col = 5 }
+				PUSSR_score_click_effect = yes
+				log = "PUSSRTEST AJ by navy: first [?PUSSR_score_list^0.GetTag] [?PUSSR_score_list^0.PUSSR_score_navy]"
+				if = { limit = { check_variable = { PUSSR_score_asc = 0 } check_variable = { var = PUSSR_score_list^0.PUSSR_score_navy value = PUSSR_score_list^1.PUSSR_score_navy compare = greater_than_or_equals } } log = "PUSSRTEST AJ ok: another column: from the largest" }
+				else = { log = "PUSSRTEST ERROR AJ another column: from the largest: NOT true" }
+				clr_country_flag = PUSSR_score_open
 				if = { limit = { check_variable = { global.PUSSR_score_all > 1000 } check_variable = { global.PUSSR_score_red > 0 } } log = "PUSSRTEST AJ ok: the score is counted" }
 				else = { log = "PUSSRTEST ERROR AJ the score is counted: NOT true" }
 				set_temp_variable = { t_b = PUSSR_score_air }
