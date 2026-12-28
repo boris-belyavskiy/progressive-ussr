@@ -68,10 +68,11 @@ def gen_opinion_modifiers():
 
 
 # The score of the countries (the author, 28.12.2026), like the column "Score" of the table of countries of the game.
-# The army, the industry and the territory as the game counts them (00_defines.lua); the navy and the air force are
-# our own, because scripts get no fleets and no air superiority: every ship by its class, every plane of the air wings
-# by its size, an atomic bomb in the air force. The weights of the classes and SCORE_NAVY, SCORE_AIR are the author's
-SCORE_ARMY, SCORE_PROVINCE, SCORE_NAVY, SCORE_AIR = 0.15, 0.1, 0.36, 0.06
+# The army and the industry as the game counts them (00_defines.lua). The territory is our own, by the population under
+# control: a point for SCORE_PEOPLE thousand people (the author). The navy and the air force are our own too, because
+# scripts get no fleets and no air superiority: every ship by its class, every plane of the air wings by its size, an
+# atomic bomb in the air force. SCORE_PEOPLE, the weights of the classes, SCORE_NAVY and SCORE_AIR are the author's
+SCORE_ARMY, SCORE_PEOPLE, SCORE_NAVY, SCORE_AIR = 0.15, 2000, 0.36, 0.06
 SCORE_SHIPS = (('destroyer', 1), ('light_cruiser', 3), ('heavy_cruiser', 5), ('battle_cruiser', 7), ('battleship', 10),
                ('carrier', 15), ('submarine', 1), ('support_ship', 0.25), ('repair_ship', 0.25))
 # Only the class of a ship is seen: num_ships_with_type@<hull> is 0 (run AJ, 28.12.2026), so a cruiser, fleet, nuclear
@@ -100,43 +101,30 @@ def gen_tokens():
     return '\n'.join([n for n in names if n not in VANILLA_TOKENS] + ['PUSSR_urban_complex']) + '\n'
 
 
-def gen_score_effects(game):
-    """The provinces of every state of the game (the game has no variable for them) and the count of the score."""
-    provinces = {}
-    for p in glob.glob(os.path.join(game, 'history', 'states', '*.txt')):
-        with open(p, encoding='utf-8-sig', errors='replace') as fh:
-            t = re.sub(r'#.*', '', fh.read())
-        found = re.search(r'(?<![a-z_])provinces\s*=\s*\{([^}]*)\}', t)
-        if not found:
-            raise SystemExit(f'{os.path.basename(p)}: no provinces that PUSSR_diplomacy.py can read')
-        provinces[int(re.search(r'\bid\s*=\s*(\d+)', t).group(1))] = len(found.group(1).split())
-    if len(provinces) < 500:
-        raise SystemExit(f'PUSSR_diplomacy.py: provinces found in {len(provinces)} states only')
+def gen_score_effects():
+    """The count of the score."""
     out = [HEAD, '# The score of the countries for the manifest "Communist Hegemony":',
            '# PUSSR_score of a country, global.PUSSR_score_all - of all countries, _red - of the communist ones',
-           '', '# Any scope: the provinces of the states', 'PUSSR_prov_init_effect = {']
-    out += [f'\t{i} = {{ set_variable = {{ PUSSR_prov = {n} }} }}' for i, n in sorted(provinces.items())]
-    out += ['}', '',
-            '# Any scope: every country counted anew, the territory in one pass over the states',
-            'PUSSR_score_count_effect = {',
-            '\tif = {', '\t\tlimit = { NOT = { has_global_flag = PUSSR_prov_ready } }',
-            '\t\tPUSSR_prov_init_effect = yes', '\t\tset_global_flag = PUSSR_prov_ready', '\t}',
-            '\tevery_country = { set_variable = { PUSSR_score_prov = 0 } }',
-            '\tevery_state = {', '\t\tlimit = { check_variable = { PUSSR_prov > 0 } }',
-            '\t\tcontroller = { add_to_variable = { PUSSR_score_prov = PREV.PUSSR_prov } }', '\t}',
-            '\tset_variable = { global.PUSSR_score_all = 0 }', '\tset_variable = { global.PUSSR_score_red = 0 }',
-            '\tevery_country = {', '\t\tPUSSR_score_country_effect = yes',
-            '\t\tadd_to_variable = { global.PUSSR_score_all = PUSSR_score }',
-            '\t\tif = {', '\t\t\tlimit = { has_government = communism }',
-            '\t\t\tadd_to_variable = { global.PUSSR_score_red = PUSSR_score }', '\t\t}', '\t}', '}', '',
-            '# COUNTRY scope, after the provinces are counted', 'PUSSR_score_country_effect = {',
+           '',
+           '# Any scope: every country counted anew, the territory in one pass over the states. The points of a state are',
+           '# added and not its people: the people of the world in thousands would not fit in a variable',
+           'PUSSR_score_count_effect = {',
+           '\tevery_country = { set_variable = { PUSSR_score_land = 0 } }',
+           '\tevery_state = {',
+           '\t\tset_temp_variable = { t_land = state_population_k }',
+           f'\t\tdivide_temp_variable = {{ t_land = {SCORE_PEOPLE} }}',
+           '\t\tcontroller = { add_to_variable = { PUSSR_score_land = t_land } }', '\t}',
+           '\tset_variable = { global.PUSSR_score_all = 0 }', '\tset_variable = { global.PUSSR_score_red = 0 }',
+           '\tevery_country = {', '\t\tPUSSR_score_country_effect = yes',
+           '\t\tadd_to_variable = { global.PUSSR_score_all = PUSSR_score }',
+           '\t\tif = {', '\t\t\tlimit = { has_government = communism }',
+           '\t\t\tadd_to_variable = { global.PUSSR_score_red = PUSSR_score }', '\t\t}', '\t}', '}', '',
+           '# COUNTRY scope, after the territory is counted', 'PUSSR_score_country_effect = {',
             '\t# the army, the industry, the territory',
             '\tset_temp_variable = { t_score = num_divisions }',
             f'\tmultiply_temp_variable = {{ t_score = {SCORE_ARMY} }}',
             '\tadd_to_temp_variable = { t_score = num_of_controlled_factories }',
-            '\tset_temp_variable = { t_part = PUSSR_score_prov }',
-            f'\tmultiply_temp_variable = {{ t_part = {SCORE_PROVINCE} }}',
-            '\tadd_to_temp_variable = { t_score = t_part }',
+            '\tadd_to_temp_variable = { t_score = PUSSR_score_land }',
             '\t# the navy', '\tset_temp_variable = { t_navy = 0 }']
 
     def add(total, value, weight):
@@ -156,7 +144,7 @@ def gen_score_effects(game):
             '\tadd_to_temp_variable = { t_score = t_air }',
             '\tset_variable = { PUSSR_score_navy = t_navy }', '\tset_variable = { PUSSR_score_air = t_air }',
             '\tset_variable = { PUSSR_score = t_score }', '}']
-    return '\n'.join(out) + '\n', len(provinces), sum(provinces.values())
+    return '\n'.join(out) + '\n'
 
 def blocks_of(key, kind):
     """The blocks of a slot: [(name of the block without PUSSR_ci_ and _category, window gui, condition of the block)].
