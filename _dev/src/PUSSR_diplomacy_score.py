@@ -197,14 +197,24 @@ def gen_names(game):
     autonomy = _script_words(game, (os.path.join('common', 'autonomous_states'),), r'\bid\s*=\s*(autonomy_\w+)')
     wanted = {n + i + a for n in tags + cosmetic for i in [''] + [f'_{x}' for x in IDEOLOGIES]
               for a in [''] + [f'_{x}' for x in autonomy]}
+    # a name the subject has under a certain overlord: MAN_JAP_fascism_autonomy_puppet (the ideology - of the subject)
+    by_overlord = re.compile(r'^([A-Za-z0-9_]+?)_([A-Z][A-Z0-9]{2})(?:_(%s))?_(autonomy_[a-z_]+)$' % '|'.join(IDEOLOGIES))
     out = [HEAD, '# t_abc - the place of the name of a country, t_fab - of the name of a faction (COUNTRY scope)', '']
     for lang, short in LANGUAGES:
         texts, factions = {}, {}
         for root in (game, MOD_DIR):
             folder = os.path.join(root, 'localisation', lang)
-            texts.update(_loc(folder, wanted.__contains__))
+            texts.update(_loc(folder, lambda k: k in wanted or bool(by_overlord.match(k))))
             factions.update(_loc(folder, set(templates.values()).__contains__))
-        rows = {}  # name -> (the sort keys by ideology, by (autonomy, ideology) where it differs)
+        rows = {}  # name -> (the sort keys by ideology, by (autonomy, ideology) where it differs, by the overlord)
+        lords = {}
+        for k, v in texts.items():
+            m = by_overlord.match(k)
+            if m and m.group(2) in tags and m.group(4) in autonomy and '$' not in v and '[' not in v:
+                for i in [m.group(3)] if m.group(3) else IDEOLOGIES:
+                    at = (m.group(2), m.group(4), i)
+                    if m.group(3) or at not in lords.setdefault(m.group(1), {}):
+                        lords.setdefault(m.group(1), {})[at] = _abc(v, lang)
         for name in tags + cosmetic:
             plain = {i: _resolve(texts, name, i, None) for i in IDEOLOGIES}
             if name in tags:
@@ -216,14 +226,14 @@ def gen_names(game):
                     v = _resolve(texts, name, i, state)
                     if v and _abc(v, lang) != plain.get(i):
                         special[(state, i)] = _abc(v, lang)
-            if plain or special:
-                rows[name] = (plain, special)
-        order = {n: i for i, n in enumerate(sorted({v for p, sp in rows.values()
-                                                   for v in list(p.values()) + list(sp.values())}), 1)}
+            if plain or special or name in lords:
+                rows[name] = (plain, special, lords.get(name, {}))
+        order = {n: i for i, n in enumerate(sorted({v for p, sp, lo in rows.values()
+                                                   for d in (p, sp, lo) for v in d.values()}), 1)}
         if len(order) >= 4999:
             raise SystemExit('PUSSR_diplomacy_score.py: too many names for the sorting')
 
-        def entry(word, limit, plain, special):
+        def entry(word, limit, plain, special, lord):
             lines = [f'\t{word} = {{', f'\t\tlimit = {{ {limit} }}']
             values = {order[v] for v in plain.values()}
             if len(plain) == 4 and len(values) == 1:
@@ -239,6 +249,14 @@ def gen_names(game):
                 else:
                     lines += [f'\t\tif = {{ limit = {{ has_autonomy_state = {state} has_government = {i} }} '
                               f'set_temp_variable = {{ t_abc = {v} }} }}' for i, v in by.items()]
+            for tag, state in sorted({(o, a) for o, a, _ in lord}):
+                by = {i: order[v] for (o, a, i), v in lord.items() if (o, a) == (tag, state)}
+                where = f'is_subject_of = {tag} has_autonomy_state = {state}'
+                if len(by) == 4 and len(set(by.values())) == 1:
+                    lines += [f'\t\tif = {{ limit = {{ {where} }} set_temp_variable = {{ t_abc = {by["neutrality"]} }} }}']
+                else:
+                    lines += [f'\t\tif = {{ limit = {{ {where} has_government = {i} }} set_temp_variable = {{ t_abc = {v} }} }}'
+                              for i, v in by.items()]
             return lines + ['\t}']
 
         out += [f'PUSSR_score_abc_{short}_effect = {{', '\tset_temp_variable = { t_abc = 4999 }']
