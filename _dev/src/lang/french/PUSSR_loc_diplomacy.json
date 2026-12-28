@@ -1139,6 +1139,86 @@
   "src": "4b49645de5",
   "text": "Offre de l'URSS refusée"
  },
+ "PUSSR_score_star_tt": {
+  "src": "3f1d268089",
+  "text": "Puissances"
+ },
+ "PUSSR_score_title": {
+  "src": "3f1d268089",
+  "text": "Classement des puissances"
+ },
+ "PUSSR_score_col_country": {
+  "src": "7bc2f62628",
+  "text": "Pays"
+ },
+ "PUSSR_score_col_faction": {
+  "src": "9b3a685f58",
+  "text": "Alliance"
+ },
+ "PUSSR_score_col_total": {
+  "src": "3b5143902e",
+  "text": "Total"
+ },
+ "PUSSR_score_col_people": {
+  "src": "9a85e45059",
+  "text": "Peuple"
+ },
+ "PUSSR_score_col_res": {
+  "src": "3e559b8cc3",
+  "text": "Ressources"
+ },
+ "PUSSR_score_col_ind": {
+  "src": "1b6970d437",
+  "text": "Industrie"
+ },
+ "PUSSR_score_col_army": {
+  "src": "5ca9e5d6d4",
+  "text": "Armée"
+ },
+ "PUSSR_score_col_navy": {
+  "src": "5360425097",
+  "text": "Marine"
+ },
+ "PUSSR_score_col_air": {
+  "src": "38bb535baf",
+  "text": "Aviation"
+ },
+ "PUSSR_score_col_total_tt": {
+  "src": "fb0bb078b3",
+  "text": "Somme des six colonnes. Le manifeste §Y$PUSSR_manifest_communist_hegemony_name$§! se calcule dessus\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_people_tt": {
+  "src": "b8bc65cb95",
+  "text": "Population contrôlée : §Y1§! point par million\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_res_tt": {
+  "src": "ac47089169",
+  "text": "Production de nos régions, pour 10 : acier et charbon §Y1§!, aluminium, tungstène, chrome §Y2§!, pétrole et caoutchouc §Y3§! ; × §Y0,8§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_ind_tt": {
+  "src": "3d68520c50",
+  "text": "Usines civiles × §Y2§!, usines militaires, chantiers, réacteurs × §Y1§!, réacteurs commerciaux × §Y2§! ; × §Y0,7§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_army_tt": {
+  "src": "ae96c32368",
+  "text": "Soldats en divisions (milliers) × équipement (§Y0,5§! à §Y1,25§! avec les stocks) plus les points du matériel ; × §Y0,1§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_navy_tt": {
+  "src": "808bb66132",
+  "text": "Destroyer et sous-marin §Y1§!, croiseurs §Y3§! et §Y5§!, croiseur de bataille §Y7§!, cuirassé §Y10§!, porte-avions §Y15§!, soutien §Y0,25§! ; × §Y0,7§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_air_tt": {
+  "src": "e03cec09c8",
+  "text": "Avions des escadres : petit et transport §Y1§!, moyen §Y3§!, grand §Y5§!, bombe atomique §Y50§! ; × §Y0,08§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_sort_tt": {
+  "src": "4381e8dc01",
+  "text": "Clic : décroissant, encore : croissant"
+ },
+ "PUSSR_score_footer": {
+  "src": "d81668abd2",
+  "text": "Monde : §Y[?global.PUSSR_score_all|0]§!   Pays communistes : §R[?global.PUSSR_score_red|0]§! (§R[?global.PUSSR_score_pct|1]%§!)"
+ },
  "PUSSR_manifest_communist_hegemony_name": {
   "src": "0e3ea5e56a",
   "text": "Hégémonie communiste"

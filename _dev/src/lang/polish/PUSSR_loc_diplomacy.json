@@ -1139,6 +1139,86 @@
   "src": "4b49645de5",
   "text": "Odrzucenie propozycji ZSRR"
  },
+ "PUSSR_score_star_tt": {
+  "src": "3f1d268089",
+  "text": "Mocarstwa"
+ },
+ "PUSSR_score_title": {
+  "src": "3f1d268089",
+  "text": "Ranking mocarstw"
+ },
+ "PUSSR_score_col_country": {
+  "src": "7bc2f62628",
+  "text": "Państwo"
+ },
+ "PUSSR_score_col_faction": {
+  "src": "9b3a685f58",
+  "text": "Sojusz"
+ },
+ "PUSSR_score_col_total": {
+  "src": "3b5143902e",
+  "text": "Razem"
+ },
+ "PUSSR_score_col_people": {
+  "src": "9a85e45059",
+  "text": "Ludność"
+ },
+ "PUSSR_score_col_res": {
+  "src": "3e559b8cc3",
+  "text": "Surowce"
+ },
+ "PUSSR_score_col_ind": {
+  "src": "1b6970d437",
+  "text": "Przemysł"
+ },
+ "PUSSR_score_col_army": {
+  "src": "5ca9e5d6d4",
+  "text": "Armia"
+ },
+ "PUSSR_score_col_navy": {
+  "src": "5360425097",
+  "text": "Flota"
+ },
+ "PUSSR_score_col_air": {
+  "src": "38bb535baf",
+  "text": "Lotnictwo"
+ },
+ "PUSSR_score_col_total_tt": {
+  "src": "fb0bb078b3",
+  "text": "Suma sześciu kolumn. Według niej liczony jest manifest §Y$PUSSR_manifest_communist_hegemony_name$§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_people_tt": {
+  "src": "b8bc65cb95",
+  "text": "Ludność pod kontrolą: §Y1§! punkt za milion\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_res_tt": {
+  "src": "ac47089169",
+  "text": "Wydobycie własnych regionów, za 10: stal i węgiel §Y1§!, aluminium, wolfram i chrom §Y2§!, ropa i kauczuk §Y3§!; × §Y0,8§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_ind_tt": {
+  "src": "3d68520c50",
+  "text": "Fabryki cywilne × §Y2§!, wojskowe, stocznie i reaktory × §Y1§!, reaktory komercyjne × §Y2§!; × §Y0,7§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_army_tt": {
+  "src": "ae96c32368",
+  "text": "Żołnierze w dywizjach (tys.) × wyposażenie (od §Y0,5§! do §Y1,25§! z zapasem) plus punkty sprzętu; × §Y0,1§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_navy_tt": {
+  "src": "808bb66132",
+  "text": "Niszczyciel i okręt podwodny §Y1§!, krążowniki §Y3§! i §Y5§!, liniowy §Y7§!, pancernik §Y10§!, lotniskowiec §Y15§!, wsparcie §Y0,25§!; × §Y0,7§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_col_air_tt": {
+  "src": "e03cec09c8",
+  "text": "Samoloty w skrzydłach: mały i transportowy §Y1§!, średni §Y3§!, duży §Y5§!, bomba atomowa §Y50§!; × §Y0,08§!\n$PUSSR_score_sort_tt$"
+ },
+ "PUSSR_score_sort_tt": {
+  "src": "4381e8dc01",
+  "text": "Klik: malejąco, ponownie: rosnąco"
+ },
+ "PUSSR_score_footer": {
+  "src": "d81668abd2",
+  "text": "Świat: §Y[?global.PUSSR_score_all|0]§!   Państwa komunistyczne: §R[?global.PUSSR_score_red|0]§! (§R[?global.PUSSR_score_pct|1]%§!)"
+ },
  "PUSSR_manifest_communist_hegemony_name": {
   "src": "0e3ea5e56a",
   "text": "Komunistyczna hegemonia"
