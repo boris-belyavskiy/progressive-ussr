@@ -78,7 +78,7 @@ SCORE_SHIPS = (('destroyer', 1), ('light_cruiser', 3), ('heavy_cruiser', 5), ('b
 SCORE_HULLS = (('ship_hull_cruiser_submarine', 2, 1), ('ship_hull_fleet_submarine', 3, 1),
                ('ship_hull_nuclear_submarine', 5, 1), ('ship_hull_midget_submarine', 0.5, 1),
                ('ship_hull_super_heavy_1', 15, 10), ('ship_hull_heavy_modern', 15, 10),
-               ('ship_hull_mega_carrier', 25, 15), ('ship_hull_carrier_modern', 20, 15),
+               ('ship_hull_mega_carrier', 7, 15), ('ship_hull_carrier_modern', 20, 15),
                ('ship_hull_escort_carrier', 7, 15),
                ('ship_hull_carrier_submarine', 5, 16),  # it is of both types, submarine and carrier
                ('nuclear_submarine', 5, 1), ('nuclear_missile_submarine', 15, 1))  # without "Man the Guns"

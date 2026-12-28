@@ -1172,7 +1172,7 @@ PUSSR_score_country_effect = {
 	multiply_temp_variable = { t_part = 5 }
 	add_to_temp_variable = { t_navy = t_part }
 	set_temp_variable = { t_part = num_ships_with_type@ship_hull_mega_carrier }
-	multiply_temp_variable = { t_part = 10 }
+	multiply_temp_variable = { t_part = -8 }
 	add_to_temp_variable = { t_navy = t_part }
 	set_temp_variable = { t_part = num_ships_with_type@ship_hull_carrier_modern }
 	multiply_temp_variable = { t_part = 5 }
