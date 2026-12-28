@@ -175,11 +175,11 @@ on_actions = {
 				}
 				set_temp_variable = { t_slots = amount_research_slots }
 				if = {
-					limit = { check_variable = { PUSSR_sol_lack < -0.099 } check_variable = { PUSSR_sol_lack > -0.101 } }
-					log = "PUSSRTEST K ok: focus 21: lack of resources penalty -0.10"
+					limit = { has_completed_focus = PUSSR_freedom_of_the_press check_variable = { PUSSR_sol_lack = 0 } }
+					log = "PUSSRTEST K ok: focus 21: no line of the lack of resources"
 				}
 				else = {
-					log = "PUSSRTEST ERROR focus 21: lack of resources penalty -0.10: NOT true"
+					log = "PUSSRTEST ERROR focus 21: no line of the lack of resources: NOT true"
 				}
 				complete_national_focus = PUSSR_cultural_hegemony
 				if = {
