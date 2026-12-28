@@ -1,0 +1,11 @@
+# Progressive USSR: the pictures of our faction rules (vanilla pictures for now, 28.12.2026)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_PUSSR_pp_rule_contribution"
+		texturefile = "gfx/interface/ideas/generic_pp_unity_bonus.dds"
+	}
+	spriteType = {
+		name = "GFX_PUSSR_pp_rule_own"
+		texturefile = "gfx/interface/ideas/generic_morale_bonus.dds"
+	}
+}

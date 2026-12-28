@@ -132,6 +132,35 @@ PUSSR_subject_manpower_start_effect = {
 	}
 }
 
+# The garrison of focus 18 becomes the default one (the author, 28.12.2026). SOV scope, on_daily_SOV: the day after the
+# focus, once (the law is visible only when the focus is done). The player may change it. A game in progress
+# (no flag of the focus) takes it only if the law of the start of the game still stands: the player has not chosen.
+# Focus 20 moves it to the second form by itself (fallback_law)
+PUSSR_garrison_default_effect = {
+	if = {
+		limit = {
+			has_completed_focus = PUSSR_fight_ethnic_discrimination
+			NOT = { has_country_flag = PUSSR_garrison_done }
+		}
+		set_country_flag = PUSSR_garrison_done
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = PUSSR_garrison_new
+					SOV = { occupation_law = military_governor_occupation }
+				}
+			}
+			if = {
+				limit = { has_completed_focus = PUSSR_freedom_of_conscience }
+				SOV = { set_occupation_law = PUSSR_cultural_integration_2 }
+			}
+			else = {
+				SOV = { set_occupation_law = PUSSR_cultural_integration }
+			}
+		}
+	}
+}
+
 # Focus 17: one union leader becomes the "Union Organiser": the first hired advisor of Tomsky, Smirnov, Voznesensky
 # (the author, 18.12.2026); nobody hired (complete_national_focus of a test) - the first of them alive. Tomsky
 # gives up his vanilla trade union trait for it (as in the vanilla focus SOV_the_trade_union_as_labor_organizer),

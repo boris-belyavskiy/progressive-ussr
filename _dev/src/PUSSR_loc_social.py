@@ -223,8 +223,8 @@ SECTIONS = [
         ('PUSSR_cultural_integration', 'Советская культурная интеграция', 'Soviet Cultural Integration'),
         ('PUSSR_cultural_integration_2', '$PUSSR_cultural_integration$', '$PUSSR_cultural_integration$'),
         ('PUSSR_cultural_integration_unlocked_tt',
-         'Открывает вид гарнизона §Y$PUSSR_cultural_integration$§!',
-         'Unlocks the occupation law §Y$PUSSR_cultural_integration$§!'),
+         'Открывает вид гарнизона §Y$PUSSR_cultural_integration$§! и делает его гарнизоном по умолчанию',
+         'Unlocks the occupation law §Y$PUSSR_cultural_integration$§! and makes it the default one'),
         ('PUSSR_cultural_integration_upgraded_tt',
          'Гарнизон §Y$PUSSR_cultural_integration$§! изменится:\nЦель сопротивления: §G-15%§!\n'
          'Местные ресурсы: §G+30%§!\nМестные фабрики: §G+20%§!',

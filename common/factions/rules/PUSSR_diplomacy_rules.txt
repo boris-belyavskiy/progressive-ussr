@@ -1,0 +1,38 @@
+###############################################################################
+# Progressive USSR - diplomacy direction: the rules of the alliance about political power (the author, 28.12.2026),
+# after focus 130 "One Family of Peoples". The rule is only a switch: the tenth is moved every day by
+# PUSSR_ci_pp_share_effect (the game has no modifier for it). Set by the focus, the player may change it
+###############################################################################
+PUSSR_pp_rule_contribution = {
+	type = contribution_rule
+
+	visible = {
+		original_tag = SOV
+		has_completed_focus = PUSSR_family_of_nations
+	}
+
+	modifier = {
+		custom_modifier_tooltip = PUSSR_pp_rule_contribution_tt
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+PUSSR_pp_rule_own = {
+	type = contribution_rule
+
+	visible = {
+		original_tag = SOV
+		has_completed_focus = PUSSR_family_of_nations
+	}
+
+	modifier = {
+		custom_modifier_tooltip = PUSSR_pp_rule_own_tt
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

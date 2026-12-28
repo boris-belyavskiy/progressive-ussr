@@ -661,7 +661,16 @@ focus = {
 	completion_reward = {
 		custom_effect_tooltip = PUSSR_ci_family_tt
 		unlock_decision_category_tooltip = PUSSR_integration_category
+		# 28.12.2026: the rule of the alliance "a tenth of the political power to the leader" at once
+		if = {
+			limit = {
+				has_dlc = "No Compromise, No Surrender"
+				is_faction_leader = yes
+			}
+			set_faction_rule = PUSSR_pp_rule_contribution
+		}
 		hidden_effect = {
+			set_country_flag = PUSSR_ci_pp_rule
 			add_to_variable = { PUSSR_ci_compliance = 0.01 }
 			force_update_dynamic_modifier = yes
 			PUSSR_ci_refresh_int_nations_effect = yes

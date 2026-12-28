@@ -1,0 +1,7 @@
+# Progressive USSR: the group of the rules of political power (28.12.2026)
+rule_group_PUSSR_political_power = {
+	rules = {
+		PUSSR_pp_rule_contribution
+		PUSSR_pp_rule_own
+	}
+}

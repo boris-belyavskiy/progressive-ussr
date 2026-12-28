@@ -75,6 +75,18 @@ defined_text = {
 	}
 }
 
+# The line of the political power of the members in the spirit "Comintern" (after focus 130)
+defined_text = {
+	name = PUSSR_GetCominternPpLine
+	text = {
+		trigger = { has_completed_focus = PUSSR_family_of_nations }
+		localization_key = PUSSR_comintern_line_pp
+	}
+	text = {
+		localization_key = PUSSR_subject_line_empty
+	}
+}
+
 # The manpower and the dockyards of the subjects (28.12.2026): lines of the spirit "Soviet Solidarity" (after focus 21)
 # and of the modifier "Comecon" of a subject (after focus 130); empty before
 defined_text = {
