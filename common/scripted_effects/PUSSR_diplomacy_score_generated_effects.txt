@@ -1153,48 +1153,6 @@ PUSSR_score_country_effect = {
 	set_temp_variable = { t_part = num_ships_with_type@repair_ship }
 	multiply_temp_variable = { t_part = 0.25 }
 	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_cruiser_submarine }
-	multiply_temp_variable = { t_part = 1 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_fleet_submarine }
-	multiply_temp_variable = { t_part = 2 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_nuclear_submarine }
-	multiply_temp_variable = { t_part = 4 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_midget_submarine }
-	multiply_temp_variable = { t_part = -0.5 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_super_heavy_1 }
-	multiply_temp_variable = { t_part = 5 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_heavy_modern }
-	multiply_temp_variable = { t_part = 5 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_mega_carrier }
-	multiply_temp_variable = { t_part = -8 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_carrier_modern }
-	multiply_temp_variable = { t_part = 5 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_escort_carrier }
-	multiply_temp_variable = { t_part = -8 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@ship_hull_carrier_submarine }
-	multiply_temp_variable = { t_part = -11 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@nuclear_submarine }
-	multiply_temp_variable = { t_part = 4 }
-	add_to_temp_variable = { t_navy = t_part }
-	set_temp_variable = { t_part = num_ships_with_type@nuclear_missile_submarine }
-	multiply_temp_variable = { t_part = 14 }
-	add_to_temp_variable = { t_navy = t_part }
-	if = {
-		limit = { is_special_project_completed = sp:sp_naval_nuclear_missile_submarine }
-		set_temp_variable = { t_part = num_ships_with_type@ship_hull_nuclear_submarine }
-		multiply_temp_variable = { t_part = 10 }
-		add_to_temp_variable = { t_navy = t_part }
-	}
 	multiply_temp_variable = { t_navy = 0.3 }
 	add_to_temp_variable = { t_score = t_navy }
 	# the air force

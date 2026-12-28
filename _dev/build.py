@@ -2597,6 +2597,8 @@ def main():
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)
         parse(read(os.path.join(MOD, rel)))
+    # names that effects read as variables, for multiplayer (a list of words, not script: not parsed)
+    write(os.path.join(MOD, 'common', 'synchronized_dynamic_tokens', 'PUSSR_tokens.txt'), DP.gen_tokens(), False)
     check_orphan_overrides({rel for rel, _ in patches} | set(own))
     write(os.path.join(MOD, 'interface', 'PUSSR_identity.gui'), ID.gen_gui(), False)
     write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_generated.gui'), DP.gen_gui(), False)

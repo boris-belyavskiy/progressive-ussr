@@ -1205,6 +1205,32 @@ on_actions = {
 				SWE = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes SWE: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
 				JAP = { log = "PUSSRTEST AJ hulls JAP: destroyer [?num_ships_with_type@destroyer], light_1 [?num_ships_with_type@ship_hull_light_1], submarine [?num_ships_with_type@submarine], sub_1 [?num_ships_with_type@ship_hull_submarine_1], sub_2 [?num_ships_with_type@ship_hull_submarine_2], pre_dreadnought [?num_ships_with_type@ship_hull_pre_dreadnought], panzerschiff [?num_ships_with_type@ship_hull_cruiser_panzerschiff], coastal [?num_ships_with_type@ship_hull_cruiser_coastal_defense_ship]" }
 				JAP = { set_temp_variable = { t_s = num_deployed_planes_with_type@small_plane_airframe } set_temp_variable = { t_m = num_deployed_planes_with_type@medium_plane_airframe } set_temp_variable = { t_l = num_deployed_planes_with_type@large_plane_airframe } log = "PUSSRTEST AJ planes JAP: all [?num_deployed_planes], small [?t_s], medium [?t_m], large [?t_l], air [?PUSSR_score_air]" }
+				if = { limit = { SOV = { has_navy_size = { size > 0 archetype = ship_hull_submarine } } } log = "PUSSRTEST AJ navy SOV ship_hull_submarine yes" }
+				else = { log = "PUSSRTEST AJ navy SOV ship_hull_submarine no" }
+				if = { limit = { SOV = { has_navy_size = { size > 58 archetype = ship_hull_submarine } } } log = "PUSSRTEST AJ navy SOV ship_hull_submarine more than 58" }
+				if = { limit = { SOV = { has_navy_size = { size > 0 archetype = ship_hull_submarine_1 } } } log = "PUSSRTEST AJ navy SOV ship_hull_submarine_1 yes" }
+				else = { log = "PUSSRTEST AJ navy SOV ship_hull_submarine_1 no" }
+				if = { limit = { SOV = { has_navy_size = { size > 58 archetype = ship_hull_submarine_1 } } } log = "PUSSRTEST AJ navy SOV ship_hull_submarine_1 more than 58" }
+				if = { limit = { SOV = { has_navy_size = { size > 0 archetype = ship_hull_submarine_2 } } } log = "PUSSRTEST AJ navy SOV ship_hull_submarine_2 yes" }
+				else = { log = "PUSSRTEST AJ navy SOV ship_hull_submarine_2 no" }
+				if = { limit = { SOV = { has_navy_size = { size > 58 archetype = ship_hull_submarine_2 } } } log = "PUSSRTEST AJ navy SOV ship_hull_submarine_2 more than 58" }
+				if = { limit = { SOV = { has_navy_size = { size > 0 archetype = ship_hull_light_1 } } } log = "PUSSRTEST AJ navy SOV ship_hull_light_1 yes" }
+				else = { log = "PUSSRTEST AJ navy SOV ship_hull_light_1 no" }
+				if = { limit = { SOV = { has_navy_size = { size > 58 archetype = ship_hull_light_1 } } } log = "PUSSRTEST AJ navy SOV ship_hull_light_1 more than 58" }
+				SOV = { log = "PUSSRTEST AJ equipment SOV: sub_1 [?num_equipment@ship_hull_submarine_1], sub_2 [?num_equipment@ship_hull_submarine_2]" }
+				if = { limit = { GER = { has_navy_size = { size > 0 archetype = ship_hull_submarine } } } log = "PUSSRTEST AJ navy GER ship_hull_submarine yes" }
+				else = { log = "PUSSRTEST AJ navy GER ship_hull_submarine no" }
+				if = { limit = { GER = { has_navy_size = { size > 58 archetype = ship_hull_submarine } } } log = "PUSSRTEST AJ navy GER ship_hull_submarine more than 58" }
+				if = { limit = { GER = { has_navy_size = { size > 0 archetype = ship_hull_submarine_1 } } } log = "PUSSRTEST AJ navy GER ship_hull_submarine_1 yes" }
+				else = { log = "PUSSRTEST AJ navy GER ship_hull_submarine_1 no" }
+				if = { limit = { GER = { has_navy_size = { size > 58 archetype = ship_hull_submarine_1 } } } log = "PUSSRTEST AJ navy GER ship_hull_submarine_1 more than 58" }
+				if = { limit = { GER = { has_navy_size = { size > 0 archetype = ship_hull_submarine_2 } } } log = "PUSSRTEST AJ navy GER ship_hull_submarine_2 yes" }
+				else = { log = "PUSSRTEST AJ navy GER ship_hull_submarine_2 no" }
+				if = { limit = { GER = { has_navy_size = { size > 58 archetype = ship_hull_submarine_2 } } } log = "PUSSRTEST AJ navy GER ship_hull_submarine_2 more than 58" }
+				if = { limit = { GER = { has_navy_size = { size > 0 archetype = ship_hull_light_1 } } } log = "PUSSRTEST AJ navy GER ship_hull_light_1 yes" }
+				else = { log = "PUSSRTEST AJ navy GER ship_hull_light_1 no" }
+				if = { limit = { GER = { has_navy_size = { size > 58 archetype = ship_hull_light_1 } } } log = "PUSSRTEST AJ navy GER ship_hull_light_1 more than 58" }
+				GER = { log = "PUSSRTEST AJ equipment GER: sub_1 [?num_equipment@ship_hull_submarine_1], sub_2 [?num_equipment@ship_hull_submarine_2]" }
 				if = { limit = { check_variable = { global.PUSSR_score_all > 1000 } check_variable = { global.PUSSR_score_red > 0 } } log = "PUSSRTEST AJ ok: the score is counted" }
 				else = { log = "PUSSRTEST ERROR AJ the score is counted: NOT true" }
 				set_temp_variable = { t_b = PUSSR_score_air }

@@ -113,7 +113,7 @@
 
 ## Шум в журнале ошибок, не относящийся к моду
 
-Строки «Token … is a dynamic token, this can cause OOS …» — предупреждение о сетевой игре (имя своего здания или модификатора в переменной), в одиночной безвредно (04.12.2026).
+Строки «Token … is a dynamic token, this can cause OOS …» — предупреждение о сетевой игре, в одиночной безвредно (04.12.2026). Имена, которые читают наши эффекты, объявляются в `common/synchronized_dynamic_tokens/PUSSR_tokens.txt` (генерирует `build.py`, 28.12.2026).
 
 На старте 1939 года игра сама пишет много `does not have any equipment variant` про разные страны, в том числе `Country "SOV" … "ship_hull_cruiser_1"`: в ванильном `SOV_1939_naval_mtg.txt` крейсер «Киров» записан под `ship_hull_cruiser_1`, а его вариант объявлен под `ship_hull_cruiser_2`; у нашей копии эти строки такие же (16.12.2026).
 

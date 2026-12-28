@@ -74,18 +74,9 @@ def gen_opinion_modifiers():
 SCORE_ARMY, SCORE_PROVINCE, SCORE_NAVY, SCORE_AIR = 0.15, 0.1, 0.3, 0.06
 SCORE_SHIPS = (('destroyer', 1), ('light_cruiser', 3), ('heavy_cruiser', 5), ('battle_cruiser', 7), ('battleship', 10),
                ('carrier', 15), ('submarine', 1), ('support_ship', 0.25), ('repair_ship', 0.25))
-# a special hull counts in its class above, so here is the difference from the weight of the class
-SCORE_HULLS = (('ship_hull_cruiser_submarine', 2, 1), ('ship_hull_fleet_submarine', 3, 1),
-               ('ship_hull_nuclear_submarine', 5, 1), ('ship_hull_midget_submarine', 0.5, 1),
-               ('ship_hull_super_heavy_1', 15, 10), ('ship_hull_heavy_modern', 15, 10),
-               ('ship_hull_mega_carrier', 7, 15), ('ship_hull_carrier_modern', 20, 15),
-               ('ship_hull_escort_carrier', 7, 15),
-               ('ship_hull_carrier_submarine', 5, 16),  # it is of both types, submarine and carrier
-               ('nuclear_submarine', 5, 1), ('nuclear_missile_submarine', 15, 1))  # without "Man the Guns"
-# The missiles of a nuclear submarine are a module, which scripts do not see: a country that has finished the project
-# of such submarines has all its nuclear submarines at SCORE_MISSILE_SUB (the author, 28.12.2026)
-SCORE_MISSILE_PROJECT = 'sp:sp_naval_nuclear_missile_submarine'
-SCORE_MISSILE_SUB, SCORE_NUCLEAR_SUB = 15, 5
+# Only the class of a ship is seen: num_ships_with_type@<hull> is 0 (run AJ, 28.12.2026), so a cruiser, fleet, nuclear
+# or missile submarine counts as a submarine, a pykrete or escort carrier as a carrier, a super heavy or modern
+# battleship as a battleship
 SCORE_PLANES = (
     (1, ('small_plane_airframe', 'small_plane_cas_airframe', 'small_plane_naval_bomber_airframe',
          'small_plane_suicide_airframe', 'cv_small_plane_airframe', 'cv_small_plane_cas_airframe',
@@ -96,6 +87,17 @@ SCORE_PLANES = (
     (5, ('large_plane_airframe', 'large_plane_maritime_patrol_plane_airframe', 'jet_strat_bomber_equipment',
          'mothership_equipment', 'strat_bomber_intercontinental_equipment')))
 SCORE_BOMB = 50
+
+
+# The names that the effects read as variables: declared, or a multiplayer game may go out of sync (the game's own
+# common/synchronized_dynamic_tokens/tokens.txt has some of them)
+VANILLA_TOKENS = ('carrier', 'submarine', 'support_ship', 'small_plane_airframe', 'small_plane_cas_airframe',
+                  'small_plane_naval_bomber_airframe', 'medium_plane_airframe')
+
+
+def gen_tokens():
+    names = [key for key, _ in SCORE_SHIPS] + [key for _, keys in SCORE_PLANES for key in keys]
+    return '\n'.join([n for n in names if n not in VANILLA_TOKENS] + ['PUSSR_urban_complex']) + '\n'
 
 
 def gen_score_effects(game):
@@ -143,12 +145,6 @@ def gen_score_effects(game):
 
     for key, weight in SCORE_SHIPS:
         out += add('t_navy', f'num_ships_with_type@{key}', weight)
-    for key, weight, base in SCORE_HULLS:
-        out += add('t_navy', f'num_ships_with_type@{key}', weight - base)
-    out += ['\tif = {', f'\t\tlimit = {{ is_special_project_completed = {SCORE_MISSILE_PROJECT} }}']
-    out += ['\t' + line for line in add('t_navy', 'num_ships_with_type@ship_hull_nuclear_submarine',
-                                        SCORE_MISSILE_SUB - SCORE_NUCLEAR_SUB)]
-    out += ['\t}']
     out += [f'\tmultiply_temp_variable = {{ t_navy = {SCORE_NAVY} }}',
             '\tadd_to_temp_variable = { t_score = t_navy }',
             '\t# the air force', '\tset_temp_variable = { t_air = 0 }']
