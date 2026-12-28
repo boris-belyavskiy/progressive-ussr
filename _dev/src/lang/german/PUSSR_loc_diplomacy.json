@@ -1223,6 +1223,14 @@
   "src": "b9b8f8affa",
   "text": "Klick: Bündnisse alphabetisch, erneut: umgekehrt"
  },
+ "PUSSR_score_cell_total_tt": {
+  "src": "0b8c3ecb99",
+  "text": "Anteil an der Weltwertung: §Y[?THIS.PUSSR_score_share|1]%§!\nMit Untertanen: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ },
+ "PUSSR_score_cell_faction_tt": {
+  "src": "6b9a103637",
+  "text": "Wertung des Bündnisses: §Y[?THIS.PUSSR_score_fac|0]§!\nAnteil an der Welt: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nDer Bündnis-Reiter berechnet seine Wertung anders, mit Einflusspunkten."
+ },
  "PUSSR_score_cell_people_tt": {
   "src": "56d7b16a45",
   "text": "Bevölkerung: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! Mio."

@@ -1422,6 +1422,8 @@
  PUSSR_score_col_air_tt:0 "Flugzeuge in Geschwadern: klein und Transport §Y1§!, mittel §Y3§!, groß §Y5§!, Atombombe §Y50§!\nKlick: absteigend, erneut: aufsteigend"
  PUSSR_score_col_country_tt:0 "Klick: alphabetisch, erneut: umgekehrt"
  PUSSR_score_col_faction_tt:0 "Klick: Bündnisse alphabetisch, erneut: umgekehrt"
+ PUSSR_score_cell_total_tt:0 "Anteil an der Weltwertung: §Y[?THIS.PUSSR_score_share|1]%§!\nMit Untertanen: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ PUSSR_score_cell_faction_tt:0 "Wertung des Bündnisses: §Y[?THIS.PUSSR_score_fac|0]§!\nAnteil an der Welt: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nDer Bündnis-Reiter berechnet seine Wertung anders, mit Einflusspunkten."
  PUSSR_score_cell_people_tt:0 "Bevölkerung: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! Mio."
  PUSSR_score_cell_res_tt:0 "Öl: §Y[?THIS.PUSSR_score_n_oil|0]§!\nAluminium: §Y[?THIS.PUSSR_score_n_aluminium|0]§!\nKautschuk: §Y[?THIS.PUSSR_score_n_rubber|0]§!\nWolfram: §Y[?THIS.PUSSR_score_n_tungsten|0]§!\nStahl: §Y[?THIS.PUSSR_score_n_steel|0]§!\nChrom: §Y[?THIS.PUSSR_score_n_chromium|0]§!\nKohle: §Y[?THIS.PUSSR_score_n_coal|0]§!"
  PUSSR_score_cell_ind_tt:0 "Zivile Fabriken: §Y[?THIS.PUSSR_score_n_civ|0]§!\nMilitärfabriken: §Y[?THIS.PUSSR_score_n_mil|0]§!\nWerften: §Y[?THIS.PUSSR_score_n_dock|0]§!\nKernreaktoren: §Y[?THIS.PUSSR_score_n_reac|0]§!"

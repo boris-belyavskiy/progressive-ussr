@@ -1422,6 +1422,8 @@
  PUSSR_score_col_air_tt:0 "Samoloty w skrzydłach: mały i transportowy §Y1§!, średni §Y3§!, duży §Y5§!, bomba atomowa §Y50§!\nKliknięcie: malejąco, ponownie: rosnąco"
  PUSSR_score_col_country_tt:0 "Kliknięcie: alfabetycznie, ponownie: odwrotnie"
  PUSSR_score_col_faction_tt:0 "Kliknięcie: sojusze alfabetycznie, ponownie: odwrotnie"
+ PUSSR_score_cell_total_tt:0 "Udział w punktacji świata: §Y[?THIS.PUSSR_score_share|1]%§!\nRazem z poddanymi: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ PUSSR_score_cell_faction_tt:0 "Punktacja sojuszu: §Y[?THIS.PUSSR_score_fac|0]§!\nUdział w świecie: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nZakładka sojuszy liczy punktację inaczej, razem z punktami wpływów."
  PUSSR_score_cell_people_tt:0 "Ludność: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! mln"
  PUSSR_score_cell_res_tt:0 "Ropa: §Y[?THIS.PUSSR_score_n_oil|0]§!\nAluminium: §Y[?THIS.PUSSR_score_n_aluminium|0]§!\nKauczuk: §Y[?THIS.PUSSR_score_n_rubber|0]§!\nWolfram: §Y[?THIS.PUSSR_score_n_tungsten|0]§!\nStal: §Y[?THIS.PUSSR_score_n_steel|0]§!\nChrom: §Y[?THIS.PUSSR_score_n_chromium|0]§!\nWęgiel: §Y[?THIS.PUSSR_score_n_coal|0]§!"
  PUSSR_score_cell_ind_tt:0 "Fabryki cywilne: §Y[?THIS.PUSSR_score_n_civ|0]§!\nFabryki zbrojeniowe: §Y[?THIS.PUSSR_score_n_mil|0]§!\nStocznie: §Y[?THIS.PUSSR_score_n_dock|0]§!\nReaktory jądrowe: §Y[?THIS.PUSSR_score_n_reac|0]§!"

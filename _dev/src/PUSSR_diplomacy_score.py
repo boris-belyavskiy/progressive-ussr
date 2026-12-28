@@ -369,6 +369,37 @@ def gen_count(game):
             '\t\tdivide_variable = { global.PUSSR_score_pct = global.PUSSR_score_all }',
             '\t\tmultiply_variable = { global.PUSSR_score_pct = 100 }',
             '\t}',
+            '\tif = { # the tooltips: the share of a country in the world, with its subjects, and of its faction',
+            '\t\tlimit = { check_variable = { global.PUSSR_score_all > 0 } }',
+            '\t\tevery_country = {',
+            '\t\t\tset_temp_variable = { t_sh = PUSSR_score }',
+            '\t\t\tmultiply_temp_variable = { t_sh = 100 }',
+            '\t\t\tdivide_temp_variable = { t_sh = global.PUSSR_score_all }',
+            '\t\t\tset_variable = { PUSSR_score_share = t_sh }',
+            '\t\t\tset_temp_variable = { t_sh = 0 } # a subject has no line "with subjects" of its own',
+            '\t\t\tif = {',
+            '\t\t\t\tlimit = { is_subject = no }',
+            '\t\t\t\tset_temp_variable = { t_sh = PUSSR_score }',
+            '\t\t\t\tevery_subject_country = { add_to_temp_variable = { t_sh = PUSSR_score } }',
+            '\t\t\t\tmultiply_temp_variable = { t_sh = 100 }',
+            '\t\t\t\tdivide_temp_variable = { t_sh = global.PUSSR_score_all }',
+            '\t\t\t}',
+            '\t\t\tset_variable = { PUSSR_score_share_sub = t_sh }',
+            '\t\t}',
+            '\t\tevery_country = {',
+            '\t\t\tlimit = { is_faction_leader = yes }',
+            '\t\t\tset_temp_variable = { t_f = 0 }',
+            '\t\t\tfor_each_scope_loop = { array = faction_members add_to_temp_variable = { t_f = PUSSR_score } }',
+            '\t\t\tset_temp_variable = { t_fs = t_f }',
+            '\t\t\tmultiply_temp_variable = { t_fs = 100 }',
+            '\t\t\tdivide_temp_variable = { t_fs = global.PUSSR_score_all }',
+            '\t\t\tfor_each_scope_loop = {',
+            '\t\t\t\tarray = faction_members',
+            '\t\t\t\tset_variable = { PUSSR_score_fac = t_f }',
+            '\t\t\t\tset_variable = { PUSSR_score_fac_share = t_fs }',
+            '\t\t\t}',
+            '\t\t}',
+            '\t}',
             '\tevery_country = { # the open windows keep their order',
             '\t\tlimit = { has_country_flag = PUSSR_score_open }',
             '\t\tPUSSR_score_sort_effect = yes',
@@ -609,6 +640,7 @@ WINDOW_W, WINDOW_H = 1180, 660
 NAME_X, FACTION_X, FIRST_X, STEP, COL_W = 76, 278, 462, 96, 94
 FLAG_X = 18  # in a row; the button "Country" stands over it
 ROW_H = 28
+TEXT_Y = 7  # the text of a row level with the middle of its flag (the flag at y = 1)
 
 
 def _text(out, name, x, y, text, w, font='hoi_16mbs', centre=False, h=22, tabs='\t\t', tooltip=None, extra=()):
@@ -709,15 +741,16 @@ def gen_gui():
             f'\t\tsize = {{ width = {WINDOW_W - 44} height = {ROW_H} }}',
             '\t\ticonType = {',
             '\t\t\tname = "PUSSR_score_row_flag"',
-            f'\t\t\tposition = {{ x = {FLAG_X} y = 5 }}',
+            f'\t\t\tposition = {{ x = {FLAG_X} y = 1 }}',
             '\t\t\tspriteType = "GFX_flag_small2"',
             '\t\t\talwaystransparent = yes',
             '\t\t}']
-    _text(out, 'PUSSR_score_row_name', NAME_X - 8, 4, 'PUSSR_score_row_name', 196)
-    _text(out, 'PUSSR_score_row_faction', FACTION_X - 4, 4, 'PUSSR_score_row_faction', 180)
+    _text(out, 'PUSSR_score_row_name', NAME_X - 8, TEXT_Y, 'PUSSR_score_row_name', 196)
+    _text(out, 'PUSSR_score_row_faction', FACTION_X - 4, TEXT_Y, 'PUSSR_score_row_faction', 180,
+          tooltip='PUSSR_score_cell_faction_tt')
     for n, (key, _) in enumerate(COLUMNS):
-        _text(out, f'PUSSR_score_row_{key}', FIRST_X - 8 + n * STEP, 4, f'PUSSR_score_row_{key}', COL_W, centre=True,
-              tooltip=None if key == 'total' else f'PUSSR_score_cell_{key}_tt')
+        _text(out, f'PUSSR_score_row_{key}', FIRST_X - 8 + n * STEP, TEXT_Y, f'PUSSR_score_row_{key}', COL_W,
+              centre=True, tooltip=f'PUSSR_score_cell_{key}_tt')
     out += ['\t}', '}']
     return '\n'.join(out) + '\n'
 

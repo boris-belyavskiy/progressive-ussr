@@ -1422,6 +1422,8 @@
  PUSSR_score_col_air_tt:0 "Самолёты в авиакрыльях: малый и транспортный §Y1§!, средний §Y3§!, крупный §Y5§!, атомная бомба §Y50§!\nЩелчок: по убыванию, ещё раз: по возрастанию"
  PUSSR_score_col_country_tt:0 "Щелчок: по алфавиту, ещё раз: в обратном порядке"
  PUSSR_score_col_faction_tt:0 "Щелчок: альянсы по алфавиту, ещё раз: в обратном порядке"
+ PUSSR_score_cell_total_tt:0 "Доля от общемирового счёта: §Y[?THIS.PUSSR_score_share|1]%§!\nВместе с субъектами: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ PUSSR_score_cell_faction_tt:0 "Счёт альянса: §Y[?THIS.PUSSR_score_fac|0]§!\nДоля от общемирового: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nНа вкладке альянсов счёт считается по другой методике, вместе с очками влияния."
  PUSSR_score_cell_people_tt:0 "Население: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! млн"
  PUSSR_score_cell_res_tt:0 "Нефть: §Y[?THIS.PUSSR_score_n_oil|0]§!\nАлюминий: §Y[?THIS.PUSSR_score_n_aluminium|0]§!\nКаучук: §Y[?THIS.PUSSR_score_n_rubber|0]§!\nВольфрам: §Y[?THIS.PUSSR_score_n_tungsten|0]§!\nСталь: §Y[?THIS.PUSSR_score_n_steel|0]§!\nХром: §Y[?THIS.PUSSR_score_n_chromium|0]§!\nУголь: §Y[?THIS.PUSSR_score_n_coal|0]§!"
  PUSSR_score_cell_ind_tt:0 "Фабрики: §Y[?THIS.PUSSR_score_n_civ|0]§!\nВоенные заводы: §Y[?THIS.PUSSR_score_n_mil|0]§!\nВерфи: §Y[?THIS.PUSSR_score_n_dock|0]§!\nЯдерные реакторы: §Y[?THIS.PUSSR_score_n_reac|0]§!"

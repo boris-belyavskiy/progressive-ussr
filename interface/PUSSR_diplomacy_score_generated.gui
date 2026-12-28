@@ -169,13 +169,13 @@ guiTypes = {
 		size = { width = 1136 height = 28 }
 		iconType = {
 			name = "PUSSR_score_row_flag"
-			position = { x = 18 y = 5 }
+			position = { x = 18 y = 1 }
 			spriteType = "GFX_flag_small2"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_name"
-			position = { x = 68 y = 4 }
+			position = { x = 68 y = 7 }
 			text = "PUSSR_score_row_name"
 			font = "hoi_16mbs"
 			maxWidth = 196
@@ -184,26 +184,28 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_faction"
-			position = { x = 274 y = 4 }
+			position = { x = 274 y = 7 }
 			text = "PUSSR_score_row_faction"
 			font = "hoi_16mbs"
 			maxWidth = 180
 			maxHeight = 22
 			fixedsize = yes
+			pdx_tooltip = "PUSSR_score_cell_faction_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_total"
-			position = { x = 454 y = 4 }
+			position = { x = 454 y = 7 }
 			text = "PUSSR_score_row_total"
 			font = "hoi_16mbs"
 			maxWidth = 94
 			maxHeight = 22
 			fixedsize = yes
 			format = centre
+			pdx_tooltip = "PUSSR_score_cell_total_tt"
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_people"
-			position = { x = 550 y = 4 }
+			position = { x = 550 y = 7 }
 			text = "PUSSR_score_row_people"
 			font = "hoi_16mbs"
 			maxWidth = 94
@@ -214,7 +216,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_res"
-			position = { x = 646 y = 4 }
+			position = { x = 646 y = 7 }
 			text = "PUSSR_score_row_res"
 			font = "hoi_16mbs"
 			maxWidth = 94
@@ -225,7 +227,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_ind"
-			position = { x = 742 y = 4 }
+			position = { x = 742 y = 7 }
 			text = "PUSSR_score_row_ind"
 			font = "hoi_16mbs"
 			maxWidth = 94
@@ -236,7 +238,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_army"
-			position = { x = 838 y = 4 }
+			position = { x = 838 y = 7 }
 			text = "PUSSR_score_row_army"
 			font = "hoi_16mbs"
 			maxWidth = 94
@@ -247,7 +249,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_navy"
-			position = { x = 934 y = 4 }
+			position = { x = 934 y = 7 }
 			text = "PUSSR_score_row_navy"
 			font = "hoi_16mbs"
 			maxWidth = 94
@@ -258,7 +260,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_score_row_air"
-			position = { x = 1030 y = 4 }
+			position = { x = 1030 y = 7 }
 			text = "PUSSR_score_row_air"
 			font = "hoi_16mbs"
 			maxWidth = 94

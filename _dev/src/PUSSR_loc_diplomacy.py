@@ -1131,6 +1131,16 @@ SECTIONS = [
         ('PUSSR_score_col_faction_tt', 'Щелчок: альянсы по алфавиту, ещё раз: в обратном порядке',
          'Click: factions alphabetically, again: the other way round'),
         # the tooltips of the cells (THIS - the country of the row)
+        ('PUSSR_score_cell_total_tt',
+         'Доля от общемирового счёта: §Y[?THIS.PUSSR_score_share|1]%§!\nВместе с субъектами: '
+         '§Y[?THIS.PUSSR_score_share_sub|1]%§!',
+         'Share of the world score: §Y[?THIS.PUSSR_score_share|1]%§!\nWith subjects: '
+         '§Y[?THIS.PUSSR_score_share_sub|1]%§!'),
+        ('PUSSR_score_cell_faction_tt',
+         'Счёт альянса: §Y[?THIS.PUSSR_score_fac|0]§!\nДоля от общемирового: §Y[?THIS.PUSSR_score_fac_share|1]%§!\n'
+         'На вкладке альянсов счёт считается по другой методике, вместе с очками влияния.',
+         'Score of the faction: §Y[?THIS.PUSSR_score_fac|0]§!\nShare of the world: '
+         '§Y[?THIS.PUSSR_score_fac_share|1]%§!\nThe faction tab counts its score differently, with influence points.'),
         ('PUSSR_score_cell_people_tt',
          'Население: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! млн',
          'Population: §Y[?THIS.PUSSR_score_pop_i|0].[?THIS.PUSSR_score_pop_d|0]§! million'),

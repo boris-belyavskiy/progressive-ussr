@@ -1422,6 +1422,8 @@
  PUSSR_score_col_air_tt:0 "Planes in the air wings: small and transport §Y1§!, medium §Y3§!, large §Y5§!, an atomic bomb §Y50§!\nClick: from the largest, again: from the smallest"
  PUSSR_score_col_country_tt:0 "Click: alphabetically, again: the other way round"
  PUSSR_score_col_faction_tt:0 "Click: factions alphabetically, again: the other way round"
+ PUSSR_score_cell_total_tt:0 "Share of the world score: §Y[?THIS.PUSSR_score_share|1]%§!\nWith subjects: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ PUSSR_score_cell_faction_tt:0 "Score of the faction: §Y[?THIS.PUSSR_score_fac|0]§!\nShare of the world: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nThe faction tab counts its score differently, with influence points."
  PUSSR_score_cell_people_tt:0 "Population: §Y[?THIS.PUSSR_score_pop_i|0].[?THIS.PUSSR_score_pop_d|0]§! million"
  PUSSR_score_cell_res_tt:0 "Oil: §Y[?THIS.PUSSR_score_n_oil|0]§!\nAluminium: §Y[?THIS.PUSSR_score_n_aluminium|0]§!\nRubber: §Y[?THIS.PUSSR_score_n_rubber|0]§!\nTungsten: §Y[?THIS.PUSSR_score_n_tungsten|0]§!\nSteel: §Y[?THIS.PUSSR_score_n_steel|0]§!\nChromium: §Y[?THIS.PUSSR_score_n_chromium|0]§!\nCoal: §Y[?THIS.PUSSR_score_n_coal|0]§!"
  PUSSR_score_cell_ind_tt:0 "Civilian factories: §Y[?THIS.PUSSR_score_n_civ|0]§!\nMilitary factories: §Y[?THIS.PUSSR_score_n_mil|0]§!\nDockyards: §Y[?THIS.PUSSR_score_n_dock|0]§!\nNuclear reactors: §Y[?THIS.PUSSR_score_n_reac|0]§!"

@@ -1223,6 +1223,14 @@
   "src": "b9b8f8affa",
   "text": "Clic: facciones en orden alfabético; otra vez: orden inverso"
  },
+ "PUSSR_score_cell_total_tt": {
+  "src": "0b8c3ecb99",
+  "text": "Parte de la puntuación mundial: §Y[?THIS.PUSSR_score_share|1]%§!\nCon los súbditos: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ },
+ "PUSSR_score_cell_faction_tt": {
+  "src": "6b9a103637",
+  "text": "Puntuación de la facción: §Y[?THIS.PUSSR_score_fac|0]§!\nParte del mundo: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nLa pestaña de facciones calcula su puntuación de otra forma, con los puntos de influencia."
+ },
  "PUSSR_score_cell_people_tt": {
   "src": "56d7b16a45",
   "text": "Población: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! millones"

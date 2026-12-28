@@ -1223,6 +1223,14 @@
   "src": "b9b8f8affa",
   "text": "Clique: facções em ordem alfabética; de novo: ordem inversa"
  },
+ "PUSSR_score_cell_total_tt": {
+  "src": "0b8c3ecb99",
+  "text": "Parte da pontuação mundial: §Y[?THIS.PUSSR_score_share|1]%§!\nCom os súditos: §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ },
+ "PUSSR_score_cell_faction_tt": {
+  "src": "6b9a103637",
+  "text": "Pontuação da facção: §Y[?THIS.PUSSR_score_fac|0]§!\nParte do mundo: §Y[?THIS.PUSSR_score_fac_share|1]%§!\nA aba de facções calcula a pontuação de outra forma, com pontos de influência."
+ },
  "PUSSR_score_cell_people_tt": {
   "src": "56d7b16a45",
   "text": "População: §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! milhões"

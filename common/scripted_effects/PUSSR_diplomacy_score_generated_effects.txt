@@ -128,6 +128,37 @@ PUSSR_score_count_effect = {
 		divide_variable = { global.PUSSR_score_pct = global.PUSSR_score_all }
 		multiply_variable = { global.PUSSR_score_pct = 100 }
 	}
+	if = { # the tooltips: the share of a country in the world, with its subjects, and of its faction
+		limit = { check_variable = { global.PUSSR_score_all > 0 } }
+		every_country = {
+			set_temp_variable = { t_sh = PUSSR_score }
+			multiply_temp_variable = { t_sh = 100 }
+			divide_temp_variable = { t_sh = global.PUSSR_score_all }
+			set_variable = { PUSSR_score_share = t_sh }
+			set_temp_variable = { t_sh = 0 } # a subject has no line "with subjects" of its own
+			if = {
+				limit = { is_subject = no }
+				set_temp_variable = { t_sh = PUSSR_score }
+				every_subject_country = { add_to_temp_variable = { t_sh = PUSSR_score } }
+				multiply_temp_variable = { t_sh = 100 }
+				divide_temp_variable = { t_sh = global.PUSSR_score_all }
+			}
+			set_variable = { PUSSR_score_share_sub = t_sh }
+		}
+		every_country = {
+			limit = { is_faction_leader = yes }
+			set_temp_variable = { t_f = 0 }
+			for_each_scope_loop = { array = faction_members add_to_temp_variable = { t_f = PUSSR_score } }
+			set_temp_variable = { t_fs = t_f }
+			multiply_temp_variable = { t_fs = 100 }
+			divide_temp_variable = { t_fs = global.PUSSR_score_all }
+			for_each_scope_loop = {
+				array = faction_members
+				set_variable = { PUSSR_score_fac = t_f }
+				set_variable = { PUSSR_score_fac_share = t_fs }
+			}
+		}
+	}
 	every_country = { # the open windows keep their order
 		limit = { has_country_flag = PUSSR_score_open }
 		PUSSR_score_sort_effect = yes

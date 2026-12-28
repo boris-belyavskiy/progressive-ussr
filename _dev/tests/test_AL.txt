@@ -92,6 +92,11 @@ on_actions = {
 				}
 				if = { limit = { check_variable = { t_bad = 0 } check_variable = { t_prev > 1 } } log = "PUSSRTEST AL ok: by faction: [?t_prev|0] factions, each in one piece, the others below" }
 				else = { log = "PUSSRTEST ERROR AL by faction: [?t_bad|0] out of order, [?t_prev|0] factions" }
+				set_temp_variable = { t_sum = 0 }
+				every_country = { add_to_temp_variable = { t_sum = PUSSR_score_share } }
+				if = { limit = { check_variable = { t_sum > 99 } check_variable = { t_sum < 101 } } log = "PUSSRTEST AL ok: the shares of all countries are 100% ([?t_sum])" }
+				else = { log = "PUSSRTEST ERROR AL the shares of all countries: [?t_sum]" }
+				SOV = { log = "PUSSRTEST AL the USSR: share [?PUSSR_score_share], with subjects [?PUSSR_score_share_sub], faction [?PUSSR_score_fac] ([?PUSSR_score_fac_share]%)" }
 				log = "PUSSRTEST AL done"
 			}
 		}

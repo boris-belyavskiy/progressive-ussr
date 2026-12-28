@@ -1422,6 +1422,8 @@
  PUSSR_score_col_air_tt:0 "Avions dans les escadres : petit et transport §Y1§!, moyen §Y3§!, gros §Y5§!, bombe atomique §Y50§!\nClic : décroissant, encore : croissant"
  PUSSR_score_col_country_tt:0 "Clic : ordre alphabétique, encore : ordre inverse"
  PUSSR_score_col_faction_tt:0 "Clic : factions par ordre alphabétique, encore : ordre inverse"
+ PUSSR_score_cell_total_tt:0 "Part du score mondial : §Y[?THIS.PUSSR_score_share|1]%§!\nAvec les sujets : §Y[?THIS.PUSSR_score_share_sub|1]%§!"
+ PUSSR_score_cell_faction_tt:0 "Score de la faction : §Y[?THIS.PUSSR_score_fac|0]§!\nPart du monde : §Y[?THIS.PUSSR_score_fac_share|1]%§!\nL'onglet des factions calcule son score autrement, avec les points d'influence."
  PUSSR_score_cell_people_tt:0 "Population : §Y[?THIS.PUSSR_score_pop_i|0],[?THIS.PUSSR_score_pop_d|0]§! M"
  PUSSR_score_cell_res_tt:0 "Pétrole : §Y[?THIS.PUSSR_score_n_oil|0]§!\nAluminium : §Y[?THIS.PUSSR_score_n_aluminium|0]§!\nCaoutchouc : §Y[?THIS.PUSSR_score_n_rubber|0]§!\nTungstène : §Y[?THIS.PUSSR_score_n_tungsten|0]§!\nAcier : §Y[?THIS.PUSSR_score_n_steel|0]§!\nChrome : §Y[?THIS.PUSSR_score_n_chromium|0]§!\nCharbon : §Y[?THIS.PUSSR_score_n_coal|0]§!"
  PUSSR_score_cell_ind_tt:0 "Usines civiles : §Y[?THIS.PUSSR_score_n_civ|0]§!\nUsines militaires : §Y[?THIS.PUSSR_score_n_mil|0]§!\nChantiers navals : §Y[?THIS.PUSSR_score_n_dock|0]§!\nRéacteurs nucléaires : §Y[?THIS.PUSSR_score_n_reac|0]§!"
