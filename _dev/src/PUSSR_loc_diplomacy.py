@@ -266,8 +266,11 @@ SECTIONS = [
         ('rule_group_PUSSR_political_power', 'Политическая власть', 'Political Power'),
         ('PUSSR_pp_rule_contribution', 'Десятая часть власти — лидеру', 'A Tenth of the Power to the Leader'),
         ('PUSSR_pp_rule_contribution_tt',
-         'Каждая участница передаёт лидеру альянса §Y10%§! своего ежедневного прироста политической власти',
-         'Every member gives the leader of the alliance §Y10%§! of its daily political power gain'),
+         'Каждая участница передаёт лидеру альянса §Y10%§! своего ежедневного прироста политической власти\n'
+         'Сейчас это §G+[?SOV.PUSSR_ci_pp_tenth|2]§! в день',
+         'Every member gives the leader of the alliance §Y10%§! of its daily political power gain\n'
+         'Now it is §G+[?SOV.PUSSR_ci_pp_tenth|2]§! a day'),
+        ('PUSSR_ci_pp_share_modifier', 'Вклад участниц альянса', 'Contribution of the Alliance Members'),
         ('PUSSR_pp_rule_own', 'Своя власть у каждой', 'Each Keeps Its Own'),
         ('PUSSR_pp_rule_own_tt', 'Каждая страна пользуется своей политической властью сама',
          'Every country uses its political power itself'),

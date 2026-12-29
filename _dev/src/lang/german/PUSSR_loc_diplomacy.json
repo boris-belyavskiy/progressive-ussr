@@ -232,8 +232,12 @@
   "text": "Ein Zehntel der Macht an den Anführer"
  },
  "PUSSR_pp_rule_contribution_tt": {
-  "src": "54dea10234",
-  "text": "Jedes Mitglied gibt dem Anführer des Bündnisses §Y10%§! seines täglichen Zuwachses an politischer Macht"
+  "src": "48722e4ec7",
+  "text": "Jedes Mitglied gibt dem Anführer des Bündnisses §Y10%§! seines täglichen Zuwachses an politischer Macht\nDerzeit sind das §G+[?SOV.PUSSR_ci_pp_tenth|2]§! pro Tag"
+ },
+ "PUSSR_ci_pp_share_modifier": {
+  "src": "2c5cc260a6",
+  "text": "Beitrag der Bündnismitglieder"
  },
  "PUSSR_pp_rule_own": {
   "src": "74e0d27af8",

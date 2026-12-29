@@ -1553,28 +1553,56 @@ PUSSR_ci_pp_rule_set_effect = {
 
 PUSSR_ci_pp_share_effect = {
 	set_temp_variable = { t_sum = 0 }
+	set_temp_variable = { t_on = 0 } # the rule of a tenth is the active one
 	if = {
 		limit = {
 			is_faction_leader = yes
 			has_completed_focus = PUSSR_family_of_nations
-			OR = {
-				has_active_rule = PUSSR_pp_rule_contribution
-				NOT = { has_dlc = "No Compromise, No Surrender" }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_active_rule = PUSSR_pp_rule_contribution
+					NOT = { has_dlc = "No Compromise, No Surrender" }
+				}
 			}
+			set_temp_variable = { t_on = 1 }
 		}
 		every_other_country = {
 			limit = { is_in_faction_with = SOV }
 			set_temp_variable = { t_pp = political_power_daily }
 			multiply_temp_variable = { t_pp = 0.1 }
 			clamp_temp_variable = { var = t_pp min = 0 }
-			set_variable = { PUSSR_ci_pp_paid = t_pp }
 			add_to_temp_variable = { t_sum = t_pp }
-			multiply_temp_variable = { t_pp = -1 }
-			add_political_power = t_pp
+			if = {
+				limit = { check_variable = { t_on = 1 } }
+				set_variable = { PUSSR_ci_pp_paid = t_pp }
+				multiply_temp_variable = { t_pp = -1 }
+				add_political_power = t_pp
+			}
 		}
 	}
+	set_variable = { PUSSR_ci_pp_tenth = t_sum } # for the tooltip of the rule, also while the rule is off
+	multiply_temp_variable = { t_sum = t_on }
 	set_variable = { PUSSR_ci_pp_got = t_sum }
-	add_political_power = t_sum
+	multiply_temp_variable = { t_sum = -1 }
+	set_variable = { PUSSR_ci_pp_line = t_sum }
+	# the leader gets it by the modifier, in its daily gain: no add_political_power here, or it would come twice
+	if = {
+		limit = {
+			check_variable = { PUSSR_ci_pp_got > 0 }
+			NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_pp_share_modifier } }
+		}
+		add_dynamic_modifier = { modifier = PUSSR_ci_pp_share_modifier }
+	}
+	else_if = {
+		limit = {
+			check_variable = { PUSSR_ci_pp_got = 0 }
+			has_dynamic_modifier = { modifier = PUSSR_ci_pp_share_modifier }
+		}
+		remove_dynamic_modifier = { modifier = PUSSR_ci_pp_share_modifier }
+	}
+	force_update_dynamic_modifier = yes
 }
 
 # SOV scope: the republic of Spain (the author, 21 and 22 December). Called when Spain accepts "Invitation to

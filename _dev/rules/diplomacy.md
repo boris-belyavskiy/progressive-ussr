@@ -137,6 +137,8 @@
   28.12.2026). Половина верфей субъекта СЭВ после 130: СССР получает заморские верфи, у субъекта на ту же долю падает
   `industrial_capacity_dockyard` (`PUSSR_ci_yards_out`), счёт — `PUSSR_ci_yards_given` / `_now`.
 - Правило альянса о политвласти — только переключатель (`common/factions/rules`), десятую часть `political_power_daily`
-  переводит `PUSSR_ci_pp_share_effect` каждый день (прогон AJ, 28.12.2026).
+  переводит `PUSSR_ci_pp_share_effect` каждый день (прогон AJ, 28.12.2026): у участниц — разовым вычетом, лидеру —
+  в ежедневный прирост модификатором `PUSSR_ci_pp_share_modifier` с отрицательным `political_power_cost` (строка в
+  разборе прироста; проценты прироста её не множат — проверить пробой в AJ).
 - Корабли скрипт видит только по классу: `num_ships_with_type@<корпус>` = 0, `has_navy_size` принимает лишь архетипы (прогон AJ, 28.12.2026, Н-40). Самолёты по архетипу шасси читаются точно (`num_deployed_planes_with_type@`). Имена, которые читаются переменной, объявляются в `common/synchronized_dynamic_tokens/PUSSR_tokens.txt` (генерирует `build.py`).
 - 28.12.2026 (прогон AK): команды `release_puppet` и `puppet` из скрипта не вызывают `on_release_as_puppet` — отметку в тесте ставить флагом; меню игрока проверяется только глазами. `SOV = { remove_from_faction = TAG }` исключает из альянса, в скоупе самой страны — нет. `modifier@min_export` обновляется в тот же тик после `force_update_dynamic_modifier`.

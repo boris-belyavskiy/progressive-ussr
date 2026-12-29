@@ -232,8 +232,12 @@
   "text": "Un dixième du pouvoir au chef"
  },
  "PUSSR_pp_rule_contribution_tt": {
-  "src": "54dea10234",
-  "text": "Chaque membre donne au chef de l’alliance §Y10%§! de son gain quotidien de pouvoir politique"
+  "src": "48722e4ec7",
+  "text": "Chaque membre donne au chef de l’alliance §Y10%§! de son gain quotidien de pouvoir politique\nActuellement : §G+[?SOV.PUSSR_ci_pp_tenth|2]§! par jour"
+ },
+ "PUSSR_ci_pp_share_modifier": {
+  "src": "2c5cc260a6",
+  "text": "Contribution des membres de la faction"
  },
  "PUSSR_pp_rule_own": {
   "src": "74e0d27af8",

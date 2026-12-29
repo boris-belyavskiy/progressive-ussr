@@ -232,8 +232,12 @@
   "text": "Dziesiąta część siły dla lidera"
  },
  "PUSSR_pp_rule_contribution_tt": {
-  "src": "54dea10234",
-  "text": "Każdy członek oddaje liderowi sojuszu §Y10%§! dziennego przyrostu swojej siły politycznej"
+  "src": "48722e4ec7",
+  "text": "Każdy członek oddaje liderowi sojuszu §Y10%§! dziennego przyrostu swojej siły politycznej\nTeraz to §G+[?SOV.PUSSR_ci_pp_tenth|2]§! dziennie"
+ },
+ "PUSSR_ci_pp_share_modifier": {
+  "src": "2c5cc260a6",
+  "text": "Wkład członków sojuszu"
  },
  "PUSSR_pp_rule_own": {
   "src": "74e0d27af8",

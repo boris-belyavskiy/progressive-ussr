@@ -158,3 +158,12 @@ PUSSR_ci_separatism_dynamic_modifier = {
 
 	autonomy_gain = PUSSR_ci_separatism
 }
+
+# What the members of the alliance give by the rule of a tenth (PUSSR_ci_pp_share_effect): a line of the daily gain of
+# the leader. A negative cost adds power and is not multiplied by the percentages of the gain (28.12.2026)
+PUSSR_ci_pp_share_modifier = {
+	enable = { always = yes }
+	remove_trigger = { OR = { NOT = { tag = SOV } is_faction_leader = no } }
+
+	political_power_cost = PUSSR_ci_pp_line # minus what the members give
+}

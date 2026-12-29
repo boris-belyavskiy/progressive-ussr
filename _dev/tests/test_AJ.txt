@@ -1342,10 +1342,27 @@ on_actions = {
 				set_global_flag = PUSSR_aj_6
 				set_temp_variable = { t_d = political_power }
 				subtract_from_temp_variable = { t_d = PUSSR_t_pp }
-				subtract_from_temp_variable = { t_d = political_power_daily }
-				subtract_from_temp_variable = { t_d = PUSSR_ci_pp_got }
+				subtract_from_temp_variable = { t_d = political_power_daily } # the tenths are inside the daily gain now
 				if = { limit = { check_variable = { t_d > -0.2 } check_variable = { t_d < 0.2 } } log = "PUSSRTEST AJ ok: a day: own gain plus the tenths (left [?t_d], now [?political_power], was [?PUSSR_t_pp], own [?political_power_daily], got [?PUSSR_ci_pp_got])" }
 				else = { log = "PUSSRTEST ERROR AJ a day: own gain plus the tenths: NOT true (left [?t_d], now [?political_power], was [?PUSSR_t_pp], own [?political_power_daily], got [?PUSSR_ci_pp_got])" }
+				if = { limit = { has_dynamic_modifier = { modifier = PUSSR_ci_pp_share_modifier } } log = "PUSSRTEST AJ ok: the line of the members is a modifier of the leader ([?PUSSR_ci_pp_line])" }
+				else = { log = "PUSSRTEST ERROR AJ the line of the members is a modifier of the leader: NOT true" }
+				# a probe: a negative cost is not multiplied by the percentages of the gain
+				set_variable = { PUSSR_t_pp_keep = PUSSR_ci_pp }
+				set_variable = { PUSSR_t_line_keep = PUSSR_ci_pp_line }
+				set_variable = { PUSSR_ci_pp = 0.3 }
+				set_variable = { PUSSR_ci_pp_line = 0 }
+				force_update_dynamic_modifier = yes
+				set_temp_variable = { t_a = political_power_daily }
+				set_variable = { PUSSR_ci_pp_line = -1 }
+				force_update_dynamic_modifier = yes
+				set_temp_variable = { t_b = political_power_daily }
+				subtract_from_temp_variable = { t_b = t_a }
+				if = { limit = { check_variable = { t_b > 0.98 } check_variable = { t_b < 1.02 } } log = "PUSSRTEST AJ ok: a negative cost of 1 adds exactly 1 ([?t_b], factor [?modifier@political_power_factor])" }
+				else = { log = "PUSSRTEST ERROR AJ a negative cost of 1 adds [?t_b] (factor [?modifier@political_power_factor])" }
+				set_variable = { PUSSR_ci_pp = PUSSR_t_pp_keep }
+				set_variable = { PUSSR_ci_pp_line = PUSSR_t_line_keep }
+				force_update_dynamic_modifier = yes
 				if = { limit = { SOV = { occupation_law = foreign_civilian_oversight } } log = "PUSSRTEST AJ ok: the garrison the player chose stays" }
 				else = { log = "PUSSRTEST ERROR AJ the garrison the player chose stays: NOT true" }
 				set_faction_rule = PUSSR_pp_rule_own
@@ -1353,7 +1370,7 @@ on_actions = {
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_aj_7 } date > 1936.1.8 }
 				set_global_flag = PUSSR_aj_7
-				if = { limit = { check_variable = { PUSSR_ci_pp_got = 0 } } log = "PUSSRTEST AJ ok: the other rule: nothing is given ([?PUSSR_ci_pp_got])" }
+				if = { limit = { check_variable = { PUSSR_ci_pp_got = 0 } check_variable = { PUSSR_ci_pp_tenth > 0 } NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_pp_share_modifier } } } log = "PUSSRTEST AJ ok: the other rule: nothing is given ([?PUSSR_ci_pp_got], the tenth would be [?PUSSR_ci_pp_tenth])" }
 				else = { log = "PUSSRTEST ERROR AJ the other rule: nothing is given: NOT true ([?PUSSR_ci_pp_got])" }
 			}
 			if = {
