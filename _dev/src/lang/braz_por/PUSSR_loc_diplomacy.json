@@ -236,8 +236,8 @@
   "text": "Cada membro dá ao líder da aliança §Y10%§! do seu ganho diário de poder político\nAgora são §G+[?SOV.PUSSR_ci_pp_tenth|2]§! por dia"
  },
  "PUSSR_ci_pp_share_modifier": {
-  "src": "2c5cc260a6",
-  "text": "Contribuição dos membros da facção"
+  "src": "8a8ae8a418",
+  "text": "Líder da facção"
  },
  "PUSSR_pp_rule_own": {
   "src": "74e0d27af8",
