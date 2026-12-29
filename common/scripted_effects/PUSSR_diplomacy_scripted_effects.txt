@@ -1534,8 +1534,8 @@ PUSSR_comecon_yards_effect = {
 
 # The rule of political power after focus 130 (the author, 28.12.2026). SOV scope, on_daily_SOV: the alliance takes
 # the rule once (the focus, a game in progress, a new alliance after a civil war), then every day each member gives the
-# leader a tenth of its own daily gain, all its modifiers counted. Without "No Compromise, No Surrender" there are no
-# rules and the tenth is given always
+# leader a fifth of its own daily gain, all its modifiers counted. Without "No Compromise, No Surrender" there are no
+# rules and the fifth is given always
 PUSSR_ci_pp_rule_set_effect = {
 	if = {
 		limit = {
@@ -1574,7 +1574,7 @@ PUSSR_ci_pp_share_effect = {
 		every_other_country = {
 			limit = { is_in_faction_with = SOV }
 			set_temp_variable = { t_pp = political_power_daily }
-			multiply_temp_variable = { t_pp = 0.1 }
+			multiply_temp_variable = { t_pp = 0.2 }
 			clamp_temp_variable = { var = t_pp min = 0 }
 			add_to_temp_variable = { t_sum = t_pp }
 			add_to_temp_array = { t_ids = THIS }

@@ -228,12 +228,12 @@
   "text": "Politische Macht"
  },
  "PUSSR_pp_rule_contribution": {
-  "src": "862ed57cc1",
-  "text": "Ein Zehntel der Macht an den Anführer"
+  "src": "385cf45158",
+  "text": "Ein Fünftel der Macht an den Anführer"
  },
  "PUSSR_pp_rule_contribution_tt": {
-  "src": "190c4d0f31",
-  "text": "Jedes Mitglied gibt dem Anführer des Bündnisses §Y10%§! seines täglichen Zuwachses an politischer Macht[SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember2][SOV.PUSSR_GetPpMember3][SOV.PUSSR_GetPpMember4][SOV.PUSSR_GetPpMember5][SOV.PUSSR_GetPpMember6][SOV.PUSSR_GetPpMember7][SOV.PUSSR_GetPpMember8][SOV.PUSSR_GetPpMember9][SOV.PUSSR_GetPpMember10][SOV.PUSSR_GetPpRest]"
+  "src": "ffd5be73dd",
+  "text": "Jedes Mitglied gibt dem Anführer des Bündnisses §Y20%§! seines täglichen Zuwachses an politischer Macht[SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember2][SOV.PUSSR_GetPpMember3][SOV.PUSSR_GetPpMember4][SOV.PUSSR_GetPpMember5][SOV.PUSSR_GetPpMember6][SOV.PUSSR_GetPpMember7][SOV.PUSSR_GetPpMember8][SOV.PUSSR_GetPpMember9][SOV.PUSSR_GetPpMember10][SOV.PUSSR_GetPpRest]"
  },
  "PUSSR_ci_pp_head_on": {
   "src": "3b736caaa0",

@@ -267,11 +267,11 @@ SECTIONS = [
         ('PUSSR_comintern_line_pp', 'Политическая власть от участниц альянса: §G+[?SOV.PUSSR_ci_pp_got|2]§! в день\n',
          'Political power from the members of the alliance: §G+[?SOV.PUSSR_ci_pp_got|2]§! a day\n'),
         ('rule_group_PUSSR_political_power', 'Политическая власть', 'Political Power'),
-        ('PUSSR_pp_rule_contribution', 'Десятая часть власти — лидеру', 'A Tenth of the Power to the Leader'),
+        ('PUSSR_pp_rule_contribution', 'Пятая часть власти — лидеру', 'A Fifth of the Power to the Leader'),
         ('PUSSR_pp_rule_contribution_tt',
-         'Каждая участница передаёт лидеру альянса §Y10%§! своего ежедневного прироста политической власти'
+         'Каждая участница передаёт лидеру альянса §Y20%§! своего ежедневного прироста политической власти'
          + PP_LIST,
-         'Every member gives the leader of the alliance §Y10%§! of its daily political power gain' + PP_LIST),
+         'Every member gives the leader of the alliance §Y20%§! of its daily political power gain' + PP_LIST),
         ('PUSSR_ci_pp_head_on', '\nСейчас это §G+[?SOV.PUSSR_ci_pp_tenth|2]§! в день:',
          '\nNow it is §G+[?SOV.PUSSR_ci_pp_tenth|2]§! a day:'),
         ('PUSSR_ci_pp_head_off', '\nПри этом правиле было бы §G+[?SOV.PUSSR_ci_pp_tenth|2]§! в день:',
