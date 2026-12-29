@@ -40,7 +40,7 @@ SCORE_PLANES = (('large', 'Крупные самолёты', 'Large planes'), ('
                 ('small', 'Малые самолёты', 'Small planes'), ('trans', 'Транспортные самолёты', 'Transport planes'))
 
 # the list of the members in the tooltip of the rule of political power (PUSSR_ci_pp_list_effect)
-PP_LIST = '[SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember2][SOV.PUSSR_GetPpMember3][SOV.PUSSR_GetPpMember4][SOV.PUSSR_GetPpMember5][SOV.PUSSR_GetPpMember6][SOV.PUSSR_GetPpMember7][SOV.PUSSR_GetPpMember8][SOV.PUSSR_GetPpMember9][SOV.PUSSR_GetPpMember10][SOV.PUSSR_GetPpMember11][SOV.PUSSR_GetPpMember12][SOV.PUSSR_GetPpMember13][SOV.PUSSR_GetPpMember14][SOV.PUSSR_GetPpMember15][SOV.PUSSR_GetPpRest]'
+PP_LIST = '[SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember2][SOV.PUSSR_GetPpMember3][SOV.PUSSR_GetPpMember4][SOV.PUSSR_GetPpMember5][SOV.PUSSR_GetPpMember6][SOV.PUSSR_GetPpMember7][SOV.PUSSR_GetPpMember8][SOV.PUSSR_GetPpMember9][SOV.PUSSR_GetPpMember10][SOV.PUSSR_GetPpRest]'
 
 SECTIONS = [
     ('Diplomacy focuses', _COPY_ROWS + [
@@ -284,7 +284,7 @@ SECTIONS = [
         ('PUSSR_pp_rule_own_tt', 'Каждая страна пользуется своей политической властью сама',
          'Every country uses its political power itself'),
     ] + [(f'PUSSR_ci_pp_row_{_i}', f'\n[?SOV.PUSSR_ci_pp_c{_i}.GetNameWithFlag]: §G+[?SOV.PUSSR_ci_pp_v{_i}|2]§!',
-          f'\n[?SOV.PUSSR_ci_pp_c{_i}.GetNameWithFlag]: §G+[?SOV.PUSSR_ci_pp_v{_i}|2]§!') for _i in range(1, 16)] + [
+          f'\n[?SOV.PUSSR_ci_pp_c{_i}.GetNameWithFlag]: §G+[?SOV.PUSSR_ci_pp_v{_i}|2]§!') for _i in range(1, 11)] + [
         ('PUSSR_comintern_line_opinion', 'Коммунистические страны: мнение о нас §G+25§!\n',
          'Communist countries: opinion of us §G+25§!\n'),
         ('PUSSR_comintern_line_opinion_puppets',

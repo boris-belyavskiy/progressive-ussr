@@ -265,46 +265,6 @@ defined_text = {
 	text = { localization_key = PUSSR_subject_line_empty }
 }
 defined_text = {
-	name = PUSSR_GetPpMember11
-	text = {
-		trigger = { check_variable = { PUSSR_ci_pp_n > 10 } }
-		localization_key = PUSSR_ci_pp_row_11
-	}
-	text = { localization_key = PUSSR_subject_line_empty }
-}
-defined_text = {
-	name = PUSSR_GetPpMember12
-	text = {
-		trigger = { check_variable = { PUSSR_ci_pp_n > 11 } }
-		localization_key = PUSSR_ci_pp_row_12
-	}
-	text = { localization_key = PUSSR_subject_line_empty }
-}
-defined_text = {
-	name = PUSSR_GetPpMember13
-	text = {
-		trigger = { check_variable = { PUSSR_ci_pp_n > 12 } }
-		localization_key = PUSSR_ci_pp_row_13
-	}
-	text = { localization_key = PUSSR_subject_line_empty }
-}
-defined_text = {
-	name = PUSSR_GetPpMember14
-	text = {
-		trigger = { check_variable = { PUSSR_ci_pp_n > 13 } }
-		localization_key = PUSSR_ci_pp_row_14
-	}
-	text = { localization_key = PUSSR_subject_line_empty }
-}
-defined_text = {
-	name = PUSSR_GetPpMember15
-	text = {
-		trigger = { check_variable = { PUSSR_ci_pp_n > 14 } }
-		localization_key = PUSSR_ci_pp_row_15
-	}
-	text = { localization_key = PUSSR_subject_line_empty }
-}
-defined_text = {
 	name = PUSSR_GetPpRest
 	text = {
 		trigger = { check_variable = { PUSSR_ci_pp_rest_n > 0 } }

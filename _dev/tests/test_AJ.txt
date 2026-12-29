@@ -1399,7 +1399,7 @@ on_actions = {
 				# a large alliance: more than the fifteen lines
 				every_country = {
 					limit = { NOT = { is_in_faction = yes } has_war = no is_subject = no is_major = no }
-					random_select_amount = 20
+					random_select_amount = 16
 					SOV = { add_to_faction = PREV }
 				}
 			}
@@ -1409,8 +1409,8 @@ on_actions = {
 				set_temp_variable = { t_m = 0 }
 				every_other_country = { limit = { is_in_faction_with = SOV } add_to_temp_variable = { t_m = 1 } }
 				set_temp_variable = { t_r = PUSSR_ci_pp_n }
-				subtract_from_temp_variable = { t_r = 15 }
-				if = { limit = { check_variable = { PUSSR_ci_pp_n = t_m } check_variable = { t_m > 15 } check_variable = { PUSSR_ci_pp_rest_n = t_r } } log = "PUSSRTEST AJ ok: a large alliance: [?t_m] members, [?PUSSR_ci_pp_rest_n] in the line of the others" }
+				subtract_from_temp_variable = { t_r = 10 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_n = t_m } check_variable = { t_m > 10 } check_variable = { PUSSR_ci_pp_rest_n = t_r } } log = "PUSSRTEST AJ ok: a large alliance: [?t_m] members, [?PUSSR_ci_pp_rest_n] in the line of the others" }
 				else = { log = "PUSSRTEST ERROR AJ a large alliance: members [?t_m], n [?PUSSR_ci_pp_n], others [?PUSSR_ci_pp_rest_n]" }
 				set_temp_variable = { t_s = PUSSR_ci_pp_rest_v }
 				add_to_temp_variable = { t_s = PUSSR_ci_pp_v1 }
@@ -1432,21 +1432,11 @@ on_actions = {
 				if = { limit = { check_variable = { PUSSR_ci_pp_v9 > PUSSR_ci_pp_v8 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 9" }
 				add_to_temp_variable = { t_s = PUSSR_ci_pp_v10 }
 				if = { limit = { check_variable = { PUSSR_ci_pp_v10 > PUSSR_ci_pp_v9 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 10" }
-				add_to_temp_variable = { t_s = PUSSR_ci_pp_v11 }
-				if = { limit = { check_variable = { PUSSR_ci_pp_v11 > PUSSR_ci_pp_v10 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 11" }
-				add_to_temp_variable = { t_s = PUSSR_ci_pp_v12 }
-				if = { limit = { check_variable = { PUSSR_ci_pp_v12 > PUSSR_ci_pp_v11 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 12" }
-				add_to_temp_variable = { t_s = PUSSR_ci_pp_v13 }
-				if = { limit = { check_variable = { PUSSR_ci_pp_v13 > PUSSR_ci_pp_v12 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 13" }
-				add_to_temp_variable = { t_s = PUSSR_ci_pp_v14 }
-				if = { limit = { check_variable = { PUSSR_ci_pp_v14 > PUSSR_ci_pp_v13 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 14" }
-				add_to_temp_variable = { t_s = PUSSR_ci_pp_v15 }
-				if = { limit = { check_variable = { PUSSR_ci_pp_v15 > PUSSR_ci_pp_v14 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 15" }
 				set_temp_variable = { t_dv = t_s }
 				subtract_from_temp_variable = { t_dv = PUSSR_ci_pp_tenth }
 				if = { limit = { check_variable = { t_dv > -0.03 } check_variable = { t_dv < 0.03 } } log = "PUSSRTEST AJ ok: the lines of the list add up to the tenth ([?t_s], [?PUSSR_ci_pp_tenth])" }
 				else = { log = "PUSSRTEST ERROR AJ the lines of the list add up to [?t_s], the tenth is [?PUSSR_ci_pp_tenth]" }
-				log = "PUSSRTEST AJ text check of a large alliance: [SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember15][SOV.PUSSR_GetPpRest]|"
+				log = "PUSSRTEST AJ text check of a large alliance: [SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember10][SOV.PUSSR_GetPpRest]|"
 				log = "PUSSRTEST AJ done"
 			}
 		}

@@ -2556,12 +2556,12 @@ PUSSR_ci_autonomy_level_up_effect = {
 }
 
 # SOV scope, from PUSSR_ci_pp_share_effect (the temporary arrays t_ids, t_vals of t_n members): the members by what
-# they give, the largest first, in plain variables - the texts cannot read the numbers of an array. 15 lines, the
+# they give, the largest first, in plain variables - the texts cannot read the numbers of an array. 10 lines, the
 # others in one line; PUSSR_ci_pp_n - how many there are
 PUSSR_ci_pp_list_effect = {
 	set_variable = { PUSSR_ci_pp_n = t_n }
 	set_variable = { PUSSR_ci_pp_rest_n = t_n }
-	subtract_from_variable = { PUSSR_ci_pp_rest_n = 15 }
+	subtract_from_variable = { PUSSR_ci_pp_rest_n = 10 }
 	set_variable = { PUSSR_ci_pp_rest_v = 0 }
 	clear_temp_array = t_sid
 	clear_temp_array = t_sv
@@ -2572,7 +2572,7 @@ PUSSR_ci_pp_list_effect = {
 		add_to_temp_array = { t_sid = t_ids^t_best }
 		add_to_temp_array = { t_sv = t_max }
 		if = {
-			limit = { check_variable = { t_step > 14 } }
+			limit = { check_variable = { t_step > 9 } }
 			add_to_variable = { PUSSR_ci_pp_rest_v = t_max }
 		}
 		set_temp_variable = { t_vals^t_best = -1 }
@@ -2587,9 +2587,4 @@ PUSSR_ci_pp_list_effect = {
 	if = { limit = { check_variable = { t_n > 7 } } set_variable = { PUSSR_ci_pp_c8 = t_sid^7 } set_variable = { PUSSR_ci_pp_v8 = t_sv^7 } }
 	if = { limit = { check_variable = { t_n > 8 } } set_variable = { PUSSR_ci_pp_c9 = t_sid^8 } set_variable = { PUSSR_ci_pp_v9 = t_sv^8 } }
 	if = { limit = { check_variable = { t_n > 9 } } set_variable = { PUSSR_ci_pp_c10 = t_sid^9 } set_variable = { PUSSR_ci_pp_v10 = t_sv^9 } }
-	if = { limit = { check_variable = { t_n > 10 } } set_variable = { PUSSR_ci_pp_c11 = t_sid^10 } set_variable = { PUSSR_ci_pp_v11 = t_sv^10 } }
-	if = { limit = { check_variable = { t_n > 11 } } set_variable = { PUSSR_ci_pp_c12 = t_sid^11 } set_variable = { PUSSR_ci_pp_v12 = t_sv^11 } }
-	if = { limit = { check_variable = { t_n > 12 } } set_variable = { PUSSR_ci_pp_c13 = t_sid^12 } set_variable = { PUSSR_ci_pp_v13 = t_sv^12 } }
-	if = { limit = { check_variable = { t_n > 13 } } set_variable = { PUSSR_ci_pp_c14 = t_sid^13 } set_variable = { PUSSR_ci_pp_v14 = t_sv^13 } }
-	if = { limit = { check_variable = { t_n > 14 } } set_variable = { PUSSR_ci_pp_c15 = t_sid^14 } set_variable = { PUSSR_ci_pp_v15 = t_sv^14 } }
 }
