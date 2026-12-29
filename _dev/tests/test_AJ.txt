@@ -1327,6 +1327,9 @@ on_actions = {
 				subtract_from_temp_variable = { t_d = TAN.PUSSR_ci_pp_paid }
 				if = { limit = { check_variable = { t_d > -0.011 } check_variable = { t_d < 0.011 } check_variable = { PUSSR_ci_pp_got > 0 } } log = "PUSSRTEST AJ ok: the leader got what Mongolia and Tuva paid ([?PUSSR_ci_pp_got] = [?MON.PUSSR_ci_pp_paid] + [?TAN.PUSSR_ci_pp_paid])" }
 				else = { log = "PUSSRTEST ERROR AJ the leader got what Mongolia and Tuva paid: NOT true ([?PUSSR_ci_pp_got] = [?MON.PUSSR_ci_pp_paid] + [?TAN.PUSSR_ci_pp_paid])" }
+				if = { limit = { check_variable = { PUSSR_ci_pp_n = 2 } check_variable = { PUSSR_ci_pp_rest_n < 1 } check_variable = { PUSSR_ci_pp_v1 > 0.05 } check_variable = { PUSSR_ci_pp_v2 > 0.05 } } log = "PUSSRTEST AJ ok: the list: two members ([?PUSSR_ci_pp_v1], [?PUSSR_ci_pp_v2])" }
+				else = { log = "PUSSRTEST ERROR AJ the list: two members: NOT true (n [?PUSSR_ci_pp_n], [?PUSSR_ci_pp_v1], [?PUSSR_ci_pp_v2])" }
+				log = "PUSSRTEST AJ text check: [SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember2][SOV.PUSSR_GetPpMember3]|"
 				log = "PUSSRTEST AJ political power a day: Mongolia [?MON.political_power_daily] (growth [?MON.political_power_growth]), Tuva [?TAN.political_power_daily], USSR [?political_power_daily] (growth [?political_power_growth])"
 				if = { limit = { SOV = { occupation_law = PUSSR_cultural_integration } } log = "PUSSRTEST AJ ok: focus 18: our garrison is the default one" }
 				else = { log = "PUSSRTEST ERROR AJ focus 18: our garrison is the default one: NOT true" }
@@ -1393,6 +1396,57 @@ on_actions = {
 				else = { log = "PUSSRTEST ERROR AJ a new alliance: the rule of a tenth again: NOT true" }
 				if = { limit = { check_variable = { PUSSR_ci_pp_got > 0 } } log = "PUSSRTEST AJ ok: a new alliance: the tenth is given ([?PUSSR_ci_pp_got])" }
 				else = { log = "PUSSRTEST ERROR AJ a new alliance: the tenth is given: NOT true ([?PUSSR_ci_pp_got])" }
+				# a large alliance: more than the fifteen lines
+				every_country = {
+					limit = { NOT = { is_in_faction = yes } has_war = no is_subject = no is_major = no }
+					random_select_amount = 20
+					SOV = { add_to_faction = PREV }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_aj_11 } date > 1936.1.15 }
+				set_global_flag = PUSSR_aj_11
+				set_temp_variable = { t_m = 0 }
+				every_other_country = { limit = { is_in_faction_with = SOV } add_to_temp_variable = { t_m = 1 } }
+				set_temp_variable = { t_r = PUSSR_ci_pp_n }
+				subtract_from_temp_variable = { t_r = 15 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_n = t_m } check_variable = { t_m > 15 } check_variable = { PUSSR_ci_pp_rest_n = t_r } } log = "PUSSRTEST AJ ok: a large alliance: [?t_m] members, [?PUSSR_ci_pp_rest_n] in the line of the others" }
+				else = { log = "PUSSRTEST ERROR AJ a large alliance: members [?t_m], n [?PUSSR_ci_pp_n], others [?PUSSR_ci_pp_rest_n]" }
+				set_temp_variable = { t_s = PUSSR_ci_pp_rest_v }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v1 }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v2 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v2 > PUSSR_ci_pp_v1 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 2" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v3 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v3 > PUSSR_ci_pp_v2 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 3" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v4 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v4 > PUSSR_ci_pp_v3 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 4" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v5 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v5 > PUSSR_ci_pp_v4 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 5" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v6 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v6 > PUSSR_ci_pp_v5 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 6" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v7 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v7 > PUSSR_ci_pp_v6 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 7" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v8 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v8 > PUSSR_ci_pp_v7 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 8" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v9 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v9 > PUSSR_ci_pp_v8 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 9" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v10 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v10 > PUSSR_ci_pp_v9 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 10" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v11 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v11 > PUSSR_ci_pp_v10 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 11" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v12 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v12 > PUSSR_ci_pp_v11 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 12" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v13 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v13 > PUSSR_ci_pp_v12 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 13" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v14 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v14 > PUSSR_ci_pp_v13 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 14" }
+				add_to_temp_variable = { t_s = PUSSR_ci_pp_v15 }
+				if = { limit = { check_variable = { PUSSR_ci_pp_v15 > PUSSR_ci_pp_v14 } } log = "PUSSRTEST ERROR AJ the list is not from the largest at line 15" }
+				set_temp_variable = { t_dv = t_s }
+				subtract_from_temp_variable = { t_dv = PUSSR_ci_pp_tenth }
+				if = { limit = { check_variable = { t_dv > -0.03 } check_variable = { t_dv < 0.03 } } log = "PUSSRTEST AJ ok: the lines of the list add up to the tenth ([?t_s], [?PUSSR_ci_pp_tenth])" }
+				else = { log = "PUSSRTEST ERROR AJ the lines of the list add up to [?t_s], the tenth is [?PUSSR_ci_pp_tenth]" }
+				log = "PUSSRTEST AJ text check of a large alliance: [SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember15][SOV.PUSSR_GetPpRest]|"
 				log = "PUSSRTEST AJ done"
 			}
 		}

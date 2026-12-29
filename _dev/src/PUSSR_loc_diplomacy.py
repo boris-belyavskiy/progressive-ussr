@@ -39,6 +39,9 @@ SCORE_SHIPS = (('carrier', 'Авианосцы', 'Carriers'), ('battleship', 'Л
 SCORE_PLANES = (('large', 'Крупные самолёты', 'Large planes'), ('medium', 'Средние самолёты', 'Medium planes'),
                 ('small', 'Малые самолёты', 'Small planes'), ('trans', 'Транспортные самолёты', 'Transport planes'))
 
+# the list of the members in the tooltip of the rule of political power (PUSSR_ci_pp_list_effect)
+PP_LIST = '[SOV.PUSSR_GetPpHead][SOV.PUSSR_GetPpMember1][SOV.PUSSR_GetPpMember2][SOV.PUSSR_GetPpMember3][SOV.PUSSR_GetPpMember4][SOV.PUSSR_GetPpMember5][SOV.PUSSR_GetPpMember6][SOV.PUSSR_GetPpMember7][SOV.PUSSR_GetPpMember8][SOV.PUSSR_GetPpMember9][SOV.PUSSR_GetPpMember10][SOV.PUSSR_GetPpMember11][SOV.PUSSR_GetPpMember12][SOV.PUSSR_GetPpMember13][SOV.PUSSR_GetPpMember14][SOV.PUSSR_GetPpMember15][SOV.PUSSR_GetPpRest]'
+
 SECTIONS = [
     ('Diplomacy focuses', _COPY_ROWS + [
         ('PUSSR_annex_tannu_tuva_desc',
@@ -266,14 +269,22 @@ SECTIONS = [
         ('rule_group_PUSSR_political_power', 'Политическая власть', 'Political Power'),
         ('PUSSR_pp_rule_contribution', 'Десятая часть власти — лидеру', 'A Tenth of the Power to the Leader'),
         ('PUSSR_pp_rule_contribution_tt',
-         'Каждая участница передаёт лидеру альянса §Y10%§! своего ежедневного прироста политической власти\n'
-         'Сейчас это §G+[?SOV.PUSSR_ci_pp_tenth|2]§! в день',
-         'Every member gives the leader of the alliance §Y10%§! of its daily political power gain\n'
-         'Now it is §G+[?SOV.PUSSR_ci_pp_tenth|2]§! a day'),
+         'Каждая участница передаёт лидеру альянса §Y10%§! своего ежедневного прироста политической власти'
+         + PP_LIST,
+         'Every member gives the leader of the alliance §Y10%§! of its daily political power gain' + PP_LIST),
+        ('PUSSR_ci_pp_head_on', '\nСейчас это §G+[?SOV.PUSSR_ci_pp_tenth|2]§! в день:',
+         '\nNow it is §G+[?SOV.PUSSR_ci_pp_tenth|2]§! a day:'),
+        ('PUSSR_ci_pp_head_off', '\nПри этом правиле было бы §G+[?SOV.PUSSR_ci_pp_tenth|2]§! в день:',
+         '\nUnder this rule it would be §G+[?SOV.PUSSR_ci_pp_tenth|2]§! a day:'),
+        ('PUSSR_ci_pp_row_rest',
+         '\nЕщё стран: [?SOV.PUSSR_ci_pp_rest_n|0], вместе §G+[?SOV.PUSSR_ci_pp_rest_v|2]§!',
+         '\nOther countries: [?SOV.PUSSR_ci_pp_rest_n|0], together §G+[?SOV.PUSSR_ci_pp_rest_v|2]§!'),
         ('PUSSR_ci_pp_share_modifier', 'Лидер альянса', 'Faction Leader'),
         ('PUSSR_pp_rule_own', 'Своя власть у каждой', 'Each Keeps Its Own'),
         ('PUSSR_pp_rule_own_tt', 'Каждая страна пользуется своей политической властью сама',
          'Every country uses its political power itself'),
+    ] + [(f'PUSSR_ci_pp_row_{_i}', f'\n[?SOV.PUSSR_ci_pp_c{_i}.GetNameWithFlag]: §G+[?SOV.PUSSR_ci_pp_v{_i}|2]§!',
+          f'\n[?SOV.PUSSR_ci_pp_c{_i}.GetNameWithFlag]: §G+[?SOV.PUSSR_ci_pp_v{_i}|2]§!') for _i in range(1, 16)] + [
         ('PUSSR_comintern_line_opinion', 'Коммунистические страны: мнение о нас §G+25§!\n',
          'Communist countries: opinion of us §G+25§!\n'),
         ('PUSSR_comintern_line_opinion_puppets',

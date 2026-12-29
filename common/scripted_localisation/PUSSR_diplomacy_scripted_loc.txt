@@ -170,3 +170,145 @@ defined_text = {
 	}
 	text = { localization_key = PUSSR_ci_tick_no }
 }
+
+# The list of the members in the tooltip of the rule of a tenth of political power (PUSSR_ci_pp_list_effect)
+defined_text = {
+	name = PUSSR_GetPpHead
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n < 1 } }
+		localization_key = PUSSR_subject_line_empty
+	}
+	text = {
+		trigger = { has_active_rule = PUSSR_pp_rule_contribution }
+		localization_key = PUSSR_ci_pp_head_on
+	}
+	text = { localization_key = PUSSR_ci_pp_head_off }
+}
+defined_text = {
+	name = PUSSR_GetPpMember1
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 0 } }
+		localization_key = PUSSR_ci_pp_row_1
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember2
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 1 } }
+		localization_key = PUSSR_ci_pp_row_2
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember3
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 2 } }
+		localization_key = PUSSR_ci_pp_row_3
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember4
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 3 } }
+		localization_key = PUSSR_ci_pp_row_4
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember5
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 4 } }
+		localization_key = PUSSR_ci_pp_row_5
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember6
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 5 } }
+		localization_key = PUSSR_ci_pp_row_6
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember7
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 6 } }
+		localization_key = PUSSR_ci_pp_row_7
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember8
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 7 } }
+		localization_key = PUSSR_ci_pp_row_8
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember9
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 8 } }
+		localization_key = PUSSR_ci_pp_row_9
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember10
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 9 } }
+		localization_key = PUSSR_ci_pp_row_10
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember11
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 10 } }
+		localization_key = PUSSR_ci_pp_row_11
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember12
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 11 } }
+		localization_key = PUSSR_ci_pp_row_12
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember13
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 12 } }
+		localization_key = PUSSR_ci_pp_row_13
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember14
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 13 } }
+		localization_key = PUSSR_ci_pp_row_14
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpMember15
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_n > 14 } }
+		localization_key = PUSSR_ci_pp_row_15
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
+defined_text = {
+	name = PUSSR_GetPpRest
+	text = {
+		trigger = { check_variable = { PUSSR_ci_pp_rest_n > 0 } }
+		localization_key = PUSSR_ci_pp_row_rest
+	}
+	text = { localization_key = PUSSR_subject_line_empty }
+}
