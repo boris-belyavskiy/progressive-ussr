@@ -97,6 +97,7 @@ import PUSSR_zones as Z  # noqa: E402
 import PUSSR_identity as ID  # noqa: E402
 import PUSSR_diplomacy as DP  # noqa: E402
 import PUSSR_diplomacy_score as SC  # noqa: E402
+import PUSSR_state_names as SN  # noqa: E402
 import PUSSR_loc_science as LS  # noqa: E402
 import PUSSR_art as ART  # noqa: E402
 import PUSSR_start as ST  # noqa: E402
@@ -2608,6 +2609,10 @@ def main():
     own['common/scripted_effects/PUSSR_diplomacy_score_names_generated_effects.txt'] = SC.gen_names(a.game)
     own['common/scripted_localisation/PUSSR_diplomacy_score_generated_loc.txt'] = SC.gen_scripted_loc()
     own['common/opinion_modifiers/PUSSR_diplomacy_generated_opinion_modifiers.txt'] = DP.gen_opinion_modifiers()
+    # "Transfer a State": the alphabet of the states and the keyboard of the search (_dev/src/PUSSR_state_names.py)
+    own['common/scripted_effects/PUSSR_diplomacy_state_names_generated_effects.txt'] = SN.gen_effects(a.game)
+    own['common/scripted_guis/PUSSR_diplomacy_search_generated_scripted_gui.txt'] = SN.gen_scripted_gui()
+    own['common/scripted_localisation/PUSSR_diplomacy_search_generated_loc.txt'] = SN.gen_scripted_loc()
     for rel, text in own.items():
         write(os.path.join(MOD, rel), text, False)
         parse(read(os.path.join(MOD, rel)))
@@ -2617,6 +2622,7 @@ def main():
     write(os.path.join(MOD, 'interface', 'PUSSR_identity.gui'), ID.gen_gui(), False)
     write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_generated.gui'), DP.gen_gui(), False)
     write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_score_generated.gui'), SC.gen_gui(), False)
+    write(os.path.join(MOD, 'interface', 'PUSSR_diplomacy_search_generated.gui'), SN.gen_gui(), False)
     for rel, text in gen_gfx().items():
         write(os.path.join(MOD, rel), text, False)
     for rel, text in gen_backgrounds().items():

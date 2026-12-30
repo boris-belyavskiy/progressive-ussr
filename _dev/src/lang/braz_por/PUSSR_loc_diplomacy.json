@@ -1639,18 +1639,6 @@
   "src": "95224790c5",
   "text": "Não há estados adequados"
  },
- "PUSSR_ci_tr_prev": {
-  "src": "f6dab074d7",
-  "text": "Voltar"
- },
- "PUSSR_ci_tr_next": {
-  "src": "9c714cf25e",
-  "text": "Avançar"
- },
- "PUSSR_ci_tr_page_text": {
-  "src": "8aa56cfefd",
-  "text": "Pág. [?SOV.PUSSR_ci_tr_page_shown|0] de [?SOV.PUSSR_ci_tr_pages|0]"
- },
  "PUSSR_ci_tr_info": {
   "src": "5a9668f304",
   "text": "Escolhidos: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance de acordo: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
@@ -1658,6 +1646,30 @@
  "PUSSR_ci_tr_close": {
   "src": "4ae50d3073",
   "text": "Fechar"
+ },
+ "PUSSR_ci_tr_search_hint": {
+  "src": "a970ea76da",
+  "text": "Buscar…"
+ },
+ "PUSSR_ci_tr_search_tt": {
+  "src": "a7f1d54389",
+  "text": "Busca pelas primeiras letras: um clique abre o teclado"
+ },
+ "PUSSR_ci_tr_wipe_tt": {
+  "src": "a736131fb8",
+  "text": "Limpar a busca"
+ },
+ "PUSSR_ci_tr_kb_title": {
+  "src": "b102a95a16",
+  "text": "Início do nome"
+ },
+ "PUSSR_ci_tr_last_text": {
+  "src": "6ea3461921",
+  "text": "Último: §Y[?SOV.PUSSR_ci_tr_last.GetName]§!"
+ },
+ "PUSSR_ci_tr_map_pick_desc": {
+  "src": "c0d8fdb856",
+  "text": "Um clique marca o estado na lista ou desmarca."
  },
  "PUSSR_ci_tr_hint": {
   "src": "ff7e8d6cbf",
@@ -1704,14 +1716,22 @@
   "text": "Acordo obtido"
  },
  "pussr.882.d": {
-  "src": "dc171bff16",
-  "text": "[FROM.GetNameDefCap] assumiu a gestão dos nossos estados."
+  "src": "fa8c6baed1",
+  "text": "Há acordo: os estados passam para [FROM.GetName]."
  },
- "pussr.882.d2": {
+ "pussr.882.a": {
+  "src": "de665302f0",
+  "text": "Ótimo"
+ },
+ "pussr.884.t": {
+  "src": "abd75d09e3",
+  "text": "Acordo obtido"
+ },
+ "pussr.884.d": {
   "src": "35e39abd14",
   "text": "[FROM.GetNameDefCap] concordou: os estados passam à União Soviética."
  },
- "pussr.882.a": {
+ "pussr.884.a": {
   "src": "de665302f0",
   "text": "Ótimo"
  },

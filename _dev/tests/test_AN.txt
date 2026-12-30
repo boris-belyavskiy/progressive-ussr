@@ -1,0 +1,36 @@
+# TEMPORARY scenario (never ships with the mod): the window of "Take over a State" with the keyboard of the search
+# stays open for some days, so that the game runs the conditions of the window, of the tiles, of the keys and of the
+# labels on the map; their mistakes show in error.log, the labels write a line (30.12.2026). We play the USSR.
+# Run: bash _dev/tests/run_test.sh AN SOV 4 110.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_an_1 } date > 1936.1.2 }
+				set_global_flag = PUSSR_an_1
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_comintern
+				complete_national_focus = PUSSR_family_of_nations
+				SOV = { puppet = POL }
+				POL = { capital_scope = { add_claim_by = SOV SOV = { set_variable = { PUSSR_an_t1 = PREV } } } }
+				POL = { random_owned_controlled_state = { limit = { is_capital = no } add_claim_by = SOV } }
+				POL = { SOV = { set_variable = { PUSSR_ci_tr_target = PREV } } }
+				set_variable = { PUSSR_ci_tr_kind = 2 }
+				set_global_flag = PUSSR_an_probe
+				PUSSR_ci_tr_open_effect = yes
+				set_country_flag = PUSSR_ci_tr_kb
+				var:PUSSR_an_t1 = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
+				log = "PUSSRTEST AN note: states in the window [?PUSSR_ci_tr_list^num]"
+				if = { limit = { check_variable = { PUSSR_ci_tr_list^num = 2 } check_variable = { PUSSR_ci_tr_picked^num = 1 } } log = "PUSSRTEST AN ok: two claimed states, one chosen" }
+				else = { log = "PUSSRTEST ERROR AN the window: [?PUSSR_ci_tr_list^num] states, [?PUSSR_ci_tr_picked^num] chosen" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_an_2 } date > 1936.1.4 }
+				set_global_flag = PUSSR_an_2
+				clr_global_flag = PUSSR_an_probe
+				PUSSR_ci_tr_clear_effect = yes
+				log = "PUSSRTEST AN done"
+			}
+		}
+	}
+}

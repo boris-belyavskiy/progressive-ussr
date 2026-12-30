@@ -29,37 +29,53 @@ on_actions = {
 				PUSSR_ci_tr_open_effect = yes
 				POL = { set_temp_variable = { t_o = opinion@SOV } }
 				log = "PUSSRTEST AM note: a new puppet: opinion of Poland [?t_o|0], chance in the window [?PUSSR_ci_tr_chance|0]"
-				log = "PUSSRTEST AM note: states to give [?PUSSR_ci_tr_list^num], pages [?PUSSR_ci_tr_pages], on the page [?PUSSR_ci_tr_page^num], chance [?PUSSR_ci_tr_chance]"
-				if = { limit = { check_variable = { PUSSR_ci_tr_list^num > 20 } check_variable = { PUSSR_ci_tr_page^num = 20 } check_variable = { PUSSR_ci_tr_pages > 1 } has_country_flag = PUSSR_ci_tr_open } log = "PUSSRTEST AM ok: the window opens with a page of 20 states" }
-				else = { log = "PUSSRTEST ERROR AM the list and the page: NOT true" }
+				log = "PUSSRTEST AM note: states to give [?PUSSR_ci_tr_list^num], all [?PUSSR_ci_tr_all^num], chance [?PUSSR_ci_tr_chance]"
+				if = { limit = { check_variable = { PUSSR_ci_tr_list^num > 20 } check_variable = { PUSSR_ci_tr_list^num = PUSSR_ci_tr_all^num } has_country_flag = PUSSR_ci_tr_open } log = "PUSSRTEST AM ok: the window opens with every state in one list" }
+				else = { log = "PUSSRTEST ERROR AM the list: NOT true" }
 				if = { limit = { NOT = { is_in_array = { array = PUSSR_ci_tr_list value = 219 } } } log = "PUSSRTEST AM ok: Moscow is not in the list" }
 				else = { log = "PUSSRTEST ERROR AM Moscow is in the list" }
-				var:PUSSR_ci_tr_page^0 = { SOV = { set_variable = { PUSSR_am_g1 = PREV } PUSSR_ci_tr_toggle_effect = yes } }
-				var:PUSSR_ci_tr_page^1 = { SOV = { set_variable = { PUSSR_am_g2 = PREV } PUSSR_ci_tr_toggle_effect = yes } }
-				var:PUSSR_ci_tr_page^2 = { SOV = { PUSSR_ci_tr_toggle_effect = yes PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_ci_tr_list^0 = { SOV = { set_variable = { PUSSR_am_g1 = PREV } PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_ci_tr_list^1 = { SOV = { set_variable = { PUSSR_am_g2 = PREV } PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_ci_tr_list^2 = { SOV = { PUSSR_ci_tr_toggle_effect = yes PUSSR_ci_tr_toggle_effect = yes } }
 				if = { limit = { check_variable = { PUSSR_ci_tr_picked^num = 2 } } log = "PUSSRTEST AM ok: two states chosen, the third taken off by a second click" }
 				else = { log = "PUSSRTEST ERROR AM chosen: [?PUSSR_ci_tr_picked^num], not 2" }
-				# the labels on the map: the same marks as the list, the list turns to the page of the state
+				# the search: the letters of the first state of the list, the chosen stay chosen
 				set_temp_variable = { t_miss = 0 }
 				for_each_scope_loop = {
-					array = PUSSR_ci_tr_list
+					array = PUSSR_ci_tr_all
 					if = {
-						limit = { OR = { NOT = { is_in_array = { array = SOV.PUSSR_ci_tr_states value = THIS } } NOT = { has_state_flag = PUSSR_ci_tr_listed } } }
+						limit = { OR = { NOT = { is_in_array = { array = SOV.PUSSR_ci_tr_states value = THIS } } NOT = { has_state_flag = PUSSR_ci_tr_listed } check_variable = { PUSSR_sn_c1 < 1 } } }
 						SOV = { add_to_temp_variable = { t_miss = 1 } }
 					}
 				}
-				if = { limit = { check_variable = { t_miss = 0 } } log = "PUSSRTEST AM ok: every state of the list may carry a label" }
-				else = { log = "PUSSRTEST ERROR AM states without a label: [?t_miss]" }
-				var:PUSSR_ci_tr_list^45 = { SOV = { PUSSR_ci_tr_map_click_effect = yes } }
-				set_temp_variable = { t_flag = 0 }
-				var:PUSSR_ci_tr_list^45 = { if = { limit = { has_state_flag = PUSSR_ci_tr_on } SOV = { set_temp_variable = { t_flag = 1 } } } }
-				if = { limit = { check_variable = { PUSSR_ci_tr_page_num = 2 } check_variable = { PUSSR_ci_tr_picked^num = 3 } check_variable = { t_flag = 1 } } log = "PUSSRTEST AM ok: a click on a label ticks the state and turns the list to its page" }
-				else = { log = "PUSSRTEST ERROR AM the click on a label: page [?PUSSR_ci_tr_page_num], chosen [?PUSSR_ci_tr_picked^num], tick [?t_flag]" }
-				var:PUSSR_ci_tr_list^45 = { SOV = { PUSSR_ci_tr_map_click_effect = yes } }
-				set_temp_variable = { t_flag = 0 }
-				var:PUSSR_ci_tr_list^45 = { if = { limit = { has_state_flag = PUSSR_ci_tr_on } SOV = { set_temp_variable = { t_flag = 1 } } } }
-				if = { limit = { check_variable = { PUSSR_ci_tr_picked^num = 2 } check_variable = { t_flag = 0 } } log = "PUSSRTEST AM ok: the second click takes the tick off" }
-				else = { log = "PUSSRTEST ERROR AM the second click: chosen [?PUSSR_ci_tr_picked^num], tick [?t_flag]" }
+				if = { limit = { check_variable = { t_miss = 0 } } log = "PUSSRTEST AM ok: every state has a name code and may carry a mark" }
+				else = { log = "PUSSRTEST ERROR AM states without a code or a mark: [?t_miss]" }
+				set_temp_variable = { t_all = PUSSR_ci_tr_all^num }
+				var:PUSSR_ci_tr_all^7 = { SOV = { set_temp_variable = { t_c = PREV.PUSSR_sn_c1 } } }
+				set_temp_variable = { t_k = t_c }
+				divide_temp_variable = { t_k = 46656 }
+				subtract_from_temp_variable = { t_k = 0.499 }
+				round_temp_variable = t_k
+				PUSSR_ci_tr_kb_type_effect = yes
+				log = "PUSSRTEST AM note: cyr [?PUSSR_sn_cyr], letter [?t_k], list [?PUSSR_ci_tr_list^num] of [?t_all]"
+				if = { limit = { check_variable = { PUSSR_ci_tr_list^num > 0 } check_variable = { PUSSR_ci_tr_list^num < t_all } } log = "PUSSRTEST AM ok: one letter narrows the list" }
+				else = { log = "PUSSRTEST ERROR AM one letter: list [?PUSSR_ci_tr_list^num] of [?t_all]" }
+				set_temp_variable = { t_one = PUSSR_ci_tr_list^num }
+				PUSSR_ci_tr_kb_type_effect = yes
+				PUSSR_ci_tr_kb_type_effect = yes
+				PUSSR_ci_tr_kb_type_effect = yes
+				PUSSR_ci_tr_kb_type_effect = yes
+				if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 4 } check_variable = { PUSSR_ci_tr_picked^num = 2 } } log = "PUSSRTEST AM ok: four letters at most, the chosen stay" }
+				else = { log = "PUSSRTEST ERROR AM the search: letters [?PUSSR_ci_tr_kb_n], chosen [?PUSSR_ci_tr_picked^num]" }
+				PUSSR_ci_tr_kb_back_effect = yes
+				PUSSR_ci_tr_kb_back_effect = yes
+				PUSSR_ci_tr_kb_back_effect = yes
+				if = { limit = { check_variable = { PUSSR_ci_tr_list^num = t_one } } log = "PUSSRTEST AM ok: delete gives the one-letter list back" }
+				else = { log = "PUSSRTEST ERROR AM after delete: [?PUSSR_ci_tr_list^num], not [?t_one]" }
+				PUSSR_ci_tr_search_clear_effect = yes
+				PUSSR_ci_tr_filter_effect = yes
+				if = { limit = { check_variable = { PUSSR_ci_tr_list^num = t_all } } log = "PUSSRTEST AM ok: a cleared search shows everything" }
+				else = { log = "PUSSRTEST ERROR AM after clear: [?PUSSR_ci_tr_list^num] of [?t_all]" }
 				POL = { set_country_flag = PUSSR_test_ev880_a }
 				PUSSR_ci_tr_send_effect = yes
 			}

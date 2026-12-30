@@ -2,10 +2,11 @@
 # Progressive USSR - diplomacy direction, the author, 30 December 2026: "Transfer a State" and "Take over a State" in
 # the diplomacy with our puppets (focus "One Family of Peoples"), and the world at peace under the Soviet banner.
 # The Soviet Union keeps the choice: PUSSR_ci_tr_target (the puppet), PUSSR_ci_tr_kind (1 give, 2 take), the arrays
-# PUSSR_ci_tr_list (all the states), PUSSR_ci_tr_page (20 of them), PUSSR_ci_tr_picked. Flags: PUSSR_ci_tr_open (the
-# window), PUSSR_ci_tr_pending (the puppet has not answered yet). The puppet agrees by its opinion of us.
-# The labels on the map (PUSSR_ci_tr_label_gui) stand on the states of PUSSR_ci_tr_states that carry the state flag
-# PUSSR_ci_tr_listed; the flag PUSSR_ci_tr_on is the tick; PUSSR_ci_tr_idx - the place of the state in the list.
+# PUSSR_ci_tr_all (the states that can be chosen, in the alphabet), PUSSR_ci_tr_list (those the search leaves),
+# PUSSR_ci_tr_picked (the chosen; the search does not touch it). Flags: PUSSR_ci_tr_open (the window), PUSSR_ci_tr_kb
+# (the keyboard of the search), PUSSR_ci_tr_pending (the puppet has not answered yet). The puppet agrees by its opinion.
+# On the map the states of PUSSR_ci_tr_all carry a mark and a name (decisions and PUSSR_ci_tr_label_gui stand on
+# PUSSR_ci_tr_states); the state flag PUSSR_ci_tr_on is the tick.
 ###############################################################################
 
 # SOV scope: PUSSR_ci_tr_target and PUSSR_ci_tr_kind are set; opens the window
@@ -13,9 +14,10 @@ PUSSR_ci_tr_open_effect = {
 	PUSSR_ci_tr_unmark_effect = yes # the states of an earlier choice
 	PUSSR_ci_tr_refresh_states_effect = yes
 	clear_array = PUSSR_ci_tr_picked
-	set_variable = { PUSSR_ci_tr_page_num = 0 }
-	PUSSR_ci_tr_build_list_effect = yes
-	PUSSR_ci_tr_page_effect = yes
+	clear_variable = PUSSR_ci_tr_last
+	PUSSR_ci_tr_search_reset_effect = yes
+	PUSSR_ci_tr_build_all_effect = yes
+	PUSSR_ci_tr_filter_effect = yes
 	var:PUSSR_ci_tr_target = {
 		PUSSR_ci_opinion_chance_effect = yes
 		SOV = { set_variable = { PUSSR_ci_tr_chance = PREV.PUSSR_ci_last_chance } }
@@ -24,81 +26,118 @@ PUSSR_ci_tr_open_effect = {
 	set_country_flag = PUSSR_ci_tr_open
 }
 
-# SOV scope: the states of the window. To give: the national states of the puppet, then those next to it, then the rest
-PUSSR_ci_tr_build_list_effect = {
-	PUSSR_ci_tr_unmark_effect = yes
-	clear_array = PUSSR_ci_tr_list
-	var:PUSSR_ci_tr_target = { set_country_flag = PUSSR_ci_tr_party }
-	if = {
-		limit = { check_variable = { PUSSR_ci_tr_kind = 1 } }
-		var:PUSSR_ci_tr_target = {
-			every_core_state = {
-				limit = { PUSSR_ci_tr_giveable = yes }
-				PUSSR_ci_tr_list_state_effect = yes
-			}
-		}
-		every_owned_state = {
-			limit = {
-				PUSSR_ci_tr_giveable = yes
-				NOT = { has_state_flag = PUSSR_ci_tr_listed }
-				any_neighbor_state = { OWNER = { has_country_flag = PUSSR_ci_tr_party } }
-			}
-			PUSSR_ci_tr_list_state_effect = yes
-		}
-		every_owned_state = {
-			limit = {
-				PUSSR_ci_tr_giveable = yes
-				NOT = { has_state_flag = PUSSR_ci_tr_listed }
-			}
-			PUSSR_ci_tr_list_state_effect = yes
+# SOV scope: the states of the window in the alphabet of the language of the game (two players - English)
+PUSSR_ci_tr_build_all_effect = {
+	clear_array = PUSSR_ci_tr_all
+	set_temp_variable = { t_humans = 0 }
+	every_country = { limit = { is_ai = no } add_to_temp_variable = { t_humans = 1 } }
+	if = { limit = { check_variable = { t_humans > 1 } } PUSSR_sn_en_effect = yes }
+	else = {
+		meta_effect = {
+			text = { PUSSR_sn_[LANG]_effect = yes }
+			LANG = "[This.PUSSR_GetScoreLang]"
 		}
 	}
-	else = {
-		var:PUSSR_ci_tr_target = {
-			every_owned_state = {
-				limit = { PUSSR_ci_tr_takeable = yes }
-				PUSSR_ci_tr_list_state_effect = yes
+	var:PUSSR_ci_tr_target = { set_country_flag = PUSSR_ci_tr_party }
+	for_each_scope_loop = {
+		array = PUSSR_sn_order
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { SOV.PUSSR_ci_tr_kind = 1 }
+						PUSSR_ci_tr_giveable = yes
+					}
+					AND = {
+						check_variable = { SOV.PUSSR_ci_tr_kind = 2 }
+						PUSSR_ci_tr_takeable = yes
+					}
+				}
 			}
+			set_state_flag = PUSSR_ci_tr_listed
+			SOV = { add_to_array = { PUSSR_ci_tr_all = PREV } }
 		}
 	}
 	var:PUSSR_ci_tr_target = { clr_country_flag = PUSSR_ci_tr_party }
 }
 
-# STATE scope
-PUSSR_ci_tr_list_state_effect = {
-	set_state_flag = PUSSR_ci_tr_listed
-	set_variable = { PUSSR_ci_tr_idx = SOV.PUSSR_ci_tr_list^num }
-	SOV = { add_to_array = { PUSSR_ci_tr_list = PREV } }
+# SOV scope: nothing typed, the keyboard closed
+PUSSR_ci_tr_search_reset_effect = {
+	clr_country_flag = PUSSR_ci_tr_kb
+	PUSSR_ci_tr_search_clear_effect = yes
+}
+PUSSR_ci_tr_search_clear_effect = {
+	set_variable = { PUSSR_ci_tr_kb_n = 0 }
+	set_variable = { PUSSR_ci_tr_kb_1 = 0 }
+	set_variable = { PUSSR_ci_tr_kb_2 = 0 }
+	set_variable = { PUSSR_ci_tr_kb_3 = 0 }
+	set_variable = { PUSSR_ci_tr_kb_4 = 0 }
 }
 
-# SOV scope: the 20 states of the page PUSSR_ci_tr_page_num (from 0)
-PUSSR_ci_tr_page_effect = {
-	clear_array = PUSSR_ci_tr_page
-	set_variable = { PUSSR_ci_tr_pages = PUSSR_ci_tr_list^num }
-	add_to_variable = { PUSSR_ci_tr_pages = 19 }
-	divide_variable = { PUSSR_ci_tr_pages = 20 }
-	subtract_from_variable = { PUSSR_ci_tr_pages = 0.475 } # then the rounding gives the whole part
-	round_variable = PUSSR_ci_tr_pages
-	clamp_variable = { var = PUSSR_ci_tr_pages min = 1 }
-	set_variable = { PUSSR_ci_tr_page_last = PUSSR_ci_tr_pages }
-	subtract_from_variable = { PUSSR_ci_tr_page_last = 1 }
-	clamp_variable = { var = PUSSR_ci_tr_page_num min = 0 max = PUSSR_ci_tr_page_last }
-	set_variable = { PUSSR_ci_tr_page_shown = PUSSR_ci_tr_page_num }
-	add_to_variable = { PUSSR_ci_tr_page_shown = 1 }
-	set_temp_variable = { t_tr_from = PUSSR_ci_tr_page_num }
-	multiply_temp_variable = { t_tr_from = 20 }
-	set_temp_variable = { t_tr_to = t_tr_from }
-	add_to_temp_variable = { t_tr_to = 20 }
-	clamp_temp_variable = { var = t_tr_to max = PUSSR_ci_tr_list^num }
-	for_loop_effect = {
-		start = t_tr_from
-		end = t_tr_to
-		value = t_tr_i
-		add_to_array = { PUSSR_ci_tr_page = PUSSR_ci_tr_list^t_tr_i }
+# SOV scope, t_k - the letter pressed (its place in the alphabet)
+PUSSR_ci_tr_kb_type_effect = {
+	if = {
+		limit = { check_variable = { PUSSR_ci_tr_kb_n < 4 } }
+		add_to_variable = { PUSSR_ci_tr_kb_n = 1 }
+		if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 1 } } set_variable = { PUSSR_ci_tr_kb_1 = t_k } }
+		else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 2 } } set_variable = { PUSSR_ci_tr_kb_2 = t_k } }
+		else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 3 } } set_variable = { PUSSR_ci_tr_kb_3 = t_k } }
+		else = { set_variable = { PUSSR_ci_tr_kb_4 = t_k } }
+		PUSSR_ci_tr_filter_effect = yes
 	}
 }
 
-# SOV scope, PREV - the state of the row clicked
+# SOV scope: "Delete" - the last letter
+PUSSR_ci_tr_kb_back_effect = {
+	if = {
+		limit = { check_variable = { PUSSR_ci_tr_kb_n > 0 } }
+		if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 1 } } set_variable = { PUSSR_ci_tr_kb_1 = 0 } }
+		else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 2 } } set_variable = { PUSSR_ci_tr_kb_2 = 0 } }
+		else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 3 } } set_variable = { PUSSR_ci_tr_kb_3 = 0 } }
+		else = { set_variable = { PUSSR_ci_tr_kb_4 = 0 } }
+		subtract_from_variable = { PUSSR_ci_tr_kb_n = 1 }
+		PUSSR_ci_tr_filter_effect = yes
+	}
+}
+
+# SOV scope: the list shows the states whose first or second word starts with the typed letters. A word is the number of
+# its first four letters in base 36 (PUSSR_sn_c1, c2 of the state); n typed letters give the range lo...lo+36^(4-n)-1
+PUSSR_ci_tr_filter_effect = {
+	clear_array = PUSSR_ci_tr_list
+	set_variable = { PUSSR_ci_tr_lo = PUSSR_ci_tr_kb_1 }
+	multiply_variable = { PUSSR_ci_tr_lo = 36 }
+	add_to_variable = { PUSSR_ci_tr_lo = PUSSR_ci_tr_kb_2 }
+	multiply_variable = { PUSSR_ci_tr_lo = 36 }
+	add_to_variable = { PUSSR_ci_tr_lo = PUSSR_ci_tr_kb_3 }
+	multiply_variable = { PUSSR_ci_tr_lo = 36 }
+	add_to_variable = { PUSSR_ci_tr_lo = PUSSR_ci_tr_kb_4 }
+	set_variable = { PUSSR_ci_tr_hi = 1679615 }
+	if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 1 } } set_variable = { PUSSR_ci_tr_hi = 46655 } }
+	else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 2 } } set_variable = { PUSSR_ci_tr_hi = 1295 } }
+	else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 3 } } set_variable = { PUSSR_ci_tr_hi = 35 } }
+	else_if = { limit = { check_variable = { PUSSR_ci_tr_kb_n = 4 } } set_variable = { PUSSR_ci_tr_hi = 0 } }
+	add_to_variable = { PUSSR_ci_tr_hi = PUSSR_ci_tr_lo }
+	for_each_scope_loop = {
+		array = PUSSR_ci_tr_all
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { var = PUSSR_sn_c1 value = SOV.PUSSR_ci_tr_lo compare = greater_than_or_equals }
+						check_variable = { var = PUSSR_sn_c1 value = SOV.PUSSR_ci_tr_hi compare = less_than_or_equals }
+					}
+					AND = {
+						check_variable = { var = PUSSR_sn_c2 value = SOV.PUSSR_ci_tr_lo compare = greater_than_or_equals }
+						check_variable = { var = PUSSR_sn_c2 value = SOV.PUSSR_ci_tr_hi compare = less_than_or_equals }
+					}
+				}
+			}
+			SOV = { add_to_array = { PUSSR_ci_tr_list = PREV } }
+		}
+	}
+}
+
+# SOV scope, PREV - the state of the tile or of the mark on the map
 PUSSR_ci_tr_toggle_effect = {
 	if = {
 		limit = { is_in_array = { array = PUSSR_ci_tr_picked value = PREV } }
@@ -109,20 +148,10 @@ PUSSR_ci_tr_toggle_effect = {
 		add_to_array = { PUSSR_ci_tr_picked = PREV }
 		PREV = { set_state_flag = PUSSR_ci_tr_on }
 	}
+	set_variable = { PUSSR_ci_tr_last = PREV }
 }
 
-# SOV scope, PREV - the state whose label on the map was clicked: the same mark, and the list turns to its page
-PUSSR_ci_tr_map_click_effect = {
-	set_temp_variable = { t_tr_pg = PREV.PUSSR_ci_tr_idx }
-	PREV = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
-	divide_temp_variable = { t_tr_pg = 20 }
-	subtract_from_temp_variable = { t_tr_pg = 0.475 } # then the rounding gives the whole part
-	round_temp_variable = t_tr_pg
-	set_variable = { PUSSR_ci_tr_page_num = t_tr_pg }
-	PUSSR_ci_tr_page_effect = yes
-}
-
-# SOV scope: the states a label may stand on - ours and our subjects' (a constant list; also every day)
+# SOV scope: the states a mark may stand on - ours and our subjects' (a constant list; also every day)
 PUSSR_ci_tr_refresh_states_effect = {
 	clear_array = PUSSR_ci_tr_states
 	every_owned_state = { SOV = { add_to_array = { PUSSR_ci_tr_states = PREV } } }
@@ -131,10 +160,10 @@ PUSSR_ci_tr_refresh_states_effect = {
 	}
 }
 
-# SOV scope: takes the marks off the states of the list, before the arrays are cleared
+# SOV scope: takes the marks off the states, before the arrays are cleared
 PUSSR_ci_tr_unmark_effect = {
 	for_each_scope_loop = {
-		array = PUSSR_ci_tr_list
+		array = PUSSR_ci_tr_all
 		clr_state_flag = PUSSR_ci_tr_listed
 		clr_state_flag = PUSSR_ci_tr_on
 	}
@@ -147,6 +176,7 @@ PUSSR_ci_tr_unmark_effect = {
 # SOV scope: "Confirm": the puppet is asked
 PUSSR_ci_tr_send_effect = {
 	clr_country_flag = PUSSR_ci_tr_open
+	clr_country_flag = PUSSR_ci_tr_kb
 	set_country_flag = { flag = PUSSR_ci_tr_pending value = 1 days = 10 }
 	if = {
 		limit = { check_variable = { PUSSR_ci_tr_kind = 1 } }
@@ -162,7 +192,12 @@ PUSSR_ci_tr_accept_effect = {
 	if = {
 		limit = { is_subject_of = SOV }
 		set_country_flag = PUSSR_ci_tr_party
-		SOV = { country_event = { id = pussr.882 hours = 6 } }
+		# the event by the kind at the moment of the consent: the window of the other kind may be opened before it comes
+		if = {
+			limit = { check_variable = { SOV.PUSSR_ci_tr_kind = 1 } }
+			SOV = { country_event = { id = pussr.882 hours = 6 } }
+		}
+		else = { SOV = { country_event = { id = pussr.884 hours = 6 } } }
 		SOV = {
 			for_each_scope_loop = {
 				array = PUSSR_ci_tr_picked
@@ -209,9 +244,11 @@ PUSSR_ci_tr_clear_effect = {
 	clr_country_flag = PUSSR_ci_tr_open
 	clr_country_flag = PUSSR_ci_tr_pending
 	PUSSR_ci_tr_unmark_effect = yes
+	PUSSR_ci_tr_search_reset_effect = yes
+	clear_variable = PUSSR_ci_tr_last
 	clear_array = PUSSR_ci_tr_picked
+	clear_array = PUSSR_ci_tr_all
 	clear_array = PUSSR_ci_tr_list
-	clear_array = PUSSR_ci_tr_page
 }
 
 # SOV scope, every day while the window or the question stands: the puppet is gone or free - drop it

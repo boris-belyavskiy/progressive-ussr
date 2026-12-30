@@ -121,7 +121,7 @@ scripted_gui = {
 
 		dynamic_lists = {
 			PUSSR_ci_tr_grid = {
-				array = PUSSR_ci_tr_page
+				array = PUSSR_ci_tr_list
 				entry_container = PUSSR_ci_tr_entry
 				change_scope = yes
 			}
@@ -131,23 +131,24 @@ scripted_gui = {
 			PUSSR_ci_tr_title_give_visible = { check_variable = { PUSSR_ci_tr_kind = 1 } }
 			PUSSR_ci_tr_title_take_visible = { check_variable = { PUSSR_ci_tr_kind = 2 } }
 			PUSSR_ci_tr_empty_visible = { check_variable = { PUSSR_ci_tr_list^num < 1 } }
-			PUSSR_ci_tr_prev_click_enabled = { check_variable = { PUSSR_ci_tr_page_num > 0 } }
-			PUSSR_ci_tr_next_click_enabled = { check_variable = { PUSSR_ci_tr_page_num < PUSSR_ci_tr_page_last } }
+			PUSSR_ci_tr_search_active_visible = { has_country_flag = PUSSR_ci_tr_kb }
+			PUSSR_ci_tr_search_wipe_visible = { check_variable = { PUSSR_ci_tr_kb_n > 0 } }
+			PUSSR_ci_tr_last_text_visible = { has_variable = PUSSR_ci_tr_last }
 			PUSSR_ci_tr_yes_click_enabled = { check_variable = { PUSSR_ci_tr_picked^num > 0 } }
-			PUSSR_ci_tr_mark_visible = { SOV = { is_in_array = { array = PUSSR_ci_tr_picked value = PREV } } }
+			PUSSR_ci_tr_mark_visible = { has_state_flag = PUSSR_ci_tr_on }
 		}
 
 		effects = {
 			PUSSR_ci_tr_box_click = {
 				SOV = { PUSSR_ci_tr_toggle_effect = yes }
 			}
-			PUSSR_ci_tr_prev_click = {
-				subtract_from_variable = { PUSSR_ci_tr_page_num = 1 }
-				PUSSR_ci_tr_page_effect = yes
+			PUSSR_ci_tr_search_click = {
+				if = { limit = { has_country_flag = PUSSR_ci_tr_kb } clr_country_flag = PUSSR_ci_tr_kb }
+				else = { set_country_flag = PUSSR_ci_tr_kb }
 			}
-			PUSSR_ci_tr_next_click = {
-				add_to_variable = { PUSSR_ci_tr_page_num = 1 }
-				PUSSR_ci_tr_page_effect = yes
+			PUSSR_ci_tr_search_wipe_click = {
+				PUSSR_ci_tr_search_clear_effect = yes
+				PUSSR_ci_tr_filter_effect = yes
 			}
 			PUSSR_ci_tr_yes_click = {
 				PUSSR_ci_tr_send_effect = yes
@@ -163,7 +164,10 @@ scripted_gui = {
 		context_type = state_mapicon
 		window_name = "PUSSR_ci_tr_label"
 
+		# state_target: without it the target of a list of states is read as a country (the log of 30 December 2026:
+		# "has_state_flag: Invalid Scope, provided: Country")
 		mapicon_targets = {
+			state_target = yes
 			target_array = SOV.PUSSR_ci_tr_states
 		}
 
@@ -172,18 +176,22 @@ scripted_gui = {
 				is_ai = no
 				has_country_flag = PUSSR_ci_tr_open
 			}
-			has_state_flag = PUSSR_ci_tr_listed
+			if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN label this [THIS.GetName] from [FROM.GetName]" }
+			is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS }
 		}
 
 		ai_enabled = { always = no }
 
 		triggers = {
-			PUSSR_ci_tr_label_mark_visible = { has_state_flag = PUSSR_ci_tr_on }
+			PUSSR_ci_tr_label_mark_visible = {
+				if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN mark drawn this [THIS.GetName]" }
+				is_in_array = { array = SOV.PUSSR_ci_tr_picked value = THIS }
+			}
 		}
 
 		effects = {
 			PUSSR_ci_tr_label_button_click = {
-				SOV = { PUSSR_ci_tr_map_click_effect = yes }
+				SOV = { PUSSR_ci_tr_toggle_effect = yes }
 			}
 		}
 	}

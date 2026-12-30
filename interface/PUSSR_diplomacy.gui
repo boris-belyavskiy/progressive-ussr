@@ -189,11 +189,11 @@ guiTypes = {
 		}
 	}
 
-	# ---- "Transfer a State" / "Take over a State": the list of states, 20 on a page
+	# ---- "Transfer a State" / "Take over a State": the search and the tiles of the states, two in a row, scrolled
 	containerWindowType = {
 		name = "PUSSR_ci_tr_popup"
-		position = { x = -460 y = 70 } # on the right: the map with the labels stays open to clicks
-		size = { width = 440 height = 696 }
+		position = { x = -490 y = 70 } # on the right: the map with the marks stays open to clicks
+		size = { width = 470 height = 690 }
 		orientation = UPPER_RIGHT
 		moveable = yes
 		click_to_front = yes
@@ -207,8 +207,8 @@ guiTypes = {
 			position = { x = 10 y = 16 }
 			font = "hoi_24header"
 			text = "PUSSR_ci_tr_title_give"
-			maxWidth = 420
-			maxHeight = 60
+			maxWidth = 450
+			maxHeight = 40
 			format = centre
 			alwaystransparent = yes
 		}
@@ -217,14 +217,68 @@ guiTypes = {
 			position = { x = 10 y = 16 }
 			font = "hoi_24header"
 			text = "PUSSR_ci_tr_title_take"
-			maxWidth = 420
-			maxHeight = 60
+			maxWidth = 450
+			maxHeight = 40
 			format = centre
 			alwaystransparent = yes
 		}
+		buttonType = {
+			name = "PUSSR_ci_tr_search"
+			position = { x = 30 y = 56 }
+			quadTextureSprite = "GFX_PUSSR_field"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "PUSSR_ci_tr_search_tt"
+		}
+		iconType = {
+			name = "PUSSR_ci_tr_search_active"
+			position = { x = 30 y = 56 }
+			spriteType = "GFX_PUSSR_field_active"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_search_text"
+			position = { x = 40 y = 64 }
+			font = "hoi_18mbs"
+			text = "PUSSR_ci_tr_search_text"
+			maxWidth = 210
+			maxHeight = 24
+			format = left
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "PUSSR_ci_tr_search_wipe"
+			position = { x = 272 y = 58 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "PUSSR_ci_tr_wipe_tt"
+		}
+		containerWindowType = {
+			name = "PUSSR_ci_tr_rows"
+			position = { x = 12 y = 96 }
+			size = { width = 446 height = 440 }
+			clipping = yes # the tiles scroll inside this frame
+			margin = { top = 6 bottom = 6 }
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1b_border"
+			}
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 32
+			smooth_scrolling = yes
+			gridBoxType = {
+				name = "PUSSR_ci_tr_grid"
+				position = { x = 6 y = 0 }
+				size = { width = 412 height = 100%% }
+				slotsize = { width = 206 height = 32 }
+				max_slots_horizontal = 2
+				format = "UPPER_LEFT"
+			}
+		}
 		instantTextBoxType = {
 			name = "PUSSR_ci_tr_empty"
-			position = { x = 30 y = 200 }
+			position = { x = 40 y = 220 }
 			font = "hoi_18mbs"
 			text = "PUSSR_ci_tr_empty"
 			maxWidth = 380
@@ -232,63 +286,29 @@ guiTypes = {
 			format = centre
 			alwaystransparent = yes
 		}
-		gridBoxType = {
-			name = "PUSSR_ci_tr_grid"
-			position = { x = 30 y = 82 }
-			size = { width = 380 height = 440 }
-			slotsize = { width = 380 height = 22 }
-			max_slots_horizontal = 1
-			format = "UPPER_LEFT"
-		}
-		buttonType = {
-			name = "PUSSR_ci_tr_prev"
-			position = { x = 30 y = 528 }
-			quadTextureSprite = "GFX_button_94x31"
-			buttonText = "PUSSR_ci_tr_prev"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
-		instantTextBoxType = {
-			name = "PUSSR_ci_tr_page_text"
-			position = { x = 130 y = 534 }
-			font = "hoi_16mbs"
-			text = "PUSSR_ci_tr_page_text"
-			maxWidth = 180
-			maxHeight = 24
-			format = centre
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "PUSSR_ci_tr_next"
-			position = { x = 316 y = 528 }
-			quadTextureSprite = "GFX_button_94x31"
-			buttonText = "PUSSR_ci_tr_next"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-		}
 		instantTextBoxType = {
 			name = "PUSSR_ci_tr_info"
-			position = { x = 20 y = 566 }
+			position = { x = 20 y = 540 }
 			font = "hoi_16mbs"
 			text = "PUSSR_ci_tr_info"
-			maxWidth = 400
+			maxWidth = 430
 			maxHeight = 44
 			format = centre
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
-			name = "PUSSR_ci_tr_hint"
-			position = { x = 20 y = 660 }
+			name = "PUSSR_ci_tr_last_text"
+			position = { x = 20 y = 582 }
 			font = "hoi_16mbs"
-			text = "PUSSR_ci_tr_hint"
-			maxWidth = 400
+			text = "PUSSR_ci_tr_last_text"
+			maxWidth = 430
 			maxHeight = 22
 			format = centre
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "PUSSR_ci_tr_no"
-			position = { x = 50 y = 616 }
+			position = { x = 60 y = 608 }
 			quadTextureSprite = "GFX_button_148x34"
 			buttonText = "PUSSR_ci_tr_close"
 			buttonFont = "hoi_16mbs"
@@ -297,79 +317,86 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "PUSSR_ci_tr_yes"
-			position = { x = 242 y = 616 }
+			position = { x = 262 y = 608 }
 			quadTextureSprite = "GFX_button_148x34"
 			buttonText = "PUSSR_ci_tr_confirm"
 			buttonFont = "hoi_16mbs"
 			clicksound = click_default
 		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_hint"
+			position = { x = 20 y = 654 }
+			font = "hoi_16mbs"
+			text = "PUSSR_ci_tr_hint"
+			maxWidth = 430
+			maxHeight = 22
+			format = centre
+			alwaystransparent = yes
+		}
 	}
 
-	# the label of a state on the map (state_mapicon: THIS is the state)
+	# the label of a state on the map, above its mark (state_mapicon: THIS is the state)
 	containerWindowType = {
 		name = "PUSSR_ci_tr_label"
-		position = { x = -74 y = -17 }
-		size = { width = 148 height = 34 }
+		position = { x = -101 y = -58 }
+		size = { width = 202 height = 29 }
 
 		buttonType = {
 			name = "PUSSR_ci_tr_label_button"
 			position = { x = 0 y = 0 }
-			quadTextureSprite = "GFX_button_148x34"
+			quadTextureSprite = "GFX_sort_button_202x29_button"
 			clicksound = click_default
 		}
 		iconType = {
-			name = "PUSSR_ci_tr_label_box"
-			position = { x = 6 y = 8 }
-			spriteType = "GFX_checkbox_small"
-			frame = 1
-			alwaystransparent = yes
-		}
-		iconType = {
 			name = "PUSSR_ci_tr_label_mark"
-			position = { x = 6 y = 8 }
-			spriteType = "GFX_checkbox_small"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_202x29_button"
 			frame = 2
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "PUSSR_ci_tr_label_name"
-			position = { x = 28 y = 8 }
+			position = { x = 4 y = 5 }
 			font = "hoi_16mbs"
 			text = "PUSSR_ci_country_name"
-			maxWidth = 116
+			maxWidth = 194
 			maxHeight = 20
+			format = centre
 			fixedsize = yes
 			alwaystransparent = yes
 		}
 	}
 
-	# a row of a state (change_scope: THIS is the state)
+	# a tile of a state (change_scope: THIS is the state): the whole tile is the button, the chosen one is lit, as the
+	# states of the justification of a war goal
 	containerWindowType = {
 		name = "PUSSR_ci_tr_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 380 height = 22 }
+		size = { width = 202 height = 29 }
 
 		buttonType = {
 			name = "PUSSR_ci_tr_box"
-			position = { x = 0 y = 1 }
-			quadTextureSprite = "GFX_checkbox_small"
-			frame = 1
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_sort_button_202x29_button"
+			pdx_tooltip = "PUSSR_ci_country_name"
 			clicksound = click_default
 		}
 		iconType = {
 			name = "PUSSR_ci_tr_mark"
-			position = { x = 0 y = 1 }
-			spriteType = "GFX_checkbox_small"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_202x29_button"
 			frame = 2
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "PUSSR_ci_tr_name"
-			position = { x = 30 y = 2 }
+			position = { x = 4 y = 5 }
 			font = "hoi_16mbs"
 			text = "PUSSR_ci_country_name"
-			maxWidth = 350
+			maxWidth = 194
 			maxHeight = 20
+			format = centre
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 	}

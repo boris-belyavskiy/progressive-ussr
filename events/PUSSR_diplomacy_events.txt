@@ -750,22 +750,25 @@ country_event = {
 	}
 }
 
-# 882 / 883. The answer of the puppet (FROM)
+# 882 / 884 / 883. The answer of the puppet (FROM): it took our states / we took its states / it declined
 country_event = {
 	id = pussr.882
 	title = pussr.882.t
-	desc = {
-		text = pussr.882.d
-		trigger = { check_variable = { PUSSR_ci_tr_kind = 1 } }
-	}
-	desc = {
-		text = pussr.882.d2
-		trigger = { check_variable = { PUSSR_ci_tr_kind = 2 } }
-	}
+	desc = pussr.882.d
 	picture = GFX_report_event_generic_sign_treaty2
 	is_triggered_only = yes
 
 	option = { name = pussr.882.a }
+}
+
+country_event = {
+	id = pussr.884
+	title = pussr.884.t
+	desc = pussr.884.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = { name = pussr.884.a }
 }
 
 country_event = {
