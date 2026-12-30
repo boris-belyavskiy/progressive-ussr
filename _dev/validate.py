@@ -252,6 +252,17 @@ def check_ellipsis():
                 err(f'{rel(p)}: the sign of the ellipsis shows as "?" in the game - write three dots')
 
 
+def check_country_targets():
+    """A decision of the mod aimed at countries says where it is shown: without on_map_mode the game puts its icon by
+    the capital, next to the marks on the regions (the author, 30 December 2026: two marks by Warsaw)."""
+    for p in mod_files('common/decisions/PUSSR_*.txt'):
+        for m in re.finditer(r'(?ms)^\t(PUSSR_\w+) = \{\r?\n(.*?)^\t\}', read(p)):
+            body = m.group(2)
+            if (re.search(r'(?m)^\s*(target_array|targets)\s*=', body) and not re.search(r'(?m)^\s*state_target\s*=', body)
+                    and not re.search(r'(?m)^\s*on_map_mode\s*=', body)):
+                err(f'{rel(p)}: {m.group(1)} is aimed at countries and has no on_map_mode (decision_view_only)')
+
+
 def check_scripted_guis(ours):
     """The windows of the scripted GUIs: every name they use exists in the .gui files of the mod (a window, an entry
     container, a grid of a list, an element of a trigger, an effect or a property): a misspelt name is a silent bug in the
@@ -1794,6 +1805,7 @@ def main():
     check_raw_conditions(ours, game)
     check_bare_threat()
     check_ellipsis()
+    check_country_targets()
     check_scripted_guis(ours)
     check_slot_copies(ours)
     check_meta_effects(own)

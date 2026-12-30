@@ -265,6 +265,7 @@ PUSSR_comintern_category = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_strategic_security }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_s1 value = FROM } # the country of the slot of the revision
@@ -318,6 +319,7 @@ PUSSR_integration_category = {
 		target_array = SOV.PUSSR_ci_int_nations
 		target_non_existing = yes
 		target_root_trigger = { has_completed_focus = PUSSR_family_of_nations }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			FROM = {

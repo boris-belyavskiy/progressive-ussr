@@ -21,6 +21,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -69,6 +70,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -113,6 +115,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -153,6 +156,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -207,6 +211,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -258,6 +263,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -316,6 +322,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -356,6 +363,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -404,6 +412,7 @@ open = {
 
 		target_array = SOV.PUSSR_ci_countries
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT value = FROM } # the country of this slot
@@ -494,6 +503,7 @@ covert = {
 		target_array = SOV.PUSSR_ci_nations
 		target_non_existing = yes
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT_nat value = FROM } # a people chosen in this slot
@@ -542,6 +552,7 @@ covert = {
 		target_array = SOV.PUSSR_ci_nations
 		target_non_existing = yes
 		target_root_trigger = { has_completed_focus = PUSSR_comintern }
+		on_map_mode = decision_view_only # the line of the tab only: on the map its icon stands by the capital
 
 		visible = {
 			is_in_array = { array = PUSSR_ci_SLOT_nat value = FROM } # a people chosen in this slot
