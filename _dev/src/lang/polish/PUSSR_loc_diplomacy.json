@@ -1628,12 +1628,12 @@
   "text": "Zabrać poddanemu regiony, do których mamy roszczenia lub narodowe dla ZSRR. On zdecyduje. Gdy czekamy na odpowiedź, przycisk jest nieaktywny."
  },
  "PUSSR_ci_tr_title_give": {
-  "src": "178e09a548",
-  "text": "Przekaż regiony: [?SOV.PUSSR_ci_tr_target.GetName]"
+  "src": "c69cf04922",
+  "text": "Przekaż region\n[?SOV.PUSSR_ci_tr_target.GetName]"
  },
  "PUSSR_ci_tr_title_take": {
-  "src": "c64ece7e9f",
-  "text": "Przejmij regiony: [?SOV.PUSSR_ci_tr_target.GetName]"
+  "src": "6dbd191a0b",
+  "text": "Przejmij region\n[?SOV.PUSSR_ci_tr_target.GetName]"
  },
  "PUSSR_ci_tr_empty": {
   "src": "95224790c5",
@@ -1666,10 +1666,6 @@
  "PUSSR_ci_tr_last_text": {
   "src": "6ea3461921",
   "text": "Ostatni: §Y[?SOV.PUSSR_ci_tr_last.GetName]§!"
- },
- "PUSSR_ci_tr_map_pick_desc": {
-  "src": "c0d8fdb856",
-  "text": "Kliknięcie zaznacza region na liście lub odznacza."
  },
  "PUSSR_ci_tr_hint": {
   "src": "ff7e8d6cbf",

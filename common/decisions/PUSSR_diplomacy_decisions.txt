@@ -253,41 +253,6 @@ PUSSR_comintern_category = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# "Transfer / Take over a State": a mark on every state that can be chosen, a click ticks it as the tile of the list
-	# does (the author, 30 December 2026)
-	PUSSR_ci_tr_map_pick = {
-		icon = {
-			key = PUSSR_people_100
-			trigger = {
-				FROM = { has_state_flag = PUSSR_ci_tr_on }
-			}
-		}
-		icon = {
-			key = PUSSR_people_000
-			trigger = {
-				if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN icon drawn [FROM.GetName]" }
-				FROM = { NOT = { has_state_flag = PUSSR_ci_tr_on } }
-			}
-		}
-		allowed = { original_tag = SOV }
-
-		state_target = yes
-		target_array = SOV.PUSSR_ci_tr_states
-		target_root_trigger = { has_completed_focus = PUSSR_family_of_nations }
-		on_map_mode = map_only
-
-		visible = {
-			has_country_flag = PUSSR_ci_tr_open
-			hidden_trigger = { FROM = { has_state_flag = PUSSR_ci_tr_listed } }
-		}
-
-		complete_effect = {
-			hidden_effect = { FROM = { SOV = { PUSSR_ci_tr_toggle_effect = yes } } }
-		}
-
-		ai_will_do = { factor = 0 }
-	}
-
 	# "Buy Out a Strategic Region" (17; focus 115): 50 political power, 30 days; the country in the slot of the
 	# revision is asked (pussr.860) to sell every state we claim; the chance as for the bases (Finland: as in the
 	# vanilla demand of Leningrad, 17i). Refused: opinion -50, a war goal against it for 180 days; it can be asked

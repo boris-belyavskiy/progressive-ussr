@@ -204,21 +204,21 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "PUSSR_ci_tr_title_give"
-			position = { x = 10 y = 16 }
-			font = "hoi_24header"
+			position = { x = 10 y = 10 }
+			font = "hoi_18mbs"
 			text = "PUSSR_ci_tr_title_give"
 			maxWidth = 450
-			maxHeight = 40
+			maxHeight = 44
 			format = centre
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "PUSSR_ci_tr_title_take"
-			position = { x = 10 y = 16 }
-			font = "hoi_24header"
+			position = { x = 10 y = 10 }
+			font = "hoi_18mbs"
 			text = "PUSSR_ci_tr_title_take"
 			maxWidth = 450
-			maxHeight = 40
+			maxHeight = 44
 			format = centre
 			alwaystransparent = yes
 		}
@@ -335,10 +335,10 @@ guiTypes = {
 		}
 	}
 
-	# the label of a state on the map, above its mark (state_mapicon: THIS is the state)
+	# the label of a state on the map, a click ticks the state (state_mapicon: THIS is the state in its elements)
 	containerWindowType = {
 		name = "PUSSR_ci_tr_label"
-		position = { x = -101 y = -58 }
+		position = { x = -101 y = -14 }
 		size = { width = 202 height = 29 }
 
 		buttonType = {

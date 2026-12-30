@@ -1628,12 +1628,12 @@
   "text": "Tomar do súdito estados que reivindicamos ou centrais da URSS. Ele decide. O botão fica bloqueado enquanto esperamos uma resposta."
  },
  "PUSSR_ci_tr_title_give": {
-  "src": "178e09a548",
-  "text": "Ceder estados: [?SOV.PUSSR_ci_tr_target.GetName]"
+  "src": "c69cf04922",
+  "text": "Ceder um estado\n[?SOV.PUSSR_ci_tr_target.GetName]"
  },
  "PUSSR_ci_tr_title_take": {
-  "src": "c64ece7e9f",
-  "text": "Assumir estados: [?SOV.PUSSR_ci_tr_target.GetName]"
+  "src": "6dbd191a0b",
+  "text": "Assumir um estado\n[?SOV.PUSSR_ci_tr_target.GetName]"
  },
  "PUSSR_ci_tr_empty": {
   "src": "95224790c5",
@@ -1666,10 +1666,6 @@
  "PUSSR_ci_tr_last_text": {
   "src": "6ea3461921",
   "text": "Último: §Y[?SOV.PUSSR_ci_tr_last.GetName]§!"
- },
- "PUSSR_ci_tr_map_pick_desc": {
-  "src": "c0d8fdb856",
-  "text": "Um clique marca o estado na lista ou desmarca."
  },
  "PUSSR_ci_tr_hint": {
   "src": "ff7e8d6cbf",

@@ -1628,12 +1628,12 @@
   "text": "Dem Untertan Staaten nehmen, die wir beanspruchen oder die Kernland der UdSSR sind. Er entscheidet. Solange eine Antwort aussteht, ist der Knopf gesperrt."
  },
  "PUSSR_ci_tr_title_give": {
-  "src": "178e09a548",
-  "text": "Staaten übertragen: [?SOV.PUSSR_ci_tr_target.GetName]"
+  "src": "c69cf04922",
+  "text": "Staat übertragen\n[?SOV.PUSSR_ci_tr_target.GetName]"
  },
  "PUSSR_ci_tr_title_take": {
-  "src": "c64ece7e9f",
-  "text": "Staaten übernehmen: [?SOV.PUSSR_ci_tr_target.GetName]"
+  "src": "6dbd191a0b",
+  "text": "Staat übernehmen\n[?SOV.PUSSR_ci_tr_target.GetName]"
  },
  "PUSSR_ci_tr_empty": {
   "src": "95224790c5",
@@ -1666,10 +1666,6 @@
  "PUSSR_ci_tr_last_text": {
   "src": "6ea3461921",
   "text": "Zuletzt: §Y[?SOV.PUSSR_ci_tr_last.GetName]§!"
- },
- "PUSSR_ci_tr_map_pick_desc": {
-  "src": "c0d8fdb856",
-  "text": "Ein Klick wählt den Staat in der Liste aus oder ab."
  },
  "PUSSR_ci_tr_hint": {
   "src": "ff7e8d6cbf",
