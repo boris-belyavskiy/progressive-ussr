@@ -1,0 +1,349 @@
+# TEMPORARY integration test (never ships with the mod; 30.12.2026): the atmosphere events - the vanilla news of the Fourth
+# International is off, the congress and France, the steps of the manifest, the freed India, the uprising of Algeria,
+# Mongolia (pussr.891, 892), the elections (pussr.27), the world at peace. Run as LUX: for the USSR a window could pause the
+# game. bash _dev/tests/run_test.sh AO LUX 4 250; "AO done" on day 63. The start is the one of the scenario AF.
+# The focus "Comintern" is not taken (the AI never takes it), so the weekly count of the share does not run by itself.
+# A script cannot read game.log: the lines "PUSSR pussr.89x" are written by the events and are to be looked for there.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AO start"
+				set_country_flag = PUSSR_test_route
+				set_variable = { PUSSR_t_day = 0 }
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_lead_ideological_apparatus
+				complete_national_focus = PUSSR_infiltrate_the_nkvd
+				complete_national_focus = PUSSR_standard_party_exam
+				complete_national_focus = PUSSR_political_purge_campaign
+				complete_national_focus = PUSSR_civic_rating
+				complete_national_focus = PUSSR_new_constitution_draft
+				complete_national_focus = PUSSR_local_and_regional_elections
+				complete_national_focus = PUSSR_supreme_soviet_elections
+				activate_advisor = SOV_PUSSR_traveller
+				set_country_flag = PUSSR_coup_started_flag
+				PUSSR_hero_takes_power_effect = yes
+				retire_character = SOV_iosif_stalin
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+
+			# ---- 1. the vanilla news is off, the congress of 1938 has not come in 1936
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 3 } }
+				if = {
+					limit = { has_country_flag = PUSSR_stalin_removed_flag has_global_flag = SOV_fourth_international_fired }
+					log = "PUSSRTEST AO ok: Stalin is gone, the vanilla news of the Fourth International is off"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the vanilla news of the Fourth International is off: NOT true"
+				}
+				if = {
+					limit = { date < 1938.9.3 NOT = { has_country_flag = PUSSR_atm_congress } }
+					log = "PUSSRTEST AO ok: no congress in 1936"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO no congress in 1936: NOT true"
+				}
+			}
+
+			# ---- 6. Mongolia: the two reports
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 4 } }
+				if = {
+					limit = { NOT = { MON = { is_subject_of = SOV } } }
+					puppet = MON
+				}
+				if = {
+					limit = { MON = { exists = yes is_subject_of = SOV } }
+					log = "PUSSRTEST AO ok: Mongolia is our puppet"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO Mongolia is our puppet: NOT true"
+				}
+				log = "PUSSRTEST AO look: the lines PUSSR pussr.891 and PUSSR pussr.892 with Mongolia must follow"
+				MON = {
+					country_event = { id = pussr.895 }
+					country_event = { id = pussr.896 }
+				}
+			}
+
+			# ---- 4. India: the operation, then freedom; Canada is freed without an operation
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 5 } }
+				RAJ = { PUSSR_ci_operation_separatism_effect = yes }
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 7 } }
+				if = {
+					limit = {
+						RAJ = {
+							is_subject = yes
+							has_country_flag = PUSSR_atm_helped
+							NOT = { has_country_flag = PUSSR_atm_free_seen }
+						}
+					}
+					log = "PUSSRTEST AO ok: India after the operation: helped, not free, no report yet"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO India after the operation: helped, not free, no report yet: NOT true"
+				}
+				log = "PUSSRTEST AO look: one line PUSSR pussr.893 with India must follow, none with Canada"
+				ENG = {
+					end_puppet = RAJ
+					end_puppet = CAN
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 9 } }
+				if = {
+					limit = { RAJ = { exists = yes is_subject = no has_country_flag = PUSSR_atm_free_seen } }
+					log = "PUSSRTEST AO ok: India is free and reported"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO India is free and reported: NOT true"
+				}
+				if = {
+					limit = { CAN = { exists = yes is_subject = no NOT = { has_country_flag = PUSSR_atm_free_seen } } }
+					log = "PUSSRTEST AO ok: Canada is free without our operation, no report"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO Canada is free without our operation, no report: NOT true"
+				}
+			}
+
+			# ---- 2. the congress: communism in France
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 10 } }
+				FRA = {
+					if = {
+						limit = { NOT = { communism > 0.11 } }
+						add_popularity = { ideology = communism popularity = 0.12 }
+					}
+					set_variable = { PUSSR_t_com = party_popularity@communism }
+					log = "PUSSRTEST AO France before the congress: communism [?PUSSR_t_com|3]"
+				}
+				PUSSR_atm_congress_fire_effect = yes
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 14 } }
+				FRA = {
+					set_temp_variable = { t_d = party_popularity@communism }
+					subtract_from_temp_variable = { t_d = PUSSR_t_com }
+					if = {
+						limit = { check_variable = { t_d > 0.03 } }
+						log = "PUSSRTEST AO ok: the congress: communism in France grew by [?t_d|3] (expected about 0.05, from 30% - 0.1)"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AO the congress: communism in France grew: NOT true ([?t_d|3])"
+					}
+				}
+			}
+
+			# ---- 5. the uprisings under France: Algeria with our mark, Tunisia without it
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 15 } }
+				log = "PUSSRTEST AO look: one line PUSSR pussr.894 with Algeria must follow, none with Tunisia"
+				every_state = {
+					limit = { is_core_of = ALG is_owned_by = FRA }
+					if = {
+						limit = { has_resistance = no }
+						force_enable_resistance = { occupier = FRA occupied = ALG }
+						start_resistance = ALG
+					}
+					set_state_flag = PUSSR_ci_rm_push
+					set_resistance = 100
+				}
+				every_state = {
+					limit = { is_core_of = TUN is_owned_by = FRA }
+					if = {
+						limit = { has_resistance = no }
+						force_enable_resistance = { occupier = FRA occupied = TUN }
+						start_resistance = TUN
+					}
+					set_resistance = 100
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 25 } }
+				if = {
+					limit = { country_exists = ALG ALG = { check_variable = { PUSSR_atm_uprising = 1 } } }
+					log = "PUSSRTEST AO ok: Algeria rose with our help and is marked"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO Algeria rose with our help and is marked: NOT true ([?ALG.PUSSR_atm_uprising])"
+				}
+				if = {
+					limit = { country_exists = TUN }
+					log = "PUSSRTEST AO ok: Tunisia rose too"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO Tunisia rose too: NOT true (the next check then proves nothing)"
+				}
+				if = {
+					limit = { TUN = { NOT = { has_variable = PUSSR_atm_uprising } } }
+					log = "PUSSRTEST AO ok: Tunisia has no mark of our uprising"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO Tunisia has no mark of our uprising: NOT true"
+				}
+			}
+
+			# ---- 7. the elections: Bukharin wins, so the name in the report is not that of the hero who ruled before
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 16 } }
+				set_country_flag = PUSSR_test_ev14_b
+				country_event = { id = pussr.15 }
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 18 } }
+				if = {
+					limit = { has_country_leader = { character = SOV_nikolay_bukharin ruling_only = yes } }
+					log = "PUSSRTEST AO ok: the elections: Bukharin won"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the elections: Bukharin won: NOT true (held [?PUSSR_elections_held], leader [SOV.GetLeader])"
+				}
+				log = "PUSSRTEST AO look: the line PUSSR pussr.27 with [SOV.GetLeader] must follow, three days after the vote"
+				clr_country_flag = PUSSR_test_ev14_b
+			}
+
+			# ---- 3. the steps of the manifest: the share is set in the same effect as the call
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 26 } }
+				set_variable = { PUSSR_ci_heg_share = 0.6 }
+				PUSSR_atm_arc_effect = yes
+				if = {
+					limit = { has_country_flag = PUSSR_atm_heg_25 NOT = { has_country_flag = PUSSR_atm_heg_50 } }
+					log = "PUSSRTEST AO ok: the share 0.6, the first call: only the news of 25%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the share 0.6, the first call: only the news of 25%: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 27 } }
+				set_variable = { PUSSR_ci_heg_share = 0.6 }
+				PUSSR_atm_arc_effect = yes
+				if = {
+					limit = { has_country_flag = PUSSR_atm_heg_50 NOT = { has_country_flag = PUSSR_atm_heg_75 } }
+					log = "PUSSRTEST AO ok: the second call: the news of 50%"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the second call: the news of 50%: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 28 } }
+				set_variable = { PUSSR_ci_heg_share = 0.6 }
+				PUSSR_atm_arc_effect = yes
+				if = {
+					limit = {
+						NOT = { has_country_flag = PUSSR_atm_heg_75 }
+						NOT = { has_country_flag = PUSSR_atm_heg_100 }
+						NOT = { has_country_flag = PUSSR_atm_peace }
+					}
+					log = "PUSSRTEST AO ok: the third call: nothing new"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the third call: nothing new: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 29 } }
+				set_variable = { PUSSR_ci_heg_share = 0.1 }
+				PUSSR_atm_arc_effect = yes
+			}
+			if = { # a news that came again would have set its flag again: the flags must keep their old dates
+				limit = { check_variable = { PUSSR_t_day = 31 } }
+				set_variable = { PUSSR_ci_heg_share = 0.6 }
+				PUSSR_atm_arc_effect = yes
+				if = {
+					limit = {
+						has_country_flag = { flag = PUSSR_atm_heg_25 days > 2 }
+						has_country_flag = { flag = PUSSR_atm_heg_50 days > 2 }
+						NOT = { has_country_flag = PUSSR_atm_heg_75 }
+						NOT = { has_country_flag = PUSSR_atm_heg_100 }
+						NOT = { has_country_flag = PUSSR_atm_peace }
+					}
+					log = "PUSSRTEST AO ok: the share fell to 0.1 and rose to 0.6: no news again"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the share fell to 0.1 and rose to 0.6: no news again: NOT true"
+				}
+				# for 8: the news of 100% "came" today; 75% too, or the call would give that one first
+				set_country_flag = PUSSR_atm_heg_75
+				set_country_flag = PUSSR_atm_heg_100
+			}
+
+			# ---- 8. the world at peace: the whole world is ours, Luxembourg (the player) is a puppet, not annexed
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 45 } }
+				puppet = LUX
+				every_other_country = {
+					limit = { is_subject = no NOT = { tag = LUX } }
+					SOV = { annex_country = { target = PREV transfer_troops = no } }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = { PUSSR_t_day = 47 }
+						check_variable = { PUSSR_t_day = 50 }
+					}
+				}
+				every_other_country = {
+					limit = { NOT = { is_subject_of = SOV } is_government_in_exile = no NOT = { tag = LUX } }
+					log = "PUSSRTEST AO note: still free: [This.GetName]"
+					SOV = { annex_country = { target = PREV transfer_troops = no } }
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 58 } }
+				if = {
+					limit = { PUSSR_only_union_left = yes }
+					log = "PUSSRTEST AO ok: only the Union and its puppets are left"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO only the Union and its puppets are left: NOT true (the next check then proves nothing)"
+				}
+				set_variable = { PUSSR_ci_heg_share = 1 }
+				PUSSR_atm_arc_effect = yes
+				if = {
+					limit = {
+						has_country_flag = { flag = PUSSR_atm_heg_100 days < 30 }
+						NOT = { has_country_flag = PUSSR_atm_peace }
+					}
+					log = "PUSSRTEST AO ok: less than 30 days after 100%: no news of the peace"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO less than 30 days after 100%: no news of the peace: NOT true"
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 63 } }
+				set_variable = { PUSSR_ci_heg_share = 1 }
+				PUSSR_atm_arc_effect = yes
+				if = {
+					limit = {
+						has_country_flag = { flag = PUSSR_atm_heg_100 days > 29 }
+						has_country_flag = PUSSR_atm_peace
+					}
+					log = "PUSSRTEST AO ok: 30 days after 100%: the news of the peace"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO 30 days after 100%: the news of the peace: NOT true"
+				}
+				if = {
+					limit = { has_completed_focus = PUSSR_comintern }
+					log = "PUSSRTEST AO note: the focus Comintern is taken: the weekly count could have mixed in"
+				}
+				log = "PUSSRTEST AO done"
+			}
+		}
+	}
+}
