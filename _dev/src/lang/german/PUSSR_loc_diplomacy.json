@@ -1647,6 +1647,10 @@
   "src": "4ae50d3073",
   "text": "Schließen"
  },
+ "PUSSR_ci_tr_label_tt": {
+  "src": "a12fd69149",
+  "text": "§Y[THIS.GetName]§!: ein Klick wählt den Staat"
+ },
  "PUSSR_ci_tr_search_hint": {
   "src": "8353311049",
   "text": "Staat suchen"

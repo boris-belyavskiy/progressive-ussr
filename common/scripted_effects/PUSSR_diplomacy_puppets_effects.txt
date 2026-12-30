@@ -11,6 +11,7 @@
 
 # SOV scope: PUSSR_ci_tr_target and PUSSR_ci_tr_kind are set; opens the window
 PUSSR_ci_tr_open_effect = {
+	PUSSR_ci_stop_picking_effect = yes # the marks "Choose a country / a people" go: one mark a state on the map
 	PUSSR_ci_tr_unmark_effect = yes # the states of an earlier choice
 	# the list of the marks is rebuilt every day; here only if it is still empty - a rebuild in the same moment could
 	# leave the map icons without targets
@@ -159,9 +160,17 @@ PUSSR_ci_tr_toggle_effect = {
 # SOV scope: the states a mark may stand on - ours and our subjects' (a constant list; also every day)
 PUSSR_ci_tr_refresh_states_effect = {
 	clear_array = PUSSR_ci_tr_states
-	every_owned_state = { SOV = { add_to_array = { PUSSR_ci_tr_states = PREV } } }
+	every_owned_state = { PUSSR_ci_tr_add_state_effect = yes }
 	every_subject_country = {
-		every_owned_state = { SOV = { add_to_array = { PUSSR_ci_tr_states = PREV } } }
+		every_owned_state = { PUSSR_ci_tr_add_state_effect = yes }
+	}
+}
+
+# STATE scope: once in the list, or the map would show two marks
+PUSSR_ci_tr_add_state_effect = {
+	if = {
+		limit = { NOT = { is_in_array = { array = SOV.PUSSR_ci_tr_states value = THIS } } }
+		SOV = { add_to_array = { PUSSR_ci_tr_states = PREV } }
 	}
 }
 

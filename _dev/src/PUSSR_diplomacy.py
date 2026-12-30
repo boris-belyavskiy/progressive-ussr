@@ -190,6 +190,7 @@ def _operation(i):
     return (f'\tPUSSR_ci_op_marker_{i} = {{\n' + _icons(var)
             + '\t\tallowed = { original_tag = SOV }\n\t\ton_map_mode = map_only\n\n'
             '\t\tvisible = {\n\t\t\thidden_trigger = {\n\t\t\t\tNOT = { has_country_flag = PUSSR_ci_picking_nation }\n'
+            '\t\t\t\tNOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks\n'
             f'\t\t\t\tcheck_variable = {{ PUSSR_ci_op_n > {i} }}\n\t\t\t}}\n\t\t}}\n'
             + _highlight(f'PUSSR_ci_op_hl_{i}')
             + '\t\tavailable = {\n'

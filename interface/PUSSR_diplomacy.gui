@@ -348,6 +348,7 @@ guiTypes = {
 			position = { x = 0 y = 0 }
 			quadTextureSprite = "GFX_mapicon_decision_bg"
 			frame = 1
+			pdx_tooltip = "PUSSR_ci_tr_label_tt"
 			clicksound = click_default
 		}
 		iconType = {

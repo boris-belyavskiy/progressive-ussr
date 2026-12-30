@@ -421,7 +421,11 @@ PUSSR_ci_refresh_capitals_effect = {
 	every_other_country = {
 		limit = { exists = yes }
 		capital_scope = {
-			SOV = { add_to_array = { PUSSR_ci_capitals = PREV } }
+			# once: two countries may have the same capital state, and the map would show the mark twice
+			if = {
+				limit = { NOT = { is_in_array = { array = SOV.PUSSR_ci_capitals value = THIS } } }
+				SOV = { add_to_array = { PUSSR_ci_capitals = PREV } }
+			}
 		}
 	}
 }

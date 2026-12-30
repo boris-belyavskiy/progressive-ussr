@@ -131,6 +131,7 @@ PUSSR_comintern_category = {
 
 		visible = {
 			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of "Transfer a State" shows its own marks only
 				FROM = {
 					NOT = { is_claimed_by = SOV }
 					NOT = { is_owned_by = SOV }
@@ -200,6 +201,7 @@ PUSSR_comintern_category = {
 
 		visible = {
 			hidden_trigger = {
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of "Transfer a State" shows its own marks only
 				FROM = {
 					NOT = { is_claimed_by = SOV }
 					NOT = { is_owned_by = SOV }

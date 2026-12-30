@@ -1647,6 +1647,10 @@
   "src": "4ae50d3073",
   "text": "Zamknij"
  },
+ "PUSSR_ci_tr_label_tt": {
+  "src": "a12fd69149",
+  "text": "§Y[THIS.GetName]§!: kliknięcie zaznacza"
+ },
  "PUSSR_ci_tr_search_hint": {
   "src": "8353311049",
   "text": "Szukaj regionu"

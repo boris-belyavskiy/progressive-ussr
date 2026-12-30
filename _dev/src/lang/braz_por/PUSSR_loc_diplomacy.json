@@ -1647,6 +1647,10 @@
   "src": "4ae50d3073",
   "text": "Fechar"
  },
+ "PUSSR_ci_tr_label_tt": {
+  "src": "a12fd69149",
+  "text": "§Y[THIS.GetName]§!: um clique marca o estado"
+ },
  "PUSSR_ci_tr_search_hint": {
   "src": "8353311049",
   "text": "Buscar estado"

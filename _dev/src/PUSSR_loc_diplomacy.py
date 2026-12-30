@@ -1280,6 +1280,7 @@ SECTIONS.append(('Transfer of states and world peace', [
      'Выбрано: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nВероятность согласия: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!',
      'Chosen: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance of consent: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!'),
     ('PUSSR_ci_tr_close', 'Закрыть', 'Close'),
+    ('PUSSR_ci_tr_label_tt', '§Y[THIS.GetName]§!: щелчок отмечает регион', '§Y[THIS.GetName]§!: a click ticks the state'),
     ('PUSSR_ci_tr_search_text', '[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]',
      '[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]'),
     ('PUSSR_ci_tr_search_hint', 'Поиск региона', 'Search state'),

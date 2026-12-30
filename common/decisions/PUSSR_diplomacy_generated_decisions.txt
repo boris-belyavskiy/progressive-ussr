@@ -6219,6 +6219,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 0 }
 			}
 		}
@@ -6327,6 +6328,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 1 }
 			}
 		}
@@ -6435,6 +6437,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 2 }
 			}
 		}
@@ -6543,6 +6546,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 3 }
 			}
 		}
@@ -6651,6 +6655,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 4 }
 			}
 		}
@@ -6759,6 +6764,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 5 }
 			}
 		}
@@ -6867,6 +6873,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 6 }
 			}
 		}
@@ -6975,6 +6982,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 7 }
 			}
 		}
@@ -7083,6 +7091,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 8 }
 			}
 		}
@@ -7191,6 +7200,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 9 }
 			}
 		}
@@ -7299,6 +7309,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 10 }
 			}
 		}
@@ -7407,6 +7418,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 11 }
 			}
 		}
@@ -7515,6 +7527,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 12 }
 			}
 		}
@@ -7623,6 +7636,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 13 }
 			}
 		}
@@ -7731,6 +7745,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 14 }
 			}
 		}
@@ -7839,6 +7854,7 @@ PUSSR_comintern_category = {
 		visible = {
 			hidden_trigger = {
 				NOT = { has_country_flag = PUSSR_ci_picking_nation }
+				NOT = { has_country_flag = PUSSR_ci_tr_open } # the list of states shows its own marks
 				check_variable = { PUSSR_ci_op_n > 15 }
 			}
 		}
