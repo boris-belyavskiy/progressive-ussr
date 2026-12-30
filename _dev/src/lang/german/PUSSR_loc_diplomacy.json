@@ -308,8 +308,12 @@
   "text": "Die Völker, die in der Union leben, sollen vollwertige Bürger sein und keine Untertanen. Wir öffnen ihnen den Weg in die sowjetischen Schulen, in die Fabriken und in die Machtorgane, und jedes Gebiet, das die sowjetische Lebensweise angenommen hat, wird in die eine Familie der Völker eintreten."
  },
  "PUSSR_ci_family_tt": {
-  "src": "cdf6ee3402",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+  "src": "e3816d1935",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$"
+ },
+ "PUSSR_ci_family_actions": {
+  "src": "cd86df8ea1",
+  "text": "Schaltet in der Diplomatie mit unseren Untertanen §Y„$PUSSR_give_states_action$“§! und §Y„$PUSSR_take_states_action$“§! frei"
  },
  "PUSSR_ci_family_subjects": {
   "src": "be714ab0ab",
@@ -1606,5 +1610,133 @@
  "PUSSR_ci_c2_empty_category": {
   "src": "8ef8560a10",
   "text": "Verdeckter Einfluss – 2"
+ },
+ "PUSSR_give_states_action": {
+  "src": "2b55a7c702",
+  "text": "Staat übertragen"
+ },
+ "PUSSR_give_states_action_desc": {
+  "src": "5167315d53",
+  "text": "Dem Untertan Staaten von uns übergeben. Er entscheidet, ob er sie annimmt."
+ },
+ "PUSSR_give_states_action_send_desc": {
+  "src": "be0c1fb2b7",
+  "text": "Staaten wählen, die wir übergeben?"
+ },
+ "PUSSR_take_states_action": {
+  "src": "edccfd155b",
+  "text": "Staat übernehmen"
+ },
+ "PUSSR_take_states_action_desc": {
+  "src": "d6631b0efd",
+  "text": "Dem Untertan Staaten nehmen, die wir beanspruchen oder die Kernland der UdSSR sind. Er entscheidet."
+ },
+ "PUSSR_take_states_action_send_desc": {
+  "src": "4ecccb5936",
+  "text": "Staaten wählen, die an uns gehen?"
+ },
+ "PUSSR_ci_tr_pending_tt": {
+  "src": "6b98f42d5e",
+  "text": "Wir warten auf keine Antwort zu einem früheren Angebot"
+ },
+ "PUSSR_ci_tr_title_give": {
+  "src": "178e09a548",
+  "text": "Staaten übertragen: [?SOV.PUSSR_ci_tr_target.GetName]"
+ },
+ "PUSSR_ci_tr_title_take": {
+  "src": "c64ece7e9f",
+  "text": "Staaten übernehmen: [?SOV.PUSSR_ci_tr_target.GetName]"
+ },
+ "PUSSR_ci_tr_empty": {
+  "src": "95224790c5",
+  "text": "Keine passenden Staaten"
+ },
+ "PUSSR_ci_tr_prev": {
+  "src": "f6dab074d7",
+  "text": "Zurück"
+ },
+ "PUSSR_ci_tr_next": {
+  "src": "9c714cf25e",
+  "text": "Weiter"
+ },
+ "PUSSR_ci_tr_page_text": {
+  "src": "8aa56cfefd",
+  "text": "Seite [?SOV.PUSSR_ci_tr_page_shown|0] von [?SOV.PUSSR_ci_tr_pages|0]"
+ },
+ "PUSSR_ci_tr_info": {
+  "src": "5a9668f304",
+  "text": "Gewählt: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nZustimmungschance: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
+ },
+ "PUSSR_ci_tr_close": {
+  "src": "4ae50d3073",
+  "text": "Schließen"
+ },
+ "PUSSR_ci_tr_confirm": {
+  "src": "0467ae4bb8",
+  "text": "Bestätigen"
+ },
+ "pussr.880.t": {
+  "src": "643a22b6e0",
+  "text": "Sowjetische Staaten unter unserer Verwaltung"
+ },
+ "pussr.880.d": {
+  "src": "453b21cdf3",
+  "text": "Die Sowjetunion bietet an, uns einen Teil ihres Landes zu übergeben. Staaten im Angebot: [?SOV.PUSSR_ci_tr_picked^num|0]."
+ },
+ "pussr.880.a": {
+  "src": "55da927afc",
+  "text": "Wir nehmen an"
+ },
+ "pussr.880.b": {
+  "src": "8d66f4159d",
+  "text": "Wir lehnen ab"
+ },
+ "pussr.881.t": {
+  "src": "78be78938e",
+  "text": "Moskau übernimmt"
+ },
+ "pussr.881.d": {
+  "src": "9738b0eaf4",
+  "text": "Die Sowjetunion will einen Teil unseres Landes unter ihre Verwaltung nehmen. Staaten in der Bitte: [?SOV.PUSSR_ci_tr_picked^num|0]."
+ },
+ "pussr.881.a": {
+  "src": "2b66adf7ec",
+  "text": "Zustimmen"
+ },
+ "pussr.881.b": {
+  "src": "06af88a2e3",
+  "text": "Ablehnen"
+ },
+ "pussr.882.t": {
+  "src": "abd75d09e3",
+  "text": "Zustimmung erhalten"
+ },
+ "pussr.882.d": {
+  "src": "dc171bff16",
+  "text": "[FROM.GetNameDefCap] hat unsere Staaten unter die eigene Verwaltung genommen."
+ },
+ "pussr.882.d2": {
+  "src": "35e39abd14",
+  "text": "[FROM.GetNameDefCap] hat zugestimmt: Die Staaten gehen an die Sowjetunion."
+ },
+ "pussr.882.a": {
+  "src": "de665302f0",
+  "text": "Gut"
+ },
+ "pussr.883.t": {
+  "src": "43c8464605",
+  "text": "Absage"
+ },
+ "pussr.883.d": {
+  "src": "2c44dfc664",
+  "text": "[FROM.GetNameDefCap] hat unser Angebot zu den Staaten abgelehnt."
+ },
+ "pussr.883.a": {
+  "src": "b5bf5f293f",
+  "text": "Nun gut"
+ },
+ "PUSSR_world_peace_threat": {
+  "src": "446cb3492d",
+  "text": "Friede unter dem Sowjetbanner"
  }
 }

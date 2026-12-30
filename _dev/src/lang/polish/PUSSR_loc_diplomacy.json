@@ -308,8 +308,12 @@
   "text": "Ludy żyjące w Związku powinny stać się jego pełnoprawnymi obywatelami, a nie poddanymi. Otworzymy im drogę do radzieckich szkół, zakładów i organów władzy, a każda kraina, która przyjęła radziecki ład, wejdzie do jednej rodziny narodów."
  },
  "PUSSR_ci_family_tt": {
-  "src": "cdf6ee3402",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+  "src": "e3816d1935",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$"
+ },
+ "PUSSR_ci_family_actions": {
+  "src": "cd86df8ea1",
+  "text": "Odblokowuje w dyplomacji z naszymi poddanymi §Y„$PUSSR_give_states_action$”§! i §Y„$PUSSR_take_states_action$”§!"
  },
  "PUSSR_ci_family_subjects": {
   "src": "be714ab0ab",
@@ -1606,5 +1610,133 @@
  "PUSSR_ci_c2_empty_category": {
   "src": "8ef8560a10",
   "text": "Tajny wpływ – 2"
+ },
+ "PUSSR_give_states_action": {
+  "src": "2b55a7c702",
+  "text": "Przekaż region"
+ },
+ "PUSSR_give_states_action_desc": {
+  "src": "5167315d53",
+  "text": "Przekazać poddanemu nasze regiony. On zdecyduje, czy je przyjąć."
+ },
+ "PUSSR_give_states_action_send_desc": {
+  "src": "be0c1fb2b7",
+  "text": "Wybrać regiony, które przekażemy?"
+ },
+ "PUSSR_take_states_action": {
+  "src": "edccfd155b",
+  "text": "Przejmij region"
+ },
+ "PUSSR_take_states_action_desc": {
+  "src": "d6631b0efd",
+  "text": "Zabrać poddanemu regiony, do których mamy roszczenia lub które są narodowe dla ZSRR. On zdecyduje."
+ },
+ "PUSSR_take_states_action_send_desc": {
+  "src": "4ecccb5936",
+  "text": "Wybrać regiony, które przejdą do nas?"
+ },
+ "PUSSR_ci_tr_pending_tt": {
+  "src": "6b98f42d5e",
+  "text": "Nie czekamy na odpowiedź na wcześniejszą ofertę regionów"
+ },
+ "PUSSR_ci_tr_title_give": {
+  "src": "178e09a548",
+  "text": "Przekaż regiony: [?SOV.PUSSR_ci_tr_target.GetName]"
+ },
+ "PUSSR_ci_tr_title_take": {
+  "src": "c64ece7e9f",
+  "text": "Przejmij regiony: [?SOV.PUSSR_ci_tr_target.GetName]"
+ },
+ "PUSSR_ci_tr_empty": {
+  "src": "95224790c5",
+  "text": "Brak odpowiednich regionów"
+ },
+ "PUSSR_ci_tr_prev": {
+  "src": "f6dab074d7",
+  "text": "Wstecz"
+ },
+ "PUSSR_ci_tr_next": {
+  "src": "9c714cf25e",
+  "text": "Dalej"
+ },
+ "PUSSR_ci_tr_page_text": {
+  "src": "8aa56cfefd",
+  "text": "Str. [?SOV.PUSSR_ci_tr_page_shown|0] z [?SOV.PUSSR_ci_tr_pages|0]"
+ },
+ "PUSSR_ci_tr_info": {
+  "src": "5a9668f304",
+  "text": "Wybrano: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nSzansa na zgodę: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
+ },
+ "PUSSR_ci_tr_close": {
+  "src": "4ae50d3073",
+  "text": "Zamknij"
+ },
+ "PUSSR_ci_tr_confirm": {
+  "src": "0467ae4bb8",
+  "text": "Potwierdź"
+ },
+ "pussr.880.t": {
+  "src": "643a22b6e0",
+  "text": "Radzieckie regiony pod naszym zarządem"
+ },
+ "pussr.880.d": {
+  "src": "453b21cdf3",
+  "text": "Związek Radziecki proponuje przekazać nam część swoich ziem. Regiony w ofercie: [?SOV.PUSSR_ci_tr_picked^num|0]."
+ },
+ "pussr.880.a": {
+  "src": "55da927afc",
+  "text": "Przyjmujemy"
+ },
+ "pussr.880.b": {
+  "src": "8d66f4159d",
+  "text": "Odmawiamy"
+ },
+ "pussr.881.t": {
+  "src": "78be78938e",
+  "text": "Moskwa przejmuje zarząd"
+ },
+ "pussr.881.d": {
+  "src": "9738b0eaf4",
+  "text": "Związek Radziecki prosi o przekazanie pod jego zarząd części naszych ziem. Regiony w prośbie: [?SOV.PUSSR_ci_tr_picked^num|0]."
+ },
+ "pussr.881.a": {
+  "src": "2b66adf7ec",
+  "text": "Zgoda"
+ },
+ "pussr.881.b": {
+  "src": "06af88a2e3",
+  "text": "Odmów"
+ },
+ "pussr.882.t": {
+  "src": "abd75d09e3",
+  "text": "Mamy zgodę"
+ },
+ "pussr.882.d": {
+  "src": "dc171bff16",
+  "text": "[FROM.GetNameDefCap]: nasze regiony przyjęte pod zarząd."
+ },
+ "pussr.882.d2": {
+  "src": "35e39abd14",
+  "text": "[FROM.GetNameDefCap]: jest zgoda, regiony przechodzą do Związku Radzieckiego."
+ },
+ "pussr.882.a": {
+  "src": "de665302f0",
+  "text": "Dobrze"
+ },
+ "pussr.883.t": {
+  "src": "43c8464605",
+  "text": "Odmowa"
+ },
+ "pussr.883.d": {
+  "src": "2c44dfc664",
+  "text": "[FROM.GetNameDefCap]: nasza oferta w sprawie regionów odrzucona."
+ },
+ "pussr.883.a": {
+  "src": "b5bf5f293f",
+  "text": "Trudno"
+ },
+ "PUSSR_world_peace_threat": {
+  "src": "446cb3492d",
+  "text": "Pokój pod radzieckim sztandarem"
  }
 }

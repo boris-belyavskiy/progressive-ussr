@@ -308,8 +308,12 @@
   "text": "Os povos que vivem na União devem se tornar cidadãos de pleno direito, e não súditos. Abriremos para eles o caminho para as escolas soviéticas, as fábricas e os órgãos de poder, e cada território que adotar o modo de vida soviético entrará na família única de povos."
  },
  "PUSSR_ci_family_tt": {
-  "src": "cdf6ee3402",
-  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$"
+  "src": "e3816d1935",
+  "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$"
+ },
+ "PUSSR_ci_family_actions": {
+  "src": "cd86df8ea1",
+  "text": "Libera na diplomacia com nossos súditos §Y\"$PUSSR_give_states_action$\"§! e §Y\"$PUSSR_take_states_action$\"§!"
  },
  "PUSSR_ci_family_subjects": {
   "src": "be714ab0ab",
@@ -1606,5 +1610,133 @@
  "PUSSR_ci_c2_empty_category": {
   "src": "8ef8560a10",
   "text": "Influência secreta — 2"
+ },
+ "PUSSR_give_states_action": {
+  "src": "2b55a7c702",
+  "text": "Ceder um estado"
+ },
+ "PUSSR_give_states_action_desc": {
+  "src": "5167315d53",
+  "text": "Entregar estados nossos ao súdito. Ele decide se os aceita."
+ },
+ "PUSSR_give_states_action_send_desc": {
+  "src": "be0c1fb2b7",
+  "text": "Escolher os estados que entregaremos?"
+ },
+ "PUSSR_take_states_action": {
+  "src": "edccfd155b",
+  "text": "Assumir um estado"
+ },
+ "PUSSR_take_states_action_desc": {
+  "src": "d6631b0efd",
+  "text": "Tomar do súdito estados que reivindicamos ou que são centrais da URSS. Ele decide se concorda."
+ },
+ "PUSSR_take_states_action_send_desc": {
+  "src": "4ecccb5936",
+  "text": "Escolher os estados que passarão a nós?"
+ },
+ "PUSSR_ci_tr_pending_tt": {
+  "src": "6b98f42d5e",
+  "text": "Não aguardamos resposta a uma oferta anterior de estados"
+ },
+ "PUSSR_ci_tr_title_give": {
+  "src": "178e09a548",
+  "text": "Ceder estados: [?SOV.PUSSR_ci_tr_target.GetName]"
+ },
+ "PUSSR_ci_tr_title_take": {
+  "src": "c64ece7e9f",
+  "text": "Assumir estados: [?SOV.PUSSR_ci_tr_target.GetName]"
+ },
+ "PUSSR_ci_tr_empty": {
+  "src": "95224790c5",
+  "text": "Não há estados adequados"
+ },
+ "PUSSR_ci_tr_prev": {
+  "src": "f6dab074d7",
+  "text": "Voltar"
+ },
+ "PUSSR_ci_tr_next": {
+  "src": "9c714cf25e",
+  "text": "Avançar"
+ },
+ "PUSSR_ci_tr_page_text": {
+  "src": "8aa56cfefd",
+  "text": "Pág. [?SOV.PUSSR_ci_tr_page_shown|0] de [?SOV.PUSSR_ci_tr_pages|0]"
+ },
+ "PUSSR_ci_tr_info": {
+  "src": "5a9668f304",
+  "text": "Escolhidos: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance de acordo: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
+ },
+ "PUSSR_ci_tr_close": {
+  "src": "4ae50d3073",
+  "text": "Fechar"
+ },
+ "PUSSR_ci_tr_confirm": {
+  "src": "0467ae4bb8",
+  "text": "Confirmar"
+ },
+ "pussr.880.t": {
+  "src": "643a22b6e0",
+  "text": "Estados soviéticos sob nossa gestão"
+ },
+ "pussr.880.d": {
+  "src": "453b21cdf3",
+  "text": "A União Soviética oferece nos entregar parte de suas terras. Estados na oferta: [?SOV.PUSSR_ci_tr_picked^num|0]."
+ },
+ "pussr.880.a": {
+  "src": "55da927afc",
+  "text": "Aceitamos"
+ },
+ "pussr.880.b": {
+  "src": "8d66f4159d",
+  "text": "Recusamos"
+ },
+ "pussr.881.t": {
+  "src": "78be78938e",
+  "text": "Moscou assume o comando"
+ },
+ "pussr.881.d": {
+  "src": "9738b0eaf4",
+  "text": "A União Soviética pede para administrar parte de nossas terras. Estados no pedido: [?SOV.PUSSR_ci_tr_picked^num|0]."
+ },
+ "pussr.881.a": {
+  "src": "2b66adf7ec",
+  "text": "Concordar"
+ },
+ "pussr.881.b": {
+  "src": "06af88a2e3",
+  "text": "Recusar"
+ },
+ "pussr.882.t": {
+  "src": "abd75d09e3",
+  "text": "Acordo obtido"
+ },
+ "pussr.882.d": {
+  "src": "dc171bff16",
+  "text": "[FROM.GetNameDefCap] assumiu a gestão dos nossos estados."
+ },
+ "pussr.882.d2": {
+  "src": "35e39abd14",
+  "text": "[FROM.GetNameDefCap] concordou: os estados passam à União Soviética."
+ },
+ "pussr.882.a": {
+  "src": "de665302f0",
+  "text": "Ótimo"
+ },
+ "pussr.883.t": {
+  "src": "43c8464605",
+  "text": "Recusa"
+ },
+ "pussr.883.d": {
+  "src": "2c44dfc664",
+  "text": "[FROM.GetNameDefCap] recusou nossa oferta sobre os estados."
+ },
+ "pussr.883.a": {
+  "src": "b5bf5f293f",
+  "text": "Pois é"
+ },
+ "PUSSR_world_peace_threat": {
+  "src": "446cb3492d",
+  "text": "A paz sob a bandeira soviética"
  }
 }
