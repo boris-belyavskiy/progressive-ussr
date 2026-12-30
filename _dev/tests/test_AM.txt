@@ -1,0 +1,122 @@
+# TEMPORARY scenario (never ships with the mod): "Transfer a State" and "Take over a State" with a puppet, the
+# revision of a puppet without a coast, the world tension when only the Union and its puppets are left (30.12.2026).
+# We play the USSR. Run: bash _dev/tests/run_test.sh AM SOV 4 150. One step a day or two by the date.
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_1 } date > 1936.1.2 }
+				set_global_flag = PUSSR_am_1
+				complete_national_focus = PUSSR_critical_theory
+				complete_national_focus = PUSSR_comintern
+				complete_national_focus = PUSSR_strategic_security
+				complete_national_focus = PUSSR_family_of_nations
+				SOV = { puppet = POL }
+				SOV = { puppet = HUN }
+				if = { limit = { POL = { is_subject_of = SOV } HUN = { is_subject_of = SOV } } log = "PUSSRTEST AM ok: the set up: Poland and Hungary are our puppets" }
+				else = { log = "PUSSRTEST ERROR AM the set up: NOT true" }
+				if = { limit = { HUN = { PUSSR_ci_security_target_ok = yes } } log = "PUSSRTEST AM ok: a puppet without a coast can stand in the slot of the revision" }
+				else = { log = "PUSSRTEST ERROR AM a puppet without a coast in the slot: NOT true" }
+				# "Transfer a State": two of our states to Poland
+				POL = { SOV = { set_variable = { PUSSR_ci_tr_target = PREV } } }
+				set_variable = { PUSSR_ci_tr_kind = 1 }
+				PUSSR_ci_tr_open_effect = yes
+				log = "PUSSRTEST AM note: states to give [?PUSSR_ci_tr_list^num], pages [?PUSSR_ci_tr_pages], on the page [?PUSSR_ci_tr_page^num], chance [?PUSSR_ci_tr_chance]"
+				if = { limit = { check_variable = { PUSSR_ci_tr_list^num > 20 } check_variable = { PUSSR_ci_tr_page^num = 20 } check_variable = { PUSSR_ci_tr_pages > 1 } has_country_flag = PUSSR_ci_tr_open } log = "PUSSRTEST AM ok: the window opens with a page of 20 states" }
+				else = { log = "PUSSRTEST ERROR AM the list and the page: NOT true" }
+				if = { limit = { NOT = { is_in_array = { array = PUSSR_ci_tr_list value = 219 } } } log = "PUSSRTEST AM ok: Moscow is not in the list" }
+				else = { log = "PUSSRTEST ERROR AM Moscow is in the list" }
+				var:PUSSR_ci_tr_page^0 = { SOV = { set_variable = { PUSSR_am_g1 = PREV } PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_ci_tr_page^1 = { SOV = { set_variable = { PUSSR_am_g2 = PREV } PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_ci_tr_page^2 = { SOV = { PUSSR_ci_tr_toggle_effect = yes PUSSR_ci_tr_toggle_effect = yes } }
+				if = { limit = { check_variable = { PUSSR_ci_tr_picked^num = 2 } } log = "PUSSRTEST AM ok: two states chosen, the third taken off by a second click" }
+				else = { log = "PUSSRTEST ERROR AM chosen: [?PUSSR_ci_tr_picked^num], not 2" }
+				POL = { set_country_flag = PUSSR_test_ev880_a }
+				PUSSR_ci_tr_send_effect = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_2 } date > 1936.1.5 }
+				set_global_flag = PUSSR_am_2
+				POL = { clr_country_flag = PUSSR_test_ev880_a }
+				set_temp_variable = { t_ok = 0 }
+				var:PUSSR_am_g1 = { if = { limit = { is_owned_by = POL is_controlled_by = POL } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
+				var:PUSSR_am_g2 = { if = { limit = { is_owned_by = POL is_controlled_by = POL } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
+				if = { limit = { check_variable = { t_ok = 2 } NOT = { has_country_flag = PUSSR_ci_tr_pending } } log = "PUSSRTEST AM ok: Poland agreed, both states are Polish" }
+				else = { log = "PUSSRTEST ERROR AM after the yes: [?t_ok] states of 2 are Polish" }
+				# "Take over a State": Warsaw and one more, by claims
+				POL = { capital_scope = { add_claim_by = SOV SOV = { set_variable = { PUSSR_am_t1 = PREV } } } }
+				POL = { random_owned_controlled_state = { limit = { is_capital = no } add_claim_by = SOV SOV = { set_variable = { PUSSR_am_t2 = PREV } } } }
+				set_variable = { PUSSR_ci_tr_kind = 2 }
+				PUSSR_ci_tr_open_effect = yes
+				log = "PUSSRTEST AM note: states to take [?PUSSR_ci_tr_list^num]"
+				if = { limit = { is_in_array = { array = PUSSR_ci_tr_list value = PUSSR_am_t1 } is_in_array = { array = PUSSR_ci_tr_list value = PUSSR_am_t2 } } log = "PUSSRTEST AM ok: the claimed states, the capital too, are in the list" }
+				else = { log = "PUSSRTEST ERROR AM the claimed states are not in the list" }
+				var:PUSSR_am_t1 = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_am_t2 = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
+				# first a refusal
+				POL = { set_country_flag = PUSSR_test_ev881_b }
+				PUSSR_ci_tr_send_effect = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_3 } date > 1936.1.8 }
+				set_global_flag = PUSSR_am_3
+				POL = { clr_country_flag = PUSSR_test_ev881_b }
+				set_temp_variable = { t_ok = 0 }
+				var:PUSSR_am_t1 = { if = { limit = { is_owned_by = POL } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
+				var:PUSSR_am_t2 = { if = { limit = { is_owned_by = POL } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
+				if = { limit = { check_variable = { t_ok = 2 } NOT = { has_country_flag = PUSSR_ci_tr_pending } } log = "PUSSRTEST AM ok: a refusal changes nothing and can be asked again" }
+				else = { log = "PUSSRTEST ERROR AM after the no: [?t_ok] states of 2 are Polish" }
+				PUSSR_ci_tr_open_effect = yes
+				var:PUSSR_am_t1 = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
+				var:PUSSR_am_t2 = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
+				POL = { set_country_flag = PUSSR_test_ev881_a }
+				PUSSR_ci_tr_send_effect = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_4 } date > 1936.1.11 }
+				set_global_flag = PUSSR_am_4
+				set_temp_variable = { t_ok = 0 }
+				var:PUSSR_am_t1 = { if = { limit = { is_owned_by = SOV is_controlled_by = SOV } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
+				var:PUSSR_am_t2 = { if = { limit = { is_owned_by = SOV is_controlled_by = SOV } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
+				if = { limit = { check_variable = { t_ok = 2 } POL = { exists = yes is_subject_of = SOV } } log = "PUSSRTEST AM ok: Poland agreed, Warsaw and the other state are ours, Poland lives on" }
+				else = { log = "PUSSRTEST ERROR AM after taking: [?t_ok] states of 2 are ours" }
+				add_named_threat = { threat = 80 name = PUSSR_world_peace_threat }
+				set_temp_variable = { t_before = threat }
+				log = "PUSSRTEST AM note: tension with free countries [?t_before|2]"
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_5 } date > 1936.1.13 }
+				set_global_flag = PUSSR_am_5
+				if = { limit = { threat > 0.5 } log = "PUSSRTEST AM ok: while others are free the tension stands" }
+				else = { log = "PUSSRTEST ERROR AM the tension fell while others are free" }
+				every_other_country = {
+					limit = { is_subject = no }
+					SOV = { annex_country = { target = PREV transfer_troops = no } }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_6 } date > 1936.1.14 }
+				set_global_flag = PUSSR_am_6
+				every_other_country = {
+					limit = { NOT = { is_subject_of = SOV } is_government_in_exile = no }
+					log = "PUSSRTEST AM note: still free: [This.GetName]"
+					SOV = { annex_country = { target = PREV transfer_troops = no } }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_7 } date > 1936.1.17 }
+				set_global_flag = PUSSR_am_7
+				set_temp_variable = { t_after = threat }
+				if = { limit = { threat < 0.005 } log = "PUSSRTEST AM ok: only the Union and its puppets: tension [?t_after|3]" }
+				else = { log = "PUSSRTEST ERROR AM only the Union and its puppets, but the tension is [?t_after|3]" }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_8 } date > 1936.1.25 }
+				set_global_flag = PUSSR_am_8
+				if = { limit = { threat < 0.005 } log = "PUSSRTEST AM ok: the tension stays at 0" }
+				else = { log = "PUSSRTEST ERROR AM the tension came back" }
+				log = "PUSSRTEST AM done"
+			}
+		}
+	}
+}

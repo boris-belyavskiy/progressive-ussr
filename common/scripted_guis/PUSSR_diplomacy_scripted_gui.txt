@@ -106,4 +106,55 @@ scripted_gui = {
 			}
 		}
 	}
+
+	# "Transfer a State" / "Take over a State": the window with the list of states (the author, 30 December 2026)
+	PUSSR_ci_tr_gui = {
+		context_type = player_context
+		window_name = "PUSSR_ci_tr_popup"
+
+		visible = {
+			is_ai = no
+			has_country_flag = PUSSR_ci_tr_open
+		}
+
+		ai_enabled = { always = no }
+
+		dynamic_lists = {
+			PUSSR_ci_tr_grid = {
+				array = PUSSR_ci_tr_page
+				entry_container = PUSSR_ci_tr_entry
+				change_scope = yes
+			}
+		}
+
+		triggers = {
+			PUSSR_ci_tr_title_give_visible = { check_variable = { PUSSR_ci_tr_kind = 1 } }
+			PUSSR_ci_tr_title_take_visible = { check_variable = { PUSSR_ci_tr_kind = 2 } }
+			PUSSR_ci_tr_empty_visible = { check_variable = { PUSSR_ci_tr_list^num < 1 } }
+			PUSSR_ci_tr_prev_click_enabled = { check_variable = { PUSSR_ci_tr_page_num > 0 } }
+			PUSSR_ci_tr_next_click_enabled = { check_variable = { PUSSR_ci_tr_page_num < PUSSR_ci_tr_page_last } }
+			PUSSR_ci_tr_yes_click_enabled = { check_variable = { PUSSR_ci_tr_picked^num > 0 } }
+			PUSSR_ci_tr_mark_visible = { SOV = { is_in_array = { array = PUSSR_ci_tr_picked value = PREV } } }
+		}
+
+		effects = {
+			PUSSR_ci_tr_box_click = {
+				SOV = { PUSSR_ci_tr_toggle_effect = yes }
+			}
+			PUSSR_ci_tr_prev_click = {
+				subtract_from_variable = { PUSSR_ci_tr_page_num = 1 }
+				PUSSR_ci_tr_page_effect = yes
+			}
+			PUSSR_ci_tr_next_click = {
+				add_to_variable = { PUSSR_ci_tr_page_num = 1 }
+				PUSSR_ci_tr_page_effect = yes
+			}
+			PUSSR_ci_tr_yes_click = {
+				PUSSR_ci_tr_send_effect = yes
+			}
+			PUSSR_ci_tr_no_click = {
+				PUSSR_ci_tr_clear_effect = yes
+			}
+		}
+	}
 }

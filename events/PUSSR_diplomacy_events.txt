@@ -673,3 +673,107 @@ country_event = {
 		}
 	}
 }
+
+# 880. The puppet is asked (give): the chance is its opinion of the Soviet Union
+country_event = {
+	id = pussr.880
+	title = pussr.880.t
+	desc = pussr.880.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_ci_opinion_chance_effect = yes
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.880.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev880_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev880_b }
+		}
+		hidden_effect = { PUSSR_ci_tr_accept_effect = yes }
+	}
+
+	option = {
+		name = pussr.880.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev880_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev880_a }
+		}
+		hidden_effect = { PUSSR_ci_tr_refuse_effect = yes }
+	}
+}
+
+# 881. The puppet is asked (take): the chance is its opinion of the Soviet Union
+country_event = {
+	id = pussr.881
+	title = pussr.881.t
+	desc = pussr.881.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PUSSR_ci_opinion_chance_effect = yes
+			PUSSR_ci_draw_lot_effect = yes
+		}
+	}
+
+	option = {
+		name = pussr.881.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 has_country_flag = PUSSR_ci_yes }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev881_a } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev881_b }
+		}
+		hidden_effect = { PUSSR_ci_tr_accept_effect = yes }
+	}
+
+	option = {
+		name = pussr.881.b
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 NOT = { has_country_flag = PUSSR_ci_yes } }
+			modifier = { add = 1000 has_country_flag = PUSSR_test_ev881_b } # test hooks
+			modifier = { factor = 0.001 has_country_flag = PUSSR_test_ev881_a }
+		}
+		hidden_effect = { PUSSR_ci_tr_refuse_effect = yes }
+	}
+}
+
+# 882 / 883. The answer of the puppet (FROM)
+country_event = {
+	id = pussr.882
+	title = pussr.882.t
+	desc = {
+		text = pussr.882.d
+		trigger = { check_variable = { PUSSR_ci_tr_kind = 1 } }
+	}
+	desc = {
+		text = pussr.882.d2
+		trigger = { check_variable = { PUSSR_ci_tr_kind = 2 } }
+	}
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = { name = pussr.882.a }
+}
+
+country_event = {
+	id = pussr.883
+	title = pussr.883.t
+	desc = pussr.883.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = { name = pussr.883.a }
+}

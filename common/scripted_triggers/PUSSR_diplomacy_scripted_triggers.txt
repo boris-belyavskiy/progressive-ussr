@@ -88,6 +88,7 @@ PUSSR_ci_country_busy_covert = {
 # our puppets). is_neighbor_of counts only the land the Soviet Union controls itself
 PUSSR_ci_security_target_ok = {
 	OR = {
+		is_subject_of = SOV # our puppets, also without a coast (the author, 30 December)
 		is_neighbor_of = SOV
 		any_owned_state = { is_coastal = yes }
 		any_neighbor_country = {
@@ -262,5 +263,28 @@ PUSSR_ci_strike_ok = {
 	SOV = {
 		has_completed_focus = PUSSR_self_determination
 		has_political_power > 49.9
+	}
+}
+
+# STATE scope: the lists of "Transfer a State" and "Take over a State" (the author, 30 December 2026). The other side
+# carries the flag PUSSR_ci_tr_party while the list is built or the states move. Ours to give: any state of the Soviet
+# Union but its capital; to take: a state of the puppet we claim or hold as national, its capital too
+PUSSR_ci_tr_giveable = {
+	is_owned_by = SOV
+	is_capital = no
+	OR = {
+		is_controlled_by = SOV
+		CONTROLLER = { has_country_flag = PUSSR_ci_tr_party }
+	}
+}
+PUSSR_ci_tr_takeable = {
+	OWNER = { has_country_flag = PUSSR_ci_tr_party }
+	OR = {
+		is_controlled_by = SOV
+		CONTROLLER = { has_country_flag = PUSSR_ci_tr_party }
+	}
+	OR = {
+		is_claimed_by = SOV
+		is_core_of = SOV
 	}
 }

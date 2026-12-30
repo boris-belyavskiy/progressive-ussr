@@ -345,8 +345,13 @@ SECTIONS = [
          'doors of Soviet schools, factories and organs of power to them, and every land that has accepted the '
          'Soviet way of life will join the one family of peoples.'),
         ('PUSSR_ci_family_tt',
-         _INTRO[0] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$',
-         _INTRO[1] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!\n$PUSSR_ci_family_subjects$'),
+         _INTRO[0] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$',
+         _INTRO[1] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$'),
+        ('PUSSR_ci_family_actions',
+         'Открывает в дипломатии с нашими субъектами §Y«$PUSSR_give_states_action$»§! и '
+         '§Y«$PUSSR_take_states_action$»§!',
+         'Unlocks §Y"$PUSSR_give_states_action$"§! and §Y"$PUSSR_take_states_action$"§! in the diplomacy with our '
+         'subjects'),
         ('PUSSR_ci_family_subjects',
          'Субъекты в §YСЭВ§! передают нам ещё §G+25%§! людских ресурсов и §G50%§! верфей',
          'Subjects in §YCOMECON§! give us §G+25%§! more of their manpower and §G50%§! of their dockyards'),
@@ -1245,6 +1250,72 @@ for _key, _kind, _num, _ru, _en, _prio in DP.SLOTS:
         _SLOT_ROWS.append((f'PUSSR_ci_{_name}_category', _ru, _en))
         _SLOT_ROWS.append((f'PUSSR_ci_{_name}_category_desc', '', ''))
 SECTIONS.append(('Slots of the Comintern', _SLOT_ROWS))
+
+# "Transfer a State" and "Take over a State" with our puppets, the world tension (the author, 30 December 2026)
+SECTIONS.append(('Transfer of states and world peace', [
+    ('PUSSR_ci_security_revision_subject', '$PUSSR_ci_security_revision$', '$PUSSR_ci_security_revision$'),
+    ('PUSSR_ci_security_revision_subject_desc', '$PUSSR_ci_security_revision_desc$',
+     '$PUSSR_ci_security_revision_desc$'),
+    ('PUSSR_ci_revision_subject_mission', '$PUSSR_ci_revision_mission$', '$PUSSR_ci_revision_mission$'),
+    ('PUSSR_ci_revision_subject_mission_desc', '$PUSSR_ci_revision_mission_desc$',
+     '$PUSSR_ci_revision_mission_desc$'),
+    ('PUSSR_give_states_action', 'Передать регион в управление', 'Transfer a State'),
+    ('PUSSR_give_states_action_title', '$PUSSR_give_states_action$', '$PUSSR_give_states_action$'),
+    ('PUSSR_give_states_action_desc', 'Передать субъекту наши регионы. Ему решать, принять ли их.',
+     'Hand some of our states to the subject. It decides whether to take them.'),
+    ('PUSSR_give_states_action_send_desc', 'Выбрать регионы, которые мы передадим стране?',
+     'Choose the states we will hand over?'),
+    ('PUSSR_take_states_action', 'Взять управление регионом', 'Take over a State'),
+    ('PUSSR_take_states_action_title', '$PUSSR_take_states_action$', '$PUSSR_take_states_action$'),
+    ('PUSSR_take_states_action_desc',
+     'Забрать у субъекта регионы, на которые у нас есть претензии или которые национальны для СССР. Ему решать, '
+     'согласиться ли.',
+     'Take from the subject the states we claim or hold as our cores. It decides whether to agree.'),
+    ('PUSSR_take_states_action_send_desc', 'Выбрать регионы, которые перейдут к нам?',
+     'Choose the states that will pass to us?'),
+    ('PUSSR_ci_tr_pending_tt', 'Мы не ждём ответа на прошлое предложение о регионах',
+     'We are not waiting for an answer to an earlier offer of states'),
+    ('PUSSR_ci_tr_title_give', 'Передать регионы: [?SOV.PUSSR_ci_tr_target.GetName]',
+     'Transfer States: [?SOV.PUSSR_ci_tr_target.GetName]'),
+    ('PUSSR_ci_tr_title_take', 'Взять управление: [?SOV.PUSSR_ci_tr_target.GetName]',
+     'Take over States: [?SOV.PUSSR_ci_tr_target.GetName]'),
+    ('PUSSR_ci_tr_empty', 'Подходящих регионов нет', 'There are no suitable states'),
+    ('PUSSR_ci_tr_prev', 'Назад', 'Back'),
+    ('PUSSR_ci_tr_next', 'Далее', 'Next'),
+    ('PUSSR_ci_tr_page_text', 'Стр. [?SOV.PUSSR_ci_tr_page_shown|0] из [?SOV.PUSSR_ci_tr_pages|0]',
+     'Page [?SOV.PUSSR_ci_tr_page_shown|0] of [?SOV.PUSSR_ci_tr_pages|0]'),
+    ('PUSSR_ci_tr_info',
+     'Выбрано: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nВероятность согласия: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!',
+     'Chosen: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance of consent: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!'),
+    ('PUSSR_ci_tr_close', 'Закрыть', 'Close'),
+    ('PUSSR_ci_tr_confirm', 'Подтвердить', 'Confirm'),
+    ('pussr.880.t', 'Советские регионы под наше управление', 'Soviet States under Our Administration'),
+    ('pussr.880.d',
+     'Советский Союз предлагает передать нам часть своих земель. Регионов в предложении: '
+     '[?SOV.PUSSR_ci_tr_picked^num|0].',
+     'The Soviet Union offers to hand us some of its land. States in the offer: [?SOV.PUSSR_ci_tr_picked^num|0].'),
+    ('pussr.880.a', 'Принимаем', 'We accept'),
+    ('pussr.880.b', 'Откажемся', 'We decline'),
+    ('pussr.881.t', 'Москва берёт управление', 'Moscow Takes Over'),
+    ('pussr.881.d',
+     'Советский Союз просит передать под его управление часть наших земель. Регионов в просьбе: '
+     '[?SOV.PUSSR_ci_tr_picked^num|0].',
+     'The Soviet Union asks to take some of our land under its administration. States in the request: '
+     '[?SOV.PUSSR_ci_tr_picked^num|0].'),
+    ('pussr.881.a', 'Согласиться', 'Agree'),
+    ('pussr.881.b', 'Отказать', 'Refuse'),
+    ('pussr.882.t', 'Согласие получено', 'Consent Given'),
+    ('pussr.882.d', 'Страна [FROM.GetNameDef] приняла наши регионы под своё управление.',
+     '[FROM.GetNameDefCap] has taken our states under its administration.'),
+    ('pussr.882.d2', 'Страна [FROM.GetNameDef] согласилась: регионы переходят Советскому Союзу.',
+     '[FROM.GetNameDefCap] has agreed: the states pass to the Soviet Union.'),
+    ('pussr.882.a', 'Хорошо', 'Good'),
+    ('pussr.883.t', 'Отказ', 'Refusal'),
+    ('pussr.883.d', 'Страна [FROM.GetNameDef] отклонила наше предложение о регионах.',
+     '[FROM.GetNameDefCap] has turned down our offer about the states.'),
+    ('pussr.883.a', 'Что ж', 'So be it'),
+    ('PUSSR_world_peace_threat', 'Мир под советским флагом', 'The world at peace under the Soviet banner'),
+]))
 
 # The icons of the peoples on the map: a copy for every number of a list (PUSSR_diplomacy.py), so every copy has its texts
 _PEOPLE_ROWS = []

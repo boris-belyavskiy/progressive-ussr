@@ -1,0 +1,259 @@
+###############################################################################
+# Progressive USSR - diplomacy direction, the author, 30 December 2026: "Transfer a State" and "Take over a State" in
+# the diplomacy with our puppets (focus "One Family of Peoples"), and the world at peace under the Soviet banner.
+# The Soviet Union keeps the choice: PUSSR_ci_tr_target (the puppet), PUSSR_ci_tr_kind (1 give, 2 take), the arrays
+# PUSSR_ci_tr_list (all the states), PUSSR_ci_tr_page (20 of them), PUSSR_ci_tr_picked. Flags: PUSSR_ci_tr_open (the
+# window), PUSSR_ci_tr_pending (the puppet has not answered yet). The puppet agrees by its opinion of us.
+###############################################################################
+
+# SOV scope: PUSSR_ci_tr_target and PUSSR_ci_tr_kind are set; opens the window
+PUSSR_ci_tr_open_effect = {
+	clear_array = PUSSR_ci_tr_picked
+	set_variable = { PUSSR_ci_tr_page_num = 0 }
+	PUSSR_ci_tr_build_list_effect = yes
+	PUSSR_ci_tr_page_effect = yes
+	var:PUSSR_ci_tr_target = {
+		PUSSR_ci_opinion_chance_effect = yes
+		SOV = { set_variable = { PUSSR_ci_tr_chance = PREV.PUSSR_ci_last_chance } }
+	}
+	multiply_variable = { PUSSR_ci_tr_chance = 100 }
+	set_country_flag = PUSSR_ci_tr_open
+}
+
+# SOV scope: the states of the window. To give: the national states of the puppet, then those next to it, then the rest
+PUSSR_ci_tr_build_list_effect = {
+	clear_array = PUSSR_ci_tr_list
+	var:PUSSR_ci_tr_target = { set_country_flag = PUSSR_ci_tr_party }
+	if = {
+		limit = { check_variable = { PUSSR_ci_tr_kind = 1 } }
+		var:PUSSR_ci_tr_target = {
+			every_core_state = {
+				limit = { PUSSR_ci_tr_giveable = yes }
+				PUSSR_ci_tr_list_state_effect = yes
+			}
+		}
+		every_owned_state = {
+			limit = {
+				PUSSR_ci_tr_giveable = yes
+				NOT = { has_state_flag = PUSSR_ci_tr_listed }
+				any_neighbor_state = { OWNER = { has_country_flag = PUSSR_ci_tr_party } }
+			}
+			PUSSR_ci_tr_list_state_effect = yes
+		}
+		every_owned_state = {
+			limit = {
+				PUSSR_ci_tr_giveable = yes
+				NOT = { has_state_flag = PUSSR_ci_tr_listed }
+			}
+			PUSSR_ci_tr_list_state_effect = yes
+		}
+	}
+	else = {
+		var:PUSSR_ci_tr_target = {
+			every_owned_state = {
+				limit = { PUSSR_ci_tr_takeable = yes }
+				PUSSR_ci_tr_list_state_effect = yes
+			}
+		}
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_tr_list
+		clr_state_flag = PUSSR_ci_tr_listed
+	}
+	var:PUSSR_ci_tr_target = { clr_country_flag = PUSSR_ci_tr_party }
+}
+
+# STATE scope
+PUSSR_ci_tr_list_state_effect = {
+	set_state_flag = PUSSR_ci_tr_listed
+	SOV = { add_to_array = { PUSSR_ci_tr_list = PREV } }
+}
+
+# SOV scope: the 20 states of the page PUSSR_ci_tr_page_num (from 0)
+PUSSR_ci_tr_page_effect = {
+	clear_array = PUSSR_ci_tr_page
+	set_variable = { PUSSR_ci_tr_pages = PUSSR_ci_tr_list^num }
+	add_to_variable = { PUSSR_ci_tr_pages = 19 }
+	divide_variable = { PUSSR_ci_tr_pages = 20 }
+	subtract_from_variable = { PUSSR_ci_tr_pages = 0.475 } # then the rounding gives the whole part
+	round_variable = PUSSR_ci_tr_pages
+	clamp_variable = { var = PUSSR_ci_tr_pages min = 1 }
+	set_variable = { PUSSR_ci_tr_page_last = PUSSR_ci_tr_pages }
+	subtract_from_variable = { PUSSR_ci_tr_page_last = 1 }
+	clamp_variable = { var = PUSSR_ci_tr_page_num min = 0 max = PUSSR_ci_tr_page_last }
+	set_variable = { PUSSR_ci_tr_page_shown = PUSSR_ci_tr_page_num }
+	add_to_variable = { PUSSR_ci_tr_page_shown = 1 }
+	set_temp_variable = { t_tr_from = PUSSR_ci_tr_page_num }
+	multiply_temp_variable = { t_tr_from = 20 }
+	set_temp_variable = { t_tr_to = t_tr_from }
+	add_to_temp_variable = { t_tr_to = 20 }
+	clamp_temp_variable = { var = t_tr_to max = PUSSR_ci_tr_list^num }
+	for_loop_effect = {
+		start = t_tr_from
+		end = t_tr_to
+		value = t_tr_i
+		add_to_array = { PUSSR_ci_tr_page = PUSSR_ci_tr_list^t_tr_i }
+	}
+}
+
+# SOV scope, PREV - the state of the row clicked
+PUSSR_ci_tr_toggle_effect = {
+	if = {
+		limit = { is_in_array = { array = PUSSR_ci_tr_picked value = PREV } }
+		remove_from_array = { array = PUSSR_ci_tr_picked value = PREV }
+	}
+	else = {
+		add_to_array = { PUSSR_ci_tr_picked = PREV }
+	}
+}
+
+# SOV scope: "Confirm": the puppet is asked
+PUSSR_ci_tr_send_effect = {
+	clr_country_flag = PUSSR_ci_tr_open
+	set_country_flag = { flag = PUSSR_ci_tr_pending value = 1 days = 10 }
+	if = {
+		limit = { check_variable = { PUSSR_ci_tr_kind = 1 } }
+		var:PUSSR_ci_tr_target = { country_event = { id = pussr.880 hours = 6 } }
+	}
+	else = {
+		var:PUSSR_ci_tr_target = { country_event = { id = pussr.881 hours = 6 } }
+	}
+}
+
+# COUNTRY scope: the puppet that agreed. The answer goes first: the puppet may lose its last state and be gone
+PUSSR_ci_tr_accept_effect = {
+	if = {
+		limit = { is_subject_of = SOV }
+		set_country_flag = PUSSR_ci_tr_party
+		SOV = { country_event = { id = pussr.882 hours = 6 } }
+		SOV = {
+			for_each_scope_loop = {
+				array = PUSSR_ci_tr_picked
+				if = {
+					limit = {
+						check_variable = { SOV.PUSSR_ci_tr_kind = 1 }
+						PUSSR_ci_tr_giveable = yes
+					}
+					var:SOV.PUSSR_ci_tr_target = { transfer_state = PREV }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SOV.PUSSR_ci_tr_kind = 2 }
+						PUSSR_ci_tr_takeable = yes
+					}
+					SOV = { transfer_state = PREV }
+				}
+			}
+		}
+		clr_country_flag = PUSSR_ci_tr_party
+		SOV = { PUSSR_ci_tr_after_effect = yes }
+	}
+	SOV = { PUSSR_ci_tr_clear_effect = yes }
+}
+
+# SOV scope: what follows the map
+PUSSR_ci_tr_after_effect = {
+	PUSSR_comecon_yards_effect = yes
+	PUSSR_ci_refresh_security_states_effect = yes
+	PUSSR_ci_refresh_capitals_effect = yes
+	PUSSR_ci_refresh_int_nations_effect = yes
+}
+
+# COUNTRY scope: the puppet that declined; nothing follows (the author)
+PUSSR_ci_tr_refuse_effect = {
+	SOV = {
+		country_event = { id = pussr.883 hours = 6 }
+		PUSSR_ci_tr_clear_effect = yes
+	}
+}
+
+# SOV scope
+PUSSR_ci_tr_clear_effect = {
+	clr_country_flag = PUSSR_ci_tr_open
+	clr_country_flag = PUSSR_ci_tr_pending
+	clear_array = PUSSR_ci_tr_picked
+	clear_array = PUSSR_ci_tr_list
+	clear_array = PUSSR_ci_tr_page
+}
+
+# SOV scope, every day while the window or the question stands: the puppet is gone or free - drop it
+PUSSR_ci_tr_cleanup_effect = {
+	set_temp_variable = { t_tr_ok = 0 }
+	var:PUSSR_ci_tr_target = {
+		if = {
+			limit = {
+				exists = yes
+				is_subject_of = SOV
+			}
+			SOV = { set_temp_variable = { t_tr_ok = 1 } }
+		}
+	}
+	if = {
+		limit = { check_variable = { t_tr_ok = 0 } }
+		PUSSR_ci_tr_clear_effect = yes
+	}
+}
+
+# SOV scope, every day: when the only countries left are the Soviet Union and its puppets (their puppets too; the
+# exiled governments do not count), the world tension falls to 0. The effect takes only constants: steps of 64..1
+PUSSR_world_peace_tension_effect = {
+	if = {
+		limit = {
+			threat > 0
+			NOT = {
+				any_other_country = {
+					exists = yes
+					is_government_in_exile = no
+					NOT = { is_subject_of = SOV }
+					NOT = {
+						AND = {
+							is_subject = yes
+							OVERLORD = { is_subject_of = SOV }
+						}
+					}
+				}
+			}
+		}
+		set_temp_variable = { t_wt = threat }
+		multiply_temp_variable = { t_wt = 100 }
+		if = {
+			limit = { check_variable = { t_wt > 63.99 } }
+			add_named_threat = { threat = -64 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 64 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 31.99 } }
+			add_named_threat = { threat = -32 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 32 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 15.99 } }
+			add_named_threat = { threat = -16 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 16 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 7.99 } }
+			add_named_threat = { threat = -8 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 8 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 3.99 } }
+			add_named_threat = { threat = -4 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 4 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 1.99 } }
+			add_named_threat = { threat = -2 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 2 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 0.99 } }
+			add_named_threat = { threat = -1 name = PUSSR_world_peace_threat }
+			subtract_from_temp_variable = { t_wt = 1 }
+		}
+		if = {
+			limit = { check_variable = { t_wt > 0 } }
+			add_named_threat = { threat = -1 name = PUSSR_world_peace_threat }
+		}
+	}
+}

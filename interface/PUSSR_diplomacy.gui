@@ -188,4 +188,141 @@ guiTypes = {
 			clicksound = click_default
 		}
 	}
+
+	# ---- "Transfer a State" / "Take over a State": the list of states, 20 on a page
+	containerWindowType = {
+		name = "PUSSR_ci_tr_popup"
+		size = { width = 440 height = 670 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_pol_goal"
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_title_give"
+			position = { x = 10 y = 16 }
+			font = "hoi_24header"
+			text = "PUSSR_ci_tr_title_give"
+			maxWidth = 420
+			maxHeight = 60
+			format = centre
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_title_take"
+			position = { x = 10 y = 16 }
+			font = "hoi_24header"
+			text = "PUSSR_ci_tr_title_take"
+			maxWidth = 420
+			maxHeight = 60
+			format = centre
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_empty"
+			position = { x = 30 y = 200 }
+			font = "hoi_18mbs"
+			text = "PUSSR_ci_tr_empty"
+			maxWidth = 380
+			maxHeight = 80
+			format = centre
+			alwaystransparent = yes
+		}
+		gridBoxType = {
+			name = "PUSSR_ci_tr_grid"
+			position = { x = 30 y = 82 }
+			size = { width = 380 height = 440 }
+			slotsize = { width = 380 height = 22 }
+			max_slots_horizontal = 1
+			format = "UPPER_LEFT"
+		}
+		buttonType = {
+			name = "PUSSR_ci_tr_prev"
+			position = { x = 30 y = 528 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "PUSSR_ci_tr_prev"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_page_text"
+			position = { x = 130 y = 534 }
+			font = "hoi_16mbs"
+			text = "PUSSR_ci_tr_page_text"
+			maxWidth = 180
+			maxHeight = 24
+			format = centre
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "PUSSR_ci_tr_next"
+			position = { x = 316 y = 528 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "PUSSR_ci_tr_next"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_info"
+			position = { x = 20 y = 566 }
+			font = "hoi_16mbs"
+			text = "PUSSR_ci_tr_info"
+			maxWidth = 400
+			maxHeight = 44
+			format = centre
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "PUSSR_ci_tr_no"
+			position = { x = 50 y = 616 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_tr_close"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			shortcut = "ESCAPE"
+		}
+		buttonType = {
+			name = "PUSSR_ci_tr_yes"
+			position = { x = 242 y = 616 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "PUSSR_ci_tr_confirm"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+	}
+
+	# a row of a state (change_scope: THIS is the state)
+	containerWindowType = {
+		name = "PUSSR_ci_tr_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 380 height = 22 }
+
+		buttonType = {
+			name = "PUSSR_ci_tr_box"
+			position = { x = 0 y = 1 }
+			quadTextureSprite = "GFX_checkbox_small"
+			frame = 1
+			clicksound = click_default
+		}
+		iconType = {
+			name = "PUSSR_ci_tr_mark"
+			position = { x = 0 y = 1 }
+			spriteType = "GFX_checkbox_small"
+			frame = 2
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_name"
+			position = { x = 30 y = 2 }
+			font = "hoi_16mbs"
+			text = "PUSSR_ci_country_name"
+			maxWidth = 350
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+	}
 }
