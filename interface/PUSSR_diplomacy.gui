@@ -335,34 +335,33 @@ guiTypes = {
 		}
 	}
 
-	# the label of a state on the map, a click ticks the state (state_mapicon: THIS is the state in its elements)
+	# the mark of a state on the map (state_mapicon: THIS is the state in its elements): the round icon of a decision of
+	# the game - a sheet on a clipboard, no name (the author, 30 December 2026); a click ticks the state, a ticked one is
+	# green
 	containerWindowType = {
 		name = "PUSSR_ci_tr_label"
-		position = { x = -101 y = -14 }
-		size = { width = 202 height = 29 }
+		position = { x = -20 y = -20 }
+		size = { width = 40 height = 40 }
 
 		buttonType = {
 			name = "PUSSR_ci_tr_label_button"
 			position = { x = 0 y = 0 }
-			quadTextureSprite = "GFX_sort_button_202x29_button"
+			quadTextureSprite = "GFX_mapicon_decision_bg"
+			frame = 1
 			clicksound = click_default
 		}
 		iconType = {
 			name = "PUSSR_ci_tr_label_mark"
 			position = { x = 0 y = 0 }
-			spriteType = "GFX_sort_button_202x29_button"
+			spriteType = "GFX_mapicon_decision_bg"
 			frame = 2
 			alwaystransparent = yes
 		}
-		instantTextBoxType = {
-			name = "PUSSR_ci_tr_label_name"
-			position = { x = 4 y = 5 }
-			font = "hoi_16mbs"
-			text = "PUSSR_ci_country_name"
-			maxWidth = 194
-			maxHeight = 20
-			format = centre
-			fixedsize = yes
+		iconType = {
+			name = "PUSSR_ci_tr_label_icon"
+			position = { x = 19 y = 19 }
+			spriteType = "GFX_decision_generic_decision"
+			centerPosition = yes
 			alwaystransparent = yes
 		}
 	}

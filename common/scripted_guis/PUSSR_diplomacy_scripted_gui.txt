@@ -159,7 +159,7 @@ scripted_gui = {
 		}
 	}
 
-	# the labels on the states while the window is open: the name and the tick; a click marks as in the list
+	# the marks on the states while the window is open; a click ticks as the tile of the list does
 	PUSSR_ci_tr_label_gui = {
 		context_type = state_mapicon
 		window_name = "PUSSR_ci_tr_label"
@@ -187,8 +187,8 @@ scripted_gui = {
 				is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS }
 				if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN label drawn [THIS.GetName]" }
 			}
-			PUSSR_ci_tr_label_name_visible = { is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS } }
 			PUSSR_ci_tr_label_mark_visible = { is_in_array = { array = SOV.PUSSR_ci_tr_picked value = THIS } }
+			PUSSR_ci_tr_label_icon_visible = { is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS } }
 		}
 
 		effects = {
