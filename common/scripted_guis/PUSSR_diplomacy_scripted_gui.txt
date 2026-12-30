@@ -157,4 +157,34 @@ scripted_gui = {
 			}
 		}
 	}
+
+	# the labels on the states while the window is open: the name and the tick; a click marks as in the list
+	PUSSR_ci_tr_label_gui = {
+		context_type = state_mapicon
+		window_name = "PUSSR_ci_tr_label"
+
+		mapicon_targets = {
+			target_array = SOV.PUSSR_ci_tr_states
+		}
+
+		visible = {
+			SOV = {
+				is_ai = no
+				has_country_flag = PUSSR_ci_tr_open
+			}
+			has_state_flag = PUSSR_ci_tr_listed
+		}
+
+		ai_enabled = { always = no }
+
+		triggers = {
+			PUSSR_ci_tr_label_mark_visible = { has_state_flag = PUSSR_ci_tr_on }
+		}
+
+		effects = {
+			PUSSR_ci_tr_label_button_click = {
+				SOV = { PUSSR_ci_tr_map_click_effect = yes }
+			}
+		}
+	}
 }

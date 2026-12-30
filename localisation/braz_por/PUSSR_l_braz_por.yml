@@ -1623,6 +1623,7 @@
  PUSSR_ci_tr_page_text:0 "Pág. [?SOV.PUSSR_ci_tr_page_shown|0] de [?SOV.PUSSR_ci_tr_pages|0]"
  PUSSR_ci_tr_info:0 "Escolhidos: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance de acordo: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Fechar"
+ PUSSR_ci_tr_hint:0 "Marque os estados na lista ou no mapa"
  PUSSR_ci_tr_confirm:0 "Confirmar"
  pussr.880.t:0 "Estados soviéticos sob nossa gestão"
  pussr.880.d:0 "A União Soviética oferece nos entregar parte de suas terras. Estados na oferta: [?SOV.PUSSR_ci_tr_picked^num|0]."

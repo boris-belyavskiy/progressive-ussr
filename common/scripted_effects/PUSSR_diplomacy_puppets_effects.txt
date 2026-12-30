@@ -4,10 +4,14 @@
 # The Soviet Union keeps the choice: PUSSR_ci_tr_target (the puppet), PUSSR_ci_tr_kind (1 give, 2 take), the arrays
 # PUSSR_ci_tr_list (all the states), PUSSR_ci_tr_page (20 of them), PUSSR_ci_tr_picked. Flags: PUSSR_ci_tr_open (the
 # window), PUSSR_ci_tr_pending (the puppet has not answered yet). The puppet agrees by its opinion of us.
+# The labels on the map (PUSSR_ci_tr_label_gui) stand on the states of PUSSR_ci_tr_states that carry the state flag
+# PUSSR_ci_tr_listed; the flag PUSSR_ci_tr_on is the tick; PUSSR_ci_tr_idx - the place of the state in the list.
 ###############################################################################
 
 # SOV scope: PUSSR_ci_tr_target and PUSSR_ci_tr_kind are set; opens the window
 PUSSR_ci_tr_open_effect = {
+	PUSSR_ci_tr_unmark_effect = yes # the states of an earlier choice
+	PUSSR_ci_tr_refresh_states_effect = yes
 	clear_array = PUSSR_ci_tr_picked
 	set_variable = { PUSSR_ci_tr_page_num = 0 }
 	PUSSR_ci_tr_build_list_effect = yes
@@ -22,6 +26,7 @@ PUSSR_ci_tr_open_effect = {
 
 # SOV scope: the states of the window. To give: the national states of the puppet, then those next to it, then the rest
 PUSSR_ci_tr_build_list_effect = {
+	PUSSR_ci_tr_unmark_effect = yes
 	clear_array = PUSSR_ci_tr_list
 	var:PUSSR_ci_tr_target = { set_country_flag = PUSSR_ci_tr_party }
 	if = {
@@ -56,16 +61,13 @@ PUSSR_ci_tr_build_list_effect = {
 			}
 		}
 	}
-	for_each_scope_loop = {
-		array = PUSSR_ci_tr_list
-		clr_state_flag = PUSSR_ci_tr_listed
-	}
 	var:PUSSR_ci_tr_target = { clr_country_flag = PUSSR_ci_tr_party }
 }
 
 # STATE scope
 PUSSR_ci_tr_list_state_effect = {
 	set_state_flag = PUSSR_ci_tr_listed
+	set_variable = { PUSSR_ci_tr_idx = SOV.PUSSR_ci_tr_list^num }
 	SOV = { add_to_array = { PUSSR_ci_tr_list = PREV } }
 }
 
@@ -101,9 +103,44 @@ PUSSR_ci_tr_toggle_effect = {
 	if = {
 		limit = { is_in_array = { array = PUSSR_ci_tr_picked value = PREV } }
 		remove_from_array = { array = PUSSR_ci_tr_picked value = PREV }
+		PREV = { clr_state_flag = PUSSR_ci_tr_on }
 	}
 	else = {
 		add_to_array = { PUSSR_ci_tr_picked = PREV }
+		PREV = { set_state_flag = PUSSR_ci_tr_on }
+	}
+}
+
+# SOV scope, PREV - the state whose label on the map was clicked: the same mark, and the list turns to its page
+PUSSR_ci_tr_map_click_effect = {
+	set_temp_variable = { t_tr_pg = PREV.PUSSR_ci_tr_idx }
+	PREV = { SOV = { PUSSR_ci_tr_toggle_effect = yes } }
+	divide_temp_variable = { t_tr_pg = 20 }
+	subtract_from_temp_variable = { t_tr_pg = 0.475 } # then the rounding gives the whole part
+	round_temp_variable = t_tr_pg
+	set_variable = { PUSSR_ci_tr_page_num = t_tr_pg }
+	PUSSR_ci_tr_page_effect = yes
+}
+
+# SOV scope: the states a label may stand on - ours and our subjects' (a constant list; also every day)
+PUSSR_ci_tr_refresh_states_effect = {
+	clear_array = PUSSR_ci_tr_states
+	every_owned_state = { SOV = { add_to_array = { PUSSR_ci_tr_states = PREV } } }
+	every_subject_country = {
+		every_owned_state = { SOV = { add_to_array = { PUSSR_ci_tr_states = PREV } } }
+	}
+}
+
+# SOV scope: takes the marks off the states of the list, before the arrays are cleared
+PUSSR_ci_tr_unmark_effect = {
+	for_each_scope_loop = {
+		array = PUSSR_ci_tr_list
+		clr_state_flag = PUSSR_ci_tr_listed
+		clr_state_flag = PUSSR_ci_tr_on
+	}
+	for_each_scope_loop = {
+		array = PUSSR_ci_tr_picked
+		clr_state_flag = PUSSR_ci_tr_on
 	}
 }
 
@@ -171,6 +208,7 @@ PUSSR_ci_tr_refuse_effect = {
 PUSSR_ci_tr_clear_effect = {
 	clr_country_flag = PUSSR_ci_tr_open
 	clr_country_flag = PUSSR_ci_tr_pending
+	PUSSR_ci_tr_unmark_effect = yes
 	clear_array = PUSSR_ci_tr_picked
 	clear_array = PUSSR_ci_tr_list
 	clear_array = PUSSR_ci_tr_page

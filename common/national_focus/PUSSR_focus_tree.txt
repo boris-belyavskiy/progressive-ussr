@@ -3731,6 +3731,7 @@ focus = {
 		}
 		hidden_effect = {
 			set_country_flag = PUSSR_ci_pp_rule
+			PUSSR_ci_tr_refresh_states_effect = yes
 			add_to_variable = { PUSSR_ci_compliance = 0.01 }
 			force_update_dynamic_modifier = yes
 			PUSSR_ci_refresh_int_nations_effect = yes

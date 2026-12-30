@@ -39,6 +39,27 @@ on_actions = {
 				var:PUSSR_ci_tr_page^2 = { SOV = { PUSSR_ci_tr_toggle_effect = yes PUSSR_ci_tr_toggle_effect = yes } }
 				if = { limit = { check_variable = { PUSSR_ci_tr_picked^num = 2 } } log = "PUSSRTEST AM ok: two states chosen, the third taken off by a second click" }
 				else = { log = "PUSSRTEST ERROR AM chosen: [?PUSSR_ci_tr_picked^num], not 2" }
+				# the labels on the map: the same marks as the list, the list turns to the page of the state
+				set_temp_variable = { t_miss = 0 }
+				for_each_scope_loop = {
+					array = PUSSR_ci_tr_list
+					if = {
+						limit = { OR = { NOT = { is_in_array = { array = SOV.PUSSR_ci_tr_states value = THIS } } NOT = { has_state_flag = PUSSR_ci_tr_listed } } }
+						SOV = { add_to_temp_variable = { t_miss = 1 } }
+					}
+				}
+				if = { limit = { check_variable = { t_miss = 0 } } log = "PUSSRTEST AM ok: every state of the list may carry a label" }
+				else = { log = "PUSSRTEST ERROR AM states without a label: [?t_miss]" }
+				var:PUSSR_ci_tr_list^45 = { SOV = { PUSSR_ci_tr_map_click_effect = yes } }
+				set_temp_variable = { t_flag = 0 }
+				var:PUSSR_ci_tr_list^45 = { if = { limit = { has_state_flag = PUSSR_ci_tr_on } SOV = { set_temp_variable = { t_flag = 1 } } } }
+				if = { limit = { check_variable = { PUSSR_ci_tr_page_num = 2 } check_variable = { PUSSR_ci_tr_picked^num = 3 } check_variable = { t_flag = 1 } } log = "PUSSRTEST AM ok: a click on a label ticks the state and turns the list to its page" }
+				else = { log = "PUSSRTEST ERROR AM the click on a label: page [?PUSSR_ci_tr_page_num], chosen [?PUSSR_ci_tr_picked^num], tick [?t_flag]" }
+				var:PUSSR_ci_tr_list^45 = { SOV = { PUSSR_ci_tr_map_click_effect = yes } }
+				set_temp_variable = { t_flag = 0 }
+				var:PUSSR_ci_tr_list^45 = { if = { limit = { has_state_flag = PUSSR_ci_tr_on } SOV = { set_temp_variable = { t_flag = 1 } } } }
+				if = { limit = { check_variable = { PUSSR_ci_tr_picked^num = 2 } check_variable = { t_flag = 0 } } log = "PUSSRTEST AM ok: the second click takes the tick off" }
+				else = { log = "PUSSRTEST ERROR AM the second click: chosen [?PUSSR_ci_tr_picked^num], tick [?t_flag]" }
 				POL = { set_country_flag = PUSSR_test_ev880_a }
 				PUSSR_ci_tr_send_effect = yes
 			}
@@ -51,6 +72,8 @@ on_actions = {
 				var:PUSSR_am_g2 = { if = { limit = { is_owned_by = POL is_controlled_by = POL } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
 				if = { limit = { check_variable = { t_ok = 2 } NOT = { has_country_flag = PUSSR_ci_tr_pending } } log = "PUSSRTEST AM ok: Poland agreed, both states are Polish" }
 				else = { log = "PUSSRTEST ERROR AM after the yes: [?t_ok] states of 2 are Polish" }
+				if = { limit = { NOT = { any_state = { OR = { has_state_flag = PUSSR_ci_tr_listed has_state_flag = PUSSR_ci_tr_on } } } } log = "PUSSRTEST AM ok: after the answer no state keeps a mark" }
+				else = { log = "PUSSRTEST ERROR AM marks stay on states after the answer" }
 				# "Take over a State": Warsaw and one more, by claims
 				POL = { capital_scope = { add_claim_by = SOV SOV = { set_variable = { PUSSR_am_t1 = PREV } } } }
 				POL = { random_owned_controlled_state = { limit = { is_capital = no } add_claim_by = SOV SOV = { set_variable = { PUSSR_am_t2 = PREV } } } }

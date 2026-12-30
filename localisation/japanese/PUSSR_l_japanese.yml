@@ -1623,6 +1623,7 @@
  PUSSR_ci_tr_page_text:0 "Page [?SOV.PUSSR_ci_tr_page_shown|0] of [?SOV.PUSSR_ci_tr_pages|0]"
  PUSSR_ci_tr_info:0 "Chosen: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance of consent: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Close"
+ PUSSR_ci_tr_hint:0 "Tick states in the list or on the map"
  PUSSR_ci_tr_confirm:0 "Confirm"
  pussr.880.t:0 "Soviet States under Our Administration"
  pussr.880.d:0 "The Soviet Union offers to hand us some of its land. States in the offer: [?SOV.PUSSR_ci_tr_picked^num|0]."

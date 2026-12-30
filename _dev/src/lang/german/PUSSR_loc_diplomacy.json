@@ -1671,6 +1671,10 @@
   "src": "4ae50d3073",
   "text": "Schließen"
  },
+ "PUSSR_ci_tr_hint": {
+  "src": "ff7e8d6cbf",
+  "text": "Staaten in der Liste oder auf der Karte wählen"
+ },
  "PUSSR_ci_tr_confirm": {
   "src": "0467ae4bb8",
   "text": "Bestätigen"

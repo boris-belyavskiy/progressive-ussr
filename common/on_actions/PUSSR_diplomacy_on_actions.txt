@@ -83,6 +83,7 @@ on_actions = {
 			}
 			if = { # focus 130: the cost and the days of "Integration of the People" follow the count of the states
 				limit = { has_completed_focus = PUSSR_family_of_nations }
+				PUSSR_ci_tr_refresh_states_effect = yes # the labels on the map of "Transfer a State"
 				for_each_scope_loop = {
 					array = PUSSR_ci_int_nations
 					if = {

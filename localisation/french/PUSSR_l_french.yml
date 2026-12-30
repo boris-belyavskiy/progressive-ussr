@@ -1623,6 +1623,7 @@
  PUSSR_ci_tr_page_text:0 "Page [?SOV.PUSSR_ci_tr_page_shown|0] sur [?SOV.PUSSR_ci_tr_pages|0]"
  PUSSR_ci_tr_info:0 "Choisis : §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance d'accord : §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Fermer"
+ PUSSR_ci_tr_hint:0 "Cochez les États dans la liste ou sur la carte"
  PUSSR_ci_tr_confirm:0 "Confirmer"
  pussr.880.t:0 "Des États soviétiques sous notre gestion"
  pussr.880.d:0 "L'Union soviétique propose de nous remettre une partie de ses terres. États dans l'offre : [?SOV.PUSSR_ci_tr_picked^num|0]."

@@ -1288,6 +1288,7 @@ SECTIONS.append(('Transfer of states and world peace', [
      'Выбрано: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nВероятность согласия: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!',
      'Chosen: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance of consent: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!'),
     ('PUSSR_ci_tr_close', 'Закрыть', 'Close'),
+    ('PUSSR_ci_tr_hint', 'Отмечайте регионы в списке или на карте', 'Tick states in the list or on the map'),
     ('PUSSR_ci_tr_confirm', 'Подтвердить', 'Confirm'),
     ('pussr.880.t', 'Советские регионы под наше управление', 'Soviet States under Our Administration'),
     ('pussr.880.d',

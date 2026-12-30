@@ -192,9 +192,9 @@ guiTypes = {
 	# ---- "Transfer a State" / "Take over a State": the list of states, 20 on a page
 	containerWindowType = {
 		name = "PUSSR_ci_tr_popup"
-		size = { width = 440 height = 670 }
-		orientation = center
-		origo = center
+		position = { x = -460 y = 70 } # on the right: the map with the labels stays open to clicks
+		size = { width = 440 height = 696 }
+		orientation = UPPER_RIGHT
 		moveable = yes
 		click_to_front = yes
 
@@ -276,6 +276,16 @@ guiTypes = {
 			format = centre
 			alwaystransparent = yes
 		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_hint"
+			position = { x = 20 y = 660 }
+			font = "hoi_16mbs"
+			text = "PUSSR_ci_tr_hint"
+			maxWidth = 400
+			maxHeight = 22
+			format = centre
+			alwaystransparent = yes
+		}
 		buttonType = {
 			name = "PUSSR_ci_tr_no"
 			position = { x = 50 y = 616 }
@@ -292,6 +302,44 @@ guiTypes = {
 			buttonText = "PUSSR_ci_tr_confirm"
 			buttonFont = "hoi_16mbs"
 			clicksound = click_default
+		}
+	}
+
+	# the label of a state on the map (state_mapicon: THIS is the state)
+	containerWindowType = {
+		name = "PUSSR_ci_tr_label"
+		position = { x = -74 y = -17 }
+		size = { width = 148 height = 34 }
+
+		buttonType = {
+			name = "PUSSR_ci_tr_label_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_148x34"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "PUSSR_ci_tr_label_box"
+			position = { x = 6 y = 8 }
+			spriteType = "GFX_checkbox_small"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "PUSSR_ci_tr_label_mark"
+			position = { x = 6 y = 8 }
+			spriteType = "GFX_checkbox_small"
+			frame = 2
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "PUSSR_ci_tr_label_name"
+			position = { x = 28 y = 8 }
+			font = "hoi_16mbs"
+			text = "PUSSR_ci_country_name"
+			maxWidth = 116
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
 		}
 	}
 

@@ -1671,6 +1671,10 @@
   "src": "4ae50d3073",
   "text": "Cerrar"
  },
+ "PUSSR_ci_tr_hint": {
+  "src": "ff7e8d6cbf",
+  "text": "Marca estados en la lista o en el mapa"
+ },
  "PUSSR_ci_tr_confirm": {
   "src": "0467ae4bb8",
   "text": "Confirmar"

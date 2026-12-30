@@ -1623,6 +1623,7 @@
  PUSSR_ci_tr_page_text:0 "Стр. [?SOV.PUSSR_ci_tr_page_shown|0] из [?SOV.PUSSR_ci_tr_pages|0]"
  PUSSR_ci_tr_info:0 "Выбрано: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nВероятность согласия: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Закрыть"
+ PUSSR_ci_tr_hint:0 "Отмечайте регионы в списке или на карте"
  PUSSR_ci_tr_confirm:0 "Подтвердить"
  pussr.880.t:0 "Советские регионы под наше управление"
  pussr.880.d:0 "Советский Союз предлагает передать нам часть своих земель. Регионов в предложении: [?SOV.PUSSR_ci_tr_picked^num|0]."

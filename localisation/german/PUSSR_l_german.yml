@@ -1623,6 +1623,7 @@
  PUSSR_ci_tr_page_text:0 "Seite [?SOV.PUSSR_ci_tr_page_shown|0] von [?SOV.PUSSR_ci_tr_pages|0]"
  PUSSR_ci_tr_info:0 "Gewählt: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nZustimmungschance: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Schließen"
+ PUSSR_ci_tr_hint:0 "Staaten in der Liste oder auf der Karte wählen"
  PUSSR_ci_tr_confirm:0 "Bestätigen"
  pussr.880.t:0 "Sowjetische Staaten unter unserer Verwaltung"
  pussr.880.d:0 "Die Sowjetunion bietet an, uns einen Teil ihres Landes zu übergeben. Staaten im Angebot: [?SOV.PUSSR_ci_tr_picked^num|0]."
