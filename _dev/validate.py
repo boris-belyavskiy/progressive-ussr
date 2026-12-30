@@ -234,6 +234,15 @@ def check_raw_conditions(ours, game):
     return n
 
 
+def check_bare_threat():
+    """The world tension read as a variable is global.threat: a bare `threat` there reads 0 and the effect does
+    nothing without any error (run AM, 30 December 2026). The trigger `threat > x` is fine."""
+    for pattern in ('common/**/*.txt', 'events/*.txt'):
+        for p in mod_files(pattern):
+            if re.search(r'set_(?:temp_)?variable\s*=\s*\{\s*\w+\s*=\s*threat\s*\}', read(p)):
+                err(f'{rel(p)}: the variable of the world tension is global.threat, a bare "threat" reads 0')
+
+
 def check_scripted_guis(ours):
     """The windows of the scripted GUIs: every name they use exists in the .gui files of the mod (a window, an entry
     container, a grid of a list, an element of a trigger, an effect or a property): a misspelt name is a silent bug in the
@@ -1774,6 +1783,7 @@ def main():
     check_politburo_elections(ours)
     check_lots()
     check_raw_conditions(ours, game)
+    check_bare_threat()
     check_scripted_guis(ours)
     check_slot_copies(ours)
     check_meta_effects(own)
