@@ -1331,26 +1331,19 @@ SECTIONS.append(('Atmosphere events', [
      'The Aurora Fires Again'),
     ('pussr.885.d',
      'В Ленинграде, колыбели Революции, открылся восьмой конгресс Коминтерна. Съезд был организован Львом '
-     'Троцким, вернувшимся на Родину после свержения Сталина, по поручению Политбюро. На нём Коминтерн, '
-     'прежний Третий интернационал, обновился и принял новое имя — Четвёртый интернационал.\n\nДелегаты со '
-     'всех континентов приняли декларацию об укреплении коммунистической гегемонии во всём мире. Первый '
-     'путь к ней — мирное объединение народов, насилие декларация осуждает. Мир, где у каждого есть '
-     'работа, крыша над головой, школа для детей и время для себя, нельзя навязать штыком. Зато его можно '
-     'построить и показать.\n\nВ завершение делегации отправились на крейсер «Аврора». В октябре 1917 года '
-     'его залп возвестил начало Великой Октябрьской революции. И вот в [GetYear] году над Невой прогремел '
-     'новый залп, ознаменовавший новый этап всемирной революционной борьбы. Гости, не сговариваясь, '
-     'запели — каждый на своём языке, но на один мотив.',
+     'Троцким, вернувшимся на Родину после свержения Сталина, по поручению Политбюро. Обновлённый '
+     'Коминтерн принял новое имя — Четвёртый интернационал.\n\nДелегаты приняли декларацию об укреплении '
+     'коммунистической гегемонии во всём мире. Путь к ней — мирное объединение народов, насилие '
+     'декларация осуждает.\n\nВ октябре 1917 года залп крейсера «Аврора» возвестил начало Великой '
+     'Октябрьской революции. И вот в [GetYear] году над Невой прогремел новый залп, ознаменовавший новый '
+     'этап всемирной революционной борьбы.',
      'The Eighth Congress of the Comintern has opened in Leningrad, cradle of the Revolution. It was '
      'organized, on behalf of the Politburo, by Lev Trotsky, who returned to the motherland after '
-     "Stalin's overthrow. At this congress the Comintern, the former Third International, renewed itself "
-     'and took a new name: the Fourth International.\n\nDelegates from every continent adopted a '
-     'declaration on strengthening communist hegemony throughout the world. The first road to it is the '
-     'peaceful union of peoples, and the declaration condemns violence. A world where everyone has work, '
-     'a roof overhead, a school for the children and time of their own cannot be imposed at bayonet '
-     'point. But it can be built, for all to see.\n\nAt the close, the delegations went to the cruiser '
-     'Aurora. In October 1917 her salvo heralded the start of the Great October Revolution. And now, in '
-     '[GetYear], a new salvo thundered over the Neva, marking a new stage in the world revolutionary '
-     'struggle. Unprompted, the guests burst into song - each in their own language, but all to one tune.'),
+     "Stalin's overthrow. The renewed Comintern took a new name: the Fourth International.\n\nThe delegates "
+     'adopted a declaration on strengthening communist hegemony throughout the world. The road to it is '
+     'the peaceful union of peoples; the declaration condemns violence.\n\nIn October 1917 the cruiser '
+     "Aurora's salvo heralded the Great October Revolution. Now, in [GetYear], a new salvo has thundered "
+     'over the Neva, marking a new stage in the world revolutionary struggle.'),
     ('pussr.885.a',
      'Мы наш, мы новый мир построим!',
      'We will build a new world of our own!'),
@@ -1361,21 +1354,18 @@ SECTIONS.append(('Atmosphere events', [
      'Четверть мира коммунистическая',
      'A Quarter of the World Is Communist'),
     ('pussr.886.d',
-     'Четверть мира теперь за коммунистическими странами. Когда Коминтерн, ставший Четвёртым '
-     'интернационалом, принимал в Ленинграде декларацию о новом мире, её называли красивой мечтой. '
-     'Сегодня в эту мечту верят миллионы людей на разных концах земли.\n\nДекларация обещала, что новый мир '
-     'можно построить и показать. Коминтерн берётся за первое дело — взаимную помощь. С ленинградского '
-     'вокзала уходит поезд с врачами, учителями и инженерами: они едут туда, где нужны больницы, школы и '
-     'электростанции.\n\nПровожать их пришли тысячи горожан. Когда состав тронулся, на перроне запели ту же '
-     'песню, что и после залпа «Авроры», и пассажиры подхватили её из открытых окон.',
-     'A quarter of the world now belongs to the communist countries. When the Comintern, reborn as the '
-     'Fourth International, adopted its declaration on a new world in Leningrad, people called it a '
-     'beautiful dream. Today millions in every corner of the earth believe in that dream.\n\nThe '
-     'declaration promised that a new world could be built for all to see. The Comintern is taking up the '
-     'first task: mutual aid. A train is leaving a Leningrad station with doctors, teachers and '
-     'engineers, bound for places that need hospitals, schools and power stations.\n\nThousands of '
-     'townspeople have come to see them off. As the train pulled out, the platform struck up the same '
-     "song that had followed the Aurora's salvo, and the passengers joined in from the open windows."),
+     'Четверть мира теперь за коммунистическими странами. Когда Коминтерн принимал в Ленинграде '
+     'декларацию о новом мире, её называли красивой мечтой. Сегодня в эту мечту верят миллионы '
+     'людей.\n\nКоминтерн берётся за первое дело — взаимную помощь. С ленинградского вокзала уходит поезд с '
+     'врачами, учителями и инженерами: они едут туда, где нужны больницы, школы и '
+     'электростанции.\n\nПровожать их пришли тысячи горожан. Когда состав тронулся, на перроне запели '
+     '«Интернационал», и пассажиры подхватили его из открытых окон.',
+     'A quarter of the world now belongs to the communist countries. When the Comintern adopted its '
+     'declaration on a new world in Leningrad, people called it a beautiful dream. Today millions believe '
+     'in that dream.\n\nThe Comintern is taking up its first task: mutual aid. A train is leaving Leningrad '
+     'with doctors, teachers and engineers, bound for places that need hospitals, schools and power '
+     'stations.\n\nThousands of townspeople have come to see them off. As the train pulled out, the '
+     'platform struck up the Internationale, and the passengers joined in from the open windows.'),
     ('pussr.886.a',
      'В добрый путь, товарищи!',
      'A safe journey, comrades!'),
@@ -1386,22 +1376,18 @@ SECTIONS.append(('Atmosphere events', [
      'Полмира коммунистические',
      'Half the World Is Communist'),
     ('pussr.887.d',
-     'Половина мира теперь за коммунистическими странами. От того, как две половины мира будут говорить '
-     'друг с другом, зависит будущее обеих.\n\nКоминтерн собрал новый конгресс и впервые позвал на него '
-     'наблюдателей из стран, выбравших другой путь. Гостей провели по Красной площади, показали им '
-     'заводы, школы и рабочие кварталы и разрешили спрашивать о чём угодно. Спрашивали о заработках, о '
-     'выборах и о том, можно ли здесь спорить с правительством. Споры затянулись до утра, и это был '
-     'лучший ответ.\n\nЗадача теперь другая. Раньше Коминтерн добивался, чтобы его услышали, а сегодня '
-     'учится слушать сам. Ленинградская декларация ставит на первое место мирное объединение, а '
-     'договориться можно только с тем, кого понимаешь.',
-     'Half the world now belongs to the communist countries. How the two halves of the world speak to '
-     'each other will decide the future of both.\n\nThe Comintern has convened a new congress and, for the '
-     'first time, invited observers from countries that chose a different path. The guests were shown '
-     "around Red Square, then factories, schools and workers' districts, and were free to ask about "
-     'anything. They asked about wages, about elections and whether one could argue with the government '
-     'here. The arguments went on until morning, and that was the best answer of all.\n\nThe task is '
-     'different now. Once the Comintern strove to be heard; today it is learning to listen. The Leningrad '
-     'Declaration puts peaceful union first, and you can only come to terms with those you understand.'),
+     'Половина мира теперь за коммунистическими странами. От того, как две половины будут говорить друг с '
+     'другом, зависит будущее обеих.\n\nНа новый конгресс Коминтерн впервые позвал гостей из стран, '
+     'выбравших другой путь. Их провели по Красной площади, показали им заводы и школы и разрешили '
+     'спрашивать о чём угодно, даже о том, можно ли здесь спорить с правительством. Споры затянулись до '
+     'утра, и это был лучший ответ.\n\nРаньше Коминтерн добивался, чтобы его услышали, а сегодня учится '
+     'слушать сам: мирно объединиться можно только с тем, кого понимаешь.',
+     'Half the world now belongs to the communist countries. How the two halves speak to each other will '
+     'decide the future of both.\n\nFor the first time, the Comintern invited guests to its congress from '
+     'countries that chose a different path. They were shown around Red Square, factories and schools, '
+     'and were free to ask anything, even whether one could argue with the government here. The arguments '
+     'went on until morning, and that was the best answer of all.\n\nOnce the Comintern strove to be heard; '
+     'today it is learning to listen. Peaceful union is only possible with those you understand.'),
     ('pussr.887.a',
      'Место за столом найдётся каждому!',
      'A place at the table for everyone!'),
@@ -1412,24 +1398,19 @@ SECTIONS.append(('Atmosphere events', [
      'Три четверти мира коммунистические',
      'Three Quarters of the World Is Communist'),
     ('pussr.888.d',
-     'Уже три четверти мира за коммунистическими странами. На конгрессе Коминтерна прозвучал вопрос, '
-     'которого ждали: не пора ли поторопить остальных? Делегаты ответили словами Ленинградской '
-     'декларации, осуждающей насилие. Остальным решено предложить мир, торговлю и место за общим '
-     'столом.\n\nГлавной заботой становятся раны, которые оставило это трудное время. Коминтерн призывает '
-     'вместе восстанавливать разрушенное, бороться с голодом и болезнями и переводить военные заводы на '
-     'мирный труд.\n\nПо поручению Политбюро Челябинский танковый завод переориентирован на мирную '
-     'продукцию — в знак добрых намерений для всего мира. Под аплодисменты и музыку заводского оркестра с '
-     'конвейера, где собирали танки, сошёл первый трактор. За ним уже выстроились следующие, и каждому '
-     'найдётся своё поле.',
+     'Уже три четверти мира за коммунистическими странами. На конгрессе Коминтерна спросили: не пора ли '
+     'поторопить остальных? Делегаты напомнили, что Ленинградская декларация осуждает насилие, и '
+     'предложили остальным мир, торговлю и место за общим столом.\n\nГлавная забота теперь — залечить раны, '
+     'которые оставило это трудное время, и вместе победить голод и болезни.\n\nПо поручению Политбюро '
+     'Челябинский танковый завод переориентирован на мирную продукцию — в знак добрых намерений для всего '
+     'мира. Под аплодисменты с конвейера, где собирали танки, сошёл первый трактор.',
      'Already three quarters of the world belong to the communist countries. At the Comintern congress '
-     'came the question everyone expected: was it not time to hurry the rest along? The delegates '
-     'answered in the words of the Leningrad Declaration, which condemns violence. The others are to be '
-     'offered peace, trade and a place at the common table.\n\nThe chief concern now is the wounds left by '
-     'these hard times. The Comintern calls on all to rebuild together what was destroyed, to fight '
-     'hunger and disease and to turn war plants to peaceful work.\n\nOn behalf of the Politburo, the '
-     'Chelyabinsk Tank Plant has switched to civilian production - a token of goodwill to the whole '
-     "world. To applause and the music of the plant's band, the first tractor rolled off the line that "
-     'once built tanks. More are already lined up behind it, and there is a field waiting for every one.'),
+     'someone asked: is it not time to hurry the rest along? The delegates recalled that the Leningrad '
+     'Declaration condemns violence, and offered the others peace, trade and a place at the common '
+     'table.\n\nThe chief concern now is to heal the wounds of these hard times and to defeat hunger and '
+     'disease together.\n\nOn behalf of the Politburo, the Chelyabinsk Tank Plant has switched to civilian '
+     'production - a token of goodwill to the whole world. To applause, the first tractor rolled off the '
+     'line that once built tanks.'),
     ('pussr.888.a',
      'Перекуём мечи на орала!',
      'Let us beat our swords into plowshares!'),
@@ -1440,23 +1421,19 @@ SECTIONS.append(('Atmosphere events', [
      'Весь мир коммунистический',
      'The Whole World Is Communist'),
     ('pussr.889.d',
-     'Коммунистическим стал весь мир. То, что Коминтерн, ставший Четвёртым интернационалом, провозгласил '
-     'в Ленинграде, стало жизнью всей планеты.\n\nВ эти дни многие вспоминают, с чего всё начиналось. '
-     'Страной правил страх, и казалось, что так будет всегда. Но Верховный Совет избрал новое Политбюро, '
-     'и эпоха Сталина ушла в прошлое. Её конец навсегда связан с одним именем: [SOV.PUSSR_GetHeroName]. '
-     'Без тех дней Троцкий не вернулся бы на Родину, не собрался бы конгресс в Ленинграде и не прогремел '
-     'бы новый залп «Авроры».\n\nКорреспонденты спрашивают, можно ли было тогда предвидеть такое будущее. В '
-     'ответ [SOV.PUSSR_GetHeroName] только улыбается и напоминает, что работа не окончена: новый мир мало '
-     'построить, его нужно обустроить и сберечь.',
-     'The whole world has turned communist. What the Comintern, reborn as the Fourth International, '
-     'proclaimed in Leningrad has become the life of the entire planet.\n\nThese days many recall how it '
-     'all began. Fear ruled the country, and it seemed it always would. But the Supreme Soviet elected a '
-     'new Politburo, and the age of Stalin passed into history. Its end is forever linked with one name: '
-     '[SOV.PUSSR_GetHeroName]. Without those days, Trotsky would not have come home, the congress in '
-     "Leningrad would never have met, and the Aurora's new salvo would never have rung out.\n\nReporters "
-     'ask whether such a future could have been foreseen back then. [SOV.PUSSR_GetHeroName] only smiles '
-     'and replies that the work is not over: it is not enough to build a new world - it must be put in '
-     'order and kept safe.'),
+     'Коммунистическим стал весь мир. То, что Коминтерн провозгласил в Ленинграде, стало жизнью всей '
+     'планеты.\n\nМногие вспоминают, с чего всё начиналось. Страной правил страх, но Верховный Совет избрал '
+     'новое Политбюро, и эпоха Сталина ушла в прошлое. Её конец навсегда связан с одним именем: '
+     '[SOV.PUSSR_GetHeroName]. Без тех дней не было бы ни конгресса в Ленинграде, ни нового залпа '
+     '«Авроры».\n\nНа вопрос, можно ли было предвидеть такое будущее, [SOV.PUSSR_GetHeroName] только '
+     'улыбается и напоминает: новый мир мало построить, его нужно обустроить и сберечь.',
+     'The whole world has turned communist. What the Comintern proclaimed in Leningrad has become the '
+     'life of the entire planet.\n\nMany recall how it all began. Fear ruled the country, but the Supreme '
+     'Soviet elected a new Politburo, and the age of Stalin passed into history. Its end is forever '
+     'linked with one name: [SOV.PUSSR_GetHeroName]. Without those days there would have been no congress '
+     'in Leningrad and no new salvo from the Aurora.\n\nAsked whether such a future could have been '
+     'foreseen, [SOV.PUSSR_GetHeroName] only smiles and replies that it is not enough to build a new '
+     'world: it must be put in order and kept safe.'),
     ('pussr.889.a',
      'Мы наш, мы новый мир построили!',
      'We have built a new world of our own!'),
@@ -1469,20 +1446,17 @@ SECTIONS.append(('Atmosphere events', [
     ('pussr.890.d',
      'На Земле больше нет враждующих держав: все народы объединены вокруг Советского Союза. Мир, о '
      'котором мечтали столько поколений, наступил.\n\nКрейсер «Аврора» снова дал залп над Невой. Первый '
-     'возвестил революцию, второй — новый этап борьбы за лучшую жизнь, а третий стал салютом миру. После '
-     'него орудие зачехлили навсегда.\n\nСилы, которые уходили на войны, теперь нужны самой планете: '
-     'оросить пустыни, освоить Арктику и океан, победить голод и болезни. А в Калуге, где жил и работал '
-     'Циолковский, открывается Институт межпланетных сообщений. Учёный называл Землю колыбелью разума, в '
-     'которой нельзя оставаться вечно. Путь, начатый в колыбели Революции, ведёт теперь к звёздам.',
+     'возвестил революцию, второй — новый этап борьбы за лучшую жизнь, а третий стал салютом миру.\n\nСилы, '
+     'которые уходили на войны, теперь нужны самой планете: оросить пустыни, освоить Арктику и океан. А в '
+     'Калуге, городе Циолковского, открывается Институт межпланетных сообщений. Путь, начатый в колыбели '
+     'Революции, ведёт теперь к звёздам.',
      'There are no more warring powers on Earth: all peoples are united around the Soviet Union. The '
-     'peace that so many generations dreamed of has come.\n\nThe cruiser Aurora has once again fired a '
-     'salvo over the Neva. Her first heralded the Revolution, the second a new stage in the struggle for '
-     'a better life, and the third was a salute to peace. After it, the gun was covered for good.\n\nThe '
-     'strength once spent on wars is now needed by the planet itself: to water the deserts, to open up '
-     'the Arctic and the ocean, to conquer hunger and disease. And in Kaluga, where Tsiolkovsky lived and '
-     'worked, an Institute of Interplanetary Travel is opening. The scientist called the Earth the cradle '
-     'of reason, where no one can stay forever. The road that began in the cradle of the Revolution now '
-     'leads to the stars.'),
+     'peace that so many generations dreamed of has come.\n\nThe cruiser Aurora has again fired a salvo '
+     'over the Neva. Her first heralded the Revolution, the second a new stage in the struggle for a '
+     'better life, and the third was a salute to peace.\n\nThe strength once spent on wars is now needed by '
+     'the planet itself: to water the deserts, to open up the Arctic and the ocean. And in Kaluga, the '
+     'city of Tsiolkovsky, an Institute of Interplanetary Travel is opening. The road that began in the '
+     'cradle of the Revolution now leads to the stars.'),
     ('pussr.890.a',
      'К звёздам, товарищи!',
      'To the stars, comrades!'),

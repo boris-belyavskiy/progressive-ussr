@@ -417,6 +417,60 @@ def check_atmosphere(ours):
         err('LAR_occupation.txt: the uprising does not call pussr.898 - run build.py')
 
 
+NEWS_WIDTH, NEWS_LINES = 460, 13  # Description of EventWindow_News; the button starts at the 14th line
+
+
+def check_news_window(game):
+    """The text of our world news fits the window of the game (30.12.2026: the button covered the end of the news of
+    the congress). The font of the description is hoi4_typewriter16, as the game's interface/core.gfx names it; the
+    lines are counted with the empty ones between the paragraphs, a substitution at its plausible length."""
+    import translate
+    text = re.sub(r'(?m)#.*$', '', read(os.path.join(game, 'interface', 'core.gfx')))
+    fonts = {}
+    for m in re.finditer(r'bitmapfont(?:_override)?\s*=\s*\{\s*name\s*=\s*"hoi4_typewriter16"\s*(.*?)(?=bitmapfont|\Z)',
+                         text, re.S):
+        body = m.group(1)
+        files = re.search(r'fontfiles\s*=\s*\{(.*?)\}', body, re.S)
+        paths = re.findall(r'"([^"]+)"', files.group(1)) if files else re.findall(r'path\s*=\s*"([^"]+)"', body)
+        chars = {}
+        for name in paths:
+            with open(os.path.join(game, *name.split('/')) + '.fnt', encoding='utf-8', errors='replace') as fh:
+                for line in fh:
+                    if line.startswith('char '):
+                        kv = dict(re.findall(r'(\w+)=(-?\d+)', line))
+                        chars.setdefault(int(kv['id']), int(kv['xadvance']))
+        for lang in re.findall(r'"l_(\w+)"', body.split('languages', 1)[1]) if 'languages' in body else ['']:
+            fonts[lang] = chars
+
+    news = set()
+    for p in mod_files('events/PUSSR*.txt'):
+        news.update(re.findall(r'(?m)^news_event = \{\n\tid = (pussr\.\d+)', read(p).replace('\r\n', '\n')))
+    ready = ['russian', 'english'] + [lang for lang in translate.LANGS
+                                      if os.path.isdir(os.path.join(MOD, '_dev', 'src', 'lang', lang))
+                                      and any(n.endswith('.json')
+                                              for n in os.listdir(os.path.join(MOD, '_dev', 'src', 'lang', lang)))]
+    for lang in ready:
+        chars = fonts.get(lang, fonts.get(''))
+        rows = dict(re.findall(r'(?m)^ (pussr\.\d+)\.d:\d* "(.*)"\s*$',
+                               read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))))
+        for key in sorted(news):
+            value = rows.get(key, '').replace('\\n', '\n').replace('\\"', '"')
+            for sub, long in (('[GetYear]', '1943'), ('[SOV.PUSSR_GetHeroName]', 'Путешественник')):
+                value = value.replace(sub, long)
+            total = 0
+            for paragraph in value.split('\n'):
+                line = ''
+                for word in paragraph.split(' '):
+                    longer = word if not line else line + ' ' + word
+                    if line and sum(chars.get(ord(c), chars.get(32, 8)) for c in longer) > NEWS_WIDTH:
+                        total, line = total + 1, word
+                    else:
+                        line = longer
+                total += 1
+            if total > NEWS_LINES:
+                err(f'{lang}: {key}.d takes {total} lines, the window of the news holds {NEWS_LINES}: shorten the text')
+
+
 def check_approved_art():
     """The pictures of PUSSR_art.APPROVED_ART stand in the mod as make_icons.py writes them: 32-bit BGRA without
     compression and mip levels, at the size of the row; a source of that very size (the loading screen) - pixel for
@@ -1856,6 +1910,7 @@ def main():
     check_academy_flags(game)
     check_backgrounds(sprites)
     check_loading_tips(game)
+    check_news_window(game)
     check_translations()
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions
