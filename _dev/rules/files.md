@@ -84,6 +84,7 @@
 - Для каждого начатого языка (`translate.py start`, 14.12.2026): `localisation/<язык>/PUSSR_l_<язык>.yml` (`make_loc.py`) и
   `localisation/<язык>/replace/PUSSR_vanilla_fixes_l_<язык>.yml` (`build.py`: две подмены описаний экрана 1939 года,
   `SOV_BLITZKRIEG_DESC` и `SPAIN_BLITZKRIEG_DESC`; перевод или английский текст).
+- Из `PUSSR_state_names.py` (30.12.2026): `common/scripted_effects/PUSSR_diplomacy_state_names_generated_effects.txt`, `common/scripted_guis/PUSSR_diplomacy_search_generated_scripted_gui.txt`, `common/scripted_localisation/PUSSR_diplomacy_search_generated_loc.txt`, `interface/PUSSR_diplomacy_search_generated.gui` — алфавит регионов и клавиатура поиска.
 - Из `PUSSR_diplomacy.py` и `PUSSR_decisions_diplomacy.txt` (блоки слотов вкладки «Коминтерн», 09.12.2026):
   `common/decisions/PUSSR_diplomacy_generated_decisions.txt`, `common/decisions/categories/PUSSR_diplomacy_generated_decision_categories.txt`,
   `common/scripted_guis/PUSSR_diplomacy_generated_scripted_gui.txt`, `interface/PUSSR_diplomacy_generated.gui`,
