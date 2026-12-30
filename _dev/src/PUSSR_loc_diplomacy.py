@@ -1282,7 +1282,7 @@ SECTIONS.append(('Transfer of states and world peace', [
     ('PUSSR_ci_tr_close', 'Закрыть', 'Close'),
     ('PUSSR_ci_tr_search_text', '[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]',
      '[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]'),
-    ('PUSSR_ci_tr_search_hint', 'Поиск...', 'Search...'),
+    ('PUSSR_ci_tr_search_hint', 'Поиск региона', 'Search state'),
     ('PUSSR_ci_tr_search_tt', 'Поиск по первым буквам названия: щелчок открывает клавиатуру',
      'Search by the first letters of a name: a click opens the keyboard'),
     ('PUSSR_ci_tr_wipe_tt', 'Очистить поиск', 'Clear the search'),

@@ -1616,7 +1616,7 @@
  PUSSR_ci_tr_info:0 "Chosen: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nChance of consent: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Close"
  PUSSR_ci_tr_search_text:0 "[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]"
- PUSSR_ci_tr_search_hint:0 "Search..."
+ PUSSR_ci_tr_search_hint:0 "Search state"
  PUSSR_ci_tr_search_tt:0 "Search by the first letters of a name: a click opens the keyboard"
  PUSSR_ci_tr_wipe_tt:0 "Clear the search"
  PUSSR_ci_tr_kb_title:0 "Start of the name"

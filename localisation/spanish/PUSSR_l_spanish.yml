@@ -1616,7 +1616,7 @@
  PUSSR_ci_tr_info:0 "Elegidos: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nProbabilidad de acuerdo: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Cerrar"
  PUSSR_ci_tr_search_text:0 "[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]"
- PUSSR_ci_tr_search_hint:0 "Buscar..."
+ PUSSR_ci_tr_search_hint:0 "Buscar estado"
  PUSSR_ci_tr_search_tt:0 "Busca por las primeras letras: un clic abre el teclado"
  PUSSR_ci_tr_wipe_tt:0 "Borrar la búsqueda"
  PUSSR_ci_tr_kb_title:0 "Inicio del nombre"

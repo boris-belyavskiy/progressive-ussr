@@ -1616,7 +1616,7 @@
  PUSSR_ci_tr_info:0 "Wybrano: §Y[?SOV.PUSSR_ci_tr_picked^num|0]§!\nSzansa na zgodę: §Y[?SOV.PUSSR_ci_tr_chance|0]%§!"
  PUSSR_ci_tr_close:0 "Zamknij"
  PUSSR_ci_tr_search_text:0 "[SOV.PUSSR_GetSearch1][SOV.PUSSR_GetSearch2][SOV.PUSSR_GetSearch3][SOV.PUSSR_GetSearch4]"
- PUSSR_ci_tr_search_hint:0 "Szukaj..."
+ PUSSR_ci_tr_search_hint:0 "Szukaj regionu"
  PUSSR_ci_tr_search_tt:0 "Szukanie po pierwszych literach: kliknięcie otwiera klawiaturę"
  PUSSR_ci_tr_wipe_tt:0 "Wyczyść szukanie"
  PUSSR_ci_tr_kb_title:0 "Początek nazwy"
