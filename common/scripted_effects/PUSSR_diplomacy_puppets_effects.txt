@@ -200,21 +200,9 @@ PUSSR_world_peace_tension_effect = {
 	if = {
 		limit = {
 			threat > 0
-			NOT = {
-				any_other_country = {
-					exists = yes
-					is_government_in_exile = no
-					NOT = { is_subject_of = SOV }
-					NOT = {
-						AND = {
-							is_subject = yes
-							OVERLORD = { is_subject_of = SOV }
-						}
-					}
-				}
-			}
+			PUSSR_only_union_left = yes
 		}
-		set_temp_variable = { t_wt = threat }
+		set_temp_variable = { t_wt = global.threat } # a variable of the global scope: a bare "threat" reads 0
 		multiply_temp_variable = { t_wt = 100 }
 		if = {
 			limit = { check_variable = { t_wt > 63.99 } }

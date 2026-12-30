@@ -288,3 +288,20 @@ PUSSR_ci_tr_takeable = {
 		is_core_of = SOV
 	}
 }
+
+# SOV scope: the only countries left are the Soviet Union, its puppets and their puppets (the exiles do not count)
+PUSSR_only_union_left = {
+	NOT = {
+		any_other_country = {
+			exists = yes
+			is_government_in_exile = no
+			NOT = { is_subject_of = SOV }
+			NOT = {
+				AND = {
+					is_subject = yes
+					OVERLORD = { is_subject_of = SOV }
+				}
+			}
+		}
+	}
+}

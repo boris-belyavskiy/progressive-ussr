@@ -5,6 +5,12 @@ on_actions = {
 	on_daily_SOV = {
 		effect = {
 			if = {
+				limit = { date > 1936.1.10 NOT = { has_global_flag = PUSSR_am_9 } }
+				set_temp_variable = { t_g = global.threat }
+				log = "PUSSRTEST AM note: tension [?t_g|3]"
+				if = { limit = { PUSSR_only_union_left = yes } log = "PUSSRTEST AM note: only the Union is left: yes" }
+			}
+			if = {
 				limit = { NOT = { has_global_flag = PUSSR_am_1 } date > 1936.1.2 }
 				set_global_flag = PUSSR_am_1
 				complete_national_focus = PUSSR_critical_theory
@@ -80,9 +86,10 @@ on_actions = {
 				var:PUSSR_am_t2 = { if = { limit = { is_owned_by = SOV is_controlled_by = SOV } SOV = { add_to_temp_variable = { t_ok = 1 } } } }
 				if = { limit = { check_variable = { t_ok = 2 } POL = { exists = yes is_subject_of = SOV } } log = "PUSSRTEST AM ok: Poland agreed, Warsaw and the other state are ours, Poland lives on" }
 				else = { log = "PUSSRTEST ERROR AM after taking: [?t_ok] states of 2 are ours" }
-				add_named_threat = { threat = 80 name = PUSSR_world_peace_threat }
-				set_temp_variable = { t_before = threat }
-				log = "PUSSRTEST AM note: tension with free countries [?t_before|2]"
+				# the tension is made by others: Germany (gone later), our puppet Hungary (stays) and a war
+				GER = { add_named_threat = { threat = 50 name = GER_soviet_military_exercises } }
+				HUN = { add_named_threat = { threat = 40 name = GER_soviet_military_exercises } }
+				GER = { declare_war_on = { target = DEN type = annex_everything } }
 			}
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_am_5 } date > 1936.1.13 }
@@ -90,7 +97,7 @@ on_actions = {
 				if = { limit = { threat > 0.5 } log = "PUSSRTEST AM ok: while others are free the tension stands" }
 				else = { log = "PUSSRTEST ERROR AM the tension fell while others are free" }
 				every_other_country = {
-					limit = { is_subject = no }
+					limit = { is_subject = no NOT = { tag = LUX } }
 					SOV = { annex_country = { target = PREV transfer_troops = no } }
 				}
 			}
@@ -98,7 +105,7 @@ on_actions = {
 				limit = { NOT = { has_global_flag = PUSSR_am_6 } date > 1936.1.14 }
 				set_global_flag = PUSSR_am_6
 				every_other_country = {
-					limit = { NOT = { is_subject_of = SOV } is_government_in_exile = no }
+					limit = { NOT = { is_subject_of = SOV } is_government_in_exile = no NOT = { tag = LUX } }
 					log = "PUSSRTEST AM note: still free: [This.GetName]"
 					SOV = { annex_country = { target = PREV transfer_troops = no } }
 				}
@@ -106,13 +113,20 @@ on_actions = {
 			if = {
 				limit = { NOT = { has_global_flag = PUSSR_am_7 } date > 1936.1.17 }
 				set_global_flag = PUSSR_am_7
-				set_temp_variable = { t_after = threat }
-				if = { limit = { threat < 0.005 } log = "PUSSRTEST AM ok: only the Union and its puppets: tension [?t_after|3]" }
-				else = { log = "PUSSRTEST ERROR AM only the Union and its puppets, but the tension is [?t_after|3]" }
+				if = { limit = { threat > 0.05 PUSSR_only_union_left = no } log = "PUSSRTEST AM ok: Luxembourg is free, the tension stands" }
+				else = { log = "PUSSRTEST ERROR AM with Luxembourg free: the tension fell or the condition is wrong" }
+				SOV = { annex_country = { target = LUX transfer_troops = no } }
 			}
 			if = {
-				limit = { NOT = { has_global_flag = PUSSR_am_8 } date > 1936.1.25 }
+				limit = { NOT = { has_global_flag = PUSSR_am_8 } date > 1936.1.20 }
 				set_global_flag = PUSSR_am_8
+				if = { limit = { threat < 0.005 PUSSR_only_union_left = yes } log = "PUSSRTEST AM ok: only the Union and its puppets: the tension is 0" }
+				else = { log = "PUSSRTEST ERROR AM only the Union and its puppets, but the tension stands" }
+				HUN = { add_named_threat = { threat = 5 name = GER_soviet_military_exercises } }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = PUSSR_am_9 } date > 1936.1.25 }
+				set_global_flag = PUSSR_am_9
 				if = { limit = { threat < 0.005 } log = "PUSSRTEST AM ok: the tension stays at 0" }
 				else = { log = "PUSSRTEST ERROR AM the tension came back" }
 				log = "PUSSRTEST AM done"
