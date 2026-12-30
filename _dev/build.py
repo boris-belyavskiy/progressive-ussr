@@ -667,6 +667,18 @@ def patch_lar_occupation(text, ver):
         '\tset_temp_variable = { allowed_party_communism = 1 }',
         '}',
     ])))
+    at, _, ind = anchor(r'(?m)^([ \t]*)# create war if necesarry')
+    edits.append((at, at, block(ind, [
+        '# PUSSR: the report of our uprising, once for a people (the variable stays also while there is no country)',
+        'if = {',
+        '\tlimit = {',
+        '\t\tcheck_variable = { pussr_ours = 1 }',
+        '\t\tvar:occupied_country = { NOT = { check_variable = { PUSSR_atm_uprising = 1 } } }',
+        '\t}',
+        '\tvar:occupied_country = { set_variable = { PUSSR_atm_uprising = 1 } }',
+        '\tvar:new_occupied_country = { country_event = { id = pussr.898 days = 1 } }',
+        '}',
+    ])))
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, edits)
 
 

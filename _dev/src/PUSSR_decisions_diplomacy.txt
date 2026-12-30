@@ -350,6 +350,15 @@ open = {
 				set_country_flag = PUSSR_ci_soviet_economy
 			}
 			PUSSR_diplomacy_sync_economy_law_effect = yes
+			hidden_effect = { # the report, once for a country (30.12.2026)
+				FROM = {
+					if = {
+						limit = { NOT = { has_country_flag = PUSSR_atm_soviet } }
+						set_country_flag = PUSSR_atm_soviet
+						country_event = { id = pussr.895 hours = 6 }
+					}
+				}
+			}
 		}
 
 		ai_will_do = { factor = 0 }
@@ -481,6 +490,14 @@ open = {
 			hidden_effect = {
 				FROM = {
 					clr_country_flag = PUSSR_ci_busy_fleet
+					if = { # the report of the first fleet of this country (30.12.2026); after the effect no ships are left
+						limit = {
+							check_variable = { num_ships > 0 }
+							NOT = { has_country_flag = PUSSR_atm_fleet }
+						}
+						set_country_flag = PUSSR_atm_fleet
+						country_event = { id = pussr.896 hours = 6 }
+					}
 					PUSSR_ci_take_fleet_effect = yes
 				}
 			}

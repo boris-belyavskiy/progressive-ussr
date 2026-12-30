@@ -1,0 +1,158 @@
+###############################################################################
+# Progressive USSR - the atmosphere events (the author, 30 December 2026): when each of them comes
+###############################################################################
+
+# SOV scope, every day (on_daily_SOV)
+PUSSR_atm_daily_effect = {
+	if = { # once, also in a game already running: nothing from the past comes as news
+		limit = { NOT = { has_country_flag = PUSSR_atm_init } }
+		set_country_flag = PUSSR_atm_init
+		every_other_country = {
+			limit = {
+				check_variable = { PUSSR_ci_separatism > 0 }
+				is_subject = no
+			}
+			set_country_flag = PUSSR_atm_free_seen
+		}
+		if = { # the start of 1939: the congress of September 1938 is behind
+			limit = { has_global_flag = PUSSR_start_1939_done }
+			set_country_flag = PUSSR_atm_congress
+		}
+	}
+	if = { # our news takes the place of the vanilla one (NSB_news.200) once Stalin is gone
+		limit = {
+			has_country_flag = PUSSR_stalin_removed_flag
+			NOT = { has_global_flag = SOV_fourth_international_fired }
+		}
+		set_global_flag = SOV_fourth_international_fired
+	}
+	# the congress: 3 September 1938 or as soon after it as Trotsky is back (focus 12) and the country is at peace
+	if = {
+		limit = {
+			NOT = { has_country_flag = PUSSR_atm_congress }
+			has_country_flag = PUSSR_stalin_removed_flag
+			date > 1938.9.2
+			has_civil_war = no
+			has_government = communism
+			has_completed_focus = PUSSR_civilian_control_of_nkvd
+			PUSSR_trotsky_can_stand = yes
+		}
+		PUSSR_atm_congress_fire_effect = yes
+	}
+	# a country we helped is free: a subject of ours is not the story, it is only marked
+	every_other_country = {
+		limit = {
+			OR = {
+				has_country_flag = PUSSR_atm_helped
+				check_variable = { PUSSR_ci_separatism > 0 }
+			}
+			NOT = { has_country_flag = PUSSR_atm_free_seen }
+		}
+		if = {
+			limit = { is_subject_of = SOV }
+			set_country_flag = PUSSR_atm_free_seen
+		}
+		else_if = {
+			limit = {
+				is_subject = no
+				is_government_in_exile = no
+				has_capitulated = no
+			}
+			set_country_flag = PUSSR_atm_free_seen
+			country_event = { id = pussr.897 }
+		}
+	}
+}
+
+PUSSR_atm_congress_fire_effect = {
+	set_country_flag = PUSSR_atm_congress
+	news_event = { id = pussr.885 }
+}
+
+# The scope of the country that reads the news of the congress: the support of communism, as the vanilla news.173.a
+PUSSR_atm_congress_support_effect = {
+	if = {
+		limit = { NOT = { tag = SOV } }
+		if = {
+			limit = {
+				NOT = { has_country_leader_ideology = stalinism }
+				OR = {
+					has_government = communism
+					communism > 0.3
+				}
+				NOT = { has_country_flag = banned_communism_flag }
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_leader_ideology = stalinism }
+				communism > 0.1
+				NOT = { has_country_flag = banned_communism_flag }
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+		}
+	}
+}
+
+# SOV scope, every week after the score of the countries is counted: one news a week at most
+PUSSR_atm_arc_effect = {
+	if = {
+		limit = { has_country_flag = { flag = PUSSR_atm_congress days > 13 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_atm_heg_25 }
+				check_variable = { var = PUSSR_ci_heg_share value = 0.25 compare = greater_than_or_equals }
+			}
+			set_country_flag = PUSSR_atm_heg_25
+			news_event = { id = pussr.886 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_atm_heg_50 }
+				check_variable = { var = PUSSR_ci_heg_share value = 0.5 compare = greater_than_or_equals }
+			}
+			set_country_flag = PUSSR_atm_heg_50
+			news_event = { id = pussr.887 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_atm_heg_75 }
+				check_variable = { var = PUSSR_ci_heg_share value = 0.75 compare = greater_than_or_equals }
+			}
+			set_country_flag = PUSSR_atm_heg_75
+			news_event = { id = pussr.888 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_atm_heg_100 }
+				check_variable = { var = PUSSR_ci_heg_share value = 0.999 compare = greater_than_or_equals }
+			}
+			set_country_flag = PUSSR_atm_heg_100
+			news_event = { id = pussr.889 }
+		}
+		else_if = { # only the Union and its puppets are left; after the news of 100% not sooner than in 30 days
+			limit = {
+				NOT = { has_country_flag = PUSSR_atm_peace }
+				PUSSR_only_union_left = yes
+				OR = {
+					check_variable = { var = PUSSR_ci_heg_share value = 0.999 compare = less_than }
+					has_country_flag = { flag = PUSSR_atm_heg_100 days > 29 }
+				}
+			}
+			set_country_flag = PUSSR_atm_peace
+			news_event = { id = pussr.890 }
+		}
+	}
+}
+
+# SOV scope, in every option of the elections of the Politburo after the first ones
+PUSSR_atm_elections_effect = {
+	hidden_effect = { country_event = { id = pussr.27 days = 3 } }
+}

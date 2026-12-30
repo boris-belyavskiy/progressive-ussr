@@ -389,6 +389,34 @@ def check_offsite_factories(own):
             err(f'{rel(p)}: {levels.count("1")} add_offsite_building +1 but {levels.count("-1")} that take them back')
 
 
+def check_atmosphere(ours):
+    """The atmosphere events (30.12.2026): the news have both buttons, the later elections send the report, the
+    pictures of the news are the size of the window, the uprising calls its relay."""
+    def read(rel):
+        with open(os.path.join(MOD, rel), encoding='utf-8-sig') as f:
+            return f.read()
+
+    elections = read('events/PUSSR_events.txt')
+    for n in (14, 18, 19, 20, 24, 25, 26):
+        m = re.search(r'(?ms)^country_event = \{\n(?:\t#[^\n]*\n)*\tid = pussr\.%d\n.*?^\}' % n, elections)
+        options = len(re.findall(r'(?m)^\toption = \{', m.group(0))) if m else 0
+        if not m or m.group(0).count('PUSSR_atm_elections_effect') != options:
+            err(f'PUSSR_events.txt: not every option of pussr.{n} calls PUSSR_atm_elections_effect')
+    news = read('events/PUSSR_diplomacy_events.txt')
+    for n in range(885, 891):
+        m = re.search(r'(?ms)^news_event = \{\n\tid = pussr\.%d\n.*?^\}' % n, news)
+        if (not m or 'major = yes' not in m.group(0) or 'trigger = { has_government = communism }' not in m.group(0)
+                or 'trigger = { NOT = { has_government = communism } }' not in m.group(0)):
+            err(f'pussr.{n}: the news must be major, with a button for a communist country and one for the others')
+    for name in ('aurora', 'quarter', 'half', 'three_quarters', 'whole_world', 'one_flag'):
+        path = os.path.join(MOD, 'gfx', 'event_pictures', f'news_event_PUSSR_{name}.dds')
+        raw = open(path, 'rb').read() if os.path.isfile(path) else b''
+        if len(raw) != 128 + 397 * 153 * 4 or struct.unpack_from('<II', raw, 12) != (153, 397):
+            err(f'news_event_PUSSR_{name}.dds: missing or not 397x153 - run make_icons.py --approved-only')
+    if 'pussr.898' not in read('events/LAR_occupation.txt'):
+        err('LAR_occupation.txt: the uprising does not call pussr.898 - run build.py')
+
+
 def check_approved_art():
     """The pictures of PUSSR_art.APPROVED_ART stand in the mod as make_icons.py writes them: 32-bit BGRA without
     compression and mip levels, at the size of the row; a source of that very size (the loading screen) - pixel for
@@ -1822,6 +1850,7 @@ def main():
     check_identity(read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_scripted_effects.txt')))
     check_trade_laws()
     check_approved_art()
+    check_atmosphere(ours)
     check_modifier_icons(parsed, game, sprites)
     check_vanilla_idea_textures(game)
     check_academy_flags(game)

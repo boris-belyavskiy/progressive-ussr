@@ -1322,6 +1322,262 @@ SECTIONS.append(('Transfer of states and world peace', [
     ('PUSSR_world_peace_threat', 'Мир под советским флагом', 'The world at peace under the Soviet banner'),
 ]))
 
+# The atmosphere events (the author, 30 December 2026): the world news 885-890 and our reports 891-894.
+# 885.a and 889.a are lines of the Internationale in the Russian original; the other languages say the
+# phrase in their own words, no line of an anthem is quoted
+SECTIONS.append(('Atmosphere events', [
+    ('pussr.885.t',
+     'Новый залп «Авроры»',
+     'The Aurora Fires Again'),
+    ('pussr.885.d',
+     'В Ленинграде, колыбели Революции, открылся восьмой конгресс Коминтерна. Съезд был организован Львом '
+     'Троцким, вернувшимся на Родину после свержения Сталина, по поручению Политбюро. На нём Коминтерн, '
+     'прежний Третий интернационал, обновился и принял новое имя — Четвёртый интернационал.\n\nДелегаты со '
+     'всех континентов приняли декларацию об укреплении коммунистической гегемонии во всём мире. Первый '
+     'путь к ней — мирное объединение народов, насилие декларация осуждает. Мир, где у каждого есть '
+     'работа, крыша над головой, школа для детей и время для себя, нельзя навязать штыком. Зато его можно '
+     'построить и показать.\n\nВ завершение делегации отправились на крейсер «Аврора». В октябре 1917 года '
+     'его залп возвестил начало Великой Октябрьской революции. И вот в [GetYear] году над Невой прогремел '
+     'новый залп, ознаменовавший новый этап всемирной революционной борьбы. Гости, не сговариваясь, '
+     'запели — каждый на своём языке, но на один мотив.',
+     'The Eighth Congress of the Comintern has opened in Leningrad, cradle of the Revolution. It was '
+     'organized, on behalf of the Politburo, by Lev Trotsky, who returned to the motherland after '
+     "Stalin's overthrow. At this congress the Comintern, the former Third International, renewed itself "
+     'and took a new name: the Fourth International.\n\nDelegates from every continent adopted a '
+     'declaration on strengthening communist hegemony throughout the world. The first road to it is the '
+     'peaceful union of peoples, and the declaration condemns violence. A world where everyone has work, '
+     'a roof overhead, a school for the children and time of their own cannot be imposed at bayonet '
+     'point. But it can be built, for all to see.\n\nAt the close, the delegations went to the cruiser '
+     'Aurora. In October 1917 her salvo heralded the start of the Great October Revolution. And now, in '
+     '[GetYear], a new salvo thundered over the Neva, marking a new stage in the world revolutionary '
+     'struggle. Unprompted, the guests burst into song - each in their own language, but all to one tune.'),
+    ('pussr.885.a',
+     'Мы наш, мы новый мир построим!',
+     'We will build a new world of our own!'),
+    ('pussr.885.b',
+     'Это не предвещает ничего хорошего.',
+     'This bodes no good.'),
+    ('pussr.886.t',
+     'Четверть мира коммунистическая',
+     'A Quarter of the World Is Communist'),
+    ('pussr.886.d',
+     'Четверть мира теперь за коммунистическими странами. Когда Коминтерн, ставший Четвёртым '
+     'интернационалом, принимал в Ленинграде декларацию о новом мире, её называли красивой мечтой. '
+     'Сегодня в эту мечту верят миллионы людей на разных концах земли.\n\nДекларация обещала, что новый мир '
+     'можно построить и показать. Коминтерн берётся за первое дело — взаимную помощь. С ленинградского '
+     'вокзала уходит поезд с врачами, учителями и инженерами: они едут туда, где нужны больницы, школы и '
+     'электростанции.\n\nПровожать их пришли тысячи горожан. Когда состав тронулся, на перроне запели ту же '
+     'песню, что и после залпа «Авроры», и пассажиры подхватили её из открытых окон.',
+     'A quarter of the world now belongs to the communist countries. When the Comintern, reborn as the '
+     'Fourth International, adopted its declaration on a new world in Leningrad, people called it a '
+     'beautiful dream. Today millions in every corner of the earth believe in that dream.\n\nThe '
+     'declaration promised that a new world could be built for all to see. The Comintern is taking up the '
+     'first task: mutual aid. A train is leaving a Leningrad station with doctors, teachers and '
+     'engineers, bound for places that need hospitals, schools and power stations.\n\nThousands of '
+     'townspeople have come to see them off. As the train pulled out, the platform struck up the same '
+     "song that had followed the Aurora's salvo, and the passengers joined in from the open windows."),
+    ('pussr.886.a',
+     'В добрый путь, товарищи!',
+     'A safe journey, comrades!'),
+    ('pussr.886.b',
+     'Три четверти пока за нами.',
+     'Three quarters are still ours.'),
+    ('pussr.887.t',
+     'Полмира коммунистические',
+     'Half the World Is Communist'),
+    ('pussr.887.d',
+     'Половина мира теперь за коммунистическими странами. От того, как две половины мира будут говорить '
+     'друг с другом, зависит будущее обеих.\n\nКоминтерн собрал новый конгресс и впервые позвал на него '
+     'наблюдателей из стран, выбравших другой путь. Гостей провели по Красной площади, показали им '
+     'заводы, школы и рабочие кварталы и разрешили спрашивать о чём угодно. Спрашивали о заработках, о '
+     'выборах и о том, можно ли здесь спорить с правительством. Споры затянулись до утра, и это был '
+     'лучший ответ.\n\nЗадача теперь другая. Раньше Коминтерн добивался, чтобы его услышали, а сегодня '
+     'учится слушать сам. Ленинградская декларация ставит на первое место мирное объединение, а '
+     'договориться можно только с тем, кого понимаешь.',
+     'Half the world now belongs to the communist countries. How the two halves of the world speak to '
+     'each other will decide the future of both.\n\nThe Comintern has convened a new congress and, for the '
+     'first time, invited observers from countries that chose a different path. The guests were shown '
+     "around Red Square, then factories, schools and workers' districts, and were free to ask about "
+     'anything. They asked about wages, about elections and whether one could argue with the government '
+     'here. The arguments went on until morning, and that was the best answer of all.\n\nThe task is '
+     'different now. Once the Comintern strove to be heard; today it is learning to listen. The Leningrad '
+     'Declaration puts peaceful union first, and you can only come to terms with those you understand.'),
+    ('pussr.887.a',
+     'Место за столом найдётся каждому!',
+     'A place at the table for everyone!'),
+    ('pussr.887.b',
+     'Пора выслушать их внимательнее.',
+     'It is time we heard them out.'),
+    ('pussr.888.t',
+     'Три четверти мира коммунистические',
+     'Three Quarters of the World Is Communist'),
+    ('pussr.888.d',
+     'Уже три четверти мира за коммунистическими странами. На конгрессе Коминтерна прозвучал вопрос, '
+     'которого ждали: не пора ли поторопить остальных? Делегаты ответили словами Ленинградской '
+     'декларации, осуждающей насилие. Остальным решено предложить мир, торговлю и место за общим '
+     'столом.\n\nГлавной заботой становятся раны, которые оставило это трудное время. Коминтерн призывает '
+     'вместе восстанавливать разрушенное, бороться с голодом и болезнями и переводить военные заводы на '
+     'мирный труд.\n\nПо поручению Политбюро Челябинский танковый завод переориентирован на мирную '
+     'продукцию — в знак добрых намерений для всего мира. Под аплодисменты и музыку заводского оркестра с '
+     'конвейера, где собирали танки, сошёл первый трактор. За ним уже выстроились следующие, и каждому '
+     'найдётся своё поле.',
+     'Already three quarters of the world belong to the communist countries. At the Comintern congress '
+     'came the question everyone expected: was it not time to hurry the rest along? The delegates '
+     'answered in the words of the Leningrad Declaration, which condemns violence. The others are to be '
+     'offered peace, trade and a place at the common table.\n\nThe chief concern now is the wounds left by '
+     'these hard times. The Comintern calls on all to rebuild together what was destroyed, to fight '
+     'hunger and disease and to turn war plants to peaceful work.\n\nOn behalf of the Politburo, the '
+     'Chelyabinsk Tank Plant has switched to civilian production - a token of goodwill to the whole '
+     "world. To applause and the music of the plant's band, the first tractor rolled off the line that "
+     'once built tanks. More are already lined up behind it, and there is a field waiting for every one.'),
+    ('pussr.888.a',
+     'Перекуём мечи на орала!',
+     'Let us beat our swords into plowshares!'),
+    ('pussr.888.b',
+     'Может быть, мы зря их боялись?',
+     'Perhaps we were wrong to fear them?'),
+    ('pussr.889.t',
+     'Весь мир коммунистический',
+     'The Whole World Is Communist'),
+    ('pussr.889.d',
+     'Коммунистическим стал весь мир. То, что Коминтерн, ставший Четвёртым интернационалом, провозгласил '
+     'в Ленинграде, стало жизнью всей планеты.\n\nВ эти дни многие вспоминают, с чего всё начиналось. '
+     'Страной правил страх, и казалось, что так будет всегда. Но Верховный Совет избрал новое Политбюро, '
+     'и эпоха Сталина ушла в прошлое. Её конец навсегда связан с одним именем: [SOV.PUSSR_GetHeroName]. '
+     'Без тех дней Троцкий не вернулся бы на Родину, не собрался бы конгресс в Ленинграде и не прогремел '
+     'бы новый залп «Авроры».\n\nКорреспонденты спрашивают, можно ли было тогда предвидеть такое будущее. В '
+     'ответ [SOV.PUSSR_GetHeroName] только улыбается и напоминает, что работа не окончена: новый мир мало '
+     'построить, его нужно обустроить и сберечь.',
+     'The whole world has turned communist. What the Comintern, reborn as the Fourth International, '
+     'proclaimed in Leningrad has become the life of the entire planet.\n\nThese days many recall how it '
+     'all began. Fear ruled the country, and it seemed it always would. But the Supreme Soviet elected a '
+     'new Politburo, and the age of Stalin passed into history. Its end is forever linked with one name: '
+     '[SOV.PUSSR_GetHeroName]. Without those days, Trotsky would not have come home, the congress in '
+     "Leningrad would never have met, and the Aurora's new salvo would never have rung out.\n\nReporters "
+     'ask whether such a future could have been foreseen back then. [SOV.PUSSR_GetHeroName] only smiles '
+     'and replies that the work is not over: it is not enough to build a new world - it must be put in '
+     'order and kept safe.'),
+    ('pussr.889.a',
+     'Мы наш, мы новый мир построили!',
+     'We have built a new world of our own!'),
+    ('pussr.889.b',
+     'Нам тоже жить в этом мире.',
+     'We, too, have to live in this world.'),
+    ('pussr.890.t',
+     'Весь мир под одним флагом',
+     'The Whole World Under One Flag'),
+    ('pussr.890.d',
+     'На Земле больше нет враждующих держав: все народы объединены вокруг Советского Союза. Мир, о '
+     'котором мечтали столько поколений, наступил.\n\nКрейсер «Аврора» снова дал залп над Невой. Первый '
+     'возвестил революцию, второй — новый этап борьбы за лучшую жизнь, а третий стал салютом миру. После '
+     'него орудие зачехлили навсегда.\n\nСилы, которые уходили на войны, теперь нужны самой планете: '
+     'оросить пустыни, освоить Арктику и океан, победить голод и болезни. А в Калуге, где жил и работал '
+     'Циолковский, открывается Институт межпланетных сообщений. Учёный называл Землю колыбелью разума, в '
+     'которой нельзя оставаться вечно. Путь, начатый в колыбели Революции, ведёт теперь к звёздам.',
+     'There are no more warring powers on Earth: all peoples are united around the Soviet Union. The '
+     'peace that so many generations dreamed of has come.\n\nThe cruiser Aurora has once again fired a '
+     'salvo over the Neva. Her first heralded the Revolution, the second a new stage in the struggle for '
+     'a better life, and the third was a salute to peace. After it, the gun was covered for good.\n\nThe '
+     'strength once spent on wars is now needed by the planet itself: to water the deserts, to open up '
+     'the Arctic and the ocean, to conquer hunger and disease. And in Kaluga, where Tsiolkovsky lived and '
+     'worked, an Institute of Interplanetary Travel is opening. The scientist called the Earth the cradle '
+     'of reason, where no one can stay forever. The road that began in the cradle of the Revolution now '
+     'leads to the stars.'),
+    ('pussr.890.a',
+     'К звёздам, товарищи!',
+     'To the stars, comrades!'),
+    ('pussr.890.b',
+     'Пусть наши дети не узнают войны.',
+     'May our children never know war.'),
+    ('pussr.891.t',
+     'Советизация экономики',
+     'Sovietization of the Economy'),
+    ('pussr.891.d',
+     'В стране [FROM.GetNameDef] экономическое законодательство по всем пунктам приведено в соответствие '
+     'с советским. То, что Совет экономической взаимопомощи начинал с общих планов и взаимных поставок, '
+     'получило продолжение: общими стали и сами правила хозяйствования.\n\nЧастная собственность '
+     'сохраняется, но на средних и крупных предприятиях создаются фабричные комитеты, и у рабочих '
+     'появляется свой голос в управлении. Аренда земли и собственность от среднего размера и выше '
+     'выставляются на постоянный аукцион: владелец сам называет цену, платит с неё налог и обязан '
+     'уступить тому, кто готов эту цену дать, — либо поднять её. Малые хозяйства аукцион не '
+     'затрагивает.\n\nВнутри блока стран с социалистической экономикой разрешена свобода передвижения: '
+     'можно ехать работать, учиться или навестить родных. Это ещё один шаг на пути к единому всемирному '
+     'хозяйству.',
+     'In [FROM.GetNameDef], economic law has been brought into line with Soviet law on every point. What '
+     'the Council for Mutual Economic Assistance began with common plans and mutual deliveries has now '
+     'gone further: the very rules of economic life are now shared.\n\nPrivate property remains, but '
+     'factory committees are being set up at medium and large enterprises, giving workers their own voice '
+     'in management. Land leases and property of medium size and above are up for auction at all times: '
+     'owners name their own price, pay tax on it and must give way to anyone willing to pay it - or else '
+     'raise it. Smallholdings and small businesses are not affected by the auction.\n\nWithin the bloc of '
+     'socialist economies, freedom of movement is now allowed: people may travel to work, to study or to '
+     'visit their families. It is one more step toward a single world economy.'),
+    ('pussr.891.a',
+     'Землю — крестьянам, заводы — рабочим, лаборатории — ученым!',
+     'Land to peasants, factories to workers, laboratories to scientists!'),
+    ('pussr.892.t',
+     'Передача флота',
+     'Transfer of the Fleet'),
+    ('pussr.892.d',
+     'Сегодня утром адмиралтейство страны [FROM.GetNameDef] получило приказ о передаче флота под '
+     'управление штаба ВМФ СССР. Этим приказом завершён давно начатый переход. Моряки обучены русскому '
+     'языку, капитаны уже давно вели единые операции с советскими кораблями.\n\nВсе корабли и часть '
+     'транспортных судов поступают в распоряжение советского командования. Новый порядок подчинения '
+     'упростит морские коммуникации и укрепит обороноспособность всего социалистического содружества.',
+     'This morning the Admiralty of [FROM.GetNameDef] received orders to place its fleet under the '
+     'command of the Soviet Naval Staff. The order completes a transition long under way. The sailors '
+     'have been taught Russian, and the captains have long been conducting joint operations with Soviet '
+     'ships.\n\nAll the warships and some of the transport vessels now pass to the Soviet command. The new '
+     'chain of command will simplify sea communications and strengthen the defense of the whole socialist '
+     'community.'),
+    ('pussr.892.a',
+     'Начинайте морские маневры!',
+     'Begin the naval maneuvers!'),
+    ('pussr.893.t',
+     'Независимость',
+     'Independence'),
+    ('pussr.893.d',
+     'Страна [FROM.GetNameDef] обрела независимость. Сегодня утром на главной площади столицы подняли '
+     'флаг свободного государства, и посмотреть на это вышел, кажется, весь город. Старики снимали шапки, '
+     'дети сидели у отцов на плечах.\n\nСоветский Союз поддерживал этот народ, когда независимость казалась '
+     'далёкой мечтой. Теперь мечта сбылась: о своей судьбе здесь будут решать сами. В школах вместо '
+     'обычного урока географии дети рисуют карту своей страны и старательно выводят на ней её имя.\n\nИз '
+     'Москвы отправлена поздравительная телеграмма. Каким путём идти дальше, этот народ выберет сам, а '
+     'друзья в Советском Союзе у него всегда найдутся.',
+     'Independence has come to [FROM.GetNameDef]. This morning the flag of a free state was raised over '
+     'the main square of the capital, and it seemed the whole city had turned out to see it. Old men took '
+     "off their caps, and children sat on their fathers' shoulders.\n\nThe Soviet Union stood by this "
+     'people when independence seemed a distant dream. Now the dream has come true: from here on, they '
+     'will decide their own fate. In the schools, instead of the usual geography lesson, children are '
+     'drawing maps of their country and carefully lettering its name across them.\n\nMoscow has sent a '
+     'telegram of congratulations. Which road to take from here, the people will choose for themselves, '
+     'and they will always have friends in the Soviet Union.'),
+    ('pussr.893.a',
+     'Добро пожаловать в семью свободных народов!',
+     'Welcome to the family of free peoples!'),
+    ('pussr.894.t',
+     'Народное восстание',
+     "A People's Uprising"),
+    ('pussr.894.d',
+     'В стране [FROM.GetNameDef] народ поднялся против захватчиков. На рассвете загудели заводские гудки, '
+     'рабочие остановили станки, и на улицы вышли целые семьи. Женщины достают из сундуков флаги, '
+     'спрятанные до лучших времён, и вывешивают их в окнах.\n\nСоветский Союз был рядом с этим народом в '
+     'самое тёмное время. Мы помогали тем, кто не смирился, и они знали, что не одни. Сегодня эта надежда '
+     'вышла на улицы.\n\nВпереди трудная борьба: захватчик ещё силён, и до победы далеко. Мы хотим мира для '
+     'всех народов, но у каждого народа есть право защищать свой дом и самому решать, как в нём жить.',
+     'In [FROM.GetNameDef], the people have risen against the occupiers. At dawn the factory whistles '
+     'sounded, the workers stopped their machines, and whole families poured into the streets. Women are '
+     'taking out of their chests the flags hidden away for better days and hanging them in the '
+     'windows.\n\nThe Soviet Union stood beside this people in their darkest hour. We helped those who '
+     'would not submit, and they knew they were not alone. Today that hope has taken to the streets.\n\nA '
+     'hard struggle lies ahead: the occupier is still strong, and victory is far off. We want peace for '
+     'all peoples, but every people has the right to defend its home and to decide for itself how to live '
+     'in it.'),
+    ('pussr.894.a',
+     'Ваше дело правое, победа будет за вами!',
+     'Your cause is just, victory will be yours!'),
+]))
+
 # The icons of the peoples on the map: a copy for every number of a list (PUSSR_diplomacy.py), so every copy has its texts
 _PEOPLE_ROWS = []
 

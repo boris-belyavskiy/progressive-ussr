@@ -85,4 +85,48 @@ spriteTypes = {
 		name = "GFX_report_event_PUSSR_new_army_doctrine"
 		texturefile = "gfx/event_pictures/report_event_PUSSR_new_army_doctrine.dds"
 	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_sovietisation"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_sovietisation.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_fleet_handover"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_fleet_handover.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_independence"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_independence.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_democracy"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_democracy.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_PUSSR_uprising"
+		texturefile = "gfx/event_pictures/report_event_PUSSR_uprising.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_PUSSR_aurora"
+		texturefile = "gfx/event_pictures/news_event_PUSSR_aurora.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_PUSSR_quarter"
+		texturefile = "gfx/event_pictures/news_event_PUSSR_quarter.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_PUSSR_half"
+		texturefile = "gfx/event_pictures/news_event_PUSSR_half.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_PUSSR_three_quarters"
+		texturefile = "gfx/event_pictures/news_event_PUSSR_three_quarters.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_PUSSR_whole_world"
+		texturefile = "gfx/event_pictures/news_event_PUSSR_whole_world.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_PUSSR_one_flag"
+		texturefile = "gfx/event_pictures/news_event_PUSSR_one_flag.dds"
+	}
 }

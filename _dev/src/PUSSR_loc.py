@@ -819,6 +819,30 @@ SECTIONS = [
         ('pussr.26.b', '$SOV_nikolay_bukharin$', '$SOV_nikolay_bukharin$'),
         ('pussr.26.c', '$SOV_konstantin_rokossovsky$', '$SOV_konstantin_rokossovsky$'),
         ('pussr.26.d', '$SOV_leonid_govorov$', '$SOV_leonid_govorov$'),
+        ('pussr.27.t',
+         'Демократия крепнет',
+         'Democracy Grows Stronger'),
+        ('pussr.27.d',
+         'Три дня назад Верховный Совет избрал новый состав Политбюро, и в стране до сих пор праздник. '
+         'Советский Союз возглавляет [SOV.GetLeader]. На площадях играют оркестры, а в школах дети выбирают '
+         'старост по всем правилам: с программами, дебатами и тайным голосованием.\n\nВчерашние соперники '
+         'пожали друг другу руки и вместе вышли к людям. Лучшие предложения из всех программ, от новых '
+         'больниц до вечерних университетов, войдут в планы на следующие четыре года. В Верховный Совет '
+         'приходят тысячи писем: рабочие, крестьяне и учёные пишут, что ещё можно сделать.\n\nКаждые четыре '
+         'года страна спорит о своём будущем и каждый раз выходит из этого спора сильнее. Люди знают, что их '
+         'голос важен, и давняя мечта о власти народа становится обычной жизнью.',
+         'Three days ago the Supreme Soviet elected a new Politburo, and the country is still celebrating. '
+         'The Soviet Union is led by [SOV.GetLeader]. Bands are playing in the squares, and in the schools '
+         'children are choosing their class presidents by all the rules: with programs, debates and a secret '
+         "ballot.\n\nYesterday's rivals have shaken hands and gone out together to meet the people. The best "
+         'proposals from every program, from new hospitals to evening universities, will go into the plans '
+         'for the next four years. Thousands of letters are pouring into the Supreme Soviet: workers, '
+         'peasants and scientists write about what else can be done.\n\nEvery four years the country argues '
+         'about its future, and every time it emerges from the argument stronger. People know that their '
+         'voice matters, and the old dream of power to the people is becoming everyday life.'),
+        ('pussr.27.a',
+         'Будущее выбираем вместе!',
+         'Together we choose the future!'),
         ('pussr.11.t',
          'Конец эпохи Сталина',
          'The End of the Stalin Era'),

@@ -975,6 +975,18 @@
   "src": "a73d719f93",
   "text": "Léon Trotski"
  },
+ "pussr.27.t": {
+  "src": "4b17736a5f",
+  "text": "La démocratie s'affermit"
+ },
+ "pussr.27.d": {
+  "src": "7f4ea18d2c",
+  "text": "Il y a trois jours, le Soviet suprême a élu le nouveau Politburo, et le pays est encore en fête. L'Union soviétique est dirigée par [SOV.GetLeader]. Des orchestres jouent sur les places, et dans les écoles les enfants élisent leurs délégués de classe dans les règles : programmes, débats et scrutin secret.\n\nLes rivaux d'hier se sont serré la main et sont allés ensemble à la rencontre du peuple. Les meilleures propositions de tous les programmes, des nouveaux hôpitaux aux universités du soir, figureront dans les plans des quatre prochaines années. Le Soviet suprême reçoit des milliers de lettres : ouvriers, paysans et savants écrivent ce que l'on peut encore faire.\n\nTous les quatre ans, le pays débat de son avenir, et chaque fois il sort de ce débat plus fort. Les gens savent que leur voix compte, et le vieux rêve du pouvoir du peuple devient la vie de tous les jours."
+ },
+ "pussr.27.a": {
+  "src": "61e4d1fbfa",
+  "text": "L'avenir, choisissons-le ensemble !"
+ },
  "pussr.11.t": {
   "src": "ad981b4141",
   "text": "La fin de l'ère stalinienne"

@@ -2424,6 +2424,8 @@ PUSSR_ci_operation_separatism_effect = {
 			add_dynamic_modifier = { modifier = PUSSR_ci_separatism_dynamic_modifier }
 		}
 		add_to_variable = { PUSSR_ci_separatism = 0.2 }
+		set_country_flag = PUSSR_atm_helped
+		clr_country_flag = PUSSR_atm_free_seen
 		force_update_dynamic_modifier = yes
 	}
 }
@@ -2456,6 +2458,8 @@ PUSSR_ci_strike_daily_effect = {
 		}
 		else_if = {
 			limit = { check_variable = { PUSSR_ci_strike_left < 1 } }
+			set_country_flag = PUSSR_atm_helped
+			clr_country_flag = PUSSR_atm_free_seen
 			PUSSR_ci_autonomy_level_up_effect = yes
 			clr_country_flag = PUSSR_ci_busy_strikes
 		}

@@ -437,7 +437,24 @@ EVENT_PHOTOS = (
     ('Событие — Учения по британской методике.png', 'report_event_PUSSR_exercise_british.dds'),
     ('Событие — Учения по японской методике.png', 'report_event_PUSSR_exercise_japanese.dds'),
     ('Событие — Новая армейская доктрина.png', 'report_event_PUSSR_new_army_doctrine.dds'),
+    # the atmosphere events (30.12.2026); the third value is top_bias, as Codex tried them on the preview sheets
+    ('Событие — Советизация экономики.png', 'report_event_PUSSR_sovietisation.dds', 0.15),
+    ('Событие — Передача флота.png', 'report_event_PUSSR_fleet_handover.dds', 0.50),
+    ('Событие — Независимость.png', 'report_event_PUSSR_independence.dds', 0.50),
+    ('Событие — Демократия крепнет.png', 'report_event_PUSSR_democracy.dds', 0.08),
+    ('Событие — Народное восстание.png', 'report_event_PUSSR_uprising.dds', 0.50),
 )
+# The world news (30.12.2026): a strip NEWS_STRIP high of a NEWS_SOURCE drawing, from the given line, reduced to the
+# size of the vanilla news picture; no paper and no tilt - the window of the game draws the frame
+NEWS_PHOTOS = (
+    ('Новость — Новый залп «Авроры».png', 'news_event_PUSSR_aurora.dds', 133),
+    ('Новость — Четверть мира коммунистическая.png', 'news_event_PUSSR_quarter.dds', 182),
+    ('Новость — Полмира коммунистические.png', 'news_event_PUSSR_half.dds', 170),
+    ('Новость — Три четверти мира коммунистические.png', 'news_event_PUSSR_three_quarters.dds', 225),
+    ('Новость — Весь мир коммунистический.png', 'news_event_PUSSR_whole_world.dds', 164),
+    ('Новость — Весь мир под одним флагом.png', 'news_event_PUSSR_one_flag.dds', 134),
+)
+NEWS_SOURCE, NEWS_STRIP, NEWS_SIZE = (1536, 1024), 592, (397, 153)
 EVENT_DONOR = 'report_event_stalin_01.dds'  # the sample the author named: its shape, shadow, tone and stains
 EVENT_SIZE = (210, 176)
 EVENT_PRINT, EVENT_CENTRE, EVENT_TILT = (191, 150), (104.5, 86.75), 4.25  # the photo inside the donor; degrees to the left
@@ -488,6 +505,16 @@ def event_photos(game):
     for filename, texture, *top_bias in EVENT_PHOTOS:
         with Image.open(find_file(filename)) as source:
             save_dds(event_photo(source, paper, *top_bias), os.path.join(MOD, 'gfx', 'event_pictures', texture))
+
+
+def news_photos():
+    for filename, texture, top in NEWS_PHOTOS:
+        with Image.open(find_file(filename)) as source:
+            if source.size != NEWS_SOURCE:
+                raise SystemExit(f'{filename} is {source.size}, expected {NEWS_SOURCE} - a new drawing: set its top line')
+            strip = source.convert('RGBA').crop((0, top, NEWS_SOURCE[0], top + NEWS_STRIP))
+            save_dds(strip.resize(NEWS_SIZE, Image.Resampling.LANCZOS),
+                     os.path.join(MOD, 'gfx', 'event_pictures', texture))
 
 
 def approved_art():
@@ -660,6 +687,7 @@ def main():
     people_icons(args.game)
     terror_icon(args.game)
     event_photos(args.game)
+    news_photos()
     if args.approved_only:
         return
     game = args.game

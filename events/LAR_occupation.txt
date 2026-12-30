@@ -343,6 +343,15 @@ country_event = {
 					}
 				}
 			
+				# PUSSR: the report of our uprising, once for a people (the variable stays also while there is no country)
+				if = {
+					limit = {
+						check_variable = { pussr_ours = 1 }
+						var:occupied_country = { NOT = { check_variable = { PUSSR_atm_uprising = 1 } } }
+					}
+					var:occupied_country = { set_variable = { PUSSR_atm_uprising = 1 } }
+					var:new_occupied_country = { country_event = { id = pussr.898 days = 1 } }
+				}
 				# create war if necesarry
 				if = {
 					limit = { NOT = { has_war_with = new_occupied_country } }

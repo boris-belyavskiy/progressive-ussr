@@ -632,6 +632,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -649,6 +650,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -666,6 +668,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -745,6 +748,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -762,6 +766,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -779,6 +784,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -798,6 +804,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -815,6 +822,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -832,6 +840,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -851,6 +860,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -868,6 +878,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -885,6 +896,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -902,6 +914,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -919,6 +932,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -942,6 +956,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -959,6 +974,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -976,6 +992,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -995,6 +1012,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -1012,6 +1030,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -1029,6 +1048,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -1048,6 +1068,7 @@ country_event = {
 		}
 		trigger = { has_character = SOV_PUSSR_traveller }
 		PUSSR_hero_reelected_effect = yes
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -1065,6 +1086,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -1082,6 +1104,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 
 	option = {
@@ -1099,6 +1122,7 @@ country_event = {
 		else = {
 			custom_effect_tooltip = PUSSR_leader_stays_tt
 		}
+		PUSSR_atm_elections_effect = yes
 	}
 }
 
@@ -1171,4 +1195,23 @@ country_event = {
 		name = pussr.31.a
 		country_event = { id = NSB_soviet_paranoia_system_events.01 }
 	}
+}
+
+# 27. Three days after the term of the Politburo has ended and the vote is taken (pussr.14, 18-20, 24-26; the author,
+#     30 December 2026)
+country_event = {
+	id = pussr.27
+	title = pussr.27.t
+	desc = pussr.27.d
+	picture = GFX_report_event_PUSSR_democracy
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = PUSSR_stalin_removed_flag
+		has_civil_war = no
+	}
+
+	immediate = { log = "PUSSR pussr.27 [GetDateText]: [SOV.GetLeader]" }
+
+	option = { name = pussr.27.a }
 }

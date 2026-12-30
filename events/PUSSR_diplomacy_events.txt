@@ -780,3 +780,236 @@ country_event = {
 
 	option = { name = pussr.883.a }
 }
+
+###############################################################################
+# The atmosphere events (the author, 30 December 2026). 885-890: the news of the whole world - the congress of the
+# Comintern, the four steps of the manifest "Communist Hegemony" and the world at peace; the button of a communist
+# country and that of the others. 891-894: reports for us, with the country as FROM; 895-898: hidden relays that the
+# country itself receives, so that FROM of the report is that country. The effects: PUSSR_diplomacy_news_effects.txt
+###############################################################################
+news_event = {
+	id = pussr.885
+	title = pussr.885.t
+	desc = pussr.885.d
+	picture = GFX_news_event_PUSSR_aurora
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.885.a
+		trigger = { has_government = communism }
+		PUSSR_atm_congress_support_effect = yes
+	}
+
+	option = {
+		name = pussr.885.b
+		trigger = { NOT = { has_government = communism } }
+		PUSSR_atm_congress_support_effect = yes
+	}
+}
+
+news_event = {
+	id = pussr.886
+	title = pussr.886.t
+	desc = pussr.886.d
+	picture = GFX_news_event_PUSSR_quarter
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.886.a
+		trigger = { has_government = communism }
+	}
+
+	option = {
+		name = pussr.886.b
+		trigger = { NOT = { has_government = communism } }
+	}
+}
+
+news_event = {
+	id = pussr.887
+	title = pussr.887.t
+	desc = pussr.887.d
+	picture = GFX_news_event_PUSSR_half
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.887.a
+		trigger = { has_government = communism }
+	}
+
+	option = {
+		name = pussr.887.b
+		trigger = { NOT = { has_government = communism } }
+	}
+}
+
+news_event = {
+	id = pussr.888
+	title = pussr.888.t
+	desc = pussr.888.d
+	picture = GFX_news_event_PUSSR_three_quarters
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.888.a
+		trigger = { has_government = communism }
+	}
+
+	option = {
+		name = pussr.888.b
+		trigger = { NOT = { has_government = communism } }
+	}
+}
+
+news_event = {
+	id = pussr.889
+	title = pussr.889.t
+	desc = pussr.889.d
+	picture = GFX_news_event_PUSSR_whole_world
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.889.a
+		trigger = { has_government = communism }
+	}
+
+	option = {
+		name = pussr.889.b
+		trigger = { NOT = { has_government = communism } }
+	}
+}
+
+news_event = {
+	id = pussr.890
+	title = pussr.890.t
+	desc = pussr.890.d
+	picture = GFX_news_event_PUSSR_one_flag
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = pussr.890.a
+		trigger = { has_government = communism }
+	}
+
+	option = {
+		name = pussr.890.b
+		trigger = { NOT = { has_government = communism } }
+	}
+}
+
+country_event = {
+	id = pussr.891
+	title = pussr.891.t
+	desc = pussr.891.d
+	picture = GFX_report_event_PUSSR_sovietisation
+	is_triggered_only = yes
+
+	immediate = { log = "PUSSR pussr.891 [GetDateText]: [FROM.GetNameDef]" }
+
+	option = { name = pussr.891.a }
+}
+
+country_event = {
+	id = pussr.892
+	title = pussr.892.t
+	desc = pussr.892.d
+	picture = GFX_report_event_PUSSR_fleet_handover
+	is_triggered_only = yes
+
+	immediate = { log = "PUSSR pussr.892 [GetDateText]: [FROM.GetNameDef]" }
+
+	option = { name = pussr.892.a }
+}
+
+country_event = {
+	id = pussr.893
+	title = pussr.893.t
+	desc = pussr.893.d
+	picture = GFX_report_event_PUSSR_independence
+	is_triggered_only = yes
+
+	immediate = { log = "PUSSR pussr.893 [GetDateText]: [FROM.GetNameDef]" }
+
+	option = { name = pussr.893.a }
+}
+
+country_event = {
+	id = pussr.894
+	title = pussr.894.t
+	desc = pussr.894.d
+	picture = GFX_report_event_PUSSR_uprising
+	is_triggered_only = yes
+
+	immediate = { log = "PUSSR pussr.894 [GetDateText]: [FROM.GetNameDef]" }
+
+	option = { name = pussr.894.a }
+}
+
+country_event = {
+	id = pussr.895
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = yes
+				is_subject_of = SOV
+			}
+			SOV = { country_event = { id = pussr.891 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.896
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = yes
+				is_subject_of = SOV
+			}
+			SOV = { country_event = { id = pussr.892 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.897
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = yes
+				is_subject = no
+			}
+			SOV = { country_event = { id = pussr.893 } }
+		}
+	}
+}
+
+country_event = {
+	id = pussr.898
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = yes
+			}
+			SOV = { country_event = { id = pussr.894 } }
+		}
+	}
+}
