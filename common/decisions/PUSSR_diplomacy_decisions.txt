@@ -258,11 +258,16 @@ PUSSR_comintern_category = {
 	PUSSR_ci_tr_map_pick = {
 		icon = {
 			key = PUSSR_people_100
-			trigger = { FROM = { has_state_flag = PUSSR_ci_tr_on } }
+			trigger = {
+				FROM = { has_state_flag = PUSSR_ci_tr_on }
+			}
 		}
 		icon = {
 			key = PUSSR_people_000
-			trigger = { FROM = { NOT = { has_state_flag = PUSSR_ci_tr_on } } }
+			trigger = {
+				if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN icon drawn [FROM.GetName]" }
+				FROM = { NOT = { has_state_flag = PUSSR_ci_tr_on } }
+			}
 		}
 		allowed = { original_tag = SOV }
 

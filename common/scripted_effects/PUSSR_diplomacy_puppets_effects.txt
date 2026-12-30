@@ -12,7 +12,12 @@
 # SOV scope: PUSSR_ci_tr_target and PUSSR_ci_tr_kind are set; opens the window
 PUSSR_ci_tr_open_effect = {
 	PUSSR_ci_tr_unmark_effect = yes # the states of an earlier choice
-	PUSSR_ci_tr_refresh_states_effect = yes
+	# the list of the marks is rebuilt every day; here only if it is still empty - a rebuild in the same moment could
+	# leave the map icons without targets
+	if = {
+		limit = { check_variable = { PUSSR_ci_tr_states^num < 1 } }
+		PUSSR_ci_tr_refresh_states_effect = yes
+	}
 	clear_array = PUSSR_ci_tr_picked
 	clear_variable = PUSSR_ci_tr_last
 	PUSSR_ci_tr_search_reset_effect = yes

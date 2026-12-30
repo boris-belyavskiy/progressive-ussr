@@ -243,6 +243,15 @@ def check_bare_threat():
                 err(f'{rel(p)}: the variable of the world tension is global.threat, a bare "threat" reads 0')
 
 
+def check_ellipsis():
+    """The fonts of the mod's windows have no sign of the ellipsis: the game shows "?" (the search line, 30 December
+    2026). Write three dots or nothing."""
+    for lang in ('russian', 'english'):
+        for p in mod_files(f'localisation/{lang}/*.yml'):
+            if '\u2026' in read(p):
+                err(f'{rel(p)}: the sign of the ellipsis shows as "?" in the game - write three dots')
+
+
 def check_scripted_guis(ours):
     """The windows of the scripted GUIs: every name they use exists in the .gui files of the mod (a window, an entry
     container, a grid of a list, an element of a trigger, an effect or a property): a misspelt name is a silent bug in the
@@ -1784,6 +1793,7 @@ def main():
     check_lots()
     check_raw_conditions(ours, game)
     check_bare_threat()
+    check_ellipsis()
     check_scripted_guis(ours)
     check_slot_copies(ours)
     check_meta_effects(own)

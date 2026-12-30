@@ -15,8 +15,12 @@ PUSSR_comintern_category = {
 		original_tag = SOV
 	}
 
+	# also while the window of "Transfer a State" is open: its marks on the map are decisions of this tab
 	visible = {
-		has_completed_focus = PUSSR_comintern
+		OR = {
+			has_completed_focus = PUSSR_comintern
+			has_country_flag = PUSSR_ci_tr_open
+		}
 	}
 
 	visible_when_empty = yes

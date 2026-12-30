@@ -171,22 +171,24 @@ scripted_gui = {
 			target_array = SOV.PUSSR_ci_tr_states
 		}
 
+		# "visible" of a map icon is asked once for the country, not for every state (run AN, 30 December 2026: THIS was
+		# the Soviet Union): the state is filtered by the triggers of the elements, where THIS is the state
 		visible = {
 			SOV = {
 				is_ai = no
 				has_country_flag = PUSSR_ci_tr_open
 			}
-			if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN label this [THIS.GetName] from [FROM.GetName]" }
-			is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS }
 		}
 
 		ai_enabled = { always = no }
 
 		triggers = {
-			PUSSR_ci_tr_label_mark_visible = {
-				if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN mark drawn this [THIS.GetName]" }
-				is_in_array = { array = SOV.PUSSR_ci_tr_picked value = THIS }
+			PUSSR_ci_tr_label_button_visible = {
+				is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS }
+				if = { limit = { has_global_flag = PUSSR_an_probe } log = "PUSSRTEST AN label drawn [THIS.GetName]" }
 			}
+			PUSSR_ci_tr_label_name_visible = { is_in_array = { array = SOV.PUSSR_ci_tr_all value = THIS } }
+			PUSSR_ci_tr_label_mark_visible = { is_in_array = { array = SOV.PUSSR_ci_tr_picked value = THIS } }
 		}
 
 		effects = {
