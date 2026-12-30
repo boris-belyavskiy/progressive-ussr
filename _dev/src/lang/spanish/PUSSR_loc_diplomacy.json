@@ -312,8 +312,8 @@
   "text": "$PUSSR_comintern_intro$\n$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$"
  },
  "PUSSR_ci_family_actions": {
-  "src": "cd86df8ea1",
-  "text": "Desbloquea en la diplomacia con nuestros súbditos §Y«$PUSSR_give_states_action$»§! y §Y«$PUSSR_take_states_action$»§!"
+  "src": "c9d6cc2259",
+  "text": "Desbloquea en la diplomacia con nuestros súbditos §Y«$PUSSR_ci_tr_give_button$»§! y §Y«$PUSSR_ci_tr_take_button$»§!"
  },
  "PUSSR_ci_family_subjects": {
   "src": "be714ab0ab",
@@ -1611,33 +1611,21 @@
   "src": "8ef8560a10",
   "text": "Influencia encubierta — 2"
  },
- "PUSSR_give_states_action": {
+ "PUSSR_ci_tr_give_button": {
   "src": "2b55a7c702",
   "text": "Ceder un estado"
  },
- "PUSSR_give_states_action_desc": {
-  "src": "5167315d53",
-  "text": "Entregar estados nuestros al súbdito. Él decide si los acepta."
+ "PUSSR_ci_tr_give_button_tt": {
+  "src": "fd221f2dd8",
+  "text": "Entregar estados nuestros al súbdito. Él decide. El botón se bloquea mientras esperamos una respuesta."
  },
- "PUSSR_give_states_action_send_desc": {
-  "src": "be0c1fb2b7",
-  "text": "¿Elegir los estados que entregaremos?"
- },
- "PUSSR_take_states_action": {
+ "PUSSR_ci_tr_take_button": {
   "src": "edccfd155b",
   "text": "Asumir un estado"
  },
- "PUSSR_take_states_action_desc": {
-  "src": "d6631b0efd",
-  "text": "Tomar del súbdito estados que reivindicamos o que son esenciales de la URSS. Él decide si acepta."
- },
- "PUSSR_take_states_action_send_desc": {
-  "src": "4ecccb5936",
-  "text": "¿Elegir los estados que pasarán a nosotros?"
- },
- "PUSSR_ci_tr_pending_tt": {
-  "src": "6b98f42d5e",
-  "text": "No esperamos respuesta a una oferta anterior de estados"
+ "PUSSR_ci_tr_take_button_tt": {
+  "src": "b1eafbc775",
+  "text": "Tomar del súbdito estados que reivindicamos o esenciales de la URSS. Él decide. El botón se bloquea mientras esperamos una respuesta."
  },
  "PUSSR_ci_tr_title_give": {
   "src": "178e09a548",

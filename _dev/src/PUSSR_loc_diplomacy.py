@@ -348,9 +348,9 @@ SECTIONS = [
          _INTRO[0] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0,01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$',
          _INTRO[1] + '$MODIFIER_COMPLIANCE_GAIN_ADD$: §G+0.01§!\n$PUSSR_ci_family_subjects$\n$PUSSR_ci_family_actions$'),
         ('PUSSR_ci_family_actions',
-         'Открывает в дипломатии с нашими субъектами §Y«$PUSSR_give_states_action$»§! и '
-         '§Y«$PUSSR_take_states_action$»§!',
-         'Unlocks §Y"$PUSSR_give_states_action$"§! and §Y"$PUSSR_take_states_action$"§! in the diplomacy with our '
+         'Открывает в дипломатии с нашими субъектами §Y«$PUSSR_ci_tr_give_button$»§! и '
+         '§Y«$PUSSR_ci_tr_take_button$»§!',
+         'Unlocks §Y"$PUSSR_ci_tr_give_button$"§! and §Y"$PUSSR_ci_tr_take_button$"§! in the diplomacy with our '
          'subjects'),
         ('PUSSR_ci_family_subjects',
          'Субъекты в §YСЭВ§! передают нам ещё §G+25%§! людских ресурсов и §G50%§! верфей',
@@ -1259,22 +1259,18 @@ SECTIONS.append(('Transfer of states and world peace', [
     ('PUSSR_ci_revision_subject_mission', '$PUSSR_ci_revision_mission$', '$PUSSR_ci_revision_mission$'),
     ('PUSSR_ci_revision_subject_mission_desc', '$PUSSR_ci_revision_mission_desc$',
      '$PUSSR_ci_revision_mission_desc$'),
-    ('PUSSR_give_states_action', 'Передать регион в управление', 'Transfer a State'),
-    ('PUSSR_give_states_action_title', '$PUSSR_give_states_action$', '$PUSSR_give_states_action$'),
-    ('PUSSR_give_states_action_desc', 'Передать субъекту наши регионы. Ему решать, принять ли их.',
-     'Hand some of our states to the subject. It decides whether to take them.'),
-    ('PUSSR_give_states_action_send_desc', 'Выбрать регионы, которые мы передадим стране?',
-     'Choose the states we will hand over?'),
-    ('PUSSR_take_states_action', 'Взять управление регионом', 'Take over a State'),
-    ('PUSSR_take_states_action_title', '$PUSSR_take_states_action$', '$PUSSR_take_states_action$'),
-    ('PUSSR_take_states_action_desc',
+    ('PUSSR_ci_tr_give_button', 'Передать регион в управление', 'Transfer a State'),
+    ('PUSSR_ci_tr_give_button_tt',
+     'Передать субъекту наши регионы. Ему решать, принять ли их. Пока мы ждём ответа на прошлое предложение, кнопка '
+     'не нажимается.',
+     'Hand some of our states to the subject. It decides whether to take them. The button cannot be pressed while we '
+     'wait for an answer to an earlier offer.'),
+    ('PUSSR_ci_tr_take_button', 'Взять управление регионом', 'Take over a State'),
+    ('PUSSR_ci_tr_take_button_tt',
      'Забрать у субъекта регионы, на которые у нас есть претензии или которые национальны для СССР. Ему решать, '
-     'согласиться ли.',
-     'Take from the subject the states we claim or hold as our cores. It decides whether to agree.'),
-    ('PUSSR_take_states_action_send_desc', 'Выбрать регионы, которые перейдут к нам?',
-     'Choose the states that will pass to us?'),
-    ('PUSSR_ci_tr_pending_tt', 'Мы не ждём ответа на прошлое предложение о регионах',
-     'We are not waiting for an answer to an earlier offer of states'),
+     'согласиться ли. Пока мы ждём ответа на прошлое предложение, кнопка не нажимается.',
+     'Take from the subject the states we claim or hold as our cores. It decides whether to agree. The button cannot '
+     'be pressed while we wait for an answer to an earlier offer.'),
     ('PUSSR_ci_tr_title_give', 'Передать регионы: [?SOV.PUSSR_ci_tr_target.GetName]',
      'Transfer States: [?SOV.PUSSR_ci_tr_target.GetName]'),
     ('PUSSR_ci_tr_title_take', 'Взять управление: [?SOV.PUSSR_ci_tr_target.GetName]',

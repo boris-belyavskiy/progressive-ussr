@@ -373,4 +373,32 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 	}
+
+	# the two buttons at the foot of the column of the relations in the diplomacy window (the list of the actions of the
+	# game stands to the right of it)
+	containerWindowType = {
+		name = "PUSSR_ci_tr_buttons"
+		position = { x = 30 y = -132 }
+		size = { width = 226 height = 74 }
+		orientation = LOWER_LEFT
+
+		buttonType = {
+			name = "PUSSR_ci_tr_give_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "PUSSR_ci_tr_give_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_tr_give_button_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "PUSSR_ci_tr_take_button"
+			position = { x = 0 y = 38 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "PUSSR_ci_tr_take_button"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "PUSSR_ci_tr_take_button_tt"
+			clicksound = click_default
+		}
+	}
 }

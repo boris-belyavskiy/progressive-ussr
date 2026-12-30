@@ -187,4 +187,44 @@ scripted_gui = {
 			}
 		}
 	}
+
+	# "Transfer a State" / "Take over a State": two buttons of our own in the diplomacy with a puppet (the author,
+	# 30 December 2026: one click opens the list). THIS - the country looked at
+	PUSSR_ci_tr_buttons_gui = {
+		context_type = diplomacy_target_context
+		window_name = "PUSSR_ci_tr_buttons"
+		parent_window_token = selected_country_view_diplomacy
+
+		visible = {
+			is_subject_of = SOV
+			SOV = {
+				is_ai = no
+				has_completed_focus = PUSSR_family_of_nations
+			}
+		}
+
+		ai_enabled = { always = no }
+
+		triggers = {
+			PUSSR_ci_tr_give_button_click_enabled = { SOV = { NOT = { has_country_flag = PUSSR_ci_tr_pending } } }
+			PUSSR_ci_tr_take_button_click_enabled = { SOV = { NOT = { has_country_flag = PUSSR_ci_tr_pending } } }
+		}
+
+		effects = {
+			PUSSR_ci_tr_give_button_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_tr_target = PREV }
+					set_variable = { PUSSR_ci_tr_kind = 1 }
+					PUSSR_ci_tr_open_effect = yes
+				}
+			}
+			PUSSR_ci_tr_take_button_click = {
+				SOV = {
+					set_variable = { PUSSR_ci_tr_target = PREV }
+					set_variable = { PUSSR_ci_tr_kind = 2 }
+					PUSSR_ci_tr_open_effect = yes
+				}
+			}
+		}
+	}
 }
