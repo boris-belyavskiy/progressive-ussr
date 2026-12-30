@@ -1265,8 +1265,7 @@
  PUSSR_ci_country_name:0 "[THIS.GetName]"
  PUSSR_ci_support_influence:0 "Apoyo a la influencia soviética"
  PUSSR_ci_support_influence_desc:0 "Destinaremos fondos a investigaciones científicas, exposiciones socialistas y conferencias en §Y[FROM.GetNameDef]§!, y el atractivo del comunismo crecerá entre la población."
- PUSSR_ci_support_rate_plain:0 "§G+0,15§!"
- PUSSR_ci_support_rate_doubled:0 "§G+0,3§!"
+ PUSSR_ci_support_line_tt:0 " $communism_drift$: §G+0,15§! (con bases o en la alianza §G+0,3§!)"
  PUSSR_ci_wait_red_tt:0 "El país lleva al menos §Y60§! días siendo comunista (quedan: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
  PUSSR_ci_wait_ally_tt:0 "El país lleva al menos §Y60§! días en nuestra alianza (quedan: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
  PUSSR_ci_wait_comecon_tt:0 "El país lleva al menos §Y60§! días en el CAME (quedan: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
@@ -1602,9 +1601,6 @@
  PUSSR_ci_c2_empty_category_desc:0 ""
 
  # Icons of the peoples on the map
- PUSSR_ci_support_line_o1_tt:0 " $communism_drift$: [SOV.PUSSR_GetCiSupportRate_o1]"
- PUSSR_ci_support_line_o2_tt:0 " $communism_drift$: [SOV.PUSSR_GetCiSupportRate_o2]"
- PUSSR_ci_support_line_o3_tt:0 " $communism_drift$: [SOV.PUSSR_GetCiSupportRate_o3]"
  PUSSR_ci_pick_nation_0:0 "$PUSSR_ci_pick_nation$: [?SOV.PUSSR_ci_cand_0.GetName]"
  PUSSR_ci_pick_nation_0_desc:0 "$PUSSR_ci_pick_nation_desc$"
  PUSSR_ci_cand_arms_tt_0:0 "$PUSSR_ci_rm_deliveries$: §Y[?SOV.PUSSR_ci_cand_arms_0|0]§!"

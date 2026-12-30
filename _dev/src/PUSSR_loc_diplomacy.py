@@ -549,9 +549,11 @@ SECTIONS = [
          '§Y[FROM.GetNameDef]§!, и привлекательность коммунизма вырастет среди населения.',
          'We will fund scientific research, socialist exhibitions and lectures in '
          '§Y[FROM.GetNameDef]§!, and the appeal of communism among its people will grow.'),
-        # the line of the decision 'Support Soviet Influence' next to its political power (the author, 22 December)
-        ('PUSSR_ci_support_rate_plain', '§G+0,15§!', '§G+0.15§!'),
-        ('PUSSR_ci_support_rate_doubled', '§G+0,3§!', '§G+0.3§!'),
+        # the line of the decision 'Support Soviet Influence' next to its political power (the author, 22 December);
+        # both numbers, because the game does not fill [..] there (the author, 29 December)
+        ('PUSSR_ci_support_line_tt',
+         ' $communism_drift$: §G+0,15§! (с базами или в альянсе §G+0,3§!)',
+         ' $communism_drift$: §G+0.15§! (§G+0.3§! with bases or in our faction)'),
         # the clocks of the decisions, with the days left (8-7)
         ('PUSSR_ci_wait_red_tt',
          'Страна коммунистическая не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_red|0]§!)',
@@ -1253,8 +1255,6 @@ def _same(key, text):
     _PEOPLE_ROWS.append((key, text, text))
 
 
-for _s in DP.slots_of('open'):
-    _same(f'PUSSR_ci_support_line_{_s[0]}_tt', f' $communism_drift$: [SOV.PUSSR_GetCiSupportRate_{_s[0]}]')
 for _i in range(DP.CAND_MAX):
     _c = f'SOV.PUSSR_ci_cand_{_i}'
     _same(f'PUSSR_ci_pick_nation_{_i}', f'$PUSSR_ci_pick_nation$: [?{_c}.GetName]')

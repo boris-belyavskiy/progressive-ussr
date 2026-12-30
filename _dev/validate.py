@@ -1939,6 +1939,7 @@ def main():
 
     # ---------------------------------------------------------- 6. localisation
     need = set()
+    decision_lines = set()  # custom_modifier_tooltip among the modifiers of our decisions
     for fid in ours_f:
         need |= {fid, fid + '_desc'}
     for p, tree in ours('common/decisions').items():
@@ -1949,7 +1950,9 @@ def main():
             for dec, o2, b2, l2 in body:
                 need |= {dec, dec + '_desc'}
                 if isinstance(b2, list):  # a line of text among the modifiers of a decision
-                    need |= {v for k, o3, v, l3 in first(b2, 'modifier', []) if k == 'custom_modifier_tooltip'}
+                    lines = {v for k, o3, v, l3 in first(b2, 'modifier', []) if k == 'custom_modifier_tooltip'}
+                    need |= lines
+                    decision_lines |= lines
     for p, tree in ours('common/ideas').items():
         for cat, o, body, l in first(tree, 'ideas', []):
             for idea, o2, b2, l2 in body:
@@ -2200,9 +2203,15 @@ def main():
     event_keys = {v for p, tree in ours('events').items() for k, o, v, l in walk(tree)
                   if k in ('title', 'desc', 'text', 'name') and isinstance(v, str)}
     for p in glob.glob(os.path.join(MOD, 'localisation', '*', 'PUSSR_l_*.yml')):
-        for key, value in re.findall(r'(?m)^\s*([\w.]+):\d*\s+"(.*)"\s*$', read(p)):
+        texts = dict(re.findall(r'(?m)^\s*([\w.]+):\d*\s+"(.*)"\s*$', read(p)))
+        for key, value in texts.items():
             if key in event_keys and '§' in value:
                 err(f'{rel(p)}: {key} is a text of an event window and has a colour code')
+            # the game does not fill [..] in a line among the modifiers of a decision (seen in game, 29 December)
+            if key in decision_lines and ('[' in value or any('[' in texts.get(ref, '')
+                                                              for ref in re.findall(r'\$(\w+)\$', value))):
+                err(f'{rel(p)}: {key}: a line among the modifiers of a decision shows [..] raw; '
+                    f'write the text or $KEY$')
     # focus 113 offers Tannu Tuva our copy of the events (pussr.870-872): the vanilla ones have one button after a refusal
     for p in glob.glob(os.path.join(MOD, '_dev', 'src', 'PUSSR_focuses*.txt')):
         for n, line in enumerate(read(p).splitlines(), 1):

@@ -651,13 +651,9 @@
   "src": "6ed3fa8c82",
   "text": "Nous financerons des recherches scientifiques, des expositions socialistes et des conférences [FROM.GetAuEnANP] §Y[FROM.GetName]§!, et le communisme gagnera en attrait auprès de la population."
  },
- "PUSSR_ci_support_rate_plain": {
-  "src": "c4df704302",
-  "text": "§G+0,15§!"
- },
- "PUSSR_ci_support_rate_doubled": {
-  "src": "5b0c56ab8c",
-  "text": "§G+0,3§!"
+ "PUSSR_ci_support_line_tt": {
+  "src": "72c3a7d8fb",
+  "text": " $communism_drift$ : §G+0,15§! (avec des bases ou dans notre faction §G+0,3§!)"
  },
  "PUSSR_ci_wait_red_tt": {
   "src": "786cb07462",
