@@ -27,6 +27,8 @@ on_actions = {
 				POL = { SOV = { set_variable = { PUSSR_ci_tr_target = PREV } } }
 				set_variable = { PUSSR_ci_tr_kind = 1 }
 				PUSSR_ci_tr_open_effect = yes
+				POL = { set_temp_variable = { t_o = opinion@SOV } }
+				log = "PUSSRTEST AM note: a new puppet: opinion of Poland [?t_o|0], chance in the window [?PUSSR_ci_tr_chance|0]"
 				log = "PUSSRTEST AM note: states to give [?PUSSR_ci_tr_list^num], pages [?PUSSR_ci_tr_pages], on the page [?PUSSR_ci_tr_page^num], chance [?PUSSR_ci_tr_chance]"
 				if = { limit = { check_variable = { PUSSR_ci_tr_list^num > 20 } check_variable = { PUSSR_ci_tr_page^num = 20 } check_variable = { PUSSR_ci_tr_pages > 1 } has_country_flag = PUSSR_ci_tr_open } log = "PUSSRTEST AM ok: the window opens with a page of 20 states" }
 				else = { log = "PUSSRTEST ERROR AM the list and the page: NOT true" }
@@ -53,7 +55,19 @@ on_actions = {
 				POL = { capital_scope = { add_claim_by = SOV SOV = { set_variable = { PUSSR_am_t1 = PREV } } } }
 				POL = { random_owned_controlled_state = { limit = { is_capital = no } add_claim_by = SOV SOV = { set_variable = { PUSSR_am_t2 = PREV } } } }
 				set_variable = { PUSSR_ci_tr_kind = 2 }
+				POL = {
+					add_opinion_modifier = { target = SOV modifier = PUSSR_ci_hegemony_opinion_20 }
+					add_opinion_modifier = { target = SOV modifier = PUSSR_comintern_opinion }
+				}
 				PUSSR_ci_tr_open_effect = yes
+				POL = { set_temp_variable = { t_o = opinion@SOV } }
+				log = "PUSSRTEST AM note: with +45 of modifiers: opinion of Poland [?t_o|0], chance in the window [?PUSSR_ci_tr_chance|0]"
+				set_temp_variable = { t_want = t_o }
+				clamp_temp_variable = { var = t_want min = 0 max = 100 }
+				set_temp_variable = { t_diff = t_want }
+				subtract_from_temp_variable = { t_diff = PUSSR_ci_tr_chance }
+				if = { limit = { check_variable = { PUSSR_ci_tr_chance > 0 } check_variable = { t_diff > -1.5 } check_variable = { t_diff < 1.5 } } log = "PUSSRTEST AM ok: the chance of consent is the opinion of the puppet" }
+				else = { log = "PUSSRTEST ERROR AM the chance [?PUSSR_ci_tr_chance|0] is not the opinion [?t_o|0]" }
 				log = "PUSSRTEST AM note: states to take [?PUSSR_ci_tr_list^num]"
 				if = { limit = { is_in_array = { array = PUSSR_ci_tr_list value = PUSSR_am_t1 } is_in_array = { array = PUSSR_ci_tr_list value = PUSSR_am_t2 } } log = "PUSSRTEST AM ok: the claimed states, the capital too, are in the list" }
 				else = { log = "PUSSRTEST ERROR AM the claimed states are not in the list" }
