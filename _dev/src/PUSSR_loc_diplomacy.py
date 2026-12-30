@@ -1334,16 +1334,16 @@ SECTIONS.append(('Atmosphere events', [
      'Троцким, вернувшимся на Родину после свержения Сталина, по поручению Политбюро. Обновлённый '
      'Коминтерн принял новое имя — Четвёртый интернационал.\n\nДелегаты приняли декларацию об укреплении '
      'коммунистической гегемонии во всём мире. Путь к ней — мирное объединение народов, насилие '
-     'декларация осуждает.\n\nВ октябре 1917 года залп крейсера «Аврора» возвестил начало Великой '
-     'Октябрьской революции. И вот в [GetYear] году над Невой прогремел новый залп, ознаменовавший новый '
-     'этап всемирной революционной борьбы.',
+     'декларация осуждает.\n\nВ завершение делегаты отправились на экскурсию на крейсер «Аврора». В октябре '
+     '1917 года его залп возвестил начало Великой Октябрьской революции, а в [GetYear] году новый залп '
+     'над Невой ознаменовал новый этап всемирной революционной борьбы.',
      'The Eighth Congress of the Comintern has opened in Leningrad, cradle of the Revolution. It was '
      'organized, on behalf of the Politburo, by Lev Trotsky, who returned to the motherland after '
-     "Stalin's overthrow. The renewed Comintern took a new name: the Fourth International.\n\nThe delegates "
-     'adopted a declaration on strengthening communist hegemony throughout the world. The road to it is '
-     'the peaceful union of peoples; the declaration condemns violence.\n\nIn October 1917 the cruiser '
-     "Aurora's salvo heralded the Great October Revolution. Now, in [GetYear], a new salvo has thundered "
-     'over the Neva, marking a new stage in the world revolutionary struggle.'),
+     "Stalin's overthrow. The renewed Comintern is now the Fourth International.\n\nThe delegates resolved "
+     'to strengthen communist hegemony worldwide through the peaceful union of peoples, and condemned '
+     'violence.\n\nAt the close, the delegates toured the cruiser Aurora. In October 1917 her salvo '
+     'heralded the Great October Revolution, and in [GetYear] a new salvo over the Neva marked a new '
+     'stage in the world revolutionary struggle.'),
     ('pussr.885.a',
      'Мы наш, мы новый мир построим!',
      'We will build a new world of our own!'),

@@ -1648,7 +1648,7 @@
 
  # Atmosphere events
  pussr.885.t:0 "Nuevo cañonazo del «Aurora»"
- pussr.885.d:0 "En Leningrado, cuna de la Revolución, se inauguró el octavo congreso del Comintern. Por encargo del Politburó lo organizó León Trotsky, de regreso en la patria tras la caída de Stalin. El Comintern renovado adoptó un nuevo nombre: la Cuarta Internacional.\n\nLos delegados aprobaron una declaración para reforzar la hegemonía comunista en el mundo entero. El camino hacia ella es la unión pacífica de los pueblos; la declaración condena la violencia.\n\nEn octubre de 1917, el cañonazo del crucero «Aurora» anunció la Gran Revolución de Octubre. En [GetYear], un nuevo cañonazo retumbó sobre el Nevá y marcó una nueva etapa de la lucha revolucionaria mundial."
+ pussr.885.d:0 "En Leningrado, cuna de la Revolución, se inauguró el octavo congreso del Comintern. Por encargo del Politburó lo organizó León Trotsky, de regreso en la patria tras la caída de Stalin. El Comintern renovado es ahora la Cuarta Internacional.\n\nLos delegados acordaron reforzar la hegemonía comunista en el mundo mediante la unión pacífica de los pueblos y condenaron la violencia.\n\nAl terminar, visitaron el crucero «Aurora». En octubre de 1917, su cañonazo anunció la Gran Revolución de Octubre; en [GetYear], un nuevo cañonazo sobre el Nevá marcó una nueva etapa de la lucha revolucionaria mundial."
  pussr.885.a:0 "¡Construiremos nuestro propio mundo nuevo!"
  pussr.885.b:0 "Esto no augura nada bueno."
  pussr.886.t:0 "Un cuarto del mundo es comunista"

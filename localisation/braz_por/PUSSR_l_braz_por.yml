@@ -1648,7 +1648,7 @@
 
  # Atmosphere events
  pussr.885.t:0 "Uma nova salva do \"Aurora\""
- pussr.885.d:0 "Em Leningrado, berço da Revolução, abriu-se o Oitavo Congresso da Comintern. A pedido do Politburo, ele foi organizado por Lev Trotskij, que voltou à pátria após a queda de Stalin. A Comintern renovada adotou um novo nome: Quarta Internacional.\n\nOs delegados aprovaram uma declaração pela consolidação da hegemonia comunista em todo o mundo. O caminho até ela é a união pacífica dos povos; a violência, a declaração condena.\n\nEm outubro de 1917, a salva do cruzador \"Aurora\" anunciou a Grande Revolução de Outubro. E eis que, em [GetYear], uma nova salva ribombou sobre o Neva, marcando uma nova etapa da luta revolucionária mundial."
+ pussr.885.d:0 "Em Leningrado, berço da Revolução, abriu-se o Oitavo Congresso da Comintern. A pedido do Politburo, ele foi organizado por Lev Trotskij, que voltou à pátria após a queda de Stalin. A Comintern renovada é agora a Quarta Internacional.\n\nOs delegados decidiram consolidar a hegemonia comunista no mundo pela união pacífica dos povos e condenaram a violência.\n\nPara encerrar, visitaram o cruzador \"Aurora\". Em outubro de 1917, sua salva anunciou a Grande Revolução de Outubro; em [GetYear], uma nova salva sobre o Neva marcou uma nova etapa da luta revolucionária mundial."
  pussr.885.a:0 "Vamos construir o nosso mundo novo!"
  pussr.885.b:0 "Isso não pressagia nada de bom."
  pussr.886.t:0 "Um quarto do mundo é comunista"

@@ -1648,7 +1648,7 @@
 
  # Atmosphere events
  pussr.885.t:0 "The Aurora Fires Again"
- pussr.885.d:0 "The Eighth Congress of the Comintern has opened in Leningrad, cradle of the Revolution. It was organized, on behalf of the Politburo, by Lev Trotsky, who returned to the motherland after Stalin's overthrow. The renewed Comintern took a new name: the Fourth International.\n\nThe delegates adopted a declaration on strengthening communist hegemony throughout the world. The road to it is the peaceful union of peoples; the declaration condemns violence.\n\nIn October 1917 the cruiser Aurora's salvo heralded the Great October Revolution. Now, in [GetYear], a new salvo has thundered over the Neva, marking a new stage in the world revolutionary struggle."
+ pussr.885.d:0 "The Eighth Congress of the Comintern has opened in Leningrad, cradle of the Revolution. It was organized, on behalf of the Politburo, by Lev Trotsky, who returned to the motherland after Stalin's overthrow. The renewed Comintern is now the Fourth International.\n\nThe delegates resolved to strengthen communist hegemony worldwide through the peaceful union of peoples, and condemned violence.\n\nAt the close, the delegates toured the cruiser Aurora. In October 1917 her salvo heralded the Great October Revolution, and in [GetYear] a new salvo over the Neva marked a new stage in the world revolutionary struggle."
  pussr.885.a:0 "We will build a new world of our own!"
  pussr.885.b:0 "This bodes no good."
  pussr.886.t:0 "A Quarter of the World Is Communist"
