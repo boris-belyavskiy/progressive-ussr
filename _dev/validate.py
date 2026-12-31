@@ -487,6 +487,59 @@ def check_news_window(game):
                 err(f'{lang}: {key}.d takes {total} lines, the window of the news holds {NEWS_LINES}: shorten the text')
 
 
+def check_slot_rows(game):
+    """The row of a country or a people in the tab "Comintern" (30.12.2026: a long name went under the row below it):
+    the field of the name is wide and cut, and each label with its longest number fits one line of hoi_16mbs."""
+    import translate
+    gfx = re.sub(r'(?m)#.*$', '', read(os.path.join(game, 'interface', 'core.gfx')))
+    fonts = {}
+    for m in re.finditer(r'bitmapfont(?:_override)?\s*=\s*\{\s*name\s*=\s*"hoi_16mbs"\s*(.*?)(?=bitmapfont|\Z)',
+                         gfx, re.S):
+        body = m.group(1)
+        files = re.search(r'fontfiles\s*=\s*\{(.*?)\}', body, re.S)
+        paths = re.findall(r'"([^"]+)"', files.group(1)) if files else re.findall(r'path\s*=\s*"([^"]+)"', body)
+        chars = {}
+        for name in paths:
+            with open(os.path.join(game, *name.split('/')) + '.fnt', encoding='utf-8', errors='replace') as fh:
+                for line in fh:
+                    if line.startswith('char '):
+                        kv = dict(re.findall(r'(\w+)=(-?\d+)', line))
+                        chars.setdefault(int(kv['id']), int(kv['xadvance']))
+        for lang in re.findall(r'"l_(\w+)"', body.split('languages', 1)[1]) if 'languages' in body else ['']:
+            fonts[lang] = chars
+    if not fonts:
+        err('check_slot_rows: the font hoi_16mbs is not found in interface/core.gfx')
+        return
+    widths = {'PUSSR_ci_stat_opinion': (238, '+100'), 'PUSSR_ci_stat_power': (238, '1000'),
+              'PUSSR_ci_stat_resistance': (238, '100'), 'PUSSR_ci_stat_claims': (238, '100'),
+              'PUSSR_ci_stat_compliance': (202, '100'), 'PUSSR_ci_stat_people_resistance': (202, '100')}
+    ready = ['russian', 'english'] + [lang for lang in translate.LANGS
+                                      if os.path.isdir(os.path.join(MOD, '_dev', 'src', 'lang', lang))
+                                      and any(n.endswith('.json')
+                                              for n in os.listdir(os.path.join(MOD, '_dev', 'src', 'lang', lang)))]
+    for lang in ready:
+        chars = fonts.get(lang) or fonts.get('') or next(iter(fonts.values()))
+        rows = dict(re.findall(r'(?m)^ (\w+):\d* "(.*)"\s*$',
+                               read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))))
+        for key, (limit, number) in widths.items():
+            value = re.sub(r'\[[^\]]*\]', number, rows.get(key, ''))
+            value = re.sub(r'§.', '', value.replace('§!', ''))
+            wide = sum(chars.get(ord(c), chars.get(32, 8)) for c in value)
+            if '\\n' in value or wide > limit:
+                err(f'{lang}: {key} is not one line of {limit} points ({wide}): shorten the label')
+    for path in mod_files('interface/PUSSR_diplomacy*.gui'):
+        for block in re.findall(r'instantTextboxType\s*=\s*\{(.*?)\}\s*\n\s*\}|instantTextboxType\s*=\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}',
+                                read(path), re.S):
+            body = block[0] or block[1]
+            name = re.search(r'name\s*=\s*"([^"]+)"', body)
+            if '"PUSSR_ci_country_name"' not in body or (name and '_tr_' in name.group(1)):
+                continue
+            high = re.search(r'maxHeight\s*=\s*(\d+)', body)
+            if 'truncate = yes' not in body or not high or int(high.group(1)) < 32:
+                err(f'{os.path.basename(path)}: {name.group(1) if name else "?"}: a name of a country needs '
+                    'truncate = yes and maxHeight >= 32')
+
+
 def check_approved_art():
     """The pictures of PUSSR_art.APPROVED_ART stand in the mod as make_icons.py writes them: 32-bit BGRA without
     compression and mip levels, at the size of the row; a source of that very size (the loading screen) - pixel for
@@ -1928,6 +1981,7 @@ def main():
     check_backgrounds(sprites)
     check_loading_tips(game)
     check_news_window(game)
+    check_slot_rows(game)
     check_translations()
 
     # ---------------------------------------------------------- 5. scripted effects / triggers, decisions

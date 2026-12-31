@@ -432,32 +432,20 @@
   "text": "Zeile anklicken, damit unter dem Fenster nur die Aktionen für dieses Land bleiben\nFlagge anklicken: Ziel des Einflusses ändern"
  },
  "PUSSR_ci_stat_opinion": {
-  "src": "5b23cb6640",
-  "text": "Meinung des Landes über uns:\n§Y[?THIS.opinion@SOV|+0]§!"
+  "src": "986b85fde4",
+  "text": "Meinung des Landes über uns: §Y[?THIS.opinion@SOV|+0]§!"
  },
  "PUSSR_ci_stat_power": {
-  "src": "d35dd59d60",
-  "text": "Unsere Macht gegenüber ihrer:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+  "src": "67cd1c92f3",
+  "text": "Unsere Macht gegenüber ihrer: §Y[?THIS.PUSSR_ci_power|0]%§!"
  },
  "PUSSR_ci_stat_resistance": {
-  "src": "991bbd2b49",
-  "text": "Widerstandsziel:\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
+  "src": "9a68953e64",
+  "text": "Widerstandsziel: §Y[?THIS.PUSSR_ci_res_target|0]%§!"
  },
  "PUSSR_ci_stat_claims": {
-  "src": "e9bf057ed7",
-  "text": "Anzahl der Ansprüche:\n§Y[?THIS.PUSSR_ci_claims|0]§!"
- },
- "PUSSR_ci_stat_opinion_s": {
-  "src": "77a819a515",
-  "text": "Meinung über uns:\n§Y[?THIS.opinion@SOV|+0]§!"
- },
- "PUSSR_ci_stat_power_s": {
-  "src": "b581e72a00",
-  "text": "Macht gegen ihre:\n§Y[?THIS.PUSSR_ci_power|0]%§!"
- },
- "PUSSR_ci_stat_claims_s": {
-  "src": "623b3bae84",
-  "text": "Ansprüche:\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+  "src": "a2b7fd2cc7",
+  "text": "Anzahl der Ansprüche: §Y[?THIS.PUSSR_ci_claims|0]§!"
  },
  "PUSSR_ci_pick_nation_button": {
   "src": "0533a30ebc",

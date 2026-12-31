@@ -432,32 +432,20 @@
   "text": "Cliquez sur une ligne pour n'afficher sous la fenêtre que les actions de ce pays\nCliquez sur le drapeau pour changer la cible de l'influence"
  },
  "PUSSR_ci_stat_opinion": {
-  "src": "5b23cb6640",
-  "text": "Leur opinion à notre égard :\n§Y[?THIS.opinion@SOV|+0]§!"
+  "src": "986b85fde4",
+  "text": "Leur opinion à notre égard : §Y[?THIS.opinion@SOV|+0]§!"
  },
  "PUSSR_ci_stat_power": {
-  "src": "d35dd59d60",
-  "text": "Notre puissance face à la leur :\n§Y[?THIS.PUSSR_ci_power|0]%§!"
+  "src": "67cd1c92f3",
+  "text": "Notre puissance face à la leur : §Y[?THIS.PUSSR_ci_power|0]%§!"
  },
  "PUSSR_ci_stat_resistance": {
-  "src": "991bbd2b49",
-  "text": "Objectif de la résistance :\n§Y[?THIS.PUSSR_ci_res_target|0]%§!"
+  "src": "9a68953e64",
+  "text": "Objectif de la résistance : §Y[?THIS.PUSSR_ci_res_target|0]%§!"
  },
  "PUSSR_ci_stat_claims": {
-  "src": "e9bf057ed7",
-  "text": "Nombre de revendications :\n§Y[?THIS.PUSSR_ci_claims|0]§!"
- },
- "PUSSR_ci_stat_opinion_s": {
-  "src": "77a819a515",
-  "text": "Leur opinion à notre égard :\n§Y[?THIS.opinion@SOV|+0]§!"
- },
- "PUSSR_ci_stat_power_s": {
-  "src": "b581e72a00",
-  "text": "Puissance face à eux :\n§Y[?THIS.PUSSR_ci_power|0]%§!"
- },
- "PUSSR_ci_stat_claims_s": {
-  "src": "623b3bae84",
-  "text": "Revendications :\n§Y[?THIS.PUSSR_ci_claims|0]§!"
+  "src": "a2b7fd2cc7",
+  "text": "Nombre de revendications : §Y[?THIS.PUSSR_ci_claims|0]§!"
  },
  "PUSSR_ci_pick_nation_button": {
   "src": "0533a30ebc",

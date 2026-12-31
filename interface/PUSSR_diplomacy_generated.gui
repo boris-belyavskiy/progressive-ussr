@@ -492,7 +492,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_o1_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -510,28 +510,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o1_name"
-			position = { x = 52 y = 5 }
+			position = { x = 52 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
+			maxWidth = 204
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o1_stat1"
-			position = { x = 160 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o1_stat2"
-			position = { x = 330 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_power"
-			maxWidth = 170
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -545,7 +547,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_o2_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -563,28 +565,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o2_name"
-			position = { x = 52 y = 5 }
+			position = { x = 52 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
+			maxWidth = 204
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o2_stat1"
-			position = { x = 160 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o2_stat2"
-			position = { x = 330 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_power"
-			maxWidth = 170
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -598,7 +602,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_o3_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -616,28 +620,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o3_name"
-			position = { x = 52 y = 5 }
+			position = { x = 52 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
+			maxWidth = 204
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o3_stat1"
-			position = { x = 160 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_o3_stat2"
-			position = { x = 330 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_power"
-			maxWidth = 170
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -651,7 +657,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_c1_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -669,28 +675,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1_name"
-			position = { x = 52 y = 5 }
+			position = { x = 52 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
+			maxWidth = 204
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1_stat1"
-			position = { x = 160 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1_stat2"
-			position = { x = 330 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_resistance"
-			maxWidth = 170
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -704,7 +712,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_c2_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -722,28 +730,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2_name"
-			position = { x = 52 y = 5 }
+			position = { x = 52 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
+			maxWidth = 204
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2_stat1"
-			position = { x = 160 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_opinion"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2_stat2"
-			position = { x = 330 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_resistance"
-			maxWidth = 170
-			maxHeight = 34
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -881,7 +891,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_c1n1_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -893,28 +903,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1n1_name"
-			position = { x = 40 y = 5 }
+			position = { x = 40 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 106
-			maxHeight = 30
+			maxWidth = 214
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1n1_stat1"
-			position = { x = 156 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_compliance"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1n1_stat2"
-			position = { x = 326 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_people_resistance"
-			maxWidth = 140
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -928,7 +940,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_c1n2_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -940,28 +952,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1n2_name"
-			position = { x = 40 y = 5 }
+			position = { x = 40 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 106
-			maxHeight = 30
+			maxWidth = 214
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1n2_stat1"
-			position = { x = 156 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_compliance"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c1n2_stat2"
-			position = { x = 326 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_people_resistance"
-			maxWidth = 140
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -975,7 +989,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_c2n1_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -987,28 +1001,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2n1_name"
-			position = { x = 40 y = 5 }
+			position = { x = 40 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 106
-			maxHeight = 30
+			maxWidth = 214
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2n1_stat1"
-			position = { x = 156 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_compliance"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2n1_stat2"
-			position = { x = 326 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_people_resistance"
-			maxWidth = 140
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
@@ -1022,7 +1038,7 @@ guiTypes = {
 		iconType = {
 			name = "PUSSR_ci_c2n2_box"
 			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
@@ -1034,28 +1050,30 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2n2_name"
-			position = { x = 40 y = 5 }
+			position = { x = 40 y = 2 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 106
-			maxHeight = 30
+			maxWidth = 214
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2n2_stat1"
-			position = { x = 156 y = 3 }
+			position = { x = 268 y = 2 }
 			text = "PUSSR_ci_stat_compliance"
-			maxWidth = 160
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_c2n2_stat2"
-			position = { x = 326 y = 3 }
+			position = { x = 268 y = 19 }
 			text = "PUSSR_ci_stat_people_resistance"
-			maxWidth = 140
-			maxHeight = 34
+			maxWidth = 202
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}

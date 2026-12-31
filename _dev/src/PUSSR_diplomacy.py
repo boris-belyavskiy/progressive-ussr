@@ -320,7 +320,7 @@ def _t(n, s):
     return '\t' * n + s
 
 
-def _text(a, n, name, x, y, text, w, h, font='hoi_16mbs', transparent=True):
+def _text(a, n, name, x, y, text, w, h, font='hoi_16mbs', transparent=True, cut=False):
     a(_t(n, 'instantTextboxType = {'))
     a(_t(n + 1, f'name = "{name}"'))
     a(_t(n + 1, f'position = {{ x = {x} y = {y} }}'))
@@ -328,6 +328,9 @@ def _text(a, n, name, x, y, text, w, h, font='hoi_16mbs', transparent=True):
     a(_t(n + 1, f'maxWidth = {w}'))
     a(_t(n + 1, f'maxHeight = {h}'))
     a(_t(n + 1, f'font = "{font}"'))
+    if cut:  # a longer text ends on the last line that fits (vanilla unitview.gui), not under the row below
+        a(_t(n + 1, 'truncate = yes'))
+        a(_t(n + 1, 'fixedsize = yes'))
     if transparent:
         a(_t(n + 1, 'alwaystransparent = yes'))
     a(_t(n, '}'))
@@ -453,7 +456,7 @@ def gen_gui():
         a(_t(2, 'iconType = {'))
         a(_t(3, f'name = "PUSSR_ci_{key}_box"'))
         a(_t(3, 'position = { x = 0 y = 1 }'))
-        a(_t(3, 'spriteType = "GFX_button_148x34"'))
+        a(_t(3, 'spriteType = "GFX_button_261x34"'))
         a(_t(3, 'alwaystransparent = yes'))
         a(_t(2, '}'))
         _button(a, 2, f'PUSSR_ci_{key}_flag', 10, 8, 'GFX_flag_small2', None, 'PUSSR_ci_flag_tt')
@@ -463,9 +466,9 @@ def gen_gui():
         a(_t(3, 'spriteType = "GFX_small_flag_frame_thin2"'))
         a(_t(3, 'alwaystransparent = yes'))
         a(_t(2, '}'))
-        _text(a, 2, f'PUSSR_ci_{key}_name', 52, 5, 'PUSSR_ci_country_name', 98, 30)
-        _text(a, 2, f'PUSSR_ci_{key}_stat1', 160, 3, 'PUSSR_ci_stat_opinion', 160, 34)
-        _text(a, 2, f'PUSSR_ci_{key}_stat2', 330, 3, 'PUSSR_ci_stat_power' if kind == 'open' else 'PUSSR_ci_stat_resistance', 170, 34)
+        _text(a, 2, f'PUSSR_ci_{key}_name', 52, 2, 'PUSSR_ci_country_name', 204, 36, cut=True)
+        _text(a, 2, f'PUSSR_ci_{key}_stat1', 268, 2, 'PUSSR_ci_stat_opinion', 238, 18)
+        _text(a, 2, f'PUSSR_ci_{key}_stat2', 268, 19, 'PUSSR_ci_stat_power' if kind == 'open' else 'PUSSR_ci_stat_resistance', 238, 18)
         a(_t(1, '}'))
         a('')
     # the row of the independence strikes of a covert slot (THIS = the country): drawn like a row of a list of
@@ -498,13 +501,13 @@ def gen_gui():
             a(_t(2, 'iconType = {'))
             a(_t(3, f'name = "PUSSR_ci_{nk}_box"'))
             a(_t(3, 'position = { x = 0 y = 1 }'))
-            a(_t(3, 'spriteType = "GFX_button_148x34"'))
+            a(_t(3, 'spriteType = "GFX_button_261x34"'))
             a(_t(3, 'alwaystransparent = yes'))
             a(_t(2, '}'))
             _button(a, 2, f'PUSSR_ci_{nk}_flag', 10, 11, 'GFX_flag_smallest', None, 'PUSSR_ci_nation_flag_tt')
-            _text(a, 2, f'PUSSR_ci_{nk}_name', 40, 5, 'PUSSR_ci_country_name', 106, 30)
-            _text(a, 2, f'PUSSR_ci_{nk}_stat1', 156, 3, 'PUSSR_ci_stat_compliance', 160, 34)
-            _text(a, 2, f'PUSSR_ci_{nk}_stat2', 326, 3, 'PUSSR_ci_stat_people_resistance', 140, 34)
+            _text(a, 2, f'PUSSR_ci_{nk}_name', 40, 2, 'PUSSR_ci_country_name', 214, 36, cut=True)
+            _text(a, 2, f'PUSSR_ci_{nk}_stat1', 268, 2, 'PUSSR_ci_stat_compliance', 202, 18)
+            _text(a, 2, f'PUSSR_ci_{nk}_stat2', 268, 19, 'PUSSR_ci_stat_people_resistance', 202, 18)
             a(_t(1, '}'))
             a('')
     a('}')

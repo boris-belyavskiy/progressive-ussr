@@ -10,7 +10,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "PUSSR_diplomacy_slots_window"
 		position = { x = 0 y = 0 }
-		size = { width = 516 height = 44 }
+		size = { width = 516 height = 58 }
 
 		buttonType = {
 			name = "PUSSR_ci_s1_pick_button"
@@ -41,8 +41,8 @@ guiTypes = {
 		gridBoxType = {
 			name = "PUSSR_ci_s1_grid"
 			position = { x = 6 y = 2 }
-			size = { width = 506 height = 38 }
-			slotsize = { width = 506 height = 38 }
+			size = { width = 506 height = 52 }
+			slotsize = { width = 506 height = 52 }
 			max_slots_horizontal = 1
 			max_slots_vertical = 1
 		}
@@ -52,61 +52,63 @@ guiTypes = {
 	containerWindowType = {
 		name = "PUSSR_ci_security_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 506 height = 38 }
+		size = { width = 506 height = 52 }
 
 		iconType = {
 			name = "PUSSR_ci_security_box"
-			position = { x = 0 y = 1 }
-			spriteType = "GFX_button_148x34"
+			position = { x = 0 y = 8 }
+			spriteType = "GFX_button_261x34"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "PUSSR_ci_security_flag"
 			spriteType = "GFX_flag_small2"
-			position = { x = 10 y = 8 }
+			position = { x = 10 y = 15 }
 			pdx_tooltip = "PUSSR_ci_flag_tt"
 		}
 		iconType = {
 			name = "PUSSR_ci_security_flag_frame"
-			position = { x = 6 y = 4 }
+			position = { x = 6 y = 11 }
 			spriteType = "GFX_small_flag_frame_thin2"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_name"
-			position = { x = 52 y = 5 }
+			position = { x = 52 y = 9 }
 			text = "PUSSR_ci_country_name"
-			maxWidth = 98
-			maxHeight = 30
+			maxWidth = 204
+			maxHeight = 36
 			font = "hoi_16mbs"
+			truncate = yes
+			fixedsize = yes
 			alwaystransparent = yes
 		}
-		# three numbers (the author, 9 December: "our power against theirs" too): the opinion, the power, the claims; the short
-		# labels of the texts PUSSR_ci_stat_*_s fit the three columns
+		# three numbers (the author, 9 December: "our power against theirs" too): the opinion, the power, the claims, one
+		# line each to the right of the name - a long name needs the room (30.12.2026)
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat1"
-			position = { x = 152 y = 3 }
-			text = "PUSSR_ci_stat_opinion_s"
-			maxWidth = 112
-			maxHeight = 34
+			position = { x = 268 y = 1 }
+			text = "PUSSR_ci_stat_opinion"
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat2"
-			position = { x = 268 y = 3 }
-			text = "PUSSR_ci_stat_power_s"
-			maxWidth = 134
-			maxHeight = 34
+			position = { x = 268 y = 17 }
+			text = "PUSSR_ci_stat_power"
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "PUSSR_ci_security_stat3"
-			position = { x = 406 y = 3 }
-			text = "PUSSR_ci_stat_claims_s"
-			maxWidth = 100
-			maxHeight = 34
+			position = { x = 268 y = 33 }
+			text = "PUSSR_ci_stat_claims"
+			maxWidth = 238
+			maxHeight = 18
 			font = "hoi_16mbs"
 			alwaystransparent = yes
 		}
