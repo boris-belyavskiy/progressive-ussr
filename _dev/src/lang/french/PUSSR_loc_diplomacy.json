@@ -208,8 +208,8 @@
   "text": "[?THIS.PUSSR_ci_strike_left|0] j. restants"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "e13b038052",
-  "text": "§HSoutenir les grèves séparatistes§!\nCoût : £pol_power §Y50§!, durée : §Y30§! jours.\nEnsuite, le pays monte d'un niveau d'autonomie ; au dernier, il devient indépendant.\n\n[THIS.PUSSR_GetStrikeTickFocus] Priorité §YSoutien à l'autodétermination§!\n[THIS.PUSSR_GetStrikeTickSubject] Sujet étranger (pas le nôtre)\n[THIS.PUSSR_GetStrikeTickNear] Il reste au plus §Y10%§! avant le niveau suivant (acquis : [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Au moins §Y50§! de poids politique"
+  "src": "c09ef56acd",
+  "text": "§HSoutenir les grèves séparatistes§!\nCoût : £pol_power §Y50§!, durée : §Y30§! jours.\nEnsuite, le pays monte d'un niveau d'autonomie ; au dernier, il devient indépendant.\n\n[THIS.PUSSR_GetStrikeTickFocus] Priorité §YSoutien à l'autodétermination§!\n[THIS.PUSSR_GetStrikeTickSubject] Sujet étranger (pas le nôtre)\n[THIS.PUSSR_GetStrikeTickNear] Au moins §Y90%§! acquis avant le niveau suivant (acquis : [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Au moins §Y50§! de poids politique"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
@@ -476,8 +476,8 @@
   "text": "Résistance : §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
  },
  "PUSSR_ci_support_cd_tt": {
-  "src": "32198b9706",
-  "text": "Au moins §Y7§! jours se sont écoulés depuis la fin du dernier soutien dans le pays (reste : §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+  "src": "e8406bbe1d",
+  "text": "Au moins §Y7§! jours se sont écoulés depuis la fin du dernier soutien dans le pays (actuellement : §Y[?FROM.PUSSR_ci_passed_support|0]§!)"
  },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
@@ -648,16 +648,16 @@
   "text": " $communism_drift$ : §G+0,15§! (avec des bases ou dans notre faction §G+0,3§!)"
  },
  "PUSSR_ci_wait_red_tt": {
-  "src": "786cb07462",
-  "text": "Le pays est communiste depuis au moins §Y60§! jours (reste : §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+  "src": "0451719fe5",
+  "text": "Le pays est communiste depuis au moins §Y60§! jours (actuellement : §Y[?FROM.PUSSR_ci_passed_red|0]§!)"
  },
  "PUSSR_ci_wait_ally_tt": {
-  "src": "ebe1c2b245",
-  "text": "Le pays est dans notre faction depuis au moins §Y60§! jours (reste : §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+  "src": "c6e9c15c83",
+  "text": "Le pays est dans notre faction depuis au moins §Y60§! jours (actuellement : §Y[?FROM.PUSSR_ci_passed_ally|0]§!)"
  },
  "PUSSR_ci_wait_comecon_tt": {
-  "src": "7c8f39bf19",
-  "text": "Le pays est membre du Comecom depuis au moins §Y60§! jours (reste : §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+  "src": "d24c072bb5",
+  "text": "Le pays est membre du Comecom depuis au moins §Y60§! jours (actuellement : §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)"
  },
  "PUSSR_ci_buyout_wait_tt": {
   "src": "d74a12c191",

@@ -240,7 +240,7 @@ SECTIONS = [
          'По завершении страна поднимается на одну ступень самостоятельности, с последней — становится независимой.\n\n'
          '[THIS.PUSSR_GetStrikeTickFocus] Фокус §YПоддержка движений за самоопределение§!\n'
          '[THIS.PUSSR_GetStrikeTickSubject] Чужая зависимая страна\n'
-         '[THIS.PUSSR_GetStrikeTickNear] До следующей ступени осталось не больше §Y10%§! очков '
+         '[THIS.PUSSR_GetStrikeTickNear] До следующей ступени набрано не меньше §Y90%§! очков '
          '(набрано [?THIS.PUSSR_ci_autonomy_pct|0]%)\n'
          '[THIS.PUSSR_GetStrikeTickPower] Политической власти не меньше §Y50§!',
          '§HSupport the Independence Strikes§!\n'
@@ -248,7 +248,7 @@ SECTIONS = [
          'When they end, the country rises one level of autonomy; from the last one it becomes independent.\n\n'
          '[THIS.PUSSR_GetStrikeTickFocus] Focus §YSupport for Self-Determination Movements§!\n'
          '[THIS.PUSSR_GetStrikeTickSubject] A subject of another country\n'
-         '[THIS.PUSSR_GetStrikeTickNear] Not more than §Y10%§! of the score to the next level is left '
+         '[THIS.PUSSR_GetStrikeTickNear] At least §Y90%§! of the score to the next level is gathered '
          '(gathered [?THIS.PUSSR_ci_autonomy_pct|0]%)\n'
          '[THIS.PUSSR_GetStrikeTickPower] At least §Y50§! political power'),
     ]),
@@ -464,11 +464,11 @@ SECTIONS = [
         ('PUSSR_ci_stat_people_resistance', 'Сопротивление: §Y[?THIS.PUSSR_ci_nat_res|0]%§!',
          'Resistance: §Y[?THIS.PUSSR_ci_nat_res|0]%§!'),
         # the repeat of the decisions (a variable of the target, not a counter of the copy)
-        # 13 December, 8-1: 7 days, and the days left (PUSSR_ci_left_support, the same form as PUSSR_ci_wait_*_tt)
+        # 13 December, 8-1: 7 days, and the days passed (PUSSR_ci_passed_support, the same form as PUSSR_ci_wait_*_tt)
         ('PUSSR_ci_support_cd_tt',
-         'С конца прошлой поддержки в стране прошло не меньше §Y7§! дней (осталось: §Y[?FROM.PUSSR_ci_left_support|0]§!)',
-         'At least §Y7§! days have passed since the last support in this country ended (left: '
-         '§Y[?FROM.PUSSR_ci_left_support|0]§!)'),
+         'С конца прошлой поддержки в стране прошло не меньше §Y7§! дней (сейчас: §Y[?FROM.PUSSR_ci_passed_support|0]§!)',
+         'At least §Y7§! days have passed since the last support in this country ended (now: '
+         '§Y[?FROM.PUSSR_ci_passed_support|0]§!)'),
         ('PUSSR_ci_weapons_cd_tt', 'С конца прошлой поставки оружия этому народу прошло не меньше §Y14§! дней',
          'At least §Y14§! days have passed since the end of the last delivery of weapons to this people'),
         ('PUSSR_ci_confirm_title_influence', 'Сменить цель влияния', 'Change the target of influence'),
@@ -552,16 +552,16 @@ SECTIONS = [
         ('PUSSR_ci_support_line_tt',
          ' $communism_drift$: §G+0,15§! (с базами или в альянсе §G+0,3§!)',
          ' $communism_drift$: §G+0.15§! (§G+0.3§! with bases or in our faction)'),
-        # the clocks of the decisions, with the days left (8-7)
+        # the clocks of the decisions, with the days passed (8-7; counted as the condition since 30.12.2026)
         ('PUSSR_ci_wait_red_tt',
-         'Страна коммунистическая не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_red|0]§!)',
-         'The country has been communist for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_red|0]§!)'),
+         'Страна коммунистическая не меньше §Y60§! дней (сейчас: §Y[?FROM.PUSSR_ci_passed_red|0]§!)',
+         'The country has been communist for at least §Y60§! days (now: §Y[?FROM.PUSSR_ci_passed_red|0]§!)'),
         ('PUSSR_ci_wait_ally_tt',
-         'Страна в нашем альянсе не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_ally|0]§!)',
-         'The country has been in our faction for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_ally|0]§!)'),
+         'Страна в нашем альянсе не меньше §Y60§! дней (сейчас: §Y[?FROM.PUSSR_ci_passed_ally|0]§!)',
+         'The country has been in our faction for at least §Y60§! days (now: §Y[?FROM.PUSSR_ci_passed_ally|0]§!)'),
         ('PUSSR_ci_wait_comecon_tt',
-         'Страна в СЭВ не меньше §Y60§! дней (осталось: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)',
-         'The country has been in the COMECON for at least §Y60§! days (left: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)'),
+         'Страна в СЭВ не меньше §Y60§! дней (сейчас: §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)',
+         'The country has been in the COMECON for at least §Y60§! days (now: §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)'),
         ('PUSSR_ci_buyout_wait_tt', 'Страна не отказывала нам в продаже региона в последние §Y180§! дней',
          'The country has not refused to sell us a region in the last §Y180§! days'),
         ('PUSSR_ci_revision_one_tt', 'Другая претензия сейчас не оформляется',

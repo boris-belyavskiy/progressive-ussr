@@ -208,8 +208,8 @@
   "text": "quedan [?THIS.PUSSR_ci_strike_left|0] días"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "e13b038052",
-  "text": "§HApoyar las huelgas separatistas§!\nCoste: £pol_power §Y50§!, dura §Y30§! días.\nAl terminar, el país sube un nivel de autonomía; desde el último, se hace independiente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Objetivo §YApoyo a la autodeterminación§!\n[THIS.PUSSR_GetStrikeTickSubject] Súbdito de otro país\n[THIS.PUSSR_GetStrikeTickNear] Falta como mucho el §Y10%§! para el siguiente nivel (logrado: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Al menos §Y50§! de poder político"
+  "src": "c09ef56acd",
+  "text": "§HApoyar las huelgas separatistas§!\nCoste: £pol_power §Y50§!, dura §Y30§! días.\nAl terminar, el país sube un nivel de autonomía; desde el último, se hace independiente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Objetivo §YApoyo a la autodeterminación§!\n[THIS.PUSSR_GetStrikeTickSubject] Súbdito de otro país\n[THIS.PUSSR_GetStrikeTickNear] Logrado al menos el §Y90%§! para el siguiente nivel (logrado: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Al menos §Y50§! de poder político"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
@@ -476,8 +476,8 @@
   "text": "Resistencia: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
  },
  "PUSSR_ci_support_cd_tt": {
-  "src": "32198b9706",
-  "text": "Han pasado al menos §Y7§! días desde el final del último apoyo en este país (quedan: §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+  "src": "e8406bbe1d",
+  "text": "Han pasado al menos §Y7§! días desde el final del último apoyo en este país (ahora: §Y[?FROM.PUSSR_ci_passed_support|0]§!)"
  },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
@@ -648,16 +648,16 @@
   "text": " $communism_drift$: §G+0,15§! (con bases o en la alianza §G+0,3§!)"
  },
  "PUSSR_ci_wait_red_tt": {
-  "src": "786cb07462",
-  "text": "El país lleva al menos §Y60§! días siendo comunista (quedan: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+  "src": "0451719fe5",
+  "text": "El país lleva al menos §Y60§! días siendo comunista (ahora: §Y[?FROM.PUSSR_ci_passed_red|0]§!)"
  },
  "PUSSR_ci_wait_ally_tt": {
-  "src": "ebe1c2b245",
-  "text": "El país lleva al menos §Y60§! días en nuestra alianza (quedan: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+  "src": "c6e9c15c83",
+  "text": "El país lleva al menos §Y60§! días en nuestra alianza (ahora: §Y[?FROM.PUSSR_ci_passed_ally|0]§!)"
  },
  "PUSSR_ci_wait_comecon_tt": {
-  "src": "7c8f39bf19",
-  "text": "El país lleva al menos §Y60§! días en el CAME (quedan: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+  "src": "d24c072bb5",
+  "text": "El país lleva al menos §Y60§! días en el CAME (ahora: §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)"
  },
  "PUSSR_ci_buyout_wait_tt": {
   "src": "d74a12c191",

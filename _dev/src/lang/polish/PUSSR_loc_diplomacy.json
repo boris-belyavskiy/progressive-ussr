@@ -208,8 +208,8 @@
   "text": "pozostało [?THIS.PUSSR_ci_strike_left|0] dni"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "e13b038052",
-  "text": "§HWesprzyj strajki niepodległościowe§!\nKoszt: £pol_power §Y50§!, trwa §Y30§! dni.\nPo zakończeniu kraj awansuje o poziom autonomii, z ostatniego staje się niepodległy.\n\n[THIS.PUSSR_GetStrikeTickFocus] Cel §YWsparcie ruchów samostanowienia§!\n[THIS.PUSSR_GetStrikeTickSubject] Kraj zależny od innego państwa\n[THIS.PUSSR_GetStrikeTickNear] Do następnego poziomu brakuje najwyżej §Y10%§! (zdobyto [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Co najmniej §Y50§! siły politycznej"
+  "src": "c09ef56acd",
+  "text": "§HWesprzyj strajki niepodległościowe§!\nKoszt: £pol_power §Y50§!, trwa §Y30§! dni.\nPo zakończeniu kraj awansuje o poziom autonomii, z ostatniego staje się niepodległy.\n\n[THIS.PUSSR_GetStrikeTickFocus] Cel §YWsparcie ruchów samostanowienia§!\n[THIS.PUSSR_GetStrikeTickSubject] Kraj zależny od innego państwa\n[THIS.PUSSR_GetStrikeTickNear] Do następnego poziomu zdobyto co najmniej §Y90%§! (zdobyto [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Co najmniej §Y50§! siły politycznej"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
@@ -476,8 +476,8 @@
   "text": "Ruch oporu: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
  },
  "PUSSR_ci_support_cd_tt": {
-  "src": "32198b9706",
-  "text": "Od końca ostatniego wsparcia w tym kraju minęło co najmniej §Y7§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+  "src": "e8406bbe1d",
+  "text": "Od końca ostatniego wsparcia w tym kraju minęło co najmniej §Y7§! dni (obecnie: §Y[?FROM.PUSSR_ci_passed_support|0]§!)"
  },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
@@ -648,16 +648,16 @@
   "text": " $communism_drift$: §G+0,15§! (z bazami lub w sojuszu §G+0,3§!)"
  },
  "PUSSR_ci_wait_red_tt": {
-  "src": "786cb07462",
-  "text": "Państwo jest komunistyczne od co najmniej §Y60§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+  "src": "0451719fe5",
+  "text": "Państwo jest komunistyczne od co najmniej §Y60§! dni (obecnie: §Y[?FROM.PUSSR_ci_passed_red|0]§!)"
  },
  "PUSSR_ci_wait_ally_tt": {
-  "src": "ebe1c2b245",
-  "text": "Państwo jest w naszym sojuszu od co najmniej §Y60§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+  "src": "c6e9c15c83",
+  "text": "Państwo jest w naszym sojuszu od co najmniej §Y60§! dni (obecnie: §Y[?FROM.PUSSR_ci_passed_ally|0]§!)"
  },
  "PUSSR_ci_wait_comecon_tt": {
-  "src": "7c8f39bf19",
-  "text": "Państwo należy do RWPG od co najmniej §Y60§! dni (pozostało: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+  "src": "d24c072bb5",
+  "text": "Państwo należy do RWPG od co najmniej §Y60§! dni (obecnie: §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)"
  },
  "PUSSR_ci_buyout_wait_tt": {
   "src": "d74a12c191",

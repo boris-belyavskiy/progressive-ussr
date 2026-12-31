@@ -1892,6 +1892,17 @@ PUSSR_ci_days_left_effect = {
 		subtract_from_variable = { PUSSR_ci_left_comecon = global.num_days }
 		clamp_variable = { var = PUSSR_ci_left_comecon min = 0 max = 60 }
 	}
+
+	# the tooltips count the same way as their condition (the author, 30 December 2026): the days that have passed,
+	# up to the number of the condition
+	set_variable = { PUSSR_ci_passed_support = 7 }
+	subtract_from_variable = { PUSSR_ci_passed_support = PUSSR_ci_left_support }
+	set_variable = { PUSSR_ci_passed_red = 60 }
+	subtract_from_variable = { PUSSR_ci_passed_red = PUSSR_ci_left_red }
+	set_variable = { PUSSR_ci_passed_ally = 60 }
+	subtract_from_variable = { PUSSR_ci_passed_ally = PUSSR_ci_left_ally }
+	set_variable = { PUSSR_ci_passed_comecon = 60 }
+	subtract_from_variable = { PUSSR_ci_passed_comecon = PUSSR_ci_left_comecon }
 }
 
 # ---------------------------------------------------------------------------

@@ -208,8 +208,8 @@
   "text": "restam [?THIS.PUSSR_ci_strike_left|0] dias"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "e13b038052",
-  "text": "§HApoiar greves separatistas§!\nCusto: £pol_power §Y50§!, dura §Y30§! dias.\nAo fim, o país sobe um nível de autonomia; do último, torna-se independente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Foco §YApoio à autodeterminação§!\n[THIS.PUSSR_GetStrikeTickSubject] Súdito de outro país\n[THIS.PUSSR_GetStrikeTickNear] Faltam no máximo §Y10%§! para o próximo nível (obtido: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Pelo menos §Y50§! de poder político"
+  "src": "c09ef56acd",
+  "text": "§HApoiar greves separatistas§!\nCusto: £pol_power §Y50§!, dura §Y30§! dias.\nAo fim, o país sobe um nível de autonomia; do último, torna-se independente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Foco §YApoio à autodeterminação§!\n[THIS.PUSSR_GetStrikeTickSubject] Súdito de outro país\n[THIS.PUSSR_GetStrikeTickNear] Obtido pelo menos §Y90%§! para o próximo nível (obtido: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Pelo menos §Y50§! de poder político"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
@@ -476,8 +476,8 @@
   "text": "Resistência: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
  },
  "PUSSR_ci_support_cd_tt": {
-  "src": "32198b9706",
-  "text": "Passaram-se pelo menos §Y7§! dias desde o fim do último apoio neste país (faltam: §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+  "src": "e8406bbe1d",
+  "text": "Passaram-se pelo menos §Y7§! dias desde o fim do último apoio neste país (agora: §Y[?FROM.PUSSR_ci_passed_support|0]§!)"
  },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
@@ -648,16 +648,16 @@
   "text": " $communism_drift$: §G+0,15§! (com bases ou na facção §G+0,3§!)"
  },
  "PUSSR_ci_wait_red_tt": {
-  "src": "786cb07462",
-  "text": "O país é comunista há pelo menos §Y60§! dias (faltam: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+  "src": "0451719fe5",
+  "text": "O país é comunista há pelo menos §Y60§! dias (agora: §Y[?FROM.PUSSR_ci_passed_red|0]§!)"
  },
  "PUSSR_ci_wait_ally_tt": {
-  "src": "ebe1c2b245",
-  "text": "O país está na nossa facção há pelo menos §Y60§! dias (faltam: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+  "src": "c6e9c15c83",
+  "text": "O país está na nossa facção há pelo menos §Y60§! dias (agora: §Y[?FROM.PUSSR_ci_passed_ally|0]§!)"
  },
  "PUSSR_ci_wait_comecon_tt": {
-  "src": "7c8f39bf19",
-  "text": "O país está no COMECON há pelo menos §Y60§! dias (faltam: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+  "src": "d24c072bb5",
+  "text": "O país está no COMECON há pelo menos §Y60§! dias (agora: §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)"
  },
  "PUSSR_ci_buyout_wait_tt": {
   "src": "d74a12c191",

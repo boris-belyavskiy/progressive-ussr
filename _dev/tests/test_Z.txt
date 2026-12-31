@@ -616,7 +616,7 @@ on_actions = {
 					set_country_flag = PUSSR_ci_red_since
 					set_variable = { PUSSR_ci_red_day = global.num_days }
 					PUSSR_ci_days_left_effect = yes
-					log = "PUSSRTEST Z the days left of the clocks in Mexico: red [?PUSSR_ci_left_red] (expected 60), ally [?PUSSR_ci_left_ally], Comecon [?PUSSR_ci_left_comecon]"
+					log = "PUSSRTEST Z the days left of the clocks in Mexico: red [?PUSSR_ci_left_red] (expected 60), ally [?PUSSR_ci_left_ally], Comecon [?PUSSR_ci_left_comecon]; passed: red [?PUSSR_ci_passed_red] (expected 0), support [?PUSSR_ci_passed_support]"
 					clr_country_flag = PUSSR_ci_red_since
 				}
 				set_variable = { PUSSR_ci_confirm = MEX }

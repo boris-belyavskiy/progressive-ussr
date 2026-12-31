@@ -208,8 +208,8 @@
   "text": "noch [?THIS.PUSSR_ci_strike_left|0] Tg."
  },
  "PUSSR_ci_strike_tt": {
-  "src": "e13b038052",
-  "text": "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §YUnterstützung der Selbstbestimmung§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe fehlen höchstens §Y10%§! (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
+  "src": "c09ef56acd",
+  "text": "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §YUnterstützung der Selbstbestimmung§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe sind mindestens §Y90%§! erreicht (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
@@ -476,8 +476,8 @@
   "text": "Widerstand: §Y[?THIS.PUSSR_ci_nat_res|0]%§!"
  },
  "PUSSR_ci_support_cd_tt": {
-  "src": "32198b9706",
-  "text": "Seit dem Ende der letzten Unterstützung in diesem Land sind mindestens §Y7§! Tage vergangen (verbleibend: §Y[?FROM.PUSSR_ci_left_support|0]§!)"
+  "src": "e8406bbe1d",
+  "text": "Seit dem Ende der letzten Unterstützung in diesem Land sind mindestens §Y7§! Tage vergangen (aktuell: §Y[?FROM.PUSSR_ci_passed_support|0]§!)"
  },
  "PUSSR_ci_weapons_cd_tt": {
   "src": "d02e15e740",
@@ -648,16 +648,16 @@
   "text": " $communism_drift$: §G+0,15§! (mit Stützpunkten oder im Bündnis §G+0,3§!)"
  },
  "PUSSR_ci_wait_red_tt": {
-  "src": "786cb07462",
-  "text": "Das Land ist seit mindestens §Y60§! Tagen kommunistisch (verbleibend: §Y[?FROM.PUSSR_ci_left_red|0]§!)"
+  "src": "0451719fe5",
+  "text": "Das Land ist seit mindestens §Y60§! Tagen kommunistisch (aktuell: §Y[?FROM.PUSSR_ci_passed_red|0]§!)"
  },
  "PUSSR_ci_wait_ally_tt": {
-  "src": "ebe1c2b245",
-  "text": "Das Land gehört seit mindestens §Y60§! Tagen zu unserem Bündnis (verbleibend: §Y[?FROM.PUSSR_ci_left_ally|0]§!)"
+  "src": "c6e9c15c83",
+  "text": "Das Land gehört seit mindestens §Y60§! Tagen zu unserem Bündnis (aktuell: §Y[?FROM.PUSSR_ci_passed_ally|0]§!)"
  },
  "PUSSR_ci_wait_comecon_tt": {
-  "src": "7c8f39bf19",
-  "text": "Das Land gehört seit mindestens §Y60§! Tagen zum RGW (verbleibend: §Y[?FROM.PUSSR_ci_left_comecon|0]§!)"
+  "src": "d24c072bb5",
+  "text": "Das Land gehört seit mindestens §Y60§! Tagen zum RGW (aktuell: §Y[?FROM.PUSSR_ci_passed_comecon|0]§!)"
  },
  "PUSSR_ci_buyout_wait_tt": {
   "src": "d74a12c191",
