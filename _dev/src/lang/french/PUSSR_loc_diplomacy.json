@@ -1323,6 +1323,10 @@
   "src": "8b797c75aa",
   "text": "Influence communiste"
  },
+ "PUSSR_ci_hegemony_influence_desc": {
+  "src": "4d4001a10c",
+  "text": "Agit aussi là où le parti communiste est interdit : ce que l'interdiction retire est compensé."
+ },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",
   "text": "Soutenir l'influence soviétique"

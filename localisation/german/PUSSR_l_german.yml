@@ -1472,6 +1472,7 @@
  PUSSR_heg_neutrals_tt:0 "Neutrale Länder erhalten §Y„Kommunistischen Einfluss“§!: Kommunismus §G+0,1§! pro Tag"
  PUSSR_heg_all_tt:0 "Auch faschistische und demokratische Länder erhalten §Y„Kommunistischen Einfluss“§! (§G+0,1§! pro Tag), bei neutralen steigt er auf §G+0,2§!"
  PUSSR_ci_hegemony_influence:0 "Kommunistischer Einfluss"
+ PUSSR_ci_hegemony_influence_desc:0 "Wirkt auch dort, wo die kommunistische Partei verboten ist: Was das Verbot wegnimmt, wird ausgeglichen."
  PUSSR_ci_hegemony_opinion_1:0 "$PUSSR_manifest_communist_hegemony_name$"
  PUSSR_ci_hegemony_opinion_2:0 "$PUSSR_manifest_communist_hegemony_name$"
  PUSSR_ci_hegemony_opinion_3:0 "$PUSSR_manifest_communist_hegemony_name$"

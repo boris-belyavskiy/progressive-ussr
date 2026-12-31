@@ -1223,6 +1223,9 @@ SECTIONS = [
          'Fascist and democratic countries get §YCommunist Influence§! too (§G+0.1§! a day); in neutral countries it '
          'rises to §G+0.2§!'),
         ('PUSSR_ci_hegemony_influence', 'Коммунистическое влияние', 'Communist Influence'),
+        ('PUSSR_ci_hegemony_influence_desc',
+         'Действует и там, где коммунистическая партия под запретом: потери от запрета возмещаются.',
+         'It works even where the communist party is banned: what the ban takes is made up.'),
     ] + [(f'PUSSR_ci_hegemony_opinion_{_n}', '$PUSSR_manifest_communist_hegemony_name$',
           '$PUSSR_manifest_communist_hegemony_name$') for _n in range(1, 51)]),
 ]

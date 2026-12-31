@@ -1472,6 +1472,7 @@
  PUSSR_heg_neutrals_tt:0 "Państwa neutralne otrzymują §Y„Komunistyczne wpływy”§!: poparcie komunizmu §G+0,1§! dziennie"
  PUSSR_heg_all_tt:0 "§Y„Komunistyczne wpływy”§! otrzymują też państwa faszystowskie i demokratyczne (§G+0,1§! dziennie), u neutralnych rosną do §G+0,2§!"
  PUSSR_ci_hegemony_influence:0 "Komunistyczne wpływy"
+ PUSSR_ci_hegemony_influence_desc:0 "Działa także tam, gdzie partia komunistyczna jest zakazana: to, co zabiera zakaz, zostaje wyrównane."
  PUSSR_ci_hegemony_opinion_1:0 "$PUSSR_manifest_communist_hegemony_name$"
  PUSSR_ci_hegemony_opinion_2:0 "$PUSSR_manifest_communist_hegemony_name$"
  PUSSR_ci_hegemony_opinion_3:0 "$PUSSR_manifest_communist_hegemony_name$"

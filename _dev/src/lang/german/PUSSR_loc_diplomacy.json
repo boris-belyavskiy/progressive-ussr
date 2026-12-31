@@ -1323,6 +1323,10 @@
   "src": "8b797c75aa",
   "text": "Kommunistischer Einfluss"
  },
+ "PUSSR_ci_hegemony_influence_desc": {
+  "src": "4d4001a10c",
+  "text": "Wirkt auch dort, wo die kommunistische Partei verboten ist: Was das Verbot wegnimmt, wird ausgeglichen."
+ },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",
   "text": "Sowjetischen Einfluss unterstützen"

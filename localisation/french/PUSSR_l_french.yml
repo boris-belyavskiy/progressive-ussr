@@ -1472,6 +1472,7 @@
  PUSSR_heg_neutrals_tt:0 "Les pays neutres reçoivent l’§YInfluence communiste§! : soutien au communisme §G+0,1§! par jour"
  PUSSR_heg_all_tt:0 "Les pays fascistes et démocratiques reçoivent aussi l’§YInfluence communiste§! (§G+0,1§! par jour) ; chez les neutres elle monte à §G+0,2§!"
  PUSSR_ci_hegemony_influence:0 "Influence communiste"
+ PUSSR_ci_hegemony_influence_desc:0 "Agit aussi là où le parti communiste est interdit : ce que l'interdiction retire est compensé."
  PUSSR_ci_hegemony_opinion_1:0 "$PUSSR_manifest_communist_hegemony_name$"
  PUSSR_ci_hegemony_opinion_2:0 "$PUSSR_manifest_communist_hegemony_name$"
  PUSSR_ci_hegemony_opinion_3:0 "$PUSSR_manifest_communist_hegemony_name$"

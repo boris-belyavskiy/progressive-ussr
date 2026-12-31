@@ -540,6 +540,36 @@ def check_slot_rows(game):
                     'truncate = yes and maxHeight >= 32')
 
 
+def check_party_bans(game):
+    """PUSSR_hegemony_party_ban_effect gives back what the bans of the game take a day: its numbers are those of the
+    files of the game, and no idea that is a ban of communism by its name is left out (30.12.2026)."""
+    effect = read(os.path.join(MOD, 'common', 'scripted_effects', 'PUSSR_diplomacy_scripted_effects.txt'))
+    body = effect[effect.index('PUSSR_hegemony_party_ban_effect = {'):]
+    body = body[:body.index('\n}')]
+    ours = {k: float(v) for k, v in re.findall(
+        r'has_(?:idea|decision) = (\w+) \} add_to_temp_variable = \{ t_ban = ([\d.]+)', body)}
+    found = {}
+    files = glob.glob(os.path.join(game, 'common', 'ideas', '*.txt'))
+    files.append(os.path.join(game, 'common', 'decisions', 'political_decisions.txt'))
+    for path in files:
+        text = re.sub(r'(?m)#.*$', '', read(path))
+        for name in re.findall(r'(?m)^\s*(\w+)\s*=\s*\{', text):
+            if name not in ours and not ('communis' in name.lower() and 'ban' in name.lower()):
+                continue
+            start = re.search(r'(?m)^\s*%s\s*=\s*\{' % re.escape(name), text).end()
+            depth, i = 1, start
+            while depth and i < len(text):
+                depth += {'{': 1, '}': -1}.get(text[i], 0)
+                i += 1
+            drift = re.search(r'\bcommunism_drift\s*=\s*(-?[\d.]+)', text[start:i])
+            if drift and float(drift.group(1)) < 0:
+                found[name] = -float(drift.group(1))
+    for name in sorted(set(ours) | set(found)):
+        if ours.get(name) != found.get(name):
+            err(f'PUSSR_hegemony_party_ban_effect: {name}: the effect gives back {ours.get(name)}, '
+                f'the game takes {found.get(name)}')
+
+
 def check_approved_art():
     """The pictures of PUSSR_art.APPROVED_ART stand in the mod as make_icons.py writes them: 32-bit BGRA without
     compression and mip levels, at the size of the row; a source of that very size (the loading screen) - pixel for
@@ -1981,6 +2011,7 @@ def main():
     check_backgrounds(sprites)
     check_loading_tips(game)
     check_news_window(game)
+    check_party_bans(game)
     check_slot_rows(game)
     check_translations()
 

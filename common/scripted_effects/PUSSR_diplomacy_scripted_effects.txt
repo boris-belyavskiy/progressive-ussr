@@ -120,6 +120,14 @@ PUSSR_hegemony_daily_effect = {
 		clr_country_flag = PUSSR_ci_pp_rule
 		PUSSR_hegemony_refresh_effect = yes
 	}
+	if = { # a game in progress: the spirit learns of the bans the next day (30.12.2026)
+		limit = {
+			has_country_flag = PUSSR_ci_heg_manifest
+			NOT = { has_country_flag = PUSSR_ci_heg_bans }
+		}
+		set_country_flag = PUSSR_ci_heg_bans
+		PUSSR_hegemony_influence_effect = yes
+	}
 }
 
 # Every week: the score of the countries (PUSSR_score_count_effect, generated) and what follows from the share
@@ -173,6 +181,26 @@ PUSSR_hegemony_opinion_effect = {
 	}
 }
 
+# "Communist Influence" breaks through a ban of the communist party (the author, 30 December 2026: "the ban - break
+# through it; a mere minus to communism - let the modifiers add up"): the spirit gives back exactly what the bans take
+# a day, every other minus stays. COUNTRY scope; t_ban - the sum. The bans of the game that go on taking (validate.py,
+# check_party_bans, holds the numbers against the files of the game); a ban that only clears the share once needs nothing
+PUSSR_hegemony_party_ban_effect = {
+	set_temp_variable = { t_ban = 0 }
+	if = { # Brazil, "Ban Political Parties": the Estado Novo
+		limit = {
+			has_dynamic_modifier = { modifier = BRA_estado_novo_modifier }
+			check_variable = { BRA_estado_novo_communism_factor < 0 }
+		}
+		subtract_from_temp_variable = { t_ban = BRA_estado_novo_communism_factor }
+	}
+	if = { limit = { has_idea = FRA_communism_banned } add_to_temp_variable = { t_ban = 0.25 } }
+	if = { limit = { has_idea = SWI_communist_party_banned_idea } add_to_temp_variable = { t_ban = 0.05 } }
+	if = { limit = { has_idea = BEL_dissolve_political_parties_ns } add_to_temp_variable = { t_ban = 0.03 } }
+	if = { limit = { has_idea = communism_banned } add_to_temp_variable = { t_ban = 0.05 } }
+	if = { limit = { has_decision = ban_communist_party } add_to_temp_variable = { t_ban = 0.05 } }
+}
+
 # "Communist Influence": communist countries, the Soviet Union too, from 25% of the share (+0.2 a day, the guard of
 # their ideology); neutral countries from 50% (+0.1) and from 75% (+0.2); fascist and democratic ones from 75% (+0.1)
 PUSSR_hegemony_influence_effect = {
@@ -208,6 +236,8 @@ PUSSR_hegemony_influence_effect = {
 		}
 		if = {
 			limit = { check_variable = { t_drift > 0 } }
+			PUSSR_hegemony_party_ban_effect = yes
+			add_to_temp_variable = { t_drift = t_ban }
 			set_variable = { PUSSR_ci_heg_drift = t_drift }
 			if = {
 				limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } }

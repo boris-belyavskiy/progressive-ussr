@@ -1,0 +1,215 @@
+# TEMPORARY integration test (never ships with the mod; 30.12.2026): "Communist Influence" breaks through a ban of
+# the communist party and adds up with any other minus. Does Brazil grow under the whole Estado Novo? Run as LUX:
+# bash _dev/tests/run_test.sh AQ LUX 4 150; "AQ done" on day 20.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				log = "PUSSRTEST AQ start"
+				set_variable = { PUSSR_t_day = 0 }
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { PUSSR_t_day = 1 }
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 2 } }
+				BRA = {
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					set_popularities = { communism = 0 democratic = 0 fascism = 0 neutrality = 100 }
+					set_variable = { BRA_estado_novo_communism_factor = -0.2 }
+					set_variable = { BRA_estado_novo_democratic_factor = -0.2 }
+					set_variable = { BRA_estado_novo_fascism_factor = -0.2 }
+					set_variable = { BRA_estado_novo_neutrality_factor = 0.3 }
+					add_dynamic_modifier = { modifier = BRA_estado_novo_modifier }
+					force_update_dynamic_modifier = yes
+				}
+				VEN = {
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					set_popularities = { communism = 0 democratic = 0 fascism = 0 neutrality = 100 }
+					add_ideas = FRA_communism_banned
+				}
+				COL = {
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					set_popularities = { communism = 0 democratic = 0 fascism = 0 neutrality = 100 }
+					set_popularities = { communism = 5 democratic = 0 fascism = 0 neutrality = 95 }
+					activate_decision = ban_communist_party
+				}
+				ECU = {
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					set_popularities = { communism = 0 democratic = 0 fascism = 0 neutrality = 100 }
+					add_ideas = JAP_anti_communist_crackdowns_idea
+				}
+				PRU = {
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					set_popularities = { communism = 0 democratic = 0 fascism = 0 neutrality = 100 }
+					set_country_flag = banned_communism_flag
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 3 } }
+				set_variable = { PUSSR_ci_heg_share = 0.55 }
+				PUSSR_hegemony_influence_effect = yes
+				BRA = {
+					set_variable = { PUSSR_t_start = party_popularity_100@communism }
+					log = "PUSSRTEST AQ [This.GetTag] the spirit [?PUSSR_ci_heg_drift], communism [?PUSSR_t_start]"
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.295 } check_variable = { PUSSR_ci_heg_drift < 0.305 } }
+						log = "PUSSRTEST AQ ok: BRA, the Estado Novo: the spirit gives 0.30"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ BRA, the Estado Novo: the spirit gives 0.30: NOT true"
+					}
+				}
+				VEN = {
+					set_variable = { PUSSR_t_start = party_popularity_100@communism }
+					log = "PUSSRTEST AQ [This.GetTag] the spirit [?PUSSR_ci_heg_drift], communism [?PUSSR_t_start]"
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.345 } check_variable = { PUSSR_ci_heg_drift < 0.355 } }
+						log = "PUSSRTEST AQ ok: VEN, a ban of 0.25: the spirit gives 0.35"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ VEN, a ban of 0.25: the spirit gives 0.35: NOT true"
+					}
+				}
+				COL = {
+					set_variable = { PUSSR_t_start = party_popularity_100@communism }
+					log = "PUSSRTEST AQ [This.GetTag] the spirit [?PUSSR_ci_heg_drift], communism [?PUSSR_t_start]"
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.145 } check_variable = { PUSSR_ci_heg_drift < 0.155 } }
+						log = "PUSSRTEST AQ ok: COL, the decision "Ban Communism": the spirit gives 0.15"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ COL, the decision "Ban Communism": the spirit gives 0.15: NOT true"
+					}
+				}
+				ECU = {
+					set_variable = { PUSSR_t_start = party_popularity_100@communism }
+					log = "PUSSRTEST AQ [This.GetTag] the spirit [?PUSSR_ci_heg_drift], communism [?PUSSR_t_start]"
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.095 } check_variable = { PUSSR_ci_heg_drift < 0.105 } }
+						log = "PUSSRTEST AQ ok: ECU, a minus that is no ban: the spirit gives 0.10"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ ECU, a minus that is no ban: the spirit gives 0.10: NOT true"
+					}
+				}
+				PRU = {
+					set_variable = { PUSSR_t_start = party_popularity_100@communism }
+					log = "PUSSRTEST AQ [This.GetTag] the spirit [?PUSSR_ci_heg_drift], communism [?PUSSR_t_start]"
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.095 } check_variable = { PUSSR_ci_heg_drift < 0.105 } }
+						log = "PUSSRTEST AQ ok: PRU, a ban that only cleared the share: the spirit gives 0.10"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ PRU, a ban that only cleared the share: the spirit gives 0.10: NOT true"
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 17 } }
+				BRA = {
+					set_variable = { PUSSR_t_grown = party_popularity_100@communism }
+					subtract_from_variable = { PUSSR_t_grown = PUSSR_t_start }
+					log = "PUSSRTEST AQ [This.GetTag] communism grew by [?PUSSR_t_grown] in 14 days"
+					if = {
+						limit = { check_variable = { PUSSR_t_grown > 0.5 } }
+						log = "PUSSRTEST AQ ok: BRA, the Estado Novo: communism grows"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ BRA, the Estado Novo: communism grows: NOT true"
+					}
+				}
+				VEN = {
+					set_variable = { PUSSR_t_grown = party_popularity_100@communism }
+					subtract_from_variable = { PUSSR_t_grown = PUSSR_t_start }
+					log = "PUSSRTEST AQ [This.GetTag] communism grew by [?PUSSR_t_grown] in 14 days"
+					if = {
+						limit = { check_variable = { PUSSR_t_grown > 0.5 } }
+						log = "PUSSRTEST AQ ok: VEN, a ban of 0.25: communism grows"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ VEN, a ban of 0.25: communism grows: NOT true"
+					}
+				}
+				COL = {
+					set_variable = { PUSSR_t_grown = party_popularity_100@communism }
+					subtract_from_variable = { PUSSR_t_grown = PUSSR_t_start }
+					log = "PUSSRTEST AQ [This.GetTag] communism grew by [?PUSSR_t_grown] in 14 days"
+					if = {
+						limit = { check_variable = { PUSSR_t_grown > 0.5 } }
+						log = "PUSSRTEST AQ ok: COL, the decision "Ban Communism": communism grows"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ COL, the decision "Ban Communism": communism grows: NOT true"
+					}
+				}
+				ECU = {
+					set_variable = { PUSSR_t_grown = party_popularity_100@communism }
+					subtract_from_variable = { PUSSR_t_grown = PUSSR_t_start }
+					log = "PUSSRTEST AQ [This.GetTag] communism grew by [?PUSSR_t_grown] in 14 days"
+					if = {
+						limit = { check_variable = { PUSSR_t_grown > 0.5 } }
+						log = "PUSSRTEST AQ ok: ECU, a minus that is no ban: communism grows"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ ECU, a minus that is no ban: communism grows: NOT true"
+					}
+				}
+				PRU = {
+					set_variable = { PUSSR_t_grown = party_popularity_100@communism }
+					subtract_from_variable = { PUSSR_t_grown = PUSSR_t_start }
+					log = "PUSSRTEST AQ [This.GetTag] communism grew by [?PUSSR_t_grown] in 14 days"
+					if = {
+						limit = { check_variable = { PUSSR_t_grown > 0.5 } }
+						log = "PUSSRTEST AQ ok: PRU, a ban that only cleared the share: communism grows"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ PRU, a ban that only cleared the share: communism grows: NOT true"
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 18 } }
+				BRA = { set_variable = { BRA_estado_novo_communism_factor = 0 } force_update_dynamic_modifier = yes }
+				set_variable = { PUSSR_ci_heg_share = 0.8 }
+				FRA = { add_ideas = FRA_communism_banned }
+				PUSSR_hegemony_influence_effect = yes
+				BRA = {
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.195 } check_variable = { PUSSR_ci_heg_drift < 0.205 } }
+						log = "PUSSRTEST AQ ok: no ban left in Brazil: the plain share of 75%"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ no ban left in Brazil: the plain share of 75%: NOT true"
+					}
+				}
+				FRA = {
+					if = {
+						limit = { check_variable = { PUSSR_ci_heg_drift > 0.345 } check_variable = { PUSSR_ci_heg_drift < 0.355 } }
+						log = "PUSSRTEST AQ ok: a democracy with a ban from 75%"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ a democracy with a ban from 75%: NOT true"
+					}
+				}
+				set_variable = { PUSSR_ci_heg_share = 0.4 }
+				PUSSR_hegemony_influence_effect = yes
+				VEN = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = PUSSR_ci_hegemony_influence } } }
+						log = "PUSSRTEST AQ ok: below 50% a neutral country has no spirit, a ban or not"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AQ below 50% a neutral country has no spirit, a ban or not: NOT true"
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { PUSSR_t_day = 20 } }
+				log = "PUSSRTEST AQ done"
+			}
+		}
+	}
+}

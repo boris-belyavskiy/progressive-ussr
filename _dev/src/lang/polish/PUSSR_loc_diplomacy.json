@@ -1323,6 +1323,10 @@
   "src": "8b797c75aa",
   "text": "Komunistyczne wpływy"
  },
+ "PUSSR_ci_hegemony_influence_desc": {
+  "src": "4d4001a10c",
+  "text": "Działa także tam, gdzie partia komunistyczna jest zakazana: to, co zabiera zakaz, zostaje wyrównane."
+ },
  "PUSSR_ci_support_influence_o1": {
   "src": "9777407d88",
   "text": "Wsparcie wpływów radzieckich"
