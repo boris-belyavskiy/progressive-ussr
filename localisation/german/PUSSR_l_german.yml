@@ -1296,7 +1296,7 @@
  PUSSR_ci_sovietise_economy_desc:0 "Wir gleichen die Wirtschaftsgesetze von §Y[FROM.GetNameDef]§! an die gesamtsowjetischen an."
  PUSSR_ci_take_subjects:0 "Führung der Untertanen übernehmen"
  PUSSR_ci_take_subjects_desc:0 "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
- PUSSR_ci_take_subjects_tt:0 "Alle Untertanen von §Y[FROM.GetNameDef]§! werden Marionetten der UdSSR\nDort kommen die Kommunisten an die Macht, mit mindestens §Y40%§! Unterstützung"
+ PUSSR_ci_take_subjects_tt:0 "Alle Untertanen von §Y[FROM.GetNameDef]§! werden Marionetten der UdSSR\nWo die Kommunisten noch nicht regieren, kommen sie an die Macht, mit mindestens §Y40%§! Unterstützung"
  PUSSR_ci_take_fleet:0 "Befehl über die Flotte übernehmen"
  PUSSR_ci_take_fleet_desc:0 "In 14 Tagen geht die Flotte von §Y[FROM.GetNameDef]§! unter unser Kommando."
  PUSSR_ci_take_fleet_tt:0 "Die UdSSR erhält von §Y[FROM.GetNameDef]§!:"

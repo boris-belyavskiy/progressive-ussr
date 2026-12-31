@@ -15,6 +15,40 @@ on_actions = {
 		}
 	}
 
+	# ROOT - the country freed, FROM - its overlord. A communist India freed from Britain is not split (the author,
+	# 30 December 2026): the vanilla "Partition of India" is closed to it by build.py (patch_goe_on_actions); here what
+	# the vanilla communist India does on its independence (india_goe.txt, RAJ_red_in_the_shadows): it leaves the
+	# faction of Britain and has no unrest
+	on_subject_free = {
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Graveyard of Empires"
+					original_tag = RAJ
+					FROM = { original_tag = ENG }
+					NOT = { has_global_flag = RAJ_GOE_partition_has_happened }
+					OR = {
+						has_government = communism
+						has_country_flag = PUSSR_ci_kg_red # our own step: the government is restored after it
+					}
+					NOT = { # the vanilla branches with their own independence
+						OR = {
+							has_completed_focus = RAJ_red_in_the_shadows
+							has_completed_focus = RAJ_great_depression_price_controls
+							has_completed_focus = RAJ_forward_bloc
+							has_completed_focus = RAJ_his_majestys_loyal_government
+						}
+					}
+				}
+				set_country_flag = stop_unrest_events
+				if = {
+					limit = { is_in_faction_with = ENG }
+					leave_faction = yes
+				}
+			}
+		}
+	}
+
 	# every week after focus 107: the opinion of the communists (PUSSR_comintern_opinion_effect) follows who is
 	# communist; the law of the subjects follows the Soviet Union's (the AI may change a law of its own)
 	# every day: a country that no longer exists leaves the slots of the tab "Comintern"
@@ -23,6 +57,7 @@ on_actions = {
 		effect = {
 			# a game started before 23 December 2026: the trait of Gomulka from the save, the next day (the author)
 			PUSSR_soviet_thaw_catch_up_effect = yes
+			PUSSR_raj_save_fix_effect = yes # TEMPORARY SAVE FIX: India in the author's game, once (30.12.2026)
 			PUSSR_subject_manpower_start_effect = yes # focuses 21 and 130: the first share of the subjects (28.12.2026)
 			PUSSR_garrison_default_effect = yes # focus 18: our garrison by default (28.12.2026)
 			PUSSR_world_peace_tension_effect = yes # only the Union and its puppets are left (30.12.2026)

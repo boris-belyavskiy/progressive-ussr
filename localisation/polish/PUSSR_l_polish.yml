@@ -1296,7 +1296,7 @@
  PUSSR_ci_sovietise_economy_desc:0 "Zharmonizujemy prawa gospodarcze państwa §Y[FROM.GetNameDef]§! z ogólnozwiązkowymi."
  PUSSR_ci_take_subjects:0 "Przejęcie zwierzchnictwa nad poddanymi"
  PUSSR_ci_take_subjects_desc:0 "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
- PUSSR_ci_take_subjects_tt:0 "Wszyscy poddani państwa §Y[FROM.GetNameDef]§! stają się marionetkami ZSRR\nDo władzy dochodzą tam komuniści, z poparciem co najmniej §Y40%§!"
+ PUSSR_ci_take_subjects_tt:0 "Wszyscy poddani państwa §Y[FROM.GetNameDef]§! stają się marionetkami ZSRR\nTam, gdzie komuniści jeszcze nie rządzą, dochodzą do władzy, z poparciem co najmniej §Y40%§!"
  PUSSR_ci_take_fleet:0 "Przejęcie dowództwa nad flotą"
  PUSSR_ci_take_fleet_desc:0 "Za 14 dni flota państwa §Y[FROM.GetNameDef]§! przejdzie pod nasze dowództwo."
  PUSSR_ci_take_fleet_tt:0 "ZSRR otrzymuje od państwa §Y[FROM.GetNameDef]§!:"

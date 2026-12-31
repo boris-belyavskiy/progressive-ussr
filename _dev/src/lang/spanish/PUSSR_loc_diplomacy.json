@@ -756,8 +756,8 @@
   "text": "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
  },
  "PUSSR_ci_take_subjects_tt": {
-  "src": "4ceded0bea",
-  "text": "Todos los súbditos de §Y[FROM.GetNameDef]§! pasan a ser títeres de la URSS\nLos comunistas llegan allí al poder, con al menos un §Y40%§! de apoyo"
+  "src": "8f4faa425b",
+  "text": "Todos los súbditos de §Y[FROM.GetNameDef]§! pasan a ser títeres de la URSS\nDonde los comunistas aún no gobiernan, llegan al poder, con al menos un §Y40%§! de apoyo"
  },
  "PUSSR_ci_take_fleet": {
   "src": "07c36347f1",

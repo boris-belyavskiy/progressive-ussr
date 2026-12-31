@@ -1296,7 +1296,7 @@
  PUSSR_ci_sovietise_economy_desc:0 "Armonizaremos las leyes económicas de §Y[FROM.GetNameDef]§! con las de la Unión."
  PUSSR_ci_take_subjects:0 "Asumir el mando de los súbditos"
  PUSSR_ci_take_subjects_desc:0 "En 14 días, los súbditos de §Y[FROM.GetNameDef]§! pasarán a responder ante nosotros."
- PUSSR_ci_take_subjects_tt:0 "Todos los súbditos de §Y[FROM.GetNameDef]§! pasan a ser títeres de la URSS\nLos comunistas llegan allí al poder, con al menos un §Y40%§! de apoyo"
+ PUSSR_ci_take_subjects_tt:0 "Todos los súbditos de §Y[FROM.GetNameDef]§! pasan a ser títeres de la URSS\nDonde los comunistas aún no gobiernan, llegan al poder, con al menos un §Y40%§! de apoyo"
  PUSSR_ci_take_fleet:0 "Tomar el control de la flota"
  PUSSR_ci_take_fleet_desc:0 "En 14 días, la flota de §Y[FROM.GetNameDef]§! pasará a nuestro mando."
  PUSSR_ci_take_fleet_tt:0 "La URSS recibe de §Y[FROM.GetNameDef]§!:"

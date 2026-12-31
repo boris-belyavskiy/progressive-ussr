@@ -1296,7 +1296,7 @@
  PUSSR_ci_sovietise_economy_desc:0 "We will harmonize the economic laws of §Y[FROM.GetNameDef]§! with those of the Union."
  PUSSR_ci_take_subjects:0 "Take Over the Subjects"
  PUSSR_ci_take_subjects_desc:0 "In 14 days the subjects of §Y[FROM.GetNameDef]§! will answer to us."
- PUSSR_ci_take_subjects_tt:0 "All subjects of §Y[FROM.GetNameDef]§! become puppets of the USSR\nThe communists come to power there, with at least §Y40%§! support"
+ PUSSR_ci_take_subjects_tt:0 "All subjects of §Y[FROM.GetNameDef]§! become puppets of the USSR\nWhere the communists do not rule yet, they come to power with at least §Y40%§! support"
  PUSSR_ci_take_fleet:0 "Take Control of the Fleet"
  PUSSR_ci_take_fleet_desc:0 "In 14 days the fleet of §Y[FROM.GetNameDef]§! will pass under our command."
  PUSSR_ci_take_fleet_tt:0 "The USSR receives from §Y[FROM.GetNameDef]§!:"

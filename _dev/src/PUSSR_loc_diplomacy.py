@@ -631,10 +631,10 @@ SECTIONS = [
          'Через 14 дней субъекты §Y[FROM.GetNameRuGen]§! перейдут под наше начало.',
          'In 14 days the subjects of §Y[FROM.GetNameDef]§! will answer to us.'),
         ('PUSSR_ci_take_subjects_tt',
-         'Все субъекты §Y[FROM.GetNameRuGen]§! становятся марионетками СССР\nК власти в них приходят коммунисты, их '
-         'поддержка — не меньше §Y40%§!',
-         'All subjects of §Y[FROM.GetNameDef]§! become puppets of the USSR\nThe communists come to power there, with '
-         'at least §Y40%§! support'),
+         'Все субъекты §Y[FROM.GetNameRuGen]§! становятся марионетками СССР\nГде коммунисты ещё не у власти, они '
+         'приходят к ней, их поддержка — не меньше §Y40%§!',
+         'All subjects of §Y[FROM.GetNameDef]§! become puppets of the USSR\nWhere the communists do not rule yet, they '
+         'come to power with at least §Y40%§! support'),
         ('PUSSR_ci_take_fleet', 'Забрать управление флотом', 'Take Control of the Fleet'),
         ('PUSSR_ci_take_fleet_desc',
          'Через 14 дней флот §Y[FROM.GetNameRuGen]§! перейдёт под наше командование.',

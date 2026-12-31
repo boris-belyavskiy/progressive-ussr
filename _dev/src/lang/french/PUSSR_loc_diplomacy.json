@@ -756,8 +756,8 @@
   "text": "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
  },
  "PUSSR_ci_take_subjects_tt": {
-  "src": "4ceded0bea",
-  "text": "Tous les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des marionnettes de l'URSS\nLes communistes y prennent le pouvoir, avec au moins §Y40%§! de soutien"
+  "src": "8f4faa425b",
+  "text": "Tous les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des marionnettes de l'URSS\nLà où les communistes ne gouvernent pas encore, ils prennent le pouvoir, avec au moins §Y40%§! de soutien"
  },
  "PUSSR_ci_take_fleet": {
   "src": "07c36347f1",

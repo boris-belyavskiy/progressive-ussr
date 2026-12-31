@@ -756,8 +756,8 @@
   "text": "Za 14 dni poddani państwa §Y[FROM.GetNameDef]§! przejdą pod nasze zwierzchnictwo."
  },
  "PUSSR_ci_take_subjects_tt": {
-  "src": "4ceded0bea",
-  "text": "Wszyscy poddani państwa §Y[FROM.GetNameDef]§! stają się marionetkami ZSRR\nDo władzy dochodzą tam komuniści, z poparciem co najmniej §Y40%§!"
+  "src": "8f4faa425b",
+  "text": "Wszyscy poddani państwa §Y[FROM.GetNameDef]§! stają się marionetkami ZSRR\nTam, gdzie komuniści jeszcze nie rządzą, dochodzą do władzy, z poparciem co najmniej §Y40%§!"
  },
  "PUSSR_ci_take_fleet": {
   "src": "07c36347f1",

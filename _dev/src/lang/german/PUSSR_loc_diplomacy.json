@@ -756,8 +756,8 @@
   "text": "In 14 Tagen unterstehen die Untertanen von §Y[FROM.GetNameDef]§! uns."
  },
  "PUSSR_ci_take_subjects_tt": {
-  "src": "4ceded0bea",
-  "text": "Alle Untertanen von §Y[FROM.GetNameDef]§! werden Marionetten der UdSSR\nDort kommen die Kommunisten an die Macht, mit mindestens §Y40%§! Unterstützung"
+  "src": "8f4faa425b",
+  "text": "Alle Untertanen von §Y[FROM.GetNameDef]§! werden Marionetten der UdSSR\nWo die Kommunisten noch nicht regieren, kommen sie an die Macht, mit mindestens §Y40%§! Unterstützung"
  },
  "PUSSR_ci_take_fleet": {
   "src": "07c36347f1",

@@ -2466,9 +2466,122 @@ PUSSR_ci_strike_daily_effect = {
 	}
 }
 
+# The government of a country survives our change of its level of autonomy (the author, 30 December 2026: communist
+# India became a democracy): when a country is made a subject, the game gives it the ideology of the overlord. As the
+# vanilla get_current_ideology_popularities / restore_ideology_popularities, which write to ROOT - SOV here - so ours
+# are in the scope of the country itself. The elections are kept too: allowed or not. COUNTRY scope
+PUSSR_ci_keep_government_store_effect = {
+	set_variable = { PUSSR_ci_kg_com = party_popularity_100@communism }
+	set_variable = { PUSSR_ci_kg_dem = party_popularity_100@democratic }
+	set_variable = { PUSSR_ci_kg_fas = party_popularity_100@fascism }
+	set_variable = { PUSSR_ci_kg_neu = 100 } # the rest: the sum must be exactly 100
+	subtract_from_variable = { PUSSR_ci_kg_neu = PUSSR_ci_kg_com }
+	subtract_from_variable = { PUSSR_ci_kg_neu = PUSSR_ci_kg_dem }
+	subtract_from_variable = { PUSSR_ci_kg_neu = PUSSR_ci_kg_fas }
+	clamp_variable = { var = PUSSR_ci_kg_neu min = 0 max = 100 }
+	set_variable = { PUSSR_ci_kg_party = current_party_ideology_group }
+	clr_country_flag = PUSSR_ci_kg_elections
+	if = {
+		limit = { has_elections = yes }
+		set_country_flag = PUSSR_ci_kg_elections
+	}
+	clr_country_flag = PUSSR_ci_kg_red # read by the partition of India (build.py, on_subject_free)
+	if = {
+		limit = { has_government = communism }
+		set_country_flag = PUSSR_ci_kg_red
+	}
+}
+
+PUSSR_ci_keep_government_restore_effect = {
+	set_popularities = {
+		communism = PUSSR_ci_kg_com
+		democratic = PUSSR_ci_kg_dem
+		fascism = PUSSR_ci_kg_fas
+		neutrality = PUSSR_ci_kg_neu
+	}
+	# set_politics only where something changed: it may start the term to the next elections anew
+	if = {
+		limit = {
+			has_country_flag = PUSSR_ci_kg_elections
+			OR = {
+				NOT = { has_government = var:PUSSR_ci_kg_party }
+				has_elections = no
+			}
+		}
+		set_politics = { ruling_party = var:PUSSR_ci_kg_party elections_allowed = yes }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = PUSSR_ci_kg_elections }
+			OR = {
+				NOT = { has_government = var:PUSSR_ci_kg_party }
+				has_elections = yes
+			}
+		}
+		set_politics = { ruling_party = var:PUSSR_ci_kg_party elections_allowed = no }
+	}
+	clear_variable = PUSSR_ci_kg_com
+	clear_variable = PUSSR_ci_kg_dem
+	clear_variable = PUSSR_ci_kg_fas
+	clear_variable = PUSSR_ci_kg_neu
+	clear_variable = PUSSR_ci_kg_party
+	clr_country_flag = PUSSR_ci_kg_elections
+	clr_country_flag = PUSSR_ci_kg_red
+}
+
+# TEMPORARY SAVE FIX (the author, 30 December 2026: "fix it in my save"). In his game of 20 May 1944 our strikes made
+# communist India a democratic puppet of Britain: it becomes free, whole, with 60% of communists. Remove both effects
+# and the line in on_daily_SOV once he has loaded the game and saved it (release.py check refuses a release with it).
+# SOV scope; the conditions describe that very game
+PUSSR_raj_save_fix_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			date > 1944.5.18
+			date < 1944.9.1
+			NOT = { has_global_flag = RAJ_GOE_partition_has_happened }
+			RAJ = {
+				exists = yes
+				NOT = { has_country_flag = PUSSR_raj_save_fixed }
+				is_subject_of = ENG
+				has_autonomy_state = autonomy_puppet
+				has_government = democratic
+				communism < 0.3
+				has_country_flag = PUSSR_atm_helped
+				has_dynamic_modifier = { modifier = PUSSR_ci_separatism_dynamic_modifier }
+				check_variable = { PUSSR_ci_red_day > 0 }
+			}
+		}
+		RAJ = { PUSSR_raj_save_fix_apply_effect = yes }
+	}
+}
+
+# TEMPORARY SAVE FIX. COUNTRY scope: India. The government goes in before the freedom: the partition looks at it.
+# The elections as before 4 May: allowed, the last on 13 August 1943 (the day India became communist)
+PUSSR_raj_save_fix_apply_effect = {
+	set_country_flag = PUSSR_raj_save_fixed
+	set_popularities = {
+		communism = 60
+		democratic = 28
+		fascism = 6
+		neutrality = 6
+	}
+	set_politics = {
+		ruling_party = communism
+		elections_allowed = yes
+		last_election = "1943.8.13"
+		election_frequency = 48
+	}
+	PUSSR_ci_keep_government_store_effect = yes
+	OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_free freedom_level = 1 end_wars = no end_civil_wars = no } }
+	PUSSR_ci_keep_government_restore_effect = yes
+	log = "PUSSR save fix: India [This.GetTag] autonomy [?autonomy_ratio] communism [?party_popularity_100@communism]"
+}
+
 # "Take Over the Subjects". COUNTRY scope: our subject. Every subject of it becomes our puppet (as the vanilla
 # SEA_Japan.txt takes the subjects of Britain) and keeps its own; the communists come to power there with at least 40%
-# (NPolitics.MIN_OVERTHROWN_GOVERNMENT_SUPPORT_RATIO of the game: a government put in by the overlord); no elections
+# (NPolitics.MIN_OVERTHROWN_GOVERNMENT_SUPPORT_RATIO of the game: a government put in by the overlord); no elections.
+# Where the communists rule already, the shares of the parties and the elections stay (the author, 30 December 2026)
 PUSSR_ci_take_subjects_effect = {
 	every_subject_country = {
 		if = { # the colonial name goes; a dynamic country keeps the name it was made with, the Indies twin does not
@@ -2484,6 +2597,10 @@ PUSSR_ci_take_subjects_effect = {
 			limit = { original_tag = INS }
 			set_country_flag = INS_freed_from_dutch
 		}
+		if = {
+			limit = { has_government = communism }
+			PUSSR_ci_keep_government_store_effect = yes
+		}
 		SOV = {
 			set_autonomy = {
 				target = PREV
@@ -2493,15 +2610,21 @@ PUSSR_ci_take_subjects_effect = {
 				keep_subjects = yes
 			}
 		}
-		set_politics = {
-			ruling_party = communism
-			elections_allowed = no
-		}
-		set_temp_variable = { t_add = 0.4 }
-		subtract_from_temp_variable = { t_add = party_popularity@communism }
 		if = {
-			limit = { check_variable = { t_add > 0 } }
-			add_popularity = { ideology = communism popularity = var:t_add }
+			limit = { has_country_flag = PUSSR_ci_kg_red }
+			PUSSR_ci_keep_government_restore_effect = yes
+		}
+		else = {
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			set_temp_variable = { t_add = 0.4 }
+			subtract_from_temp_variable = { t_add = party_popularity@communism }
+			if = {
+				limit = { check_variable = { t_add > 0 } }
+				add_popularity = { ideology = communism popularity = var:t_add }
+			}
 		}
 	}
 }
@@ -2528,39 +2651,52 @@ PUSSR_ci_take_fleet_effect = {
 }
 
 # One level up, from the last one to freedom: integrated puppet - puppet - colony - dominion; reichskommissariat -
-# reichsprotectorate - satellite; the protectorate of Japan - associate - subject; any other subject - free at once
+# reichsprotectorate - satellite; the protectorate of Japan - associate - subject; any other subject - free at once.
+# The government stays (PUSSR_ci_keep_government_*); the lines of the log - to read a game of the author by
 PUSSR_ci_autonomy_level_up_effect = {
+	PUSSR_ci_keep_government_store_effect = yes
+	log = "PUSSR level up before: [This.GetTag] autonomy [?autonomy_ratio] communism [?PUSSR_ci_kg_com]"
 	if = {
 		limit = { has_autonomy_state = autonomy_integrated_puppet }
+		log = "PUSSR level up: integrated puppet to puppet"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_puppet end_wars = no end_civil_wars = no } }
 	}
 	else_if = {
 		limit = { has_autonomy_state = autonomy_puppet }
+		log = "PUSSR level up: puppet to colony"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_colony end_wars = no end_civil_wars = no } }
 	}
 	else_if = {
 		limit = { has_autonomy_state = autonomy_colony }
+		log = "PUSSR level up: colony to dominion"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_dominion end_wars = no end_civil_wars = no } }
 	}
 	else_if = {
 		limit = { has_autonomy_state = autonomy_reichskommissariat }
+		log = "PUSSR level up: reichskommissariat to reichsprotectorate"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_reichsprotectorate end_wars = no end_civil_wars = no } }
 	}
 	else_if = {
 		limit = { has_autonomy_state = autonomy_reichsprotectorate }
+		log = "PUSSR level up: reichsprotectorate to satellite"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_satellite end_wars = no end_civil_wars = no } }
 	}
 	else_if = {
 		limit = { has_autonomy_state = autonomy_wtt_imperial_protectorate }
+		log = "PUSSR level up: imperial protectorate to associate"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_wtt_imperial_associate end_wars = no end_civil_wars = no } }
 	}
 	else_if = {
 		limit = { has_autonomy_state = autonomy_wtt_imperial_associate }
+		log = "PUSSR level up: imperial associate to subject"
 		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_wtt_imperial_subject end_wars = no end_civil_wars = no } }
 	}
-	else = {
-		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_free end_wars = no end_civil_wars = no } }
+	else = { # freedom_level = 1, as vanilla writes it with end_wars = no (india_goe.txt)
+		log = "PUSSR level up: the last level to free"
+		OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_free freedom_level = 1 end_wars = no end_civil_wars = no } }
 	}
+	PUSSR_ci_keep_government_restore_effect = yes
+	log = "PUSSR level up after: [This.GetTag] autonomy [?autonomy_ratio] communism [?party_popularity_100@communism]"
 }
 
 # SOV scope, from PUSSR_ci_pp_share_effect (the temporary arrays t_ids, t_vals of t_n members): the members by what

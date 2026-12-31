@@ -756,8 +756,8 @@
   "text": "Em 14 dias, os súditos de §Y[FROM.GetNameDef]§! passarão a responder a nós."
  },
  "PUSSR_ci_take_subjects_tt": {
-  "src": "4ceded0bea",
-  "text": "Todos os súditos de §Y[FROM.GetNameDef]§! tornam-se fantoches da URSS\nOs comunistas chegam lá ao poder, com pelo menos §Y40%§! de apoio"
+  "src": "8f4faa425b",
+  "text": "Todos os súditos de §Y[FROM.GetNameDef]§! tornam-se fantoches da URSS\nOnde os comunistas ainda não governam, chegam ao poder, com pelo menos §Y40%§! de apoio"
  },
  "PUSSR_ci_take_fleet": {
   "src": "07c36347f1",

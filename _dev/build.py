@@ -597,6 +597,27 @@ def patch_spain_events(text, ver):
     return VANILLA_HEADER.format(ver=ver) + apply_edits(text, [(at, at, line)])
 
 
+def patch_goe_on_actions(text, ver):
+    """India freed from Britain without four focuses gets "The Partition of India" (GOE_RAJ_partition.6), which puts a
+    democracy in power and splits the country. A communist India stays whole and communist (the author, 30 December
+    2026): the event is not sent to it. PUSSR_ci_kg_red - our own step of autonomy, the government is restored after it
+    (PUSSR_ci_keep_government_restore_effect)."""
+    found = [x for x in scan_blocks(text) if x[0] == 'on_subject_free' and 'GOE_RAJ_partition.6' in text[x[2]:x[3]]]
+    if len(found) != 1:
+        raise SystemExit(f'13_goe_on_actions.txt: the partition of India found {len(found)} times - review build.py')
+    _, _, o, c, _ = found[0]
+    hits = list(re.finditer(r'(?m)^([ \t]*)has_completed_focus\s*=\s*RAJ_his_majestys_loyal_government\b[^\r\n]*',
+                            text[o:c]))
+    if len(hits) != 1:
+        raise SystemExit(f'13_goe_on_actions.txt: the focuses of the partition found {len(hits)} times - review build.py')
+    eol = '\r\n' if '\r\n' in text else '\n'
+    at = o + hits[0].end()
+    ind = hits[0].group(1)
+    lines = (f'{eol}{ind}has_government = communism # PUSSR: a communist India is not split'
+             f'{eol}{ind}has_country_flag = PUSSR_ci_kg_red # PUSSR')
+    return VANILLA_HEADER.format(ver=ver) + apply_edits(text, [(at, at, lines)])
+
+
 def patch_lar_occupation(text, ver):
     """occupied_countries.2 (the uprising of an occupied people) gives the new government a random ideology and never
     touches the government of a country that exists and fights the occupier. Where we acted among the people - the
@@ -2543,6 +2564,7 @@ def main():
         ('common/scripted_localisation/AAT_Norway_scripted_loc.txt', lambda t: patch_norway_scripted_loc(t, ver)),
         ('events/LAR_Spain.txt', lambda t: patch_spain_events(t, ver)),
         ('events/LAR_occupation.txt', lambda t: patch_lar_occupation(t, ver)),
+        ('common/on_actions/13_goe_on_actions.txt', lambda t: patch_goe_on_actions(t, ver)),
         ('common/scripted_effects/SOV_scripted_effects.txt', lambda t: patch_scripted_effects(t, ver)),
         ('history/countries/SOV - Soviet union.txt', lambda t: patch_history(t, ver)),
         ('history/countries/SPR - Spain.txt', lambda t: patch_history_spr(t, ver)),

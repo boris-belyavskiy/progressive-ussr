@@ -1296,7 +1296,7 @@
  PUSSR_ci_sovietise_economy_desc:0 "Nous harmoniserons les lois économiques §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! avec celles de l'Union."
  PUSSR_ci_take_subjects:0 "Reprendre la tutelle des sujets"
  PUSSR_ci_take_subjects_desc:0 "Dans 14 jours, les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! répondront à nous."
- PUSSR_ci_take_subjects_tt:0 "Tous les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des marionnettes de l'URSS\nLes communistes y prennent le pouvoir, avec au moins §Y40%§! de soutien"
+ PUSSR_ci_take_subjects_tt:0 "Tous les sujets §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! deviennent des marionnettes de l'URSS\nLà où les communistes ne gouvernent pas encore, ils prennent le pouvoir, avec au moins §Y40%§! de soutien"
  PUSSR_ci_take_fleet:0 "Prendre le contrôle de la flotte"
  PUSSR_ci_take_fleet_desc:0 "Dans 14 jours, la flotte §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! passera sous notre commandement."
  PUSSR_ci_take_fleet_tt:0 "L'URSS reçoit §Y[FROM.GetDuDelaDelNP] [FROM.GetName]§! :"

@@ -100,6 +100,15 @@ def cmd_check(a):
     say(os.path.isfile(thumb) and os.path.getsize(thumb) < THUMB_LIMIT,
         f'миниатюра thumbnail.png есть и меньше 1 МБ ({os.path.getsize(thumb) // 1024 if os.path.isfile(thumb) else 0} КБ)')
 
+    # a one-time repair of the author's own game must not reach the players (30.12.2026: India)
+    temporary = []
+    for folder in ('common', 'events'):
+        for root, _dirs, files in os.walk(os.path.join(P.MOD, folder)):
+            temporary += [os.path.relpath(os.path.join(root, name), P.MOD) for name in files
+                          if name.endswith('.txt') and 'TEMPORARY SAVE FIX' in ST.read(os.path.join(root, name))]
+    say(not temporary, 'временной починки сохранения в коде нет' if not temporary
+        else 'в коде временная починка сохранения (TEMPORARY SAVE FIX), снять: ' + ', '.join(temporary[:5]))
+
     former = former_name()
     if former:
         hits = []
