@@ -57,7 +57,6 @@ on_actions = {
 		effect = {
 			# a game started before 23 December 2026: the trait of Gomulka from the save, the next day (the author)
 			PUSSR_soviet_thaw_catch_up_effect = yes
-			PUSSR_raj_save_fix_effect = yes # TEMPORARY SAVE FIX: India in the author's game, once (30.12.2026)
 			PUSSR_subject_manpower_start_effect = yes # focuses 21 and 130: the first share of the subjects (28.12.2026)
 			PUSSR_garrison_default_effect = yes # focus 18: our garrison by default (28.12.2026)
 			PUSSR_world_peace_tension_effect = yes # only the Union and its puppets are left (30.12.2026)

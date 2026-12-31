@@ -208,8 +208,8 @@
   "text": "noch [?THIS.PUSSR_ci_strike_left|0] Tg."
  },
  "PUSSR_ci_strike_tt": {
-  "src": "334b691eb3",
-  "text": "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe fehlen höchstens §Y10%§! (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
+  "src": "e13b038052",
+  "text": "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §YUnterstützung der Selbstbestimmung§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe fehlen höchstens §Y10%§! (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",

@@ -208,8 +208,8 @@
   "text": "quedan [?THIS.PUSSR_ci_strike_left|0] días"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "334b691eb3",
-  "text": "§HApoyar las huelgas separatistas§!\nCoste: £pol_power §Y50§!, dura §Y30§! días.\nAl terminar, el país sube un nivel de autonomía; desde el último, se hace independiente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Objetivo §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Súbdito de otro país\n[THIS.PUSSR_GetStrikeTickNear] Falta como mucho el §Y10%§! para el siguiente nivel (logrado: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Al menos §Y50§! de poder político"
+  "src": "e13b038052",
+  "text": "§HApoyar las huelgas separatistas§!\nCoste: £pol_power §Y50§!, dura §Y30§! días.\nAl terminar, el país sube un nivel de autonomía; desde el último, se hace independiente.\n\n[THIS.PUSSR_GetStrikeTickFocus] Objetivo §YApoyo a la autodeterminación§!\n[THIS.PUSSR_GetStrikeTickSubject] Súbdito de otro país\n[THIS.PUSSR_GetStrikeTickNear] Falta como mucho el §Y10%§! para el siguiente nivel (logrado: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Al menos §Y50§! de poder político"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",

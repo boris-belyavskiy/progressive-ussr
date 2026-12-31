@@ -263,6 +263,22 @@ def check_country_targets():
                 err(f'{rel(p)}: {m.group(1)} is aimed at countries and has no on_map_mode (decision_view_only)')
 
 
+def check_window_tooltips():
+    """In the pdx_tooltip of a scripted window the game does not put $KEY$: it is shown as written (the author,
+    28 and 30 December 2026)."""
+    loc = {}
+    for path in glob.glob(os.path.join(MOD, 'localisation', '*', 'PUSSR*.yml')):
+        with open(path, encoding='utf-8-sig') as fh:
+            for key, text in re.findall(r'(?m)^\s*([\w.]+):\d*\s*"(.*)"', fh.read()):
+                if re.search(r'\$[\w.]+\$', text):
+                    loc.setdefault(key, os.path.basename(path))
+    for path in glob.glob(os.path.join(MOD, 'interface', 'PUSSR*.gui')):
+        with open(path, encoding='utf-8-sig') as fh:
+            keys = set(re.findall(r'pdx_tooltip(?:_delayed)?\s*=\s*"?([\w.]+)', fh.read()))
+        for key in sorted(keys & set(loc)):
+            err(f'{os.path.basename(path)}: tooltip {key} holds $KEY$ ({loc[key]}) - the game shows it as written')
+
+
 def check_scripted_guis(ours):
     """The windows of the scripted GUIs: every name they use exists in the .gui files of the mod (a window, an entry
     container, a grid of a list, an element of a trigger, an effect or a property): a misspelt name is a silent bug in the
@@ -1888,6 +1904,7 @@ def main():
     check_bare_threat()
     check_ellipsis()
     check_country_targets()
+    check_window_tooltips()
     check_scripted_guis(ours)
     check_slot_copies(ours)
     check_meta_effects(own)

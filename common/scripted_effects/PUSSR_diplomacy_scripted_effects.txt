@@ -2529,55 +2529,6 @@ PUSSR_ci_keep_government_restore_effect = {
 	clr_country_flag = PUSSR_ci_kg_red
 }
 
-# TEMPORARY SAVE FIX (the author, 30 December 2026: "fix it in my save"). In his game of 20 May 1944 our strikes made
-# communist India a democratic puppet of Britain: it becomes free, whole, with 60% of communists. Remove both effects
-# and the line in on_daily_SOV once he has loaded the game and saved it (release.py check refuses a release with it).
-# SOV scope; the conditions describe that very game
-PUSSR_raj_save_fix_effect = {
-	if = {
-		limit = {
-			is_ai = no
-			date > 1944.5.18
-			date < 1944.9.1
-			NOT = { has_global_flag = RAJ_GOE_partition_has_happened }
-			RAJ = {
-				exists = yes
-				NOT = { has_country_flag = PUSSR_raj_save_fixed }
-				is_subject_of = ENG
-				has_autonomy_state = autonomy_puppet
-				has_government = democratic
-				communism < 0.3
-				has_country_flag = PUSSR_atm_helped
-				has_dynamic_modifier = { modifier = PUSSR_ci_separatism_dynamic_modifier }
-				check_variable = { PUSSR_ci_red_day > 0 }
-			}
-		}
-		RAJ = { PUSSR_raj_save_fix_apply_effect = yes }
-	}
-}
-
-# TEMPORARY SAVE FIX. COUNTRY scope: India. The government goes in before the freedom: the partition looks at it.
-# The elections as before 4 May: allowed, the last on 13 August 1943 (the day India became communist)
-PUSSR_raj_save_fix_apply_effect = {
-	set_country_flag = PUSSR_raj_save_fixed
-	set_popularities = {
-		communism = 60
-		democratic = 28
-		fascism = 6
-		neutrality = 6
-	}
-	set_politics = {
-		ruling_party = communism
-		elections_allowed = yes
-		last_election = "1943.8.13"
-		election_frequency = 48
-	}
-	PUSSR_ci_keep_government_store_effect = yes
-	OVERLORD = { set_autonomy = { target = PREV autonomy_state = autonomy_free freedom_level = 1 end_wars = no end_civil_wars = no } }
-	PUSSR_ci_keep_government_restore_effect = yes
-	log = "PUSSR save fix: India [This.GetTag] autonomy [?autonomy_ratio] communism [?party_popularity_100@communism]"
-}
-
 # "Take Over the Subjects". COUNTRY scope: our subject. Every subject of it becomes our puppet (as the vanilla
 # SEA_Japan.txt takes the subjects of Britain) and keeps its own; the communists come to power there with at least 40%
 # (NPolitics.MIN_OVERTHROWN_GOVERNMENT_SUPPORT_RATIO of the game: a government put in by the overlord); no elections.

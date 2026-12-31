@@ -1,6 +1,6 @@
 # TEMPORARY integration test (never ships with the mod; 30.12.2026): a step of autonomy keeps the government of
-# the subject (ruling party, shares, elections); a communist India freed from Britain is not split; the repair of
-# the save of the author (its body); "Take Over the Subjects" keeps a communist government. CAN is the control: a
+# the subject (ruling party, shares, elections); a communist India freed from Britain is not split; and
+# "Take Over the Subjects" keeps a communist government. CAN is the control: a
 # bare set_autonomy shows what the game does itself (a line in the log, not a check). Run as LUX:
 # bash _dev/tests/run_test.sh AP LUX 4 200; "AP done" on day 27.
 on_actions = {
@@ -215,44 +215,6 @@ on_actions = {
 				}
 				else = {
 					log = "PUSSRTEST ERROR AP the freed India has left the faction of Britain: NOT true"
-				}
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 11 } }
-				# the game of the author: a democratic puppet of Britain
-				ENG = { set_autonomy = { target = RAJ autonomy_state = autonomy_puppet end_wars = no end_civil_wars = no } }
-				RAJ = {
-					set_popularities = { communism = 14 democratic = 60 fascism = 13 neutrality = 13 }
-					set_politics = { ruling_party = democratic elections_allowed = yes }
-					PUSSR_raj_save_fix_apply_effect = yes
-					log = "PUSSRTEST AP right after the repair: [This.GetTag] communism [?party_popularity_100@communism] democratic [?party_popularity_100@democratic] autonomy ratio [?autonomy_ratio] days to elections [?days_until_next_election]"
-					if = {
-						limit = { is_subject = no has_government = communism has_elections = yes communism > 0.599 communism < 0.601 }
-						log = "PUSSRTEST AP ok: the repair: India is free, communist with 60%, with elections"
-					}
-					else = {
-						log = "PUSSRTEST ERROR AP the repair: India is free, communist with 60%, with elections: NOT true"
-					}
-				}
-			}
-			if = {
-				limit = { check_variable = { PUSSR_t_day = 18 } }
-				RAJ = {
-					log = "PUSSRTEST AP a week after the repair: [This.GetTag] communism [?party_popularity_100@communism] democratic [?party_popularity_100@democratic] autonomy ratio [?autonomy_ratio] days to elections [?days_until_next_election]"
-					if = {
-						limit = { is_subject = no has_government = communism }
-						log = "PUSSRTEST AP ok: the repair holds a week later"
-					}
-					else = {
-						log = "PUSSRTEST ERROR AP the repair holds a week later: NOT true"
-					}
-				}
-				if = {
-					limit = { NOT = { has_global_flag = RAJ_GOE_partition_has_happened } PAK = { exists = no } }
-					log = "PUSSRTEST AP ok: no partition after the repair"
-				}
-				else = {
-					log = "PUSSRTEST ERROR AP no partition after the repair: NOT true"
 				}
 			}
 			if = {

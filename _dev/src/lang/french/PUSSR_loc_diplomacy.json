@@ -208,8 +208,8 @@
   "text": "[?THIS.PUSSR_ci_strike_left|0] j. restants"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "334b691eb3",
-  "text": "§HSoutenir les grèves séparatistes§!\nCoût : £pol_power §Y50§!, durée : §Y30§! jours.\nEnsuite, le pays monte d'un niveau d'autonomie ; au dernier, il devient indépendant.\n\n[THIS.PUSSR_GetStrikeTickFocus] Priorité §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Sujet étranger (pas le nôtre)\n[THIS.PUSSR_GetStrikeTickNear] Il reste au plus §Y10%§! avant le niveau suivant (acquis : [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Au moins §Y50§! de poids politique"
+  "src": "e13b038052",
+  "text": "§HSoutenir les grèves séparatistes§!\nCoût : £pol_power §Y50§!, durée : §Y30§! jours.\nEnsuite, le pays monte d'un niveau d'autonomie ; au dernier, il devient indépendant.\n\n[THIS.PUSSR_GetStrikeTickFocus] Priorité §YSoutien à l'autodétermination§!\n[THIS.PUSSR_GetStrikeTickSubject] Sujet étranger (pas le nôtre)\n[THIS.PUSSR_GetStrikeTickNear] Il reste au plus §Y10%§! avant le niveau suivant (acquis : [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Au moins §Y50§! de poids politique"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",

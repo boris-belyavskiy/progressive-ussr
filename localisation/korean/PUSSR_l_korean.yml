@@ -1127,7 +1127,7 @@
  PUSSR_ci_strike_days:0 "[?THIS.PUSSR_ci_strike_left|0] days left"
  PUSSR_ci_tick_yes:0 "£trigger_yes"
  PUSSR_ci_tick_no:0 "£trigger_no"
- PUSSR_ci_strike_tt:0 "§HSupport the Independence Strikes§!\nCost: £pol_power §Y50§!, takes §Y30§! days.\nWhen they end, the country rises one level of autonomy; from the last one it becomes independent.\n\n[THIS.PUSSR_GetStrikeTickFocus] Focus §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] A subject of another country\n[THIS.PUSSR_GetStrikeTickNear] Not more than §Y10%§! of the score to the next level is left (gathered [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] At least §Y50§! political power"
+ PUSSR_ci_strike_tt:0 "§HSupport the Independence Strikes§!\nCost: £pol_power §Y50§!, takes §Y30§! days.\nWhen they end, the country rises one level of autonomy; from the last one it becomes independent.\n\n[THIS.PUSSR_GetStrikeTickFocus] Focus §YSupport for Self-Determination Movements§!\n[THIS.PUSSR_GetStrikeTickSubject] A subject of another country\n[THIS.PUSSR_GetStrikeTickNear] Not more than §Y10%§! of the score to the next level is left (gathered [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] At least §Y50§! political power"
 
  # Comintern spirit
  PUSSR_comintern_dynamic_modifier:0 "$SOV_the_comintern$"

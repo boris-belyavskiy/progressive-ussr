@@ -1127,7 +1127,7 @@
  PUSSR_ci_strike_days:0 "noch [?THIS.PUSSR_ci_strike_left|0] Tg."
  PUSSR_ci_tick_yes:0 "£trigger_yes"
  PUSSR_ci_tick_no:0 "£trigger_no"
- PUSSR_ci_strike_tt:0 "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe fehlen höchstens §Y10%§! (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
+ PUSSR_ci_strike_tt:0 "§HStreiks zur Loslösung unterstützen§!\nKosten: £pol_power §Y50§!, Dauer: §Y30§! Tage.\nDanach steigt das Land um eine Autonomiestufe auf, von der letzten wird es unabhängig.\n\n[THIS.PUSSR_GetStrikeTickFocus] Fokus §YUnterstützung der Selbstbestimmung§!\n[THIS.PUSSR_GetStrikeTickSubject] Abhängiges Land einer anderen Macht\n[THIS.PUSSR_GetStrikeTickNear] Bis zur nächsten Stufe fehlen höchstens §Y10%§! (erreicht: [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Mindestens §Y50§! Politische Macht"
 
  # Comintern spirit
  PUSSR_comintern_dynamic_modifier:0 "$SOV_the_comintern$"

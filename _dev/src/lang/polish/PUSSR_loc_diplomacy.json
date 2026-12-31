@@ -208,8 +208,8 @@
   "text": "pozostało [?THIS.PUSSR_ci_strike_left|0] dni"
  },
  "PUSSR_ci_strike_tt": {
-  "src": "334b691eb3",
-  "text": "§HWesprzyj strajki niepodległościowe§!\nKoszt: £pol_power §Y50§!, trwa §Y30§! dni.\nPo zakończeniu kraj awansuje o poziom autonomii, z ostatniego staje się niepodległy.\n\n[THIS.PUSSR_GetStrikeTickFocus] Cel §Y$PUSSR_self_determination$§!\n[THIS.PUSSR_GetStrikeTickSubject] Kraj zależny od innego państwa\n[THIS.PUSSR_GetStrikeTickNear] Do następnego poziomu brakuje najwyżej §Y10%§! (zdobyto [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Co najmniej §Y50§! siły politycznej"
+  "src": "e13b038052",
+  "text": "§HWesprzyj strajki niepodległościowe§!\nKoszt: £pol_power §Y50§!, trwa §Y30§! dni.\nPo zakończeniu kraj awansuje o poziom autonomii, z ostatniego staje się niepodległy.\n\n[THIS.PUSSR_GetStrikeTickFocus] Cel §YWsparcie ruchów samostanowienia§!\n[THIS.PUSSR_GetStrikeTickSubject] Kraj zależny od innego państwa\n[THIS.PUSSR_GetStrikeTickNear] Do następnego poziomu brakuje najwyżej §Y10%§! (zdobyto [?THIS.PUSSR_ci_autonomy_pct|0]%)\n[THIS.PUSSR_GetStrikeTickPower] Co najmniej §Y50§! siły politycznej"
  },
  "PUSSR_comintern_intro": {
   "src": "a7df3990b4",
