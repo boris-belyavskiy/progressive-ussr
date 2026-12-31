@@ -78,10 +78,10 @@ on_actions = {
 					log = "PUSSRTEST AQ [This.GetTag] the spirit [?PUSSR_ci_heg_drift], communism [?PUSSR_t_start]"
 					if = {
 						limit = { check_variable = { PUSSR_ci_heg_drift > 0.145 } check_variable = { PUSSR_ci_heg_drift < 0.155 } }
-						log = "PUSSRTEST AQ ok: COL, the decision "Ban Communism": the spirit gives 0.15"
+						log = "PUSSRTEST AQ ok: COL, the decision to ban communism: the spirit gives 0.15"
 					}
 					else = {
-						log = "PUSSRTEST ERROR AQ COL, the decision "Ban Communism": the spirit gives 0.15: NOT true"
+						log = "PUSSRTEST ERROR AQ COL, the decision to ban communism: the spirit gives 0.15: NOT true"
 					}
 				}
 				ECU = {
@@ -139,10 +139,10 @@ on_actions = {
 					log = "PUSSRTEST AQ [This.GetTag] communism grew by [?PUSSR_t_grown] in 14 days"
 					if = {
 						limit = { check_variable = { PUSSR_t_grown > 0.5 } }
-						log = "PUSSRTEST AQ ok: COL, the decision "Ban Communism": communism grows"
+						log = "PUSSRTEST AQ ok: COL, the decision to ban communism: communism grows"
 					}
 					else = {
-						log = "PUSSRTEST ERROR AQ COL, the decision "Ban Communism": communism grows: NOT true"
+						log = "PUSSRTEST ERROR AQ COL, the decision to ban communism: communism grows: NOT true"
 					}
 				}
 				ECU = {
