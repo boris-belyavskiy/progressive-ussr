@@ -2,7 +2,8 @@
 # International is off, the congress and France, the steps of the manifest, the freed India, the uprising of Algeria,
 # Mongolia (pussr.891, 892), the elections (pussr.27), the world at peace. Run as LUX: for the USSR a window could pause the
 # game. bash _dev/tests/run_test.sh AO LUX 4 250; "AO done" on day 63. The start is the one of the scenario AF.
-# The focus "Comintern" is not taken (the AI never takes it), so the weekly count of the share does not run by itself.
+# The focus "Comintern" is taken on day 10 (it calls the congress, the news three days later); the steps set the share
+# and call the arc in one effect, so the weekly count does not get in their way.
 # A script cannot read game.log: the lines "PUSSR pussr.89x" are written by the events and are to be looked for there.
 on_actions = {
 	on_startup = {
@@ -43,11 +44,11 @@ on_actions = {
 					log = "PUSSRTEST ERROR AO the vanilla news of the Fourth International is off: NOT true"
 				}
 				if = {
-					limit = { date < 1938.9.3 NOT = { has_country_flag = PUSSR_atm_congress } }
-					log = "PUSSRTEST AO ok: no congress in 1936"
+					limit = { NOT = { has_country_flag = PUSSR_atm_congress } }
+					log = "PUSSRTEST AO ok: no congress before the focus"
 				}
 				else = {
-					log = "PUSSRTEST ERROR AO no congress in 1936: NOT true"
+					log = "PUSSRTEST ERROR AO no congress before the focus: NOT true"
 				}
 			}
 
@@ -127,10 +128,38 @@ on_actions = {
 					set_variable = { PUSSR_t_com = party_popularity@communism }
 					log = "PUSSRTEST AO France before the congress: communism [?PUSSR_t_com|3]"
 				}
-				PUSSR_atm_congress_fire_effect = yes
+				complete_national_focus = PUSSR_comintern
+				if = {
+					limit = {
+						has_country_flag = PUSSR_atm_congress
+						check_variable = { PUSSR_atm_date_m = 1 }
+						check_variable = { PUSSR_atm_date_y = 1936 }
+						check_variable = { PUSSR_atm_date_d > 8 }
+						check_variable = { PUSSR_atm_date_d < 14 }
+					}
+					log = "PUSSRTEST AO ok: the focus called the congress and kept its day"
+				}
+				else = {
+					log = "PUSSRTEST ERROR AO the focus called the congress and kept its day: NOT true ([?PUSSR_atm_date_d|0].[?PUSSR_atm_date_m|0].[?PUSSR_atm_date_y|0])"
+				}
+				log = "PUSSRTEST AO look: [GetDateText] = [SOV.PUSSR_GetCongressDate]"
+			}
+			if = { # the news comes three days after the focus
+				limit = { check_variable = { PUSSR_t_day = 12 } }
+				FRA = {
+					set_temp_variable = { t_d = party_popularity@communism }
+					subtract_from_temp_variable = { t_d = PUSSR_t_com }
+					if = {
+						limit = { check_variable = { t_d < 0.03 } }
+						log = "PUSSRTEST AO ok: no news of the congress yet"
+					}
+					else = {
+						log = "PUSSRTEST ERROR AO no news of the congress yet: NOT true ([?t_d|3])"
+					}
+				}
 			}
 			if = {
-				limit = { check_variable = { PUSSR_t_day = 14 } }
+				limit = { check_variable = { PUSSR_t_day = 17 } }
 				FRA = {
 					set_temp_variable = { t_d = party_popularity@communism }
 					subtract_from_temp_variable = { t_d = PUSSR_t_com }

@@ -1748,8 +1748,60 @@
   "text": "Eine neue Salve der „Aurora“"
  },
  "pussr.885.d": {
-  "src": "d7c2736a26",
-  "text": "In Leningrad, der Wiege der Revolution, ist der achte Kongress der Komintern eröffnet worden. Organisiert hat ihn im Auftrag des Politbüros Leo Trotzki, der nach Stalins Sturz ins Mutterland zurückgekehrt ist. Die erneuerte Komintern heißt nun Vierte Internationale.\n\nEine Deklaration ruft dazu auf, die kommunistische Hegemonie in der Welt durch friedliche Vereinigung zu festigen, und verurteilt Gewalt.\n\nZum Abschluss besichtigten die Delegierten den Kreuzer „Aurora“. Im Oktober 1917 verkündete seine Salve die Große Oktoberrevolution, [GetYear] leitete eine neue Salve die nächste Etappe des revolutionären Weltkampfes ein."
+  "src": "8e26326ef2",
+  "text": "Am [SOV.PUSSR_GetCongressDate] wurde in Leningrad, der Wiege der Revolution, der achte Kongress der Komintern eröffnet. Organisiert hat ihn im Auftrag des Politbüros Leo Trotzki, der nach Stalins Sturz ins Mutterland zurückgekehrt ist. Die erneuerte Komintern heißt nun Vierte Internationale.\n\nEine Deklaration ruft dazu auf, die kommunistische Hegemonie in der Welt durch friedliche Vereinigung zu festigen, und verurteilt Gewalt.\n\nZum Abschluss besichtigten die Delegierten den Kreuzer „Aurora“. Im Oktober 1917 verkündete seine Salve die Große Oktoberrevolution, nun leitete eine neue Salve die nächste Etappe des revolutionären Weltkampfes ein."
+ },
+ "PUSSR_atm_date_1": {
+  "src": "4ae5027d6b",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Januar [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_2": {
+  "src": "22c5a3f417",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Februar [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_3": {
+  "src": "c578290f53",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. März [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_4": {
+  "src": "943741bc82",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. April [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_5": {
+  "src": "4e1eadc29b",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Mai [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_6": {
+  "src": "2b715e6e58",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Juni [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_7": {
+  "src": "1704464bac",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Juli [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_8": {
+  "src": "652c58e662",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. August [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_9": {
+  "src": "5794b1fb6e",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. September [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_10": {
+  "src": "3efd22d75d",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Oktober [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_11": {
+  "src": "0faeace20d",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. November [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_12": {
+  "src": "339b40c840",
+  "text": "[?SOV.PUSSR_atm_date_d|0]. Dezember [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_congress_tt": {
+  "src": "e638e2fae9",
+  "text": "In §Y3§! Tagen tagt in Leningrad ein Kongress: Die Komintern wird zur §YVierten Internationale§!"
  },
  "pussr.885.a": {
   "src": "6f23e8483d",

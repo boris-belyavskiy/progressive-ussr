@@ -1748,8 +1748,60 @@
   "text": "Nuevo cañonazo del «Aurora»"
  },
  "pussr.885.d": {
-  "src": "d7c2736a26",
-  "text": "En Leningrado, cuna de la Revolución, se inauguró el octavo congreso del Comintern. Por encargo del Politburó lo organizó León Trotsky, de regreso en la patria tras la caída de Stalin. El Comintern renovado es ahora la Cuarta Internacional.\n\nLos delegados acordaron reforzar la hegemonía comunista en el mundo mediante la unión pacífica de los pueblos y condenaron la violencia.\n\nAl terminar, visitaron el crucero «Aurora». En octubre de 1917, su cañonazo anunció la Gran Revolución de Octubre; en [GetYear], un nuevo cañonazo sobre el Nevá marcó una nueva etapa de la lucha revolucionaria mundial."
+  "src": "8e26326ef2",
+  "text": "El [SOV.PUSSR_GetCongressDate] se inauguró en Leningrado, cuna de la Revolución, el octavo congreso del Comintern. Por encargo del Politburó lo organizó León Trotsky, de regreso en la patria tras la caída de Stalin. Nace así la Cuarta Internacional.\n\nLos delegados acordaron reforzar la hegemonía comunista en el mundo mediante la unión pacífica de los pueblos y condenaron la violencia.\n\nAl terminar, visitaron el crucero «Aurora». En octubre de 1917, su cañonazo anunció la Gran Revolución de Octubre; ahora, un nuevo cañonazo sobre el Nevá marcó una nueva etapa de la lucha revolucionaria mundial."
+ },
+ "PUSSR_atm_date_1": {
+  "src": "4ae5027d6b",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de enero de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_2": {
+  "src": "22c5a3f417",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de febrero de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_3": {
+  "src": "c578290f53",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de marzo de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_4": {
+  "src": "943741bc82",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de abril de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_5": {
+  "src": "4e1eadc29b",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de mayo de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_6": {
+  "src": "2b715e6e58",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de junio de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_7": {
+  "src": "1704464bac",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de julio de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_8": {
+  "src": "652c58e662",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de agosto de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_9": {
+  "src": "5794b1fb6e",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de septiembre de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_10": {
+  "src": "3efd22d75d",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de octubre de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_11": {
+  "src": "0faeace20d",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de noviembre de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_date_12": {
+  "src": "339b40c840",
+  "text": "[?SOV.PUSSR_atm_date_d|0] de diciembre de [?SOV.PUSSR_atm_date_y|0]"
+ },
+ "PUSSR_atm_congress_tt": {
+  "src": "e638e2fae9",
+  "text": "En §Y3§! días se reunirá un congreso en Leningrado: el Comintern pasará a ser la §YCuarta Internacional§!"
  },
  "pussr.885.a": {
   "src": "6f23e8483d",

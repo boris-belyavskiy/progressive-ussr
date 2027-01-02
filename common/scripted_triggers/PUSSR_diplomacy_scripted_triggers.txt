@@ -305,3 +305,13 @@ PUSSR_only_union_left = {
 		}
 	}
 }
+
+# SOV scope: the congress of the Comintern (pussr.885) may be called (the author, 1 January 2027: by the focus
+# "Comintern"; Trotsky organises it)
+PUSSR_atm_congress_ready = {
+	has_country_flag = PUSSR_stalin_removed_flag
+	NOT = { has_country_flag = PUSSR_atm_congress }
+	has_civil_war = no
+	has_government = communism
+	PUSSR_trotsky_can_stand = yes
+}

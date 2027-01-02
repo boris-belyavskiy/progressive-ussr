@@ -429,6 +429,17 @@ def check_atmosphere(ours):
         raw = open(path, 'rb').read() if os.path.isfile(path) else b''
         if len(raw) != 128 + 397 * 153 * 4 or struct.unpack_from('<II', raw, 12) != (153, 397):
             err(f'news_event_PUSSR_{name}.dds: missing or not 397x153 - run make_icons.py --approved-only')
+    # the congress is called by the focus "Comintern" and its text carries the day of the focus (1.01.2027)
+    tree = read('common/national_focus/PUSSR_focus_tree.txt')
+    focus = tree[tree.find('id = PUSSR_comintern\n'):][:4000]
+    if 'PUSSR_atm_congress_fire_effect' not in focus or 'PUSSR_atm_congress_tt' not in focus:
+        err('the focus PUSSR_comintern must call PUSSR_atm_congress_fire_effect and say so (PUSSR_atm_congress_tt)')
+    if '1938.9.2' in read('common/scripted_effects/PUSSR_diplomacy_news_effects.txt'):
+        err('the congress of the Comintern comes from the focus, not from a date')
+    for lang in ('russian', 'english'):
+        m = re.search(r'(?m)^ pussr\.885\.d:\d* "(.*)"', read(f'localisation/{lang}/PUSSR_l_{lang}.yml'))
+        if not m or '[SOV.PUSSR_GetCongressDate]' not in m.group(1) or '[GetYear]' in m.group(1):
+            err(f'{lang}: pussr.885.d must carry the date of the focus [SOV.PUSSR_GetCongressDate] and no [GetYear]')
     if 'pussr.898' not in read('events/LAR_occupation.txt'):
         err('LAR_occupation.txt: the uprising does not call pussr.898 - run build.py')
 
@@ -467,11 +478,17 @@ def check_news_window(game):
                                               for n in os.listdir(os.path.join(MOD, '_dev', 'src', 'lang', lang)))]
     for lang in ready:
         chars = fonts.get(lang, fonts.get(''))
-        rows = dict(re.findall(r'(?m)^ (pussr\.\d+)\.d:\d* "(.*)"\s*$',
-                               read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))))
+        yml = read(os.path.join(MOD, 'localisation', lang, f'PUSSR_l_{lang}.yml'))
+        rows = dict(re.findall(r'(?m)^ (pussr\.\d+)\.d:\d* "(.*)"\s*$', yml))
+        dates = [d.replace('[?SOV.PUSSR_atm_date_d|0]', '30').replace('[?SOV.PUSSR_atm_date_y|0]', '1944')
+                 for d in re.findall(r'(?m)^ PUSSR_atm_date_\d+:\d* "(.*)"\s*$', yml)]
+        if len(dates) != 12:
+            err(f'{lang}: {len(dates)} keys PUSSR_atm_date_N, expected 12')
+        date = max(dates or [''], key=lambda s: sum(chars.get(ord(c), chars.get(32, 8)) for c in s))
         for key in sorted(news):
             value = rows.get(key, '').replace('\\n', '\n').replace('\\"', '"')
-            for sub, long in (('[GetYear]', '1943'), ('[SOV.PUSSR_GetHeroName]', 'Путешественник')):
+            for sub, long in (('[GetYear]', '1943'), ('[SOV.PUSSR_GetCongressDate]', date),
+                              ('[SOV.PUSSR_GetHeroName]', 'Путешественник')):
                 value = value.replace(sub, long)
             total = 0
             for paragraph in value.split('\n'):

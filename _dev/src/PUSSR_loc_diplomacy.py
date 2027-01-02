@@ -1326,20 +1326,36 @@ SECTIONS.append(('Atmosphere events', [
      'Новый залп «Авроры»',
      'The Aurora Fires Again'),
     ('pussr.885.d',
-     'В Ленинграде, колыбели Революции, открылся восьмой конгресс Коминтерна. Съезд был организован Львом '
-     'Троцким, вернувшимся на Родину после свержения Сталина, по поручению Политбюро. Обновлённый '
-     'Коминтерн принял новое имя — Четвёртый интернационал.\n\nДелегаты приняли декларацию об укреплении '
-     'коммунистической гегемонии во всём мире. Путь к ней — мирное объединение народов, насилие '
-     'декларация осуждает.\n\nВ завершение делегаты отправились на экскурсию на крейсер «Аврора». В октябре '
-     '1917 года его залп возвестил начало Великой Октябрьской революции, а в [GetYear] году новый залп '
-     'над Невой ознаменовал новый этап всемирной революционной борьбы.',
-     'The Eighth Congress of the Comintern has opened in Leningrad, cradle of the Revolution. It was '
-     'organized, on behalf of the Politburo, by Lev Trotsky, who returned to the motherland after '
-     "Stalin's overthrow. The renewed Comintern is now the Fourth International.\n\nThe delegates resolved "
-     'to strengthen communist hegemony worldwide through the peaceful union of peoples, and condemned '
-     'violence.\n\nAt the close, the delegates toured the cruiser Aurora. In October 1917 her salvo '
-     'heralded the Great October Revolution, and in [GetYear] a new salvo over the Neva marked a new '
-     'stage in the world revolutionary struggle.'),
+     '[SOV.PUSSR_GetCongressDate] года в Ленинграде, колыбели Революции, открылся восьмой конгресс Коминтерна. Съезд был организован Львом Троцким, вернувшимся на Родину после свержения Сталина, по поручению Политбюро. Коминтерн стал Четвёртым интернационалом.\n\nДелегаты приняли декларацию об укреплении коммунистической гегемонии во всём мире. Путь к ней — мирное объединение народов, насилие декларация осуждает.\n\nВ завершение делегаты отправились на экскурсию на крейсер «Аврора». В октябре 1917 года его залп возвестил начало Великой Октябрьской революции, а теперь новый залп над Невой ознаменовал новый этап всемирной революционной борьбы.',
+     "On [SOV.PUSSR_GetCongressDate], the Eighth Congress of the Comintern opened in Leningrad, cradle of the Revolution. Lev Trotsky, back in the motherland after Stalin's overthrow, organized it for the Politburo. The renewed Comintern is now the Fourth International.\n\nThe delegates resolved to strengthen communist hegemony worldwide through the peaceful union of peoples, and condemned violence.\n\nAt the close, the delegates toured the cruiser Aurora. In October 1917 her salvo heralded the Great October Revolution, and now a new salvo over the Neva has marked a new stage in the world revolutionary struggle."),
+    # the date of the congress: PUSSR_GetCongressDate picks the key of the month (1 January 2027)
+    ('PUSSR_atm_date_1', '[?SOV.PUSSR_atm_date_d|0] января [?SOV.PUSSR_atm_date_y|0]',
+     'January [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_2', '[?SOV.PUSSR_atm_date_d|0] февраля [?SOV.PUSSR_atm_date_y|0]',
+     'February [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_3', '[?SOV.PUSSR_atm_date_d|0] марта [?SOV.PUSSR_atm_date_y|0]',
+     'March [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_4', '[?SOV.PUSSR_atm_date_d|0] апреля [?SOV.PUSSR_atm_date_y|0]',
+     'April [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_5', '[?SOV.PUSSR_atm_date_d|0] мая [?SOV.PUSSR_atm_date_y|0]',
+     'May [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_6', '[?SOV.PUSSR_atm_date_d|0] июня [?SOV.PUSSR_atm_date_y|0]',
+     'June [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_7', '[?SOV.PUSSR_atm_date_d|0] июля [?SOV.PUSSR_atm_date_y|0]',
+     'July [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_8', '[?SOV.PUSSR_atm_date_d|0] августа [?SOV.PUSSR_atm_date_y|0]',
+     'August [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_9', '[?SOV.PUSSR_atm_date_d|0] сентября [?SOV.PUSSR_atm_date_y|0]',
+     'September [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_10', '[?SOV.PUSSR_atm_date_d|0] октября [?SOV.PUSSR_atm_date_y|0]',
+     'October [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_11', '[?SOV.PUSSR_atm_date_d|0] ноября [?SOV.PUSSR_atm_date_y|0]',
+     'November [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_date_12', '[?SOV.PUSSR_atm_date_d|0] декабря [?SOV.PUSSR_atm_date_y|0]',
+     'December [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]'),
+    ('PUSSR_atm_congress_tt',
+     'Через §Y3§! дня в Ленинграде пройдёт конгресс: Коминтерн станет §YЧетвёртым интернационалом§!',
+     'In §Y3§! days a congress meets in Leningrad: the Comintern becomes the §YFourth International§!'),
     ('pussr.885.a',
      'Мы наш, мы новый мир построим!',
      'We will build a new world of our own!'),

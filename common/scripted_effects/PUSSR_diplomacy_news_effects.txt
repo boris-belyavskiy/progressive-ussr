@@ -26,16 +26,12 @@ PUSSR_atm_daily_effect = {
 		}
 		set_global_flag = SOV_fourth_international_fired
 	}
-	# the congress: 3 September 1938 or as soon after it as Trotsky is back (focus 12) and the country is at peace
+	# the congress is called by the focus "Comintern"; this catches up a game where the focus is done already, or a
+	# civil war stood in the way then (the date in the text is the day of this)
 	if = {
 		limit = {
-			NOT = { has_country_flag = PUSSR_atm_congress }
-			has_country_flag = PUSSR_stalin_removed_flag
-			date > 1938.9.2
-			has_civil_war = no
-			has_government = communism
-			has_completed_focus = PUSSR_civilian_control_of_nkvd
-			PUSSR_trotsky_can_stand = yes
+			has_completed_focus = PUSSR_comintern
+			PUSSR_atm_congress_ready = yes
 		}
 		PUSSR_atm_congress_fire_effect = yes
 	}
@@ -64,9 +60,79 @@ PUSSR_atm_daily_effect = {
 	}
 }
 
+# SOV scope: today as three numbers PUSSR_atm_date_d / _m / _y, for the text of the congress. global.num_days counts
+# the days from the year 0, every year of 365; the ready texts of the game write the month with a capital and a comma
+PUSSR_atm_date_effect = {
+	set_temp_variable = { t_r = global.num_days }
+	modulo_temp_variable = { t_r = 365 }
+	set_variable = { PUSSR_atm_date_y = global.num_days }
+	subtract_from_variable = { PUSSR_atm_date_y = t_r }
+	divide_variable = { PUSSR_atm_date_y = 365 }
+	round_variable = PUSSR_atm_date_y
+	add_to_temp_variable = { t_r = 1 }
+	set_variable = { PUSSR_atm_date_m = 1 }
+	if = {
+		limit = { check_variable = { t_r > 334 } }
+		set_variable = { PUSSR_atm_date_m = 12 }
+		subtract_from_temp_variable = { t_r = 334 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 304 } }
+		set_variable = { PUSSR_atm_date_m = 11 }
+		subtract_from_temp_variable = { t_r = 304 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 273 } }
+		set_variable = { PUSSR_atm_date_m = 10 }
+		subtract_from_temp_variable = { t_r = 273 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 243 } }
+		set_variable = { PUSSR_atm_date_m = 9 }
+		subtract_from_temp_variable = { t_r = 243 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 212 } }
+		set_variable = { PUSSR_atm_date_m = 8 }
+		subtract_from_temp_variable = { t_r = 212 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 181 } }
+		set_variable = { PUSSR_atm_date_m = 7 }
+		subtract_from_temp_variable = { t_r = 181 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 151 } }
+		set_variable = { PUSSR_atm_date_m = 6 }
+		subtract_from_temp_variable = { t_r = 151 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 120 } }
+		set_variable = { PUSSR_atm_date_m = 5 }
+		subtract_from_temp_variable = { t_r = 120 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 90 } }
+		set_variable = { PUSSR_atm_date_m = 4 }
+		subtract_from_temp_variable = { t_r = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 59 } }
+		set_variable = { PUSSR_atm_date_m = 3 }
+		subtract_from_temp_variable = { t_r = 59 }
+	}
+	else_if = {
+		limit = { check_variable = { t_r > 31 } }
+		set_variable = { PUSSR_atm_date_m = 2 }
+		subtract_from_temp_variable = { t_r = 31 }
+	}
+	set_variable = { PUSSR_atm_date_d = t_r }
+}
+
 PUSSR_atm_congress_fire_effect = {
+	PUSSR_atm_date_effect = yes
 	set_country_flag = PUSSR_atm_congress
-	news_event = { id = pussr.885 }
+	news_event = { id = pussr.885 days = 3 }
 }
 
 # The scope of the country that reads the news of the congress: the support of communism, as the vanilla news.173.a

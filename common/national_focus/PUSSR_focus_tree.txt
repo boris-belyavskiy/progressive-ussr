@@ -3130,6 +3130,20 @@ focus = {
 			}
 			set_faction_manifest = PUSSR_manifest_communist_hegemony
 		}
+		# the congress of the Comintern in three days, its news to the world (the author, 1 January 2027)
+		if = {
+			limit = {
+				NOT = { has_country_flag = PUSSR_atm_congress }
+				NOT = { has_global_flag = flag_trotsky_dead }
+			}
+			custom_effect_tooltip = PUSSR_atm_congress_tt
+			hidden_effect = {
+				if = {
+					limit = { PUSSR_atm_congress_ready = yes }
+					PUSSR_atm_congress_fire_effect = yes
+				}
+			}
+		}
 	}
 }
 

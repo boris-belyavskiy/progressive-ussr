@@ -237,3 +237,57 @@ defined_text = {
 	}
 	text = { localization_key = PUSSR_subject_line_empty }
 }
+
+# COUNTRY scope: [SOV.PUSSR_GetCongressDate] in the news of the congress (pussr.885): the day the congress was called,
+# in the order of words of the language
+defined_text = {
+	name = PUSSR_GetCongressDate
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 1 } }
+		localization_key = PUSSR_atm_date_1
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 2 } }
+		localization_key = PUSSR_atm_date_2
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 3 } }
+		localization_key = PUSSR_atm_date_3
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 4 } }
+		localization_key = PUSSR_atm_date_4
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 5 } }
+		localization_key = PUSSR_atm_date_5
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 6 } }
+		localization_key = PUSSR_atm_date_6
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 7 } }
+		localization_key = PUSSR_atm_date_7
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 8 } }
+		localization_key = PUSSR_atm_date_8
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 9 } }
+		localization_key = PUSSR_atm_date_9
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 10 } }
+		localization_key = PUSSR_atm_date_10
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 11 } }
+		localization_key = PUSSR_atm_date_11
+	}
+	text = {
+		trigger = { check_variable = { PUSSR_atm_date_m = 12 } }
+		localization_key = PUSSR_atm_date_12
+	}
+}
