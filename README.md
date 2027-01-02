@@ -11,7 +11,7 @@ Progressive USSR gives you all the tools:
 2. New mechanics: a leader of your own and peaceful expansion through the Comintern
 3. An experimental development facility with 6 new projects
 
-## What is in (version 1.2)
+## What is in (version 1.3)
 
 ### A reworked Soviet focus tree
 
@@ -31,7 +31,7 @@ A country can now be brought into the Union without a single shot. Choose it on 
 
 Where talking gets you nowhere, act in secret: support the national resistance and arm the coming uprising. Intelligence operations help too: rallies for communist representation, corruption exposures and strikes for independence in dependent countries. Strategic regions of your neighbours and of countries within reach by sea can be bought out. If the owner refuses, the choice is yours: let it go or gain a war goal.
 
-The Comintern manifest “Communist Hegemony” grows stronger with the communist share of the new Great Power Score: a window behind the star on the top bar compares the countries of the world by people, resources, industry, army, navy and air force.
+The Comintern manifest “Communist Hegemony” grows stronger with the communist share of the new Great Power Score: a window behind the star on the top bar compares the countries of the world by people, resources, industry, army, navy and air force. Along the way, world news and events with their own illustrations mark the milestones, from the congress “The Fourth International” to a world under one flag.
 
 Once all the lands of a people have joined the Union and grown used to the new government, they become cores of the USSR.
 
@@ -95,7 +95,7 @@ regenerated from the installed game by `_dev/build.py` and are not edited by han
 2. Новые механики: свой правитель и мирная экспансия через Коминтерн
 3. Экспериментальный комплекс развития с 6 новыми проектами
 
-## Что уже есть (версия 1.2)
+## Что уже есть (версия 1.3)
 
 ### Переработанное древо фокусов СССР
 
@@ -115,7 +115,7 @@ regenerated from the installed game by `_dev/build.py` and are not edited by han
 
 Там, где договориться нельзя, действуй тайно: поддержи национальное сопротивление и снабди будущее восстание оружием. Помогут и разведоперации: митинги за представительство коммунистов, разоблачения коррупции и забастовки за отделение в зависимых странах. А стратегически важные регионы соседей и стран, до которых можно добраться по морю, можно выкупить. Если владелец откажет, решай сам: стерпеть или получить повод к войне.
 
-Манифест Коминтерна «Коммунистическая гегемония» крепнет вместе с долей коммунистов в новом «Счёте держав»: окно за звездой на верхней панели сравнивает страны мира по населению, ресурсам, заводам, армии, флоту и авиации.
+Манифест Коминтерна «Коммунистическая гегемония» крепнет вместе с долей коммунистов в новом «Счёте держав»: окно за звездой на верхней панели сравнивает страны мира по населению, ресурсам, заводам, армии, флоту и авиации. По пути вехи отмечают мировые новости и события со своими иллюстрациями — от съезда «Четвёртый интернационал» до мира под одним флагом.
 
 Когда все земли народа войдут в Союз и привыкнут к новой власти, они станут для СССР национальными.
 
