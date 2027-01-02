@@ -1744,12 +1744,12 @@
   "text": "Pokój pod radzieckim sztandarem"
  },
  "pussr.885.t": {
-  "src": "0c5f0b7fbc",
-  "text": "Nowa salwa \"Aurory\""
+  "src": "ac29e03c23",
+  "text": "IV Międzynarodówka"
  },
  "pussr.885.d": {
-  "src": "8e26326ef2",
-  "text": "[SOV.PUSSR_GetCongressDate] roku w Leningradzie, kolebce rewolucji, otwarto VIII Kongres Kominternu. Z polecenia Politbiura zorganizował go Lew Trocki, który po obaleniu Stalina wrócił do Ojczyzny. Odnowiony Komintern przyjął nową nazwę – IV Międzynarodówka.\n\nDelegaci przyjęli deklarację o umacnianiu komunistycznej hegemonii na całym świecie. Droga do niej to pokojowe zjednoczenie narodów; przemoc deklaracja potępia.\n\nNa zakończenie delegaci zwiedzili krążownik \"Aurora\". W październiku 1917 roku jego salwa obwieściła początek Wielkiej Rewolucji Październikowej, a teraz nowa salwa nad Newą otworzyła nowy etap światowej walki rewolucyjnej."
+  "src": "461103813c",
+  "text": "[SOV.PUSSR_GetCongressDate] roku w Leningradzie, kolebce rewolucji, otwarto VIII Kongres Kominternu. Z polecenia Politbiura zorganizował go Lew Trocki, który po obaleniu Stalina wrócił do Ojczyzny. Ze względu na historyczne znaczenie kongres otrzymał miano IV Międzynarodówki.\n\nDelegaci przyjęli deklarację, nową doktrynę Kominternu: umacniać komunistyczną hegemonię na świecie przez pokojowe zjednoczenie narodów. Przemoc deklaracja potępia.\n\nNa zakończenie delegaci zwiedzili krążownik \"Aurora\". W październiku 1917 roku jego salwa obwieściła początek Wielkiej Rewolucji Październikowej, a teraz nowa salwa nad Newą otworzyła nowy etap światowej walki rewolucyjnej."
  },
  "PUSSR_atm_date_1": {
   "src": "4ae5027d6b",
@@ -1800,8 +1800,8 @@
   "text": "[?SOV.PUSSR_atm_date_d|0] grudnia [?SOV.PUSSR_atm_date_y|0]"
  },
  "PUSSR_atm_congress_tt": {
-  "src": "e638e2fae9",
-  "text": "Za §Y3§! dni w Leningradzie odbędzie się kongres: Komintern stanie się §YIV Międzynarodówką§!"
+  "src": "90f35f3236",
+  "text": "Za §Y3§! dni w Leningradzie odbędzie się kongres Kominternu – §YIV Międzynarodówka§!"
  },
  "pussr.885.a": {
   "src": "6f23e8483d",

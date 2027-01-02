@@ -1744,12 +1744,12 @@
   "text": "La paix sous la bannière soviétique"
  },
  "pussr.885.t": {
-  "src": "0c5f0b7fbc",
-  "text": "Une nouvelle salve de l'« Aurore »"
+  "src": "ac29e03c23",
+  "text": "La Quatrième Internationale"
  },
  "pussr.885.d": {
-  "src": "8e26326ef2",
-  "text": "Le [SOV.PUSSR_GetCongressDate], à Léningrad, berceau de la Révolution, s'est ouvert le VIIIe congrès du Komintern. Léon Trotski, revenu dans sa patrie après la chute de Staline, l'a organisé sur mandat du Politburo. Le Komintern renouvelé devient la Quatrième Internationale.\n\nLes délégués ont décidé de renforcer l'hégémonie communiste dans le monde par l'union pacifique des peuples et ont condamné la violence.\n\nPour finir, ils ont visité le croiseur « Aurore ». En octobre 1917, sa salve annonçait la grande révolution d'Octobre ; aujourd'hui, une nouvelle salve sur la Neva a ouvert une nouvelle étape de la lutte révolutionnaire mondiale."
+  "src": "461103813c",
+  "text": "Le [SOV.PUSSR_GetCongressDate], à Léningrad, berceau de la Révolution, s'est ouvert le VIIIe congrès du Komintern. Léon Trotski, revenu dans sa patrie après la chute de Staline, l'a organisé sur mandat du Politburo. Pour sa portée historique, le congrès a reçu le nom de Quatrième Internationale.\n\nLa déclaration devient la doctrine du Komintern : l'hégémonie communiste par l'union pacifique des peuples, sans violence.\n\nPour finir, ils ont visité le croiseur « Aurore ». En octobre 1917, sa salve annonçait la grande révolution d'Octobre ; aujourd'hui, une nouvelle salve sur la Neva a ouvert une nouvelle étape de la lutte révolutionnaire mondiale."
  },
  "PUSSR_atm_date_1": {
   "src": "4ae5027d6b",
@@ -1800,8 +1800,8 @@
   "text": "[?SOV.PUSSR_atm_date_d|0] décembre [?SOV.PUSSR_atm_date_y|0]"
  },
  "PUSSR_atm_congress_tt": {
-  "src": "e638e2fae9",
-  "text": "Dans §Y3§! jours, un congrès se réunit à Léningrad : le Komintern devient la §YQuatrième Internationale§!"
+  "src": "90f35f3236",
+  "text": "Dans §Y3§! jours, le congrès du Komintern se réunit à Léningrad : la §YQuatrième Internationale§!"
  },
  "pussr.885.a": {
   "src": "6f23e8483d",

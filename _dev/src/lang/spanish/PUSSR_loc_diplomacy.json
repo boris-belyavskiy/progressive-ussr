@@ -1744,12 +1744,12 @@
   "text": "La paz bajo la bandera soviética"
  },
  "pussr.885.t": {
-  "src": "0c5f0b7fbc",
-  "text": "Nuevo cañonazo del «Aurora»"
+  "src": "ac29e03c23",
+  "text": "La Cuarta Internacional"
  },
  "pussr.885.d": {
-  "src": "8e26326ef2",
-  "text": "El [SOV.PUSSR_GetCongressDate] se inauguró en Leningrado, cuna de la Revolución, el octavo congreso del Comintern. Por encargo del Politburó lo organizó León Trotsky, de regreso en la patria tras la caída de Stalin. Nace así la Cuarta Internacional.\n\nLos delegados acordaron reforzar la hegemonía comunista en el mundo mediante la unión pacífica de los pueblos y condenaron la violencia.\n\nAl terminar, visitaron el crucero «Aurora». En octubre de 1917, su cañonazo anunció la Gran Revolución de Octubre; ahora, un nuevo cañonazo sobre el Nevá marcó una nueva etapa de la lucha revolucionaria mundial."
+  "src": "461103813c",
+  "text": "El [SOV.PUSSR_GetCongressDate] se inauguró en Leningrado, cuna de la Revolución, el octavo congreso del Comintern. Por encargo del Politburó lo organizó León Trotsky, de regreso en la patria tras la caída de Stalin. Por su valor histórico, fue llamado la Cuarta Internacional.\n\nLa declaración es la nueva doctrina del Comintern: hegemonía comunista por la unión pacífica, sin violencia.\n\nAl terminar, visitaron el crucero «Aurora». En octubre de 1917, su cañonazo anunció la Gran Revolución de Octubre; ahora, un nuevo cañonazo sobre el Nevá marcó una nueva etapa de la lucha revolucionaria mundial."
  },
  "PUSSR_atm_date_1": {
   "src": "4ae5027d6b",
@@ -1800,8 +1800,8 @@
   "text": "[?SOV.PUSSR_atm_date_d|0] de diciembre de [?SOV.PUSSR_atm_date_y|0]"
  },
  "PUSSR_atm_congress_tt": {
-  "src": "e638e2fae9",
-  "text": "En §Y3§! días se reunirá un congreso en Leningrado: el Comintern pasará a ser la §YCuarta Internacional§!"
+  "src": "90f35f3236",
+  "text": "En §Y3§! días se reunirá en Leningrado el congreso del Comintern: la §YCuarta Internacional§!"
  },
  "pussr.885.a": {
   "src": "6f23e8483d",

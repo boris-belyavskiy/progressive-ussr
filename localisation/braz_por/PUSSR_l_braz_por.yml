@@ -1645,8 +1645,8 @@
  PUSSR_world_peace_threat:0 "A paz sob a bandeira soviética"
 
  # Atmosphere events
- pussr.885.t:0 "Uma nova salva do \"Aurora\""
- pussr.885.d:0 "Em [SOV.PUSSR_GetCongressDate], abriu-se em Leningrado, berço da Revolução, o Oitavo Congresso da Comintern. A pedido do Politburo, ele foi organizado por Lev Trotskij, que voltou à pátria após a queda de Stalin. A Comintern renovada é agora a Quarta Internacional.\n\nOs delegados decidiram consolidar a hegemonia comunista no mundo pela união pacífica dos povos e condenaram a violência.\n\nPara encerrar, visitaram o cruzador \"Aurora\". Em outubro de 1917, sua salva anunciou a Grande Revolução de Outubro; agora, uma nova salva sobre o Neva marcou uma nova etapa da luta revolucionária mundial."
+ pussr.885.t:0 "A Quarta Internacional"
+ pussr.885.d:0 "Em [SOV.PUSSR_GetCongressDate], abriu-se em Leningrado, berço da Revolução, o Oitavo Congresso da Comintern. A pedido do Politburo, ele foi organizado por Lev Trotskij, que voltou à pátria após a queda de Stalin. Por sua importância histórica, recebeu o nome de Quarta Internacional.\n\nA declaração é a nova doutrina da Comintern: hegemonia comunista pela união pacífica, sem violência.\n\nPara encerrar, visitaram o cruzador \"Aurora\". Em outubro de 1917, sua salva anunciou a Grande Revolução de Outubro; agora, uma nova salva sobre o Neva marcou uma nova etapa da luta revolucionária mundial."
  PUSSR_atm_date_1:0 "[?SOV.PUSSR_atm_date_d|0] de janeiro de [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_2:0 "[?SOV.PUSSR_atm_date_d|0] de fevereiro de [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_3:0 "[?SOV.PUSSR_atm_date_d|0] de março de [?SOV.PUSSR_atm_date_y|0]"
@@ -1659,7 +1659,7 @@
  PUSSR_atm_date_10:0 "[?SOV.PUSSR_atm_date_d|0] de outubro de [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_11:0 "[?SOV.PUSSR_atm_date_d|0] de novembro de [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_12:0 "[?SOV.PUSSR_atm_date_d|0] de dezembro de [?SOV.PUSSR_atm_date_y|0]"
- PUSSR_atm_congress_tt:0 "Em §Y3§! dias, um congresso se reúne em Leningrado: a Comintern torna-se a §YQuarta Internacional§!"
+ PUSSR_atm_congress_tt:0 "Em §Y3§! dias, o congresso da Comintern se reúne em Leningrado: a §YQuarta Internacional§!"
  pussr.885.a:0 "Vamos construir o nosso mundo novo!"
  pussr.885.b:0 "Isso não pressagia nada de bom."
  pussr.886.t:0 "Um quarto do mundo é comunista"

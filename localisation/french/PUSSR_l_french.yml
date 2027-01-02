@@ -1645,8 +1645,8 @@
  PUSSR_world_peace_threat:0 "La paix sous la bannière soviétique"
 
  # Atmosphere events
- pussr.885.t:0 "Une nouvelle salve de l'« Aurore »"
- pussr.885.d:0 "Le [SOV.PUSSR_GetCongressDate], à Léningrad, berceau de la Révolution, s'est ouvert le VIIIe congrès du Komintern. Léon Trotski, revenu dans sa patrie après la chute de Staline, l'a organisé sur mandat du Politburo. Le Komintern renouvelé devient la Quatrième Internationale.\n\nLes délégués ont décidé de renforcer l'hégémonie communiste dans le monde par l'union pacifique des peuples et ont condamné la violence.\n\nPour finir, ils ont visité le croiseur « Aurore ». En octobre 1917, sa salve annonçait la grande révolution d'Octobre ; aujourd'hui, une nouvelle salve sur la Neva a ouvert une nouvelle étape de la lutte révolutionnaire mondiale."
+ pussr.885.t:0 "La Quatrième Internationale"
+ pussr.885.d:0 "Le [SOV.PUSSR_GetCongressDate], à Léningrad, berceau de la Révolution, s'est ouvert le VIIIe congrès du Komintern. Léon Trotski, revenu dans sa patrie après la chute de Staline, l'a organisé sur mandat du Politburo. Pour sa portée historique, le congrès a reçu le nom de Quatrième Internationale.\n\nLa déclaration devient la doctrine du Komintern : l'hégémonie communiste par l'union pacifique des peuples, sans violence.\n\nPour finir, ils ont visité le croiseur « Aurore ». En octobre 1917, sa salve annonçait la grande révolution d'Octobre ; aujourd'hui, une nouvelle salve sur la Neva a ouvert une nouvelle étape de la lutte révolutionnaire mondiale."
  PUSSR_atm_date_1:0 "[?SOV.PUSSR_atm_date_d|0] janvier [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_2:0 "[?SOV.PUSSR_atm_date_d|0] février [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_3:0 "[?SOV.PUSSR_atm_date_d|0] mars [?SOV.PUSSR_atm_date_y|0]"
@@ -1659,7 +1659,7 @@
  PUSSR_atm_date_10:0 "[?SOV.PUSSR_atm_date_d|0] octobre [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_11:0 "[?SOV.PUSSR_atm_date_d|0] novembre [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_12:0 "[?SOV.PUSSR_atm_date_d|0] décembre [?SOV.PUSSR_atm_date_y|0]"
- PUSSR_atm_congress_tt:0 "Dans §Y3§! jours, un congrès se réunit à Léningrad : le Komintern devient la §YQuatrième Internationale§!"
+ PUSSR_atm_congress_tt:0 "Dans §Y3§! jours, le congrès du Komintern se réunit à Léningrad : la §YQuatrième Internationale§!"
  pussr.885.a:0 "Nous bâtirons notre monde nouveau !"
  pussr.885.b:0 "Cela ne présage rien de bon."
  pussr.886.t:0 "Un quart du monde est communiste"

@@ -1645,8 +1645,8 @@
  PUSSR_world_peace_threat:0 "Pokój pod radzieckim sztandarem"
 
  # Atmosphere events
- pussr.885.t:0 "Nowa salwa \"Aurory\""
- pussr.885.d:0 "[SOV.PUSSR_GetCongressDate] roku w Leningradzie, kolebce rewolucji, otwarto VIII Kongres Kominternu. Z polecenia Politbiura zorganizował go Lew Trocki, który po obaleniu Stalina wrócił do Ojczyzny. Odnowiony Komintern przyjął nową nazwę – IV Międzynarodówka.\n\nDelegaci przyjęli deklarację o umacnianiu komunistycznej hegemonii na całym świecie. Droga do niej to pokojowe zjednoczenie narodów; przemoc deklaracja potępia.\n\nNa zakończenie delegaci zwiedzili krążownik \"Aurora\". W październiku 1917 roku jego salwa obwieściła początek Wielkiej Rewolucji Październikowej, a teraz nowa salwa nad Newą otworzyła nowy etap światowej walki rewolucyjnej."
+ pussr.885.t:0 "IV Międzynarodówka"
+ pussr.885.d:0 "[SOV.PUSSR_GetCongressDate] roku w Leningradzie, kolebce rewolucji, otwarto VIII Kongres Kominternu. Z polecenia Politbiura zorganizował go Lew Trocki, który po obaleniu Stalina wrócił do Ojczyzny. Ze względu na historyczne znaczenie kongres otrzymał miano IV Międzynarodówki.\n\nDelegaci przyjęli deklarację, nową doktrynę Kominternu: umacniać komunistyczną hegemonię na świecie przez pokojowe zjednoczenie narodów. Przemoc deklaracja potępia.\n\nNa zakończenie delegaci zwiedzili krążownik \"Aurora\". W październiku 1917 roku jego salwa obwieściła początek Wielkiej Rewolucji Październikowej, a teraz nowa salwa nad Newą otworzyła nowy etap światowej walki rewolucyjnej."
  PUSSR_atm_date_1:0 "[?SOV.PUSSR_atm_date_d|0] stycznia [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_2:0 "[?SOV.PUSSR_atm_date_d|0] lutego [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_3:0 "[?SOV.PUSSR_atm_date_d|0] marca [?SOV.PUSSR_atm_date_y|0]"
@@ -1659,7 +1659,7 @@
  PUSSR_atm_date_10:0 "[?SOV.PUSSR_atm_date_d|0] października [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_11:0 "[?SOV.PUSSR_atm_date_d|0] listopada [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_12:0 "[?SOV.PUSSR_atm_date_d|0] grudnia [?SOV.PUSSR_atm_date_y|0]"
- PUSSR_atm_congress_tt:0 "Za §Y3§! dni w Leningradzie odbędzie się kongres: Komintern stanie się §YIV Międzynarodówką§!"
+ PUSSR_atm_congress_tt:0 "Za §Y3§! dni w Leningradzie odbędzie się kongres Kominternu – §YIV Międzynarodówka§!"
  pussr.885.a:0 "Zbudujemy własny nowy świat!"
  pussr.885.b:0 "To nie wróży nic dobrego."
  pussr.886.t:0 "Ćwierć świata komunistyczna"

@@ -1744,12 +1744,12 @@
   "text": "A paz sob a bandeira soviética"
  },
  "pussr.885.t": {
-  "src": "0c5f0b7fbc",
-  "text": "Uma nova salva do \"Aurora\""
+  "src": "ac29e03c23",
+  "text": "A Quarta Internacional"
  },
  "pussr.885.d": {
-  "src": "8e26326ef2",
-  "text": "Em [SOV.PUSSR_GetCongressDate], abriu-se em Leningrado, berço da Revolução, o Oitavo Congresso da Comintern. A pedido do Politburo, ele foi organizado por Lev Trotskij, que voltou à pátria após a queda de Stalin. A Comintern renovada é agora a Quarta Internacional.\n\nOs delegados decidiram consolidar a hegemonia comunista no mundo pela união pacífica dos povos e condenaram a violência.\n\nPara encerrar, visitaram o cruzador \"Aurora\". Em outubro de 1917, sua salva anunciou a Grande Revolução de Outubro; agora, uma nova salva sobre o Neva marcou uma nova etapa da luta revolucionária mundial."
+  "src": "461103813c",
+  "text": "Em [SOV.PUSSR_GetCongressDate], abriu-se em Leningrado, berço da Revolução, o Oitavo Congresso da Comintern. A pedido do Politburo, ele foi organizado por Lev Trotskij, que voltou à pátria após a queda de Stalin. Por sua importância histórica, recebeu o nome de Quarta Internacional.\n\nA declaração é a nova doutrina da Comintern: hegemonia comunista pela união pacífica, sem violência.\n\nPara encerrar, visitaram o cruzador \"Aurora\". Em outubro de 1917, sua salva anunciou a Grande Revolução de Outubro; agora, uma nova salva sobre o Neva marcou uma nova etapa da luta revolucionária mundial."
  },
  "PUSSR_atm_date_1": {
   "src": "4ae5027d6b",
@@ -1800,8 +1800,8 @@
   "text": "[?SOV.PUSSR_atm_date_d|0] de dezembro de [?SOV.PUSSR_atm_date_y|0]"
  },
  "PUSSR_atm_congress_tt": {
-  "src": "e638e2fae9",
-  "text": "Em §Y3§! dias, um congresso se reúne em Leningrado: a Comintern torna-se a §YQuarta Internacional§!"
+  "src": "90f35f3236",
+  "text": "Em §Y3§! dias, o congresso da Comintern se reúne em Leningrado: a §YQuarta Internacional§!"
  },
  "pussr.885.a": {
   "src": "6f23e8483d",

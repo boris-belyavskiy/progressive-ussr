@@ -1645,8 +1645,8 @@
  PUSSR_world_peace_threat:0 "The world at peace under the Soviet banner"
 
  # Atmosphere events
- pussr.885.t:0 "The Aurora Fires Again"
- pussr.885.d:0 "On [SOV.PUSSR_GetCongressDate], the Eighth Congress of the Comintern opened in Leningrad, cradle of the Revolution. Lev Trotsky, back in the motherland after Stalin's overthrow, organized it for the Politburo. The renewed Comintern is now the Fourth International.\n\nThe delegates resolved to strengthen communist hegemony worldwide through the peaceful union of peoples, and condemned violence.\n\nAt the close, the delegates toured the cruiser Aurora. In October 1917 her salvo heralded the Great October Revolution, and now a new salvo over the Neva has marked a new stage in the world revolutionary struggle."
+ pussr.885.t:0 "The Fourth International"
+ pussr.885.d:0 "On [SOV.PUSSR_GetCongressDate], the Eighth Congress of the Comintern opened in Leningrad, cradle of the Revolution. Lev Trotsky, back in the motherland after Stalin's overthrow, organized it for the Politburo. For its historic significance, the congress was named the Fourth International.\n\nIts declaration is the Comintern's new doctrine: communist hegemony through peaceful union, without violence.\n\nAt the close, the delegates toured the cruiser Aurora. In October 1917 her salvo heralded the Great October Revolution, and now a new salvo over the Neva has marked a new stage in the world revolutionary struggle."
  PUSSR_atm_date_1:0 "January [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_2:0 "February [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_3:0 "March [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]"
@@ -1659,7 +1659,7 @@
  PUSSR_atm_date_10:0 "October [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_11:0 "November [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]"
  PUSSR_atm_date_12:0 "December [?SOV.PUSSR_atm_date_d|0], [?SOV.PUSSR_atm_date_y|0]"
- PUSSR_atm_congress_tt:0 "In §Y3§! days a congress meets in Leningrad: the Comintern becomes the §YFourth International§!"
+ PUSSR_atm_congress_tt:0 "In §Y3§! days the Comintern congress meets in Leningrad: the §YFourth International§!"
  pussr.885.a:0 "We will build a new world of our own!"
  pussr.885.b:0 "This bodes no good."
  pussr.886.t:0 "A Quarter of the World Is Communist"
